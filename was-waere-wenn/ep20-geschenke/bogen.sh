@@ -1,7 +1,7 @@
 #!/bin/bash
 # bogen.sh <kapitel> <NN_name> <anzahl shots>
 cd /home/user/warum-du-so-denkst-videos/was-waere-wenn; export V2=1 LEBEN=1 BILDRATE=30; T=$(mktemp -d); H=$(( ($3+1)/2 ))
-node engine/cli.js sheet ep20-geschenke $1 --shots 1-$H --n 2 --w 560 --out $T/a.jpg >/dev/null 2>&1 & node engine/cli.js sheet ep20-geschenke $1 --shots $((H+1))-$3 --n 2 --w 560 --out $T/b.jpg >/dev/null 2>&1; wait
+node engine/cli.js sheet ep20-geschenke $1 --shots 1-$H --n 2 --w 400 --out $T/a.jpg >/dev/null 2>&1 & node engine/cli.js sheet ep20-geschenke $1 --shots $((H+1))-$3 --n 2 --w 400 --out $T/b.jpg >/dev/null 2>&1; wait
 python3 - $T uebergabe/ep20/bogen/$2.jpg <<'P'
 import sys,os
 from PIL import Image
