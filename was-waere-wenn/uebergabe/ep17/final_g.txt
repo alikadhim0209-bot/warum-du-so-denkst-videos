@@ -5,7 +5,7 @@ python3 sets/e17_stadt.py --view f --fahrt f_tot --final
 python3 sets/e17_stadt.py --view b --fahrt b_tot --final
 python3 sets/e17_garten.py --view b --fahrt b_g09_zaeune,b_g09_flucht,b_g09_gegen,b_g09_loch,b_g09_mama,b_g10_weit,b_g10_platz,b_g10_zwei,b_g10_wieland,b_g10_du,b_g10_hoch,b_g10_schirm,b_g10_dunah,b_g10_schuh,b_g10_traene,b_g10_tropfen --final
 python3 sets/e17_garten.py --view n --fahrt n_g10_haus,n_g10_hinab,n_g10_decke,n_g10_glas --final
-python3 sets/e17_kueche.py --view g --fahrt g_koerb,g_tisch,g_blank,g_du --final
+python3 sets/e17_kueche.py --view g --fahrt g_koerb,g_tisch,g_blank,g_du,g_koerbnah --final
 python3 sets/e17_zimmer.py --view n --fahrt n_bettnah --final
 python3 sets/e17_stadt.py --view r --fahrt r_tot,r_g11_bogen --final
 python3 sets/e17_garten.py --view r --fahrt r_g11_zaun,r_g11_tonnen,r_g11_mama,r_g11_zwei,r_g11_du,r_g11_schuh,r_g11_tuer,r_g11_alle,r_g11_matsch,r_g11_sommer,r_g11_harms,r_g11_weit,r_g12_schirm,r_g12_aermel,r_g12_stiefel,r_g12_nah --final
