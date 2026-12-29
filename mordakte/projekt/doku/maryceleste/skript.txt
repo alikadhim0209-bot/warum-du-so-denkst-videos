@@ -85,7 +85,7 @@
 @akte {"f":"nyt","t":"Mord auf See?","u":"New York Times, 26. Februar 1873","i":["„vermutlich auf See ermordet“","Blutflecken am Schwert","Piraten im Verdacht"]}
 [ominous] Auch die New York Times schreibt, die Offiziere seien vermutlich ^ermordet worden. Sie berichtet von ^Blut und von ^Piraten.
 @3d {"f":"gericht","m":"arzt","o":"nachgestellt","l":"30. JANUAR 1873","amb":"raum"}
-[firm] Dabei hat ein Arzt das Schwert da längst untersucht. Er findet KEIN Blut. [frustrated] Nur wird dieses Ergebnis jahrelang nicht veröffentlicht.
+[firm] Dabei hat ein Arzt das Schwert da längst untersucht. Er findet KEIN Blut. [frustrated] Aber der Verdacht … der bleibt trotzdem.
 @zahl {"n":"1.700 Pfund","t":"etwa ein Fünftel vom Wert","u":"Lohn für die Retter, Frühjahr 1873","bg":["gericht","leer",{}]}
 [sad] Die Retter bekommen ^eintausendsiebenhundert Pfund, viel weniger als erhofft. Der Verdacht klebt an ihnen, ganz ohne Beweis.
 @frage {"t":"Würdest du ins Boot steigen?","u":"Schreib es, bevor du die Theorien hörst"}

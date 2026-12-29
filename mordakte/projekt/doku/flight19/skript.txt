@@ -80,13 +80,13 @@
 @3d {"f":"cockpit","m":"kompass","o":"nachgestellt","amb":"motor"}
 [curious] Erstens: die Kompasse. Taylor hatte zwei, und in den anderen vier Flugzeugen gab es auch welche. [skeptical] ALLE kaputt? Davon ist nichts bekannt.
 @3d {"f":"cockpit","m":"uhrloch","o":"nachgestellt","amb":"motor","snd":[["tick",0.5,0.25],["tick",1.5,0.25]]}
-[amused] Zweitens: die Uhren. In allen fünf Flugzeugen fehlten sie, weil Leute sie gern als Andenken mitnahmen. [serious] Wer ohne Kompass fliegt, braucht aber genau das: eine UHR.
+[amused] Zweitens: die Uhren. Offenbar fehlten sie in allen fünf Flugzeugen, weil Leute sie gern als Andenken mitnahmen. [serious] Wer ohne Kompass fliegt, braucht aber genau das: eine UHR.
 @foto {"f":"flugschueler","c":"Flugschüler im Cockpit","c2":"Marineflieger in Miami, April 1943, anderer Flugzeugtyp · Foto: U.S. Navy","zz":0.1,"amb":"motor"}
 [gently] Und vorn sitzt ein Pilot ganz allein. Er muss fliegen, funken und rechnen, alles GLEICHZEITIG.
 @3d {"f":"funk","m":"frequenz","o":"nachgestellt","amb":"raum"}
 [tense] Drittens: der Funk. Die Bodenstation bittet Taylor, auf den Notkanal zu wechseln. Er sagt NEIN. [gently] Er hat Angst, dabei seine Leute zu verlieren.
 @3d {"f":"funk","m":"telefon","o":"nachgestellt","amb":"raum","snd":[["telefon_alt",0.3,0.2]]}
-[frustrated] Viertens: Cox will sofort noch einmal starten und im Nordosten suchen. Die Antwort: „Ganz bestimmt NICHT.“ Man wartet lieber ab.
+[frustrated] Viertens: Cox will sofort noch einmal starten und im Nordosten suchen. Aber er bekommt ein NEIN. Man wartet lieber ab.
 @3d {"f":"luft","m":"nacht","o":"nachgestellt","amb":"motor"}
 [serious] Kurz zusammengefasst: ein Lehrer ohne Orientierung, keine Uhr, schlechter Funk. Und eine Peilung, die nie ankommt. [mysterious] Was die Taucher zweitausendzweiundzwanzig fanden, kommt gleich noch.
 @frage {"t":"Würdest du widersprechen?","u":"Schreib es, bevor du die Theorien hörst"}

@@ -99,7 +99,7 @@ let AN=0;const zieh=()=>{if(AN)return;AN=1;const A=K.act;for(const k of Object.k
  R('v3',{c:'#4a3a30'});einsatz(A.v3,'#4b3b45',{hoch:.028,l:.2,b:.07});stehkragen(A.v3,'#d9cfc0','#a58a4a');aermel(A.v3,'#4b3b45');
  R('emma',{c:'#222228'});einsatz(A.emma,'#26262c',{hoch:.028,l:.2,b:.07});stehkragen(A.emma,'#2c2c32','#8a8a90');aermel(A.emma,'#26262c');
  R('church',{c:'#5a4a5c'});einsatz(A.church,'#84748c',{hoch:.028,l:.2,b:.07});stehkragen(A.church,'#d9d2d6','#a58a4a');aermel(A.church,'#84748c');
- ring(A.b4);A.b4.hut=melone(A.b4,'#121214');A.morse.hut=melone(A.morse,'#3a2c20');kappe(A.b6);A.v6.hut=hut(A.v6,'#b59d6a','#2c3a5a');A.blass.hut=melone(A.blass,'#17171a');
+ ring(A.b4);A.b4.hut=melone(A.b4,'#121214');A.morse.hut=melone(A.morse,'#3a2c20');A.b6.hut=kappe(A.b6);A.v6.hut=hut(A.v6,'#b59d6a','#2c3a5a');A.blass.hut=melone(A.blass,'#17171a');
  for(const[n,c]of[['l5','#191613'],['l5b','#3a2c20'],['l5c','#121214'],['l5d','#4a3a28'],['l5e','#191613'],['l5f','#26262a'],['l5g','#0e0e10'],['l5h','#2a221c']])A[n].hut=melone(A[n],c);for(const n of['l6','l6b','l6c'])A[n].hut=hut(A[n],'#b59d6a','#2c2620');
  haube(A.l1,'#1c191c','#3a2020');rock(A.l1,{c:'#2e2a30',d:.02});haube(A.l1b,'#2a2622','#2a3a4a');rock(A.l1b,{c:'#2c3038',d:.02});hut(A.l2,'#2a2320','#5a2f28');rock(A.l2,{c:'#33302c',d:.02});haube(A.l2b,'#17151a','#3a3326');rock(A.l2b,{c:'#3e2f2a',d:.02});
  for(const[n,c,h]of[['l3','#3d4a4a','#8a7850'],['l3b','#5a4a38','#2a2422'],['l3c','#33405a','#b59d6a']]){R(n,{c});hut(A[n],h,'#3a2c2a');stehkragen(A[n],'#d9d4c4')}};

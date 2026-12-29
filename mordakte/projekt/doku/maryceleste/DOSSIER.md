@@ -210,3 +210,9 @@ Der Boston Herald druckte Doyles Text 1885 als wahre Geschichte (Q14).
 | gerissenes Tau über der Bordwand | Q8, Q9c, Q9d | mittel, Details umstritten |
 | Versuch Manchester | Q1, Q16 | hoch für den Ablauf, kein Beweis |
 | 1885 auf ein Riff, laut Historikern mit Absicht | Q1, Q2 | hoch, nie verurteilt |
+
+
+## Nachprüfung 29.12.2026 (nur über Websuche, Originalseiten im Netz gesperrt)
+- Letzter Tafeleintrag: American Heritage 8 Uhr, Smithsonian und Marine Insight 5 Uhr. Skript bleibt bei 8 Uhr (Mehrheit der Hauptquellen), 5 Uhr in der Beschreibung erwähnen.
+- Patron, 30.1.1873: kein Blut, bestätigt (maryceleste.net). „14 Jahre zurückgehalten“ nicht gefunden, Satz gestrichen.
+- Offen: Goudschaals Herkunft, Wetter.

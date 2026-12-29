@@ -168,3 +168,11 @@ Nur Suchauszug [S]:
 3. Russell-Zitat im Wortlaut (Beat 19).
 4. Wood: an welchem Beil das Haar klebte (Beat 46).
 5. Zweite Quelle für den Abend des 6. August (Beat 33).
+
+
+## Nachprüfung 29.12.2026 (nur über Websuche, Originalseiten im Netz gesperrt)
+- Beat 33 bestätigt: Bürgermeister Coughlin sagte es Lizzie am Samstagabend, Aussage vom 14.6.1893 („you are suspected“, famous-trials.com).
+- Beat 19 bestätigt: „I am afraid somebody will do something“ (Alice Russell, 8.6.1893, famous-trials.com).
+- Beat 36 bestätigt: Küche mit Zeitschrift, oben nähen, Treppe, innerhalb weniger Seiten.
+- Beat 46: Haar wohl am Klauenhammer-Beil, nicht am stiellosen. Skript („an einem zweiten Beil“) passt.
+- Draper-Brief: weiter nur über Knowlton Papers S. 212, zitiert in einem Fachforum. Vor der Aufnahme am Original prüfen.

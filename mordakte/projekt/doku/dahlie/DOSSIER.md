@@ -111,3 +111,8 @@ Walter Bayley (Harnisch; nie Verdächtiger der Polizei), Carl Balsiger (Buch von
 2. Uhrzeit 18:30 und „750 Ermittler“ an der FBI-Akte prüfen, wenn der Zugang da ist.
 3. Bulletin ansehen: Steht dort der 9. Januar und das Biltmore? Der Film zitiert das.
 4. Nie Tatort- oder Obduktionsbilder, keine Beschreibung der Verletzungen, auch nicht in Shorts, Titel oder Thumbnail.
+
+
+## Nachprüfung 29.12.2026 (nur über Websuche, Originalseiten im Netz gesperrt)
+- Fingerabdruckkarte: kein Ergebnis eines Vergleichs gefunden (Stand AETV August 2026). „No match“ in Berichten meint die Abdrücke vom Paket 1947 und die FBI-Datenbank, nicht Margolis. Skript stimmt.
+- Kurz vor dem 15.1.2027 noch einmal suchen.

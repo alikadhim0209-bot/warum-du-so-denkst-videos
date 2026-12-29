@@ -175,3 +175,10 @@ Alle Zitate sind frei ins Deutsche übersetzt. Der englische Wortlaut steht im B
 - „Flight 19: 27 Männer verschwinden an EINEM Abend“ (Bild: Avenger-Staffel, Schrift „Beide Kompasse tot?“)
 - „5 Flugzeuge verschwinden. Dann auch das Suchflugzeug“ (Bild: Mariner, Schrift „FLIGHT 19“)
 - „Flight 19: Warum flogen sie nicht nach WESTEN?“ (Bild: Originalkarte mit Kreis)
+
+
+## Nachprüfung 29.12.2026 (nur über Websuche, Originalseiten im Netz gesperrt)
+- Bestätigt: 2.500 Flugstunden, Peilung nicht an die Staffel gesendet, Challenger-Fund vor Cape Canaveral mit Kacheln, Tauchgänge ab März 2022.
+- 19:04 steht im Blog des Nationalarchivs, andere Quellen nennen andere Zeiten.
+- „Ganz bestimmt nicht“ nicht gefunden: Zitat gestrichen, nur noch sinngemäß. Fehlende Uhren: jetzt „offenbar“.
+- Offen: 13:15 (Bitte um Ablösung), USS Hancock.
