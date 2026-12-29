@@ -1,0 +1,991 @@
+{
+ "vorlaeufig": true,
+ "dauer": 76.986,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "„Weg da!“ Nils reißt Omas Koffer von der Bahnsteigkante.",
+   "start": 0.12,
+   "ende": 3.598,
+   "woerter": [
+    {
+     "w": "„Weg",
+     "start": 0.12,
+     "ende": 0.376
+    },
+    {
+     "w": "da!“",
+     "start": 0.406,
+     "ende": 0.62
+    },
+    {
+     "w": "Nils",
+     "start": 0.87,
+     "ende": 1.168
+    },
+    {
+     "w": "reißt",
+     "start": 1.198,
+     "ende": 1.538
+    },
+    {
+     "w": "Omas",
+     "start": 1.568,
+     "ende": 1.866
+    },
+    {
+     "w": "Koffer",
+     "start": 1.896,
+     "ende": 2.278
+    },
+    {
+     "w": "von",
+     "start": 2.308,
+     "ende": 2.564
+    },
+    {
+     "w": "der",
+     "start": 2.594,
+     "ende": 2.85
+    },
+    {
+     "w": "Bahnsteigkante.",
+     "start": 2.88,
+     "ende": 3.598
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Wusch!",
+   "start": 3.848,
+   "ende": 4.188,
+   "woerter": [
+    {
+     "w": "Wusch!",
+     "start": 3.848,
+     "ende": 4.188
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Ein Zug donnert vorbei.",
+   "start": 4.438,
+   "ende": 5.846,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 4.438,
+     "ende": 4.694
+    },
+    {
+     "w": "Zug",
+     "start": 4.724,
+     "ende": 4.98
+    },
+    {
+     "w": "donnert",
+     "start": 5.01,
+     "ende": 5.434
+    },
+    {
+     "w": "vorbei.",
+     "start": 5.464,
+     "ende": 5.846
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Nur Nils versteht die Durchsage.",
+   "start": 6.696,
+   "ende": 8.6,
+   "woerter": [
+    {
+     "w": "Nur",
+     "start": 6.696,
+     "ende": 6.952
+    },
+    {
+     "w": "Nils",
+     "start": 6.982,
+     "ende": 7.28
+    },
+    {
+     "w": "versteht",
+     "start": 7.31,
+     "ende": 7.776
+    },
+    {
+     "w": "die",
+     "start": 7.806,
+     "ende": 8.062
+    },
+    {
+     "w": "Durchsage.",
+     "start": 8.092,
+     "ende": 8.6
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Alle anderen hören Krächzen!",
+   "start": 8.85,
+   "ende": 10.468,
+   "woerter": [
+    {
+     "w": "Alle",
+     "start": 8.85,
+     "ende": 9.148
+    },
+    {
+     "w": "anderen",
+     "start": 9.178,
+     "ende": 9.602
+    },
+    {
+     "w": "hören",
+     "start": 9.632,
+     "ende": 9.972
+    },
+    {
+     "w": "Krächzen!",
+     "start": 10.002,
+     "ende": 10.468
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "„Zug nach Ulm kommt später“, sagt Nils.",
+   "start": 12.318,
+   "ende": 14.626,
+   "woerter": [
+    {
+     "w": "„Zug",
+     "start": 12.318,
+     "ende": 12.574
+    },
+    {
+     "w": "nach",
+     "start": 12.604,
+     "ende": 12.902
+    },
+    {
+     "w": "Ulm",
+     "start": 12.932,
+     "ende": 13.188
+    },
+    {
+     "w": "kommt",
+     "start": 13.218,
+     "ende": 13.558
+    },
+    {
+     "w": "später“,",
+     "start": 13.588,
+     "ende": 13.97
+    },
+    {
+     "w": "sagt",
+     "start": 14.0,
+     "ende": 14.298
+    },
+    {
+     "w": "Nils.",
+     "start": 14.328,
+     "ende": 14.626
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Und wirklich kein Zug!",
+   "start": 14.876,
+   "ende": 16.242,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 14.876,
+     "ende": 15.132
+    },
+    {
+     "w": "wirklich",
+     "start": 15.162,
+     "ende": 15.628
+    },
+    {
+     "w": "kein",
+     "start": 15.658,
+     "ende": 15.956
+    },
+    {
+     "w": "Zug!",
+     "start": 15.986,
+     "ende": 16.242
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "„Habt ihr Watte in den Ohren?“ Bald folgen ihm alle.",
+   "start": 17.992,
+   "ende": 22.42,
+   "woerter": [
+    {
+     "w": "„Habt",
+     "start": 17.992,
+     "ende": 18.29
+    },
+    {
+     "w": "ihr",
+     "start": 18.32,
+     "ende": 18.576
+    },
+    {
+     "w": "Watte",
+     "start": 18.606,
+     "ende": 18.946
+    },
+    {
+     "w": "in",
+     "start": 18.976,
+     "ende": 19.19
+    },
+    {
+     "w": "den",
+     "start": 19.22,
+     "ende": 19.476
+    },
+    {
+     "w": "Ohren?“",
+     "start": 19.506,
+     "ende": 19.846
+    },
+    {
+     "w": "Bald",
+     "start": 21.096,
+     "ende": 21.394
+    },
+    {
+     "w": "folgen",
+     "start": 21.424,
+     "ende": 21.806
+    },
+    {
+     "w": "ihm",
+     "start": 21.836,
+     "ende": 22.092
+    },
+    {
+     "w": "alle.",
+     "start": 22.122,
+     "ende": 22.42
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Es knackt wieder.",
+   "start": 23.87,
+   "ende": 24.908,
+   "woerter": [
+    {
+     "w": "Es",
+     "start": 23.87,
+     "ende": 24.084
+    },
+    {
+     "w": "knackt",
+     "start": 24.114,
+     "ende": 24.496
+    },
+    {
+     "w": "wieder.",
+     "start": 24.526,
+     "ende": 24.908
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Hör genau hin!",
+   "start": 25.158,
+   "ende": 26.07,
+   "woerter": [
+    {
+     "w": "Hör",
+     "start": 25.158,
+     "ende": 25.414
+    },
+    {
+     "w": "genau",
+     "start": 25.444,
+     "ende": 25.784
+    },
+    {
+     "w": "hin!",
+     "start": 25.814,
+     "ende": 26.07
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Nils ruft:",
+   "start": 28.92,
+   "ende": 29.546,
+   "woerter": [
+    {
+     "w": "Nils",
+     "start": 28.92,
+     "ende": 29.218
+    },
+    {
+     "w": "ruft:",
+     "start": 29.248,
+     "ende": 29.546
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "„Ulm!",
+   "start": 29.796,
+   "ende": 30.052,
+   "woerter": [
+    {
+     "w": "„Ulm!",
+     "start": 29.796,
+     "ende": 30.052
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Gleis drei!“ Noch mal!",
+   "start": 30.302,
+   "ende": 31.804,
+   "woerter": [
+    {
+     "w": "Gleis",
+     "start": 30.302,
+     "ende": 30.642
+    },
+    {
+     "w": "drei!“",
+     "start": 30.672,
+     "ende": 30.97
+    },
+    {
+     "w": "Noch",
+     "start": 31.22,
+     "ende": 31.518
+    },
+    {
+     "w": "mal!",
+     "start": 31.548,
+     "ende": 31.804
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Plötzlich hören alle drei!",
+   "start": 34.654,
+   "ende": 36.188,
+   "woerter": [
+    {
+     "w": "Plötzlich",
+     "start": 34.654,
+     "ende": 35.162
+    },
+    {
+     "w": "hören",
+     "start": 35.192,
+     "ende": 35.532
+    },
+    {
+     "w": "alle",
+     "start": 35.562,
+     "ende": 35.86
+    },
+    {
+     "w": "drei!",
+     "start": 35.89,
+     "ende": 36.188
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Du auch?",
+   "start": 36.438,
+   "ende": 36.98,
+   "woerter": [
+    {
+     "w": "Du",
+     "start": 36.438,
+     "ende": 36.652
+    },
+    {
+     "w": "auch?",
+     "start": 36.682,
+     "ende": 36.98
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Also los!",
+   "start": 37.83,
+   "ende": 38.414,
+   "woerter": [
+    {
+     "w": "Also",
+     "start": 37.83,
+     "ende": 38.128
+    },
+    {
+     "w": "los!",
+     "start": 38.158,
+     "ende": 38.414
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Treppe hoch, Treppe runter!",
+   "start": 38.664,
+   "ende": 40.198,
+   "woerter": [
+    {
+     "w": "Treppe",
+     "start": 38.664,
+     "ende": 39.046
+    },
+    {
+     "w": "hoch,",
+     "start": 39.076,
+     "ende": 39.374
+    },
+    {
+     "w": "Treppe",
+     "start": 39.404,
+     "ende": 39.786
+    },
+    {
+     "w": "runter!",
+     "start": 39.816,
+     "ende": 40.198
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Auf Gleis drei?",
+   "start": 42.848,
+   "ende": 43.802,
+   "woerter": [
+    {
+     "w": "Auf",
+     "start": 42.848,
+     "ende": 43.104
+    },
+    {
+     "w": "Gleis",
+     "start": 43.134,
+     "ende": 43.474
+    },
+    {
+     "w": "drei?",
+     "start": 43.504,
+     "ende": 43.802
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Nichts!",
+   "start": 44.052,
+   "ende": 44.434,
+   "woerter": [
+    {
+     "w": "Nichts!",
+     "start": 44.052,
+     "ende": 44.434
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Der Zug fährt da ab, wo sie eben standen!",
+   "start": 45.884,
+   "ende": 48.596,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 45.884,
+     "ende": 46.14
+    },
+    {
+     "w": "Zug",
+     "start": 46.17,
+     "ende": 46.426
+    },
+    {
+     "w": "fährt",
+     "start": 46.456,
+     "ende": 46.796
+    },
+    {
+     "w": "da",
+     "start": 46.826,
+     "ende": 47.04
+    },
+    {
+     "w": "ab,",
+     "start": 47.07,
+     "ende": 47.284
+    },
+    {
+     "w": "wo",
+     "start": 47.314,
+     "ende": 47.528
+    },
+    {
+     "w": "sie",
+     "start": 47.558,
+     "ende": 47.814
+    },
+    {
+     "w": "eben",
+     "start": 47.844,
+     "ende": 48.142
+    },
+    {
+     "w": "standen!",
+     "start": 48.172,
+     "ende": 48.596
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Lügt Nils?",
+   "start": 50.246,
+   "ende": 50.872,
+   "woerter": [
+    {
+     "w": "Lügt",
+     "start": 50.246,
+     "ende": 50.544
+    },
+    {
+     "w": "Nils?",
+     "start": 50.574,
+     "ende": 50.872
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "Nein!",
+   "start": 51.122,
+   "ende": 51.42,
+   "woerter": [
+    {
+     "w": "Nein!",
+     "start": 51.122,
+     "ende": 51.42
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "Er hat wirklich drei gehört!",
+   "start": 51.67,
+   "ende": 53.406,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 51.67,
+     "ende": 51.884
+    },
+    {
+     "w": "hat",
+     "start": 51.914,
+     "ende": 52.17
+    },
+    {
+     "w": "wirklich",
+     "start": 52.2,
+     "ende": 52.666
+    },
+    {
+     "w": "drei",
+     "start": 52.696,
+     "ende": 52.994
+    },
+    {
+     "w": "gehört!",
+     "start": 53.024,
+     "ende": 53.406
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "text": "Nils schaut hoch, wie immer.",
+   "start": 53.656,
+   "ende": 55.35,
+   "woerter": [
+    {
+     "w": "Nils",
+     "start": 53.656,
+     "ende": 53.954
+    },
+    {
+     "w": "schaut",
+     "start": 53.984,
+     "ende": 54.366
+    },
+    {
+     "w": "hoch,",
+     "start": 54.396,
+     "ende": 54.694
+    },
+    {
+     "w": "wie",
+     "start": 54.724,
+     "ende": 54.98
+    },
+    {
+     "w": "immer.",
+     "start": 55.01,
+     "ende": 55.35
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "text": "Zu einer Tafel!",
+   "start": 55.6,
+   "ende": 56.554,
+   "woerter": [
+    {
+     "w": "Zu",
+     "start": 55.6,
+     "ende": 55.814
+    },
+    {
+     "w": "einer",
+     "start": 55.844,
+     "ende": 56.184
+    },
+    {
+     "w": "Tafel!",
+     "start": 56.214,
+     "ende": 56.554
+    }
+   ]
+  },
+  {
+   "nr": 25,
+   "text": "Die liest er immer vorher.",
+   "start": 56.804,
+   "ende": 58.456,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 56.804,
+     "ende": 57.06
+    },
+    {
+     "w": "liest",
+     "start": 57.09,
+     "ende": 57.43
+    },
+    {
+     "w": "er",
+     "start": 57.46,
+     "ende": 57.674
+    },
+    {
+     "w": "immer",
+     "start": 57.704,
+     "ende": 58.044
+    },
+    {
+     "w": "vorher.",
+     "start": 58.074,
+     "ende": 58.456
+    }
+   ]
+  },
+  {
+   "nr": 26,
+   "text": "Und merkt es nicht!",
+   "start": 58.706,
+   "ende": 59.946,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 58.706,
+     "ende": 58.962
+    },
+    {
+     "w": "merkt",
+     "start": 58.992,
+     "ende": 59.332
+    },
+    {
+     "w": "es",
+     "start": 59.362,
+     "ende": 59.576
+    },
+    {
+     "w": "nicht!",
+     "start": 59.606,
+     "ende": 59.946
+    }
+   ]
+  },
+  {
+   "nr": 27,
+   "text": "Nur stand da das falsche Gleis!",
+   "start": 60.196,
+   "ende": 62.176,
+   "woerter": [
+    {
+     "w": "Nur",
+     "start": 60.196,
+     "ende": 60.452
+    },
+    {
+     "w": "stand",
+     "start": 60.482,
+     "ende": 60.822
+    },
+    {
+     "w": "da",
+     "start": 60.852,
+     "ende": 61.066
+    },
+    {
+     "w": "das",
+     "start": 61.096,
+     "ende": 61.352
+    },
+    {
+     "w": "falsche",
+     "start": 61.382,
+     "ende": 61.806
+    },
+    {
+     "w": "Gleis!",
+     "start": 61.836,
+     "ende": 62.176
+    }
+   ]
+  },
+  {
+   "nr": 28,
+   "text": "Klack!",
+   "start": 62.426,
+   "ende": 62.766,
+   "woerter": [
+    {
+     "w": "Klack!",
+     "start": 62.426,
+     "ende": 62.766
+    }
+   ]
+  },
+  {
+   "nr": 29,
+   "text": "Jetzt erst springt sie um:",
+   "start": 63.016,
+   "ende": 64.668,
+   "woerter": [
+    {
+     "w": "Jetzt",
+     "start": 63.016,
+     "ende": 63.356
+    },
+    {
+     "w": "erst",
+     "start": 63.386,
+     "ende": 63.684
+    },
+    {
+     "w": "springt",
+     "start": 63.714,
+     "ende": 64.138
+    },
+    {
+     "w": "sie",
+     "start": 64.168,
+     "ende": 64.424
+    },
+    {
+     "w": "um:",
+     "start": 64.454,
+     "ende": 64.668
+    }
+   ]
+  },
+  {
+   "nr": 30,
+   "text": "zwei!",
+   "start": 64.918,
+   "ende": 65.216,
+   "woerter": [
+    {
+     "w": "zwei!",
+     "start": 64.918,
+     "ende": 65.216
+    }
+   ]
+  },
+  {
+   "nr": 31,
+   "text": "Und nun hör noch mal!",
+   "start": 65.466,
+   "ende": 66.908,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 65.466,
+     "ende": 65.722
+    },
+    {
+     "w": "nun",
+     "start": 65.752,
+     "ende": 66.008
+    },
+    {
+     "w": "hör",
+     "start": 66.038,
+     "ende": 66.294
+    },
+    {
+     "w": "noch",
+     "start": 66.324,
+     "ende": 66.622
+    },
+    {
+     "w": "mal!",
+     "start": 66.652,
+     "ende": 66.908
+    }
+   ]
+  },
+  {
+   "nr": 32,
+   "text": "Das war alle drei Male dieselbe Aufnahme!",
+   "start": 69.758,
+   "ende": 72.276,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 69.758,
+     "ende": 70.014
+    },
+    {
+     "w": "war",
+     "start": 70.044,
+     "ende": 70.3
+    },
+    {
+     "w": "alle",
+     "start": 70.33,
+     "ende": 70.628
+    },
+    {
+     "w": "drei",
+     "start": 70.658,
+     "ende": 70.956
+    },
+    {
+     "w": "Male",
+     "start": 70.986,
+     "ende": 71.284
+    },
+    {
+     "w": "dieselbe",
+     "start": 71.314,
+     "ende": 71.78
+    },
+    {
+     "w": "Aufnahme!",
+     "start": 71.81,
+     "ende": 72.276
+    }
+   ]
+  },
+  {
+   "nr": 33,
+   "text": "Dein Kopf hat mitgelesen.",
+   "start": 72.526,
+   "ende": 74.018,
+   "woerter": [
+    {
+     "w": "Dein",
+     "start": 72.526,
+     "ende": 72.824
+    },
+    {
+     "w": "Kopf",
+     "start": 72.854,
+     "ende": 73.152
+    },
+    {
+     "w": "hat",
+     "start": 73.182,
+     "ende": 73.438
+    },
+    {
+     "w": "mitgelesen.",
+     "start": 73.468,
+     "ende": 74.018
+    }
+   ]
+  },
+  {
+   "nr": 34,
+   "text": "„Und was heißt das jetzt?“",
+   "start": 74.868,
+   "ende": 76.436,
+   "woerter": [
+    {
+     "w": "„Und",
+     "start": 74.868,
+     "ende": 75.124
+    },
+    {
+     "w": "was",
+     "start": 75.154,
+     "ende": 75.41
+    },
+    {
+     "w": "heißt",
+     "start": 75.44,
+     "ende": 75.78
+    },
+    {
+     "w": "das",
+     "start": 75.81,
+     "ende": 76.066
+    },
+    {
+     "w": "jetzt?“",
+     "start": 76.096,
+     "ende": 76.436
+    }
+   ]
+  }
+ ]
+}

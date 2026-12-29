@@ -1,0 +1,929 @@
+{
+ "vorlaeufig": true,
+ "dauer": 78.116,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Sechzehn Uhr fünf!",
+   "start": 0.12,
+   "ende": 1.2,
+   "woerter": [
+    {
+     "w": "Sechzehn",
+     "start": 0.12,
+     "ende": 0.586
+    },
+    {
+     "w": "Uhr",
+     "start": 0.616,
+     "ende": 0.872
+    },
+    {
+     "w": "fünf!",
+     "start": 0.902,
+     "ende": 1.2
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Ein Knopfdruck, und sechs Jugendliche rennen schreiend weg!",
+   "start": 1.45,
+   "ende": 4.8,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 1.45,
+     "ende": 1.706
+    },
+    {
+     "w": "Knopfdruck,",
+     "start": 1.736,
+     "ende": 2.286
+    },
+    {
+     "w": "und",
+     "start": 2.316,
+     "ende": 2.572
+    },
+    {
+     "w": "sechs",
+     "start": 2.602,
+     "ende": 2.942
+    },
+    {
+     "w": "Jugendliche",
+     "start": 2.972,
+     "ende": 3.564
+    },
+    {
+     "w": "rennen",
+     "start": 3.594,
+     "ende": 3.976
+    },
+    {
+     "w": "schreiend",
+     "start": 4.006,
+     "ende": 4.514
+    },
+    {
+     "w": "weg!",
+     "start": 4.544,
+     "ende": 4.8
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "„Weg von meinem Laden!“ Nur Oma Else bleibt stehen.",
+   "start": 5.35,
+   "ende": 9.118,
+   "woerter": [
+    {
+     "w": "„Weg",
+     "start": 5.35,
+     "ende": 5.606
+    },
+    {
+     "w": "von",
+     "start": 5.636,
+     "ende": 5.892
+    },
+    {
+     "w": "meinem",
+     "start": 5.922,
+     "ende": 6.304
+    },
+    {
+     "w": "Laden!“",
+     "start": 6.334,
+     "ende": 6.674
+    },
+    {
+     "w": "Nur",
+     "start": 7.424,
+     "ende": 7.68
+    },
+    {
+     "w": "Oma",
+     "start": 7.71,
+     "ende": 7.966
+    },
+    {
+     "w": "Else",
+     "start": 7.996,
+     "ende": 8.294
+    },
+    {
+     "w": "bleibt",
+     "start": 8.324,
+     "ende": 8.706
+    },
+    {
+     "w": "stehen.",
+     "start": 8.736,
+     "ende": 9.118
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Warum merkt sie nichts?",
+   "start": 10.168,
+   "ende": 11.576,
+   "woerter": [
+    {
+     "w": "Warum",
+     "start": 10.168,
+     "ende": 10.508
+    },
+    {
+     "w": "merkt",
+     "start": 10.538,
+     "ende": 10.878
+    },
+    {
+     "w": "sie",
+     "start": 10.908,
+     "ende": 11.164
+    },
+    {
+     "w": "nichts?",
+     "start": 11.194,
+     "ende": 11.576
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Abends schleicht Mia zurück und hält ihr Handy an den Kasten.",
+   "start": 14.026,
+   "ende": 17.856,
+   "woerter": [
+    {
+     "w": "Abends",
+     "start": 14.026,
+     "ende": 14.408
+    },
+    {
+     "w": "schleicht",
+     "start": 14.438,
+     "ende": 14.946
+    },
+    {
+     "w": "Mia",
+     "start": 14.976,
+     "ende": 15.232
+    },
+    {
+     "w": "zurück",
+     "start": 15.262,
+     "ende": 15.644
+    },
+    {
+     "w": "und",
+     "start": 15.674,
+     "ende": 15.93
+    },
+    {
+     "w": "hält",
+     "start": 15.96,
+     "ende": 16.258
+    },
+    {
+     "w": "ihr",
+     "start": 16.288,
+     "ende": 16.544
+    },
+    {
+     "w": "Handy",
+     "start": 16.574,
+     "ende": 16.914
+    },
+    {
+     "w": "an",
+     "start": 16.944,
+     "ende": 17.158
+    },
+    {
+     "w": "den",
+     "start": 17.188,
+     "ende": 17.444
+    },
+    {
+     "w": "Kasten.",
+     "start": 17.474,
+     "ende": 17.856
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Am nächsten Morgen:",
+   "start": 19.506,
+   "ende": 20.628,
+   "woerter": [
+    {
+     "w": "Am",
+     "start": 19.506,
+     "ende": 19.72
+    },
+    {
+     "w": "nächsten",
+     "start": 19.75,
+     "ende": 20.216
+    },
+    {
+     "w": "Morgen:",
+     "start": 20.246,
+     "ende": 20.628
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Mathe.",
+   "start": 20.878,
+   "ende": 21.218,
+   "woerter": [
+    {
+     "w": "Mathe.",
+     "start": 20.878,
+     "ende": 21.218
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Handys verboten!",
+   "start": 21.468,
+   "ende": 22.346,
+   "woerter": [
+    {
+     "w": "Handys",
+     "start": 21.468,
+     "ende": 21.85
+    },
+    {
+     "w": "verboten!",
+     "start": 21.88,
+     "ende": 22.346
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Zack!",
+   "start": 22.996,
+   "ende": 23.294,
+   "woerter": [
+    {
+     "w": "Zack!",
+     "start": 22.996,
+     "ende": 23.294
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Die ganze Klasse zuckt.",
+   "start": 23.544,
+   "ende": 24.952,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 23.544,
+     "ende": 23.8
+    },
+    {
+     "w": "ganze",
+     "start": 23.83,
+     "ende": 24.17
+    },
+    {
+     "w": "Klasse",
+     "start": 24.2,
+     "ende": 24.582
+    },
+    {
+     "w": "zuckt.",
+     "start": 24.612,
+     "ende": 24.952
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Nur der Lehrer schreibt weiter.",
+   "start": 26.102,
+   "ende": 27.964,
+   "woerter": [
+    {
+     "w": "Nur",
+     "start": 26.102,
+     "ende": 26.358
+    },
+    {
+     "w": "der",
+     "start": 26.388,
+     "ende": 26.644
+    },
+    {
+     "w": "Lehrer",
+     "start": 26.674,
+     "ende": 27.056
+    },
+    {
+     "w": "schreibt",
+     "start": 27.086,
+     "ende": 27.552
+    },
+    {
+     "w": "weiter.",
+     "start": 27.582,
+     "ende": 27.964
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "„Alle Handys in den Eimer!“ Zack!",
+   "start": 29.614,
+   "ende": 33.172,
+   "woerter": [
+    {
+     "w": "„Alle",
+     "start": 29.614,
+     "ende": 29.912
+    },
+    {
+     "w": "Handys",
+     "start": 29.942,
+     "ende": 30.324
+    },
+    {
+     "w": "in",
+     "start": 30.354,
+     "ende": 30.568
+    },
+    {
+     "w": "den",
+     "start": 30.598,
+     "ende": 30.854
+    },
+    {
+     "w": "Eimer!“",
+     "start": 30.884,
+     "ende": 31.224
+    },
+    {
+     "w": "Zack!",
+     "start": 32.874,
+     "ende": 33.172
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Schon wieder!",
+   "start": 33.422,
+   "ende": 34.174,
+   "woerter": [
+    {
+     "w": "Schon",
+     "start": 33.422,
+     "ende": 33.762
+    },
+    {
+     "w": "wieder!",
+     "start": 33.792,
+     "ende": 34.174
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Er sucht überall.",
+   "start": 35.624,
+   "ende": 36.662,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 35.624,
+     "ende": 35.838
+    },
+    {
+     "w": "sucht",
+     "start": 35.868,
+     "ende": 36.208
+    },
+    {
+     "w": "überall.",
+     "start": 36.238,
+     "ende": 36.662
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Nichts!",
+   "start": 36.912,
+   "ende": 37.294,
+   "woerter": [
+    {
+     "w": "Nichts!",
+     "start": 36.912,
+     "ende": 37.294
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "So einen Kasten gab es wirklich, an Läden in Großbritannien.",
+   "start": 39.144,
+   "ende": 42.772,
+   "woerter": [
+    {
+     "w": "So",
+     "start": 39.144,
+     "ende": 39.358
+    },
+    {
+     "w": "einen",
+     "start": 39.388,
+     "ende": 39.728
+    },
+    {
+     "w": "Kasten",
+     "start": 39.758,
+     "ende": 40.14
+    },
+    {
+     "w": "gab",
+     "start": 40.17,
+     "ende": 40.426
+    },
+    {
+     "w": "es",
+     "start": 40.456,
+     "ende": 40.67
+    },
+    {
+     "w": "wirklich,",
+     "start": 40.7,
+     "ende": 41.166
+    },
+    {
+     "w": "an",
+     "start": 41.196,
+     "ende": 41.41
+    },
+    {
+     "w": "Läden",
+     "start": 41.44,
+     "ende": 41.78
+    },
+    {
+     "w": "in",
+     "start": 41.81,
+     "ende": 42.024
+    },
+    {
+     "w": "Großbritannien.",
+     "start": 42.054,
+     "ende": 42.772
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Und jetzt kommt die Rache!",
+   "start": 43.322,
+   "ende": 44.974,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 43.322,
+     "ende": 43.578
+    },
+    {
+     "w": "jetzt",
+     "start": 43.608,
+     "ende": 43.948
+    },
+    {
+     "w": "kommt",
+     "start": 43.978,
+     "ende": 44.318
+    },
+    {
+     "w": "die",
+     "start": 44.348,
+     "ende": 44.604
+    },
+    {
+     "w": "Rache!",
+     "start": 44.634,
+     "ende": 44.974
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Sechzehn Uhr fünf.",
+   "start": 45.824,
+   "ende": 46.904,
+   "woerter": [
+    {
+     "w": "Sechzehn",
+     "start": 45.824,
+     "ende": 46.29
+    },
+    {
+     "w": "Uhr",
+     "start": 46.32,
+     "ende": 46.576
+    },
+    {
+     "w": "fünf.",
+     "start": 46.606,
+     "ende": 46.904
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Alle wieder da.",
+   "start": 47.154,
+   "ende": 48.108,
+   "woerter": [
+    {
+     "w": "Alle",
+     "start": 47.154,
+     "ende": 47.452
+    },
+    {
+     "w": "wieder",
+     "start": 47.482,
+     "ende": 47.864
+    },
+    {
+     "w": "da.",
+     "start": 47.894,
+     "ende": 48.108
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Mit Ohrenschützern!",
+   "start": 48.358,
+   "ende": 49.362,
+   "woerter": [
+    {
+     "w": "Mit",
+     "start": 48.358,
+     "ende": 48.614
+    },
+    {
+     "w": "Ohrenschützern!",
+     "start": 48.644,
+     "ende": 49.362
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Herr Bock drückt.",
+   "start": 50.612,
+   "ende": 51.65,
+   "woerter": [
+    {
+     "w": "Herr",
+     "start": 50.612,
+     "ende": 50.91
+    },
+    {
+     "w": "Bock",
+     "start": 50.94,
+     "ende": 51.238
+    },
+    {
+     "w": "drückt.",
+     "start": 51.268,
+     "ende": 51.65
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "Und drückt.",
+   "start": 51.9,
+   "ende": 52.568,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 51.9,
+     "ende": 52.156
+    },
+    {
+     "w": "drückt.",
+     "start": 52.186,
+     "ende": 52.568
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "Keiner rennt!",
+   "start": 52.818,
+   "ende": 53.57,
+   "woerter": [
+    {
+     "w": "Keiner",
+     "start": 52.818,
+     "ende": 53.2
+    },
+    {
+     "w": "rennt!",
+     "start": 53.23,
+     "ende": 53.57
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "text": "„Kaputt?“ Er lauscht.",
+   "start": 55.42,
+   "ende": 56.72,
+   "woerter": [
+    {
+     "w": "„Kaputt?“",
+     "start": 55.42,
+     "ende": 55.802
+    },
+    {
+     "w": "Er",
+     "start": 56.052,
+     "ende": 56.266
+    },
+    {
+     "w": "lauscht.",
+     "start": 56.296,
+     "ende": 56.72
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "text": "Der Lehrer auch.",
+   "start": 57.57,
+   "ende": 58.566,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 57.57,
+     "ende": 57.826
+    },
+    {
+     "w": "Lehrer",
+     "start": 57.856,
+     "ende": 58.238
+    },
+    {
+     "w": "auch.",
+     "start": 58.268,
+     "ende": 58.566
+    }
+   ]
+  },
+  {
+   "nr": 25,
+   "text": "Nichts!",
+   "start": 58.816,
+   "ende": 59.198,
+   "woerter": [
+    {
+     "w": "Nichts!",
+     "start": 58.816,
+     "ende": 59.198
+    }
+   ]
+  },
+  {
+   "nr": 26,
+   "text": "Dabei pfeift der Kasten wie verrückt!",
+   "start": 61.048,
+   "ende": 63.28,
+   "woerter": [
+    {
+     "w": "Dabei",
+     "start": 61.048,
+     "ende": 61.388
+    },
+    {
+     "w": "pfeift",
+     "start": 61.418,
+     "ende": 61.8
+    },
+    {
+     "w": "der",
+     "start": 61.83,
+     "ende": 62.086
+    },
+    {
+     "w": "Kasten",
+     "start": 62.116,
+     "ende": 62.498
+    },
+    {
+     "w": "wie",
+     "start": 62.528,
+     "ende": 62.784
+    },
+    {
+     "w": "verrückt!",
+     "start": 62.814,
+     "ende": 63.28
+    }
+   ]
+  },
+  {
+   "nr": 27,
+   "text": "So hoch, dass viele Erwachsene nichts davon hören!",
+   "start": 64.43,
+   "ende": 67.402,
+   "woerter": [
+    {
+     "w": "So",
+     "start": 64.43,
+     "ende": 64.644
+    },
+    {
+     "w": "hoch,",
+     "start": 64.674,
+     "ende": 64.972
+    },
+    {
+     "w": "dass",
+     "start": 65.002,
+     "ende": 65.3
+    },
+    {
+     "w": "viele",
+     "start": 65.33,
+     "ende": 65.67
+    },
+    {
+     "w": "Erwachsene",
+     "start": 65.7,
+     "ende": 66.25
+    },
+    {
+     "w": "nichts",
+     "start": 66.28,
+     "ende": 66.662
+    },
+    {
+     "w": "davon",
+     "start": 66.692,
+     "ende": 67.032
+    },
+    {
+     "w": "hören!",
+     "start": 67.062,
+     "ende": 67.402
+    }
+   ]
+  },
+  {
+   "nr": 28,
+   "text": "Echte Schüler nutzten so einen Ton als heimlichen Klingelton!",
+   "start": 67.952,
+   "ende": 71.546,
+   "woerter": [
+    {
+     "w": "Echte",
+     "start": 67.952,
+     "ende": 68.292
+    },
+    {
+     "w": "Schüler",
+     "start": 68.322,
+     "ende": 68.746
+    },
+    {
+     "w": "nutzten",
+     "start": 68.776,
+     "ende": 69.2
+    },
+    {
+     "w": "so",
+     "start": 69.23,
+     "ende": 69.444
+    },
+    {
+     "w": "einen",
+     "start": 69.474,
+     "ende": 69.814
+    },
+    {
+     "w": "Ton",
+     "start": 69.844,
+     "ende": 70.1
+    },
+    {
+     "w": "als",
+     "start": 70.13,
+     "ende": 70.386
+    },
+    {
+     "w": "heimlichen",
+     "start": 70.416,
+     "ende": 70.966
+    },
+    {
+     "w": "Klingelton!",
+     "start": 70.996,
+     "ende": 71.546
+    }
+   ]
+  },
+  {
+   "nr": 29,
+   "text": "Und wer verkaufte bald selbst so einen?",
+   "start": 72.496,
+   "ende": 74.93,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 72.496,
+     "ende": 72.752
+    },
+    {
+     "w": "wer",
+     "start": 72.782,
+     "ende": 73.038
+    },
+    {
+     "w": "verkaufte",
+     "start": 73.068,
+     "ende": 73.576
+    },
+    {
+     "w": "bald",
+     "start": 73.606,
+     "ende": 73.904
+    },
+    {
+     "w": "selbst",
+     "start": 73.934,
+     "ende": 74.316
+    },
+    {
+     "w": "so",
+     "start": 74.346,
+     "ende": 74.56
+    },
+    {
+     "w": "einen?",
+     "start": 74.59,
+     "ende": 74.93
+    }
+   ]
+  },
+  {
+   "nr": 30,
+   "text": "Die Firma hinter dem Kasten!",
+   "start": 75.48,
+   "ende": 77.216,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 75.48,
+     "ende": 75.736
+    },
+    {
+     "w": "Firma",
+     "start": 75.766,
+     "ende": 76.106
+    },
+    {
+     "w": "hinter",
+     "start": 76.136,
+     "ende": 76.518
+    },
+    {
+     "w": "dem",
+     "start": 76.548,
+     "ende": 76.804
+    },
+    {
+     "w": "Kasten!",
+     "start": 76.834,
+     "ende": 77.216
+    }
+   ]
+  }
+ ]
+}

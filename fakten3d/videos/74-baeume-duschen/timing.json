@@ -1,0 +1,853 @@
+{
+ "vorlaeufig": true,
+ "dauer": 74.028,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Drei Uhr nachts, minus drei Grad, und die Bäuerin duscht ihre Apfelbäume!",
+   "start": 0.12,
+   "ende": 4.488,
+   "woerter": [
+    {
+     "w": "Drei",
+     "start": 0.12,
+     "ende": 0.418
+    },
+    {
+     "w": "Uhr",
+     "start": 0.448,
+     "ende": 0.704
+    },
+    {
+     "w": "nachts,",
+     "start": 0.734,
+     "ende": 1.116
+    },
+    {
+     "w": "minus",
+     "start": 1.146,
+     "ende": 1.486
+    },
+    {
+     "w": "drei",
+     "start": 1.516,
+     "ende": 1.814
+    },
+    {
+     "w": "Grad,",
+     "start": 1.844,
+     "ende": 2.142
+    },
+    {
+     "w": "und",
+     "start": 2.172,
+     "ende": 2.428
+    },
+    {
+     "w": "die",
+     "start": 2.458,
+     "ende": 2.714
+    },
+    {
+     "w": "Bäuerin",
+     "start": 2.744,
+     "ende": 3.168
+    },
+    {
+     "w": "duscht",
+     "start": 3.198,
+     "ende": 3.58
+    },
+    {
+     "w": "ihre",
+     "start": 3.61,
+     "ende": 3.908
+    },
+    {
+     "w": "Apfelbäume!",
+     "start": 3.938,
+     "ende": 4.488
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Mit Absicht!",
+   "start": 4.738,
+   "ende": 5.448,
+   "woerter": [
+    {
+     "w": "Mit",
+     "start": 4.738,
+     "ende": 4.994
+    },
+    {
+     "w": "Absicht!",
+     "start": 5.024,
+     "ende": 5.448
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Bald steckt jede Blüte im Eis.",
+   "start": 6.198,
+   "ende": 8.136,
+   "woerter": [
+    {
+     "w": "Bald",
+     "start": 6.198,
+     "ende": 6.496
+    },
+    {
+     "w": "steckt",
+     "start": 6.526,
+     "ende": 6.908
+    },
+    {
+     "w": "jede",
+     "start": 6.938,
+     "ende": 7.236
+    },
+    {
+     "w": "Blüte",
+     "start": 7.266,
+     "ende": 7.606
+    },
+    {
+     "w": "im",
+     "start": 7.636,
+     "ende": 7.85
+    },
+    {
+     "w": "Eis.",
+     "start": 7.88,
+     "ende": 8.136
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Nachbar Bernd ist entsetzt.",
+   "start": 9.086,
+   "ende": 10.662,
+   "woerter": [
+    {
+     "w": "Nachbar",
+     "start": 9.086,
+     "ende": 9.51
+    },
+    {
+     "w": "Bernd",
+     "start": 9.54,
+     "ende": 9.88
+    },
+    {
+     "w": "ist",
+     "start": 9.91,
+     "ende": 10.166
+    },
+    {
+     "w": "entsetzt.",
+     "start": 10.196,
+     "ende": 10.662
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "„Die armen Dinger!“ Sie strahlt und geht Kaffee kochen.",
+   "start": 10.912,
+   "ende": 14.748,
+   "woerter": [
+    {
+     "w": "„Die",
+     "start": 10.912,
+     "ende": 11.168
+    },
+    {
+     "w": "armen",
+     "start": 11.198,
+     "ende": 11.538
+    },
+    {
+     "w": "Dinger!“",
+     "start": 11.568,
+     "ende": 11.95
+    },
+    {
+     "w": "Sie",
+     "start": 12.6,
+     "ende": 12.856
+    },
+    {
+     "w": "strahlt",
+     "start": 12.886,
+     "ende": 13.31
+    },
+    {
+     "w": "und",
+     "start": 13.34,
+     "ende": 13.596
+    },
+    {
+     "w": "geht",
+     "start": 13.626,
+     "ende": 13.924
+    },
+    {
+     "w": "Kaffee",
+     "start": 13.954,
+     "ende": 14.336
+    },
+    {
+     "w": "kochen.",
+     "start": 14.366,
+     "ende": 14.748
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Bernd will wenigstens einen Baum retten!",
+   "start": 15.798,
+   "ende": 18.156,
+   "woerter": [
+    {
+     "w": "Bernd",
+     "start": 15.798,
+     "ende": 16.138
+    },
+    {
+     "w": "will",
+     "start": 16.168,
+     "ende": 16.466
+    },
+    {
+     "w": "wenigstens",
+     "start": 16.496,
+     "ende": 17.046
+    },
+    {
+     "w": "einen",
+     "start": 17.076,
+     "ende": 17.416
+    },
+    {
+     "w": "Baum",
+     "start": 17.446,
+     "ende": 17.744
+    },
+    {
+     "w": "retten!",
+     "start": 17.774,
+     "ende": 18.156
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Am Zaun ist ein Hahn.",
+   "start": 20.206,
+   "ende": 21.648,
+   "woerter": [
+    {
+     "w": "Am",
+     "start": 20.206,
+     "ende": 20.42
+    },
+    {
+     "w": "Zaun",
+     "start": 20.45,
+     "ende": 20.748
+    },
+    {
+     "w": "ist",
+     "start": 20.778,
+     "ende": 21.034
+    },
+    {
+     "w": "ein",
+     "start": 21.064,
+     "ende": 21.32
+    },
+    {
+     "w": "Hahn.",
+     "start": 21.35,
+     "ende": 21.648
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Den dreht er zu!",
+   "start": 21.898,
+   "ende": 23.012,
+   "woerter": [
+    {
+     "w": "Den",
+     "start": 21.898,
+     "ende": 22.154
+    },
+    {
+     "w": "dreht",
+     "start": 22.184,
+     "ende": 22.524
+    },
+    {
+     "w": "er",
+     "start": 22.554,
+     "ende": 22.768
+    },
+    {
+     "w": "zu!",
+     "start": 22.798,
+     "ende": 23.012
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Bernd, der Held!",
+   "start": 26.062,
+   "ende": 27.016,
+   "woerter": [
+    {
+     "w": "Bernd,",
+     "start": 26.062,
+     "ende": 26.402
+    },
+    {
+     "w": "der",
+     "start": 26.432,
+     "ende": 26.688
+    },
+    {
+     "w": "Held!",
+     "start": 26.718,
+     "ende": 27.016
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Aber im Eis ist es wärmer als draußen!",
+   "start": 28.666,
+   "ende": 31.176,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 28.666,
+     "ende": 28.964
+    },
+    {
+     "w": "im",
+     "start": 28.994,
+     "ende": 29.208
+    },
+    {
+     "w": "Eis",
+     "start": 29.238,
+     "ende": 29.494
+    },
+    {
+     "w": "ist",
+     "start": 29.524,
+     "ende": 29.78
+    },
+    {
+     "w": "es",
+     "start": 29.81,
+     "ende": 30.024
+    },
+    {
+     "w": "wärmer",
+     "start": 30.054,
+     "ende": 30.436
+    },
+    {
+     "w": "als",
+     "start": 30.466,
+     "ende": 30.722
+    },
+    {
+     "w": "draußen!",
+     "start": 30.752,
+     "ende": 31.176
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Nur in einem Baum wird es jetzt kälter.",
+   "start": 31.826,
+   "ende": 34.378,
+   "woerter": [
+    {
+     "w": "Nur",
+     "start": 31.826,
+     "ende": 32.082
+    },
+    {
+     "w": "in",
+     "start": 32.112,
+     "ende": 32.326
+    },
+    {
+     "w": "einem",
+     "start": 32.356,
+     "ende": 32.696
+    },
+    {
+     "w": "Baum",
+     "start": 32.726,
+     "ende": 33.024
+    },
+    {
+     "w": "wird",
+     "start": 33.054,
+     "ende": 33.352
+    },
+    {
+     "w": "es",
+     "start": 33.382,
+     "ende": 33.596
+    },
+    {
+     "w": "jetzt",
+     "start": 33.626,
+     "ende": 33.966
+    },
+    {
+     "w": "kälter.",
+     "start": 33.996,
+     "ende": 34.378
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Die Bäuerin rennt los!",
+   "start": 35.428,
+   "ende": 36.794,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 35.428,
+     "ende": 35.684
+    },
+    {
+     "w": "Bäuerin",
+     "start": 35.714,
+     "ende": 36.138
+    },
+    {
+     "w": "rennt",
+     "start": 36.168,
+     "ende": 36.508
+    },
+    {
+     "w": "los!",
+     "start": 36.538,
+     "ende": 36.794
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Aber der Griff ist weg!",
+   "start": 38.444,
+   "ende": 39.97,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 38.444,
+     "ende": 38.742
+    },
+    {
+     "w": "der",
+     "start": 38.772,
+     "ende": 39.028
+    },
+    {
+     "w": "Griff",
+     "start": 39.058,
+     "ende": 39.398
+    },
+    {
+     "w": "ist",
+     "start": 39.428,
+     "ende": 39.684
+    },
+    {
+     "w": "weg!",
+     "start": 39.714,
+     "ende": 39.97
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Bernd winkt.",
+   "start": 41.12,
+   "ende": 41.83,
+   "woerter": [
+    {
+     "w": "Bernd",
+     "start": 41.12,
+     "ende": 41.46
+    },
+    {
+     "w": "winkt.",
+     "start": 41.49,
+     "ende": 41.83
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "„Gern geschehen!“ Tage später blüht alles weiß.",
+   "start": 42.08,
+   "ende": 46.344,
+   "woerter": [
+    {
+     "w": "„Gern",
+     "start": 42.08,
+     "ende": 42.378
+    },
+    {
+     "w": "geschehen!“",
+     "start": 42.408,
+     "ende": 42.916
+    },
+    {
+     "w": "Tage",
+     "start": 44.566,
+     "ende": 44.864
+    },
+    {
+     "w": "später",
+     "start": 44.894,
+     "ende": 45.276
+    },
+    {
+     "w": "blüht",
+     "start": 45.306,
+     "ende": 45.646
+    },
+    {
+     "w": "alles",
+     "start": 45.676,
+     "ende": 46.016
+    },
+    {
+     "w": "weiß.",
+     "start": 46.046,
+     "ende": 46.344
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Nur ein Baum ist braun.",
+   "start": 46.594,
+   "ende": 48.12,
+   "woerter": [
+    {
+     "w": "Nur",
+     "start": 46.594,
+     "ende": 46.85
+    },
+    {
+     "w": "ein",
+     "start": 46.88,
+     "ende": 47.136
+    },
+    {
+     "w": "Baum",
+     "start": 47.166,
+     "ende": 47.464
+    },
+    {
+     "w": "ist",
+     "start": 47.494,
+     "ende": 47.75
+    },
+    {
+     "w": "braun.",
+     "start": 47.78,
+     "ende": 48.12
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "„Siehst du?",
+   "start": 48.87,
+   "ende": 49.496,
+   "woerter": [
+    {
+     "w": "„Siehst",
+     "start": 48.87,
+     "ende": 49.252
+    },
+    {
+     "w": "du?",
+     "start": 49.282,
+     "ende": 49.496
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Das kommt vom Duschen!“ Und warum blühen dann alle anderen?",
+   "start": 49.746,
+   "ende": 54.11,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 49.746,
+     "ende": 50.002
+    },
+    {
+     "w": "kommt",
+     "start": 50.032,
+     "ende": 50.372
+    },
+    {
+     "w": "vom",
+     "start": 50.402,
+     "ende": 50.658
+    },
+    {
+     "w": "Duschen!“",
+     "start": 50.688,
+     "ende": 51.112
+    },
+    {
+     "w": "Und",
+     "start": 51.962,
+     "ende": 52.218
+    },
+    {
+     "w": "warum",
+     "start": 52.248,
+     "ende": 52.588
+    },
+    {
+     "w": "blühen",
+     "start": 52.618,
+     "ende": 53.0
+    },
+    {
+     "w": "dann",
+     "start": 53.03,
+     "ende": 53.328
+    },
+    {
+     "w": "alle",
+     "start": 53.358,
+     "ende": 53.656
+    },
+    {
+     "w": "anderen?",
+     "start": 53.686,
+     "ende": 54.11
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Wasser gibt beim Gefrieren Wärme ab!",
+   "start": 54.86,
+   "ende": 57.05,
+   "woerter": [
+    {
+     "w": "Wasser",
+     "start": 54.86,
+     "ende": 55.242
+    },
+    {
+     "w": "gibt",
+     "start": 55.272,
+     "ende": 55.57
+    },
+    {
+     "w": "beim",
+     "start": 55.6,
+     "ende": 55.898
+    },
+    {
+     "w": "Gefrieren",
+     "start": 55.928,
+     "ende": 56.436
+    },
+    {
+     "w": "Wärme",
+     "start": 56.466,
+     "ende": 56.806
+    },
+    {
+     "w": "ab!",
+     "start": 56.836,
+     "ende": 57.05
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Aber nur, solange neues nachkommt!",
+   "start": 57.5,
+   "ende": 59.446,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 57.5,
+     "ende": 57.798
+    },
+    {
+     "w": "nur,",
+     "start": 57.828,
+     "ende": 58.084
+    },
+    {
+     "w": "solange",
+     "start": 58.114,
+     "ende": 58.538
+    },
+    {
+     "w": "neues",
+     "start": 58.568,
+     "ende": 58.908
+    },
+    {
+     "w": "nachkommt!",
+     "start": 58.938,
+     "ende": 59.446
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "„Dein armer Baum!“ „Meiner?“ Das ist Bernds Baum!",
+   "start": 63.196,
+   "ende": 68.456,
+   "woerter": [
+    {
+     "w": "„Dein",
+     "start": 63.196,
+     "ende": 63.494
+    },
+    {
+     "w": "armer",
+     "start": 63.524,
+     "ende": 63.864
+    },
+    {
+     "w": "Baum!“",
+     "start": 63.894,
+     "ende": 64.192
+    },
+    {
+     "w": "„Meiner?“",
+     "start": 64.842,
+     "ende": 65.224
+    },
+    {
+     "w": "Das",
+     "start": 67.174,
+     "ende": 67.43
+    },
+    {
+     "w": "ist",
+     "start": 67.46,
+     "ende": 67.716
+    },
+    {
+     "w": "Bernds",
+     "start": 67.746,
+     "ende": 68.128
+    },
+    {
+     "w": "Baum!",
+     "start": 68.158,
+     "ende": 68.456
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "Den hat sie heimlich mitgeduscht!",
+   "start": 68.706,
+   "ende": 70.652,
+   "woerter": [
+    {
+     "w": "Den",
+     "start": 68.706,
+     "ende": 68.962
+    },
+    {
+     "w": "hat",
+     "start": 68.992,
+     "ende": 69.248
+    },
+    {
+     "w": "sie",
+     "start": 69.278,
+     "ende": 69.534
+    },
+    {
+     "w": "heimlich",
+     "start": 69.564,
+     "ende": 70.03
+    },
+    {
+     "w": "mitgeduscht!",
+     "start": 70.06,
+     "ende": 70.652
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "Nächste Frostnacht:",
+   "start": 71.102,
+   "ende": 72.106,
+   "woerter": [
+    {
+     "w": "Nächste",
+     "start": 71.102,
+     "ende": 71.526
+    },
+    {
+     "w": "Frostnacht:",
+     "start": 71.556,
+     "ende": 72.106
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "text": "Jetzt duscht Bernd!",
+   "start": 72.356,
+   "ende": 73.478,
+   "woerter": [
+    {
+     "w": "Jetzt",
+     "start": 72.356,
+     "ende": 72.696
+    },
+    {
+     "w": "duscht",
+     "start": 72.726,
+     "ende": 73.108
+    },
+    {
+     "w": "Bernd!",
+     "start": 73.138,
+     "ende": 73.478
+    }
+   ]
+  }
+ ]
+}

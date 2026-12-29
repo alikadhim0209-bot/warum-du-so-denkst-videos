@@ -1,0 +1,865 @@
+{
+ "vorlaeufig": true,
+ "dauer": 75.828,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "„Sechs Leute am Seil, und du ziehst gar nicht!“ Jan brüllt seinen Bruder an.",
+   "start": 0.12,
+   "ende": 5.286,
+   "woerter": [
+    {
+     "w": "„Sechs",
+     "start": 0.12,
+     "ende": 0.46
+    },
+    {
+     "w": "Leute",
+     "start": 0.49,
+     "ende": 0.83
+    },
+    {
+     "w": "am",
+     "start": 0.86,
+     "ende": 1.074
+    },
+    {
+     "w": "Seil,",
+     "start": 1.104,
+     "ende": 1.402
+    },
+    {
+     "w": "und",
+     "start": 1.432,
+     "ende": 1.688
+    },
+    {
+     "w": "du",
+     "start": 1.718,
+     "ende": 1.932
+    },
+    {
+     "w": "ziehst",
+     "start": 1.962,
+     "ende": 2.344
+    },
+    {
+     "w": "gar",
+     "start": 2.374,
+     "ende": 2.63
+    },
+    {
+     "w": "nicht!“",
+     "start": 2.66,
+     "ende": 3.0
+    },
+    {
+     "w": "Jan",
+     "start": 3.55,
+     "ende": 3.806
+    },
+    {
+     "w": "brüllt",
+     "start": 3.836,
+     "ende": 4.218
+    },
+    {
+     "w": "seinen",
+     "start": 4.248,
+     "ende": 4.63
+    },
+    {
+     "w": "Bruder",
+     "start": 4.66,
+     "ende": 5.042
+    },
+    {
+     "w": "an.",
+     "start": 5.072,
+     "ende": 5.286
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Der Baumstumpf wackelt nicht.",
+   "start": 5.936,
+   "ende": 7.596,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 5.936,
+     "ende": 6.192
+    },
+    {
+     "w": "Baumstumpf",
+     "start": 6.222,
+     "ende": 6.772
+    },
+    {
+     "w": "wackelt",
+     "start": 6.802,
+     "ende": 7.226
+    },
+    {
+     "w": "nicht.",
+     "start": 7.256,
+     "ende": 7.596
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "„Wer faulenzt, gräbt ihn allein aus!“ Eine Waage soll den Faulpelz verraten.",
+   "start": 8.446,
+   "ende": 13.776,
+   "woerter": [
+    {
+     "w": "„Wer",
+     "start": 8.446,
+     "ende": 8.702
+    },
+    {
+     "w": "faulenzt,",
+     "start": 8.732,
+     "ende": 9.198
+    },
+    {
+     "w": "gräbt",
+     "start": 9.228,
+     "ende": 9.568
+    },
+    {
+     "w": "ihn",
+     "start": 9.598,
+     "ende": 9.854
+    },
+    {
+     "w": "allein",
+     "start": 9.884,
+     "ende": 10.266
+    },
+    {
+     "w": "aus!“",
+     "start": 10.296,
+     "ende": 10.552
+    },
+    {
+     "w": "Eine",
+     "start": 11.502,
+     "ende": 11.8
+    },
+    {
+     "w": "Waage",
+     "start": 11.83,
+     "ende": 12.17
+    },
+    {
+     "w": "soll",
+     "start": 12.2,
+     "ende": 12.498
+    },
+    {
+     "w": "den",
+     "start": 12.528,
+     "ende": 12.784
+    },
+    {
+     "w": "Faulpelz",
+     "start": 12.814,
+     "ende": 13.28
+    },
+    {
+     "w": "verraten.",
+     "start": 13.31,
+     "ende": 13.776
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "„Du ziehst blind!“, sagt Lukas.",
+   "start": 14.626,
+   "ende": 16.32,
+   "woerter": [
+    {
+     "w": "„Du",
+     "start": 14.626,
+     "ende": 14.84
+    },
+    {
+     "w": "ziehst",
+     "start": 14.87,
+     "ende": 15.252
+    },
+    {
+     "w": "blind!“,",
+     "start": 15.282,
+     "ende": 15.622
+    },
+    {
+     "w": "sagt",
+     "start": 15.652,
+     "ende": 15.95
+    },
+    {
+     "w": "Lukas.",
+     "start": 15.98,
+     "ende": 16.32
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "„Sonst schummelst du.“ Erst zieht Jan allein.",
+   "start": 16.57,
+   "ende": 19.95,
+   "woerter": [
+    {
+     "w": "„Sonst",
+     "start": 16.57,
+     "ende": 16.91
+    },
+    {
+     "w": "schummelst",
+     "start": 16.94,
+     "ende": 17.49
+    },
+    {
+     "w": "du.“",
+     "start": 17.52,
+     "ende": 17.734
+    },
+    {
+     "w": "Erst",
+     "start": 18.584,
+     "ende": 18.882
+    },
+    {
+     "w": "zieht",
+     "start": 18.912,
+     "ende": 19.252
+    },
+    {
+     "w": "Jan",
+     "start": 19.282,
+     "ende": 19.538
+    },
+    {
+     "w": "allein.",
+     "start": 19.568,
+     "ende": 19.95
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Mia malt einen Strich.",
+   "start": 22.4,
+   "ende": 23.766,
+   "woerter": [
+    {
+     "w": "Mia",
+     "start": 22.4,
+     "ende": 22.656
+    },
+    {
+     "w": "malt",
+     "start": 22.686,
+     "ende": 22.984
+    },
+    {
+     "w": "einen",
+     "start": 23.014,
+     "ende": 23.354
+    },
+    {
+     "w": "Strich.",
+     "start": 23.384,
+     "ende": 23.766
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Eine Limo später:",
+   "start": 24.816,
+   "ende": 25.854,
+   "woerter": [
+    {
+     "w": "Eine",
+     "start": 24.816,
+     "ende": 25.114
+    },
+    {
+     "w": "Limo",
+     "start": 25.144,
+     "ende": 25.442
+    },
+    {
+     "w": "später:",
+     "start": 25.472,
+     "ende": 25.854
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "„Jetzt alle!“ Hinter Jan stampft und ächzt es.",
+   "start": 27.504,
+   "ende": 31.144,
+   "woerter": [
+    {
+     "w": "„Jetzt",
+     "start": 27.504,
+     "ende": 27.844
+    },
+    {
+     "w": "alle!“",
+     "start": 27.874,
+     "ende": 28.172
+    },
+    {
+     "w": "Hinter",
+     "start": 29.122,
+     "ende": 29.504
+    },
+    {
+     "w": "Jan",
+     "start": 29.534,
+     "ende": 29.79
+    },
+    {
+     "w": "stampft",
+     "start": 29.82,
+     "ende": 30.244
+    },
+    {
+     "w": "und",
+     "start": 30.274,
+     "ende": 30.53
+    },
+    {
+     "w": "ächzt",
+     "start": 30.56,
+     "ende": 30.9
+    },
+    {
+     "w": "es.",
+     "start": 30.93,
+     "ende": 31.144
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Der Zeiger bleibt unter dem Strich!",
+   "start": 32.894,
+   "ende": 35.042,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 32.894,
+     "ende": 33.15
+    },
+    {
+     "w": "Zeiger",
+     "start": 33.18,
+     "ende": 33.562
+    },
+    {
+     "w": "bleibt",
+     "start": 33.592,
+     "ende": 33.974
+    },
+    {
+     "w": "unter",
+     "start": 34.004,
+     "ende": 34.344
+    },
+    {
+     "w": "dem",
+     "start": 34.374,
+     "ende": 34.63
+    },
+    {
+     "w": "Strich!",
+     "start": 34.66,
+     "ende": 35.042
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Alle zusammen schwächer als Jan allein?",
+   "start": 36.092,
+   "ende": 38.408,
+   "woerter": [
+    {
+     "w": "Alle",
+     "start": 36.092,
+     "ende": 36.39
+    },
+    {
+     "w": "zusammen",
+     "start": 36.42,
+     "ende": 36.886
+    },
+    {
+     "w": "schwächer",
+     "start": 36.916,
+     "ende": 37.424
+    },
+    {
+     "w": "als",
+     "start": 37.454,
+     "ende": 37.71
+    },
+    {
+     "w": "Jan",
+     "start": 37.74,
+     "ende": 37.996
+    },
+    {
+     "w": "allein?",
+     "start": 38.026,
+     "ende": 38.408
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "„Lukas, loslassen!“ „Der Zeiger rührt sich nicht!“, ruft Mia.",
+   "start": 39.458,
+   "ende": 44.236,
+   "woerter": [
+    {
+     "w": "„Lukas,",
+     "start": 39.458,
+     "ende": 39.798
+    },
+    {
+     "w": "loslassen!“",
+     "start": 39.828,
+     "ende": 40.336
+    },
+    {
+     "w": "„Der",
+     "start": 41.886,
+     "ende": 42.142
+    },
+    {
+     "w": "Zeiger",
+     "start": 42.172,
+     "ende": 42.554
+    },
+    {
+     "w": "rührt",
+     "start": 42.584,
+     "ende": 42.924
+    },
+    {
+     "w": "sich",
+     "start": 42.954,
+     "ende": 43.252
+    },
+    {
+     "w": "nicht!“,",
+     "start": 43.282,
+     "ende": 43.622
+    },
+    {
+     "w": "ruft",
+     "start": 43.652,
+     "ende": 43.95
+    },
+    {
+     "w": "Mia.",
+     "start": 43.98,
+     "ende": 44.236
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "„Seht ihr?",
+   "start": 45.186,
+   "ende": 45.77,
+   "woerter": [
+    {
+     "w": "„Seht",
+     "start": 45.186,
+     "ende": 45.484
+    },
+    {
+     "w": "ihr?",
+     "start": 45.514,
+     "ende": 45.77
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Lukas zieht nie!“ Warum hält Mia sich den Mund zu?",
+   "start": 46.02,
+   "ende": 50.206,
+   "woerter": [
+    {
+     "w": "Lukas",
+     "start": 46.02,
+     "ende": 46.36
+    },
+    {
+     "w": "zieht",
+     "start": 46.39,
+     "ende": 46.73
+    },
+    {
+     "w": "nie!“",
+     "start": 46.76,
+     "ende": 47.016
+    },
+    {
+     "w": "Warum",
+     "start": 48.066,
+     "ende": 48.406
+    },
+    {
+     "w": "hält",
+     "start": 48.436,
+     "ende": 48.734
+    },
+    {
+     "w": "Mia",
+     "start": 48.764,
+     "ende": 49.02
+    },
+    {
+     "w": "sich",
+     "start": 49.05,
+     "ende": 49.348
+    },
+    {
+     "w": "den",
+     "start": 49.378,
+     "ende": 49.634
+    },
+    {
+     "w": "Mund",
+     "start": 49.664,
+     "ende": 49.962
+    },
+    {
+     "w": "zu?",
+     "start": 49.992,
+     "ende": 50.206
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Und warum riecht es nach Kuchen?",
+   "start": 51.156,
+   "ende": 53.178,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 51.156,
+     "ende": 51.412
+    },
+    {
+     "w": "warum",
+     "start": 51.442,
+     "ende": 51.782
+    },
+    {
+     "w": "riecht",
+     "start": 51.812,
+     "ende": 52.194
+    },
+    {
+     "w": "es",
+     "start": 52.224,
+     "ende": 52.438
+    },
+    {
+     "w": "nach",
+     "start": 52.468,
+     "ende": 52.766
+    },
+    {
+     "w": "Kuchen?",
+     "start": 52.796,
+     "ende": 53.178
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Jan reißt das Tuch runter.",
+   "start": 54.128,
+   "ende": 55.78,
+   "woerter": [
+    {
+     "w": "Jan",
+     "start": 54.128,
+     "ende": 54.384
+    },
+    {
+     "w": "reißt",
+     "start": 54.414,
+     "ende": 54.754
+    },
+    {
+     "w": "das",
+     "start": 54.784,
+     "ende": 55.04
+    },
+    {
+     "w": "Tuch",
+     "start": 55.07,
+     "ende": 55.368
+    },
+    {
+     "w": "runter.",
+     "start": 55.398,
+     "ende": 55.78
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Keiner hält das Seil!",
+   "start": 59.63,
+   "ende": 60.954,
+   "woerter": [
+    {
+     "w": "Keiner",
+     "start": 59.63,
+     "ende": 60.012
+    },
+    {
+     "w": "hält",
+     "start": 60.042,
+     "ende": 60.34
+    },
+    {
+     "w": "das",
+     "start": 60.37,
+     "ende": 60.626
+    },
+    {
+     "w": "Seil!",
+     "start": 60.656,
+     "ende": 60.954
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Jan zog wieder allein.",
+   "start": 61.804,
+   "ende": 63.17,
+   "woerter": [
+    {
+     "w": "Jan",
+     "start": 61.804,
+     "ende": 62.06
+    },
+    {
+     "w": "zog",
+     "start": 62.09,
+     "ende": 62.346
+    },
+    {
+     "w": "wieder",
+     "start": 62.376,
+     "ende": 62.758
+    },
+    {
+     "w": "allein.",
+     "start": 62.788,
+     "ende": 63.17
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Warum dann schwächer?",
+   "start": 63.42,
+   "ende": 64.626,
+   "woerter": [
+    {
+     "w": "Warum",
+     "start": 63.42,
+     "ende": 63.76
+    },
+    {
+     "w": "dann",
+     "start": 63.79,
+     "ende": 64.088
+    },
+    {
+     "w": "schwächer?",
+     "start": 64.118,
+     "ende": 64.626
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Ein echter Versuch zeigte:",
+   "start": 65.576,
+   "ende": 67.11,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 65.576,
+     "ende": 65.832
+    },
+    {
+     "w": "echter",
+     "start": 65.862,
+     "ende": 66.244
+    },
+    {
+     "w": "Versuch",
+     "start": 66.274,
+     "ende": 66.698
+    },
+    {
+     "w": "zeigte:",
+     "start": 66.728,
+     "ende": 67.11
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Wer an Helfer glaubte, zog im Schnitt schwächer.",
+   "start": 67.36,
+   "ende": 70.248,
+   "woerter": [
+    {
+     "w": "Wer",
+     "start": 67.36,
+     "ende": 67.616
+    },
+    {
+     "w": "an",
+     "start": 67.646,
+     "ende": 67.86
+    },
+    {
+     "w": "Helfer",
+     "start": 67.89,
+     "ende": 68.272
+    },
+    {
+     "w": "glaubte,",
+     "start": 68.302,
+     "ende": 68.726
+    },
+    {
+     "w": "zog",
+     "start": 68.756,
+     "ende": 69.012
+    },
+    {
+     "w": "im",
+     "start": 69.042,
+     "ende": 69.256
+    },
+    {
+     "w": "Schnitt",
+     "start": 69.286,
+     "ende": 69.71
+    },
+    {
+     "w": "schwächer.",
+     "start": 69.74,
+     "ende": 70.248
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Lukas reicht ihm die Schaufel.",
+   "start": 70.798,
+   "ende": 72.618,
+   "woerter": [
+    {
+     "w": "Lukas",
+     "start": 70.798,
+     "ende": 71.138
+    },
+    {
+     "w": "reicht",
+     "start": 71.168,
+     "ende": 71.55
+    },
+    {
+     "w": "ihm",
+     "start": 71.58,
+     "ende": 71.836
+    },
+    {
+     "w": "die",
+     "start": 71.866,
+     "ende": 72.122
+    },
+    {
+     "w": "Schaufel.",
+     "start": 72.152,
+     "ende": 72.618
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "„Wir hatten Pause.",
+   "start": 72.868,
+   "ende": 73.906,
+   "woerter": [
+    {
+     "w": "„Wir",
+     "start": 72.868,
+     "ende": 73.124
+    },
+    {
+     "w": "hatten",
+     "start": 73.154,
+     "ende": 73.536
+    },
+    {
+     "w": "Pause.",
+     "start": 73.566,
+     "ende": 73.906
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "Du hast gefaulenzt!“",
+   "start": 74.156,
+   "ende": 75.278,
+   "woerter": [
+    {
+     "w": "Du",
+     "start": 74.156,
+     "ende": 74.37
+    },
+    {
+     "w": "hast",
+     "start": 74.4,
+     "ende": 74.698
+    },
+    {
+     "w": "gefaulenzt!“",
+     "start": 74.728,
+     "ende": 75.278
+    }
+   ]
+  }
+ ]
+}

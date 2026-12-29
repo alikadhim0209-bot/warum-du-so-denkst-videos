@@ -1,0 +1,943 @@
+{
+ "vorlaeufig": true,
+ "dauer": 80.194,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "„Ein Grad wärmer!“ Dafür klettert Nora über den Schreibtisch!",
+   "start": 0.12,
+   "ende": 3.808,
+   "woerter": [
+    {
+     "w": "„Ein",
+     "start": 0.12,
+     "ende": 0.376
+    },
+    {
+     "w": "Grad",
+     "start": 0.406,
+     "ende": 0.704
+    },
+    {
+     "w": "wärmer!“",
+     "start": 0.734,
+     "ende": 1.116
+    },
+    {
+     "w": "Dafür",
+     "start": 1.366,
+     "ende": 1.706
+    },
+    {
+     "w": "klettert",
+     "start": 1.736,
+     "ende": 2.202
+    },
+    {
+     "w": "Nora",
+     "start": 2.232,
+     "ende": 2.53
+    },
+    {
+     "w": "über",
+     "start": 2.56,
+     "ende": 2.858
+    },
+    {
+     "w": "den",
+     "start": 2.888,
+     "ende": 3.144
+    },
+    {
+     "w": "Schreibtisch!",
+     "start": 3.174,
+     "ende": 3.808
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Kaum sitzt sie, schleicht Murat los.",
+   "start": 4.258,
+   "ende": 6.406,
+   "woerter": [
+    {
+     "w": "Kaum",
+     "start": 4.258,
+     "ende": 4.556
+    },
+    {
+     "w": "sitzt",
+     "start": 4.586,
+     "ende": 4.926
+    },
+    {
+     "w": "sie,",
+     "start": 4.956,
+     "ende": 5.212
+    },
+    {
+     "w": "schleicht",
+     "start": 5.242,
+     "ende": 5.75
+    },
+    {
+     "w": "Murat",
+     "start": 5.78,
+     "ende": 6.12
+    },
+    {
+     "w": "los.",
+     "start": 6.15,
+     "ende": 6.406
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "„Ein Grad kälter!“ So geht das seit drei Jahren!",
+   "start": 7.156,
+   "ende": 11.098,
+   "woerter": [
+    {
+     "w": "„Ein",
+     "start": 7.156,
+     "ende": 7.412
+    },
+    {
+     "w": "Grad",
+     "start": 7.442,
+     "ende": 7.74
+    },
+    {
+     "w": "kälter!“",
+     "start": 7.77,
+     "ende": 8.152
+    },
+    {
+     "w": "So",
+     "start": 9.202,
+     "ende": 9.416
+    },
+    {
+     "w": "geht",
+     "start": 9.446,
+     "ende": 9.744
+    },
+    {
+     "w": "das",
+     "start": 9.774,
+     "ende": 10.03
+    },
+    {
+     "w": "seit",
+     "start": 10.06,
+     "ende": 10.358
+    },
+    {
+     "w": "drei",
+     "start": 10.388,
+     "ende": 10.686
+    },
+    {
+     "w": "Jahren!",
+     "start": 10.716,
+     "ende": 11.098
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Nora klebt den Regler zu.",
+   "start": 12.348,
+   "ende": 13.958,
+   "woerter": [
+    {
+     "w": "Nora",
+     "start": 12.348,
+     "ende": 12.646
+    },
+    {
+     "w": "klebt",
+     "start": 12.676,
+     "ende": 13.016
+    },
+    {
+     "w": "den",
+     "start": 13.046,
+     "ende": 13.302
+    },
+    {
+     "w": "Regler",
+     "start": 13.332,
+     "ende": 13.714
+    },
+    {
+     "w": "zu.",
+     "start": 13.744,
+     "ende": 13.958
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Murat baut eine Kiste drum.",
+   "start": 15.408,
+   "ende": 17.102,
+   "woerter": [
+    {
+     "w": "Murat",
+     "start": 15.408,
+     "ende": 15.748
+    },
+    {
+     "w": "baut",
+     "start": 15.778,
+     "ende": 16.076
+    },
+    {
+     "w": "eine",
+     "start": 16.106,
+     "ende": 16.404
+    },
+    {
+     "w": "Kiste",
+     "start": 16.434,
+     "ende": 16.774
+    },
+    {
+     "w": "drum.",
+     "start": 16.804,
+     "ende": 17.102
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Nora holt einen Kaktus.",
+   "start": 18.852,
+   "ende": 20.26,
+   "woerter": [
+    {
+     "w": "Nora",
+     "start": 18.852,
+     "ende": 19.15
+    },
+    {
+     "w": "holt",
+     "start": 19.18,
+     "ende": 19.478
+    },
+    {
+     "w": "einen",
+     "start": 19.508,
+     "ende": 19.848
+    },
+    {
+     "w": "Kaktus.",
+     "start": 19.878,
+     "ende": 20.26
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Wer gewinnt?",
+   "start": 22.01,
+   "ende": 22.72,
+   "woerter": [
+    {
+     "w": "Wer",
+     "start": 22.01,
+     "ende": 22.266
+    },
+    {
+     "w": "gewinnt?",
+     "start": 22.296,
+     "ende": 22.72
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Da rennen beide los!",
+   "start": 23.97,
+   "ende": 25.252,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 23.97,
+     "ende": 24.184
+    },
+    {
+     "w": "rennen",
+     "start": 24.214,
+     "ende": 24.596
+    },
+    {
+     "w": "beide",
+     "start": 24.626,
+     "ende": 24.966
+    },
+    {
+     "w": "los!",
+     "start": 24.996,
+     "ende": 25.252
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Knack!",
+   "start": 28.202,
+   "ende": 28.542,
+   "woerter": [
+    {
+     "w": "Knack!",
+     "start": 28.202,
+     "ende": 28.542
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Der Regler ist ab!",
+   "start": 28.792,
+   "ende": 29.99,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 28.792,
+     "ende": 29.048
+    },
+    {
+     "w": "Regler",
+     "start": 29.078,
+     "ende": 29.46
+    },
+    {
+     "w": "ist",
+     "start": 29.49,
+     "ende": 29.746
+    },
+    {
+     "w": "ab!",
+     "start": 29.776,
+     "ende": 29.99
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "„Oh nein!",
+   "start": 31.54,
+   "ende": 32.082,
+   "woerter": [
+    {
+     "w": "„Oh",
+     "start": 31.54,
+     "ende": 31.754
+    },
+    {
+     "w": "nein!",
+     "start": 31.784,
+     "ende": 32.082
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Alles kaputt!“ Schritte!",
+   "start": 32.332,
+   "ende": 34.2,
+   "woerter": [
+    {
+     "w": "Alles",
+     "start": 32.332,
+     "ende": 32.672
+    },
+    {
+     "w": "kaputt!“",
+     "start": 32.702,
+     "ende": 33.084
+    },
+    {
+     "w": "Schritte!",
+     "start": 33.734,
+     "ende": 34.2
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Der Hausmeister kommt!",
+   "start": 34.45,
+   "ende": 35.698,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 34.45,
+     "ende": 34.706
+    },
+    {
+     "w": "Hausmeister",
+     "start": 34.736,
+     "ende": 35.328
+    },
+    {
+     "w": "kommt!",
+     "start": 35.358,
+     "ende": 35.698
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Er sieht das Ding.",
+   "start": 38.948,
+   "ende": 40.146,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 38.948,
+     "ende": 39.162
+    },
+    {
+     "w": "sieht",
+     "start": 39.192,
+     "ende": 39.532
+    },
+    {
+     "w": "das",
+     "start": 39.562,
+     "ende": 39.818
+    },
+    {
+     "w": "Ding.",
+     "start": 39.848,
+     "ende": 40.146
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Und lacht!",
+   "start": 40.396,
+   "ende": 41.022,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 40.396,
+     "ende": 40.652
+    },
+    {
+     "w": "lacht!",
+     "start": 40.682,
+     "ende": 41.022
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Warum?",
+   "start": 41.272,
+   "ende": 41.612,
+   "woerter": [
+    {
+     "w": "Warum?",
+     "start": 41.272,
+     "ende": 41.612
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Er hat selbst was angestellt.",
+   "start": 42.662,
+   "ende": 44.44,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 42.662,
+     "ende": 42.876
+    },
+    {
+     "w": "hat",
+     "start": 42.906,
+     "ende": 43.162
+    },
+    {
+     "w": "selbst",
+     "start": 43.192,
+     "ende": 43.574
+    },
+    {
+     "w": "was",
+     "start": 43.604,
+     "ende": 43.86
+    },
+    {
+     "w": "angestellt.",
+     "start": 43.89,
+     "ende": 44.44
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Eine US-Fachzeitschrift fragte Heizungsprofis:",
+   "start": 45.39,
+   "ende": 47.764,
+   "woerter": [
+    {
+     "w": "Eine",
+     "start": 45.39,
+     "ende": 45.688
+    },
+    {
+     "w": "US-Fachzeitschrift",
+     "start": 45.718,
+     "ende": 46.604
+    },
+    {
+     "w": "fragte",
+     "start": 46.634,
+     "ende": 47.016
+    },
+    {
+     "w": "Heizungsprofis:",
+     "start": 47.046,
+     "ende": 47.764
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Habt ihr das auch gemacht?",
+   "start": 48.014,
+   "ende": 49.666,
+   "woerter": [
+    {
+     "w": "Habt",
+     "start": 48.014,
+     "ende": 48.312
+    },
+    {
+     "w": "ihr",
+     "start": 48.342,
+     "ende": 48.598
+    },
+    {
+     "w": "das",
+     "start": 48.628,
+     "ende": 48.884
+    },
+    {
+     "w": "auch",
+     "start": 48.914,
+     "ende": 49.212
+    },
+    {
+     "w": "gemacht?",
+     "start": 49.242,
+     "ende": 49.666
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Kleine Umfrage.",
+   "start": 50.116,
+   "ende": 50.952,
+   "woerter": [
+    {
+     "w": "Kleine",
+     "start": 50.116,
+     "ende": 50.498
+    },
+    {
+     "w": "Umfrage.",
+     "start": 50.528,
+     "ende": 50.952
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Die meisten sagten Ja!",
+   "start": 51.202,
+   "ende": 52.568,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 51.202,
+     "ende": 51.458
+    },
+    {
+     "w": "meisten",
+     "start": 51.488,
+     "ende": 51.912
+    },
+    {
+     "w": "sagten",
+     "start": 51.942,
+     "ende": 52.324
+    },
+    {
+     "w": "Ja!",
+     "start": 52.354,
+     "ende": 52.568
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "Was denn?",
+   "start": 53.518,
+   "ende": 54.102,
+   "woerter": [
+    {
+     "w": "Was",
+     "start": 53.518,
+     "ende": 53.774
+    },
+    {
+     "w": "denn?",
+     "start": 53.804,
+     "ende": 54.102
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "Nora friert.",
+   "start": 54.852,
+   "ende": 55.562,
+   "woerter": [
+    {
+     "w": "Nora",
+     "start": 54.852,
+     "ende": 55.15
+    },
+    {
+     "w": "friert.",
+     "start": 55.18,
+     "ende": 55.562
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "text": "Sie dreht am Regler.",
+   "start": 55.812,
+   "ende": 57.094,
+   "woerter": [
+    {
+     "w": "Sie",
+     "start": 55.812,
+     "ende": 56.068
+    },
+    {
+     "w": "dreht",
+     "start": 56.098,
+     "ende": 56.438
+    },
+    {
+     "w": "am",
+     "start": 56.468,
+     "ende": 56.682
+    },
+    {
+     "w": "Regler.",
+     "start": 56.712,
+     "ende": 57.094
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "text": "„Ah!",
+   "start": 57.344,
+   "ende": 57.558,
+   "woerter": [
+    {
+     "w": "„Ah!",
+     "start": 57.344,
+     "ende": 57.558
+    }
+   ]
+  },
+  {
+   "nr": 25,
+   "text": "Viel besser!“ Murat dreht zurück.",
+   "start": 57.808,
+   "ende": 60.29,
+   "woerter": [
+    {
+     "w": "Viel",
+     "start": 57.808,
+     "ende": 58.106
+    },
+    {
+     "w": "besser!“",
+     "start": 58.136,
+     "ende": 58.518
+    },
+    {
+     "w": "Murat",
+     "start": 59.168,
+     "ende": 59.508
+    },
+    {
+     "w": "dreht",
+     "start": 59.538,
+     "ende": 59.878
+    },
+    {
+     "w": "zurück.",
+     "start": 59.908,
+     "ende": 60.29
+    }
+   ]
+  },
+  {
+   "nr": 26,
+   "text": "„Ah!",
+   "start": 60.54,
+   "ende": 60.754,
+   "woerter": [
+    {
+     "w": "„Ah!",
+     "start": 60.54,
+     "ende": 60.754
+    }
+   ]
+  },
+  {
+   "nr": 27,
+   "text": "Herrlich kühl!“ Moment.",
+   "start": 61.004,
+   "ende": 63.03,
+   "woerter": [
+    {
+     "w": "Herrlich",
+     "start": 61.004,
+     "ende": 61.47
+    },
+    {
+     "w": "kühl!“",
+     "start": 61.5,
+     "ende": 61.798
+    },
+    {
+     "w": "Moment.",
+     "start": 62.648,
+     "ende": 63.03
+    }
+   ]
+  },
+  {
+   "nr": 28,
+   "text": "Der Regler ist doch ab!",
+   "start": 63.28,
+   "ende": 64.806,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 63.28,
+     "ende": 63.536
+    },
+    {
+     "w": "Regler",
+     "start": 63.566,
+     "ende": 63.948
+    },
+    {
+     "w": "ist",
+     "start": 63.978,
+     "ende": 64.234
+    },
+    {
+     "w": "doch",
+     "start": 64.264,
+     "ende": 64.562
+    },
+    {
+     "w": "ab!",
+     "start": 64.592,
+     "ende": 64.806
+    }
+   ]
+  },
+  {
+   "nr": 29,
+   "text": "Der Hausmeister dreht ihn um.",
+   "start": 66.456,
+   "ende": 68.234,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 66.456,
+     "ende": 66.712
+    },
+    {
+     "w": "Hausmeister",
+     "start": 66.742,
+     "ende": 67.334
+    },
+    {
+     "w": "dreht",
+     "start": 67.364,
+     "ende": 67.704
+    },
+    {
+     "w": "ihn",
+     "start": 67.734,
+     "ende": 67.99
+    },
+    {
+     "w": "um.",
+     "start": 68.02,
+     "ende": 68.234
+    }
+   ]
+  },
+  {
+   "nr": 30,
+   "text": "„Den hab ich so aufgehängt.",
+   "start": 69.684,
+   "ende": 71.336,
+   "woerter": [
+    {
+     "w": "„Den",
+     "start": 69.684,
+     "ende": 69.94
+    },
+    {
+     "w": "hab",
+     "start": 69.97,
+     "ende": 70.226
+    },
+    {
+     "w": "ich",
+     "start": 70.256,
+     "ende": 70.512
+    },
+    {
+     "w": "so",
+     "start": 70.542,
+     "ende": 70.756
+    },
+    {
+     "w": "aufgehängt.",
+     "start": 70.786,
+     "ende": 71.336
+    }
+   ]
+  },
+  {
+   "nr": 31,
+   "text": "Innen ganz leer!",
+   "start": 71.586,
+   "ende": 72.582,
+   "woerter": [
+    {
+     "w": "Innen",
+     "start": 71.586,
+     "ende": 71.926
+    },
+    {
+     "w": "ganz",
+     "start": 71.956,
+     "ende": 72.254
+    },
+    {
+     "w": "leer!",
+     "start": 72.284,
+     "ende": 72.582
+    }
+   ]
+  },
+  {
+   "nr": 32,
+   "text": "Der steuert gar nichts!“ Im Keller friert der Hausmeister selbst.",
+   "start": 72.832,
+   "ende": 77.448,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 72.832,
+     "ende": 73.088
+    },
+    {
+     "w": "steuert",
+     "start": 73.118,
+     "ende": 73.542
+    },
+    {
+     "w": "gar",
+     "start": 73.572,
+     "ende": 73.828
+    },
+    {
+     "w": "nichts!“",
+     "start": 73.858,
+     "ende": 74.24
+    },
+    {
+     "w": "Im",
+     "start": 75.09,
+     "ende": 75.304
+    },
+    {
+     "w": "Keller",
+     "start": 75.334,
+     "ende": 75.716
+    },
+    {
+     "w": "friert",
+     "start": 75.746,
+     "ende": 76.128
+    },
+    {
+     "w": "der",
+     "start": 76.158,
+     "ende": 76.414
+    },
+    {
+     "w": "Hausmeister",
+     "start": 76.444,
+     "ende": 77.036
+    },
+    {
+     "w": "selbst.",
+     "start": 77.066,
+     "ende": 77.448
+    }
+   ]
+  },
+  {
+   "nr": 33,
+   "text": "„Ein Grad wärmer!“",
+   "start": 77.798,
+   "ende": 78.794,
+   "woerter": [
+    {
+     "w": "„Ein",
+     "start": 77.798,
+     "ende": 78.054
+    },
+    {
+     "w": "Grad",
+     "start": 78.084,
+     "ende": 78.382
+    },
+    {
+     "w": "wärmer!“",
+     "start": 78.412,
+     "ende": 78.794
+    }
+   ]
+  }
+ ]
+}
