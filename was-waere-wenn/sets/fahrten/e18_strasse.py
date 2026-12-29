@@ -1,0 +1,54 @@
+"""Fahrten e18_strasse. Namen <ansicht>_<name>. Probe: E11_PROBE=<ordner> [E11_EINS=1]
+z = dict(...) sind die Angaben fuer zustand(): Tueren und Fluegel, die in dieser Fahrt offen stehen."""
+from functools import partial
+import e11_bhilfe
+from e11_bhilfe import zug, kreis
+e11_bhilfe.stoffe()
+_G = partial(e11_bhilfe.F, 'e18_strasse', ANSICHT, **({} if '--final' in sys.argv else {'flicken': 0}))
+
+
+def _F(id, *S, z={}, **k):
+    _G(id, *S, vorher=partial(zustand, **z), **k)
+
+
+_du, _li = [P(DU, .75, -1.0)], [P((1.5, '#a884d0'), 1.0, -11.5, .25)]
+_reihe = [P((1.6 + .06 * (i * 7 % 5), ('#c94a3a', '#4f6fa8', '#d9a53a', '#5a9a6a', '#8a6fd0')[i % 5]), 12 - 2 * i, -2) for i in range(13)]
+_weit = zug((5.6, -9.3, 1.75), (.55, 0, 1.6), (4.9, -8.4, 1.65), (.55, 0, 1.5), 31, 2)
+V = ANSICHT
+# ---- Haustuer: in jeder Ansicht dieselben Kameras, damit 01, 08 und 12 deckungsgleich sind
+_F('tuer', *zug((3.5, -3.5, 1.5), (.45, -.5, 1.12), (3.0, -3.0, 1.42), (.5, -.5, 1.12), 30, 2), puppen=_du)
+_F('weit', *_weit, puppen=_du)
+if V in 'mndt':
+    _F('klingel', *zug((.80, -.68, 1.25), (.90, 0, 1.22), (.84, -.52, 1.235), (.915, 0, 1.22), 36, 2))
+    _F('du', *zug((-1.35, -1.45, 1.32), (1.0, -1.22, 1.18), (-1.0, -1.42, 1.28), (1.0, -1.2, 1.18), 34, 2), puppen=_du)
+    _F('tief', *zug((-.3, -2.75, .24), (.6, -.9, .17), (.0, -2.5, .2), (.65, -.9, .17), 38, 2), puppen=_du)
+if V in 'ma':
+    _gz = {} if V == 'a' else dict(nachbar={(-7, 1): AUF})
+    _F('laengs', *zug((6.4, -4.9, 1.85), (-8, -1.7, 1.15), (5.0, -4.7, 1.75), (-8, -1.7, 1.15), 30, 2), puppen=_reihe)
+    _F('laengslang', *zug((14, -6.5, 1.5), (13.2, 0, 1.45), (-14, -6.5, 1.5), (-14.8, 0, 1.45), 30, 15), puppen=_reihe)
+    _F('nachbar', *zug((-4.9, -4.2, 1.5), (-6.8, -.3, 1.15), (-5.2, -3.7, 1.45), (-6.8, -.3, 1.15), 31, 2), puppen=[P(PAPA, -7, .15)] if V == 'a' else [P(PAPA, -7.7, -1.0)])
+if V == 'm':
+    _F('nachbarauf', *zug((-4.9, -4.2, 1.5), (-6.8, -.3, 1.15), (-5.2, -3.7, 1.45), (-6.8, -.3, 1.15), 31, 2), puppen=[P(PAPA, -7, .15)], z=dict(nachbar={(-7, 1): AUF}))
+if V in 'mdt':
+    _F('gegen', *zug((2.3, -3.0, 1.6), (.2, -11, 1.75), (2.0, -3.9, 1.6), (.3, -11, 1.75), 32, 2), puppen=_li)
+    _F('gegennah', *zug((1.5, -7.9, 1.6), (1.0, -11, 1.72), (1.35, -8.5, 1.62), (1.0, -11, 1.72), 34, 2), puppen=_li, z=dict(fenster=0))
+if V == 'm':
+    _F('gegenauf', *zug((1.5, -7.9, 1.6), (1.0, -11, 1.72), (1.35, -8.5, 1.62), (1.0, -11, 1.72), 34, 2), puppen=_li, z=dict(fenster=100))
+    _F('lindnertuer', *zug((.9, -6.6, 1.5), (-1.3, -11, 1.15), (.5, -7.2, 1.45), (-1.3, -11, 1.15), 31, 2), puppen=[P((1.5, '#a884d0'), -1.6, -10.4)], z=dict(lindner=AUF))
+    _F('ausfenster', *zug((1.35, -12.6, 1.6), (.7, 0, .9), (1.2, -12.2, 1.6), (.7, 0, .85), 30, 2), puppen=_du, z=dict(fenster=100))
+    _F('fenster', *zug((2.0, -1.7, 1.62), (2.42, 3.4, 1.3), (2.15, -1.0, 1.62), (2.4, 3.4, 1.25), 28, 2))
+    _F('laster', *zug((3.0, -4.6, 1.6), (22, -5.2, 1.7), (4.6, -4.7, 1.6), (22, -5.2, 1.75), 42, 2))
+    _F('tonnen', *zug((-15.2, -5.4, 1.4), (-14.6, 0, 1.0), (-12.4, -5.4, 1.4), (-11.8, 0, 1.0), 30, 3), puppen=[P(DU, -13.5, -1.4)])
+    _F('ampel', *zug((-16.9, -6.3, 1.5), (-12.4, -2.0, 1.45), (-16.4, -5.8, 1.45), (-12.4, -2.0, 1.45), 29, 2), puppen=[P(PAPA, -12.3, -2.0), P(DU, -13.9, -1.7)])
+    _F('ampelgruen', *zug((-16.9, -6.3, 1.5), (-12.4, -2.0, 1.45), (-16.4, -5.8, 1.45), (-12.4, -2.0, 1.45), 29, 2), puppen=[P(PAPA, -12.3, -2.0), P(DU, -13.9, -1.7)], z=dict(ampel='gruen'))
+if V in 'dn':
+    _F('tuerauf', *zug((3.5, -3.5, 1.5), (.45, -.5, 1.12), (3.0, -3.0, 1.42), (.5, -.5, 1.12), 30, 2), puppen=[P(DU, .75, -1.0), P(PAPA, 0, .4)], z=dict(haupt=AUF))
+    _F('innen', *zug((.12, 3.2, 1.52), (.2, -2, 1.08), (.12, 2.75, 1.48), (.2, -2, 1.08), 28, 2), puppen=[P(DU, .3, -1.0)], z=dict(haupt=AUF))
+if V == 't':
+    _F('laengs', *zug((6.4, -4.9, 1.85), (-8, -1.7, 1.15), (5.0, -4.7, 1.75), (-8, -1.7, 1.15), 30, 2), puppen=_reihe)
+    _F('seite', *zug((3.4, -8.6, 1.6), (1.9, 0, 1.35), (-.4, -8.6, 1.6), (-1.9, 0, 1.35), 29, 3), puppen=_reihe)
+if V == 'a':
+    _F('alle', *zug((13.0, -5.5, 2.5), (-9, -5.4, 1.0), (10.0, -5.5, 2.1), (-9, -5.4, 1.05), 29, 3), puppen=[P(PAPA, x, .1) for x in (7, 0, -7, -14)] + [P(PAPA, x, -11.1) for x in (7, -1.6, -7, -14)])
+    _F('gegen', *zug((3.6, -2.6, 1.7), (-.4, -11, 1.75), (2.4, -2.9, 1.65), (-.6, -11, 1.7), 27, 2), puppen=_li, z=dict(fenster=100))
+if V == 'd':                                                                          # wie weit, von der anderen Seite: Mira vor DUs Tuer (08 Z13)
+    _F('weits', *zug((-6.4, -9.2, 1.75), (.3, 0, 1.6), (-5.7, -8.3, 1.65), (.35, 0, 1.5), 31, 2), puppen=_du)
