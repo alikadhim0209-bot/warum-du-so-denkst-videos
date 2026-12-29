@@ -1,0 +1,14 @@
+# Teil G, Kapitel 07 bis 12: Fahrten fuer den Endlauf (in was-waere-wenn ausfuehren). Fahrten, die auch in final_f.txt stehen, nur einmal rechnen.
+python3 sets/e17_garten.py --view t --fahrt t_g_anflug,t_g_blank,t_g_vorn,t_g_sommer,t_g_gesicht,t_g_ruecken,t_g_faust,t_g_schlag,t_g_tief,t_g10_super --final
+python3 sets/e17_garten.py --view f --fahrt f_g_tief,f_g08_funke,f_g08_wagen,f_g08_schlauch,f_g08_frosch,f_g08_rohr,f_g08_weg,f_g08_gesicht,f_g08_gras,f_g08_feuer,f_g08_rauch,f_g08_papa,f_g08_unten,f_g08_knie,f_g08_bitte,f_g08_kreis,f_g09_tisch,f_g09_nase,f_g09_himmel,f_g09_glas,f_g09_sechs,f_g09_blaetter,f_g09_harms,f_g09_sachlich,f_g09_wall,f_g09_blick --final
+python3 sets/e17_stadt.py --view f --fahrt f_tot --final
+python3 sets/e17_stadt.py --view b --fahrt b_tot --final
+python3 sets/e17_garten.py --view b --fahrt b_g09_zaeune,b_g09_flucht,b_g09_gegen,b_g09_loch,b_g09_mama,b_g10_weit,b_g10_platz,b_g10_zwei,b_g10_wieland,b_g10_du,b_g10_hoch,b_g10_schirm,b_g10_dunah,b_g10_schuh,b_g10_traene,b_g10_tropfen --final
+python3 sets/e17_garten.py --view n --fahrt n_g10_haus,n_g10_hinab,n_g10_decke,n_g10_glas --final
+python3 sets/e17_kueche.py --view g --fahrt g_koerb,g_tisch,g_blank,g_du --final
+python3 sets/e17_zimmer.py --view n --fahrt n_bettnah --final
+python3 sets/e17_stadt.py --view r --fahrt r_tot,r_g11_bogen --final
+python3 sets/e17_garten.py --view r --fahrt r_g11_zaun,r_g11_tonnen,r_g11_mama,r_g11_zwei,r_g11_du,r_g11_schuh,r_g11_tuer,r_g11_alle,r_g11_matsch,r_g11_sommer,r_g11_harms,r_g11_weit,r_g12_schirm,r_g12_aermel,r_g12_stiefel,r_g12_nah --final
+python3 sets/e17_freibad.py --view n --fahrt n_tafel,n_becken --final
+python3 sets/e17_zimmer.py --view t --fahrt t_wuehlt,t_gesicht --final
+python3 sets/e17_garten.py --view e --fahrt e_g12_elf,e_g12_socke,e_g12_napf,e_g12_lauf,e_g12_ende --final

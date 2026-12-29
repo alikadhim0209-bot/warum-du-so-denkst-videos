@@ -111,3 +111,6 @@ if ANSICHT == 'a' and _will.startswith('n'):
     Ln('n4', ((6.6, 3.0, 1.0), (9.6, 7.6, 1.08), 29), ((6.8, 3.2, 1.0), (9.6, 7.6, 1.08), 29))              # Gegenblick nach Nordosten
     Ln('n5', ((-9.6, 1.0, 1.35), (-16.0, 7.6, 1.2), 27), ((-10.2, 1.4, 1.35), (-16.0, 7.6, 1.2), 27))       # auf das linke Tor
     Ln('n6', ((-6.0, 2.2, 1.4), (-3.6, 14, 1.5), 27), ((-5.0, 2.2, 1.4), (-2.6, 14, 1.5), 27))              # Mittelfeld
+# Folge 17, Teil F, 02 igel: Schiedsrichter (-.2, 4.4) zeigt auf den Punkt, DU (-1.6, 3.9), Tor rechts, Schule hinten
+fahrt('sportplatz', 'e17_elfer', [{'pos': (-2.9, -.6, 1.35), 'ziel': (.4, 5.0, 1.25), 'linse': 28}, {'pos': (-2.0, .2, 1.3), 'ziel': (.3, 5.0, 1.3), 'linse': 28}]) if ANSICHT == 'a' and sys.argv[sys.argv.index('--fahrt') + 1] in ('alle', 'e17_elfer') else None
+fahrt('sportplatz', 'e17_schiri', [{'pos': (-.9, 1.5, 1.45), 'ziel': (-.1, 4.6, 1.62), 'linse': 30}, {'pos': (-.65, 2.0, 1.45), 'ziel': (-.1, 4.6, 1.66), 'linse': 30}]) if ANSICHT == 'a' and sys.argv[sys.argv.index('--fahrt') + 1] in ('alle', 'e17_schiri') else None
