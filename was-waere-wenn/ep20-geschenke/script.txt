@@ -58,7 +58,7 @@ N: Abends sitzt du im Flur, neben dem Zettel. Mama bleibt in der Tür stehen. [p
 DU: Von wem ist der eigentlich?
 MAMA: Von jemandem, der nicht ans Gewicht gedacht hat. [p0.5]
 DU: Kenn ich den?
-MAMA: Du hast ihn mal sehr gut gekannt. [p0.7]
+MAMA: Ja. Aber das ist lange her. [p0.7]
 N: An der Wand hängt das Foto von Opa. Du fragst nicht weiter. [p0.8]
 
 ## 06 dreihundert

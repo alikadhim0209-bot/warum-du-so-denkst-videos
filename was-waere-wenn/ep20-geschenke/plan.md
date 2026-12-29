@@ -27,7 +27,7 @@ Was daraus folgt, nur zeigen, nicht als neue Regel erklären:
 
 **Warum Mama nichts sagt:** „Du hättest ihn sofort eingelöst.“ – „Dann wäre er weg gewesen.“ Eine Antwort für beide Fragen (warum nie eingelöst, warum nie erzählt). Warum sie damals dort saß, bleibt offen, nur das Bild: dunkler Flur, Jacke noch an.
 
-**Faire Spuren** (03 bis 05): keiner kriegt ihn hoch · Uwe: „Der ist eingepackt.“ · Mama bindet Schuhe zu und hat Hausschuhe an · sie rückt eine gerade Jacke gerade, während DU sagt „Ich kann das einfach nicht.“ · „Von jemandem, der nicht ans Gewicht gedacht hat.“ · „Du hast ihn mal sehr gut gekannt.“ · das Huhn vom Kindergartenkind ist das Schwerste in 02.
+**Faire Spuren** (03 bis 05): keiner kriegt ihn hoch · Uwe: „Der ist eingepackt.“ · Mama bindet Schuhe zu und hat Hausschuhe an · sie rückt eine gerade Jacke gerade, während DU sagt „Ich kann das einfach nicht.“ · „Von jemandem, der nicht ans Gewicht gedacht hat.“ · „Ja. Aber das ist lange her.“ · das Huhn vom Kindergartenkind ist das Schwerste in 02.
 **Nur im Bild:** ein Strich blauer Wachsstift an einer Knickkante (03, eine Sekunde) · am Türrahmen im Flur Messstriche, bei „4“ in Kinderschrift ein Name mit falsch herum geschriebenem N, ebenfalls blau · Mama steht in 05 in der Tür und setzt sich nicht, obwohl neben DU Platz ist.
 **Falsche Fährte:** Foto von Opa im Flur, schon in 03 im Bild, in 05 genannt. Freundlich, kein Trauerflor. Mama sieht es in 05 **nicht** an, sie sieht DU an.
 **Nie vor 08 zeigen:** dass innen Schrift ist. Ab dem Ruck (07) ist der Zettel halb offen, das Seil hat das Papier aufgezogen.
@@ -58,10 +58,10 @@ Der Zettel: `GUTSCHEIN 1 MAL NICHT ALLEIN SEIN` = 9 + 3 + 5 + 6 + 4 = 27 Buchsta
 4. Klein aus Vorhandenem: Festwiese als Hochzeit, Kindergarten, Straße mit Sportwagen, Emils Zimmer, Küche mit Waage und Tisch, Garage.
 
 ## Was früh auftaucht und später zählt
-Zettel (01 → 11) · Suppe (01 → 07, 10) · „Der will nur nach oben.“ und die Leine (02 → 10 „Na lauf.“) · Gutscheine schweben (02 → 08 „Oh Gott.“) · „Eingelöst ist eingelöst.“ (02 → 09, 11) · Omas Socken (03 → 06, 07, 10) · Seil und Knoten (03 → 07) · „Der ist eingepackt.“ (03 → 09) · Mütze (03 → 09) · Schuhe zubinden (03 → 11) · Stein auf dem Teppich (04 → 11) · geklebter Tisch schwebt (05 → 07) · „Du hast ihn mal sehr gut gekannt.“ (05 → 08) · Onkel nur am Telefon (06 → 11) · „weg gewesen“ (09 → 11 „Du nicht.“).
+Zettel (01 → 11) · Suppe (01 → 07, 10) · „Der will nur nach oben.“ und die Leine (02 → 10 „Na lauf.“) · Gutscheine schweben (02 → 08 „Oh Gott.“) · „Eingelöst ist eingelöst.“ (02 → 09, 11) · Omas Socken (03 → 06, 07, 10) · Seil und Knoten (03 → 07) · „Der ist eingepackt.“ (03 → 09) · Mütze (03 → 09) · Schuhe zubinden (03 → 11) · Stein auf dem Teppich (04 → 11) · geklebter Tisch schwebt (05 → 07) · „Ja. Aber das ist lange her.“ (05 → 08) · Onkel nur am Telefon (06 → 11) · „weg gewesen“ (09 → 11 „Du nicht.“).
 
 ## Gefühl
-09 ohne Witz, eine ruhige Kamera, der Flur hängt schief, die beiden sitzen gerade. In 11 passiert nach „einlösen“ fast nichts: zwei Leute auf dem Boden, Licht wandert, Papier raschelt. Kein Weinen nötig. Niemand spricht aus, was DU gesucht hat.
+09 ohne Witz. Mama ist in der Rückblende sichtbar traurig und allein (Jacke an, dunkler Flur, sie sitzt am Boden, Augen offen und feucht); ein Kind muss das ohne Satz verstehen. Eine ruhige Kamera, der Flur hängt schief, die beiden sitzen gerade. In 11 passiert nach „einlösen“ fast nichts: zwei Leute auf dem Boden, Licht wandert, Papier raschelt. Kein Weinen nötig. Niemand spricht aus, was DU gesucht hat.
 Gefahr bleibt freundlich: Niemand hängt außen am Haus, niemand fällt weiter als bis zum Teppich, Fensterbank immer hoch genug.
 
 ## Abstand
