@@ -1,0 +1,960 @@
+{
+ "vorlaeufig": true,
+ "dauer": 77.244,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Über zwei Meter!",
+   "start": 0.12,
+   "ende": 1.116,
+   "woerter": [
+    {
+     "w": "Über",
+     "start": 0.12,
+     "ende": 0.418
+    },
+    {
+     "w": "zwei",
+     "start": 0.448,
+     "ende": 0.746
+    },
+    {
+     "w": "Meter!",
+     "start": 0.776,
+     "ende": 1.116
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "So weit schiebt der Bauer diesen Stein.",
+   "start": 1.666,
+   "ende": 4.1,
+   "woerter": [
+    {
+     "w": "So",
+     "start": 1.666,
+     "ende": 1.88
+    },
+    {
+     "w": "weit",
+     "start": 1.91,
+     "ende": 2.208
+    },
+    {
+     "w": "schiebt",
+     "start": 2.238,
+     "ende": 2.662
+    },
+    {
+     "w": "der",
+     "start": 2.692,
+     "ende": 2.948
+    },
+    {
+     "w": "Bauer",
+     "start": 2.978,
+     "ende": 3.318
+    },
+    {
+     "w": "diesen",
+     "start": 3.348,
+     "ende": 3.73
+    },
+    {
+     "w": "Stein.",
+     "start": 3.76,
+     "ende": 4.1
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Er war dem Traktor im Weg.",
+   "start": 4.75,
+   "ende": 6.52,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 4.75,
+     "ende": 4.964
+    },
+    {
+     "w": "war",
+     "start": 4.994,
+     "ende": 5.25
+    },
+    {
+     "w": "dem",
+     "start": 5.28,
+     "ende": 5.536
+    },
+    {
+     "w": "Traktor",
+     "start": 5.566,
+     "ende": 5.99
+    },
+    {
+     "w": "im",
+     "start": 6.02,
+     "ende": 6.234
+    },
+    {
+     "w": "Weg.",
+     "start": 6.264,
+     "ende": 6.52
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Und wer hat es gesehen?",
+   "start": 7.27,
+   "ende": 8.796,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 7.27,
+     "ende": 7.526
+    },
+    {
+     "w": "wer",
+     "start": 7.556,
+     "ende": 7.812
+    },
+    {
+     "w": "hat",
+     "start": 7.842,
+     "ende": 8.098
+    },
+    {
+     "w": "es",
+     "start": 8.128,
+     "ende": 8.342
+    },
+    {
+     "w": "gesehen?",
+     "start": 8.372,
+     "ende": 8.796
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Nur du!",
+   "start": 9.046,
+   "ende": 9.546,
+   "woerter": [
+    {
+     "w": "Nur",
+     "start": 9.046,
+     "ende": 9.302
+    },
+    {
+     "w": "du!",
+     "start": 9.332,
+     "ende": 9.546
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Dann kommt Clara mit ihrer alten Karte.",
+   "start": 10.796,
+   "ende": 13.23,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 10.796,
+     "ende": 11.094
+    },
+    {
+     "w": "kommt",
+     "start": 11.124,
+     "ende": 11.464
+    },
+    {
+     "w": "Clara",
+     "start": 11.494,
+     "ende": 11.834
+    },
+    {
+     "w": "mit",
+     "start": 11.864,
+     "ende": 12.12
+    },
+    {
+     "w": "ihrer",
+     "start": 12.15,
+     "ende": 12.49
+    },
+    {
+     "w": "alten",
+     "start": 12.52,
+     "ende": 12.86
+    },
+    {
+     "w": "Karte.",
+     "start": 12.89,
+     "ende": 13.23
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "„Moment.",
+   "start": 13.98,
+   "ende": 14.362,
+   "woerter": [
+    {
+     "w": "„Moment.",
+     "start": 13.98,
+     "ende": 14.362
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Der Stein steht falsch!“ Sie misst.",
+   "start": 14.612,
+   "ende": 17.696,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 14.612,
+     "ende": 14.868
+    },
+    {
+     "w": "Stein",
+     "start": 14.898,
+     "ende": 15.238
+    },
+    {
+     "w": "steht",
+     "start": 15.268,
+     "ende": 15.608
+    },
+    {
+     "w": "falsch!“",
+     "start": 15.638,
+     "ende": 16.02
+    },
+    {
+     "w": "Sie",
+     "start": 17.07,
+     "ende": 17.326
+    },
+    {
+     "w": "misst.",
+     "start": 17.356,
+     "ende": 17.696
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Sie misst noch mal.",
+   "start": 17.946,
+   "ende": 19.186,
+   "woerter": [
+    {
+     "w": "Sie",
+     "start": 17.946,
+     "ende": 18.202
+    },
+    {
+     "w": "misst",
+     "start": 18.232,
+     "ende": 18.572
+    },
+    {
+     "w": "noch",
+     "start": 18.602,
+     "ende": 18.9
+    },
+    {
+     "w": "mal.",
+     "start": 18.93,
+     "ende": 19.186
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Und rennt!",
+   "start": 20.836,
+   "ende": 21.462,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 20.836,
+     "ende": 21.092
+    },
+    {
+     "w": "rennt!",
+     "start": 21.122,
+     "ende": 21.462
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Im Rathaus lacht der Bürgermeister.",
+   "start": 22.612,
+   "ende": 24.642,
+   "woerter": [
+    {
+     "w": "Im",
+     "start": 22.612,
+     "ende": 22.826
+    },
+    {
+     "w": "Rathaus",
+     "start": 22.856,
+     "ende": 23.28
+    },
+    {
+     "w": "lacht",
+     "start": 23.31,
+     "ende": 23.65
+    },
+    {
+     "w": "der",
+     "start": 23.68,
+     "ende": 23.936
+    },
+    {
+     "w": "Bürgermeister.",
+     "start": 23.966,
+     "ende": 24.642
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "„Wegen eines Steins?“ Dann sieht er die Karte.",
+   "start": 24.892,
+   "ende": 28.432,
+   "woerter": [
+    {
+     "w": "„Wegen",
+     "start": 24.892,
+     "ende": 25.232
+    },
+    {
+     "w": "eines",
+     "start": 25.262,
+     "ende": 25.602
+    },
+    {
+     "w": "Steins?“",
+     "start": 25.632,
+     "ende": 26.014
+    },
+    {
+     "w": "Dann",
+     "start": 26.864,
+     "ende": 27.162
+    },
+    {
+     "w": "sieht",
+     "start": 27.192,
+     "ende": 27.532
+    },
+    {
+     "w": "er",
+     "start": 27.562,
+     "ende": 27.776
+    },
+    {
+     "w": "die",
+     "start": 27.806,
+     "ende": 28.062
+    },
+    {
+     "w": "Karte.",
+     "start": 28.092,
+     "ende": 28.432
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Und schluckt.",
+   "start": 28.682,
+   "ende": 29.434,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 28.682,
+     "ende": 28.938
+    },
+    {
+     "w": "schluckt.",
+     "start": 28.968,
+     "ende": 29.434
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Was ist das für ein Stein?",
+   "start": 31.084,
+   "ende": 32.854,
+   "woerter": [
+    {
+     "w": "Was",
+     "start": 31.084,
+     "ende": 31.34
+    },
+    {
+     "w": "ist",
+     "start": 31.37,
+     "ende": 31.626
+    },
+    {
+     "w": "das",
+     "start": 31.656,
+     "ende": 31.912
+    },
+    {
+     "w": "für",
+     "start": 31.942,
+     "ende": 32.198
+    },
+    {
+     "w": "ein",
+     "start": 32.228,
+     "ende": 32.484
+    },
+    {
+     "w": "Stein?",
+     "start": 32.514,
+     "ende": 32.854
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Weg mit dem Moos!",
+   "start": 33.604,
+   "ende": 34.76,
+   "woerter": [
+    {
+     "w": "Weg",
+     "start": 33.604,
+     "ende": 33.86
+    },
+    {
+     "w": "mit",
+     "start": 33.89,
+     "ende": 34.146
+    },
+    {
+     "w": "dem",
+     "start": 34.176,
+     "ende": 34.432
+    },
+    {
+     "w": "Moos!",
+     "start": 34.462,
+     "ende": 34.76
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Achtzehnhundertneunzehn!",
+   "start": 35.01,
+   "ende": 36.106,
+   "woerter": [
+    {
+     "w": "Achtzehnhundertneunzehn!",
+     "start": 35.01,
+     "ende": 36.106
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Hier Belgien.",
+   "start": 37.156,
+   "ende": 37.908,
+   "woerter": [
+    {
+     "w": "Hier",
+     "start": 37.156,
+     "ende": 37.454
+    },
+    {
+     "w": "Belgien.",
+     "start": 37.484,
+     "ende": 37.908
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Da Frankreich.",
+   "start": 38.158,
+   "ende": 38.952,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 38.158,
+     "ende": 38.372
+    },
+    {
+     "w": "Frankreich.",
+     "start": 38.402,
+     "ende": 38.952
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Das ist ein Grenzstein!",
+   "start": 39.802,
+   "ende": 41.21,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 39.802,
+     "ende": 40.058
+    },
+    {
+     "w": "ist",
+     "start": 40.088,
+     "ende": 40.344
+    },
+    {
+     "w": "ein",
+     "start": 40.374,
+     "ende": 40.63
+    },
+    {
+     "w": "Grenzstein!",
+     "start": 40.66,
+     "ende": 41.21
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Ist Frankreich jetzt kleiner?",
+   "start": 42.96,
+   "ende": 44.62,
+   "woerter": [
+    {
+     "w": "Ist",
+     "start": 42.96,
+     "ende": 43.216
+    },
+    {
+     "w": "Frankreich",
+     "start": 43.246,
+     "ende": 43.796
+    },
+    {
+     "w": "jetzt",
+     "start": 43.826,
+     "ende": 44.166
+    },
+    {
+     "w": "kleiner?",
+     "start": 44.196,
+     "ende": 44.62
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Nein.",
+   "start": 45.57,
+   "ende": 45.868,
+   "woerter": [
+    {
+     "w": "Nein.",
+     "start": 45.57,
+     "ende": 45.868
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "Die Grenze steht im Vertrag.",
+   "start": 46.118,
+   "ende": 47.854,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 46.118,
+     "ende": 46.374
+    },
+    {
+     "w": "Grenze",
+     "start": 46.404,
+     "ende": 46.786
+    },
+    {
+     "w": "steht",
+     "start": 46.816,
+     "ende": 47.156
+    },
+    {
+     "w": "im",
+     "start": 47.186,
+     "ende": 47.4
+    },
+    {
+     "w": "Vertrag.",
+     "start": 47.43,
+     "ende": 47.854
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "Aber der Stein muss zurück!",
+   "start": 48.104,
+   "ende": 49.798,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 48.104,
+     "ende": 48.402
+    },
+    {
+     "w": "der",
+     "start": 48.432,
+     "ende": 48.688
+    },
+    {
+     "w": "Stein",
+     "start": 48.718,
+     "ende": 49.058
+    },
+    {
+     "w": "muss",
+     "start": 49.088,
+     "ende": 49.386
+    },
+    {
+     "w": "zurück!",
+     "start": 49.416,
+     "ende": 49.798
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "text": "Alle zeigen auf den Bauern.",
+   "start": 50.448,
+   "ende": 52.142,
+   "woerter": [
+    {
+     "w": "Alle",
+     "start": 50.448,
+     "ende": 50.746
+    },
+    {
+     "w": "zeigen",
+     "start": 50.776,
+     "ende": 51.158
+    },
+    {
+     "w": "auf",
+     "start": 51.188,
+     "ende": 51.444
+    },
+    {
+     "w": "den",
+     "start": 51.474,
+     "ende": 51.73
+    },
+    {
+     "w": "Bauern.",
+     "start": 51.76,
+     "ende": 52.142
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "text": "„Ich war das nicht!“ Dann schieb ihn zurück!",
+   "start": 53.092,
+   "ende": 56.548,
+   "woerter": [
+    {
+     "w": "„Ich",
+     "start": 53.092,
+     "ende": 53.348
+    },
+    {
+     "w": "war",
+     "start": 53.378,
+     "ende": 53.634
+    },
+    {
+     "w": "das",
+     "start": 53.664,
+     "ende": 53.92
+    },
+    {
+     "w": "nicht!“",
+     "start": 53.95,
+     "ende": 54.29
+    },
+    {
+     "w": "Dann",
+     "start": 55.14,
+     "ende": 55.438
+    },
+    {
+     "w": "schieb",
+     "start": 55.468,
+     "ende": 55.85
+    },
+    {
+     "w": "ihn",
+     "start": 55.88,
+     "ende": 56.136
+    },
+    {
+     "w": "zurück!",
+     "start": 56.166,
+     "ende": 56.548
+    }
+   ]
+  },
+  {
+   "nr": 25,
+   "text": "Der Stein rührt sich nicht!",
+   "start": 56.798,
+   "ende": 58.492,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 56.798,
+     "ende": 57.054
+    },
+    {
+     "w": "Stein",
+     "start": 57.084,
+     "ende": 57.424
+    },
+    {
+     "w": "rührt",
+     "start": 57.454,
+     "ende": 57.794
+    },
+    {
+     "w": "sich",
+     "start": 57.824,
+     "ende": 58.122
+    },
+    {
+     "w": "nicht!",
+     "start": 58.152,
+     "ende": 58.492
+    }
+   ]
+  },
+  {
+   "nr": 26,
+   "text": "War er es wirklich?",
+   "start": 62.642,
+   "ende": 63.882,
+   "woerter": [
+    {
+     "w": "War",
+     "start": 62.642,
+     "ende": 62.898
+    },
+    {
+     "w": "er",
+     "start": 62.928,
+     "ende": 63.142
+    },
+    {
+     "w": "es",
+     "start": 63.172,
+     "ende": 63.386
+    },
+    {
+     "w": "wirklich?",
+     "start": 63.416,
+     "ende": 63.882
+    }
+   ]
+  },
+  {
+   "nr": 27,
+   "text": "Die Zeitungen sind sich nicht einig.",
+   "start": 64.132,
+   "ende": 66.322,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 64.132,
+     "ende": 64.388
+    },
+    {
+     "w": "Zeitungen",
+     "start": 64.418,
+     "ende": 64.926
+    },
+    {
+     "w": "sind",
+     "start": 64.956,
+     "ende": 65.254
+    },
+    {
+     "w": "sich",
+     "start": 65.284,
+     "ende": 65.582
+    },
+    {
+     "w": "nicht",
+     "start": 65.612,
+     "ende": 65.952
+    },
+    {
+     "w": "einig.",
+     "start": 65.982,
+     "ende": 66.322
+    }
+   ]
+  },
+  {
+   "nr": 28,
+   "text": "Aber du hast ihn doch gesehen!",
+   "start": 66.972,
+   "ende": 68.91,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 66.972,
+     "ende": 67.27
+    },
+    {
+     "w": "du",
+     "start": 67.3,
+     "ende": 67.514
+    },
+    {
+     "w": "hast",
+     "start": 67.544,
+     "ende": 67.842
+    },
+    {
+     "w": "ihn",
+     "start": 67.872,
+     "ende": 68.128
+    },
+    {
+     "w": "doch",
+     "start": 68.158,
+     "ende": 68.456
+    },
+    {
+     "w": "gesehen!",
+     "start": 68.486,
+     "ende": 68.91
+    }
+   ]
+  },
+  {
+   "nr": 29,
+   "text": "Falsch!",
+   "start": 71.56,
+   "ende": 71.942,
+   "woerter": [
+    {
+     "w": "Falsch!",
+     "start": 71.56,
+     "ende": 71.942
+    }
+   ]
+  },
+  {
+   "nr": 30,
+   "text": "Du hast nur ein Gerücht gesehen.",
+   "start": 72.192,
+   "ende": 74.214,
+   "woerter": [
+    {
+     "w": "Du",
+     "start": 72.192,
+     "ende": 72.406
+    },
+    {
+     "w": "hast",
+     "start": 72.436,
+     "ende": 72.734
+    },
+    {
+     "w": "nur",
+     "start": 72.764,
+     "ende": 73.02
+    },
+    {
+     "w": "ein",
+     "start": 73.05,
+     "ende": 73.306
+    },
+    {
+     "w": "Gerücht",
+     "start": 73.336,
+     "ende": 73.76
+    },
+    {
+     "w": "gesehen.",
+     "start": 73.79,
+     "ende": 74.214
+    }
+   ]
+  },
+  {
+   "nr": 31,
+   "text": "„Pst!",
+   "start": 74.864,
+   "ende": 75.12,
+   "woerter": [
+    {
+     "w": "„Pst!",
+     "start": 74.864,
+     "ende": 75.12
+    }
+   ]
+  },
+  {
+   "nr": 32,
+   "text": "Hast du schon gehört?“",
+   "start": 75.37,
+   "ende": 76.694,
+   "woerter": [
+    {
+     "w": "Hast",
+     "start": 75.37,
+     "ende": 75.668
+    },
+    {
+     "w": "du",
+     "start": 75.698,
+     "ende": 75.912
+    },
+    {
+     "w": "schon",
+     "start": 75.942,
+     "ende": 76.282
+    },
+    {
+     "w": "gehört?“",
+     "start": 76.312,
+     "ende": 76.694
+    }
+   ]
+  }
+ ]
+}
