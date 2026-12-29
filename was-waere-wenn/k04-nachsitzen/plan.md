@@ -46,7 +46,7 @@ Klassenzimmer und Schulflur (**neu**, `k4_schule`)
 | 31 | 66,1 | Einen größeren Topf. Alle essen. Letztes Bild: Milo grinst uns an wie am Anfang | topf 66,3, kauen_viele 66,6 |
 | 32 | 67,9 | (wie davor) | munch 68,0 |
 
-**Fehlende Klänge:** `ente` (ein kurzes, trockenes Quaken, Bild 17).
+**Fehlende Klänge:** keine.
 **Wasserzeichen:** Tafel (Bild 1, 2), Unterschriftenliste (10), Klassenbuch (19).
 **Titel:** Er muss IMMER nachsitzen. Der Grund steht im Klassenbuch.
 **Erster Kommentar:** Welcher Lehrer war strenger, als er wirklich war? 🍝
