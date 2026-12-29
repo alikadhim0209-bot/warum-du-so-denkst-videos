@@ -30,7 +30,9 @@ module.exports = T => {
   const W11 = require('../../ep11-tuerklinke/shots3d/_teil_c_sturm.js')(T, H), H16 = require('../../ep16-stufen/shots3d/_h.js')(T); H.flaeche = H16.flaeche; H.malen = H16.malen; H.schrift = H16.schrift; H.rauschen = W11.rauschen; H.sicht = W11.sicht; H.schritte = H16.schritte;
   const wert = (k, v, d) => v === undefined ? d : isK(v) ? k.wkf(v) : v; H.wert = wert;
   const RAND = [.012, -.012, '#fff4d6', .5]; H.RAND = RAND;
-  const A = H.A = (k, n, welt, o = {}) => k.actor(n, { welt, ruhig: true, licht: RAND, ...o, ...(o.licht === 0 ? { licht: undefined } : {}) });
+  // H.offen = 1 (Teil F, 01 bis 06): DU schaut offen, keine halb zugefallenen Lider
+  const AUF = {}; for (const e of ['sad', 'neutral', 'deadpan', 'smile', 'awkward', 'annoyed', 'think', 'smug']) { R.EMO[e + '_auf'] = { ...R.EMO[e], eyes: 'open', lid: undefined, bags: undefined }; AUF[e] = e + '_auf'; } const auf = e => typeof e === 'string' ? AUF[e] || e : Array.isArray(e) ? e.map(q => Array.isArray(q) ? [q[0], AUF[q[1]] || q[1], ...q.slice(2)] : q) : AUF.neutral;
+  const A = H.A = (k, n, welt, o = {}) => k.actor(n, { welt, ruhig: true, licht: RAND, ...o, ...(H.offen && (n === 'du' || n === 'dus') ? { emo: auf(o.emo) } : {}), ...(o.licht === 0 ? { licht: undefined } : {}) });
   const tiefe = H.tiefe = k => { const q = k.q3; if (!q || !q.tiefe) return null; q.tiefe(); return k.zb || q.z; };
   H.sitz = (n, h = .5) => h * C.TEILE.einheiten({ ...C[n] }); H.MITTE = [960, 430]; H.STILL = { L: [.14, .9, 'relax'], R: [.14, .9, 'relax'] }; H.SCHIRMARM = { L: [.46, .42, 'grip', 0, 'front'], R: [.14, .9, 'relax'] }; H.BAUM = [12, -5, 4.5];           // Apfelbaum in e17_garten: x, y, Hoehe der Krone. In e17_stadt eigene welt angeben
 
