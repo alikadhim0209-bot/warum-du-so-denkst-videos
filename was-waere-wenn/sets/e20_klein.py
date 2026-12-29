@@ -894,6 +894,13 @@ def kueche_w():
                       ("(-.4, .1)], .5, mat('#f0604d', .4), (HX", "(-.4, .1)], .5, mat('#f4f1e6', .4), (HX"), ("box(HX, 2.3, 2.2, .36, .36, .65, mat('#e4553f', .4), .012)", "box(HX, 2.3, 2.2, .36, .36, .65, mat('#ebe7da', .4), .012)"),
                       ("FR = mat('#ffc24a', .32)", "FR = mat('#a9cdbb', .32)"), ("mat('#5fb0d8', .3), .04)", "mat('#d9534a', .3), .04)"), ("'#f0604d'", "'#d9534a'"), ("mat('#ff9a3c', .5, emit=.55)", "mat('#4a3a34', .3)"), ("['#ffe3a0', '#f6c86a', '#bfe0c8']", "['#f3ead0', '#d6e4cf', '#e6efe0']")])
     garten_vorm_fenster()
+    if any('k04_karte' in q for q in sys.argv):      # rechter Fensterfluegel steht einen Spalt offen, nach innen
+        f_ = mat('#fbf7ea', .5)
+        def fluegel():
+            for q in (-.03, -.61): box(q, 0, 0, .06, .045, 1.06, f_, .008)
+            for q in (0, 1.0): box(-.32, 0, q, .64, .045, .06, f_, .008)
+            box(-.32, 0, .6, .6, .035, .035, f_, .006); ball(-.6, -.04, .5, .022, mat('#d9b04a', .3, .7), sub=2)
+        bau(fluegel, .1 + .67, 2.46, 1.16, 32)
     # rote Toepfe auf dem Herd
     rt = mat('#cf4a40', .32, .1); HX = -1.62
     for x, y, r, h in ((HX - .16, 2.06, .1, .13), (HX + .16, 2.31, .12, .16)):

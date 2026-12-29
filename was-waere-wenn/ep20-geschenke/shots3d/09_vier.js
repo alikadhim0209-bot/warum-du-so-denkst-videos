@@ -26,7 +26,7 @@ module.exports = (S, T) => {
     damals(k, { look: [-.2, .5], pitch: .25, traenen: [[0, .3], [1.5, .55]] }); H.staub(k, [-2, .2], [.4, 1.6], [.3, 1.9], 16, '190,206,255'); });
   // Halb, an Mama vorbei zur Treppe · heran · DU, vier, barfuss im Schlafanzug, kommt zwei Stufen herunter, bleibt stehen · Haende haengen · sieht Mama · sie wischt sich schnell ueber die Wange, sieht hoch · nackte Fuesse auf Holz
   S([3, 'bist'], N, { ...ff('k09_kommt_n'), off: -.2 }, k => { k.weg([0, 1]); k.hand(1.2); nacht(k); k.sfx('schritte_barfuss', .1, .4); k.sfx('schritte_barfuss', .75, .35);
-    kind(k, [[0, 2.38, 1.95, .9], [.1, 2.38, 1.95, .9], [.45, 2.11, 1.95, .72], [.7, 2.11, 1.95, .72], [1.05, 1.84, 1.95, .54]], { blick: 188, legs: [[0, 'walk'], [1.05, 'stand']], arms: 'down', look: [-.2, .4], schatten: .4 });
+    kind(k, [[0, 2.38, 1.84, .9], [.1, 2.38, 1.84, .9], [.45, 2.11, 1.79, .72], [.7, 2.11, 1.79, .72], [1.05, 1.84, 1.74, .54]], { blick: 188, legs: [[0, 'walk'], [1.05, 'stand']], arms: 'down', look: [-.2, .4], schatten: .4 });
     damals(k, { blick: [[0, -104], [.9, -104], [1.5, -40]], look: k.t < .7 ? [-.2, .6] : [.7, -.4], traenen: .5, emo: [[0, 'traurig20'], [1.1, 'worried']] }); });
   // Nah, Zweier auf Augenhoehe: sie sitzt, das Kind steht · heran · keiner sagt etwas · Kind legt eine Hand auf ihr Knie · es sieht die Traene an, sie versucht zu laecheln und schafft es nicht · die Hand kommt nach 1 s · Stille
   S(4, N, ff('k09_zwei_n'), k => { k.weg([0, 1]); k.hand(1); nacht(k);

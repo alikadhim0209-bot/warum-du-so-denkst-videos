@@ -35,7 +35,7 @@ const ROLLEN = {
   amtfrau: frei(C16.mama, { voice: 'AMT', h: 1.76, skin: '#eec3a0', iris: '#3f5f7a', hair: 'bob', hairC: '#4a4a5c', browC: '#3a3a4a', browW: 13, glasses: 'square', glassC: '#2a3a5a', lips: '#b8505a', wrinkles: .4, outfit: 'shirt', top: '#33548a', sleeve: '#33548a', collar: '#ffffff', btn: '#dfe6f2', pants: '#26304f', shoes: '#1f2338', koerperteil: MARKE, seed: 2004 }),
   hundemann: frei(E14.nachbar, { voice: 'HUNDEMANN', outfit: 'cardigan', top: '#6f8f5a', top2: '#f4f0e0', sleeve: '#6f8f5a', short: undefined, badge: undefined, btn: '#e8d9a8', hat: 'cap', hatC: '#8a6a4a', koerperteil: undefined, seed: 2005 }),
   mama6: frei(C16.mama, { voice: 'KEINE', hair: 'long', outfit: 'coat', top: '#4f6f9a', sleeve: '#4f6f9a', collar: '#3f5a80', btn: '#e8dcc0', pants: '#3a3f58', shoes: '#4a3a4a', wrinkles: 0, bags: .9, seed: 1611 }),     // Kapitel 09, vor sechs Jahren
-  braut: frei(E10.braut), braeutigam: frei(E10.braeutigam), feuer1: frei(E15.fw1), feuer2: frei(E15.fw2), nachbarin: frei(E14.beckern), kitamama: frei(E10.kuchenfrau), kita: frei(E10.nk3),
+  braut: frei(E10.braut), braeutigam: frei(E10.braeutigam), feuer1: frei(E15.fw1), feuer2: frei(E15.fw2), nachbarin: frei(E14.beckern), kitamama: frei(E10.kuchenfrau, { old: undefined, wrinkles: 0, bags: .2, hair: 'long', hairC: '#3a221c', browC: '#2e1a16', skin: '#a8704a', iris: '#4a2e1c', lips: '#b04a50', glasses: undefined, top: '#5f9fb0' }), kita: frei(E10.nk3),
 };
 for (let i = 1; i <= 9; i++) ROLLEN['gast' + i] = frei(E15['ki' + i]);            // Kinder bei Emil (gast7 weglassen: gleiche Vorlage wie Emil)
 for (const [i, n] of ['kind1', 'kind2', 'kind3', 'freund1', 'freund2', 'freund3'].entries()) ROLLEN['gast' + (10 + i)] = frei(E14[n]);

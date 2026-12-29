@@ -29,7 +29,7 @@ module.exports = (S, T) => {
   // Halb weit · heran · DU sitzt am Tisch, loeffelt Muesli, der Kalender steht davor · Loeffel zum Mund · gemuetlich, sieht ins Leere; bei „vierzehn“ wandert der Blick zum Kalender · Loeffel klackt
   S(1, W, fk('k04_muesli_w'), k => { k.weg([0, .9]); k.hand(2); k.mood('m_verspielt'); raum(k, 'r_wohnung'); [.35, 1.75].forEach(t => k.sfx('munch', t, .35)); const v = k.w('vierzehn'), u = k.t < v ? .5 - .5 * Math.cos(k.t * 4.4) : 0;
     A(k, 'du', [.42, .6, HO], { blick: -96, emo: [[0, 'smile'], [v + .1, 'curious']], look: k.t < v ? [0, .3] : [-.8, .75], pitch: [[0, .1], [v, .1], [v + .3, .3]], hold: { L: { p: 'loeffel04' } }, arms: { L: [mix(-.05, -.12, u), mix(.35, -.05, u), 'stift', 0, 'front'], R: [.1, .5, 'relax', 0, 'front'] } });
-    mueslischale(k, .36, .02); kalender(k, -.12, .0); uhr(k, .1, 2.52, .15, 13, 49); });
+    mueslischale(k, .36, .02); kalender(k, -.12, .0); uhr(k, .1, 2.52, .15, 13, 50); });
   // Nah, tief · heran · der Loeffel bleibt stehen · Hand in der Luft · Augen gehen hinauf zur Uhr: 13:50 · 0,4 s nichts, dann der Schreck · Uhr tickt laut
   S([1, 'Um', 2], W, fk('k04_uhr_w'), k => { k.weg([0, 1]); k.hand(1.5); raum(k, 'r_wohnung', .15); [.2, .9, 1.6].forEach(t => k.sfx('tick', t, .7)); const f = k.w('fällt') + .1;
     uhr(k, .02, 2.52, .15, 13, 50); A(k, 'du', [.62, .62, .34], { blick: -100, emo: [[0, 'neutral'], [f, 'shocked']], look: k.t < .75 ? [-.3, .3] : k.t < f ? [-.55, -.95] : [0, 0], pitch: [[.6, .1], [1, -.35], [f, -.35], [f + .25, 0]], hold: { L: { p: 'loeffel04' } }, arms: { L: [.45, .02, 'stift', 0, 'front'], R: [.1, .5, 'relax', 0, 'front'] }, noblink: k.t > 1 ? 1 : 0 }); });
@@ -81,8 +81,8 @@ module.exports = (S, T) => {
   S(6, FT, { ...ff('k04_treppe_t'), lead: .45 }, k => { k.weg([0, 1, 'lin']); k.hand(1.2); k.mood('keine'); raum(k, 'r_flur', .2);
     A(k, 'du', [1.45, 1.92, .18], { blick: 196, ...H.sitzt('du', { hoehe: .36, sohle: 0 }), tilt: 12, emo: 'traurig20', look: [-.1, .85], pitch: .35, arms: { L: [-.05, .62, 'relax', 0, 'front'], R: [-.05, .62, 'relax', 0, 'front'] } }); });
   // Halb nah · langsam seitlich · Mama steht an der Garderobe, streicht eine Jacke glatt, die schon glatt hing · beide Haende am Stoff · sieht auf die Jacke, hoert aber zu DU hin · Stoff
-  S(7, FT, ff('k04_jacke_t'), k => { k.weg([0, 1, 'lin']); k.hand(1.2); raum(k, 'r_flur', .2); k.sfx('stoff', .3, .5); k.sfx('stoff', 1.3, .4); const z = 1.08 - .2 * (.5 - .5 * Math.cos(Math.max(0, k.t - .2) * 2.6)), g = k.w('Jacke');
-    A(k, 'mama', [-.24, 1.9], { blick: 22, kopf: [[0, 0], [g, 0], [g + .5, -18]], emo: [[0, 'neutral'], [g, 'gefasst20']], look: k.t < g ? [.8, .15] : [.9, .5], greif: { L: [.2, 2.14, z], R: [.26, 2.12, z - .13] }, arms: 'reach' }); });
+  S(7, FT, ff('k04_jacke_t'), k => { k.weg([0, 1, 'lin']); k.hand(1.2); raum(k, 'r_flur', .2); k.sfx('stoff', .3, .5); k.sfx('stoff', 1.3, .4); const z = 1.12 - .07 * (.5 - .5 * Math.cos(Math.max(0, k.t - .2) * 2.6)), g = k.w('Jacke');
+    A(k, 'mama', [-.1, 1.8], { blick: 34, kopf: [[0, 0], [g, 0], [g + .5, -18]], emo: [[0, 'neutral'], [g, 'gefasst20']], look: k.t < g ? [.8, .15] : [.9, .5], greif: { L: [.2, 2.12, z], R: [.3, 2.12, z - .03] }, arms: 'reach' }); });
   // Tief am Boden, der Zettel gross im Vordergrund · fast still · Mama steht dahinter, die Hand liegt noch am Aermel · die Hand sinkt · ihr Blick geht hinunter auf den Zettel, bleibt dort · 0,8 s stehen lassen · nur der Flur
   S([7, 'Die'], FT, ff('k04_boden_t'), k => { k.weg([0, 1, 'lin']); k.hand(.8); raum(k, 'r_flur', .15); const b = .55;
     A(k, 'mama', [-.3, 1.86], { blick: [[0, 10], [b, -20], [b + .7, -48]], emo: 'gefasst20', look: k.t < b ? [.8, 0] : [.55, .95], pitch: [[0, 0], [b, .1], [b + .6, .55]], arms: [[0, { L: [.1, .5, 'relax', 0, 'mid'], R: [.55, -.05, 'flach', 0, 'back'] }], [b + .3, 'down']], noblink: k.t > b + .7 ? 1 : 0 }); });
