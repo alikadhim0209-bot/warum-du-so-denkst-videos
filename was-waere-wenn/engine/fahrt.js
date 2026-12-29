@@ -142,6 +142,7 @@ function schritte(k, o, p, je) {
 }
 // Boden je Kulisse: Farbe und Staerke der Figurenschatten; gras = Halme bis zu dieser Hoehe (m) verdecken die Sohlen
 const BODEN = Object.assign({
+  e17_garten: { rgb: [10, 30, 34], schlag: .56, kontakt: .8, gras: .07 }, e17_garten_t: { rgb: [58, 34, 30], schlag: .54, kontakt: .78, gras: .08 }, e17_garten_f: { rgb: [40, 32, 40], schlag: .26, kontakt: .74, gras: .08 }, e17_garten_b: { rgb: [26, 12, 20], schlag: .2, kontakt: .74, gras: .08 }, e17_garten_r: { rgb: [24, 28, 34], schlag: .18, kontakt: .7, gras: .07 }, e17_garten_n: { rgb: [10, 14, 44], schlag: .36, kontakt: .76, gras: .07 }, e17_garten_m: { rgb: [14, 14, 44], schlag: .36, kontakt: .76, gras: .08 }, e17_stadt: { rgb: [24, 28, 44], schlag: .5, kontakt: .74 }, // Folge 17
   e15_stadt: { rgb: [30, 26, 44], schlag: .3, kontakt: .74 }, e15_stadt_gut: { rgb: [34, 24, 58], schlag: .54, kontakt: .74 }, e15_stadt_do: { rgb: [22, 20, 30], schlag: .16, kontakt: .5 }, e15_stadt_rot: { rgb: [22, 20, 30], schlag: .16, kontakt: .5 }, e15_stadt_flut: { rgb: [10, 14, 36], schlag: 0, kontakt: .3 },
   e15_wache: { rgb: [44, 34, 40], schlag: .46, kontakt: .74 }, e15_wache_mo: { rgb: [30, 30, 46], schlag: .34, kontakt: .74 }, e11_zahnarzt_r: { rgb: [40, 36, 48], schlag: .4, kontakt: .74 }, // Folge 15
   e16_haus: { rgb: [48, 20, 38], schlag: .5, kontakt: .74 }, e16_haus_d: { rgb: [40, 16, 40], schlag: .5, kontakt: .6 }, e16_keller: { rgb: [44, 22, 36], schlag: .5, kontakt: .74 }, // Folge 16
