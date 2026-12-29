@@ -70,3 +70,11 @@ Weggelassen: der zweite Teil der Zweihundert-Stunden-Erklärung, die Studie zum 
 **Beschreibung:** Ein Euro für jedes Bild, was soll da schiefgehen? Am Mittwoch malt sie nur noch Striche, am Donnerstag gar nicht mehr. Denn ein Versprechen macht aus Spaß einen Job. Wie Papa das rettet? Mit einem Pferd, das fünf Beine hat. (Die Geschichte ist erfunden. Echt ist der Versuch: Mark Lepper, David Greene und Richard Nisbett zeigten 1973, dass Kinder, denen man fürs Malen eine Urkunde versprach, später von selbst weniger malten. Kinder, die sie als Überraschung bekamen, malten einfach weiter.)
 **Erster Kommentar:** Was hast du als Kind geliebt, bis es Pflicht wurde? 🖍️ Schreib es in die Kommentare! Lass ein Like da, teile das Video mit allen Eltern, die du kennst, und abonniere den Kanal.
 **Titelbild:** Bild aus dem Film: das Mädchen hält das Blatt mit dem einen Strich hoch, Papa staunt, daneben der Münzhaufen (Sekunde 1). Text: „1 € PRO STRICH?“
+
+---
+
+## pudding (29.12.2026, Hochformat, 1:11, für Ali.Clips)
+**Titel:** Er kippt PUDDING auf die Straße. Der Raser lacht sich kaputt.
+**Beschreibung:** Achtzig, wo dreißig erlaubt ist, jeden Morgen. Briefkasten weg, Gartenzwerg weg. Also füllt Opa gelben Glibber in eine Gummimatte, und Rico lacht. Bis er mit Vollgas drüberfährt. Wer langsam fährt, sinkt weich ein. Wer rast, fährt gegen Stein. (Die Geschichte ist erfunden und übertrieben. Echt ist die Idee: Eine spanische Firma hat Schwellen mit so einer Flüssigkeit gebaut, unter anderem lag eine in Villanueva de Tapia. Sie bleibt weich, wenn man langsam fährt, und wird hart, wenn man zu schnell ist. Dass Wasser mit Stärke bei einem Schlag fest wird, haben Scott Waitukaitis und Heinrich Jaeger 2012 in der Zeitschrift Nature gezeigt.)
+**Erster Kommentar:** In welcher Straße müsste so eine Matte liegen? 🍮 Schreib es in die Kommentare! Lass ein Like da, teile das Video mit jemandem, der immer zu schnell fährt, und abonniere den Kanal.
+**Titelbild:** Bild aus dem Film: Opa kippt grinsend den gelben Eimer aus (Sekunde 1). Text: „PUDDING GEGEN RASER?“
