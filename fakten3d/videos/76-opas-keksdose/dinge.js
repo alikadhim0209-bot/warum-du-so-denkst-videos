@@ -2,7 +2,7 @@
 import {T,V,lerp,clamp,stufe,zufall,malTex,rausch} from 'fakten3d';
 import * as W from 'welt';
 import {netz,smin,ellipsoid,faerben} from 'sdf';
-import {marke} from '../../engine/marke.js';
+import {marke,markeTex} from '../../engine/marke.js';
 const {PI,sin,cos,abs,exp}=Math,C=new Map(),merk=(k,f)=>{if(!C.has(k))C.set(k,f());return C.get(k)};
 const me=(g,m,e,p,r,s=true)=>{const o=new T.Mesh(g,m);if(p)o.position.set(...p);if(r)o.rotation.set(...r);o.castShadow=s;o.receiveShadow=true;e.add(o);return o};
 // ---------- Keks: r .046
@@ -71,6 +71,9 @@ export function foto(b,tex,{leer}={}){const g=new T.Group();b.s.add(g);const vo=
   const L=new T.Group();L.position.x=-FV/2;g.add(L);teil(0,FV,L);const R=new T.Group();R.position.set(FV,0,0);L.add(R);teil(FV,FB,R,leer?new T.MeshStandardMaterial({map:rm,roughness:.9}):vo);
   // knick 0 = nach hinten umgeschlagen, 1 = aufgeklappt
   g.knick=u=>{R.rotation.y=lerp(PI*.985,.10*(1-u),u);R.position.z=-.0016*(1-u)};g.knick(0);return g}
-export function rahmen(b,{eltern}={}){const g=new T.Group();(eltern||b.s).add(g);W.requisit(B=>{const m='holz:#6d452a',w=FV+.004,h=FH+.004,r=.024;for(const s of [-1,1]){B.q(r,h+r*2,.020,m,[s*(w/2+r/2-.004),-(h/2+r),0],null,{r:.005});B.q(w+.004,r,.020,m,[0,s*(h/2+r/2-.004)-r/2,0],null,{r:.005})}B.q(w+.02,h+.02,.004,'karton:#8a6a48',[0,-(h+.02)/2,-.010])})(b,{eltern:g});return g}
+export function rahmen(b,{eltern,zeichen}={}){const g=new T.Group();(eltern||b.s).add(g);W.requisit(B=>{const m='holz:#6d452a',w=FV+.004,h=FH+.004,r=.024;for(const s of [-1,1]){B.q(r,h+r*2,.020,m,[s*(w/2+r/2-.004),-(h/2+r),0],null,{r:.005});B.q(w+.004,r,.020,m,[0,s*(h/2+r/2-.004)-r/2,0],null,{r:.005})}B.q(w+.02,h+.02,.004,'karton:#8a6a48',[0,-(h+.02)/2,-.010])})(b,{eltern:g});
+  // Zeichen einzeilig auf der oberen Leiste (obere Zeile der Zeichentextur)
+  if(zeichen){const o=markeTex('die-psyche',{stil:'druck',farbe:'#f6e3b8'}),A=.155,q=new T.PlaneGeometry(.152,.152*A),u=q.attributes.uv,k=A/o.userData.seiten;for(let i=0;i<u.count;i++)u.setY(i,1-k*(1-u.getY(i)));const z=me(q,new T.MeshStandardMaterial({map:o,transparent:true,roughness:.7,polygonOffset:true,polygonOffsetFactor:-2}),g,[0,FH/2+.0095,.0106]);z.castShadow=false}
+  return g}
 // ---------- Krümel: n Stück fliegen ab T0 aus P, bleiben auf Höhe yb liegen
 export function kruemel(b,n=14,saat=1,gr=.0032){const m=new T.InstancedMesh(new T.DodecahedronGeometry(1,0),new T.MeshStandardMaterial({color:'#c08542',roughness:.95}),n);m.castShadow=true;m.frustumCulled=false;b.s.add(m);const M=new T.Matrix4(),q=new T.Quaternion(),s=V(),p=V();return(t,T0,P,yb)=>{const x=t-T0;m.visible=x>0;if(x<=0)return;for(let i=0;i<n;i++){const a=zufall(i,saat)*2*PI,v=.10+.28*zufall(i,saat+1),vy=.15+.5*zufall(i,saat+2),d=zufall(i,saat+3)*.18,z=Math.max(0,x-d),tl=(vy+Math.sqrt(vy*vy+2*9.81*Math.max(.001,P.y-yb)))/9.81,u=Math.min(z,tl);p.set(P.x+cos(a)*v*u,Math.max(yb+gr*.5,P.y+vy*u-4.905*u*u),P.z+sin(a)*v*u+.05*u);q.setFromEuler(new T.Euler(u*9*zufall(i,5),u*7,i));const k=z>0?gr*(.5+.9*zufall(i,saat+4)):0;s.set(k,k*.8,k);m.setMatrixAt(i,M.compose(p,q,s))}m.instanceMatrix.needsUpdate=true}}

@@ -3,7 +3,7 @@ import {T,V,W,kf,lerp,clamp,stufe,zufall,umfass,flach,frei,kuppe,misch,armMisch,
 import * as AK from './altkueche.js';import {Katze} from './katze.js';import {glut} from './schuerze.js';import * as A0 from './s_a.js';import {plattHalten} from './s_b.js';
 const {klopf,kitzel,zieh,hub,trag,halte}=GE;const HX=.42;
 const N=(b,o={})=>{const k=K.kueche(b,{zeit:'nacht',kuehl:true,waesche:false,hocker:[HX],rahmen:false,...o});k.setze(1);return k};
-const imRahmen=async(b)=>{const tex=await D.fotoTex(),g=D.rahmen(b),f=D.foto(b,tex);b.s.remove(f);g.add(f);f.position.set(0,0,-.002);f.scale.setScalar(1);g.foto=f;g.scale.setScalar(1.25);return g};
+const imRahmen=async(b)=>{const tex=await D.fotoTex(),g=D.rahmen(b,{zeichen:true}),f=D.foto(b,tex);b.s.remove(f);g.add(f);f.position.set(0,0,-.002);f.scale.setScalar(1);g.foto=f;g.scale.setScalar(1.25);return g};
 const legR=(g,P,n,roll=0)=>{const z=n.clone().normalize(),x=V(0,1,0).cross(z).normalize(),y=z.clone().cross(x);g.position.copy(P);g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z)).multiply(Q(0,0,roll));g.updateMatrixWorld(true)};
 const kante=(m,n,g,x,y,sx)=>plattHalten(m,n,g,x,y,sx);
 const hinten=(b,p,e,t,Ok,mp,me)=>{steh(p,-.46,-1.06,1.45,t,{});haeng(p,'l');haeng(p,'r');p.schau(Ok,.7);mf(p,t,mp);steh(e,.42,-.84,-.45,t,{y:.30});e.schau(Ok,.75);mf(e,t,me)};
