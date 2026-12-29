@@ -15,7 +15,7 @@ if ANSICHT == 'g':
     # 02 Z8: DU grinst in den Himmel. 03 Z2: DU auf der Stufe, Pommes in der Tuer. DU sitzt (0, -1.25), Fuesse auf dem Rasen bei y -1.75
     _F('f_himmel', *zug((.75, -4.6, 1.05), (.05, -1.2, 1.35), (.45, -3.6, .98), (.05, -1.2, 1.42), 32, 2), puppen=[P(DU, 0, -2.0)])
     _F('f_trotzdem', *zug((2.9, -4.7, 1.25), (.05, -.8, .85), (1.55, -3.35, .72), (-.05, -1.45, .55), 30, 4), puppen=[P(DU, -.3, -1.0, .06, 'sitz'), P(POMMES, .1, .1, .17)], vorher=lambda: tuer(True))
-    _F('f_schuh', *zug((1.05, -3.2, .42), (-.1, -1.65, .33), (.7, -2.75, .38), (-.12, -1.65, .32), 34, 2), puppen=[P(DU, -.3, -1.0, .06, 'sitz')], vorher=lambda: tuer(True))
+    _F('f_schuh', *zug((1.0, -3.65, .55), (-.05, -1.6, .52), (.75, -3.2, .5), (-.05, -1.6, .5), 31, 2), puppen=[P(DU, -.3, -1.0, .06, 'sitz')], vorher=lambda: tuer(True))
     # 05: die Wolke ueber dem Apfelbaum. steig = vom Zaun hinauf, blank = Blank vor dem Baum, abend siehe m
     _F('f_steig', *zug((3.4, -7.0, 1.35), (8.0, -4.6, 1.2), (5.2, -7.4, 2.1), (11.8, -5.0, 4.3), 26, 4), puppen=[P(WIELAND, 9.4, -4.4)])
     _F('f_wolke', *zug((5.6, -13.2, 4.4), (12, -5, 5.0), (6.6, -11.9, 4.8), (12, -5, 5.25), 52, 3), puppen=[])
