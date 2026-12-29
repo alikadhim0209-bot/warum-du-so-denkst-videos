@@ -318,6 +318,17 @@ Aus der Prüfung von Film 61 bis 64:
 - Aussteigen, Hinsetzen und Ähnliches in einer Einstellung zeigen, die Figur bleibt immer im Bild.
 - Keine helle Strähne im dunklen Haar, keine langen Striche als Wasserspritzer: Beides wirkt wie ein Fehler.
 
+## Schnitt, Spannung, Titel (Regel 23 vom 29.12., gilt ab dem nächsten Film)
+- Aufbau: Haken, neue Frage, zweiter Haken in der Mitte, noch eine Frage, Antwort ganz am Ende, dann sofort Schluss. Der letzte Satz ist ganz zu hören und führt möglichst zum ersten zurück.
+- Erster Satz ganz genau: Zahl, Ort oder Uhrzeit statt „irgendwann“. Nur, was stimmt oder klar erfunden ist.
+- „Alle 3 Sekunden etwas Neues“ heißt neue Handlung, Reaktion oder Fahrt, nicht alle 3 Sekunden schneiden.
+- Die Hauptfigur bleibt von Schnitt zu Schnitt an derselben Stelle im Bild.
+- Vor der Wendung ein kurzer ansteigender Ton, der Einschlag genau auf dem Bild der Wendung. Nur ElevenLabs, abspeichern.
+- Kamerafahrten beginnen und enden langsam, nie gleichmäßig.
+- Stimme: kurze Pause vor dem wichtigen Wort, Stimme geht hoch und runter. Gehetzt oder eintönig heißt neu sprechen.
+- Titel unter 60 Zeichen, zehn aufschreiben, den besten nehmen. Vorschaubild höchstens 4 Wörter, nicht den Titel wiederholen.
+- Kommentar: eine Frage, auf die man mehr als ein Wort antwortet.
+
 ## Vorbild nehmen, nie kopieren (Regel 17)
 Ein starker Film als Vorbild, nur das Muster in 5 Punkten: Sekunde 0 bis 3, offene Frage, Wendung, Länge, Titelbau. **Mindestens 5 von 6 sind neu:** Thema, Figuren, Ort, Wendung, erster Satz, Titel. Dasselbe Vorbild höchstens zweimal nacheinander, jeder vierte Film probiert ein neues Muster. In die Meldung: `Vorbild: … | Muster: … | neu: …`.
 
