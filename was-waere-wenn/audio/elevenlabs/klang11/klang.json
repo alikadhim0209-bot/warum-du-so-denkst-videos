@@ -1086,5 +1086,65 @@
   "dateien": [
    "familie_jubelt.mp3"
   ]
+ },
+ "riser": {
+  "art": "k",
+  "dateien": [
+   "riser.mp3"
+  ]
+ },
+ "einschlag": {
+  "art": "k",
+  "dateien": [
+   "einschlag.mp3"
+  ]
+ },
+ "feuer_klein": {
+  "art": "l",
+  "dateien": [
+   "feuer_klein.mp3"
+  ]
+ },
+ "feuer_gross": {
+  "art": "l",
+  "dateien": [
+   "feuer_gross.mp3"
+  ]
+ },
+ "hund_rute": {
+  "art": "k",
+  "dateien": [
+   "hund_rute.mp3"
+  ]
+ },
+ "wolke_knurrt": {
+  "art": "k",
+  "dateien": [
+   "wolke_knurrt.mp3"
+  ]
+ },
+ "schirm_auf": {
+  "art": "k",
+  "dateien": [
+   "schirm_auf.mp3"
+  ]
+ },
+ "schirm_zu": {
+  "art": "k",
+  "dateien": [
+   "schirm_zu.mp3"
+  ]
+ },
+ "kapelle": {
+  "art": "m",
+  "dateien": [
+   "kapelle.mp3"
+  ]
+ },
+ "blitzschlag": {
+  "art": "k",
+  "dateien": [
+   "blitzschlag.mp3"
+  ]
  }
 }

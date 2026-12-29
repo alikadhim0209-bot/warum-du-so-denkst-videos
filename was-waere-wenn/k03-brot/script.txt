@@ -1,0 +1,22 @@
+# Dieser Bäcker VERBRENNT jeden Morgen ein Brot
+
+## 01 brot
+N: Jeden Morgen um vier verbrennt dieser Bäcker ein Brot. Mit Absicht. [p0.2]
+NELE: Chef! Es raucht!
+BAECKER: Noch nicht genug. [p0.3]
+N: Er trägt es vor die Tür und wedelt den Rauch die Straße runter. Nele lernt hier seit neun Tagen. Sie hat nachgerechnet. Dreihundertfünfundsechzig Brote im Jahr. Für die Tonne. [p0.4]
+N: Am zehnten Tag ist der Chef krank. Nele macht alles richtig. Kein einziges Brot verbrennt. [p0.5]
+N: Um fünf klopft es. Vor der Bäckerei steht das halbe Dorf. Keiner will Brötchen. Alle gucken zum Hafen. [p0.3]
+FRAU: Warum riecht es heute nicht? [p0.5]
+N: Nele guckt auch. Da ist kein Hafen. Da ist nur Nebel. Sieben Boote sind draußen. Und der Leuchtturm ist seit zwanzig Jahren kaputt. [p0.6]
+N: Nele schiebt ein Brot in den Ofen. Dann noch eins. Dann alle. [p0.3]
+N: Es raucht aus der Tür, aus den Fenstern, aus dem Briefschlitz. Das ganze Dorf wedelt mit Handtüchern. [p0.6]
+N: Ein Motor. [p0.4]
+N: Ein Boot. Drei. Fünf. Sechs. [p0.9]
+N: Sechs. [p0.5]
+N: Nele nimmt ihr eigenes Pausenbrot. Und legt es in die Glut. [p1.0]
+N: Sieben. [p0.6]
+FISCHER: Puh. Heute habt ihr's aber übertrieben. [p0.6]
+N: Am nächsten Morgen um vier ist der Chef wieder da. [p0.2]
+BAECKER: Nele. Es raucht.
+NELE: Noch nicht genug.

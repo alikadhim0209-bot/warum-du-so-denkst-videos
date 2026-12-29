@@ -1,0 +1,26 @@
+# Er muss IMMER nachsitzen. Der Grund steht im Klassenbuch.
+
+## 01 milo
+N: Milo hat in einem Halbjahr dreiundvierzig Mal nachgesessen. [p0.2]
+N: Am Zwanzigsten, weil er lacht.
+VOSS: Nachsitzen. [p0.2]
+N: Am Einundzwanzigsten, weil er nicht lacht.
+VOSS: Nachsitzen. [p0.2]
+N: Am Zweiundzwanzigsten hat er Geburtstag.
+VOSS: Alles Gute, Milo. Nachsitzen. [p0.4]
+N: Die Klasse sammelt Unterschriften gegen Herrn Voss. Sechsundzwanzig Stück. Jonas unterschreibt zweimal. [p0.4]
+N: Um vierzehn Uhr zehn steht die Direktorin vor der Tür. Drinnen zischt es. Es riecht verbrannt. Sie reißt die Tür auf. [p0.4]
+VOSS: Es ist nicht, wonach es aussieht.
+MILO: Doch. Es ist angebrannt. [p0.4]
+N: Ein Campingkocher. Zwei Teller. Herr Voss trägt eine Schürze mit Enten. [p0.4]
+N: Sie schlägt das Klassenbuch auf. Nachsitzen am Zwanzigsten. Am Fünfundzwanzigsten. Am Dreißigsten. Am Ersten nie. [p0.6]
+N: Am Ersten kriegt Milos Mama ihr Geld. [p1.0]
+DIREKTORIN: Herr Voss. Das hat Folgen. [p0.5]
+N: Sie holt sich einen Stuhl. [p0.3]
+DIREKTORIN: Da fehlt Salz.
+MILO: Sag ich ihm seit Oktober. [p0.6]
+N: Jonas hat durchs Schlüsselloch geguckt. Am nächsten Morgen meldet er sich. [p0.2]
+JONAS: Ich hab auch gelacht.
+VOSS: Nachsitzen. [p0.3]
+N: Dann meldet sich Lea. Dann die ganze Reihe. [p0.4]
+N: Herr Voss braucht jetzt einen größeren Topf.

@@ -1,0 +1,24 @@
+# Er sucht nur den AUSGANG. Um 12 Uhr ist er VERHEIRATET.
+
+## 01 ausgang
+N: Herr Kruse will nur raus. Um neun hat er im Rathaus seinen Ausweis abgeholt. Seitdem sucht er die Tür. [p0.3]
+N: Tür eins. Zwanzig Leute am langen Tisch. Alle gucken ihn an.
+RAETIN: Wer ist noch dafür?
+N: Herr Kruse hebt die Hand. Er wollte nur kurz fragen. [p0.3]
+N: Die Stadt bekommt eine Achterbahn. [p0.4]
+N: Tür zwei. Ein Vorhang. Dahinter dreihundert Leute.
+KRUSE: Geht's hier raus? [p0.2]
+N: Riesenapplaus. Er flüchtet nach links und kommt rechts wieder raus. Noch mehr Applaus. [p0.4]
+N: Tür drei. Erste-Hilfe-Kurs. Es fehlt noch der Verletzte. [p0.3]
+N: Nach vierzig Minuten sieht Herr Kruse nichts mehr. Und läuft durch Tür vier. [p0.4]
+N: Musik. Blumen. Alle stehen auf.
+BEAMTER: Da sind Sie ja! Wollen Sie?
+KRUSE: Ja! Raus! [p0.3]
+N: Aufgeschrieben wird nur das Ja. [p0.4]
+N: Zwölf Uhr. Herr Kruse ist verheiratet. [p0.5]
+N: Neben ihm steht eine Frau mit Schleier. Sie beugt sich ganz nah zu ihm.
+FRAU: Entschuldigung. Wissen Sie, wo hier der Ausgang ist? [p0.8]
+N: Das ist jetzt elf Jahre her. Sie haben zwei Kinder, einen Hund und ein Sofa im dritten Stock. Neben dem Fundbüro. [p0.4]
+N: Dann macht die Kleine eine Tür auf. Sonne. Vögel. Eine Achterbahn. [p0.4]
+KIND: Papa! Hier geht's raus! [p0.8]
+KRUSE: Tür zu. Es zieht.

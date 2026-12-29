@@ -68,3 +68,7 @@ Titel „Was wäre, wenn deine LAUNE das WETTER macht?“ (47 Zeichen). Bild 1, 
 
 ## Feuer
 Nur kurz und klein im Bild, in 08 und 09 höchstens fünf Einstellungen mit Flammen, sonst Rauch und Schein. Niemand wird verletzt, alle sind weit weg.
+
+## Klänge
+Aus dem Vorrat ergänzt: riser, einschlag, blitzschlag, feuer_klein, feuer_gross, hund_rute, wolke_knurrt, schirm_auf, schirm_zu, kapelle.
+Noch neu aufzunehmen, nach Freigabe (6): frosch, ente, hund_seufzt, zwiebel, tropfen_schirm, tonne_hohl.
