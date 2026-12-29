@@ -5,15 +5,18 @@ const ltasse=b=>W.tasse(b,{farbe:'#7a5bb0',rot:-.4});
 export const jBeug=(m,t,u,dx=0)=>{steh(m,JP[0]+dx,JP[1]+.04*u,.16,t,{beugen:.97*u,tief:.045*u+.008,drehen:-.08*u,neigen:-.04*u,kopf:[-.30*u,0,0]})};
 // Schlag: Hand mit Zettel. x = Zeit bis Schlag (negativ = davor)
 export const schlagBahn=(t,ts,P0,P1)=>{const u=clamp((t-(ts-.30))/.30),q=u*u*(1.6-.6*u);return P0.clone().lerp(P1,q).add(V(0,.05*sin(PI*q),0))};
+// Zettel unter der Hand führen: hintere Kante hoch, die Schrift zeigt zur Kamera. a = Neigung (0 flach, PI/2 senkrecht), dx = Lage zur Hand
+export const schlagLage=a=>({finger:V(0,-sin(a),cos(a)),flaeche:V(0,-cos(a),-sin(a))});
+export const schlagZettel=(z,P,a,{dx=.03,ry=.05,k=1,t=0,fl=0,ab=.125}={})=>z.setze({pos:P.clone().add(V(dx*k,-.014,(ab+.040*Math.min(1,a))*k).applyQuaternion(Q(a,0,0))),quat:Q(a,ry,0),roll:0,flatter:.35*fl,t});
 const s0=S('Siebzig Prozent! Jonas knallt den Zettel hin',0,null,(b,F)=>{const kue=K.kueche(b),h=tisch(b,F),j=L.jonas(b),l=L.lea(b),tl=ltasse(b),H=hook(b,'Das geht nicht auf!',{oben:.062,bis:1.9,breite:.84,akzent:'nicht'});const T1=b.zeit(0,'siebzig')+.02,T2=b.zeit(1,'knallt')+.08;
   const HA=V(-.17,TY+.012,-.21);
   return t=>{const auf=s1(t,.55,1.0)*(1-s1(t,1.75,2.05)),rich=s1(t,2.9,3.8);jBeug(j,t,1-.12*auf-.45*rich);
     // rechte Hand stützt sich ab
     armMisch(j,'r',()=>aufTisch(j,'r',V(-.53,TY,-.36),[-.15,0,1]),()=>haeng(j,'r'),s1(t,2.95,3.55));
     const oben=V(-.11,1.18,-.02),hoch=V(-.21,1.06,-.17);let P;if(t<T1+.12)P=schlagBahn(t,T1,oben,HA);else if(t<T2-.30)P=mix(HA,hoch,s1(t,T1+.16,T1+.55));else if(t<T2+.14)P=schlagBahn(t,T2,hoch,HA);else P=mix(HA,V(-.17,1.02,-.20),s1(t,T2+.7,T2+1.3));
-    const fl=clamp((P.y-TY-.012)/.25),k=s1(t,T1+.2,T1+.5)*(1-s1(t,T2-.34,T2-.1));flach(j,'l',P,{finger:V(.12,.55*fl*(1-k)+.2*k,1).normalize(),flaeche:V(0,-1,.55*fl*(1-k)).normalize(),ellbogen:j._r_(.85,.10,-.5)},lerp(.06,.55,k),{spreiz:.16*(1-k),dau:.1+.3*k});
+    const fl=clamp((P.y-TY-.012)/.25),k=s1(t,T1+.2,T1+.5)*(1-s1(t,T2-.34,T2-.1));const an=.95*fl,la=schlagLage(an);flach(j,'l',P,{finger:t<T1?la.finger.add(V(.12,0,0)).normalize():V(.12,.55*fl*(1-k)+.2*k,1).normalize(),flaeche:t<T1?la.flaeche:V(0,-1,.55*fl*(1-k)).normalize(),ellbogen:j._r_(.85,.10,-.5)},lerp(.06,.55,k),{spreiz:.16*(1-k),dau:.1+.3*k});
     // Zettel klebt bis zum Schlag unter der Hand
-    if(t<T1){const q=Q(-.42*fl,.05,0);h.z70.setze({pos:P.clone().add(V(.03,-.014-.02*fl,.125+.02*fl)),quat:q,roll:-.8*fl,flatter:fl,t})}else h.z70.setze({pos:Z7,rot:[0,.05,0],roll:.10+.5*exp(-(t-T1)*9)*abs(sin((t-T1)*20))});
+    if(t<T1)schlagZettel(h.z70,P,an,{t,fl});else h.z70.setze({pos:Z7,rot:[0,.05,0],roll:.10+.5*exp(-(t-T1)*9)*abs(sin((t-T1)*20))});
     h.eiSetz(t-T1,t-T2);h.klirr(t<T2?t-T1:t-T2,t<T2?1:.7);
     // Lea: Tasse vor dem Mund, eine Braue hoch
     steh(l,LP[0],LP[1],-.30,t,{beugen:.06,drehen:.10,neigen:.03+.03*exp(-Math.max(0,t-T1)*4)*(t>T1?1:0)});haeng(l,'r');const zu=s1(t,2.4,3.3);tasseHalten(l,'l',tl,mix(V(.52,1.20,-.45),V(.53,1.13,-.42),zu).add(V(0,.012*exp(-Math.max(0,t-T1)*8)*(t>T1?sin((t-T1)*40):0),0)));
@@ -35,8 +38,8 @@ const s1_=S('So viel mache ich',3.86,2,(b,F)=>{K.kueche(b);const h=tisch(b,F,{z6
     kamBahn(b,t,[[0,[.02,1.46,1.34],[.02,1.10,-.6],52],[2.0,[.10,1.45,1.26],[.07,1.10,-.6],52]])}});
 const s2=S('Lea knallt ihren daneben',5.74,2,(b,F)=>{K.kueche(b);const h=tisch(b,F,{z60:true}),j=L.jonas(b),l=L.lea(b),tl=ltasse(b);tl.position.set(.70,TY+.002,-.26);const T1=b.zeit(2,'knallt')+.14;const HA=V(.29,TY+.012,-.19);
   return t=>{const u=s1(t,-.1,T1-.05);steh(l,LP[0]-.03,LP[1]+.03,-.26,t,{beugen:lerp(.16,.93,u),tief:.02+.02*u,drehen:-.10*u,kopf:[-.60*u,0,0]});aufTisch(l,'l',V(.52,TY,-.36),[.1,0,1]);
-    const P=schlagBahn(t,T1,V(.30,1.17,-.20),HA),fl=clamp((P.y-TY-.012)/.3);flach(l,'r',P,{finger:V(-.22,.6*fl,1).normalize(),flaeche:V(0,-1,.55*fl).normalize(),ellbogen:l._r_(-.85,.10,-.5)},.06,{spreiz:.16});
-    if(t<T1)h.z60.setze({pos:P.clone().add(V(-.03,-.014-.02*fl,.115+.02*fl)),quat:Q(-.45*fl,-.07,0),roll:-.8*fl,flatter:fl,t});else h.z60.setze({pos:Z6,rot:[0,-.07,0],roll:.08+.4*exp(-(t-T1)*9)*abs(sin((t-T1)*20))});
+    const P=schlagBahn(t,T1,V(.30,1.12,-.18),HA),fl=clamp((P.y-TY-.012)/.25),an=1.0*fl,la=schlagLage(an);flach(l,'r',P,{finger:la.finger.add(V(-.22*(1-fl),0,0)).normalize(),flaeche:la.flaeche,ellbogen:l._r_(-.85,.10,-.5)},.06,{spreiz:.16});
+    if(t<T1)schlagZettel(h.z60,P,an,{dx:-.03,ry:-.07,ab:.115,t,fl});else h.z60.setze({pos:Z6,rot:[0,-.07,0],roll:.08+.4*exp(-(t-T1)*9)*abs(sin((t-T1)*20))});
     h.z70.setze({pos:V(...Z7).add(V(0,hopp(t-T1,.012),0)),rot:[0,.05,0],roll:.10+.9*exp(-Math.max(0,t-T1)*7)*(t>T1?abs(sin((t-T1)*17)):0)});h.eiSetz(9,t-T1);h.klirr(t-T1,1);tl.position.y=TY+.002+hopp(t-T1,.010);
     const sch=t>T1?exp(-(t-T1)*2.2)*s1(t,T1,T1+.10):0;steh(j,JP[0]-.02,JP[1],.20,t,{beugen:.02-.16*sch,neigen:.05*sch,tief:.01+.02*sch});frei(j,'r',[.26,1.02,.16],[-.3,-.6,.6],[-.5,.2,-.6],[1,-.1,-.6],.5);frei(j,'l',[.24+.03*sch,1.16+.08*sch,.30],[-.5,.6,.3],[-.2,.0,1],[.8,-.6,-.2],.35-.2*sch,{spreiz:.3*sch});
     j.schauFolge(t,[[0,auge(l),.8],[T1+.02,V(.23,.8,.05),.8,.18],[T1+.75,auge(l),.8,.3]]);l.schauFolge(t,[[0,V(.1,1.2,1.2),.8],[T1+.25,auge(j),.95,.25]]);

@@ -40,7 +40,7 @@ export default[{ende:.015,ab:0},
   k('effekt-wisch_schnell',40.95,.09),k('neu-einatmen_schreck_frau',42.15,.08),k('effekt-wisch_schnell',41.95,.08),k('alltag-stoff_jacke',43.35,.10),
   k('neu-schreibmaschine_glocke',44.33,.40),k('neu-schreibmaschine_glocke',44.55,.22),k('neu-schreibmaschine_glocke',44.77,.12),
   // Löffel fällt, Stoß, Trommelwirbel, Rums
-  k('neu-trommelwirbel_stopp',46.74,.15,{dauer:2.36,rein:.4,raus:.03}),k('neu-holzloeffel_pflaster',46.12,.24),k('neu-einatmen_schreck_frau',45.85,.12),k('alltag-diele_knarrt',46.42,.12),k('neu-korb_knarzen',46.60,.24),
+  k('neu-trommelwirbel_stopp',46.74,.15,{dauer:2.36,rein:.4,raus:.03}),k('neu-holzloeffel_pflaster',45.637,.17),k('neu-holzloeffel_pflaster',45.86,.24),k('neu-einatmen_schreck_frau',45.85,.12),k('alltag-diele_knarrt',46.42,.12),k('neu-korb_knarzen',46.60,.24),
   k('alltag-treffer_tief',46.76,.44),k('effekt-crash',46.78,.16,{von:2.7,dauer:1.5,raus:.7}),k('neu-becherturm',46.80,.22,{dauer:1.6,raus:.6}),k('neu-mehlsack_plumps',46.86,.34),k('neu-waesche_flattert',47.10,.24),k('alltag-stoff_wolle',47.45,.16,{dauer:1.2,raus:.5}),
   // Es regnet Ringelsocken
   ...[47.62,47.80,47.95,48.13,48.30,48.46,48.67,48.86].map((t,i)=>k('neu-klaps_stoff',t,.12+.03*(i%3),{tempo:1.1+.12*(i%3)})),k('effekt-plopp',48.24,.11),k('alltag-stoff_jacke_3',49.32,.16),k('neu-klaps_stoff',49.6,.15),
@@ -56,6 +56,6 @@ export default[{ende:.015,ab:0},
   k('effekt-wisch_schnell',65.52,.09),k('effekt-boing',65.95,.11,{tempo:.9}),
   k('alltag-stoff_jacke',66.75,.12),k('alltag-stoff_jacke_3',67.15,.10),k('effekt-whoosh_sanft',68.62,.12),k('effekt-ding',68.92,.15,{dauer:1,raus:.6}),
   // Emmi knallt ihren Zettel hin, Jonas holt schon wieder aus
-  k('alltag-stoff_wolle',69.35,.10,{dauer:.7,raus:.3}),k('alltag-papier_schieben',69.98,.13),k('effekt-holz_treffer',70.295,.42),k('alltag-treffer_tief',70.295,.16),k('neu-flummi_hopp',70.48,.07),
-  k('mensch-schnauben_wut',70.95,.12),k('alltag-papier_leicht',71.35,.12,{dauer:.45,raus:.02})
+  k('alltag-stoff_wolle',69.35,.10,{dauer:.7,raus:.3}),k('alltag-papier_schieben',69.80,.13),k('effekt-holz_treffer',70.295,.42),k('alltag-treffer_tief',70.295,.16),k('neu-flummi_hopp',70.48,.07),
+  k('mensch-schnauben_wut',70.95,.12),k('alltag-papier_leicht',71.18,.12,{dauer:.6,raus:.02})
 ];
