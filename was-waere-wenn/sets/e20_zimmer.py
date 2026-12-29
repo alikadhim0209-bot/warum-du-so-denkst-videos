@@ -162,7 +162,7 @@ def geschenk(x, y, z, a, b, h, c, s, r=(0, 0, 0)):
     gruppe(f, x, y, z, r)
 
 
-N = 0
+N = 0; GESCHENKE, _GEH = [], set(o.name for o in bpy.data.objects)
 for lage, (z0, dx) in enumerate(((HD - .19, .44), (HD - .53, .5), (HD - .85, .62))):      # drei Lagen unter der Decke, unten lichter
     ny_ = int(6.0 / dx); nx_ = int(6.8 / dx)
     for j in range(ny_):
@@ -173,6 +173,7 @@ for lage, (z0, dx) in enumerate(((HD - .19, .44), (HD - .53, .5), (HD - .85, .62
                 continue
             a, b, h = R0.uniform(.26, dx * .96), R0.uniform(.26, dx * .96), R0.uniform(.2, .34); c, s = R0.choice(FARB)
             geschenk(x + R0.uniform(-.03, .03), y + R0.uniform(-.03, .03), z0 + R0.uniform(-.03, .03) + (.34 - h) / 2, a, b, h, c, s, (R0.uniform(-6, 6), R0.uniform(-6, 6), R0.uniform(-25, 25))); N += 1
+            if VIEW == 'g' and '--fahrt' in sys.argv: _nm = set(o.name for o in bpy.data.objects); GESCHENKE.append(_nm - _GEH); _GEH |= _nm      # je Geschenk die Namen seiner Teile (Kapitel 06 laesst sie steigen)
 print('GESCHENKE', N, flush=True)
 for o in bpy.context.scene.objects:
     if o.parent is None:

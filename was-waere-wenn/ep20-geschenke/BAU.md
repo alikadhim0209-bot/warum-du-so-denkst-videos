@@ -43,3 +43,6 @@ Bogen je Kapitel mit zwei Bildern je Einstellung: `uebergabe/ep20/bogen/NN_kapit
 - Zeigt jemand auf Schrift: Finger **unter** der Zeile, zum Schluss Hand weg und mindestens 1 s freie Sicht.
 - Ein Witz über „zu kurz, zu klein, zu weit“ braucht im Bild eine klare Lücke.
 - Wer im Profil zeigt oder greift, dreht den Körper rund 40 Grad zur Kamera.
+
+## Freisteller (nicht im Repository, zu groß)
+`ep20-geschenke/platten/` hält freigestellte Blender-Bilder für 01, 06, 07 und 10. Eingecheckt ist nur `tisch.png`. Fehlen sie, `SPRITE=1` vor den Fahrtaufruf setzen: `k06_voll_g`, `k07_*_h`, `k07_*_l`, `k10_ballons_t`, `k10_setzt_e`; die Dinge (Räder, Stuhl, Torte, Topf, Baum) kommen aus `sets/e20_dinge.py`.
