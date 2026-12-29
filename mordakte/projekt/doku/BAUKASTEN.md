@@ -125,3 +125,8 @@ Neue Titel und Schlagwörter: `TITEL_NEU.md`. `thumb/bau.mjs` kann jetzt `halb` 
 - Bilder: Repo Claude-AI, Branch claude/bold-cerf-z1u105, zentrale/wasserzeichen/ (mordakte-…). Beim nächsten neuen Film ansehen und Ali im Probebild zeigen.
 - Nach jedem Schnitt die letzten 10 Sekunden prüfen: Der letzte Satz muss ganz zu hören sein (weitergegeben über die Videozentrale, 28.12.).
 - Tipps der Videozentrale (29.12., für neue Videos, vor dem Schnitt lesen): Repo Claude-AI, Branch claude/bold-cerf-z1u105: zentrale/schnitt.md, zentrale/vorschaubilder.md (zehn Gesetze, unten), zentrale/viral.md (ab „Titel, die funktionieren“). Kurz: Antwort erst am Ende, zweiter Haken in der Mitte, danach sofort Schluss; Töne bei Mordakte leise; Titel unter 60 Zeichen; Vorschaubild höchstens 4 Wörter, nicht wie der Titel; Zahlen belegt.
+
+## Bildsprünge beim Rendern (behoben 29.12.)
+- Jeder Moment muss bei gleicher Zeit immer gleich aussehen, egal was vorher gezeichnet wurde. Sonst springt es an den Schnittstellen der Render-Abschnitte.
+- `figur.js` macht die Pose vor jedem Bild frisch, `bau.js` hat `spaet(f)`: alles, was von der Kamera abhängt (Schnee, Regen, Wolken), läuft erst direkt vor dem Bild.
+- Prüfen: `node pruef_alle.mjs <ziel.jpg> <film>` (Werte unter 10 = gut), Unterschiede ansehen: `node pruef_diff.mjs <film> <ziel.jpg> '[["ort","moment"]]'`.

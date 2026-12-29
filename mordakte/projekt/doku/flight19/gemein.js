@@ -1,6 +1,6 @@
 // Gemeinsame Helfer für „Flight 19": Figuren, Fliegerkleidung, Hände, Licht, Wetterlagen. Alles hängt nur an t. Gesichter frei erfunden.
 import*as T from'three';import{cl,mix,ss,eio,noise,rnd,cv}from'/lib.js';import{K,WALK}from'/figur.js';import{arm,armBereit}from'/pose.js';import{sprint,TEMPO}from'/sprint.js';
-import{S,PI,mat,add,tex,ort,bild}from'/bau.js';
+import{spaet,S,PI,mat,add,tex,ort,bild}from'/bau.js';
 import{verlauf,wog,dom,meer,feld,spiegel,sterne}from'./wetter.js';import{doppel,ohne,mass,an,std,flaeche,lathe}from'./kleid.js';
 export const V=(...a)=>new T.Vector3(...a),G3=(x=0,y=0,z=0,P=S)=>{const g=new T.Group();g.position.set(x,y,z);P.add(g);return g};
 /* ---------- Kleidung: Fliegerhaube, Brille, Schwimmweste, Matrosenmütze, Tauchausrüstung ---------- */
@@ -94,5 +94,5 @@ rauchT().wrapS=rauchT().wrapT=T.ClampToEdgeWrapping;
 export const rauch=(P,n,c='#8d8a86',add_=0)=>Array.from({length:n},(_,i)=>{const s=new T.Sprite(new T.SpriteMaterial({map:rauchT(),color:c,transparent:true,depthWrite:false,opacity:0,rotation:rnd(i)*6,blending:add_?T.AdditiveBlending:T.NormalBlending}));P.add(s);return s});
 
 export const regen=(P,n=900,B=18,op=.35)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(n*6),3));const q=new T.LineSegments(g,new T.LineBasicMaterial({color:'#cfdde6',transparent:true,opacity:op,depthWrite:false}));q.frustumCulled=false;q.userData={n,B};P.add(q);return q};
-export const regnen=(q,t,wx=3,v=13)=>{const{n,B}=q.userData,p=q.geometry.attributes.position,c=K.cam.position,m=(x,b)=>((x%b)+b)%b,H=B*.7;for(let i=0;i<n;i++){const x=c.x-B/2+m(rnd(i)*B+wx*t-c.x+B/2,B),y=c.y-H/2+m(rnd(i+.31)*H-v*(.85+.3*rnd(i+.7))*t-c.y+H/2,H),z=c.z-B/2+m(rnd(i+.67)*B-c.z+B/2,B),l=.022*(1+rnd(i+.5));p.setXYZ(i*2,x,y,z);p.setXYZ(i*2+1,x-wx*l,y+v*l,z)}p.needsUpdate=true};
+export const regnen=(...a)=>spaet(()=>regnen0(...a));const regnen0=(q,t,wx=3,v=13)=>{const{n,B}=q.userData,p=q.geometry.attributes.position,c=K.cam.position,m=(x,b)=>((x%b)+b)%b,H=B*.7;for(let i=0;i<n;i++){const x=c.x-B/2+m(rnd(i)*B+wx*t-c.x+B/2,B),y=c.y-H/2+m(rnd(i+.31)*H-v*(.85+.3*rnd(i+.7))*t-c.y+H/2,H),z=c.z-B/2+m(rnd(i+.67)*B-c.z+B/2,B),l=.022*(1+rnd(i+.5));p.setXYZ(i*2,x,y,z);p.setXYZ(i*2+1,x-wx*l,y+v*l,z)}p.needsUpdate=true};
 let KT;export const kiel=P=>{KT=KT||tex(512,128,g=>{g.clearRect(0,0,512,128);for(let i=0;i<1500;i++){const u=rnd(i),x=u*512,y=64+(rnd(i+.4)-.5)*(30+80*u),r=2+9*rnd(i+.7)**2;g.fillStyle=`rgba(235,244,246,${.17*Math.min(1,u*9)*(1-u)*(1-Math.abs(y-64)/70)})`;g.beginPath();g.ellipse(x,y,r*2.4,r,0,0,7);g.fill()}});const n=60,q=flaeche(n,4,()=>[0,0,0],new T.MeshBasicMaterial({map:KT,transparent:true,depthWrite:false,side:T.DoubleSide}));q.frustumCulled=false;q.renderOrder=2;P.add(q);return q};

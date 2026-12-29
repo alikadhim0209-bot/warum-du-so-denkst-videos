@@ -1,6 +1,6 @@
 // Gemeinsames für „Die Isdal-Frau“: Kleidung, Haltung, Hände, Wagen, Koffer, Regen, Nebel. Alles hängt nur an t. Gesichter frei erfunden.
 import*as T from'three';import{clone}from'three/addons/utils/SkeletonUtils.js';import{W,H,cl,mix,ss,eio,noise,rnd,cv}from'/lib.js';import{mergeVertices}from'three/addons/utils/BufferGeometryUtils.js';import{K,WALK}from'/figur.js';import{arm,armBereit}from'/pose.js';
-import{S,PI,D3,mat,glow,add,box,zyl,tex,flat,himmel,sonne,folge,spot,pkt,ort,bild,flocken,falle,weich,holz,see,welle}from'/bau.js';
+import{spaet,S,PI,D3,mat,glow,add,box,zyl,tex,flat,himmel,sonne,folge,spot,pkt,ort,bild,flocken,falle,weich,holz,see,welle}from'/bau.js';
 export{T,W,H,cl,mix,ss,eio,noise,rnd,cv,K,WALK,arm,armBereit,S,PI,D3,mat,glow,add,box,zyl,tex,flat,himmel,sonne,folge,spot,pkt,bild,flocken,falle,weich,holz,see,welle};
 export const V=T.Vector3,Q=T.Quaternion;const v3=(...a)=>new V(...a);
 export const std=(c,r=.9,m=0,o={})=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m,...o});
@@ -110,7 +110,7 @@ export const licht=(o,k)=>{for(const n in o)if(o[n]?.isLight&&k[n]!==undefined)o
 
 /* ---------- Regen ---------- */
 export const regen=(P,n=900,B=18,op=.35)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(n*6),3));const q=new T.LineSegments(g,new T.LineBasicMaterial({color:'#cfdde6',transparent:true,opacity:op,depthWrite:false}));q.frustumCulled=false;q.userData={n,B};P.add(q);return q};
-export const regnen=(q,t,wx=3,v=13)=>{const{n,B}=q.userData,p=q.geometry.attributes.position,c=K.cam.position,m=(x,b)=>((x%b)+b)%b,H=B*.7;for(let i=0;i<n;i++){const x=c.x-B/2+m(rnd(i)*B+wx*t-c.x+B/2,B),y=c.y-H/2+m(rnd(i+.31)*H-v*(.85+.3*rnd(i+.7))*t-c.y+H/2,H),z=c.z-B/2+m(rnd(i+.67)*B-c.z+B/2,B),l=.022*(1+rnd(i+.5));p.setXYZ(i*2,x,y,z);p.setXYZ(i*2+1,x-wx*l,y+v*l,z)}p.needsUpdate=true};
+export const regnen=(...a)=>spaet(()=>regnen0(...a));const regnen0=(q,t,wx=3,v=13)=>{const{n,B}=q.userData,p=q.geometry.attributes.position,c=K.cam.position,m=(x,b)=>((x%b)+b)%b,H=B*.7;for(let i=0;i<n;i++){const x=c.x-B/2+m(rnd(i)*B+wx*t-c.x+B/2,B),y=c.y-H/2+m(rnd(i+.31)*H-v*(.85+.3*rnd(i+.7))*t-c.y+H/2,H),z=c.z-B/2+m(rnd(i+.67)*B-c.z+B/2,B),l=.022*(1+rnd(i+.5));p.setXYZ(i*2,x,y,z);p.setXYZ(i*2+1,x-wx*l,y+v*l,z)}p.needsUpdate=true};
 /* ---------- Wolkige Flecken für Nebel ---------- */
 let WT;export const wolkT=()=>WT||(WT=tex(256,256,g=>{g.clearRect(0,0,256,256);for(let i=0;i<46;i++){const a=rnd(i)*6.28,r=70*Math.sqrt(rnd(i+.4)),x=128+Math.cos(a)*r,y=128+Math.sin(a)*r*.7,s=20+34*rnd(i+.7),q=g.createRadialGradient(x,y,0,x,y,s);q.addColorStop(0,'rgba(255,255,255,.2)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(0,0,256,256)}}));
 // L: [x,y,z,breite,hoehe,deckung,tempo]
