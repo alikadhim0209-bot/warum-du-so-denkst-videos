@@ -29,7 +29,7 @@ module.exports = (S, T) => {
 
   const korb = k => { k.prop('koerbchen17', { welt: [2.95, 1.75], decke: 0, schatten: .8 }); };
   // 3 TIEF heran an das leere Koerbchen. DU steht davor, von hinten. Morgenlicht. Keine Musik, nur die Uhr
-  S(3, K, fk('koerb'), k => { k.weg([0, .85, 'sanft']); k.hand(1); k.mood('keine'); H.fenster(k, 'grau'); korb(k); A(k, 'du', [1.9, .95], { blick: 46, arms: H.STILL, emo: 'neutral', pitch: .3, look: [.3, .9], kopf: 6 }); H.laune(k, 'grau', { innen: 1, staerke: .45, ton: 0 }); k.sfx('tick', .4, .5); k.sfx('tick', 1.4, .5); k.sfx('tick', 2.4, .5); });
+  S(3, K, fk('koerb'), k => { k.weg([0, .5, 'sanft']); k.hand(1); k.mood('keine'); H.fenster(k, 'grau'); korb(k); A(k, 'du', [1.75, 1.15], { blick: -14, arms: H.STILL, emo: 'neutral', pitch: .42, look: [.3, 1], kopf: 6 }); H.laune(k, 'grau', { innen: 1, staerke: .45, ton: 0 }); k.sfx('tick', .4, .5); k.sfx('tick', 1.4, .5); k.sfx('tick', 2.4, .5); });
   const mamaO = [.95, 1.2];
   // 4a NAH: Mama macht den Mund auf, holt Luft; ihre Haende halten ein Geschirrtuch. Draussen faengt eine Kapelle an, ihr Kopf dreht sich zum Fenster
   S(4, K, fk('mama'), k => { k.weg([0, .7, 'sanft']); k.hand(1.4); H.fenster(k, 'grau'); const d = k.w('auf'); A(k, 'mama', [.85, 1.25], { blick: -62, emo: [[0, 'sad'], [d + .35, 'worried']], laute: [[0, 'zu', 1], [.55, 'zu', 1], [.75, 'a', 1], [d + .3, 'a', 1], [d + .45, 'zu', 1]], kopf: [[0, 10], [d + .35, 10], [d + .8, -40]], look: [[0, .3, .4], [d + .3, -.8, -.1]], arms: { L: [-.06, .44, 'fist', 0, 'front'], R: [-.06, .44, 'fist', 0, 'front'] }, dy: k.t > .5 && k.t < d + .3 ? -5 * gl((k.t - .5) / .3) : 0 }); H.laune(k, 'grau', { innen: 1, staerke: .4, ton: 0 }); k.sfx('kapelle', d + .3, .3, { dist: 6 }); });
