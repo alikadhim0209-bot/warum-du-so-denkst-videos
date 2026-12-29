@@ -5,7 +5,7 @@
 //   sommer          Frau Sommer: Sonnenhut, orange Bluse, Trillerpfeife.  sp: { hut: 0 } ohne Hut (08, 11)
 //   wieland         Herr Wieland: gelber Regenmantel, Gummistiefel.       sp: { kapuze: 0..1 } 1 = auf dem Kopf (Vorgabe), 0 = im Nacken      Schirm: H.schirm(k, ...) oder hold: { L: { p: 'schirm17', auf: 1 } }
 //   harms           Bauer Harms: Latzhose, Strohhut.  sp: { hut: 0 }      blank  Herr Blank: Anzug, Anstecksonne      feuer  Feuerwehrfrau (Helm)
-//   lehrer  schiri  zahnarzt  metzger  busfahrer     leute1..leute12 Stadtleute (Sommersachen)      bad1..bad8 Badegaeste      m1..m24 Statisten
+//   lehrer  schiri  zahnarzt  metzger  busfahrer     leute1..leute12 Stadtleute (Sommersachen)      bad1..bad20, bk1..bk8 Badegaeste      k1..k12 Kinder      m1..m24 Statisten
 //   voice: DU MAMA PAPA SOMMER WIELAND HARMS BLANK FEUER
 //
 // ACHTUNG SEITEN: 'L' und 'R' sind Bildseiten der Vorderansicht. Die EIGENE RECHTE Hand ist 'L' (hold: { L: ... }).
@@ -76,6 +76,10 @@ C.busfahrer = { ...E1.busfahrer, free: undefined }; C.opafilm = { ...E1.orgel2, 
 const ST = [['m1', '#5fae8a', 'short'], ['m2', '#e2708a', 'dress'], ['m3', '#4f8fc0', 'short'], ['m4', '#f2b63c', 'short'], ['m6', '#8a6ac0', 'dress'], ['m7', '#e2653f', 'short'], ['m8', '#58b0c0', 'short'], ['m9', '#c9566a', 'short'], ['m11', '#6fa04a', 'dress'], ['m12', '#e09a3a', 'short'], ['m14', '#3f7f9a', 'short'], ['m16', '#d8779a', 'short']];
 ST.forEach(([m, f, a], n) => { const g = C[m]; C['leute' + (n + 1)] = { ...g, ...OHNE, short: 1, outfit: a === 'dress' && g.lash ? 'dress' : 'tshirt', top: f, sleeve: f, pattern: n % 4 === 1 ? 'dots' : n % 4 === 3 ? 'stripes' : undefined, top2: shade(f, .4), pants: ['#5a6a9a', '#8a7a5c', '#4a5570'][n % 3], hat: undefined, seed: 1720 + n }; });
 const BADE = ['#e2553f', '#3f8fc4', '#f2b63c', '#5fae8a', '#d8649a', '#7a62b8', '#38a3a5', '#ef7d3a']; ['m5', 'm10', 'm13', 'm15', 'm17', 'm19', 'm21', 'm23'].forEach((m, n) => { const g = C[m], w = g.lash; C['bad' + (n + 1)] = { ...g, ...OHNE, short: 1, sleeve: g.skin, outfit: 'tshirt', top: w ? BADE[n] : g.skin, shorts: BADE[n], pants: BADE[n], shoes: g.skin, sole: g.skin, schuh: NACKT, hat: undefined, seed: 1740 + n }; });
+['m1', 'm2', 'm3', 'm4', 'm6', 'm7', 'm9', 'm11', 'm12', 'm14', 'm16', 'm18'].forEach((m, n) => { const g = C[m], w = g.lash, f = BADE[(n * 3 + 2) % 8]; C['bad' + (n + 9)] = { ...g, ...OHNE, short: 1, sleeve: g.skin, outfit: 'tshirt', top: w ? f : g.skin, shorts: f, pants: f, shoes: g.skin, sole: g.skin, schuh: NACKT, hat: undefined, glasses: n % 5 === 0 ? g.glasses : undefined, seed: 1760 + n }; });
+// Kinder: k1..k12 Alltag (aus Folge 14), bk1..bk8 in Badesachen
+for (let i = 1; i <= 12; i++) C['k' + i] = { ...E14['k' + i], free: undefined, rucksack: undefined };
+for (let i = 1; i <= 8; i++) { const g = E14['k' + (i + 12)], f = BADE[(i * 3) % 8]; C['bk' + i] = { ...g, ...OHNE, rucksack: undefined, free: undefined, short: 1, sleeve: g.skin, outfit: 'tshirt', top: i % 2 ? f : g.skin, shorts: f, pants: f, shoes: g.skin, sole: g.skin, schuh: NACKT, hat: undefined, seed: 1780 + i }; }
 C.badkind = { ...C.m5, ...OHNE, build: 'kid', h: 1.2, short: 1, sleeve: '#eab892', skin: '#eab892', top: '#eab892', outfit: 'tshirt', shorts: '#3f8fc4', pants: '#3f8fc4', shoes: '#eab892', schuh: NACKT, hair: 'messy', hairC: '#c98a3f', hat: undefined, lash: undefined, seed: 1750 };
 
 // ---------- DUs Zustaende: Socken, Schuhe ---------- (laeuft vor jedem Zeichnen)

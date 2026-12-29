@@ -127,6 +127,6 @@ module.exports = T => {
       c.globalAlpha = .3; c.fillStyle = '#2a1a40'; c.beginPath(); c.ellipse(p.x, p.y, p.ppm * .28, p.ppm * .07, 0, 0, 7); c.fill(); c.globalAlpha = 1; c.save(); c.translate(p.x, p.y - dy); c.rotate(rot); c.scale(s, s); c.drawImage(b, -150, -360); if (dunst) { /* Ferne wird blasser */ } c.restore(); } };
     if (!Z) { k.draw(c => male(c, P0)); return P0.length; } // Schichten nach Tiefe, jede wird von der Kulisse davor verdeckt
     const nS = Math.min(o.schichten || 6, P0.length), e = vB().getContext('2d'); for (let q = 0; q < nS; q++) { const L0 = P0.slice(Math.floor(P0.length * q / nS), Math.floor(P0.length * (q + 1) / nS)); if (!L0.length) continue; const zn = L0[L0.length - 1][0].z - .35, zf = L0[0][0].z; e.setTransform(1, 0, 0, 1, 0, 0); e.globalCompositeOperation = 'source-over'; e.globalAlpha = 1; e.clearRect(0, 0, W, HH); male(e, L0); himmelNur(k, e, Z, Math.min(zn, zf)); k.draw(c => c.drawImage(voll, 0, 0)); if (dunst) { e.globalCompositeOperation = 'source-in'; e.fillStyle = dunstC; e.fillRect(0, 0, W, HH); k.draw(c => { c.globalAlpha = dunst * clamp(1 - q / nS); c.drawImage(voll, 0, 0); }); } } return P0.length; };
-  H.BADE = ['bad1', 'bad2', 'bad3', 'bad4', 'bad5', 'bad6', 'bad7', 'bad8', 'badkind', 'badkind'];
+  H.BADE = [...Array(20).keys()].map(i => 'bad' + (i + 1)).concat([...Array(8).keys()].flatMap(i => ['bk' + (i + 1), 'bk' + (i + 1)]), ['badkind']);
   return H;
 };
