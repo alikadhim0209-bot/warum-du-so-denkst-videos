@@ -22,7 +22,7 @@ S('moos',14,'Weg',0,null,b=>{const O=F.feld(b,{tag:'mittag',ziel:[2.3,.6,.2],wei
   b.s.attach(m.zeit);m.zeit.position.set(SX+1.15,.05,.2);m.zeit.rotation.set(-PI/2,0,.4);const bahn=(t,s)=>{const a=t*11+(s>0?1.6:0);return V(SX+s*(.085+.05*sin(a*.37))+.055*sin(a),.60+.075*sin(a*.71+s)*.7+.03*cos(a*2),.172)};
   b.teilchen(70,'ballen',(i,t)=>{const T0=.12+i*(TW-.05)/70,a=t-T0;if(a<0||a>.75)return null;const p=bahn(T0,i%2?1:-1),vx=(zufall(i,1)-.5)*1.5,vy=.6+1.5*zufall(i,2),vz=.45+.7*zufall(i,3),y=p.y+vy*a-4.905*a*a;if(y<.02)return null;return{p:[p.x+vx*a,y,.20+vz*a],s:.010+.020*zufall(i,4)**2,a:1,c:[.14+.06*zufall(i,5),.24+.06*zufall(i,6),.05],r:i+a*9}});
   const kni=(f,x,z,yaw,bg)=>{wo(f,x,z,yaw);f.pose({beugen:bg,tief:.40,kopf:[-.12,0,0],atem:sin(t_*6)});f.updateMatrixWorld(true);f.fuss('l',f._p(.17,0,.20),{drehung:.3,knie:f._r_(.5,1,.7)});f.fuss('r',f._p(-.17,.0,-.02),{drehung:.3,spitze:.3,knie:f._r_(-.5,1,.7)});f.updateMatrixWorld(true)};let t_=0;
-  return t=>{t_=t;O.setzeStein(SX);const u=clamp((t-.08)/(TW-.02-.08));O.stein.frei(t>=TW-.02?1:.86*u**1.15);O.stein.zahl(stufe(TW-.07,TW+.04,t));const weg=stufe(TW-.07,TW+.07,t);
+  return t=>{t_=t;O.setzeStein(SX);const u=clamp((t-.08)/(TW-.02-.08));O.stein.frei(t>=TW?1:.86*u**1.15);O.stein.zahl(stufe(TW,TW+.10,t));const weg=stufe(TW,TW+.14,t);
     kni(c,SX-.44-.22*weg,.58,PI*.5+.62,.48+.04*sin(t*11)*(1-weg)-.22*weg);kni(m,SX+.44+.20*weg,.56,-PI*.5-.62,.46+.04*sin(t*11+2)*(1-weg)-.18*weg);
     armMisch(c,'l',()=>flach(c,'l',bahn(t,-1),{finger:V(.55,.75,0).normalize(),flaeche:V(0,0,-1),ellbogen:V(-.5,-.8,.6)},.12,{spreiz:.15},.05,.014),()=>frei(c,'l',[.16,.78,.34],[-.2,.9,.4],[-.8,0,.3],[.7,-.7,-.2],.3),weg);
     c.updateMatrixWorld(true);frei(c,'r',[.20,.60,.20],[0,-.5,1],[0,-1,0],[.7,-.3,-.5],.3);
