@@ -63,4 +63,8 @@ T-Shirt Sekunde 0 bis 5 (01) · Tafel am Freibad mit @alis.clips_22 (04, 06, 12)
 - Schwere Dinge in drei Schichten (Donner, Tafel, Tonnen).
 
 ## Vorschaubild (zehn Gesetze)
-Titel „Was wäre, wenn deine LAUNE das WETTER macht?“ (47 Zeichen). Bild 1, Favorit: DU groß, eine Träne hängt am Auge, hinter DU halb strahlende Sonne, halb schwarze Wolke, viele Hände strecken Regenschirme und Eimer hin. Text: **„WEIN DOCH!“** Bild 2: Postkarte mit Hund am Strand, DU starrt sie an: **„VOM HUND?“** Bild 3: Mann im Regenmantel in der Hitze, alle lachen: **„ER WEISS ES.“**
+Titel „Was wäre, wenn deine LAUNE das WETTER macht?“ (47 Zeichen). Bild 1, Favorit: DU groß, eine Träne hängt am Auge, hinter DU halb strahlende Sonne, halb schwarze Wolke, viele Hände strecken Regenschirme und Eimer hin. Text: **„WEIN DOCH!“** Bild 2: DU lacht, hinter DU ist alles verdorrt, eine riesige schwarze Wolke hängt knapp darüber: **„BITTE NICHT LACHEN“** Bild 3: Mann im Regenmantel in der Hitze, alle lachen: **„ER WEISS ES.“**
+**Titel, Bild und Beschreibung verraten nichts vom Hund** (Vorgabe): kein Hund im Vorschaubild, kein „zur Kur“ im Text.
+
+## Feuer
+Nur kurz und klein im Bild, in 08 und 09 höchstens fünf Einstellungen mit Flammen, sonst Rauch und Schein. Niemand wird verletzt, alle sind weit weg.
