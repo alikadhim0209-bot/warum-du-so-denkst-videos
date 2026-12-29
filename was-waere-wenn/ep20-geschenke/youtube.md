@@ -4,13 +4,13 @@
 **Favorit:** Was wäre, wenn Geschenke so viel WIEGEN, wie sie BEDEUTEN?
 
 Alternativen:
-- 300 leere GESCHENKE heben dieses HAUS in die Luft
+- 300 GESCHENKE heben dieses HAUS in die Luft
 - Niemand kann diesen kleinen ZETTEL aufheben
 
 ## Beschreibung
 Samstag, sechzehn Uhr zwölf. Euer Haus hängt zehn Meter über der Straße. An einem Seil. Und das Seil hängt an einem Zettel.
 
-Ein Geschenk wiegt so viel, wie jemand dabei an dich gedacht hat. Auf jeder Hochzeit schweben zwölf Toaster. Papas Sportwagen muss zweimal am Tag raus. Und die Socken von Oma bringt ein Gabelstapler.
+Ein Geschenk wiegt so viel, wie jemand dabei an dich gedacht hat. Hat keiner gedacht, schwebt es weg. Auf jeder Hochzeit schweben zwölf Toaster. Papas Sportwagen muss zweimal am Tag raus. Und die Socken von Oma bringt ein Gabelstapler.
 
 Nur der kleine Zettel bei euch im Flur liegt seit Jahren da, und keiner kriegt ihn hoch.
 
@@ -42,7 +42,7 @@ Welches Geschenk würde bei dir durch den Tisch krachen? 🎁
 Bitte nicht verraten, was auf dem Zettel steht, falls jemand die Kommentare zuerst liest.
 
 ## Tags (zum Einfügen)
-was wäre wenn,was wäre wenn du,geschenke,geschenk,geburtstag,kindergeburtstag,geschenke auspacken,leere geschenke,schwebendes haus,haus fliegt,familie,oma,socken,animierte geschichte,animation deutsch,zeichentrick deutsch,geschichte animiert,storytime animation,lustige geschichte,emotionale geschichte,familiengeschichte,gedankenexperiment,was wäre wenn animation
+was wäre wenn,was wäre wenn du,geschenke,geschenk,geburtstag,kindergeburtstag,geschenke auspacken,schwebende geschenke,schwebendes haus,haus fliegt,familie,oma,socken,animierte geschichte,animation deutsch,zeichentrick deutsch,geschichte animiert,storytime animation,lustige geschichte,emotionale geschichte,familiengeschichte,gedankenexperiment,was wäre wenn animation
 
 ## Hashtags für Shorts und TikTok
 #waswärewenn #geschenke #animation #storytime #geburtstag #familie #geschichte
@@ -56,5 +56,5 @@ Was auf dem Zettel steht und das Ende gibt es nur im langen Film. Der vierte Ein
 
 ## Thumbnails (nur, was im Film vorkommt; die Schrift auf dem Zettel bleibt geheim)
 1. `thumbnail_1.jpg` – „NICHT ANFASSEN“ Haus am Seil, der Zettel riesig davor, DU erschrocken (Favorit)
-2. `thumbnail_2.jpg` – „ALLES LEER“ DU unter dreihundert Geschenken
+2. `thumbnail_2.jpg` – „ZU LEICHT!“ DU unter dreihundert Geschenken
 3. `thumbnail_3.jpg` – „NUR EIN ZETTEL?“ Uwe zieht am Seil, der Zettel bewegt sich nicht

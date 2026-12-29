@@ -13,9 +13,9 @@ const B = {
   1: { grund: 'e20_haus_zettel_l/k0.png', fn: k => { k.cam([960, 540, 1]); grund(k, 1, { s: 1.1, x: -90, y: -60 });
       fig(k, 'du', { at: [1660, 1440, 800], dreh: -30, emo: 'scared', look: [-.8, .75], arms: 'down' }); }, text: x => { schrift(x, [['NICHT', '#fff']], 380, 740, 200, { rot: -4 }); schrift(x, [['ANFASSEN', '#ffe11f']], 470, 930, 178, { rot: -4 }); } },
   2: { grund: 'e20_zimmer_k06_voll_g/k0.png', fn: k => { k.cam([960, 540, 1]); grund(k, 2, { s: 1.18, y: 95, sat: 1.4 });
-      fig(k, 'du', { at: [960, 1440, 800], emo: 'surprised', look: [0, -.9], pitch: -.2, arms: { L: [.75, -.55, 'open', 0, 'front'], R: [.75, -.55, 'open', 0, 'front'] } }); }, text: x => schrift(x, [['ALLES ', '#fff'], ['LEER', '#ffe11f']], 960, 965, 215, { rot: -2 }) },
-  3: { grund: 'e20_haus_k01_riesig_l/k0.png', fn: k => { k.cam([960, 540, 1]); grund(k, 3, { s: 1.34, x: 310, y: -150 });
-      fig(k, 'uwe', { at: [490, 1560, 720], dreh: 38, lean: -10, emo: 'strain', look: [.8, .4], arms: { L: [1.1, -.1, 'kraft', 0, 'front'], R: [1.1, -.3, 'kraft', 0, 'front'] } }); }, text: x => schrift(x, [['NUR EIN ', '#fff'], ['ZETTEL?', '#ffe11f']], 960, 960, 190, { rot: -2 }) },
+      fig(k, 'du', { at: [960, 1440, 800], emo: 'surprised', look: [0, -.9], pitch: -.2, arms: { L: [.75, -.55, 'open', 0, 'front'], R: [.75, -.55, 'open', 0, 'front'] } }); }, text: x => schrift(x, [['ZU ', '#fff'], ['LEICHT!', '#ffe11f']], 960, 965, 215, { rot: -2 }) },
+  3: { grund: 'e20_haus_k01_riesig_l/k0.png', fn: k => { k.cam([960, 540, 1]); grund(k, 3, { s: 1.1, x: -40, y: 54 });
+      fig(k, 'uwe', { at: [1165, 1160, 600], dreh: -62, lean: 14, emo: 'strain', look: [-.8, .4], arms: { L: [1.25, -.5, 'kraft', 0, 'front'], R: [-1.35, -.36, 'kraft', 0, 'front'] } }, { rand: 8, farbe: '#fff' }); }, text: x => schrift(x, [['NUR EIN ', '#fff'], ['ZETTEL?', '#ffe11f']], 960, 960, 190, { rot: -2 }) },
 };
 (async () => {
   await Promise.all(global.WARTE || []); const a = process.argv.slice(2).filter(q => q !== EP), io = a.indexOf('--out'), out = io >= 0 ? a.splice(io, 2)[1] : __dirname;

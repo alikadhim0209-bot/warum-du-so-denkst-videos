@@ -81,7 +81,7 @@ T-Shirt Sekunde 0 bis 5 (01) · Kennzeichen vom Sportwagen mit 22 (02, 10) · Uw
 ## Vorschaubild
 Titel: „Was wäre, wenn Geschenke so viel WIEGEN, wie sie BEDEUTEN?“ (58 Zeichen).
 1. **Favorit:** Haus schief in der Luft, straffes Seil, unten riesig im Vordergrund das Papierknäuel, DU schaut erschrocken aus dem Fenster. Text: **„NICHT ANFASSEN“**
-2. DU lacht unter einer Decke voller Geschenke, unter den Füßen ist kein Boden mehr. Text: **„ALLES LEER“**
+2. DU lacht unter einer Decke voller Geschenke, unter den Füßen ist kein Boden mehr. Text: **„ZU LEICHT!“**
 3. Drei starke Leute ziehen an einem winzigen Zettel, er bewegt sich nicht. Text: **„NUR EIN ZETTEL?“**
 Titel, Bild und Beschreibung verraten nicht, was draufsteht und von wem er ist.
 
@@ -91,7 +91,7 @@ Titel, Bild und Beschreibung verraten nicht, was draufsteht und von wem er ist.
 **Ersetzt, nichts zu kaufen:** gabelstapler = hydraulik + auto_faehrt leise · haus_aechzt = tuer_knarrt + diele, tief und leise · haus_setzt_auf = einschlag tiefer + holz · papier_raschelt_leise = papier leise · staubsauger = r_wohnung + wasserstrahl leise. Noch nicht gehört.
 **Leisester Moment:** das Rascheln in 11. **Lautester:** der Ruck in 07.
 
-## Besetzung (Vorschlag, nur Stimmen aus `audio/elevenlabs/stimmen.json`, Freigabe und Preis bei der Leitung)
+## Besetzung (von der Leitung freigegeben; Aufnahme erst nach ihrem Ja)
 | Rolle | Stimme | Zeichen |
 |---|---|---|
 | N | Enno | 5.363 |
