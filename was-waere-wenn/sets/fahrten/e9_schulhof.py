@@ -47,3 +47,28 @@ if not FRUEH:   # Folge 14, Kapitel 02 (Teil B): Bank schraeg von vorn, JULE lin
 if not FRUEH:   # Folge 19: DU auf der Bank (Sitz (1.15, .5), Blick -x), schraeg von vorn, hinten Zaun und Strasse
     F9(_S, 't_e19bank', (-1.55, -1.3, 1.3), (1.0, .5, .83), 30, .35, 0, [P(DU, 1.0, .5, 0, 'sitz')])
     F9(_S, 't_e19hand', (-.35, -.35, 1.05), (.98, .48, .52), 40, .2, 0)      # nah: die Hand auf der Bank
+if not FRUEH:   # Folge 19, Kapitel 08 (Teil B)
+    F9(_S, 't_e19weit', (-4.3, -5.4, 2.0), (.55, 1.0, .75), 28, 1.5, 0, [P(DU, 1.0, .5, 0, 'sitz')])       # Hof voll, Bank rechts der Mitte, heran
+    F9(_S, 't_e19gesicht', (-1.0, -.35, 1.12), (.95, .82, 1.12), 34, .25, 0)                              # DUs Gesicht auf der Bank
+    F9(_S, 't_e19fleck', (-.72, -.62, .95), (.42, .72, .05), 36, .18, 0)                                    # Pflaster vor DUs Schuhen: der nasse Fleck
+    F9(_S, 't_e19lauf', (1.9, -4.3, 1.75), (-.55, 3.4, .95), 25, -.8, 0, [P(DU, 1.0, .5, 0, 'sitz')])      # es klingelt: alle laufen zur Schultuer
+for _v in ['f_' if FRUEH else 't_']:   # Folge 19, Kapitel 09 (Teil B): Kreide auf dem leeren Hof. Boden x -4,2..0,5, y -3..1,4, Schrift liest man von -y aus
+    F9(_S, _v + 'e19kweit', (-4.6, -5.0, 2.5), (.1, .9, .35), 28, .8, 0)
+    F9(_S, _v + 'e19kname', (-.1, -1.85, 2.1), (-.15, .8, .05), 37, .25, 0)
+    F9(_S, _v + 'e19ktext', (-.32, -3.05, 2.1), (-.36, -.42, .05), 37, .25, 0)
+    F9(_S, _v + 'e19kbild', (-.15, -4.65, 2.3), (-.2, -1.85, .05), 35, .25, 0)
+    F9(_S, _v + 'e19knein', (-.1, -6.3, 2.6), (-.15, -2.95, .05), 35, .3, 0)
+    F9(_S, _v + 'e19kdu', (-.95, -2.35, 1.3), (-.72, .7, .38), 29, .25, 0)                        # DU kniet rechts neben der Schrift
+    F9(_S, _v + 'e19kauch', (-1.15, -5.3, 1.3), (-.95, -2.45, .4), 29, .25, 0)
+    F9(_S, _v + 'e19kzwei', (-3.35, -4.15, 1.3), (-3.3, -1.2, .4), 29, .25, 0)                       # wie kdu, zweite Spalte (Pfeffer)
+    F9(_S, _v + 'e19kgesicht', (-1.35, -3.75, .82), (.1, -2.75, .62), 34, .15, 0)
+    F9(_S, _v + 'e19kspalte', (-2.6, -3.15, 2.3), (-2.7, -.35, .05), 35, .3, 0)
+    F9(_S, _v + 'e19kpfeffer', (-2.6, -5.2, 2.3), (-2.7, -2.4, .05), 35, .25, 0)
+    from e9_g1hilfe import Q as _Q19
+    _Q19(_S, _v + 'e19kso', ((-3.3, -6.15, 1.3), (-3.25, -3.2, .42), 29), ((-3.05, -5.5, 1.1), (-2.95, -3.5, .2), 31), ((-2.6, -4.85, .8), (-2.5, -3.75, .05), 33), ((-2.3, -4.42, .5), (-2.25, -3.86, .02), 36))    # heran an die ganz kleine Schrift
+    F9(_S, _v + 'e19kalles', (-1.9, -8.7, 4.3), (-1.75, -1.55, .1), 31, .7, 0)                      # alles auf einmal, DU klein auf der Bank
+    F9(_S, _v + 'e19kschuh', (-.15, -.42, .62), (.3, .68, .1), 34, .15, 0)
+    F9(_S, _v + 'e19bank', (-1.55, -1.3, 1.3), (1.0, .5, .83), 30, .35, 0)
+if not FRUEH:   # Folge 19, Kapitel 07 (Teil B): Anton (4.5, 3.5), DU als Kreidelinie daneben (5.15, 3.4)
+    F9(_S, 't_e19anton', (4.0, .55, 1.32), (4.55, 3.5, 1.02), 30, .5, 0)
+    F9(_S, 't_e19leer', (4.7, 1.55, 1.28), (4.98, 3.45, 1.12), 32, .3, 0)

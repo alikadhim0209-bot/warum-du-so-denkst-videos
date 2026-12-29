@@ -35,3 +35,22 @@ else:
     _F('lauf', *zug((8.6, -1.7, 1.15), (7.6, 3.4, 1.12), (-.6, -1.5, 1.15), (-1.9, 3.4, 1.12), 27, 5), puppen=[P(DU, 3.0, 3.3, .12)])
     # fuss: tief an der Pfuetze, DU laeuft durchs Bild
     _F('fuss', *zug((-.45, 1.0, .46), (-.95, 3.0, .40), (-.65, 1.1, .44), (-1.15, 3.0, .42), 40, 2), puppen=[P(DU, -1.1, 3.0, .12)])
+if ANSICHT == 'f':   # Folge 19, Kapitel 07 (Teil B): DU am Fenster (-2.1, .98), ein Mann setzt sich darauf. Blick vom Gang quer zum Fenster
+    _w19 = _li + _ka + _st + gruppen('sitzvorn', 'sitzhinten')
+    _F('e19platz', *zug((-4.45, -1.15, 1.6), (-2.2, .62, 1.22), (-4.2, -.95, 1.56), (-2.2, .64, 1.24), 30, 2), ohne=_w19)
+    _F('e19platt', *zug((-4.0, -.5, 1.5), (-2.12, .78, 1.46), (-3.85, -.36, 1.48), (-2.12, .8, 1.47), 28, 2), ohne=_w19)
+if ANSICHT == 'f':   # Folge 19, Kapitel 03 (Teil A): DU am Fenster (-2.1, .98), Platz am Gang (-2.1, .53): dort sitzt der Mann mit der Zeitung, ANTON steht im Gang (-1.72, -.12). Die Sitze davor (x -2.9) sind ausgeblendet
+    def _vorn19():
+        L = []; bpy.context.view_layer.update()
+        for o in bpy.context.scene.objects:
+            if o.type in ('MESH', 'CURVE'):
+                q = [o.matrix_world @ Vector(c) for c in o.bound_box]; m = [sum(c[a] for c in q) / 8 for a in range(3)]
+                if -3.3 < m[0] < -2.45 and .25 < m[1] < 1.2 and .4 < m[2] < 1.5 and max(c[0] for c in q) - min(c[0] for c in q) < .9: L.append(o)
+        return L
+    from mathutils import Vector
+    _a19 = _li + _ka + _st + gruppen('sitzvorn', 'sitzhinten')
+    _v19 = _vorn19()
+    for _o in _v19: _o.hide_render = True
+    _F('e19a_frei', *zug((-4.5, -1.3, 1.6), (-2.05, .45, 1.22), (-4.1, -1.05, 1.55), (-2.05, .5, 1.24), 28, 2), ohne=_a19)
+    _F('e19a_zwei', *zug((-4.0, -.72, 1.5), (-1.98, .5, 1.36), (-3.65, -.45, 1.48), (-2.02, .6, 1.38), 30, 2), ohne=_a19)
+    for _o in _v19: _o.hide_render = False
