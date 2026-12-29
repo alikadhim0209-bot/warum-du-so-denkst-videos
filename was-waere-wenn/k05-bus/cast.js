@@ -1,0 +1,11 @@
+// Figuren "214 Beschwerden ueber EINEN Bus". Alma sieht man bis Bild 13 nur als Hand, Pantoffeln und Ruecken.
+const E1 = require('../ep01-ein-bein/cast.js'), R = require('../engine/rig.js'), { shape, line, smooth, ell } = R; R.Look.fingerInk = 1;
+// falscher Schnurrbart: sp: { bart: 0..1 } 1 sitzt, 0 haengt schief herunter
+const BART = (c, vorn, i) => { const b = i.sp.bart; if (!vorn || b === undefined) return; const g = i.g(166); g.save(); g.translate(0, i.ey + 68); g.rotate((1 - b) * .55); g.translate((1 - b) * 26, (1 - b) * 26); shape(g, smooth([[0, -13], [28, -24], [62, -10], [92, -28], [82, 14], [44, 24], [0, 10], [-44, 24], [-82, 14], [-92, -28], [-62, -10], [-28, -24]]), '#2a1a20', { lw: 5, sh: false }); for (const d of [-1, 1]) line(g, [[d * 16, -6], [d * 58, 6]], 3.4, '#5a4048'); g.restore(); };
+const C = {}; for (const n in E1) if (/^(m\d+|kind\d|freund\d)$/.test(n)) C[n] = { ...E1[n], hat: undefined, free: undefined };
+C.chef = { voice: 'CHEF', build: 'fat', h: 1.76, skin: '#f0c3a4', iris: '#5a6a80', nose: 'breit', noseC: '#e59a84', blush: .4, bags: .9, wrinkles: .5, hair: 'side', hairC: '#8a5a3a', outfit: 'suit', top: '#4f6f8f', tie: '#c8433a', pants: '#3f4a66', shoes: '#2a2438', kopfteil: BART, seed: 601 };
+C.cheff = { ...C.chef, hat: 'flat', hatC: '#33508f' };                       // am Steuer, mit Fahrermuetze
+C.fahrer = { build: 'adult', h: 1.82, skin: '#8a5636', iris: '#3a2014', nose: 'breit', stache: 'big', stacheC: '#e4e0da', bags: .9, wrinkles: .8, hair: 'buzz', hairC: '#d8d4ce', hat: 'flat', hatC: '#33508f', outfit: 'cardigan', top: '#33508f', top2: '#e4eefa', pants: '#2f3a5e', shoes: '#241f38', seed: 602 };
+C.neue = { build: 'woman', h: 1.7, lash: 1, skin: '#f3cdb0', iris: '#3f7f8a', nose: 'knopf', freckles: 1, lips: '#c8605a', hair: 'ponytail', hairC: '#2f2350', hat: 'cap', hatC: '#33508f', outfit: 'shirt', top: '#9fc3ea', pants: '#33508f', shoes: '#ffffff', seed: 603 };
+C.alma = { voice: 'ALMA', build: 'woman', h: 1.46, old: 1, lash: 1, skin: '#f3cdb8', iris: '#5f86b8', nose: 'rund', noseC: '#eba594', bags: 1, wrinkles: 1, blush: .6, lips: '#cf6a72', hair: 'bun', hairC: '#f2f0f4', glasses: 'round', glassC: '#c9973a', outfit: 'cardigan', top: '#c78bb8', top2: '#fff3ea', pants: '#7a6a90', shoes: '#c8433a', hunch: 9, headS: [1.02, .98], seed: 604 };
+module.exports = C;

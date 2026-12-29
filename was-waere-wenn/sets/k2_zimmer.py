@@ -4,7 +4,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from e6_g2hilfe import quelle
 _s = quelle('opazimmer', bis="render('opazimmer', 'a', A)")
-i = _s.index("light_room(") if "light_room(" in _s else None
+_s = _s.replace('\nfoto(KX', '\n0 and foto(KX')                        # Fotos ueber der Kommode weg: dort haengen die Briefe der Bahn
 exec(compile(_s, 'opazimmer.py', 'exec'), globals())
 import bl
 for o in [o for o in bpy.context.scene.objects if o.type == 'LIGHT']:
@@ -13,10 +13,6 @@ for (c, r_, me, em, *_r), m in list(bl._mats.items()):               # Tageslich
     b = m.node_tree.nodes.get('Principled BSDF')
     if c == '#86ccff': b.inputs['Base Color'].default_value = rgb('#1d2c66'); b.inputs['Emission Color'].default_value = rgb('#2a3f8c'); b.inputs['Emission Strength'].default_value = .8
     elif em: b.inputs['Emission Strength'].default_value = min(em, .06)
-# Fotos ueber der Kommode weg: dort haengen die Briefe der Bahn
-for o in list(bpy.context.scene.objects):
-    if o.type == 'MESH' and .0 < o.location.x < .98 and o.location.y > 2.1 and 1.55 < o.location.z < 2.6 and max(o.dimensions) < .62 and min(o.dimensions) > .004 and not (len(o.data.polygons) > 60 and max(o.dimensions) < .1):
-        bpy.data.objects.remove(o)
 BX0, BX1, BY, BZF = -.42, 1.62, -.06, .56
 HB = mat('#9a5a30', .5, wood=True)
 for y in (BY - .5, BY + .5):

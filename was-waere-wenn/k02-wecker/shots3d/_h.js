@@ -12,7 +12,7 @@ module.exports = T => {
   // Opa sitzt im Bett, Decke ueber den Beinen
   H.sitzt = (k, wer, o = {}) => { const f = A(k, wer, [.75, BY + .05, BZ - .02], { legs: 'sitfloor', schatten: 0, tiefe: -.15, blick: -100, sp: { glasses: undefined }, ...o }); k.prop('k2_decke', { welt: [.52, BY - .36, BZ - .02], s: .92, schatten: 0, tiefe: -.35, atem: 0, gross: 3, weit: 2.6 }); return f; };
   H.radio = (k, zeit, o = {}) => { const kl = o.klingelt || 0, w = H.WECKER, q = k.prop('k_radiowecker', { welt: w, zeit, s: .92, dx: kl ? Math.sin(k.t * 90) * 5 * kl : 0, dy: kl ? -Math.abs(Math.sin(k.t * 45)) * 7 * kl : 0, rot: kl ? Math.sin(k.t * 71) * 1.6 * kl : 0, breit: .2, ...(o.p || {}) }); if (zeit) H.schein(k, q.x, q.y - 80 * q.s, 260 * q.s, '255,70,50', .34 + .16 * kl); return q; };
-  H.licht = { ton: '#c3cbf5' };                                      // Figuren im Mondlicht: leicht kuehl, Gesicht bleibt hell
+  H.licht = { ton: '#d9defc' };                                      // Figuren im Mondlicht: leicht kuehl, Gesicht bleibt hell
   // Opa am Uebergang mit Laterne; hoch 0..1 = Laterne gehoben
   H.wacht = (k, o = {}) => { const { hoch = 0, S = 'R', welt = H.OPA, hell = 1, ...r } = o, u = Array.isArray(hoch) ? k.kf(hoch) : hoch, mixA = (a, b) => a.map((v, i) => typeof v === 'number' ? v + (b[i] - v) * u : v), arm = mixA([.34, .62, 'grip', 0, 'front'], [.5, -.62, 'grip', 0, 'front']); const f = A(k, 'opaj', welt, { arms: { [S === 'R' ? 'L' : 'R']: [.14, .9, 'relax'], [S]: arm }, hold: { [S]: 'k_laterne' }, ...H.licht, licht: [S === 'R' ? .03 : -.03, .02, '#ffc873', .75], emo: 'neutral', ...r }); H.laternenlicht(k, f, S, .85 * hell); return f; };
   // Leute im Nachtbus: zwoelf Koepfe, Platz 0 ist der Fahrer
