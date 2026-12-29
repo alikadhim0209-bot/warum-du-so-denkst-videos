@@ -1,0 +1,921 @@
+{
+ "vorlaeufig": true,
+ "dauer": 75.646,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "„Ein Pony!",
+   "start": 0.12,
+   "ende": 0.704,
+   "woerter": [
+    {
+     "w": "„Ein",
+     "start": 0.12,
+     "ende": 0.376
+    },
+    {
+     "w": "Pony!",
+     "start": 0.406,
+     "ende": 0.704
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Auf unseren Balkon!",
+   "start": 0.954,
+   "ende": 2.076,
+   "woerter": [
+    {
+     "w": "Auf",
+     "start": 0.954,
+     "ende": 1.21
+    },
+    {
+     "w": "unseren",
+     "start": 1.24,
+     "ende": 1.664
+    },
+    {
+     "w": "Balkon!",
+     "start": 1.694,
+     "ende": 2.076
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Im vierten Stock!“ Frida hat alles geplant.",
+   "start": 2.326,
+   "ende": 5.064,
+   "woerter": [
+    {
+     "w": "Im",
+     "start": 2.326,
+     "ende": 2.54
+    },
+    {
+     "w": "vierten",
+     "start": 2.57,
+     "ende": 2.994
+    },
+    {
+     "w": "Stock!“",
+     "start": 3.024,
+     "ende": 3.364
+    },
+    {
+     "w": "Frida",
+     "start": 3.614,
+     "ende": 3.954
+    },
+    {
+     "w": "hat",
+     "start": 3.984,
+     "ende": 4.24
+    },
+    {
+     "w": "alles",
+     "start": 4.27,
+     "ende": 4.61
+    },
+    {
+     "w": "geplant.",
+     "start": 4.64,
+     "ende": 5.064
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Sogar der Aufzug ist ausgemessen!",
+   "start": 5.314,
+   "ende": 7.26,
+   "woerter": [
+    {
+     "w": "Sogar",
+     "start": 5.314,
+     "ende": 5.654
+    },
+    {
+     "w": "der",
+     "start": 5.684,
+     "ende": 5.94
+    },
+    {
+     "w": "Aufzug",
+     "start": 5.97,
+     "ende": 6.352
+    },
+    {
+     "w": "ist",
+     "start": 6.382,
+     "ende": 6.638
+    },
+    {
+     "w": "ausgemessen!",
+     "start": 6.668,
+     "ende": 7.26
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Papa lacht.",
+   "start": 7.51,
+   "ende": 8.178,
+   "woerter": [
+    {
+     "w": "Papa",
+     "start": 7.51,
+     "ende": 7.808
+    },
+    {
+     "w": "lacht.",
+     "start": 7.838,
+     "ende": 8.178
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "„Nein!",
+   "start": 8.428,
+   "ende": 8.726,
+   "woerter": [
+    {
+     "w": "„Nein!",
+     "start": 8.428,
+     "ende": 8.726
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Auf keinen Fall!“ Er sieht nur hängende Schultern.",
+   "start": 8.976,
+   "ende": 13.126,
+   "woerter": [
+    {
+     "w": "Auf",
+     "start": 8.976,
+     "ende": 9.232
+    },
+    {
+     "w": "keinen",
+     "start": 9.262,
+     "ende": 9.644
+    },
+    {
+     "w": "Fall!“",
+     "start": 9.674,
+     "ende": 9.972
+    },
+    {
+     "w": "Er",
+     "start": 11.222,
+     "ende": 11.436
+    },
+    {
+     "w": "sieht",
+     "start": 11.466,
+     "ende": 11.806
+    },
+    {
+     "w": "nur",
+     "start": 11.836,
+     "ende": 12.092
+    },
+    {
+     "w": "hängende",
+     "start": 12.122,
+     "ende": 12.588
+    },
+    {
+     "w": "Schultern.",
+     "start": 12.618,
+     "ende": 13.126
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Wir sehen:",
+   "start": 13.376,
+   "ende": 14.002,
+   "woerter": [
+    {
+     "w": "Wir",
+     "start": 13.376,
+     "ende": 13.632
+    },
+    {
+     "w": "sehen:",
+     "start": 13.662,
+     "ende": 14.002
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Sie grinst!",
+   "start": 14.252,
+   "ende": 14.92,
+   "woerter": [
+    {
+     "w": "Sie",
+     "start": 14.252,
+     "ende": 14.508
+    },
+    {
+     "w": "grinst!",
+     "start": 14.538,
+     "ende": 14.92
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "„Na gut.",
+   "start": 16.17,
+   "ende": 16.67,
+   "woerter": [
+    {
+     "w": "„Na",
+     "start": 16.17,
+     "ende": 16.384
+    },
+    {
+     "w": "gut.",
+     "start": 16.414,
+     "ende": 16.67
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Dann nur ein Hamster?“ Gestern hat Papa zum Hamster noch Nein gesagt.",
+   "start": 16.92,
+   "ende": 22.34,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 16.92,
+     "ende": 17.218
+    },
+    {
+     "w": "nur",
+     "start": 17.248,
+     "ende": 17.504
+    },
+    {
+     "w": "ein",
+     "start": 17.534,
+     "ende": 17.79
+    },
+    {
+     "w": "Hamster?“",
+     "start": 17.82,
+     "ende": 18.244
+    },
+    {
+     "w": "Gestern",
+     "start": 19.494,
+     "ende": 19.918
+    },
+    {
+     "w": "hat",
+     "start": 19.948,
+     "ende": 20.204
+    },
+    {
+     "w": "Papa",
+     "start": 20.234,
+     "ende": 20.532
+    },
+    {
+     "w": "zum",
+     "start": 20.562,
+     "ende": 20.818
+    },
+    {
+     "w": "Hamster",
+     "start": 20.848,
+     "ende": 21.272
+    },
+    {
+     "w": "noch",
+     "start": 21.302,
+     "ende": 21.6
+    },
+    {
+     "w": "Nein",
+     "start": 21.63,
+     "ende": 21.928
+    },
+    {
+     "w": "gesagt.",
+     "start": 21.958,
+     "ende": 22.34
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Heute?",
+   "start": 22.59,
+   "ende": 22.93,
+   "woerter": [
+    {
+     "w": "Heute?",
+     "start": 22.59,
+     "ende": 22.93
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "„Klar!“ Dann findet er ihren Zettel.",
+   "start": 23.18,
+   "ende": 27.264,
+   "woerter": [
+    {
+     "w": "„Klar!“",
+     "start": 23.18,
+     "ende": 23.478
+    },
+    {
+     "w": "Dann",
+     "start": 25.528,
+     "ende": 25.826
+    },
+    {
+     "w": "findet",
+     "start": 25.856,
+     "ende": 26.238
+    },
+    {
+     "w": "er",
+     "start": 26.268,
+     "ende": 26.482
+    },
+    {
+     "w": "ihren",
+     "start": 26.512,
+     "ende": 26.852
+    },
+    {
+     "w": "Zettel.",
+     "start": 26.882,
+     "ende": 27.264
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "„Erst Pony.",
+   "start": 28.114,
+   "ende": 28.74,
+   "woerter": [
+    {
+     "w": "„Erst",
+     "start": 28.114,
+     "ende": 28.412
+    },
+    {
+     "w": "Pony.",
+     "start": 28.442,
+     "ende": 28.74
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Nein abwarten!",
+   "start": 28.99,
+   "ende": 29.784,
+   "woerter": [
+    {
+     "w": "Nein",
+     "start": 28.99,
+     "ende": 29.288
+    },
+    {
+     "w": "abwarten!",
+     "start": 29.318,
+     "ende": 29.784
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Dann Hamster!“ Reingelegt!",
+   "start": 30.034,
+   "ende": 33.186,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 30.034,
+     "ende": 30.332
+    },
+    {
+     "w": "Hamster!“",
+     "start": 30.362,
+     "ende": 30.786
+    },
+    {
+     "w": "Reingelegt!",
+     "start": 32.636,
+     "ende": 33.186
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Aber Papa schimpft nicht.",
+   "start": 33.436,
+   "ende": 34.928,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 33.436,
+     "ende": 33.734
+    },
+    {
+     "w": "Papa",
+     "start": 33.764,
+     "ende": 34.062
+    },
+    {
+     "w": "schimpft",
+     "start": 34.092,
+     "ende": 34.558
+    },
+    {
+     "w": "nicht.",
+     "start": 34.588,
+     "ende": 34.928
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Er grinst genauso.",
+   "start": 35.178,
+   "ende": 36.258,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 35.178,
+     "ende": 35.392
+    },
+    {
+     "w": "grinst",
+     "start": 35.422,
+     "ende": 35.804
+    },
+    {
+     "w": "genauso.",
+     "start": 35.834,
+     "ende": 36.258
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Was hat er vor?",
+   "start": 37.308,
+   "ende": 38.38,
+   "woerter": [
+    {
+     "w": "Was",
+     "start": 37.308,
+     "ende": 37.564
+    },
+    {
+     "w": "hat",
+     "start": 37.594,
+     "ende": 37.85
+    },
+    {
+     "w": "er",
+     "start": 37.88,
+     "ende": 38.094
+    },
+    {
+     "w": "vor?",
+     "start": 38.124,
+     "ende": 38.38
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Mama kommt heim.",
+   "start": 39.43,
+   "ende": 40.426,
+   "woerter": [
+    {
+     "w": "Mama",
+     "start": 39.43,
+     "ende": 39.728
+    },
+    {
+     "w": "kommt",
+     "start": 39.758,
+     "ende": 40.098
+    },
+    {
+     "w": "heim.",
+     "start": 40.128,
+     "ende": 40.426
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Und Mama will kein einziges Tier!",
+   "start": 40.676,
+   "ende": 42.74,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 40.676,
+     "ende": 40.932
+    },
+    {
+     "w": "Mama",
+     "start": 40.962,
+     "ende": 41.26
+    },
+    {
+     "w": "will",
+     "start": 41.29,
+     "ende": 41.588
+    },
+    {
+     "w": "kein",
+     "start": 41.618,
+     "ende": 41.916
+    },
+    {
+     "w": "einziges",
+     "start": 41.946,
+     "ende": 42.412
+    },
+    {
+     "w": "Tier!",
+     "start": 42.442,
+     "ende": 42.74
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "„Schatz, wir kriegen ein Pony!“ „Nein!“ „Na gut.",
+   "start": 42.99,
+   "ende": 48.624,
+   "woerter": [
+    {
+     "w": "„Schatz,",
+     "start": 42.99,
+     "ende": 43.372
+    },
+    {
+     "w": "wir",
+     "start": 43.402,
+     "ende": 43.658
+    },
+    {
+     "w": "kriegen",
+     "start": 43.688,
+     "ende": 44.112
+    },
+    {
+     "w": "ein",
+     "start": 44.142,
+     "ende": 44.398
+    },
+    {
+     "w": "Pony!“",
+     "start": 44.428,
+     "ende": 44.726
+    },
+    {
+     "w": "„Nein!“",
+     "start": 46.976,
+     "ende": 47.274
+    },
+    {
+     "w": "„Na",
+     "start": 48.124,
+     "ende": 48.338
+    },
+    {
+     "w": "gut.",
+     "start": 48.368,
+     "ende": 48.624
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "Dann nur ein Hamster?“ „Puh!",
+   "start": 48.874,
+   "ende": 52.104,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 48.874,
+     "ende": 49.172
+    },
+    {
+     "w": "nur",
+     "start": 49.202,
+     "ende": 49.458
+    },
+    {
+     "w": "ein",
+     "start": 49.488,
+     "ende": 49.744
+    },
+    {
+     "w": "Hamster?“",
+     "start": 49.774,
+     "ende": 50.198
+    },
+    {
+     "w": "„Puh!",
+     "start": 51.848,
+     "ende": 52.104
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "text": "Von mir aus!“ Forscher haben so etwas getestet:",
+   "start": 52.354,
+   "ende": 56.378,
+   "woerter": [
+    {
+     "w": "Von",
+     "start": 52.354,
+     "ende": 52.61
+    },
+    {
+     "w": "mir",
+     "start": 52.64,
+     "ende": 52.896
+    },
+    {
+     "w": "aus!“",
+     "start": 52.926,
+     "ende": 53.182
+    },
+    {
+     "w": "Forscher",
+     "start": 54.432,
+     "ende": 54.898
+    },
+    {
+     "w": "haben",
+     "start": 54.928,
+     "ende": 55.268
+    },
+    {
+     "w": "so",
+     "start": 55.298,
+     "ende": 55.512
+    },
+    {
+     "w": "etwas",
+     "start": 55.542,
+     "ende": 55.882
+    },
+    {
+     "w": "getestet:",
+     "start": 55.912,
+     "ende": 56.378
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "text": "Nach dem Nein zur riesigen Bitte sagten mehr Leute Ja zur kleinen.",
+   "start": 56.628,
+   "ende": 60.786,
+   "woerter": [
+    {
+     "w": "Nach",
+     "start": 56.628,
+     "ende": 56.926
+    },
+    {
+     "w": "dem",
+     "start": 56.956,
+     "ende": 57.212
+    },
+    {
+     "w": "Nein",
+     "start": 57.242,
+     "ende": 57.54
+    },
+    {
+     "w": "zur",
+     "start": 57.57,
+     "ende": 57.826
+    },
+    {
+     "w": "riesigen",
+     "start": 57.856,
+     "ende": 58.322
+    },
+    {
+     "w": "Bitte",
+     "start": 58.352,
+     "ende": 58.692
+    },
+    {
+     "w": "sagten",
+     "start": 58.722,
+     "ende": 59.104
+    },
+    {
+     "w": "mehr",
+     "start": 59.134,
+     "ende": 59.432
+    },
+    {
+     "w": "Leute",
+     "start": 59.462,
+     "ende": 59.802
+    },
+    {
+     "w": "Ja",
+     "start": 59.832,
+     "ende": 60.046
+    },
+    {
+     "w": "zur",
+     "start": 60.076,
+     "ende": 60.332
+    },
+    {
+     "w": "kleinen.",
+     "start": 60.362,
+     "ende": 60.786
+    }
+   ]
+  },
+  {
+   "nr": 25,
+   "text": "Aber der Trick hat einen Haken.",
+   "start": 61.036,
+   "ende": 63.016,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 61.036,
+     "ende": 61.334
+    },
+    {
+     "w": "der",
+     "start": 61.364,
+     "ende": 61.62
+    },
+    {
+     "w": "Trick",
+     "start": 61.65,
+     "ende": 61.99
+    },
+    {
+     "w": "hat",
+     "start": 62.02,
+     "ende": 62.276
+    },
+    {
+     "w": "einen",
+     "start": 62.306,
+     "ende": 62.646
+    },
+    {
+     "w": "Haken.",
+     "start": 62.676,
+     "ende": 63.016
+    }
+   ]
+  },
+  {
+   "nr": 26,
+   "text": "Frida wird blass.",
+   "start": 65.466,
+   "ende": 66.504,
+   "woerter": [
+    {
+     "w": "Frida",
+     "start": 65.466,
+     "ende": 65.806
+    },
+    {
+     "w": "wird",
+     "start": 65.836,
+     "ende": 66.134
+    },
+    {
+     "w": "blass.",
+     "start": 66.164,
+     "ende": 66.504
+    }
+   ]
+  },
+  {
+   "nr": 27,
+   "text": "„Oh!",
+   "start": 66.754,
+   "ende": 66.968,
+   "woerter": [
+    {
+     "w": "„Oh!",
+     "start": 66.754,
+     "ende": 66.968
+    }
+   ]
+  },
+  {
+   "nr": 28,
+   "text": "Oma hab ich auch gefragt!“ Und Oma sagt nie Nein!",
+   "start": 67.218,
+   "ende": 71.862,
+   "woerter": [
+    {
+     "w": "Oma",
+     "start": 67.218,
+     "ende": 67.474
+    },
+    {
+     "w": "hab",
+     "start": 67.504,
+     "ende": 67.76
+    },
+    {
+     "w": "ich",
+     "start": 67.79,
+     "ende": 68.046
+    },
+    {
+     "w": "auch",
+     "start": 68.076,
+     "ende": 68.374
+    },
+    {
+     "w": "gefragt!“",
+     "start": 68.404,
+     "ende": 68.828
+    },
+    {
+     "w": "Und",
+     "start": 70.378,
+     "ende": 70.634
+    },
+    {
+     "w": "Oma",
+     "start": 70.664,
+     "ende": 70.92
+    },
+    {
+     "w": "sagt",
+     "start": 70.95,
+     "ende": 71.248
+    },
+    {
+     "w": "nie",
+     "start": 71.278,
+     "ende": 71.534
+    },
+    {
+     "w": "Nein!",
+     "start": 71.564,
+     "ende": 71.862
+    }
+   ]
+  },
+  {
+   "nr": 29,
+   "text": "„Ein Pony?!“",
+   "start": 74.512,
+   "ende": 75.096,
+   "woerter": [
+    {
+     "w": "„Ein",
+     "start": 74.512,
+     "ende": 74.768
+    },
+    {
+     "w": "Pony?!“",
+     "start": 74.798,
+     "ende": 75.096
+    }
+   ]
+  }
+ ]
+}
