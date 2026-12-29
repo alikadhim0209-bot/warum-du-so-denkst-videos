@@ -66,7 +66,7 @@ Sonntage am Bach (03) · Abend danach (04) · Sonntag, sechs Tage vor dem Umzug 
 - **Frau Lindner**, 90: klein, schmal, weißer Dutt, lila Strickjacke, Hausschuhe. Trocken, nie wirr.
 - **Mann im Schlafanzug**: gestreift, zerdrückte Haare. **Busfahrer**: Uniform, sehr korrekt. **Braut**.
 - **Polizist**: groß, müde, freundlich. **Einbrecher**: schmal, Ringelpulli, Sack, höflich. Die beiden duzen sich seit Jahren.
-- **Baby** mit Vater, Mann mit Joghurt, Bräutigam, zwei Möbelpacker, Mann an der Ampel, Frau an der letzten Tür, zwölf Stadtleute.
+- **Baby** mit Vater, Mann mit Joghurt, Bräutigam, zwei Möbelpacker, Mann an der Ampel, Miras neue Nachbarin (letzte Trägerin), zwölf Stadtleute.
 
 ## Kulissen (höchstens drei neue, sonst umbauen)
 1. **Bach mit Weide** (neu, Ufer aus `see`, `e10_see`): zwei Ufer, Enten, Tag und Nacht. Die Mühle ist derselbe Bach mit anderem Hintergrund. Trägt 03, 05, 07, 11, 12.

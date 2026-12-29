@@ -40,11 +40,13 @@ DU: Papa? Die zwei könntest du mich doch tragen. [p0.4]
 N: Papa hat jeden Abend vierunddreißig übrig. [p0.3]
 PAPA: Und wenn mal was ist? [p0.7]
 N: Um Mitternacht sind sie weg. [p0.4]
-N: Das machen alle so. Falls mal was ist. In eurer Stadt verfällt so jede Nacht eine Million. [p0.4]
-N: Es ist nie was. [p0.6]
+PAPA: Das machen doch alle so. [p0.3]
+N: Stimmt. In eurer Stadt verfällt jede Nacht eine Million.
+DU: War denn schon mal was? [p0.4]
+PAPA: Nein. [p0.6]
 N: Am schlimmsten ist Frau Lindner. Sie wohnt bei Mira gegenüber.
 MIRA: Bett, Fenster, Bett. Das sind zehn. [p0.3]
-N: Neunhundertneunzig schmeißt sie weg. Jeden Tag. Seit elf Jahren. [p0.8]
+N: Neunhundertneunzig schmeißt sie weg. Seit elf Jahren. [p0.8]
 
 ## 05 spinat
 N: Aber ihr habt einen Plan. Wer wächst, macht größere Schritte. Drei Millimeter mehr, und es reicht rüber und wieder heim. [p0.3]
@@ -114,7 +116,7 @@ LINDNER: Wie viel haben Sie noch?
 NACHBAR: Vierundvierzig. Aber wenn mal... [p0.6]
 N: Da sieht er dich. [p0.6]
 N: Er trägt dich vierundvierzig Schritte Richtung Bach. Dann ist er auf null. Und die nächste Tür geht auf. [p0.6]
-N: Drüben macht Papa die Haustür auf. Er wollte nur wissen, wer da so brüllt.
+N: Drüben macht Papa die Haustür auf. Er wollte nur wissen, wer da brüllt.
 PAPA: Mira? Und wo ist meins? [p0.4]
 MIRA: Bei mir. [p0.7]
 N: Papa guckt auf seine vierunddreißig. [p0.7]
@@ -155,7 +157,7 @@ LINDNER: Viertausend. Das sind doch nur vier Leute. [p1.2]
 N: Sonntagabend sitzt du im Flur. In Schuhen. Papa sitzt daneben. Auch in Schuhen. [p0.8]
 N: Draußen stehen alle Türen offen. [p0.6]
 N: Papa trägt dich tausend. Der Mann im Schlafanzug trägt dich tausend. Der Einbrecher trägt dich tausend. Den hört man gar nicht. [p0.5]
-N: Die Vierte kennst du nicht. Sie hatte einfach die Tür auf. [p0.6]
+N: Die Vierte ist Miras neue Nachbarin. Sie hatte einfach die Tür auf. [p0.6]
 N: Einen Schritt vor der Klingel ist sie auf null. Sie setzt dich ab. [p0.6]
 N: Du hast noch tausend. [p1.2]
 MIRA: Ist was? [p0.9]
