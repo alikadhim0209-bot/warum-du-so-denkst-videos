@@ -2,7 +2,7 @@
 // Anschluss an 11: Wieland (12.05, -4) auf der Bank mit langem Arm und schraegem Schirm, DU (12.94, -3.5) und Mama (13.6, -3.46) im Matsch davor, alle nass.
 // Pommes kommt nicht vor, nur seine Spuren: elf Socken mit Zahnloechern, das Koerbchen, der Napf, die weissen Steine. Das Koerbchen wandert mit DU auf die Stufe vor der Kuechentuer und bleibt dort bis zum letzten Bild neben DU stehen.
 module.exports = (S, T) => {
-  const H = require('./_h')(T), G = require('./_teil_g')(T), F = require('./_teil_f')(T, H), { A, gl, mix } = H, { P, shape, line, ell, rr, smooth, rnd, clamp, shade } = T, C = require('../cast.js'), { createCanvas } = require('@napi-rs/canvas'), GR = require('../../engine/haende.js').GRIFFE, { H2 } = require('../../engine/rig2.js');
+  const H = require('./_h')(T), G = require('./_teil_g')(T), F = require('./_teil_f')(T, H), { A, gl, mix } = H, { P, shape, line, ell, rr, smooth, rnd, clamp, shade } = T, C = require('../cast.js'), { createCanvas } = require('@napi-rs/canvas'), GR = require('../../engine/haende.js').GRIFFE, { H2 } = require('../../engine/rig2.js'), R1 = require('../../engine/rig.js');
   const fk = n => ({ fahrt: 'e17_kueche_g_' + n }), fz = n => ({ fahrt: 'e17_zimmer_t_' + n }), fv = n => ({ fahrt: 'e17_freibad_' + n }), schoss = { L: [.08, .5, 'relax', 0, 'front'], R: [.08, .5, 'relax', 0, 'front'] };
 
   // ==================== Socken ==================== elf Stueck, jede etwas anders, jede mit Zahnloechern. Die rote ist die aus 01
@@ -53,7 +53,11 @@ module.exports = (S, T) => {
   const flaeche = (k, x, y, rx, ry, f, saat = 1) => k.draw(c => { const L = []; for (let i = 0; i < 30; i++) { const a = i / 30 * 6.283, q = .8 + .32 * rnd(i % 30 * 3 + saat); const p = k.p3(x + Math.cos(a) * rx * q, y + Math.sin(a) * ry * q, .02); if (p.z < .3) return; L.push([p.x, p.y]); } c.beginPath(); smooth(L, true)(c); c.closePath(); c.fillStyle = f; c.fill(); });
   const matsch = (k, u = 1) => { if (u < .02) return; flaeche(k, 13.28, -3.32, .92 * u, .5 * u, 'rgba(84,58,36,.9)', 3); flaeche(k, 13.3, -3.28, .7 * u, .34 * u, 'rgba(116,84,54,.75)', 9); };
   const sitztBein = B => { const g = B.tw * .27, L = B.leg, a = .4; return { L: [-g * 1.6, -a * L, L * .8, 44], R: [g * 1.5, -a * L * .95, L * .84, 50], kL: [-g * 1.75, L * .1, L * .42], kR: [g * 1.65, L * .13, L * .44], hipAbs: -18, sitz: 1 }; }, BODEN = { legs: 'frei', bein: sitztBein, tiefe: -.6, arms: { L: [.06, .7, 'relax', 0, 'front'], R: [.06, .7, 'relax', 0, 'front'] } };
-  const zwei = (k, d = {}, m = {}) => { matsch(k); A(k, 'mama', [13.6, -3.46, 0], { blick: 88, ...BODEN, emo: 'touched', tilt: 5, kopf: 10, ...m, sp: NASS.mama }); return A(k, 'du', [12.94, -3.5, 0], { blick: 82, ...BODEN, emo: 'touched', tilt: -5, kopf: -8, ...d, sp: NASS.du }); };
+  // DUs Beine im Matsch, aus 11 uebernommen
+  const beineBoden = (u = 1, bank = null) => (c, i) => { const B = i.B, L = B.leg, g = B.tw * .27, w = i.dreh * Math.PI / 180, z = Math.cos(w), sn = Math.sin(w), ort = (q, h, v) => [q * z + v * sn, -h + (v * z - q * sn) * .12]; for (const d of sn >= 0 ? [1, -1] : [-1, 1]) { const h0 = [i.hip[0] + d * B.tw * .22 * z, i.hip[1] - 2]; let K = ort(d * g * 1.55, L * .02, L * .42);
+      if (bank) { const n = bank(B, 0)[d < 0 ? 'kL' : 'kR'], K0 = ort(n[0], n[1], n[2]); K0[1] += Math.abs(z) * L * .05; K = [mix(K0[0], K[0], u), mix(K0[1], K[1], u)]; }
+      R1.tube(c, h0, [mix(h0[0], K[0], .5), mix(h0[1], K[1], .5) - 8], K, 58, '#3f5f94'); } };
+  const zwei = (k, d = {}, m = {}) => { matsch(k); A(k, 'mama', [13.6, -3.46, 0], { blick: 88, ...BODEN, emo: 'touched', tilt: 5, kopf: 10, ...m, sp: NASS.mama }); return A(k, 'du', [12.94, -3.5, 0], { blick: 82, ...BODEN, nah: beineBoden(), emo: 'touched', tilt: -5, kopf: -8, ...d, sp: NASS.du }); };
   const SONNE = { ton: 0 }, nass = (k, a = 1) => { G.regen(k, .5 * a, { boden: 0 }); };
   const zu = (k, x, y, z, o = {}) => k.prop('schirm17', { welt: [x, y, 0], hoch: z, auf: 0, nass: 1, schatten: 0, breit: .1, dick: .1, ...o });
 
