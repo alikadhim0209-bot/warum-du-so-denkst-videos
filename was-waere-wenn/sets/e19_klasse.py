@@ -42,6 +42,7 @@ def namen():
 
 
 _s = _quelle('e14_klasse', [
+    ("text('Do', tx - 2.02", "text('Plan', tx - 2.02"),
     ("place(doppeltisch, 0, -1.1, 0)\n", "place(dreiertisch, 0, -1.1, 0)\n"), ("for x, c in ((.42, '#e8553c'), (-.42, '#3f8fd0')):\n", "for x, c in ((0, '#e8553c'), (-.8, '#ffb52e'), (.8, '#3f8a68')):\n"),
     ("        elif i == 3:\n", "        elif i == 6:\n            if VIEW == 'a': jacke19(x)\n        elif i == 3:\n"), ("geist(stelle(garderobe, -.9, G, 0, 180))", "geist(stelle(lambda: (garderobe(), namen()), -.9, G, 0, 180))"),
     ("render('e14_klasse', 'a', {", "render('e19_klasse', VIEW, {'anton': (-.8, -1.72, 0), 'leer': (.8, -1.72, 0), 'haken': (-2.76, -3.35, 1.65), "), ("'du': (.42, -1.72, 0), 'jule': (-.42, -1.72, 0)", "'du': (0, -1.72, 0)")])

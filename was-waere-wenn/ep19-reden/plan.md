@@ -75,7 +75,11 @@ T-Shirt Sekunde 0 bis 5 (01) · Kinoplakat (06) · Banner über der Bühne (11, 
 ## Ton
 Die Stadt ist ein Teppich aus Gemurmel. Er läuft fast durch. **Er bricht dreimal ab:** 05 Ende, 08 Hand, 11. Riser vor „Du hörst auf.“, dann statt Einschlag Stille. Leisester Moment: dreihundert Leute atmen. Lautester: Applaus der leeren Halle.
 Vorhanden: `zaehne`, `wasserhahn`, `r_menge`, `r_klasse`, `r_bus`, `klasse_murmelt`, `kreide`, `schnarchen`, `klatsch`, `atem`, `schulklingel`, `klopfen`, `kinder_lachen`, `kette_klimpert`, `riser`.
-**Fehlt (nur Liste, nichts aufgenommen):** menge_verstummt · applaus_halle (300 Leute, Hall) · atem_menge · murmel_stadt (Schleife) · niesen_kind (leise) · schluckauf · pfeffermuehle · schaukel_quietscht · bleistift_spitzen · flackern (sehr leises Knistern).
+**Fehlt (nur Liste, nichts aufgenommen; Namen stehen so schon in den Szenen):** menge_verstummt · applaus_halle (300 Leute, Hall) · atem_menge · murmel_stadt (Schleife) · niesen_kind (leise) · schluckauf · pfeffermuehle · schaukel_quietscht · bleistift_spitzen · flackern (sehr leises Knistern) · schluchzen (ein Mann, sehr leise) · radio_leise · stuhl, stuhl_rutscht, knarrt_stuhl · gabel, teller, schaben (Besteck) · kichern · horn (Autohupe) · shutter (Kamera).
+
+## Aufnahme (vorbereitet, erst nach dem Ja der Leitung)
+`regie.txt`: höchstens ein kurzer Hinweis je Zeile. **Keine Dana.** Zeichen je Stimme, reiner Text: N 5.409 · DU 588 · MAMA 155 · ANTON 135 · PROBST 81 · VOSS 65 · POLIZIST 50 · BENNO 48 · HVOSS 29 · MANN 21 · PAPA 15 = **6.596**. Mit Hinweisen und Pausenmarken 10.336.
+Benno: ruhige Kinderstimme, stockt auf dem ersten Laut, nie gespielt komisch.
 
 ## Vorschaubild
 Titel „Was wäre, wenn man dich nur SIEHT, solange du REDEST?“ (52 Zeichen). Keins verrät die Halle oder Benno.

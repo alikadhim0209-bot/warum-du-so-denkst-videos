@@ -8,7 +8,10 @@ if ANSICHT in 'vw':
     _F('tisch', *zug((-.35, -2.75, 1.6), (.55, .5, .98), (-.05, -2.2, 1.5), (.58, .45, .98), 28, 3), puppen=[_fv, _hv])          # alle drei Plaetze, Fenster dahinter
 if ANSICHT == 'd':
     _F('hinueber', *zug((-.38, -.4, 1.6), (-.12, 6.7, 1.45), (-.36, 1.6, 1.5), (-.4, 8.4, 1.4), 32, 4, 37))                      # aus unserer Kueche durch beide Fenster, langsam heran
-    _F('nah', *zug((-.42, 2.75, 1.72), (-.42, 8.45, 1.22), (-.42, 3.6, 1.72), (-.42, 8.45, 1.2), 40, 2))                               # schon draussen: Tisch der Vossens durch ihr Fenster
+    import bpy
+    bpy.context.view_layer.update()
+    _mp19 = [o for o in bpy.context.scene.objects if o.type == 'MESH' and abs(o.matrix_world.translation.x + .025) < .02 and abs(o.matrix_world.translation.y - 6.7) < .02 and o.dimensions.z > 1.2 and o.dimensions.x < .12]   # Mittelpfosten, stand vor Herrn Voss' Gesicht
+    _F('nah', *zug((-.42, 2.75, 1.72), (-.42, 8.45, 1.22), (-.42, 3.6, 1.72), (-.42, 8.45, 1.2), 40, 2), ohne=_mp19)                               # schon draussen: Tisch der Vossens durch ihr Fenster
 # ---- Teil C, Kapitel 10 (w = Freitagnachmittag) und 12 (v = Abend) ----
 if ANSICHT == 'w':
     _F('e19c_tisch', *zug((-.75, -2.7, 1.7), (.45, .55, .95), (-.45, -2.25, 1.62), (.48, .55, .95), 27, 3), puppen=[_fv, _hv])
@@ -19,10 +22,8 @@ if ANSICHT == 'v':
 # ---- Teil B, Kapitel 07 (d = DUs Kueche am Abend): DU auf dem hinteren Stuhl (-.7, .94), Mama steht rechts am Tisch (.5, .45) ----
 if ANSICHT == 'd':
     _F('e19b_tisch', *zug((-.1, -2.55, 1.6), (-.3, .6, 1.02), (-.15, -2.1, 1.52), (-.3, .6, 1.04), 28, 2))
-    import bpy
-    bpy.context.view_layer.update()
-    _mp19 = [o for o in bpy.context.scene.objects if o.type == 'MESH' and abs(o.matrix_world.translation.x + .025) < .02 and abs(o.matrix_world.translation.y - 6.7) < .02 and o.dimensions.z > 1.2 and o.dimensions.x < .12]
     _F('e19b_drei', *zug((-.42, 4.55, 2.55), (-.4, 8.5, .98), (-.42, 5.05, 2.6), (-.4, 8.5, .95), 36, 2), ohne=_mp19)        # vor Vossens Fenster, von oben auf die drei Teller
+    _F('e19b_tuer', *zug((-1.75, -1.35, 1.5), (.35, 1.25, 1.05), (-1.62, -1.2, 1.48), (.4, 1.3, 1.06), 27, 2))        # DU klopft vorn, Mama geht zur Tuer
     _F('e19b_hand', *zug((-.15, -1.3, 1.42), (-.25, .55, .97), (-.18, -1.12, 1.38), (-.25, .55, .97), 30, 2))
 if ANSICHT == 'd':
     _F('e19c_mama', *zug((.95, -2.45, 1.55), (-.35, .6, 1.02), (.7, -2.05, 1.5), (-.38, .6, 1.02), 28, 3), puppen=[P(VO, .12, 1.02)])       # Mama deckt den dritten Teller (12)

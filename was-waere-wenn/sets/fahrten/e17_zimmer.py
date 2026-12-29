@@ -15,3 +15,7 @@ else:
     _F('bettnah', *weg((-1.05, -1.3, 1.3), (-1.33, 1.42, 1.2), (-1.12, -.95, 1.28), (-1.33, 1.42, 1.2), 38), puppen=ZW)
     _F('fenster', *weg((.95, -1.15, 1.5), (.34, 2.2, 1.4), (.72, -.7, 1.46), (.34, 2.2, 1.4), 30), puppen=[P(DU17, .3, 1.7)])
     _F('licht', *weg((-.5, -3.5, 1.7), (-1.45, 1.6, .98), (-.85, -2.85, 1.55), (-1.55, 1.6, .98), 27), puppen=[])
+if ANSICHT == 'n':   # Folge 19, Kapitel 12: Radio auf dem Nachttisch, DU auf der Bettkante
+    _F('e19c_radio', *weg((-1.45, -1.2, 1.36), (-2.1, 1.7, 1.06), (-1.6, -.85, 1.32), (-2.15, 1.7, 1.06), 30), puppen=[])
+if ANSICHT == 'n':   # Folge 19, Kapitel 05 (Teil A): DU steht nachts im Bett (-1.1, 1.75), Radio auf dem Nachttisch, Papa davor (.75, 1.2)
+    _F('e19a_uebt', *weg((.55, -2.75, 1.45), (-.75, 1.5, 1.2), (.4, -2.35, 1.42), (-.72, 1.5, 1.22), 28), puppen=[])

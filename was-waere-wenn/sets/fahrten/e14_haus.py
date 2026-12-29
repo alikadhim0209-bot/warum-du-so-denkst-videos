@@ -166,3 +166,12 @@ _B6 = {
     },
 }
 F('e14_haus', {n + '_' + ANSICHT: v for n, v in _B6.get(ANSICHT, {}).items()})
+# ---- Folge 19, Teil C, Kapitel 10: Vossens Haustuer (g = Freitagnachmittag) ----
+if ANSICHT == 'g' and 'e19c' in ' '.join(_sys.argv):
+    import bpy as _b, mathutils as _m
+    for _o in list(_b.context.scene.objects):   # Vossens haben keine Messlatte mit DU, MAMA, PAPA und keine 7
+        if _o.type in ('MESH', 'FONT', 'CURVE'):
+            _q = [_o.matrix_world @ _m.Vector(c) for c in _o.bound_box]; _lo, _hi = [min(v[i] for v in _q) for i in range(3)], [max(v[i] for v in _q) for i in range(3)]
+            if _lo[0] > -.75 and _hi[0] < -.38 and _lo[1] > 9.2 and _hi[1] < 9.9 and _lo[2] > .9 and _hi[2] < 2.2 and _hi[2] - _lo[2] < .16: _o.hide_render = True
+    F('e14_haus', {'e19c_klingel_g': ([((-2.3, 6.55, 1.5), (.2, 9.3, 1.24), 30), ((-2.05, 6.8, 1.46), (.2, 9.3, 1.24), 30)], [(.72, 8.95, .15, 1.45, 90, '#d8432f')]),
+                   'e19c_voss_g': ([((.42, 7.55, 1.5), (-.02, 9.7, 1.52), 33), ((.36, 7.8, 1.5), (-.02, 9.7, 1.52), 33)], [(0, 9.75, .15, 1.68, -90, '#5f8f5f')])})

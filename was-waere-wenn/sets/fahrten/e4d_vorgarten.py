@@ -74,3 +74,6 @@ if ANSICHT in 'ef':                                                             
 if ANSICHT == 'd':
     _D1 = ((-.42, -.85, .62), (-.42, 1.3, .3), 31)
     V('e4d_d1', _D1); stuhlbild('e4d_d1', *_D1)                                                                       # Fuss schiebt den Stuhl (steht; Stuhl als 2D-Bild)
+# ---- Folge 19, Teil A (02 Z5): Nacht am Gartenzaun, Einbrecher kommt von der Haustuer zum Tor ----
+if ANSICHT in 'bd':
+    V('e19dieb', ((3.6, -4.9, 1.55), (.5, .6, .95), 27), ((2.9, -4.7, 1.5), (.7, .3, .95), 27))

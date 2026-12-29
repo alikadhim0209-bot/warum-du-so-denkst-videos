@@ -52,4 +52,7 @@ F = {
 }
 F['a']['t_e10a_boden'] = ([((-3.2, -.35, .36), (-3.95, 1.6, .36), 31)], [_du, (-4.75, 1.15, 0, 1.6, 20, _BE)], _v(46, _N, 0))  # Teil A: nur Schuhe, kein Gesicht
 F['a']['t_e10a_schuh'] = ([((-3.1, -.25, .3), (-3.55, 1.6, .28), 42)], [_du], _v(46, _N, 0))  # Teil A: Schuhe und 20 cm Luft, ganz nah
+# ---- Folge 19, Teil A (Kapitel 02): Hochzeit auf der Rathaustreppe (Paar (-10.95, -1.6, .75)) ----
+_z19 = lambda a, b, n, l: ([(tuple(p + (q - p) * i / (n - 1) for p, q in zip(a[0], b[0])), tuple(p + (q - p) * i / (n - 1) for p, q in zip(a[1], b[1])), l) for i in range(n)], [], _v(46, _N, 0))
+F['a']['t_e19braut'] = _z19(((-4.9, -4.6, 1.75), (-10.6, -1.5, 1.35)), ((-5.7, -3.9, 1.7), (-10.7, -1.55, 1.42)), 2, 28)
 fahrten('e10_markt', F[ANSICHT])
