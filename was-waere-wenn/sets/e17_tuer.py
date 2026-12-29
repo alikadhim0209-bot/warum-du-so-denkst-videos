@@ -278,7 +278,7 @@ def bauen(v):
     if v != 'd':
         flur(v)
     if v == 'a':
-        ah.himmel([(0, '#eaf4ea'), (.1, '#c4e2f2'), (.4, '#86c4ee'), (1, '#4f9fe0')], .62); ah.sonne(152, 40, 3.6, '#ffedc4', .7); dach(X0 - .3, X1 + .3, Y0 - .3, .12, H + .13)
+        ah.himmel([(0, '#eaf4ea'), (.1, '#c4e2f2'), (.4, '#86c4ee'), (1, '#4f9fe0')], .78); ah.sonne(152, 40, 4.0, '#ffedc4', .7); dach(X0 - .3, X1 + .3, Y0 - .3, .12, H + .13)
         for s in (-1, 1):                                                    # Hausecken halten die Sonne vom Flur ab
             o = kiste(s * 3.6 + .07, .05, 0, 4.0, .1, 3, '#808080', 0); o.visible_camera = o.visible_diffuse = o.visible_glossy = False
         flaechenlicht(.0, 1.9, 1.7, 1.4, 1.2, 34, '#fff4dc', (.2, -1.6, 1.0)); cam, x = ((0, -3.4, 1.5), (.1, 2, 1.1), 24), .0
