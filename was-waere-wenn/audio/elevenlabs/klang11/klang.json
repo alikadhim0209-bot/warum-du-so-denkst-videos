@@ -1224,5 +1224,35 @@
   "dateien": [
    "auto_faehrt.mp3"
   ]
+ },
+ "seil_spannt": {
+  "art": "k",
+  "dateien": [
+   "seil_spannt.mp3"
+  ]
+ },
+ "seil_zieht": {
+  "art": "k",
+  "dateien": [
+   "seil_zieht.mp3"
+  ]
+ },
+ "seil_strang_reisst": {
+  "art": "k",
+  "dateien": [
+   "seil_strang_reisst.mp3"
+  ]
+ },
+ "socken_schritt": {
+  "art": "k",
+  "dateien": [
+   "socken_schritt.mp3"
+  ]
+ },
+ "geschenke_druecken": {
+  "art": "k",
+  "dateien": [
+   "geschenke_druecken.mp3"
+  ]
  }
 }
