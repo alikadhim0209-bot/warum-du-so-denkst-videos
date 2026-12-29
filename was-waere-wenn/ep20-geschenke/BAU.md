@@ -21,6 +21,7 @@ Mehrere Fahrten eines Zustands in **einem** Aufruf: `--fahrt a_t,b_t`. Kein Befe
 - Eine Datei je Kapitel: `ep20-geschenke/shots3d/NN_kapitel.js`, Kapitelname wie im Skript. Alles an Zeile oder Wort hängen (`S([3, 'Wort'], …)`, `k.w('Wort')`), nie an feste Sekunden der Tonspur: Die Stimmen sind Platzhalter, echte sind bis 12 Prozent länger oder 8 Prozent kürzer.
 - Über jeder Einstellung eine Kommentarzeile: Größe · Fahrt · Körper · Hände · Gesicht und Blick · neu nach 3 s · Geräusch · Technik.
 - Jede Einstellung hat genau eine klare Kamerafahrt, Größe wechselt jedes Mal. Keine Einstellung über 4 s ohne neue Handlung, kein Bild ohne Figur länger als 1,2 s (Ausnahme: der Zettel bildfüllend).
+- **Grundhaltung aller Figuren: offene Augen.** Figuren nur mit `H.A` setzen, das öffnet die Lider von selbst (Ausnahme `lider: 1`, wenn jemand wirklich müde ist). Halbe Lider wirken gelangweilt.
 - Augen offen (`wach20`, `gefasst20`, `traurig20`), nie `sad`, `neutral` oder `deadpan` in ernsten Szenen. Wer sitzt, sitzt erkennbar: `...H.sitzt(wer)`.
 - Leeres steigt gleichmäßig, Schweres fällt mit `fall` und echter Dauer. Alles Schräge: rechts tief. Hängendes zeigt senkrecht nach unten.
 - Zahlen durchzählen: 300 Geschenke, 12 + 1 Toaster, 14 Kinder, Stränge 3, 2, 1, 27 Buchstaben und eine Eins. Vor Kapitel 08 ist nie Schrift auf dem Zettel zu lesen.
