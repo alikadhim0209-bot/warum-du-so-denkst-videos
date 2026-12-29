@@ -44,3 +44,6 @@ if not FRUEH:   # Folge 14, Kapitel 01: DU (-1.9, .6) wirft das kleine Brot in d
 if not FRUEH:   # Folge 14, Kapitel 02 (Teil B): Bank schraeg von vorn, JULE links (1.1, .95), DU rechts (1.1, .15), beide sitzen und schauen nach -x
     F9('e9_schulhof', 't_b_bank', (-1.8, -1.55, 1.3), (1.05, .62, .93), 31, .5, 0, [P(JULE, 1.1, .95, .45, 'sitz'), P(DU, 1.1, .15, .45, 'sitz')])
     F9('e9_schulhof', 't_b_banknah', (-1.25, -.85, 1.2), (1.05, .62, 1.12), 30, .3, 0, [P(JULE, 1.1, .95, .45, 'sitz'), P(DU, 1.1, .15, .45, 'sitz')])
+if not FRUEH:   # Folge 19: DU auf der Bank (Sitz (1.15, .5), Blick -x), schraeg von vorn, hinten Zaun und Strasse
+    F9(_S, 't_e19bank', (-1.55, -1.3, 1.3), (1.0, .5, .83), 30, .35, 0, [P(DU, 1.0, .5, 0, 'sitz')])
+    F9(_S, 't_e19hand', (-.35, -.35, 1.05), (.98, .48, .52), 40, .2, 0)      # nah: die Hand auf der Bank

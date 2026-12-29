@@ -1,0 +1,57 @@
+{
+ "N": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ "DU": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ "MAMA": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ "PAPA": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ "ANTON": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ "PROBST": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ "VOSS": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ "HVOSS": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ "BENNO": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ "POLIZIST": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ "MANN": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ }
+}

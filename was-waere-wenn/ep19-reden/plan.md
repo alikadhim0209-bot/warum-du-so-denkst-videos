@@ -19,9 +19,10 @@ Es geht nie um laut oder leise (Abstand zu Folge 2). Kein Lippenlesen, kein Ger�
 **Für die Regie:** Jeder, den man sieht, bewegt den Mund. Auch Leute im Hintergrund und Figuren, die gerade nicht dran sind, murmeln weiter, zu hören ist nur der Teppich. Wer im Dialog wirklich zuhört, verblasst.
 
 ## Wie man Unsichtbare zeigt
-- **DU, wenn DU still ist (01, 05 bis 09, 11):** nur für die Zuschauer eine feine helle Kreidelinie: Umriss, Augen, Brauen, Mund. Dahinter sieht man die Kulisse. Nie erklärt, niemand im Film reagiert darauf. So hat jedes Bild ein Gesicht.
+- **01, Ausspülen:** DU ist 0,8 s ganz weg, ohne Linie. So sitzt die Regel zuerst.
+- **DU, wenn DU still ist (ab 05 Ende, 06 bis 09, 11):** nur für die Zuschauer eine **dicke weiße Kreidelinie mit dunklem Rand**: Umriss, Augen, Brauen, Mund. Eingeführt am Spiegel (05 letztes Bild, 06 erstes): Spiegel leer, davor die Kreidelinie. Helfer `H.kreide`. Dahinter sieht man die Kulisse. Nie erklärt, niemand im Film reagiert darauf. So hat jedes Bild ein Gesicht.
 - **Alle anderen Stillen:** nichts, nur Spuren: Mulde im Kissen, Stuhl rückt, Hauch an der Scheibe, Schuhe drücken das Gras.
-- **Benno bis zur Hand (03 bis 07):** nur Spuren, kein Umriss. **Ab 08:** nur dort, wo er DU berührt, entsteht dieselbe Linie: erst fünf Finger, in 09 Hand und Schulter. Sein Gesicht sieht man vor 11 nie.
+- **Benno bis zur Hand (03 bis 07):** nur Spuren, kein Umriss. **Ab 08:** nur dort, wo er DU berührt, entsteht eine warm gelbe Linie: erst fünf Finger und ein Stück Ärmel, in 09 Hand und Schulter. Sein Gesicht sieht man vor 11 nie.
 - **In 11** steht DU als Umriss auf der Bühne, der Saal ist leer.
 
 ## Wer weiß was
