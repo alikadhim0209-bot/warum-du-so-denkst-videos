@@ -12,7 +12,7 @@ module.exports = (S, T) => {
   // 1a weit: beide Ufer, vier Gesichter, das Wasser dazwischen
   S(1, B, f('weit'), k => { k.mood('keine'); nacht(k); k.weg([0, .6, 'sanft']); enten(k); reihe(k); pol(k); ein(k); });
   // 1b tief ueber dem Wasser: die Luecke
-  S([1, 'Und'], B, f('tief'), k => { nacht(k); k.weg([0, .8, 'lin']); pol(k, { emo: 'worried', look: [.5, .4], kindemo: 'worried', kindlook: [.4, .6] }); ein(k, { emo: 'worried', look: [-.5, .4], kindemo: 'worried', kindlook: [-.4, .6] }); });
+  S([1, 'Und'], B, f('tief'), k => { k._nah = 6; nacht(k); k.weg([0, .8, 'lin']); pol(k, { emo: 'worried', look: [.5, .4], kindemo: 'worried', kindlook: [.4, .6] }); ein(k, { emo: 'worried', look: [-.5, .4], kindemo: 'worried', kindlook: [-.4, .6] }); });
   // 2 Polizist ruft nach hinten
   S(2, B, f('mira'), k => { nacht(k); k.weg([.1, .9, 'sanft']); reihe(k); ein(k, { emo: 'worried', kindemo: 'worried', kindlook: [-.6, 0] }); });
   S([2, 'Einen', 2], B, f('halb'), k => { nacht(k); k.weg([0, .4, 'sanft']); reihe(k); ein(k, { emo: 'worried', kindemo: 'worried' }); pol(k, { emo: 'worried', look: [.8, 0], lean: 6 }); });
@@ -26,7 +26,7 @@ module.exports = (S, T) => {
   // 6b beide beugen sich vor, die Kinder haengen ueber dem Wasser
   S([6, 'Er'], B, f('halb'), k => { nacht(k, .3); k.weg([.3, .9, 'sanft']); k.sfx('riser', 0, .5); const a = k.w('beugt'), b = k.w('auch') + .2; H.umarmung(k, { vor: .55 * rampe(k, a, b), griff: 0, u: 0, ein: 'worried', pol: 'worried', mira: 'surprised', du: 'surprised' }); });
   // 6c von unten: noch weiter, Zehenspitzen
-  S([6, 'Noch'], B, f('tief'), k => { nacht(k, .3); k.weg([0, .7, 'sanft']); k.sfx('schuh_knarzt', .15, .5); H.umarmung(k, { vor: .55 + .25 * rampe(k, .05, .8), griff: 0, u: 0, mira: 'scared', du: 'scared' }); });
+  S([6, 'Noch'], B, f('tief'), k => { k._nah = 6; nacht(k, .3); k.weg([0, .7, 'sanft']); k.sfx('schuh_knarzt', .15, .5); H.umarmung(k, { vor: .55 + .25 * rampe(k, .05, .8), griff: 0, u: 0, mira: 'scared', du: 'scared' }); });
   // 6d der Griff an den Kragen, nah
   S([6, 'Dann'], B, f('kragen'), k => { const g = k.w('packt'); k.weg([0, .8, 'sanft']); k.shake(g + .16, .3, 9); k.sfx('kragen', g + .14, .9); H.umarmung(k, { vor: .8 + .2 * rampe(k, 0, g + .1), griff: rampe(k, g - .1, g + .16), u: 0, ein: k.t < g + .14 ? 'scared' : 'shocked', pol: 'determined', ohneKinder: 1 }); });
   // 7 trocken
@@ -35,7 +35,7 @@ module.exports = (S, T) => {
   // 8a ganz nah: die beiden Zaehler der Maenner, beide 0, beide halten fest
   S(8, B, f('nah'), k => { nacht(k, .3); k.weg([.5, .7, 'lin']); H.zweiZaehler(k, 0, 0, { h1: '#3f6fd0', h2: '#e8b48c' }); });
   S([8, 'In'], B, f('unten'), k => { nacht(k, .3); k.weg([0, 1, 'sanft']); H.umarmung(k, { u: 0, mira: [[0, 'surprised'], [1.2, 'happy']], du: [[0, 'surprised'], [1.5, 'happy']] }); });
-  S([8, 'seid'], B, f('tief'), k => { nacht(k, .3); k.weg([.2, .8, 'sanft']); H.umarmung(k, { u: 0, mira: 'happy', du: 'happy' }); });
+  S([8, 'seid'], B, f('tief'), k => { k._nah = 6; nacht(k, .3); k.weg([.2, .8, 'sanft']); H.umarmung(k, { u: 0, mira: 'happy', du: 'happy' }); });
   // 9 Uhr, dann Arme: zu hoch, zu tief
   S(9, B, f('reihe'), k => { nacht(k, .3); k.weg([0, .5, 'sanft']); reihe(k, { emo: 'curious', ohne: ['leute5', 'leute7'] }); k.prop('uhr18', { welt: [1.75, -.35], h: 21, m: 58, s: .74 }); });
   S([9, 'Ihr'], B, f('wange'), k => { nacht(k, .25); k.weg([0, .4, 'sanft']); const t = k.t, w = Math.sin(t * 3.1), v = Math.sin(t * 2.6 + 1), z = -.6; k.sfx('stoff', .5, .3); k.sfx('stoff', 1.5, .3); H.umarmung(k, { u: .12, mira: 'curious', du: 'curious', sm: { greif: { R: { welt: [.1, -.25, z + .72 + .16 * w] } } }, sd: { greif: { L: { welt: [-.1, -.25, z + .62 - .18 * v] } } } }); });

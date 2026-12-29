@@ -118,3 +118,16 @@ Neu, nur Liste: zaehler_tick (ein Schritt weniger), zaehler_null (tiefer Schluss
 | MAMA | Sabine | 33 |
 | NACHBAR | Simon Sunday | 32 |
 | EINBRECHER | Timon | 21 |
+
+## Stand Entwurf (alle 12 Kapitel, 233 Einstellungen)
+Bögen: `uebergabe/ep18/bogen/k01` bis `k12`, mit echter Tiefe gerechnet. `check`: 0 Fehler. Dehnprobe: Zeilen im Schnitt 12 % länger und 8 % kürzer, jede Zeile verschieden: 0 Fehler.
+**Nach den echten Stimmen:** `total` in `timeline.json` = Ende der letzten Zeile + 3,0 s, sonst ist Miras letztes Bild zu kurz.
+**Bögen nie mit `--grob` beurteilen:** dort fehlt die Verdeckung (Fenster, Laster).
+
+Klänge, die es noch nicht gibt:
+- Zähler: `zaehler_tick zaehler_null zaehler_voll zahlen_rieseln`
+- Dinge: `ampel_klick brot_wurf fahrradklingel fenster_auf handschuh_klatsch joghurt_loeffel kragen laster_an laster_bremse laster_weg schuh_knarzt uhr_tickt uhr_zwoelf ente grillen orgel schnarcht`
+- Rufe ohne Worte: `ruft_mira` (Kind, 09) `ruft_braut` (Paar, 02)
+- Räume: `r_bach r_kirche r_krimi r_laden r_laster r_strasse`
+
+Final rechnen: `python3 sets/<e18_bach|e18_strasse|e18_klein>.py --view <v> --fahrt <v>_<name,…> --final`, nur Fahrten, die ein Kapitel benutzt. Zuerst `e18_klein_l` ansehen (Lücken am Armaturenbrett).

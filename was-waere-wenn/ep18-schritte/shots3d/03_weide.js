@@ -21,7 +21,7 @@ module.exports = (S, T) => {
   S(4, B, f('halb'), k => { tag(k); k.weg([.3, .8, 'sanft']); const u = rampe(k, 0, k.d * .9); k.sfx('stoehnen', .2, .4); DU(k, { lean: 26 * u, arms: 'reachN', greif: { L: { welt: [-.8 + .62 * u, -.12, .75 + .1 * u] } }, sp: Z(500, { zahlan: 'R' }), emo: 'strain', legs: 'stand' }); MI(k, { lean: -26 * u, arms: 'reachN', greif: { R: { welt: [.8 - .62 * u, -.12, .75 + .1 * u] } }, sp: Z(500, { zahlan: 'L' }), emo: 'strain' }); });
   S([4, 'Ihr'], B, { ...f('halb'), off: 0 }, k => { tag(k); k.weg([0, .3, 'sanft']); k.sfx('platsch', 0, .9); enten(k, { guck: .4 }); const q = { emo: 'deadpan', look: [0, 0], arms: { L: [.42, .62, 'open', 0, 'front'], R: [.42, .62, 'open', 0, 'front'] } }; DU(k, { ...q, blick: -80 }); MI(k, { ...q, blick: -100 }); nass(k, -.82); nass(k, .82); });
   // 5 keine Bruecke
-  S(5, B, f('tief'), k => { tag(k); k.weg([0, .8, 'lin']); enten(k); DU(k, { emo: 'curious', look: [.2, .5] }); MI(k, { emo: 'curious', look: [-.2, .5] }); });
+  S(5, B, f('tief'), k => { k._nah = 6; tag(k); k.weg([0, .8, 'lin']); enten(k); DU(k, { emo: 'curious', look: [.2, .5] }); MI(k, { emo: 'curious', look: [-.2, .5] }); });
   // 6 Karten mit der Angel
   S(6, B, f('halb'), k => { tag(k); k.weg([.1, .5, 'sanft']); angel(k); });
   S([6, 'mit'], B, f('mira'), k => { tag(k); k.weg([0, .8, 'sanft']); const w = Math.sin(k.wt * 2.2) * .06; MI(k, { arms: 'reachN', emo: 'curious', look: [-.4, .1], blick: -135, sp: Z(500, { zahlan: 'L' }) }); const h = k.p3(.3 + w, -.35, 1.12), o = k.p3(.3, -.35, 2.4); k.draw(c => line(c, [[o.x, o.y], [h.x, h.y]], 5, '#f4f0ff')); k.prop('karte18', { welt: [.3 + w, -.36, .87], rot: w * 160, s: 1.1, schatten: 0 }); });

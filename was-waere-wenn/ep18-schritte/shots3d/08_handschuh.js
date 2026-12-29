@@ -19,7 +19,7 @@ module.exports = (S, T) => {
   S([7, 'nicht'], B, f('du'), k => { nacht(k, .2); k.weg([.3, .9, 'sanft']); H.vorTuer(k, 'du', { u: 0, blick: 158, emo: 'worried', look: [-.4, .1], traenen: [[0, .1], [1.8, .3]], sp: { zahl: undefined, handschuhe: 0 } }); });
   // 8 gegenueber
   S(8, B, f('gegen'), k => { nacht(k); k.weg([0, .6, 'sanft']); });
-  const LIN = (k, o = {}) => { A(k, 'lindner', [1, -11.5, .25], { blick: 90, arms: 'stuetzen', emo: 'deadpan', ruhig: true, schatten: 0, ...o }); };
+  const LIN = (k, o = {}) => { A(k, 'lindner', [1, -11.45, .42], { blick: 90, arms: 'stuetzen', emo: 'deadpan', ruhig: true, schatten: 0, ...o }); };
   S([8, 'auf'], B, f('gegenauf', { off: -.35 }), k => { nacht(k); k.sfx('fenster_auf', .1, .7); k.weg([0, .3, 'sanft']); LIN(k, { emo: 'curious' }); });
   S(9, B, f('gegenauf'), k => { nacht(k); k.weg([.3, .7, 'sanft']); LIN(k, { emo: 'curious', look: k.t > k.w('Taschenlampe') ? [.6, 0] : [0, .2] }); });
   // 11 aus ihrem Fenster gesehen: DU klein auf der anderen Strassenseite
