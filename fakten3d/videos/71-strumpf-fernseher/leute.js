@@ -50,7 +50,7 @@ export const glatz=(b,o={})=>neu(b,{gesicht:'Glatz71',alter:48,groesse:1.74,gewi
 export const opa=(b,o={})=>neu(b,{gesicht:'Opa71',alter:74,groesse:1.70,gewicht:.36,haut:'#d9ab90',haar:'kranz',haarfarbe:'#d8d4cc',brauenfarbe:'#cfcac0',auge:'#5f86a0',brille:'rund',teile:[TT('halbschuh','#3a2a24'),TT('stoffhose','#4b4a42'),TT('hemdzu','#dfe6ea',{rein:true}),TT('strickjacke','#8a6a3a')]},o);
 export const oma=(b,o={})=>neu(b,{gesicht:'Oma71',frau:true,alter:72,groesse:1.56,gewicht:.62,haut:'#e3b8a0',haar:'dutt',haarfarbe:'#dcd8d2',brauenfarbe:'#b8b0a4',auge:'#5f7f6a',teile:[TT('halbschuh','#3a2a24'),TT('pullover','#5f7f9c'),TT('kleid','#5f7f9c')]},o);
 export const fraeulein=(b,o={})=>neu(b,{gesicht:'Fraeul71',frau:true,alter:27,groesse:1.67,gewicht:.32,haut:'#c98f6c',haar:'dutt',haarfarbe:'#17110f',brauenfarbe:'#17110f',auge:'#3a2416',lippenfarbe:'#a8423e',teile:[TT('ballerinas','#2a2a2e'),TT('pullover','#e0b23a'),TT('kleid','#e0b23a')]},o);
-export const laeufer=(b,o={})=>neu(b,{gesicht:41,frau:false,alter:33,haar:'kurz',haarfarbe:'#7a5a34',hut:{form:'hut',farbe:'#4a4238'},teile:[TT('halbschuh','#2a211c'),TT('stoffhose','#3f454f'),TT('hemdzu','#e9e4d6'),TT('mantel','#7a6a50')]},o);
+export const laeufer=(b,o={})=>neu(b,{gesicht:41,frau:false,alter:33,haar:'kurz',haarfarbe:'#7a5a34',hut:{form:'schiebermuetze',farbe:'#8a6a42'},teile:[TT('halbschuh','#2a211c'),TT('stoffhose','#3f454f'),TT('hemdzu','#e9e4d6'),TT('mantel','#7a6a50')]},o);
 // ---------- Ausdrücke
 const R=(n,r,o={})=>registriereAusdruck(n+'71',{r,rot:.06,blinz:.6,unruhe:.25,...o});
 R('zunge',{tongueOut:.62,jawOpen:.10,mouthLeft:.30,mouthSmileLeft:.30,mouthPucker:.10,browInnerUp:.12,browDownRight:.40,browOuterUpLeft:.45,eyeWide:.20,cheekSquintLeft:.25},{blinz:.1,unruhe:.12});

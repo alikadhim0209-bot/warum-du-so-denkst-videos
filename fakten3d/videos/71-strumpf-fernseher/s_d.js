@@ -13,7 +13,7 @@ const rums=F('15_rums',38.05,b=>{const r=P.raum(b,{jacke:true,kal:true,fern:fals
     if(k>=1)J.position.y=.30;
     b.cam.up.set(0,1,0);sitzt(m,[0,0,z],PI,g,{beugen:-.02-.10*e+.05*s1(g,38.4,38.7),kopf:[-.10*e+.03,0,.06*e],drehen:-.62*s1(g,40.45,41.2)});stuhlAn(st,m);amSitz(m);
     const JZ=V(-.52,.35,2.2);m.schauFolge(g-38.05,[[0,V(0,1.2,-1.9),.7],[.80,JZ,.85,.22],[1.62,b.cam.position,.6,.3],[2.45,V(-.9,1.55,2.9),1,.6]]);mf(m,g,[[0,'kraft71',1],[38.10,'baff71',1],[38.85,'staunt71',1],[39.7,'schmal71',.9],[40.6,'staunt71',1]]);
-    const w=.030*(u>0?exp(-u*7):0);kamBahn(b,g,[[38,[.12+w*sin(g*70),1.28+w*cos(g*83),.42],[-.10,1.18,2.4],50],[39.4,[.10+w*sin(g*70),1.56+w*cos(g*83),.40],[-.12,1.02,2.4],56],[40.3,[.09,1.60,.42],[-.10,1.06,2.4],55],[41.7,[.04,1.60,.70],[-.02,1.29,2.4],50]])}});
+    const w=.030*(u>0?exp(-u*7):0);kamBahn(b,g,[[38,[.12+w*sin(g*70),1.28+w*cos(g*83),.42],[-.10,1.18,2.4],50],[39.4,[.10+w*sin(g*70),1.30+w*cos(g*83),.40],[-.12,1.02,2.4],56],[40.3,[.09,1.27,.42],[-.10,1.06,2.4],55],[41.7,[.04,1.26,.70],[-.02,1.29,2.4],50]])}});
 // ---------- Erster April! Alles nur Scherz!
 const april=F('16_april',41.65,b=>{const r=P.raum(b,{jacke:false,kal:true,strahl:0,gegen:true,dose:'tisch',kommode:false}),m=L.papa(b),f=L.mama(b),j=L.maja(b);dose(r);r.kal.position.set(...KP);const la=lagen(b,r,4);dunkel(r);const los=TV.tuch(b,r.tv.hz,{x:.02,y:.01,w:.50,h:.42,rot:-.04,lage:4,saat:5,deck:.44,streifen:false}),fl=D.band(b,{n:24,deck:.62});
   return g=>{r.tick(g);const A=g<43.86,B=g>=43.86&&g<44.70,C=g>=44.70;gu(r,g,{ab:.8});r.kal.visible=A;m.visible=f.visible=j.visible=!A;
@@ -37,14 +37,14 @@ const nie=F('17_nie_wieder',45.72,b=>{const r=P.raum(b,{jacke:false,kal:false,ru
 const R70={jahr:70,jacke:false,sesselPos:[0,0,.22],sesselRot:PI,kommode:true,kiste:false};
 const zHalt=(m,z,{hoch=1.0,vor=.46,kipp=0,t=0,schl=0}={})=>{const p=m._p(0,hoch,vor),q=m.quaternion.clone().multiply(new T.Quaternion().setFromEuler(new T.Euler(-.18+kipp,0,0)));z.setze(p,q,{t,knick:.05,schlaff:schl});for(const [n,s] of [['l',1],['r',-1]]){const Q=z.localToWorld(V(s*.325,-.10,.0));kneif(m,n,Q,{finger:m._r_(-s*.62,.10,.76).normalize(),flaeche:m._r_(-s*.55,.0,-.80).normalize(),ellbogen:m._r_(s*.85,-.75,-.1)},{mit:.42,rin:.5,kle:.55})}};
 const SZ=.12,sitz70=(m,t,o={})=>sitzt(m,[0,0,SZ],PI,t,{hoehe:.45,beugen:-.06,...o});
-const abwarten=F('18_abwarten',47.70,b=>{const r=P.raum(b,{...R70,rueck:false,fern:false,licht:'tag',gegen:true,kal:false,strahl:0}),m=L.papa70(b),z=D.zeitung(b),O=ort(b,'1970',{oben:.036,bis:1.9,breite:.30});r.kal.visible=false;r.dose.position.set(-.9,-3,0);b.punkt([0,1.4,-1.7],'#fff3e0',1.6,2.4);
+const abwarten=F('18_abwarten',47.70,b=>{const r=P.raum(b,{...R70,rueck:false,fern:false,licht:'tag',gegen:true,kal:false,strahl:0}),m=L.papa70(b),z=D.zeitung(b),O=ort(b,'1970',{oben:.06,bis:1.9,breite:.26,x:-.335});r.kal.visible=false;r.dose.position.set(-.9,-3,0);b.punkt([0,1.4,-1.7],'#fff3e0',1.6,2.4);
   const P0=49.06;return g=>{r.tick(g);const sk=s1(g,48.72,49.02),u=s1(g,48.98,49.30),na=g>49.30?exp(-(g-49.3)*7):0,hz=s1(g,49.50,50.0);
     misch(m,()=>drohPose(m,g,g-47.70,{sink:sk}),()=>{sitz70(m,g,{beugen:-.06+.10*na*sin((g-49.3)*28)})},u);
     // Zeitung liegt auf der Lehne, wird hochgenommen
     if(g>49.34){const zi=()=>zHalt(m,z,{hoch:lerp(.86,1.04,hz),vor:lerp(.36,.46,hz),kipp:lerp(-.9,0,hz),t:g});if(g<49.5){const k=s1(g,49.34,49.5);armMisch(m,'l',()=>{},()=>zi(),k);zi()}else zi();}else{z.setze(V(.0,.505,-.02),new T.Quaternion().setFromEuler(new T.Euler(-PI/2,0,PI)),{knick:.01});}
     z.visible=g>49.30;
     const Fi=m.k['ha_r'].getWorldPosition(V()).add(V(0,.10,0));m.schau(g<48.12?V(.08,1.18,-1.95):g<49.0?Fi:V(.05,1.0,-1.9),.8);mf(m,g,[[0,'trotz71',1],[48.15,'schmal71',.8],[48.75,'ernst71',.9],[49.4,'ernst71',1]]);
-    kamBahn(b,g,[[47.65,...KAME],[48.65,...KAME],[49.35,[.12,1.32,-1.72],[-.01,1.14,-.1],47],[50.2,[.10,1.28,-1.60],[-.0,1.12,-.1],46]]);O(g-47.95)}});
+    kamBahn(b,g,[[47.65,...KAME],[48.65,[.09,1.48,-2.17],[.02,1.39,-.78],43],[49.35,[.12,1.32,-1.72],[-.01,1.14,-.1],47],[50.2,[.10,1.28,-1.60],[-.0,1.12,-.1],46]]);O(g-47.95)}});
 const meldet=F('19a_ansagerin',50.10,b=>{const r=P.raum(b,{...R70,licht:'tag',dose:'tv',sessel:false});
   return g=>{r.tick(g);an(r,g,{auf:s1(g,50.35,50.75),mund:.5+.5*sin(g*17)});kamBahn(b,g,[[50.05,[-.20,1.24,-.50],[.02,1.10,-1.9],48],[51.3,[-.10,1.22,-.66],[.02,1.10,-1.9],48]]);mess(b,r.dose.z,g,'Dose TV')}});
 const jubel=F('19b_jubel',51.25,b=>{const r=P.raum(b,{...R70,licht:'tag',fern:false,sessel:false,tisch:false,dose:null,rueck:false,strahl:0,kommode:false}),f=L.mama70(b),j=L.maja70(b);b.punkt([.4,1.7,.6],'#fff0dc',1.8,3);

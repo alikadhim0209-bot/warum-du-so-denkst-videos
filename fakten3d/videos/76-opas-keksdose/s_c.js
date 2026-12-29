@@ -4,49 +4,51 @@ import {lauf,kurve} from './griffe.js';import {tabHalten} from './s_b.js';import
 const {klopf,kitzel,zieh,hub,trag,halte}=GE;
 export const HX=.42,PN=[0,-.66];
 const N=(b,o={})=>{const k=K.kueche(b,{zeit:'nacht',kuehl:true,waesche:false,hocker:[HX],...o});return k};
+// Mondlicht vom Fenster aufs Gesicht: helle Haut und Sommersprossen bleiben erkennbar, der Raum bleibt Nacht
+const mond=(b,st=1.55)=>{const l=b.punkt([0,1.6,.3],'#e6eaff',0,2.0);return p=>{p.updateMatrixWorld(true);l.position.copy(p.k.kopf.getWorldPosition(V())).add(V(-.40,.16,.60));l.intensity=st}};
 export const einzieh=(m,u)=>{const h=m.k.hals;m._hy??=h.position.y;h.position.y=m._hy-.030*u;m.updateMatrixWorld(true)};
-const s16=S('Papa schleicht',15,null,null,null,b=>{const k=N(b,{kuehl:2.6}),d=D.dose(b,{pos:[0,TY,DZ],kekse:1}),lo=D.loeffel(b),fe=D.feder(b),p=L.papaNacht(b);const ba=kurve([[-.70,-2.10],[-.30,-1.75],[.12,-1.35],[.27,-1.05]]),G=ba.getLength(),TB=b.zeit(16,'keks')+.10;
+const s16=S('Papa schleicht',15,null,null,null,b=>{const k=N(b,{kuehl:2.6,zeichen:false}),li=mond(b),d=D.dose(b,{pos:[0,TY,DZ],kekse:1}),lo=D.loeffel(b),fe=D.feder(b),p=L.papaNacht(b);const ba=kurve([[-.70,-2.10],[-.30,-1.75],[.12,-1.35],[.27,-1.05]]),G=ba.getLength(),TB=b.zeit(16,'keks')+.10;
   return t=>{k.setze(0);d.setz(1);legLoeffel(lo);legFeder(fe);const s=G*(.10+.90*clamp(t/TB)),x=t-TB,h=x>0?1:0;
     if(!h){lauf(p,ba,s,{laenge:.62,beugen:.16});p.updateMatrixWorld(true);for(const [n,q] of [['l',1],['r',-1]])frei(p,n,[.21,1.18+.03*sin(t*6+q),.26],[-.1,-.55,.8],[0,-.75,-.6],[.8,-.6,-.4],.35,{dau:.2});p.schauFolge(t,[[0,d.P(),.7],[.9,V(1.2,1.3,-1.2),.7,.25],[1.5,d.P(),.7,.25]]);mf(p,t,[[0,'schleich76',1]])}
     else{const pu=ba.getPointAt(1),hy=hopp(x-.10,.045)+hopp(x-.10-.42,.03);steh(p,pu.x,pu.z,0,t,{y:hy,beugen:.20*s1(x,0,.18),tief:.03,kopf:[-.12,0,.08*sin(x*9)*exp(-x)]});const f=s1(x,.02,.22);p.fuss('l',p._p(.10,.20*f+.004,.10*(1-f)+.03),{spitze:.3*f});einzieh(p,f);const m=mund(p),A=achsen(p),z=s1(x,.03,.20);for(const [n,q] of [['l',1],['r',-1]]){const Z=m.clone().addScaledVector(A.vor,.022+(q<0?.018:0)).addScaledVector(A.li,q*.022).addScaledVector(A.auf,-.030);armMisch(p,n,()=>frei(p,n,[.21,1.18,.26],[-.1,-.55,.8],[0,-.75,-.6],[.8,-.6,-.4],.35),()=>flach(p,n,Z,{finger:A.li.clone().multiplyScalar(-q*.85).addScaledVector(A.auf,.12).normalize(),flaeche:A.vor.clone().negate(),ellbogen:p._r_(q*.9,-.55,-.1)},.14,{dau:.15}),z)}mf(p,t,[[0,'schleich76',1],[TB,'aua76',1,.07]])}
-    kamBahn(b,t,[[0,[-.10,1.14,.72],[-.12,1.16,-1.3],42],[TB,[.04,1.26,.92],[.12,1.24,-1.1],42],[b.dauer,[.06,1.28,.80],[.17,1.27,-1.06],42]]);mess(b,k.br.marke,t,'Brotkasten Nacht')}});
+    li(p);kamBahn(b,t,[[0,[-.10,1.14,.72],[-.12,1.16,-1.3],42],[TB,[.04,1.26,.92],[.12,1.24,-1.1],42],[b.dauer,[.06,1.28,.80],[.17,1.27,-1.06],42]]);mess(b,p.teile.schlafhemd,t,'Schlafanzug 16')}});
 // Gebückt vor der Dose
 const buck=(p,t,o={})=>{steh(p,.02,-.70,0,t,{y:-.50,beugen:.34,kopf:[-.28,0,.03*sin(t*2)],...o});einzieh(p,.5)};
 const amKnopf=(p,d,t,u=1,zi=1)=>{const K_=d.knopf().add(V(.0010*sin(t*41)*zi,.0008*sin(t*37)*zi,.0));kneif(p,'r',K_.clone().add(mix(V(-.06,.04,.09),V(),u)),{finger:p._r_(.72,-.25,.25).normalize(),flaeche:p._r_(.25,-.30,-.90).normalize(),ellbogen:p._r_(-.95,-.10,.10)},{zei:.40,mit:.55,rin:.66,kle:.70,dau:.34})};
 const KN=[[0,[.02,1.14,.66],[.0,1.02,-.42],40],[1.89,[.02,1.15,.54],[.0,1.03,-.42],39],[3.19,[.02,1.17,.40],[.01,1.07,-.45],38]];
-const s17=S('Finger am roten Knopf',17,null,null,null,b=>{const k=N(b,{zeichen:false}),d=D.dose(b,{pos:[0,TY,DZ],kekse:1}),lo=D.loeffel(b),fe=D.feder(b),p=L.papaNacht(b);
-  return t=>{k.setze(0);d.setz(1);legLoeffel(lo);legFeder(fe);buck(p,t);auf(p,'l',.24,-.36);amKnopf(p,d,t,s1(t,0,.35));p.schauFolge(t,[[0,d.knopf(),.45],[.62,V(1.6,1.2,.5),.75,.16],[1.02,V(-1.6,1.2,.5),.75,.18],[1.45,V(-.27,.80,-.05),.70,.18]]);mf(p,t,[[0,'schleich76',.9],[.6,'zoeger76',.8,.2]]);kamBahn(b,t,KN)}});
-const s18=S('Papa zögert',17,'ziehen',null,.91,b=>{const k=N(b,{zeichen:false}),d=D.dose(b,{pos:[0,TY,DZ],kekse:1}),lo=D.loeffel(b),fe=D.feder(b),p=L.papaNacht(b);
+const s17=S('Finger am roten Knopf',17,null,null,null,b=>{const k=N(b,{zeichen:false}),li=mond(b),d=D.dose(b,{pos:[0,TY,DZ],kekse:1}),lo=D.loeffel(b),fe=D.feder(b),p=L.papaNacht(b);
+  return t=>{k.setze(0);d.setz(1);legLoeffel(lo);legFeder(fe);buck(p,t);auf(p,'l',.24,-.36);amKnopf(p,d,t,s1(t,0,.35));p.schauFolge(t,[[0,d.knopf(),.45],[.62,V(1.6,1.2,.5),.75,.16],[1.02,V(-1.6,1.2,.5),.75,.18],[1.45,V(-.27,.80,-.05),.70,.18]]);mf(p,t,[[0,'schleich76',.9],[.6,'zoeger76',.8,.2]]);li(p);kamBahn(b,t,KN)}});
+const s18=S('Papa zögert',17,'ziehen',null,.91,b=>{const k=N(b,{zeichen:false}),li=mond(b),d=D.dose(b,{pos:[0,TY,DZ],kekse:1}),lo=D.loeffel(b),fe=D.feder(b),p=L.papaNacht(b);
   return t=>{k.setze(0);d.setz(1);legLoeffel(lo);legFeder(fe);const sch=(1-s1(t,.38,.52))*sin(t*27)*.26,weg=s1(t,.06,.20)*(1-s1(t,.46,.62)),fort=s1(t,.98,1.24);buck(p,t,{kopf:[-.28,sch,.10*s1(t,.70,.85)]});auf(p,'l',.24,-.36);legLoeffel(lo);const G=lo.position.clone(),ax=V(0,1,0).applyQuaternion(lo.quaternion);
     armMisch(p,'r',()=>amKnopf(p,d,t,1-weg*.8,1),()=>umfass(p,'r',G,{achse:ax,flaeche:V(.10,-1,.1).normalize(),ellbogen:p._r_(-.9,-.3,-.3)},{r:.0095,f:.75,dau:.5}),fort);
-    p.schauFolge(t,[[0,V(-.27,.80,-.05),.70],[.40,d.knopf(),.4,.12],[1.0,V(-.27,.80,-.05),.70,.14]]);mf(p,t,[[0,'zoeger76',1],[.68,'zwinker76',1,.10]]);kamBahn(b,t+1.89,KN)}});
+    p.schauFolge(t,[[0,V(-.27,.80,-.05),.70],[.40,d.knopf(),.4,.12],[1.0,V(-.27,.80,-.05),.70,.14]]);mf(p,t,[[0,'zoeger76',1],[.68,'zwinker76',1,.10]]);li(p);kamBahn(b,t+1.89,KN)}});
 // DIE WENDUNG: gleiche Frontale, gleiche Geste wie Opa in Bild 0
 export const HW=[.52,1.04,1.56];
-const s19=S('Papa klopft selbst',17,'ziehen',null,2.21,b=>{const k=N(b,{zeichen:false}),d=D.dose(b,{pos:[0,TY,DZ],kekse:1}),lo=D.loeffel(b),fe=D.feder(b),p=L.papaNacht(b);
+const s19=S('Papa klopft selbst',17,'ziehen',null,2.21,b=>{const k=N(b,{zeichen:false}),li=mond(b),d=D.dose(b,{pos:[0,TY,DZ],kekse:1}),lo=D.loeffel(b),fe=D.feder(b),p=L.papaNacht(b);
   return t=>{k.setze(0);d.setz(1);legFeder(fe);const u=hub(t,HW,{ruhe:.85}),nk=HW.reduce((a,h)=>a+(t>h-.02?exp(-(t-h+.02)*8)*sin((t-h+.02)*24):0),0),du=HW.reduce((a,h)=>Math.max(a,t>h-.05?exp(-Math.max(0,t-h)*4.5)*clamp((t-h+.05)/.05):0),0);
     steh(p,0,PN[1],0,t,{beugen:.30,tief:.03,kopf:[-.14-.06*du+.04*nk,0,.03*nk]});einzieh(p,.6+.4*du);klopf(p,lo,d.P(0,0),u,{kraft:.85});p.schau(d.P(0,.06),.40);mf(p,t,[[0,'zoeger76',.9],...HW.flatMap(h=>[[h-.03,'donner76',1,.05],[h+.30,'zoeger76',.75,.12]])]);
-    kamBahn(b,t,[[0,[0,1.36,1.12],[0,1.24,-.48],40],[1.5,[0,1.37,.88],[0,1.30,-.50],39],[2.15,[0,1.37,.84],[0,1.305,-.50],39]])}});
+    kamBahn(b,t,[[0,[0,1.36,1.12],[0,1.24,-.48],40],[1.5,[0,1.37,.88],[0,1.30,-.50],39],[2.15,[0,1.37,.84],[0,1.305,-.50],39]]);li(p);mess(b,p.teile.schlafhemd,t,'Schlafanzug 19')}});
 const imFlur=(e,t)=>{steh(e,.94,-2.90,-.22,t,{})};
-const s20=S('Papa kitzelt die Dose',17,'ziehen',null,4.36,b=>{const k=N(b,{zeichen:false}),d=D.dose(b,{pos:[0,TY,DZ],kekse:1}),lo=D.loeffel(b),fe=D.feder(b),p=L.papaNacht(b),e=L.emilNacht(b),fl=b.punkt([1.15,1.5,-3.6],'#ffca86',0,2.2);
+const s20=S('Papa kitzelt die Dose',17,'ziehen',null,4.36,b=>{const k=N(b,{zeichen:false}),d=D.dose(b,{pos:[0,TY,DZ],kekse:1}),lo=D.loeffel(b),fe=D.feder(b),p=L.papaNacht(b),e=L.emilNacht(b),fl=b.punkt([1.15,1.5,-3.6],'#ffca86',0,2.2),li=mond(b);
   return t=>{k.setze(0);fl.intensity=1.6;d.setz(1);legLoeffel(lo);const w=t*2*PI/.86,x=.070*sin(w);steh(p,0,PN[1],0,t,{beugen:.34,tief:.02,kopf:[-.24,.03*sin(w),.07+.05*sin(w)]});kitzel(p,fe,d.P(0,0),x);haeng(p,'r');p.schau(d.P(x*.6,0),.4);mf(p,t,[[0,'spitz76',1],[.35,'selig76',1,.3]]);imFlur(e,t);e.schau(p._p(0,1.4,0),.5);mf(e,t,[[0,'grins76',.7]]);
-    kamBahn(b,t,[[0,[-.16,1.42,1.02],[.13,1.20,-.48],46],[b.dauer,[-.13,1.42,.96],[.15,1.21,-.48],46]])}});
+    kamBahn(b,t,[[0,[-.16,1.42,1.02],[.13,1.20,-.48],46],[b.dauer,[-.13,1.42,.96],[.15,1.21,-.48],46]]);li(p);mess(b,p.teile.schlafhemd,t,'Schlafanzug 20')}});
 const SP=V(K.SCH[0],K.SCH[1],K.ZH+.030);
 const s21=S('Licht an',18,null,null,null,b=>{const k=N(b,{zeichen:false}),e=L.emilNacht(b),TS=.12;
   return t=>{k.setze(t<TS?0:t<TS+.04?.75:1);steh(e,.72,-2.36,-.06,t,{kopf:[0,0,.06]});haeng(e,'l');const dr=s1(t,TS-.10,TS)*(1-s1(t,TS+.10,TS+.3));kuppe(e,'r',SP.clone().add(V(0,0,.018*(1-dr))),{finger:V(-.62,.10,-.62).normalize(),flaeche:V(-.4,-.3,-.8).normalize(),ellbogen:e._r_(-.6,-.6,.5)},{});e.schau(V(.0,1.5,-.6),.6);mf(e,t,[[0,'grins76',.7],[.2,'strahl76',.8,.2]]);kamBahn(b,t,[[0,[.42,1.12,-.98],[.62,.93,-2.4],41],[.72,[.44,1.10,-1.12],[.64,.93,-2.4],40]])}});
 const sPapa=(p,t,o)=>steh(p,-.36,-.84,.62,t,o);
-const s22=S('Papa versteckt die Feder',19,null,null,null,b=>{const k=N(b),d=D.dose(b,{pos:[0,TY,DZ],kekse:1}),lo=D.loeffel(b),fe=D.feder(b),p=L.papaNacht(b),e=L.emilNacht(b);const T1=1.35,T2=2.55;
+const s22=S('Papa versteckt die Feder',19,null,null,null,b=>{const k=N(b,{zeichen:false}),d=D.dose(b,{pos:[0,TY,DZ],kekse:1}),lo=D.loeffel(b),fe=D.feder(b),p=L.papaNacht(b),e=L.emilNacht(b);const T1=1.35,T2=2.55;
   return t=>{k.setze(1);d.setz(1);legLoeffel(lo);const he=s1(t,0,.14),u=s1(t,T1,T2);sPapa(p,t,{beugen:-.03*(1-u),kopf:[0,.0,.05*sin(t*1.3)]});haeng(p,'r');
     // Feder am Kinn, dann langsam hinter den Rücken; die Spitze schaut neben der Schulter hervor
     const A=[p._p(.075,1.255,.20),p._r_(-.16,.97,-.05)],M=[p._p(.40,1.16,.08),p._r_(.10,.95,.15)],H=[p._p(.07,1.37,-.20),p._r_(.20,.97,-.04)];const v=u*2,P=v<1?mix(A[0],M[0],v):mix(M[0],H[0],v-1),R=(v<1?mix(A[1],M[1],v):mix(M[1],H[1],v-1)).normalize();fe.position.copy(P);const vo=p._r_(0,0,1);vo.addScaledVector(R,-vo.dot(R)).normalize();fe.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(R.clone().cross(vo),R,vo));fe.updateMatrixWorld(true);
     const fi=(v<1?mix(p._r_(-.55,.55,.35),p._r_(.1,.8,.5),v):mix(p._r_(.1,.8,.5),p._r_(-.75,.45,-.2),v-1)).normalize(),fl=(v<1?mix(p._r_(-.45,-.15,-.80),p._r_(-.7,0,-.6),v):mix(p._r_(-.7,0,-.6),p._r_(-.1,-.1,1),v-1)).normalize();kneif(p,'l',fe.localToWorld(V(0,-.012,0)),{finger:fi,flaeche:fl,ellbogen:p._r_(.45,-.9,v>1?-.5:-.1)},{mit:.5,rin:.45,kle:.40,dau:.36});
     const Eo=[.42,-1.62];steh(e,Eo[0],Eo[1],-.55,t,{kopf:[0,0,-.04]});for(const [n,q] of [['l',1],['r',-1]])frei(e,n,[.285,.98,.03],[-.55,-.45,.45],[-.6,-.2,-.6],[.95,.05,-.3],.45,{dau:.25});e.schau(p._p(0,1.55,.1),.75);mf(e,t,[[0,'grins76',1]]);
     const Em=e._p(0,1.6,.1);p.schauFolge(t,[[0,Em,.75],[T1+.1,V(.9,2.2,.4),.6,.30],[T2-.35,Em,.7,.25]]);mf(p,t,[[0,'erwischt76',1],[T1,'unschuld76',1,.3]]);
-    kamBahn(b,t,[[0,[.42,1.38,1.26],[.02,1.16,-1.0],46],[b.dauer,[.40,1.38,1.12],[.02,1.18,-1.0],46]]);mess(b,k.br.marke,t,'Brotkasten')}});
+    kamBahn(b,t,[[0,[.42,1.38,1.26],[.02,1.16,-1.0],46],[b.dauer,[.40,1.38,1.12],[.02,1.18,-1.0],46]]);mess(b,p.teile.schlafhemd,t,'Schlafanzug 22')}});
 const EH=[HX-.11,-.75];
 const s23=S('Emil hält das Tablet hin',21,null,null,null,async b=>{const k=N(b,{zeichen:false}),tex=await D.affeTex(),d=D.dose(b,{pos:[0,TY,DZ],kekse:1}),lo=D.loeffel(b),fe=D.feder(b),p=L.papaNacht(b),e=L.emilNacht(b),ta=D.tablet(b,tex);
   return t=>{k.setze(1);d.setz(1);legLoeffel(lo);D.affeBild(tex,t);const h=s1(t,.10,.55);steh(e,EH[0],EH[1],-.62,t,{y:.30,beugen:.06});steh(p,-.30,-.86,.62,t,{beugen:.10,kopf:[-.05,0,.03*sin(t*2)]});haeng(p,'r');trag(p,fe,[-.02,1.05,-.24],[.35,.92,0]);haeng(p,'l');
     const P=mix(V(.20,1.18,-.48),V(.085,1.30,-.54),h).add(V(0,.004*sin(t*8),0));tabHalten(e,ta,P,V(-.34,.06,.94),{rand:'lu'});e.schau(p._p(0,1.6,.1),.7);mf(e,t,[[0,'grins76',1]]);p.schauFolge(t,[[0,e._p(0,1.6,0),.6],[.35,P,.75,.25]]);mf(p,t,[[0,'unschuld76',.8],[.6,'erwischt76',.85,.25],[1.3,'scham76',.8,.3]]);glut(p,.35*s1(t,.9,1.7));
-    kamBahn(b,t,[[0,[.09,1.42,1.04],[.05,1.24,-.6],43],[b.dauer,[.08,1.42,.92],[.045,1.26,-.6],43]])}});
+    kamBahn(b,t,[[0,[.09,1.42,1.04],[.05,1.24,-.6],43],[b.dauer,[.08,1.42,.92],[.045,1.26,-.6],43]]);mess(b,p.teile.schlafhemd,t,'Schlafanzug 23')}});
 // Kragen als Tuch: von der Brust bis zur Nase hochgezogen, u 0 = unten, 1 = oben
 function kragen(b,m){const nx=36,ny=18,g=new T.BufferGeometry(),P=new Float32Array((nx+1)*(ny+1)*3),U=[],I=[];for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++)U.push(i/nx*3,j/ny*2);for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i,d=a+nx+1;I.push(a,a+1,d,a+1,d+1,d)}const at=new T.BufferAttribute(P,3);g.setAttribute('position',at);g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);const mt=webStoff(L.NACHTBLAU);mt.side=T.DoubleSide;const q=new T.Mesh(g,mt);q.castShadow=q.receiveShadow=true;q.frustumCulled=false;b.s.add(q);
   return(t,u)=>{const A=achsen(m),N0=haut(m,0,6.92,0),M=m.k.kopf.getWorldPosition(V()),o=N0.clone().addScaledVector(A.auf,-.004+.075*(u-1));const li=A.li,vor=A.vor,auf=A.auf;const top=o.clone().addScaledVector(vor,.020);
@@ -64,6 +66,6 @@ const s25=S('Opa schlafwandelt',22,null,null,null,b=>{const k=N(b,{zeichen:false
     const fr=()=>{haeng(o,'r')};if(kn>0)armMisch(o,'r',fr,()=>knoechel(o,d.P(-.02,.02),u),kn);else if(zi>0&&he<1)armMisch(o,'r',fr,()=>zieh(o,d,a),zi*(1-he));else fr();
     const kk=d.kekse[2],P0=V(0,D.DO.fuss+D.KR-.001,.012).add(V(0,TY,DZ)),HD=V(.03,TY+.060,DZ+.155),rs=s1(t,Z2-.10,Z2+.12),Pe=o._p(.10,1.16,.26),P=mix(mix(P0,HD,rs*rs),Pe,he);kk.position.copy(d.g.worldToLocal(P.clone()));kk.quaternion.copy(Q(-.30,0,2.3).slerp(Q(-PI/2+.2,0,2.3),rs).slerp(Q(-.25,0,2.3),he));
     const lh=s1(t,Z1-.05,Z2-.05);armMisch(o,'l',()=>haeng(o,'l'),()=>flach(o,'l',P.clone().add(rs>=1||he>0?mix(V(0,-.012,0),V(.02,-.01,-.012),he):HD.clone().sub(P).add(V(0,-.012,0))),{finger:mix(V(-.80,.05,.25),V(-.75,.45,.10),he).normalize(),flaeche:mix(V(0,1,0),V(-.2,.25,1),he).normalize(),ellbogen:o._r_(.9,-.5,.1)},.28,{dau:.2},.085,.014),lh);
-    o.schau(d.P(0,.2),.3);mf(o,t,[[0,'schlaf76',1]]);steh(p,-.48,-1.02,.50,t,{});haeng(p,'l');haeng(p,'r');const Ok=o._p(0,1.45,.1);p.schau(Ok,.75);mf(p,t,[[0,'starr76',1]]);glut(p,.45*(1-s1(t,0,2.5)));steh(e,.44,-.86,-.50,t,{y:.30});e.schau(Ok,.75);mf(e,t,[[0,'staunt76',1]]);
-    kamBahn(b,t,[[0,[0,1.40,1.30],[0,1.11,-.5],44],[b.dauer,[0,1.39,1.14],[0,1.13,-.5],44]])}});
+    o.schau(d.P(0,.2),.3);mf(o,t,[[0,'schlaf76',1]]);steh(p,-.48,-1.02,1.45,t,{});haeng(p,'l');haeng(p,'r');const Ok=o._p(0,1.45,.1);p.schau(Ok,.75);mf(p,t,[[0,'starr76',1]]);glut(p,.45*(1-s1(t,0,2.5)));steh(e,.44,-.86,-.50,t,{y:.30});e.schau(Ok,.75);mf(e,t,[[0,'staunt76',1]]);
+    kamBahn(b,t,[[0,[0,1.40,1.30],[0,1.11,-.5],44],[b.dauer,[0,1.39,1.14],[0,1.13,-.5],44]]);mess(b,o.teile.schlafhemd,t,'Nachthemd 25')}});
 export default [s16,s17,s18,s19,s20,s21,s22,s23,s24,s25];

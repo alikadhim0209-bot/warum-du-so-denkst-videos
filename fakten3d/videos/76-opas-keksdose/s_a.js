@@ -67,9 +67,9 @@ const s6=S('Papa zieht',6,null,null,null,b=>{const k=K.kueche(b,{hocker:[E6[0]]}
 const s7=S('Nase im Glas',7,'die',null,null,b=>{K.kueche(b,{hocker:[-.42],zeichen:false});const d=D.dose(b,{pos:[0,TY,DZ],kekse:1}),lo=D.loeffel(b),fe=D.feder(b),e=L.emil(b),p=L.papa(b);const tk=b.zeit(8,'klopfen')+.10,tn=b.zeit(8,'nichts');
   return t=>{d.setz(1);const u=hub(t,[tk],{ruhe:.8});steh(p,.02,-.70,0,t,{y:-.62,beugen:.34,kopf:[-.30,0,.05*sin(t*2)]});const sh=s1(t,tn-.15,tn+.10)*(1-s1(t,tn+.45,tn+.7));
     const Kp=d.welt(.060,.105,.092);const zg=()=>kuppe(p,'l',Kp,{finger:V(-.85,-.10,-.35).normalize(),flaeche:V(-.2,-.7,-.5).normalize(),ellbogen:p._r_(.9,-.2,.2)},{});armMisch(p,'l',()=>auf(p,'l',.30,-.12),zg,s1(t,.35,.70)*(1-s1(t,tn-.2,tn)));auf(p,'r',-.24,-.10,[.3,0,1]);p.k.kopf.rotation.z+=.12*sh;
-    steh(e,-.46,-.56,.62,t,{y:HO,beugen:.10});klopf(e,lo,d.P(-.07,.03).add(V(-.10*(1-s1(t,tk-.50,tk-.16)+s1(t,tk+.30,tk+.65)),.30*(1-s1(t,tk-.50,tk-.16)+s1(t,tk+.30,tk+.65)),0)),u,{kraft:.45});haeng(e,'l');legFeder(fe,[.32,TY+.013,-.26]);e.schau(d.P(0,0),.7);mf(e,t,[[0,'zunge76',.5],[tk+.1,'stur76',.8,.3]]);
+    steh(e,-.43,-.55,.62,t,{y:HO,beugen:.12});const wg=1-s1(t,tk-.55,tk-.16)+s1(t,tk+.30,tk+.75);klopf(e,lo,d.P(-.010,.045).add(V(-.035*wg,.012*wg,0)),u,{kraft:.42});haeng(e,'l');legFeder(fe,[.32,TY+.013,-.26]);e.schau(d.P(0,0),.7);mf(e,t,[[0,'zunge76',.5],[tk+.1,'stur76',.8,.3]]);
     p.schauFolge(t,[[0,d.welt(0,.10,.0),.35],[.9,V(-.05,1.0,1.2),.6,.2],[tk-.1,d.P(),.5,.15],[tn-.1,V(-.35,1.35,-.3),.6,.2]]);mf(p,t,[[0,'grins76',1],[tn-.1,'ratlos76',.7,.15],[tn+.35,'grins76',1,.2]]);
-    kamBahn(b,t,[[0,[.05,1.00,.62],[0,.885,-.40],44],[b.dauer,[-.06,1.04,.66],[-.02,.915,-.40],44]])}});
+    kamBahn(b,t,[[0,[.03,1.17,.80],[-.015,.925,-.40],46],[b.dauer,[-.05,1.20,.78],[-.025,.945,-.40],45.5]])}});
 // Stille: Emil sieht Papa an und schlägt dreimal lauter
 const s8=S('Emil bleibt stur',8,'nichts',null,.43,b=>{K.kueche(b,{hocker:[E6[0]],zeichen:false});const d=D.dose(b,{pos:[0,TY,DZ],kekse:1}),lo=D.loeffel(b),fe=D.feder(b),e=L.emil(b),p=L.papa(b),o=L.opa(b,{zeichen:false}),ta=tasse(b),bi=D.keksBiss(b.s,0);const H=[.78,1.12,1.46];
   return t=>{d.setz(1);const u=hub(t,H,{ruhe:t<.45?.35:1.1}),nk=nachhall(t,H,8,26);d.g.position.y=TY+H.reduce((a,h)=>a+hopp(t-h,.004),0);

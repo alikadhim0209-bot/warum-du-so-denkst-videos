@@ -60,11 +60,11 @@ export default[{ende:.015,ab:0},
   // Opa schlafwandelt: Knöchel auf Glas, Bommel, Keks
   ...[50.94,51.20,51.46].flatMap(t=>[k('neu-holz_klopf',t,.22),k('neu-pinsel_glas',t+.01,.14)]),k('effekt-boing',51.70,.09,{tempo:1.2}),k('effekt-boing',52.12,.06,{tempo:1.35}),...klappe(52.55),k('alltag-ablegen_leicht',52.74,.12),k('alltag-stoff_wolle',53.05,.07),
   // Foto
-  k('alltag-diele_knarrt',53.52,.05),k('alltag-ablegen_leicht',53.75,.12),k('neu-faust_kunststoff',54.10,.07),k('alltag-stoff_wolle',55.75,.06),k('alltag-wassertropfen',56.12,.07),
+  k('alltag-diele_knarrt',53.52,.05),k('alltag-ablegen_leicht',53.71,.13),k('neu-faust_kunststoff',54.10,.07),k('alltag-stoff_wolle',55.75,.06),k('alltag-wassertropfen',56.12,.07),
   k('alltag-papier_leicht',57.10,.17),k('neu-papierkugel',57.45,.10),k('alltag-papier_leicht',57.75,.11),
   // Alte Küche: Schnurren, Löffel aufs Blech, Katze springt
   k('effekt-whoosh_sanft',58.22,.10),...[0,1,2,3,4,5].map(i=>k('neu-holz_klopf',58.55+i*.285,.04)),k('alltag-schnurren',59.95,.24,{dauer:1.6,raus:.35}),
-  ...[60.69,60.93,61.17].flatMap(t=>[k('alltag-holzklotz',t,.20,{tempo:1.3}),k('effekt-metal',t,.09,{tempo:1.25,dauer:.5,raus:.25})]),k('effekt-plopp',61.27,.10),...feder(61.92,62.25,1.1),k('effekt-hop',62.38,.12),k('effekt-whoosh2',62.52,.10),k('alltag-gefieder',62.58,.12),k('neu-metall_wischen',62.88,.10),
+  ...[60.69,60.93,61.17].flatMap(t=>[k('alltag-holzklotz',t,.20,{tempo:1.3}),k('effekt-metal',t,.09,{tempo:1.25,dauer:.5,raus:.25})]),k('effekt-plopp',61.27,.10),k('alltag-ablegen_leicht',61.69,.13),k('alltag-stoff_jacke_2',61.95,.05),...feder(61.92,62.25,1.1),k('effekt-hop',62.32,.12),k('effekt-whoosh2',62.48,.10),k('alltag-gefieder',62.58,.12),k('neu-metall_wischen',62.80,.11),
   // Und Opa? Kopfkratzen mit dem Löffel, ausholen: der nächste Schlag ist Bild 1
   k('alltag-stoff_jacke',63.35,.06),k('effekt-plopp_2',64.95,.08),k('alltag-stoff_jacke_2',65.55,.07),k('effekt-swish',66.08,.08,{dauer:.45,raus:.02})
 ];

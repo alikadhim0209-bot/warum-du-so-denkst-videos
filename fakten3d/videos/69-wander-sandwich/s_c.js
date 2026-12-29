@@ -19,10 +19,10 @@ const s9=F('9_ziegel',19.83,b=>{const {r,p,tz,zb,ks}=theke(b),A=19.98,B_=20.34;
     const Kt=zb.D.localToWorld(V(-.045,.012,2*ZZ-.012)),dv=zb.D.localToWorld(V(-.045,.012,0)).sub(Kt).normalize(),up=V(0,1,0).applyQuaternion(zb.D.getWorldQuaternion(new T.Quaternion()));kneif(p,'r',Kt,{finger:mix(V(-.25,-.55,-.8),V(-.45,.10,-.9),clamp(a/1.9)).normalize(),flaeche:mix(V(-.1,-.75,.65),V(-.4,-.85,-.1),clamp(a/1.9)).normalize(),ellbogen:p._r_(-.95,-.35,-.2)},{mit:.45,rin:.5,kle:.55});
     flach(p,'l',V(1.74,BY+.004,-2.30),{finger:V(.35,-.02,-1).normalize(),flaeche:V(0,-1,0),ellbogen:p._r_(.9,-.3,-.4)},.14);
     p.schau(zb.position.clone().add(V(0,.05,0)),.8);mf(p,T_,[[19.83,'misstrau',1.2],[20.22,'schock',1.25,.10],[21.15,'fassungslos',1,.3]]);
-    const c=s1(T_,20.2,20.9);kam(b,T_,t,[[19.83,[1.90,1.60,-3.36],[2.02,1.0,-2.10],66],[20.3,[1.90,1.60,-3.36],[2.02,1.0,-2.10],66],[21.0,[1.93,1.62,-3.30],[2.02,1.0,-2.10],66],[21.72,[1.93,1.62,-3.28],[2.02,1.0,-2.10],66]]);b.fokus(zb,{blende:.0015})}});
-const s10=F('10_stolz',21.72,b=>{const {r,p,G,tz,zb,ks}=theke(b,''),h=L.herr(b),d=L.dame(b),sv=D.serviette(b),kd=D.krug(b,{voll:.6});ks[1].visible=false;
+    const c=s1(T_,20.2,20.9);kam(b,T_,t,[[19.83,[1.90,1.60,-3.36],[2.02,1.0,-2.10],66],[20.4,[1.91,1.61,-3.335],[2.02,1.0,-2.10],66],[21.0,[1.93,1.62,-3.30],[2.02,1.0,-2.10],66],[21.72,[1.93,1.62,-3.28],[2.02,1.0,-2.10],66]]);b.fokus(zb,{blende:.0015})}});
+const s10=F('10_stolz',21.72,b=>{const {r,p,G,tz,zb,ks}=theke(b,''),h=L.herr(b),d=L.dame(b),sv=D.serviette(b),kd=D.krug(b,{voll:.6}),ko=D.koffer(b);ks[1].visible=false;
   return(T_,t)=>{r.tick(t);const rein=s1(T_,21.72,22.1),kl=T_>22.12&&T_<22.95?abs(cos((T_-22.12)/.26*PI)):1,hol=s1(T_,22.92,23.16),dran=s1(T_,23.10,23.46),los=s1(T_,23.60,23.9),weg=s1(T_,24.05,24.79),ab=s1(T_,24.05,24.28);
-    steh(p,[lerp(ZT[0]-.06,1.50,weg),0,lerp(-1.84,-1.45,weg)],PI+.10+.5*weg,t,{beugen:.10-.12*weg+.05*sin(T_*30)*0,kopf:[.05,0,-.05]});
+    steh(p,[lerp(ZT[0]-.06,1.66,weg),0,lerp(-1.84,-1.45,weg)],PI+.10+.5*weg,t,{beugen:.10-.12*weg+.05*sin(T_*30)*0,kopf:[.05,0,-.05]});
     if(weg>0&&weg<1){const ph=weg*1.5;for(const [n,s] of [['l',1],['r',-1]]){const a=(ph+(n==='l'?0:.5))%1;p.fuss(n,p._p(s*.11,.05*max(0,sin(a*2*PI)),.10*cos(a*2*PI)))}p.updateMatrixWorld(true)}
     // Serviette: aus der Hand des Alten in Pauls Kragen, dann zieht Paul sie weg
     const K=br(p,0,1.385,.172),bq=p.k.brust.getWorldQuaternion(new T.Quaternion());
@@ -31,11 +31,13 @@ const s10=F('10_stolz',21.72,b=>{const {r,p,G,tz,zb,ks}=theke(b,''),h=L.herr(b),
     armMisch(h,'l',()=>flach(h,'l',PB,{finger:V(-.75,-.12,-.6).normalize(),flaeche:V(0,-1,0),ellbogen:h._r_(.7,-.5,-.4)},.14,{},.10),()=>haengt(h,'l'),max(1-s1(T_,21.86,22.10),s1(T_,22.92,23.2)));
     const HS=h._p(-.05,1.20,.36),KP=mix(HS,K.clone().add(V(.02,.0,-.015)),dran);if(T_<22.95)haengt(h,'r');else armMisch(h,'r',()=>haengt(h,'r'),()=>kneif(h,'r',KP,{finger:V(-.85,.10,-.35).normalize(),flaeche:V(-.2,-.25,.9).normalize(),ellbogen:h._r_(-.8,-.7,-.1)},{}),hol*(1-los));
     const vis=T_>23.0;sv.visible=vis;if(vis){const am=dran>=1;let P=am?K.clone():KP.clone(),q=bq.clone();if(ab>0){const Hp=mix(K.clone().add(V(-.06,0,-.05)),p._p(-.30,1.02,.30),ab);P=Hp;}sv.position.copy(P);sv.quaternion.copy(am&&ab<=0?q.multiply(new T.Quaternion().setFromAxisAngle(X1,.10)):q);sv.falte(am?s1(ab,0,.6):1-dran,t)}
-    haengt(p,'l');armMisch(p,'r',()=>haengt(p,'r'),()=>kneif(p,'r',sv.position.clone(),{finger:p._r_(.55,.25,.75).normalize(),flaeche:p._r_(.6,-.6,-.3).normalize(),ellbogen:p._r_(-.9,-.5,-.2)},{}),s1(T_,23.86,24.04));
+    // Koffer steht neben ihm am Boden: er reißt ihn mit der Linken hoch
+    {const kg=s1(T_,24.12,24.30),hb=s1(T_,24.28,24.58),G0=V(1.46,KOF.h+.064,-1.50),G=mix(G0,p._p(.27,1.30,.16),hb),yw=lerp(PI/2,p.rotation.y+PI/2,hb);kofferAn(null,'l',ko,G,yw);armMisch(p,'l',()=>haengt(p,'l'),()=>kofferAn(p,'l',ko,G,yw,{ell:p._r_(.9,-.6,-.2)}),kg)}
+    armMisch(p,'r',()=>haengt(p,'r'),()=>kneif(p,'r',sv.position.clone(),{finger:p._r_(.55,.25,.75).normalize(),flaeche:p._r_(.6,-.6,-.3).normalize(),ellbogen:p._r_(-.9,-.5,-.2)},{}),s1(T_,23.86,24.04));
     p.schauFolge(T_,[[21.72,zb.position,.8],[22.5,auge(h),.7,.25],[23.4,V(p.position.x,1.1,-2.3),.8,.2],[23.75,V(1.7,1.55,-3.2),.8,.22],[24.2,V(-1.8,1.4,-2.6),.8,.3]]);mf(p,T_,[[21.72,'fassungslos',1.1],[23.45,'baff',1,.15],[23.75,'hae',1.2,.2],[24.25,'ertappt',1,.2]]);
     h.schauFolge(T_,[[21.72,zb.position,.8],[22.25,V(1.8,1.6,-3.2),.6,.25],[22.95,K,.7,.25],[23.7,auge(p),.7,.2]]);mf(h,T_,[[21.72,'stolz',1.2],[22.25,'froh',1.2,.2]]);
     const la=s1(T_,22.75,22.95),z=abs(sin(T_*13))*la;steh(d,[2.24,0,-1.02],PI-.10,t,{beugen:.06+.10*la+.05*z,kopf:[-.10*la,0,.06]});d.position.y=0;D_(d,'r',kd,d._p(-.17,1.10,.30));armMisch(d,'l',()=>haengt(d,'l'),()=>flach(d,'l',br(d,.04,1.16,.15),{finger:d._r_(-.95,.2,.1),flaeche:d._r_(0,0,-1),ellbogen:d._r_(.9,-.4,.1)},.2),la);d.schau(auge(p),.7);mf(d,T_,[[21.72,'starrt',.8],[22.75,'lacht',1.3,.12]]);
-    kam(b,T_,t,[[21.72,[1.90,1.60,-3.40],[2.12,1.18,-1.9],56],[23.4,[1.88,1.58,-3.38],[2.06,1.20,-1.9],56],[24.79,[1.86,1.57,-3.38],[1.92,1.22,-1.8],56]]);b.fokus(p,{blende:.002})}});
+    kam(b,T_,t,[[21.72,[1.90,1.60,-3.40],[2.12,1.18,-1.9],56],[23.4,[1.88,1.58,-3.38],[2.06,1.20,-1.9],56],[24.79,[1.86,1.57,-3.40],[1.84,1.22,-1.8],58]]);b.fokus(p,{blende:.002})}});
 const D_=(m,n,k,P)=>{k.position.copy(P);const s=n==='l'?1:-1,h=m._r_(s*.93,0,-.36);k.rotation.set(0,Math.atan2(-h.z,h.x),0);k.updateMatrixWorld(true);const H=k.localToWorld(V(...D.HENKEL));umfass(m,n,H,{achse:Y1,flaeche:h.clone().negate(),ellbogen:m._r_(s*.75,-.75,-.25)},{r:.010,f:.86,dau:.55,d:.010})};
 const s11=F('11_schild',24.79,b=>{const r=aussen(b),p=L.paul(b),a=L.gastA(b),ko=D.koffer(b,{zeichen:false}),hm=D.hammer(b),HT=26.60,SL=27.22;r.leiter.position.set(.84,0,1.02);r.leiter.rotation.y=PI/2;
   return(T_,t)=>{// Paul rückwärts aus der Tür, zieht sie zu, dreht sich, schaut hoch

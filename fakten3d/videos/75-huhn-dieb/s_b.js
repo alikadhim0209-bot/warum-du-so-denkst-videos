@@ -21,13 +21,14 @@ const luft=S('6_luft',{satz:7,wort:'Rosa'},b=>{const R=salon(b,OST),Z=zeugen(b),
   // Gesten: Huhn in die Luft zeichnen, Form halten, Flügelschlag
   const geste=(m,t,ph)=>{
     // Umriss vom Hals zum runden Bauch in die Luft zeichnen, dann die Form halten. Die Hände bleiben mindestens 15 cm auseinander
-    const A=()=>{const q=s1(t,.06+ph,.56+ph),w=q*PI*.60,pr=.022*sin(PI*s1(t,TN+ph*.5,TN+.34+ph*.5)),r=.080+.105*sin(w)+pr,y=1.245+.175*cos(w)-.035*q+.01*sin(t*6+ph*9);for(const [n,s] of [['l',1],['r',-1]]){m.hand(n,m._p(s*r,y,.315),{finger:m._r_(-s*.30,lerp(.75,.35,q),.80).normalize(),flaeche:m._r_(-s*1,lerp(-.15,.45,q),.10).normalize(),ellbogen:m._r_(s*.95,-.70,-.1)});m.finger(n,.26,{spreiz:.35,dau:.12})}},
-    E=()=>{const fl=.5-.5*cos(Math.max(0,t-TF-ph)*2*PI*2.5);for(const [n,s] of [['l',1],['r',-1]]){const h=m._p(s*.135,1.235+.040*fl,.130);m.hand(n,h,{finger:m._r_(-s*.80,-.35,-.05).normalize(),flaeche:m._r_(-s*.2,-.3,-.95),ellbogen:m._r_(s*1,lerp(-.85,1.0,fl),.10)});m.finger(n,.75,{dau:.4})}};
-    misch(m,A,E,s1(t,TF-.16+ph,TF+.10+ph))};
-  return t=>{R.vorhang(0,t);R.tuer(0);const fw=ph=>.5-.5*cos(Math.max(0,t-TF-ph)*2*PI*2.5),fl=fw(0),fk=fw(.10);Z.stell(t,{fz:-.885,kz:-.145,fy:.12,ky:-.12,fop:{beugen:.04+.05*sin(t*6),tief:.01+.03*fl,neigen:.03*sin(t*5)},kop:{beugen:.03+.05*sin(t*5.4+1),tief:.01+.03*fk,neigen:.03*sin(t*4.6+2)}});geste(f,t,0);geste(k,t,.10);
+    const A=()=>{const q=s1(t,.06+ph,.56+ph),w=q*PI*.60,pr=.022*sin(PI*s1(t,TN+ph*.5,TN+.34+ph*.5))+(m===k?.020*(.5-.5*cos(Math.max(0,t-TF)*2*PI*2.5)):0),r=.120+.068*sin(w)+pr,y=1.295+.145*cos(w)-.02*q+.01*sin(t*6+ph*9);for(const [n,s] of [['l',1],['r',-1]]){m.hand(n,m._p(s*r,y,.315),{finger:m._r_(-s*.30,lerp(.75,.35,q),.80).normalize(),flaeche:m._r_(-s*1,lerp(-.15,.45,q),.10).normalize(),ellbogen:m._r_(s*.95,-.70,-.1)});m.finger(n,.26,{spreiz:.35,dau:.12})}},
+    E=()=>{const fl=.5-.5*cos(Math.max(0,t-TF-ph)*2*PI*2.5);for(const [n,s] of [['l',1],['r',-1]]){const h=m._p(s*.150,1.300+.045*fl,.135);m.hand(n,h,{finger:m._r_(-s*.80,-.35,-.05).normalize(),flaeche:m._r_(-s*.2,-.3,-.95),ellbogen:m._r_(s*1,lerp(-.75,1.6,fl),.10)});m.finger(n,.75,{dau:.4})}};
+    // unter dem Umhang sähe der Flügelschlag wie ein Kasten aus: die Kundin hält die Form weiter
+    if(m===k)A();else misch(m,A,E,s1(t,TF-.16,TF+.10))};
+  return t=>{R.vorhang(0,t);R.tuer(0);const fw=ph=>.5-.5*cos(Math.max(0,t-TF-ph)*2*PI*2.5),fl=fw(0);Z.stell(t,{fz:-.895,kz:-.195,fy:.12,ky:-.12,fop:{beugen:.04+.05*sin(t*6),tief:.01+.03*fl,neigen:.03*sin(t*5)},kop:{beugen:.03+.05*sin(t*5.4+1),tief:.01,neigen:.03*sin(t*4.6+2)}});geste(f,t,0);geste(k,t,.10);
     f.schauFolge(t,[[-9,V(-1.0,1.62,-.55),.75],[TN-.1,V(.3,1.40,-.22),.55,.2],[TN+.42,V(-1.0,1.62,-.55),.8,.2]]);k.schauFolge(t,[[-9,V(.3,1.35,-.84),.55],[TN-.05,V(-1.0,1.62,-.55),.8,.2],[TF+.1,V(.2,1.45,-.84),.5,.25]]);
     if(t<TN-.05||t>TG-.05)f.reden(t,{worte:t<TN-.05?wR:wG});if(t>TN-.1)k.reden(t,{worte:t<TG-.05?wN:wG});mf(f,t,[[0,'eifer',1.1],[TF+.45,'jubel',.75]]);mf(k,t,[[0,'eifer',1],[TN,'strahlt',.9],[TF+.45,'jubel',.7]]);Z.ende(t,.16);
-    kamBahn(b,t,[[0,[-2.20,1.47,-.52],[.42,1.27,-.52],41],[TG,[-2.08,1.46,-.52],[.42,1.27,-.52],41],[2.72,[-2.18,1.46,-.52],[.42,1.26,-.52],41]]);b.fokus(auge(f),{blende:.06});mess(b,f.teile.schuerze,t,'6 Schürze')}});
+    kamBahn(b,t,[[0,[-2.26,1.47,-.56],[.42,1.27,-.56],44],[TG,[-2.16,1.46,-.56],[.42,1.27,-.56],44],[2.72,[-2.25,1.46,-.56],[.42,1.26,-.56],44]]);b.fokus(auge(f),{blende:.06});mess(b,f.teile.schuerze,t,'6 Schürze')}});
 // ---------- 7: "Ich meine den Mann."
 const mann=S('7_mann',{satz:9,wort:'Ich'},b=>{const R=salon(b,WEST),N=reihe(b,R),p=L.polizistin(b),bl=D.block(b),st=D.stift(b),Z=zeugen(b),{f,k}=Z,pt=pinselTasche(b,f);b.sagt=2;const w=b.worte(9),TM=b.zeit(9,'Mann'),TC=TM+.34;
   return t=>{const a=t<TC;R.vorhang(0,t);R.tuer(0);N.setze(t,.95);p.visible=bl.visible=st.visible=a;f.visible=k.visible=k.stoff.visible=!a;const pi=pt(0);pi.visible=!a;
