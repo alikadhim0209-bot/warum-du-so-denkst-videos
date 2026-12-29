@@ -12,7 +12,7 @@ python3 sets/e4d_vorgarten.py --fahrt e19dieb --view d --final   # pantomime#6
 python3 sets/e9_markt.py --fahrt e19a_pant --view a --final   # pantomime#7
 python3 sets/e9_markt.py --fahrt e19a_paar --view a --final   # pantomime#8
 python3 sets/e10_see.py --fahrt r_e19angler --view b --final   # pantomime#9
-python3 sets/e14_bus.py --fahrt f_e19a_frei --view f --final   # stuhl#1
+python3 sets/e14_bus.py --fahrt f_e19a_frei --view f --final   # stuhl#1 kalt#2
 python3 sets/e14_bus.py --fahrt f_e19a_zwei --view f --final   # stuhl#2 stuhl#3
 python3 sets/e19_klasse.py --fahrt a_drei --view a --final   # stuhl#4 stuhl#6 stuhl#12 teller#8
 python3 sets/e19_klasse.py --fahrt a_du --view a --final   # stuhl#5 ansage#3 kalt#10

@@ -32,12 +32,13 @@ python3 sets/e19_halle.py --fahrt c_klatsch --view a --final   # halle#22
 python3 sets/e19_halle.py --fahrt c_boden --view a --final   # halle#23
 python3 sets/e19_halle.py --fahrt c_fvoss --view a --final   # halle#24
 python3 sets/e19_halle.py --fahrt c_hvoss --view a --final   # halle#25
-python3 sets/e9_markt.py --fahrt e19c_hut --view a --final   # schaukel#4
-python3 sets/e19_voss.py --fahrt v_e19c_pudding --view v --final   # schaukel#5
-python3 sets/e19_voss.py --fahrt d_e19c_mama --view d --final   # schaukel#6
-python3 sets/e17_zimmer.py --fahrt n_e19c_radio --view n --final   # schaukel#7
-python3 sets/e19_spielplatz.py --fahrt a_c_du --view a --final   # schaukel#8
-python3 sets/e19_spielplatz.py --fahrt a_schluss --view a --final   # schaukel#9
-python3 sets/e19_spielplatz.py --fahrt a_c_anton --view a --final   # schaukel#10
-python3 sets/e19_spielplatz.py --fahrt a_c_benno --view a --final   # schaukel#11
-python3 sets/e19_spielplatz.py --fahrt a_c_ende --view a --final   # schaukel#12
+python3 sets/e9_markt.py --fahrt e19c_hut --view a --final   # schaukel#4 schaukel#6
+python3 sets/e9_markt.py --fahrt e19c_hutnah --view a --final   # schaukel#5
+python3 sets/e19_voss.py --fahrt v_e19c_pudding --view v --final   # schaukel#7
+python3 sets/e19_voss.py --fahrt d_e19c_mama --view d --final   # schaukel#8
+python3 sets/e17_zimmer.py --fahrt n_e19c_radio --view n --final   # schaukel#9
+python3 sets/e19_spielplatz.py --fahrt a_c_du --view a --final   # schaukel#10
+python3 sets/e19_spielplatz.py --fahrt a_schluss --view a --final   # schaukel#11
+python3 sets/e19_spielplatz.py --fahrt a_c_anton --view a --final   # schaukel#12
+python3 sets/e19_spielplatz.py --fahrt a_c_benno --view a --final   # schaukel#13
+python3 sets/e19_spielplatz.py --fahrt a_c_ende --view a --final   # schaukel#14

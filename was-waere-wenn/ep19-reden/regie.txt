@@ -1,113 +1,49 @@
-zaehne.1 intrigued, mischievous, inviting
-zaehne.2 brisk, matter of fact
-zaehne.3 mumbling with a toothbrush in the mouth, cheerful
-zaehne.4 dry, ominous
-zaehne.5 beaming, out of breath
-zaehne.6 calm, explaining house rules
-zaehne.8 alarmed, bossy, loving
-zaehne.9 lower voice, quietly ominous
-zaehne.10 slow, last two words almost a whisper
-pantomime.1 brisk, amused
-pantomime.2 barking traffic orders, no pause, then runs out of air
-pantomime.3 dry
-pantomime.6 deadpan, a little sorry for him
-pantomime.7 thoughtful, light
-pantomime.8 record announcement, dry
-stuhl.2 polite, hopeful
-stuhl.3 grumpy, muffled behind a newspaper
-stuhl.4 fond, amused
-stuhl.5 breathless chatter without a single comma, happy
-stuhl.6 giving up, very short
-stuhl.7 casual, a small doubt at the end
-stuhl.8 matter of fact
-stuhl.9 lower voice, curious
-stuhl.10 loud, cheerful, a bit silly
-stuhl.11 dry
-stuhl.12 even, last word heavy
-pfeffer.1 gossiping, light
-pfeffer.3 gentle, warm, everyday
-pfeffer.5 amused, counting
-pfeffer.6 very soft, tender
-pfeffer.7 quiet, puzzled
-pfeffer.8 calling across the garden, kindly
-pfeffer.9 calm, quite certain
-pfeffer.10 baffled, talking fast
-pfeffer.11 quiet, plain
-ansage.1 brisk
-ansage.2 friendly, unsuspecting
-ansage.3 dry
-ansage.4 suddenly honest, small
-ansage.5 brisk, amused
-ansage.6 grand announcer, far too loud
-ansage.7 half asleep, irritated
-ansage.8 impressed, slightly worried
-ansage.10 hoarse grand announcer, voice breaks off
-ansage.11 quiet, still
-kuchen.1 plain, then curious
-kuchen.2 delighted, conspiratorial
-kuchen.4 gleeful, whispering the end
-kuchen.6 flat, unmoved, one word
-kuchen.7 amused, deeply satisfied
-teller.1 dry, suffering
-teller.2 plain, a little lonely
-teller.4 bright, calling to the door
-teller.5 quiet, careful
-teller.6 very quiet
-teller.8 routine, short
-teller.10 relaxed, friendly, not mean
-teller.11 casual, chuckling, not mean
-hand.1 quiet, observing
-hand.2 slow, bitter
-hand.3 very soft
-hand.4 almost a whisper, surprised
-hand.6 warm, quiet
-kreide.1 quiet, wondering
-kreide.2 slow, one word at a time
-kreide.5 plain, careful, no pity
-kreide.6 small, afraid of the answer
-kreide.7 plain, no reproach
-kreide.8 ashamed, quiet
-kreide.9 calm, patient
-kreide.13 plain, a tiny smile
+zaehne.1 intrigued
+zaehne.3 mumbling, mouth full
+zaehne.8 alarmed
+zaehne.10 slowly
+pantomime.2 barking
+stuhl.3 grumpy
+stuhl.5 fast, breathless
+stuhl.6 giving up
+stuhl.10 cheerful
+pfeffer.3 gentle
+pfeffer.6 very soft
+pfeffer.8 calling
+pfeffer.10 baffled
+ansage.4 quiet
+ansage.6 grand announcer
+ansage.7 half asleep
+ansage.10 hoarse announcer
+ansage.11 quiet
+kuchen.2 delighted
+kuchen.6 flat
+teller.4 calling
+teller.8 flat
+teller.10 friendly
+hand.1 quiet
+hand.4 whispers
+kreide.1 quiet
+kreide.8 ashamed
 kreide.14 tender
-kreide.15 very soft, moved
-kalt.2 hoarse grand announcer, then overjoyed
-kalt.3 brisk
-kalt.4 bursting with it, fast, loud, happy
-kalt.5 excited, warm, too loud
-kalt.6 excited, egging on
-kalt.7 brisk, getting uneasy
-kalt.8 slow, each sound on its own
-kalt.9 quiet, plain
-kalt.10 very quiet
-kalt.12 shy, small, one short question
-kalt.13 gentle, moved
-kalt.15 quiet, honest, promising
-kalt.16 soft, a little hopeful
-halle.1 brisk, full of noise
-halle.2 grand announcer, nervous
-halle.4 shy, careful into the microphone
-halle.5 whispering loudly, horrified
-halle.6 small, asking
-halle.7 dry, tender
-halle.8 light, then slower and slower
-halle.9 thanking politely, voice getting smaller
-halle.10 quiet
-halle.11 honest, soft
-halle.12 almost a whisper
-halle.13 whispering, awed
-halle.14 holding breath
-halle.15 quiet boy, stuck on the first sound, calm, not comic
-halle.16 tries again, patient, calm, not comic
-halle.17 very quiet, firm
-halle.18 gets through, quiet, clear
-halle.19 quiet, proud, at ease
-halle.20 moved, warm
-halle.21 soft, tears and a smile
-halle.22 tender
-schaukel.1 calm, light
-schaukel.4 warm
-schaukel.5 quiet, content
-schaukel.6 quiet, happy
-schaukel.7 friendly, careful, really asking
-schaukel.8 dry, at ease, a smile in the voice
+kalt.2 hoarse announcer
+kalt.4 excited, fast
+kalt.5 excited
+kalt.9 quiet
+kalt.12 shy
+kalt.15 quiet, honest
+kalt.16 soft
+halle.2 grand announcer
+halle.5 alarmed
+halle.6 shy
+halle.9 getting smaller
+halle.11 softly
+halle.13 whispers
+halle.15 calm
+halle.16 calm
+halle.18 calm
+halle.19 calm, proud
+halle.21 moved
+schaukel.1 light
+schaukel.7 friendly
+schaukel.8 dry, at ease

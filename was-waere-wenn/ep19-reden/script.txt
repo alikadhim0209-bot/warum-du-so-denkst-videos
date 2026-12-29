@@ -155,7 +155,7 @@ N: Herr Voss will auch was sagen. Es kommt nichts raus. Er flackert nur. [p1.4]
 
 ## 12 schaukel
 N: Montag. Frau Probst ruft die Namen auf. Nach jedem wartet sie jetzt ein bisschen. [p0.4]
-N: Es haben sich noch zwei gefunden. [p0.6]
+N: Es haben sich noch zwei gefunden. [p1.2]
 N: Der Pantomime hat zum ersten Mal einen Euro im Hut. Zur Sicherheit. [p0.6]
 N: Vossens essen Pudding ohne Pfeffer. Und Mama deckt drei Teller, auch wenn es still ist. [p0.6]
 N: Nachts machst du das Radio aus. [p0.9]

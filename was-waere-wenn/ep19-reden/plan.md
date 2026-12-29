@@ -75,10 +75,11 @@ T-Shirt Sekunde 0 bis 5 (01) · Kinoplakat (06) · Banner über der Bühne (11, 
 ## Ton
 Die Stadt ist ein Teppich aus Gemurmel. Er läuft fast durch. **Er bricht dreimal ab:** 05 Ende, 08 Hand, 11. Riser vor „Du hörst auf.“, dann statt Einschlag Stille. Leisester Moment: dreihundert Leute atmen. Lautester: Applaus der leeren Halle.
 Vorhanden: `zaehne`, `wasserhahn`, `r_menge`, `r_klasse`, `r_bus`, `klasse_murmelt`, `kreide`, `schnarchen`, `klatsch`, `atem`, `schulklingel`, `klopfen`, `kinder_lachen`, `kette_klimpert`, `riser`.
-**Fehlt (nur Liste, nichts aufgenommen; Namen stehen so schon in den Szenen):** menge_verstummt · applaus_halle (300 Leute, Hall) · atem_menge · murmel_stadt (Schleife) · niesen_kind (leise) · schluckauf · pfeffermuehle · schaukel_quietscht · bleistift_spitzen · flackern (sehr leises Knistern) · schluchzen (ein Mann, sehr leise) · radio_leise · stuhl, stuhl_rutscht, knarrt_stuhl · gabel, teller, schaben (Besteck) · kichern · horn (Autohupe) · shutter (Kamera).
+**Neu nötig, acht Klänge (nur Liste, nichts aufgenommen):** wichtig: menge_verstummt · atem_menge · applaus_halle (300 Leute, Hall) · flackern (sehr leises Knistern). Dazu: niesen_kind (leise) · schluckauf · horn (Autohupe) · kichern (ein Kind, leise).
+**Aus dem Bestand zugeordnet:** Bleistift spitzen `stift` · Gabel `klack` · Teller `ablegen` · Pfeffermühle schieben `schlurfen` · Stuhl `holz`, rutscht `wuerfel_rutscht`, knarrt `diele` · Fotoapparat `lichtschalter` · Radio leise `platte_ende` · Herr Voss `schnueffeln` · Stadt `r_menge` · Pfeffermühle `kurbel` · Schaukel `rad_quietscht`.
 
 ## Aufnahme (vorbereitet, erst nach dem Ja der Leitung)
-`regie.txt`: höchstens ein kurzer Hinweis je Zeile. **Keine Dana.** Zeichen je Stimme, reiner Text: N 5.409 · DU 588 · MAMA 155 · ANTON 135 · PROBST 81 · VOSS 65 · POLIZIST 50 · BENNO 48 · HVOSS 29 · MANN 21 · PAPA 15 = **6.596**. Mit Hinweisen und Pausenmarken 10.336.
+`regie.txt`: ein kurzer Hinweis nur dort, wo er nötig ist. **Keine Dana.** Text ohne Pausenmarken bauen: `python3 engine/regie_prompts.py ep19-reden prompts --ohne-pause`. **Zusammen 7.258 Zeichen:** N 5.623 · DU 790 · MAMA 198 · ANTON 174 · PROBST 119 · BENNO 102 · VOSS 84 · POLIZIST 60 · HVOSS 49 · MANN 30 · PAPA 29.
 Benno: ruhige Kinderstimme, stockt auf dem ersten Laut, nie gespielt komisch.
 
 ## Vorschaubild

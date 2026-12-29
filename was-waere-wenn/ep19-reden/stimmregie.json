@@ -3,37 +3,37 @@
 "id": "zaehne.1",
 "sp": "N",
 "text": "Was wäre, wenn man dich nur sieht, solange du redest?",
-"tag": "[intrigued, mischievous, inviting]"
+"tag": "[intrigued]"
 },
 {
 "id": "zaehne.2",
 "sp": "N",
 "text": "Montag, sieben Uhr zehn. Du putzt dir die Zähne.",
-"tag": "[brisk, matter of fact]"
+"tag": ""
 },
 {
 "id": "zaehne.3",
 "sp": "DU",
 "text": "Ich putze oben. Immer noch oben. Jetzt unten.",
-"tag": "[mumbling with a toothbrush in the mouth, cheerful]"
+"tag": "[mumbling, mouth full]"
 },
 {
 "id": "zaehne.4",
 "sp": "N",
 "text": "Dann musst du ausspülen.",
-"tag": "[dry, ominous]"
+"tag": ""
 },
 {
 "id": "zaehne.5",
 "sp": "DU",
 "text": "Wieder da!",
-"tag": "[beaming, out of breath]"
+"tag": ""
 },
 {
 "id": "zaehne.6",
 "sp": "N",
 "text": "So ist das bei euch. Wer redet, ist zu sehen. Wer still ist, ist weg. Samt Zahnbürste.",
-"tag": "[calm, explaining house rules]"
+"tag": ""
 },
 {
 "id": "zaehne.7",
@@ -45,37 +45,37 @@
 "id": "zaehne.8",
 "sp": "MAMA",
 "text": "Kind! Red mit vollem Mund! Ich find dich sonst nicht!",
-"tag": "[alarmed, bossy, loving]"
+"tag": "[alarmed]"
 },
 {
 "id": "zaehne.9",
 "sp": "N",
 "text": "Am Freitag verschwinden in eurer Turnhalle dreihundert Leute. Einer nach dem anderen.",
-"tag": "[lower voice, quietly ominous]"
+"tag": ""
 },
 {
 "id": "zaehne.10",
 "sp": "N",
 "text": "Zuletzt auch du. Dann ist die Halle leer. Fast leer.",
-"tag": "[slow, last two words almost a whisper]"
+"tag": "[slowly]"
 },
 {
 "id": "pantomime.1",
 "sp": "N",
 "text": "In eurer Stadt reden also alle, den ganzen Tag.",
-"tag": "[brisk, amused]"
+"tag": ""
 },
 {
 "id": "pantomime.2",
 "sp": "POLIZIST",
 "text": "Links fährt, rechts wartet. Links fährt, rechts...",
-"tag": "[barking traffic orders, no pause, then runs out of air]"
+"tag": "[barking]"
 },
 {
 "id": "pantomime.3",
 "sp": "N",
 "text": "Dann muss er mal Luft holen.",
-"tag": "[dry]"
+"tag": ""
 },
 {
 "id": "pantomime.4",
@@ -93,19 +93,19 @@
 "id": "pantomime.6",
 "sp": "N",
 "text": "Und in der Fußgängerzone steht seit elf Jahren ein Pantomime. Das weiß bloß keiner.",
-"tag": "[deadpan, a little sorry for him]"
+"tag": ""
 },
 {
 "id": "pantomime.7",
 "sp": "N",
 "text": "Nur Zuhören geht schlecht. Wer zuhört, ist weg. Also lässt man es.",
-"tag": "[thoughtful, light]"
+"tag": ""
 },
 {
 "id": "pantomime.8",
 "sp": "N",
 "text": "Der Rekord im Stillsein liegt bei neunzehn Minuten. Schlafen zählt nicht. Ein Angler. Da suchte ihn schon die Polizei.",
-"tag": "[record announcement, dry]"
+"tag": ""
 },
 {
 "id": "stuhl.1",
@@ -117,73 +117,73 @@
 "id": "stuhl.2",
 "sp": "ANTON",
 "text": "Ist hier noch frei?",
-"tag": "[polite, hopeful]"
+"tag": ""
 },
 {
 "id": "stuhl.3",
 "sp": "MANN",
 "text": "Nein. Sieht man doch.",
-"tag": "[grumpy, muffled behind a newspaper]"
+"tag": "[grumpy]"
 },
 {
 "id": "stuhl.4",
 "sp": "N",
 "text": "Das ist Anton, dein bester Freund. Er redet viel. Du redest mehr. Hunderttausend Wörter am Tag. Sicher ist sicher.",
-"tag": "[fond, amused]"
+"tag": ""
 },
 {
 "id": "stuhl.5",
 "sp": "DU",
 "text": "Pinguine haben Knie, und Käse heißt auf Spanisch Queso, und nachts lass ich das Radio an, sonst ist gar keiner da, und Anton, du hast Zahnpasta am Ohr!",
-"tag": "[breathless chatter without a single comma, happy]"
+"tag": "[fast, breathless]"
 },
 {
 "id": "stuhl.6",
 "sp": "ANTON",
 "text": "Hm.",
-"tag": "[giving up, very short]"
+"tag": "[giving up]"
 },
 {
 "id": "stuhl.7",
 "sp": "N",
 "text": "Der Stuhl auf deiner anderen Seite ist leer. Da saß vor drei Jahren mal Benno. Genau einen Tag. Dann ist er zu seiner Tante gezogen. Sagen alle.",
-"tag": "[casual, a small doubt at the end]"
+"tag": ""
 },
 {
 "id": "stuhl.8",
 "sp": "N",
 "text": "Jetzt wohnt da ein Geist.",
-"tag": "[matter of fact]"
+"tag": ""
 },
 {
 "id": "stuhl.9",
 "sp": "N",
 "text": "Jeden Morgen ist dein Bleistift gespitzt. Der Stuhl ist warm. Und wenn Anton seine Tasche draufstellt, fällt sie runter.",
-"tag": "[lower voice, curious]"
+"tag": ""
 },
 {
 "id": "stuhl.10",
 "sp": "DU",
 "text": "Guten Morgen, Geist!",
-"tag": "[loud, cheerful, a bit silly]"
+"tag": "[cheerful]"
 },
 {
 "id": "stuhl.11",
 "sp": "N",
 "text": "Andere haben ein Meerschweinchen.",
-"tag": "[dry]"
+"tag": ""
 },
 {
 "id": "stuhl.12",
 "sp": "N",
 "text": "Dann ruft Frau Probst die Namen auf. Wer da ist, sagt: Hier. Wer nichts sagt, fehlt.",
-"tag": "[even, last word heavy]"
+"tag": ""
 },
 {
 "id": "pfeffer.1",
 "sp": "N",
 "text": "Bennos Eltern wohnen neben euch. Vossens. Die sind ein bisschen komisch.",
-"tag": "[gossiping, light]"
+"tag": ""
 },
 {
 "id": "pfeffer.2",
@@ -195,7 +195,7 @@
 "id": "pfeffer.3",
 "sp": "VOSS",
 "text": "Möchtest du noch Soße?",
-"tag": "[gentle, warm, everyday]"
+"tag": "[gentle]"
 },
 {
 "id": "pfeffer.4",
@@ -207,91 +207,91 @@
 "id": "pfeffer.5",
 "sp": "N",
 "text": "Und Herr Voss streut auf alles Pfeffer. Auf Braten, auf Salat, auf Pudding.",
-"tag": "[amused, counting]"
+"tag": ""
 },
 {
 "id": "pfeffer.6",
 "sp": "HVOSS",
 "text": "Gesundheit.",
-"tag": "[very soft, tender]"
+"tag": "[very soft]"
 },
 {
 "id": "pfeffer.7",
 "sp": "N",
 "text": "Jeden Herbst kauft Frau Voss eine Kinderjacke. Immer eine Nummer größer. Die hängt in der Schule an Bennos altem Haken.",
-"tag": "[quiet, puzzled]"
+"tag": ""
 },
 {
 "id": "pfeffer.8",
 "sp": "MAMA",
 "text": "Frau Voss! Ihr Benno ist doch bei der Tante!",
-"tag": "[calling across the garden, kindly]"
+"tag": "[calling]"
 },
 {
 "id": "pfeffer.9",
 "sp": "VOSS",
 "text": "Nein, nein. Der sitzt hier.",
-"tag": "[calm, quite certain]"
+"tag": ""
 },
 {
 "id": "pfeffer.10",
 "sp": "MAMA",
 "text": "Drei Jahre ohne ein Wort? Das hält doch keiner aus!",
-"tag": "[baffled, talking fast]"
+"tag": "[baffled]"
 },
 {
 "id": "pfeffer.11",
 "sp": "N",
 "text": "Dann macht ihr die Gardine zu.",
-"tag": "[quiet, plain]"
+"tag": ""
 },
 {
 "id": "ansage.1",
 "sp": "N",
 "text": "Am Freitag feiert die Schule. Einer soll auf die Bühne und alles ansagen, zwei Stunden lang.",
-"tag": "[brisk]"
+"tag": ""
 },
 {
 "id": "ansage.2",
 "sp": "PROBST",
 "text": "Wer redet denn gern?",
-"tag": "[friendly, unsuspecting]"
+"tag": ""
 },
 {
 "id": "ansage.3",
 "sp": "N",
 "text": "Du redest da schon seit zwanzig Minuten.",
-"tag": "[dry]"
+"tag": ""
 },
 {
 "id": "ansage.4",
 "sp": "N",
 "text": "Zwei Stunden. Da vergisst dich keiner.",
-"tag": "[suddenly honest, small]"
+"tag": "[quiet]"
 },
 {
 "id": "ansage.5",
 "sp": "N",
 "text": "Also übst du. Beim Essen, auf dem Klo, nachts im Bett.",
-"tag": "[brisk, amused]"
+"tag": ""
 },
 {
 "id": "ansage.6",
 "sp": "DU",
 "text": "Meine sehr geehrten Damen und Herren!",
-"tag": "[grand announcer, far too loud]"
+"tag": "[grand announcer]"
 },
 {
 "id": "ansage.7",
 "sp": "PAPA",
 "text": "Wir sehen dich!",
-"tag": "[half asleep, irritated]"
+"tag": "[half asleep]"
 },
 {
 "id": "ansage.8",
 "sp": "N",
 "text": "Am Dienstag redest du siebzehn Stunden.",
-"tag": "[impressed, slightly worried]"
+"tag": ""
 },
 {
 "id": "ansage.9",
@@ -303,25 +303,25 @@
 "id": "ansage.10",
 "sp": "DU",
 "text": "Meine sehr geehrten Da...",
-"tag": "[hoarse grand announcer, voice breaks off]"
+"tag": "[hoarse announcer]"
 },
 {
 "id": "ansage.11",
 "sp": "N",
 "text": "Im Spiegel ist das Badezimmer. Sonst nichts.",
-"tag": "[quiet, still]"
+"tag": "[quiet]"
 },
 {
 "id": "kuchen.1",
 "sp": "N",
 "text": "Deine Stimme ist weg. Also bist du auch weg.",
-"tag": "[plain, then curious]"
+"tag": ""
 },
 {
 "id": "kuchen.2",
 "sp": "N",
 "text": "Und das ist herrlich.",
-"tag": "[delighted, conspiratorial]"
+"tag": "[delighted]"
 },
 {
 "id": "kuchen.3",
@@ -333,7 +333,7 @@
 "id": "kuchen.4",
 "sp": "N",
 "text": "Du streckst dem Direktor die Zunge raus. Aus zehn Zentimetern.",
-"tag": "[gleeful, whispering the end]"
+"tag": ""
 },
 {
 "id": "kuchen.5",
@@ -345,25 +345,25 @@
 "id": "kuchen.6",
 "sp": "PROBST",
 "text": "Besetzt.",
-"tag": "[flat, unmoved, one word]"
+"tag": "[flat]"
 },
 {
 "id": "kuchen.7",
 "sp": "N",
 "text": "Das Zimmer ist voll. Elf Lehrer. Endlich redet mal keiner.",
-"tag": "[amused, deeply satisfied]"
+"tag": ""
 },
 {
 "id": "teller.1",
 "sp": "N",
 "text": "Im Bus setzt sich ein Mann auf dich. Mit Rucksack. Acht Haltestellen.",
-"tag": "[dry, suffering]"
+"tag": ""
 },
 {
 "id": "teller.2",
 "sp": "N",
 "text": "Zu Hause denken sie, du übst bei Anton. Mama deckt zwei Teller.",
-"tag": "[plain, a little lonely]"
+"tag": ""
 },
 {
 "id": "teller.3",
@@ -375,19 +375,19 @@
 "id": "teller.4",
 "sp": "MAMA",
 "text": "Herein!",
-"tag": "[bright, calling to the door]"
+"tag": "[calling]"
 },
 {
 "id": "teller.5",
 "sp": "N",
 "text": "Du könntest sie einfach anfassen. Aber du willst wissen, ob sie es merkt.",
-"tag": "[quiet, careful]"
+"tag": ""
 },
 {
 "id": "teller.6",
 "sp": "N",
 "text": "Nebenan decken sie drei.",
-"tag": "[very quiet]"
+"tag": ""
 },
 {
 "id": "teller.7",
@@ -399,7 +399,7 @@
 "id": "teller.8",
 "sp": "PROBST",
 "text": "Fehlt.",
-"tag": "[routine, short]"
+"tag": "[flat]"
 },
 {
 "id": "teller.9",
@@ -411,37 +411,37 @@
 "id": "teller.10",
 "sp": "ANTON",
 "text": "Keine Ahnung. Ist doch mal schön ruhig.",
-"tag": "[relaxed, friendly, not mean]"
+"tag": "[friendly]"
 },
 {
 "id": "teller.11",
 "sp": "ANTON",
 "text": "Redet den ganzen Tag. Und nie ist was drin.",
-"tag": "[casual, chuckling, not mean]"
+"tag": ""
 },
 {
 "id": "hand.1",
 "sp": "N",
 "text": "Du setzt dich auf die Bank am Zaun. Der Hof ist voll. Alle reden. Alle sind da.",
-"tag": "[quiet, observing]"
+"tag": "[quiet]"
 },
 {
 "id": "hand.2",
 "sp": "N",
 "text": "Hunderttausend Wörter am Tag. Und keinem fehlt eins.",
-"tag": "[slow, bitter]"
+"tag": ""
 },
 {
 "id": "hand.3",
 "sp": "N",
 "text": "Du weinst. Das hört man auch nicht.",
-"tag": "[very soft]"
+"tag": ""
 },
 {
 "id": "hand.4",
 "sp": "N",
 "text": "Dann nimmt jemand deine Hand.",
-"tag": "[almost a whisper, surprised]"
+"tag": "[whispers]"
 },
 {
 "id": "hand.5",
@@ -453,19 +453,19 @@
 "id": "hand.6",
 "sp": "N",
 "text": "Die Hand ist warm. Und voller Kreide. Sie bleibt, bis es klingelt.",
-"tag": "[warm, quiet]"
+"tag": ""
 },
 {
 "id": "kreide.1",
 "sp": "N",
 "text": "Nachmittags ist der Hof leer. Auf dem Boden malt sich ein Strich, ganz von allein.",
-"tag": "[quiet, wondering]"
+"tag": "[quiet]"
 },
 {
 "id": "kreide.2",
 "sp": "N",
 "text": "Da steht: Benno.",
-"tag": "[slow, one word at a time]"
+"tag": ""
 },
 {
 "id": "kreide.3",
@@ -483,31 +483,31 @@
 "id": "kreide.5",
 "sp": "N",
 "text": "Er schreibt: Erster Schultag, jeder soll seinen Namen sagen. Ich stottere. Und wer stottert, der flackert. Da, weg, da, weg. Alle haben gelacht.",
-"tag": "[plain, careful, no pity]"
+"tag": ""
 },
 {
 "id": "kreide.6",
 "sp": "N",
 "text": "Du schreibst: Ich auch?",
-"tag": "[small, afraid of the answer]"
+"tag": ""
 },
 {
 "id": "kreide.7",
 "sp": "N",
 "text": "Nein. Du hast meinen Namen für mich gesagt. Damit es schneller geht.",
-"tag": "[plain, no reproach]"
+"tag": ""
 },
 {
 "id": "kreide.8",
 "sp": "N",
 "text": "Du fandest das damals nett.",
-"tag": "[ashamed, quiet]"
+"tag": "[ashamed]"
 },
 {
 "id": "kreide.9",
 "sp": "N",
 "text": "Er schreibt: Ich brauch eben länger. So lange ist nie einer still. Irgendwann lässt man es.",
-"tag": "[calm, patient]"
+"tag": ""
 },
 {
 "id": "kreide.10",
@@ -531,7 +531,7 @@
 "id": "kreide.13",
 "sp": "N",
 "text": "Dann tu ich so.",
-"tag": "[plain, a tiny smile]"
+"tag": ""
 },
 {
 "id": "kreide.14",
@@ -543,7 +543,7 @@
 "id": "kreide.15",
 "sp": "N",
 "text": "Hast du nachts immer noch das Radio an?",
-"tag": "[very soft, moved]"
+"tag": ""
 },
 {
 "id": "kalt.1",
@@ -555,55 +555,55 @@
 "id": "kalt.2",
 "sp": "DU",
 "text": "Meine sehr geehrten Damen... Ich bin wieder da!",
-"tag": "[hoarse grand announcer, then overjoyed]"
+"tag": "[hoarse announcer]"
 },
 {
 "id": "kalt.3",
 "sp": "N",
 "text": "Du redest im Bad, im Bus und in der Klasse einfach weiter.",
-"tag": "[brisk]"
+"tag": ""
 },
 {
 "id": "kalt.4",
 "sp": "DU",
 "text": "Das ist gar kein Geist! Das ist Benno! Der ist nie weggezogen! Der stottert bloß!",
-"tag": "[bursting with it, fast, loud, happy]"
+"tag": "[excited, fast]"
 },
 {
 "id": "kalt.5",
 "sp": "PROBST",
 "text": "Benno? Sag doch mal was!",
-"tag": "[excited, warm, too loud]"
+"tag": "[excited]"
 },
 {
 "id": "kalt.6",
 "sp": "ANTON",
 "text": "Ja, sag was!",
-"tag": "[excited, egging on]"
+"tag": ""
 },
 {
 "id": "kalt.7",
 "sp": "N",
 "text": "Die ganze Klasse redet auf den leeren Stuhl ein. Alle gleichzeitig.",
-"tag": "[brisk, getting uneasy]"
+"tag": ""
 },
 {
 "id": "kalt.8",
 "sp": "N",
 "text": "Der Stuhl rutscht zurück. Schritte. Die Tür geht auf. Und wieder zu. Am Haken fehlt die Jacke.",
-"tag": "[slow, each sound on its own]"
+"tag": ""
 },
 {
 "id": "kalt.9",
 "sp": "N",
 "text": "Du hast schon wieder für ihn geredet.",
-"tag": "[quiet, plain]"
+"tag": "[quiet]"
 },
 {
 "id": "kalt.10",
 "sp": "N",
 "text": "Du legst die Hand auf den Stuhl. Er wird kalt.",
-"tag": "[very quiet]"
+"tag": ""
 },
 {
 "id": "kalt.11",
@@ -615,13 +615,13 @@
 "id": "kalt.12",
 "sp": "DU",
 "text": "Ist Benno da?",
-"tag": "[shy, small, one short question]"
+"tag": "[shy]"
 },
 {
 "id": "kalt.13",
 "sp": "N",
 "text": "Das hat Frau Voss seit drei Jahren keiner mehr gefragt.",
-"tag": "[gentle, moved]"
+"tag": ""
 },
 {
 "id": "kalt.14",
@@ -633,25 +633,25 @@
 "id": "kalt.15",
 "sp": "DU",
 "text": "Heute um sechs. Ich sag nichts über dich. Ich halt den Mund.",
-"tag": "[quiet, honest, promising]"
+"tag": "[quiet, honest]"
 },
 {
 "id": "kalt.16",
 "sp": "HVOSS",
 "text": "Das war kein Nein.",
-"tag": "[soft, a little hopeful]"
+"tag": "[soft]"
 },
 {
 "id": "halle.1",
 "sp": "N",
 "text": "Sechs Uhr. Dreihundert Leute. Und alle reden, damit man sie sieht.",
-"tag": "[brisk, full of noise]"
+"tag": ""
 },
 {
 "id": "halle.2",
 "sp": "DU",
 "text": "Meine sehr geehrten Damen und Herren!",
-"tag": "[grand announcer, nervous]"
+"tag": "[grand announcer]"
 },
 {
 "id": "halle.3",
@@ -663,121 +663,121 @@
 "id": "halle.4",
 "sp": "DU",
 "text": "Könnt ihr mal alle still sein?",
-"tag": "[shy, careful into the microphone]"
+"tag": ""
 },
 {
 "id": "halle.5",
 "sp": "PROBST",
 "text": "Dann sind wir doch weg!",
-"tag": "[whispering loudly, horrified]"
+"tag": "[alarmed]"
 },
 {
 "id": "halle.6",
 "sp": "DU",
 "text": "Nur kurz.",
-"tag": "[small, asking]"
+"tag": "[shy]"
 },
 {
 "id": "halle.7",
 "sp": "N",
 "text": "Ausgerechnet Anton hört zu. Er macht den Mund zu.",
-"tag": "[dry, tender]"
+"tag": ""
 },
 {
 "id": "halle.8",
 "sp": "N",
 "text": "Mama sucht Anton und vergisst zu reden. Papa sucht Mama. Dann die dritte Reihe, die zehnte, die letzte.",
-"tag": "[light, then slower and slower]"
+"tag": ""
 },
 {
 "id": "halle.9",
 "sp": "DU",
 "text": "Danke. Sie auch. Danke.",
-"tag": "[thanking politely, voice getting smaller]"
+"tag": "[getting smaller]"
 },
 {
 "id": "halle.10",
 "sp": "N",
 "text": "Jetzt redest nur noch du.",
-"tag": "[quiet]"
+"tag": ""
 },
 {
 "id": "halle.11",
 "sp": "N",
 "text": "Du hast noch nie freiwillig aufgehört.",
-"tag": "[honest, soft]"
+"tag": "[softly]"
 },
 {
 "id": "halle.12",
 "sp": "N",
 "text": "Du hörst auf.",
-"tag": "[almost a whisper]"
+"tag": ""
 },
 {
 "id": "halle.13",
 "sp": "N",
 "text": "Eine leere Turnhalle. Dreihundert Leute atmen.",
-"tag": "[whispering, awed]"
+"tag": "[whispers]"
 },
 {
 "id": "halle.14",
 "sp": "N",
 "text": "Ganz vorne flackert etwas.",
-"tag": "[holding breath]"
+"tag": ""
 },
 {
 "id": "halle.15",
 "sp": "BENNO",
 "text": "B...",
-"tag": "[quiet boy, stuck on the first sound, calm, not comic]"
+"tag": "[calm]"
 },
 {
 "id": "halle.16",
 "sp": "BENNO",
 "text": "B... B...",
-"tag": "[tries again, patient, calm, not comic]"
+"tag": "[calm]"
 },
 {
 "id": "halle.17",
 "sp": "N",
 "text": "Du weißt, wie es weitergeht. Du sagst es nicht.",
-"tag": "[very quiet, firm]"
+"tag": ""
 },
 {
 "id": "halle.18",
 "sp": "BENNO",
 "text": "Be... Benno.",
-"tag": "[gets through, quiet, clear]"
+"tag": "[calm]"
 },
 {
 "id": "halle.19",
 "sp": "BENNO",
 "text": "H... hier.",
-"tag": "[quiet, proud, at ease]"
+"tag": "[calm, proud]"
 },
 {
 "id": "halle.20",
 "sp": "N",
 "text": "Dann klatscht eine leere Turnhalle.",
-"tag": "[moved, warm]"
+"tag": ""
 },
 {
 "id": "halle.21",
 "sp": "VOSS",
 "text": "Die Jacke passt.",
-"tag": "[soft, tears and a smile]"
+"tag": "[moved]"
 },
 {
 "id": "halle.22",
 "sp": "N",
 "text": "Herr Voss will auch was sagen. Es kommt nichts raus. Er flackert nur.",
-"tag": "[tender]"
+"tag": ""
 },
 {
 "id": "schaukel.1",
 "sp": "N",
 "text": "Montag. Frau Probst ruft die Namen auf. Nach jedem wartet sie jetzt ein bisschen.",
-"tag": "[calm, light]"
+"tag": "[light]"
 },
 {
 "id": "schaukel.2",
@@ -795,30 +795,30 @@
 "id": "schaukel.4",
 "sp": "N",
 "text": "Vossens essen Pudding ohne Pfeffer. Und Mama deckt drei Teller, auch wenn es still ist.",
-"tag": "[warm]"
+"tag": ""
 },
 {
 "id": "schaukel.5",
 "sp": "N",
 "text": "Nachts machst du das Radio aus.",
-"tag": "[quiet, content]"
+"tag": ""
 },
 {
 "id": "schaukel.6",
 "sp": "N",
 "text": "Auf dem Spielplatz schwingen zwei leere Schaukeln. Genau im gleichen Takt.",
-"tag": "[quiet, happy]"
+"tag": ""
 },
 {
 "id": "schaukel.7",
 "sp": "ANTON",
 "text": "Ist hier noch frei?",
-"tag": "[friendly, careful, really asking]"
+"tag": "[friendly]"
 },
 {
 "id": "schaukel.8",
 "sp": "BENNO",
 "text": "B... besetzt.",
-"tag": "[dry, at ease, a smile in the voice]"
+"tag": "[dry, at ease]"
 }
 ]

@@ -32,7 +32,7 @@ if ANSICHT == 'v':
     _F('sosse', *zug((-.55, -1.75, 1.5), (.62, .5, 1.02), (-.3, -1.45, 1.44), (.62, .5, 1.02), 28, 2), puppen=[_hv, P(VO, 1.2, .75)])                    # Frau Voss steht rechts und giesst auf den dritten Teller
     _F('teller', *zug((.3, -.72, 1.4), (.62, .3, .74), (.42, -.5, 1.28), (.62, .3, .74), 33, 2))                                                   # nah auf Braten, Salat, Pudding
     _F('ruecken', *zug((.62, -2.75, 1.5), (.64, .4, 1.16), (.63, -2.3, 1.46), (.64, .4, 1.18), 31, 2), puppen=[P(VO, 1.1, -.62), P(HV, .2, -.62)])        # beide Ruecken verdecken den Stuhl
-    _F('rufen', *zug((1.35, -1.05, 1.55), (.12, 2.5, 1.5), (1.15, -.75, 1.53), (.1, 2.5, 1.52), 33, 2), puppen=[P(MAMA, .1, 7.45, .4)])                 # durch beide Fenster: Mama ruft herueber
+    _F('rufen', *zug((1.35, -1.05, 1.55), (.4, 2.5, 1.6), (1.15, -.75, 1.53), (.36, 2.5, 1.62), 47, 2), puppen=[P(MAMA, .1, 7.45, .4)])                 # durch beide Fenster: Mama ruft herueber
     _F('fvoss', *zug((.05, -.95, 1.35), (1.15, .32, 1.08), (.2, -.75, 1.3), (1.12, .35, 1.06), 31, 2), puppen=[_fv])                                   # Frau Voss nah, Hand neben dem dritten Teller
 if ANSICHT == 'd':
     _F('mama', *zug((.72, -.55, 1.5), (-.32, 1.75, 1.45), (.55, -.25, 1.48), (-.32, 1.75, 1.47), 31, 2), puppen=[P(MAMA, -.35, 1.6)])                    # Mama vor unserem Fenster, dahinter Vossens

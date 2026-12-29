@@ -8,6 +8,7 @@ F9(_S, 'nah', (-.2, -6.9, 1.4), (1.4, -4.2, 1.15), 31, .2, 0, _brunnen + [P(BECK
 F9(_S, 'boden', (-.4, -7.4, 2.1), (2.0, -3.9, .2), 30, puppen=_brunnen[:1])
 F9(_S, 'turm', (1.8, -4.8, 1.3), (.3, 8, 6.2), 30)
 F9(_S, 'volk', (1.9, -2.6, 1.8), (.9, -9.0, 1.2), 25, .3, 0, _volk)
+F9(_S, 'e19c_hutnah', (1.3, -6.75, 1.02), (1.53, -5.6, .36), 34, .12, 0)      # Folge 19, Kapitel 12: gross von schraeg oben in den Hut, die Muenze faellt hinein
 F9(_S, 'e19c_hut', (1.05, -8.0, .62), (1.5, -5.6, .62), 30, .3, 0, [P(DU, 1.6, -5.3)])      # Folge 19, Kapitel 12: der Hut des Pantomimen, tief
 # ---- Folge 19, Teil A (Kapitel 02): Fussgaengerzone. Pantomime (1.6, -5.3), sein Hut (1.5, -5.6). Paar auf dem Brunnenrand (-1.15, -2.2) und (-1.15, -3.0), Blick -x ----
 if any(q.startswith('e19a_') for q in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):

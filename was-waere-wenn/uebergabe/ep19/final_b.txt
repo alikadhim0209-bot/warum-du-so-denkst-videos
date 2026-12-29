@@ -5,7 +5,7 @@ python3 sets/e19_lehrerzimmer.py --fahrt a_rein --view a --final   # kuchen#6
 python3 sets/e19_lehrerzimmer.py --fahrt a_kuchen --view a --final   # kuchen#7
 python3 sets/e19_lehrerzimmer.py --fahrt a_sofa --view a --final   # kuchen#8
 python3 sets/e19_lehrerzimmer.py --fahrt a_zurueck --view a --final   # kuchen#9
-python3 sets/e14_bus.py --fahrt f_e19platz --view f --final   # teller#1 kalt#2
+python3 sets/e14_bus.py --fahrt f_e19platz --view f --final   # teller#1
 python3 sets/e14_bus.py --fahrt f_e19platt --view f --final   # teller#2
 python3 sets/e19_voss.py --fahrt d_e19b_tisch --view d --final   # teller#3
 python3 sets/e19_voss.py --fahrt d_e19b_tuer --view d --final   # teller#4
