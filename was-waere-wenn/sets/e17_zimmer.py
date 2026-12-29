@@ -165,7 +165,7 @@ def nachttisch(v):
     for s in (-1, 1):
         for q in (-1, 1):
             cyl(x + s * .21, y + q * .18, 0, .02, .07, w)
-    s = lampenschirm(-2.82, 2.17, .575, .115, .15, an=2.6 if v == 'n' else .12, c='#ffd592', fuss=.3); licht_durch([s])
+    s = lampenschirm(-2.82, 2.17, .575, .115, .15, an=1.5 if v == 'n' else .12, c='#ffd592', fuss=.3); licht_durch([s])
     bau(wecker, WECK[0], WECK[1], WECK[2], 0)
     cyl(-2.72, 2.0, .575, .028, .09, mat('#cfe6ec', .08, alpha=.4), bevel=.004)
     box(-2.5, 2.24, .575, .13, .19, .025, mat('#3f6fa8', .8), .004, 14); box(-2.5, 2.24, .6, .12, .18, .02, mat('#d9624a', .8), .004, 4)
@@ -275,7 +275,7 @@ def bauen(v):
         zm = ah.sonne(80, 40, 1.1, '#a9c0ff', 1.0); dach(-W / 2 - .3, W / 2 + .3, -8, B + .2, H + .12)
         p = Vector((-.2, 1.0, .215)).normalized() * 100; licht_egal([ball(p.x, p.y, p.z, 3.1, mat('#fff6d8', 1, emit=.95, noise=.16, noise_scale=.35), sub=4)])
         S_ = [ball(q.x, q.y, q.z, r.uniform(.09, .24), mat('#ffffff', 1, emit=1.5), sub=1) for q in [Vector((r.uniform(-1, 1), 1, r.uniform(.1, .75))).normalized() * 110 for _ in range(90)]]; licht_egal(S_)
-        point(-2.82, 2.13, .97, 34, '#ffb866', .07); point(-2.66, 1.55, 1.42, 30, '#ffb866', .16); flaechenlicht(-1.6, -.3, 2.6, 2.2, 1.4, 8, '#ffcf96', (-1.4, 1.4, .6)); flaechenlicht(FE[0], B + .3, 1.6, 2.0, 1.5, 15, '#8fabff', (.2, -.8, 0)); flaechenlicht(.6, -2.6, 2.2, 2.6, 1.4, 6, '#93a8ea', (-.4, 1.2, .7))
+        point(-2.82, 2.13, .97, 34, '#ffb866', .07); point(-2.5, 1.2, 1.3, 17, '#ffb866', .3); flaechenlicht(-1.6, -.3, 2.6, 2.2, 1.4, 8, '#ffcf96', (-1.4, 1.4, .6)); flaechenlicht(FE[0], B + .3, 1.6, 2.0, 1.5, 15, '#8fabff', (.2, -.8, 0)); flaechenlicht(.6, -2.6, 2.2, 2.6, 1.4, 6, '#93a8ea', (-.4, 1.2, .7))
         x = .25
     welt_ohne_mis()
     ANK.update({'du': (.35, -.2, .016), 'wuehlt': (1.72, .5, 0), 'hund': (-.1, .1, .016), 'mama_sitz': (-1.72, 1.42, .6), 'du_sitz': (-.98, 1.42, .6), 'am_fenster': (.3, 1.75, 0), 'tuer': (TX, B, 0), 'wecker': WECK[:3], 'lampe': (-2.82, 2.17, .95), 'schublade': (2.3, .575, .62), 'baum': (2.7, 10.5, 1.0), 'fenstermitte': (FE[0], B, FE[2] + FE[3] / 2)})

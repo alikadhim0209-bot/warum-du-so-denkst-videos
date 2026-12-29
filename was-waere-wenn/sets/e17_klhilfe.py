@@ -222,9 +222,14 @@ def himmel_geteilt(nass, trocken, k_=.8, rand=.05):
             q.color = rgb(c)
         L(sp.outputs['Z'], r.inputs[0]); F_.append(r.outputs[0])
     ns = N('TexNoise'); ns.inputs['Scale'].default_value = 3.4; ns.inputs['Detail'].default_value = 6; mp = N('Mapping'); mp.inputs['Scale'].default_value = (1, 1, 2.6); L(tc.outputs['Generated'], mp.inputs[0]); L(mp.outputs[0], ns.inputs['Vector'])
-    wr = N('ValToRGB'); wr.color_ramp.elements[0].position = .36; wr.color_ramp.elements[1].position = .66; wr.color_ramp.elements[0].color = (.62, .64, .7, 1); wr.color_ramp.elements[1].color = (1.12, 1.12, 1.12, 1); L(ns.outputs[0], wr.inputs[0])
+    mr_name = 'grenze'; wr = N('ValToRGB'); wr.color_ramp.elements[0].position = .36; wr.color_ramp.elements[1].position = .66; wr.color_ramp.elements[0].color = (.62, .64, .7, 1); wr.color_ramp.elements[1].color = (1.12, 1.12, 1.12, 1); L(ns.outputs[0], wr.inputs[0])
     m0 = N('Mix'); m0.data_type = 'RGBA'; m0.blend_type = 'MULTIPLY'; m0.inputs[0].default_value = 1.; L(F_[0], m0.inputs[6]); L(wr.outputs[0], m0.inputs[7])
     ad, mr = N('Math'), N('MapRange'); ad.operation = 'MULTIPLY_ADD'; L(ns.outputs[0], ad.inputs[0]); ad.inputs[1].default_value = rand * 1.6; ad.inputs[2].default_value = -rand * .8; a2 = N('Math'); L(ad.outputs[0], a2.inputs[0]); L(sp.outputs['X'], a2.inputs[1])
-    L(a2.outputs[0], mr.inputs['Value']); mr.inputs['From Min'].default_value = -rand * .35; mr.inputs['From Max'].default_value = rand * .35
+    mr.name = mr_name; L(a2.outputs[0], mr.inputs['Value']); mr.inputs['From Min'].default_value = -rand * .35; mr.inputs['From Max'].default_value = rand * .35
     m1 = N('Mix'); m1.data_type = 'RGBA'; L(mr.outputs['Result'], m1.inputs[0]); L(m0.outputs[2], m1.inputs[6]); L(F_[1], m1.inputs[7]); L(m1.outputs[2], bg.inputs['Color'])
     mx.data_type = 'FLOAT'; mx.inputs[2].default_value = k_; mx.inputs[3].default_value = 1.; L(lp.outputs['Is Camera Ray'], mx.inputs[0]); L(mx.outputs[0], bg.inputs['Strength']); L(bg.outputs[0], out.inputs[0])
+
+
+def himmelsgrenze(x, rand=.025):
+    """Wolkenkante am Himmel verschieben: Richtung x (0 = genau an der Kante, .9 = fast alles grau)."""
+    n = bpy.context.scene.world.node_tree.nodes['grenze']; n.inputs['From Min'].default_value, n.inputs['From Max'].default_value = x - rand * .35, x + rand * .35

@@ -491,8 +491,8 @@ def blaetter(P, N, g, cols, seed=1):
             roh(Q[i].reshape(-1, 3), np.arange(i.sum() * 4), mat(f, .82), 4, 'laub')
 
 
-LAUB = je(('#5da63c', '#7cc050', '#3f8636', '#95cc58'), ('#a9a84a', '#c6b856', '#7f8c3f', '#c2a04a'), ('#4fae44', '#74c850', '#348c3c', '#92da5e'))
-KERN = je('#3f7a34', '#7c7c3a', '#33783a')
+LAUB = je(('#5da63c', '#7cc050', '#3f8636', '#95cc58'), ('#9aa84a', '#b9ba58', '#758b40', '#bda24c'), ('#4fae44', '#74c850', '#348c3c', '#92da5e'))
+KERN = je('#3f7a34', '#6f7a3a', '#33783a')
 
 
 def kugelpunkte(rng, n):
