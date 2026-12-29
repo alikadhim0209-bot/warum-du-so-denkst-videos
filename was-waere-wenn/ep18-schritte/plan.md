@@ -121,7 +121,7 @@ Neu, nur Liste: zaehler_tick (ein Schritt weniger), zaehler_null (tiefer Schluss
 
 ## Stand Entwurf (alle 12 Kapitel, 233 Einstellungen)
 Bögen: `uebergabe/ep18/bogen/k01` bis `k12`, mit echter Tiefe gerechnet. `check`: 0 Fehler. Dehnprobe: Zeilen im Schnitt 12 % länger und 8 % kürzer, jede Zeile verschieden: 0 Fehler.
-**Nach den echten Stimmen:** `total` in `timeline.json` = Ende der letzten Zeile + 3,0 s, sonst ist Miras letztes Bild zu kurz.
+**Nach den echten Stimmen:** `total` in `timeline.json` = Ende der letzten Zeile + 3,5 s, dort liegt die Umarmung am Schluss.
 **Bögen nie mit `--grob` beurteilen:** dort fehlt die Verdeckung (Fenster, Laster).
 
 Klänge, die es noch nicht gibt:

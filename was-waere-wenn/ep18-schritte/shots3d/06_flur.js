@@ -15,9 +15,9 @@ module.exports = (S, T) => {
   // 3 bis 5 DU im Flur
   const DU = (k, o = {}) => A(k, 'du', [-.2, -.92, .18], { ...H.hockt('du'), blick: -88, emo: 'worried', look: [0, .5], schatten: 0, arms: { L: [.2, .42, 'relax', 0, 'front'], R: [.2, .42, 'relax', 0, 'front'] }, ...o, sp: { zahl: 1000, zahlgross: 1.1, ...(o.sp || {}) } }), fl = (k, v = .3) => H.raum(k, 'r_wohnung', v);
   S(3, F, f(F, 'tot'), k => { fl(k); k.weg([0, .5, 'sanft']); DU(k); });
-  S([3, 'In'], F, f(F, 'nah'), k => { fl(k); k.weg([0, .2, 'sanft']); DU(k); });
+  S([3, 'In'], F, f(F, 'sitz'), k => { fl(k); k.weg([0, .5, 'sanft']); DU(k); });
   S(4, F, f(F, 'halb'), k => { fl(k); k.weg([.0, .25, 'sanft']); DU(k, { look: [0, .6] }); A(k, 'mama', [-1.12, -1.15], { blick: -40, emo: 'curious', look: [.6, .4], legs: 'stand', arms: { L: [.2, .3, 'open', 0, 'front'], R: [.2, .3, 'open', 0, 'front'] }, front: undefined, sp: {} }); k.prop('waesche18', { welt: [-1.0, -1.42, .72], s: 1, schatten: 0 }); });
-  S(5, F, f(F, 'nah'), k => { fl(k, .2); k.weg([.1, .45, 'sanft']); DU(k, { emo: 'worried', look: [.3, .7] }); });
+  S(5, F, f(F, 'sitz'), k => { fl(k, .2); k.weg([.5, 1, 'sanft']); DU(k, { emo: 'worried', look: [.3, .7] }); });
   // 6 Krimi, Tausend, Tuer
   S(6, F, f(F, 'spalt'), k => { fl(k); k.weg([0, .8, 'sanft']); H.raum(k, 'r_krimi', .4); const g = .5 + .5 * Math.sin(k.wt * 13) * Math.sin(k.wt * 5.3), p = k.p3(-1.35, -.02, 1.0); k.draw(c => { c.save(); c.globalCompositeOperation = 'lighter'; const r = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, 520); r.addColorStop(0, `rgba(120,170,255,${.3 + .4 * g})`); r.addColorStop(1, 'rgba(120,170,255,0)'); c.fillStyle = r; c.fillRect(0, 0, 1920, 1080); c.restore(); }); });
   S([6, 'Tausend'], F, f(F, 'nah', { blur: 9 }), k => { fl(k); k.weg([.9, 1, 'lin']); H.zaehler(k, 1000, { s: mix(.95, 1.04, rampe(k, 0, k.d)) }); k.sfx('zaehler_voll', 0, .5); });

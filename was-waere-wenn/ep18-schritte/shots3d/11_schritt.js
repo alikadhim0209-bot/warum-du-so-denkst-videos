@@ -33,7 +33,7 @@ module.exports = (S, T) => {
   S(7, B, f('halb'), k => { nacht(k, .3); k.weg([.55, .8, 'sanft']); H.umarmung(k, { u: 0, ein: [[0, 'surprised'], [1.0, 'worried']], pol: 'happy', mira: 'surprised', du: 'surprised' }); });
   // 8 weit, dann die Kinder
   // 8a ganz nah: die beiden Zaehler der Maenner, beide 0, beide halten fest
-  S(8, B, f('nah'), k => { nacht(k, .3); k.weg([.5, .7, 'lin']); H.zweiZaehler(k, 0, 0, { h1: '#3f6fd0', h2: '#e8b48c' }); });
+  S(8, B, f('nah'), k => { nacht(k, .3); k.weg([.5, .7, 'lin']); H.zweiZaehler(k, 0, 0, { h1: '#3f6fd0', h2: '#2f2c55' }); });
   S([8, 'In'], B, f('unten'), k => { nacht(k, .3); k.weg([0, 1, 'sanft']); H.umarmung(k, { u: 0, mira: [[0, 'surprised'], [1.2, 'happy']], du: [[0, 'surprised'], [1.5, 'happy']] }); });
   S([8, 'seid'], B, f('tief'), k => { k._nah = 6; nacht(k, .3); k.weg([.2, .8, 'sanft']); H.umarmung(k, { u: 0, mira: 'happy', du: 'happy' }); });
   // 9 Uhr, dann Arme: zu hoch, zu tief
