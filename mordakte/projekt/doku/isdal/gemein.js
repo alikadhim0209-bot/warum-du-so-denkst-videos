@@ -59,6 +59,8 @@ let AN=0;const zieh=()=>{if(AN)return;AN=1;const A=K.act;for(const n of['i1','i2
 
  doppel('i5','pr',{Overcoat:'#4a4a4c',Techwear:'#4a4a4c','Suit trousers':'#555',Hair:'#a8a29a'});kragen(A.pr,'#e9e7e0');
  doppel('i5','i5b',{Hair:'#5a4632'});for(const n of['i5','i5b'])muetze(A[n],'#141a26');
+ doppel('i4','i4b',{'Suit jacket':'#5a6a90','Suit trousers':'#4a5060',Hair:'#8a8078'});
+ doppel('hd','um',{});{const u=std('#14171e',1);A.um.scene.traverse(o=>{if(o.isMesh)o.material=Array.isArray(o.material)?o.material.map(()=>u):u})}// nur Umriss
  doppel('hd','hdb',{Overcoat:'#565a62',Hat:'#6a6c70',Beard:'#6a5a4a'});
  doppel('c4','c4n',{'Suit jacket':'#6a7ba8','Suit trousers':'#6a7ba8',Hair:'#b89c78'});doppel('c4','c4m',{'Suit jacket':'#5f70a0','Suit trousers':'#5f70a0',Hair:'#6a5038'});doppel('c4','c4b',{'Suit jacket':'#d8b98a','Suit trousers':'#a89a88',Hair:'#8a7a6a'});doppel('c5','c5b',{Overcoat:'#6f7f94',Hair:'#6a5a4a'});
  doppel('i1','i1b',{Hair:'#f3d9a2'});farbe('i1b',{Overcoat:['#59656f',1]});doppel('i1','i1c',{});doppel('i2','i2b',{'Suit jacket':'#7a8a70','Pencil skirt':'#7a8a70',Hair:'#c9a070'});farbe('i1c',{Overcoat:['#b9b3a4',1]});

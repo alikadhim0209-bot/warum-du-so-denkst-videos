@@ -2,7 +2,6 @@
 import{FIGUREN}from'./gemein.js';
 export const FIG=FIGUREN;
 export const KARTEN={k_borden:[-71.55,41.35,-70.45,42.00]};
-export*from'./o_test.js';
 export*from'./o_haus.js';
 export*from'./o_flur.js';
 export*from'./o_stube.js';

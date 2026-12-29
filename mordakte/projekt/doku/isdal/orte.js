@@ -5,3 +5,7 @@ export const KARTEN={};
 export*from'./o_schau.js';
 export*from'./o_tal.js';
 export*from'./o_hotel.js';
+export*from'./o_tisch.js';
+export*from'./o_stadt.js';
+export*from'./o_bahnhof.js';
+export*from'./o_laden.js';
