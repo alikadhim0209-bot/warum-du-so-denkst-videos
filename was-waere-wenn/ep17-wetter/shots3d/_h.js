@@ -15,7 +15,7 @@
 //                             vor den Figuren aufrufen; Baum und Haus der Kulisse verdecken sie richtig
 // ---- HUND, DINGE ----
 // H.pommes(k, { welt, blick | zu, pose, ... })   pose: 'stand' | 'sitz' | 'liegt' | 'schlaf' oder [[t, pose], ...] (weich, .5 s). Geht von selbst, wenn welt wandert.
-//     wedel: 0..1 staendig, schlag: [t, ...] einzelne Schlaege der Rute, seufzt: [t, ...], gaehnt: [t, ...], lid, look, kopf, nick, ohr, pfote, nass, kf/ku (Kopf vor/hoch in m), braue, zunge. Toene setzt er selbst (ton: 0 = stumm)
+//     wedel: 0..1 staendig, schlag: [t, ...] einzelne Schlaege der Rute, seufzt: [t, ...], gaehnt: [t, ...], tatze: 0..1 (Pfote liegt weit vorn auf etwas, Bildseite rechts bei Blick zur Kamera), lid, look, kopf, nick, ohr, pfote, nass, kf/ku (Kopf vor/hoch in m), braue, zunge. Toene setzt er selbst (ton: 0 = stumm)
 // H.schirm(k, { welt, auf, neig, nass })          freistehend; in der Hand: hold: { L: { p: 'schirm17', auf: 1 } }, arms: H.SCHIRMARM (Stock neben dem Gesicht)
 //                             ACHTUNG arms als Objekt: beide Seiten als Liste angeben (H.STILL.R), nie 'down' als Text
 // H.postkarte(k, { welt, motiv, rueck, fall: [t0, t1, hoehe] })   faellt taumelnd
@@ -97,10 +97,10 @@ module.exports = T => {
     let weg = 0, v = 0; if (isK(welt)) { const O = q => F3.ortWelt(k, welt, Math.max(0, q)), n = Math.max(1, Math.ceil(t * 30)); let p = O(0); for (let j = 1; j <= n; j++) { const q = O(t * j / n); weg += Math.hypot(q[0] - p[0], q[1] - p[1]); p = q; } const a = O(t - .06), b = O(t + .06); v = Math.hypot(b[0] - a[0], b[1] - a[1]) / .12; }
     const geht = clamp(v / .35), gang = weg / .4 * Math.PI * 2 * .5 * 2, w1 = wert(k, wedel) || 0; let wd = w1 * Math.sin(t * 13), ru = w1 > .05 ? .85 : .35; for (const s of schlag) { const q = t - s + .28; if (q > 0 && q < .9) { const h = q < .28 ? gl(q / .28) : Math.max(0, 1 - Math.pow((q - .28) / .0001, 1)) + .16 * Math.exp(-(q - .28) * 9) * Math.abs(Math.cos((q - .28) * 20)); ru = Math.max(ru * (1 - h), .05 + .75 * h); } if (ton) k.sfx('hund_rute', s, .7 * ton); }
     let se = 0, mund = 0, lid = wert(k, o.lid), ku = wert(k, o.ku) || 0, ni = wert(k, o.nick) || 0; for (const s of seufzt) { const q = t - s; if (q > 0 && q < 2.1) { const h = q < .7 ? gl(q / .7) : 1 - gl((q - .7) / 1.4); se = Math.max(se, h); ku += .014 * h - (q > .7 ? .02 * Math.sin(clamp((q - .7) / 1.4) * Math.PI) : 0); } if (ton) k.sfx('hund_seufzt', s + .55, .7 * ton); } for (const s of gaehnt) { const q = t - s; if (q > 0 && q < 1.7) { const h = q < .5 ? gl(q / .5) : q < 1.05 ? 1 : 1 - gl((q - 1.05) / .6); mund = Math.max(mund, h); ni -= 16 * h; if (h > .5) lid = 1; } if (ton) k.sfx('gaehnen', s + .15, .5 * ton, { halbton: 5 }); }
-    if (lid === undefined) { lid = L[i][1] === 'schlaf' ? 1 : .16; const n = Math.floor(k.T / 3.1), b = k.T - n * 3.1 - 1.2 - rnd(n) * 1.4; if (lid < .9 && b > 0 && b < .16) lid = 1; }
+    if (lid === undefined) { lid = L[i][1] === 'schlaf' ? 1 : .26; const n = Math.floor(k.T / 3.1), b = k.T - n * 3.1 - 1.2 - rnd(n) * 1.4; if (lid < .9 && b > 0 && b < .16) lid = 1; }
     if (ton && geht > .1 && isK(welt)) { const O = q => F3.ortWelt(k, welt, q); let s = 0, p = O(0); for (let q = 0; q < k.d; q += .05) { const e = O(q + .05), d = Math.hypot(e[0] - p[0], e[1] - p[1]); s += d; p = e; if (s > .2) { s = 0; k.sfx(o.boden || 'schritte_barfuss', q, .16 * ton, { dauer: .16 }); } } }
-    const num = q => { const r = {}; for (const n of ['kopf', 'ohr', 'pfote', 'nass', 'kf', 'braue', 'zunge']) if (q[n] !== undefined) r[n] = wert(k, q[n]); return r; }, lk = o.look === undefined ? [.25 * Math.sin(k.T * .5), .1] : wert(k, o.look);
-    for (const n of ['kopf', 'ohr', 'pfote', 'nass', 'kf', 'ku', 'braue', 'zunge', 'lid', 'nick', 'look']) delete rest[n]; delete rest.boden;
+    const num = q => { const r = {}; for (const n of ['kopf', 'ohr', 'pfote', 'nass', 'kf', 'braue', 'zunge', 'tatze', 'grau']) if (q[n] !== undefined) r[n] = wert(k, q[n]); return r; }, lk = o.look === undefined ? [.25 * Math.sin(k.T * .5), .1] : wert(k, o.look);
+    for (const n of ['kopf', 'ohr', 'pfote', 'nass', 'kf', 'ku', 'braue', 'zunge', 'lid', 'nick', 'look', 'tatze', 'grau']) delete rest[n]; delete rest.boden;
     return k.prop('pommes17', { breit: .3, dick: .28, gross: 1.3, licht: RAND, ...rest, welt, posen: { ...posen }, gang, geht, wedel: wd, rute: ru, seufz: se, maul: mund, lid, ku, nick: ni, look: lk, ...num(o) }); };
 
   // ==================== Schirm, Postkarte ====================
