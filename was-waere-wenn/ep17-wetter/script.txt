@@ -152,4 +152,4 @@ N: Dann guckst du in das Körbchen. Ganz hinten, unter der Decke. [p0.5]
 N: Elf Socken. [p0.9]
 N: Draußen scheint die Sonne. Und es tröpfelt ein bisschen. [p0.4]
 MAMA: Kind? Die Wäsche! [p0.7]
-DU: Lass hängen.
+DU: Lass hängen. [p1.5]
