@@ -1,0 +1,732 @@
+{
+ "vorlaeufig": true,
+ "dauer": 75.128,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Noch zwei Würfe, dann spielt im Wartezimmer keiner mehr mit Arun!",
+   "start": 0.12,
+   "ende": 4.076,
+   "woerter": [
+    {
+     "w": "Noch",
+     "start": 0.12,
+     "ende": 0.418
+    },
+    {
+     "w": "zwei",
+     "start": 0.448,
+     "ende": 0.746
+    },
+    {
+     "w": "Würfe,",
+     "start": 0.776,
+     "ende": 1.116
+    },
+    {
+     "w": "dann",
+     "start": 1.146,
+     "ende": 1.444
+    },
+    {
+     "w": "spielt",
+     "start": 1.474,
+     "ende": 1.856
+    },
+    {
+     "w": "im",
+     "start": 1.886,
+     "ende": 2.1
+    },
+    {
+     "w": "Wartezimmer",
+     "start": 2.13,
+     "ende": 2.722
+    },
+    {
+     "w": "keiner",
+     "start": 2.752,
+     "ende": 3.134
+    },
+    {
+     "w": "mehr",
+     "start": 3.164,
+     "ende": 3.462
+    },
+    {
+     "w": "mit",
+     "start": 3.492,
+     "ende": 3.748
+    },
+    {
+     "w": "Arun!",
+     "start": 3.778,
+     "ende": 4.076
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Klack!",
+   "start": 5.126,
+   "ende": 5.466,
+   "woerter": [
+    {
+     "w": "Klack!",
+     "start": 5.126,
+     "ende": 5.466
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Der Ball fliegt vorbei!",
+   "start": 5.716,
+   "ende": 7.124,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 5.716,
+     "ende": 5.972
+    },
+    {
+     "w": "Ball",
+     "start": 6.002,
+     "ende": 6.3
+    },
+    {
+     "w": "fliegt",
+     "start": 6.33,
+     "ende": 6.712
+    },
+    {
+     "w": "vorbei!",
+     "start": 6.742,
+     "ende": 7.124
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Wer sitzt da hinter den Wänden?",
+   "start": 9.974,
+   "ende": 11.954,
+   "woerter": [
+    {
+     "w": "Wer",
+     "start": 9.974,
+     "ende": 10.23
+    },
+    {
+     "w": "sitzt",
+     "start": 10.26,
+     "ende": 10.6
+    },
+    {
+     "w": "da",
+     "start": 10.63,
+     "ende": 10.844
+    },
+    {
+     "w": "hinter",
+     "start": 10.874,
+     "ende": 11.256
+    },
+    {
+     "w": "den",
+     "start": 11.286,
+     "ende": 11.542
+    },
+    {
+     "w": "Wänden?",
+     "start": 11.572,
+     "ende": 11.954
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Er winkt.",
+   "start": 13.404,
+   "ende": 13.988,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 13.404,
+     "ende": 13.618
+    },
+    {
+     "w": "winkt.",
+     "start": 13.648,
+     "ende": 13.988
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Er räuspert sich.",
+   "start": 14.238,
+   "ende": 15.276,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 14.238,
+     "ende": 14.452
+    },
+    {
+     "w": "räuspert",
+     "start": 14.482,
+     "ende": 14.948
+    },
+    {
+     "w": "sich.",
+     "start": 14.978,
+     "ende": 15.276
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Nichts.",
+   "start": 15.526,
+   "ende": 15.908,
+   "woerter": [
+    {
+     "w": "Nichts.",
+     "start": 15.526,
+     "ende": 15.908
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Er opfert sein Pausenbrot!",
+   "start": 22.558,
+   "ende": 24.092,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 22.558,
+     "ende": 22.772
+    },
+    {
+     "w": "opfert",
+     "start": 22.802,
+     "ende": 23.184
+    },
+    {
+     "w": "sein",
+     "start": 23.214,
+     "ende": 23.512
+    },
+    {
+     "w": "Pausenbrot!",
+     "start": 23.542,
+     "ende": 24.092
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Jetzt schmollt er.",
+   "start": 29.742,
+   "ende": 30.822,
+   "woerter": [
+    {
+     "w": "Jetzt",
+     "start": 29.742,
+     "ende": 30.082
+    },
+    {
+     "w": "schmollt",
+     "start": 30.112,
+     "ende": 30.578
+    },
+    {
+     "w": "er.",
+     "start": 30.608,
+     "ende": 30.822
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Warum kränkt ihn das so?",
+   "start": 32.572,
+   "ende": 34.14,
+   "woerter": [
+    {
+     "w": "Warum",
+     "start": 32.572,
+     "ende": 32.912
+    },
+    {
+     "w": "kränkt",
+     "start": 32.942,
+     "ende": 33.324
+    },
+    {
+     "w": "ihn",
+     "start": 33.354,
+     "ende": 33.61
+    },
+    {
+     "w": "das",
+     "start": 33.64,
+     "ende": 33.896
+    },
+    {
+     "w": "so?",
+     "start": 33.926,
+     "ende": 34.14
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Er kennt die beiden nicht einmal!",
+   "start": 34.79,
+   "ende": 36.854,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 34.79,
+     "ende": 35.004
+    },
+    {
+     "w": "kennt",
+     "start": 35.034,
+     "ende": 35.374
+    },
+    {
+     "w": "die",
+     "start": 35.404,
+     "ende": 35.66
+    },
+    {
+     "w": "beiden",
+     "start": 35.69,
+     "ende": 36.072
+    },
+    {
+     "w": "nicht",
+     "start": 36.102,
+     "ende": 36.442
+    },
+    {
+     "w": "einmal!",
+     "start": 36.472,
+     "ende": 36.854
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Er schaut nach.",
+   "start": 37.704,
+   "ende": 38.658,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 37.704,
+     "ende": 37.918
+    },
+    {
+     "w": "schaut",
+     "start": 37.948,
+     "ende": 38.33
+    },
+    {
+     "w": "nach.",
+     "start": 38.36,
+     "ende": 38.658
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Links:",
+   "start": 41.308,
+   "ende": 41.648,
+   "woerter": [
+    {
+     "w": "Links:",
+     "start": 41.308,
+     "ende": 41.648
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "eine Ballmaschine!",
+   "start": 41.898,
+   "ende": 42.86,
+   "woerter": [
+    {
+     "w": "eine",
+     "start": 41.898,
+     "ende": 42.196
+    },
+    {
+     "w": "Ballmaschine!",
+     "start": 42.226,
+     "ende": 42.86
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Rechts:",
+   "start": 44.61,
+   "ende": 44.992,
+   "woerter": [
+    {
+     "w": "Rechts:",
+     "start": 44.61,
+     "ende": 44.992
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "noch eine!",
+   "start": 45.242,
+   "ende": 45.868,
+   "woerter": [
+    {
+     "w": "noch",
+     "start": 45.242,
+     "ende": 45.54
+    },
+    {
+     "w": "eine!",
+     "start": 45.57,
+     "ende": 45.868
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Kein Mensch!",
+   "start": 46.118,
+   "ende": 46.828,
+   "woerter": [
+    {
+     "w": "Kein",
+     "start": 46.118,
+     "ende": 46.416
+    },
+    {
+     "w": "Mensch!",
+     "start": 46.446,
+     "ende": 46.828
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Also alles gut.",
+   "start": 50.678,
+   "ende": 51.632,
+   "woerter": [
+    {
+     "w": "Also",
+     "start": 50.678,
+     "ende": 50.976
+    },
+    {
+     "w": "alles",
+     "start": 51.006,
+     "ende": 51.346
+    },
+    {
+     "w": "gut.",
+     "start": 51.376,
+     "ende": 51.632
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Oder?",
+   "start": 52.682,
+   "ende": 52.98,
+   "woerter": [
+    {
+     "w": "Oder?",
+     "start": 52.682,
+     "ende": 52.98
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Bei einem echten Versuch am Bildschirm hieß es:",
+   "start": 55.43,
+   "ende": 58.318,
+   "woerter": [
+    {
+     "w": "Bei",
+     "start": 55.43,
+     "ende": 55.686
+    },
+    {
+     "w": "einem",
+     "start": 55.716,
+     "ende": 56.056
+    },
+    {
+     "w": "echten",
+     "start": 56.086,
+     "ende": 56.468
+    },
+    {
+     "w": "Versuch",
+     "start": 56.498,
+     "ende": 56.922
+    },
+    {
+     "w": "am",
+     "start": 56.952,
+     "ende": 57.166
+    },
+    {
+     "w": "Bildschirm",
+     "start": 57.196,
+     "ende": 57.746
+    },
+    {
+     "w": "hieß",
+     "start": 57.776,
+     "ende": 58.074
+    },
+    {
+     "w": "es:",
+     "start": 58.104,
+     "ende": 58.318
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Du spielst nur mit einem Computer!",
+   "start": 58.568,
+   "ende": 60.674,
+   "woerter": [
+    {
+     "w": "Du",
+     "start": 58.568,
+     "ende": 58.782
+    },
+    {
+     "w": "spielst",
+     "start": 58.812,
+     "ende": 59.236
+    },
+    {
+     "w": "nur",
+     "start": 59.266,
+     "ende": 59.522
+    },
+    {
+     "w": "mit",
+     "start": 59.552,
+     "ende": 59.808
+    },
+    {
+     "w": "einem",
+     "start": 59.838,
+     "ende": 60.178
+    },
+    {
+     "w": "Computer!",
+     "start": 60.208,
+     "ende": 60.674
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "Dann kam kein Ball mehr.",
+   "start": 61.224,
+   "ende": 62.792,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 61.224,
+     "ende": 61.522
+    },
+    {
+     "w": "kam",
+     "start": 61.552,
+     "ende": 61.808
+    },
+    {
+     "w": "kein",
+     "start": 61.838,
+     "ende": 62.136
+    },
+    {
+     "w": "Ball",
+     "start": 62.166,
+     "ende": 62.464
+    },
+    {
+     "w": "mehr.",
+     "start": 62.494,
+     "ende": 62.792
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "Es kränkte die Leute trotzdem!",
+   "start": 63.042,
+   "ende": 64.862,
+   "woerter": [
+    {
+     "w": "Es",
+     "start": 63.042,
+     "ende": 63.256
+    },
+    {
+     "w": "kränkte",
+     "start": 63.286,
+     "ende": 63.71
+    },
+    {
+     "w": "die",
+     "start": 63.74,
+     "ende": 63.996
+    },
+    {
+     "w": "Leute",
+     "start": 64.026,
+     "ende": 64.366
+    },
+    {
+     "w": "trotzdem!",
+     "start": 64.396,
+     "ende": 64.862
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "text": "Plopp!",
+   "start": 65.512,
+   "ende": 65.852,
+   "woerter": [
+    {
+     "w": "Plopp!",
+     "start": 65.512,
+     "ende": 65.852
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "text": "Ein Ball von der Frau gegenüber!",
+   "start": 66.102,
+   "ende": 68.124,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 66.102,
+     "ende": 66.358
+    },
+    {
+     "w": "Ball",
+     "start": 66.388,
+     "ende": 66.686
+    },
+    {
+     "w": "von",
+     "start": 66.716,
+     "ende": 66.972
+    },
+    {
+     "w": "der",
+     "start": 67.002,
+     "ende": 67.258
+    },
+    {
+     "w": "Frau",
+     "start": 67.288,
+     "ende": 67.586
+    },
+    {
+     "w": "gegenüber!",
+     "start": 67.616,
+     "ende": 68.124
+    }
+   ]
+  },
+  {
+   "nr": 25,
+   "text": "Und wie oft hat er ihr zugeworfen?",
+   "start": 69.774,
+   "ende": 71.998,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 69.774,
+     "ende": 70.03
+    },
+    {
+     "w": "wie",
+     "start": 70.06,
+     "ende": 70.316
+    },
+    {
+     "w": "oft",
+     "start": 70.346,
+     "ende": 70.602
+    },
+    {
+     "w": "hat",
+     "start": 70.632,
+     "ende": 70.888
+    },
+    {
+     "w": "er",
+     "start": 70.918,
+     "ende": 71.132
+    },
+    {
+     "w": "ihr",
+     "start": 71.162,
+     "ende": 71.418
+    },
+    {
+     "w": "zugeworfen?",
+     "start": 71.448,
+     "ende": 71.998
+    }
+   ]
+  },
+  {
+   "nr": 26,
+   "text": "Kein einziges Mal!",
+   "start": 72.848,
+   "ende": 73.928,
+   "woerter": [
+    {
+     "w": "Kein",
+     "start": 72.848,
+     "ende": 73.146
+    },
+    {
+     "w": "einziges",
+     "start": 73.176,
+     "ende": 73.642
+    },
+    {
+     "w": "Mal!",
+     "start": 73.672,
+     "ende": 73.928
+    }
+   ]
+  }
+ ]
+}

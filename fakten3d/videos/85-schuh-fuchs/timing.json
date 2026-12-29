@@ -1,0 +1,638 @@
+{
+ "vorlaeufig": true,
+ "dauer": 71.686,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "„Sechs Uhr früh, und mein Schuh ist weg!“ Wer klaut denn nur einen?",
+   "start": 0.12,
+   "ende": 4.79,
+   "woerter": [
+    {
+     "w": "„Sechs",
+     "start": 0.12,
+     "ende": 0.46
+    },
+    {
+     "w": "Uhr",
+     "start": 0.49,
+     "ende": 0.746
+    },
+    {
+     "w": "früh,",
+     "start": 0.776,
+     "ende": 1.074
+    },
+    {
+     "w": "und",
+     "start": 1.104,
+     "ende": 1.36
+    },
+    {
+     "w": "mein",
+     "start": 1.39,
+     "ende": 1.688
+    },
+    {
+     "w": "Schuh",
+     "start": 1.718,
+     "ende": 2.058
+    },
+    {
+     "w": "ist",
+     "start": 2.088,
+     "ende": 2.344
+    },
+    {
+     "w": "weg!“",
+     "start": 2.374,
+     "ende": 2.63
+    },
+    {
+     "w": "Wer",
+     "start": 3.18,
+     "ende": 3.436
+    },
+    {
+     "w": "klaut",
+     "start": 3.466,
+     "ende": 3.806
+    },
+    {
+     "w": "denn",
+     "start": 3.836,
+     "ende": 4.134
+    },
+    {
+     "w": "nur",
+     "start": 4.164,
+     "ende": 4.42
+    },
+    {
+     "w": "einen?",
+     "start": 4.45,
+     "ende": 4.79
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Der Nachbarin fehlt auch einer!",
+   "start": 5.74,
+   "ende": 7.602,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 5.74,
+     "ende": 5.996
+    },
+    {
+     "w": "Nachbarin",
+     "start": 6.026,
+     "ende": 6.534
+    },
+    {
+     "w": "fehlt",
+     "start": 6.564,
+     "ende": 6.904
+    },
+    {
+     "w": "auch",
+     "start": 6.934,
+     "ende": 7.232
+    },
+    {
+     "w": "einer!",
+     "start": 7.262,
+     "ende": 7.602
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "„Den kriege ich!“ Nachts stellt Oskar eine Falle:",
+   "start": 11.252,
+   "ende": 15.418,
+   "woerter": [
+    {
+     "w": "„Den",
+     "start": 11.252,
+     "ende": 11.508
+    },
+    {
+     "w": "kriege",
+     "start": 11.538,
+     "ende": 11.92
+    },
+    {
+     "w": "ich!“",
+     "start": 11.95,
+     "ende": 12.206
+    },
+    {
+     "w": "Nachts",
+     "start": 13.556,
+     "ende": 13.938
+    },
+    {
+     "w": "stellt",
+     "start": 13.968,
+     "ende": 14.35
+    },
+    {
+     "w": "Oskar",
+     "start": 14.38,
+     "ende": 14.72
+    },
+    {
+     "w": "eine",
+     "start": 14.75,
+     "ende": 15.048
+    },
+    {
+     "w": "Falle:",
+     "start": 15.078,
+     "ende": 15.418
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "blaue Badelatschen!",
+   "start": 15.668,
+   "ende": 16.672,
+   "woerter": [
+    {
+     "w": "blaue",
+     "start": 15.668,
+     "ende": 16.008
+    },
+    {
+     "w": "Badelatschen!",
+     "start": 16.038,
+     "ende": 16.672
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Die Latschen sind weg!",
+   "start": 20.722,
+   "ende": 22.088,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 20.722,
+     "ende": 20.978
+    },
+    {
+     "w": "Latschen",
+     "start": 21.008,
+     "ende": 21.474
+    },
+    {
+     "w": "sind",
+     "start": 21.504,
+     "ende": 21.802
+    },
+    {
+     "w": "weg!",
+     "start": 21.832,
+     "ende": 22.088
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Und was ist das?",
+   "start": 22.338,
+   "ende": 23.452,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 22.338,
+     "ende": 22.594
+    },
+    {
+     "w": "was",
+     "start": 22.624,
+     "ende": 22.88
+    },
+    {
+     "w": "ist",
+     "start": 22.91,
+     "ende": 23.166
+    },
+    {
+     "w": "das?",
+     "start": 23.196,
+     "ende": 23.452
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "„Mein Gartenschuh!",
+   "start": 26.302,
+   "ende": 27.222,
+   "woerter": [
+    {
+     "w": "„Mein",
+     "start": 26.302,
+     "ende": 26.6
+    },
+    {
+     "w": "Gartenschuh!",
+     "start": 26.63,
+     "ende": 27.222
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Er ist der Dieb!“ Jetzt muss er den echten finden!",
+   "start": 27.472,
+   "ende": 32.458,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 27.472,
+     "ende": 27.686
+    },
+    {
+     "w": "ist",
+     "start": 27.716,
+     "ende": 27.972
+    },
+    {
+     "w": "der",
+     "start": 28.002,
+     "ende": 28.258
+    },
+    {
+     "w": "Dieb!“",
+     "start": 28.288,
+     "ende": 28.586
+    },
+    {
+     "w": "Jetzt",
+     "start": 30.436,
+     "ende": 30.776
+    },
+    {
+     "w": "muss",
+     "start": 30.806,
+     "ende": 31.104
+    },
+    {
+     "w": "er",
+     "start": 31.134,
+     "ende": 31.348
+    },
+    {
+     "w": "den",
+     "start": 31.378,
+     "ende": 31.634
+    },
+    {
+     "w": "echten",
+     "start": 31.664,
+     "ende": 32.046
+    },
+    {
+     "w": "finden!",
+     "start": 32.076,
+     "ende": 32.458
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Am Morgen laufen die Badelatschen durchs Gras!",
+   "start": 35.608,
+   "ende": 38.336,
+   "woerter": [
+    {
+     "w": "Am",
+     "start": 35.608,
+     "ende": 35.822
+    },
+    {
+     "w": "Morgen",
+     "start": 35.852,
+     "ende": 36.234
+    },
+    {
+     "w": "laufen",
+     "start": 36.264,
+     "ende": 36.646
+    },
+    {
+     "w": "die",
+     "start": 36.676,
+     "ende": 36.932
+    },
+    {
+     "w": "Badelatschen",
+     "start": 36.962,
+     "ende": 37.596
+    },
+    {
+     "w": "durchs",
+     "start": 37.626,
+     "ende": 38.008
+    },
+    {
+     "w": "Gras!",
+     "start": 38.038,
+     "ende": 38.336
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Im Maul von einem Fuchs!",
+   "start": 39.786,
+   "ende": 41.354,
+   "woerter": [
+    {
+     "w": "Im",
+     "start": 39.786,
+     "ende": 40.0
+    },
+    {
+     "w": "Maul",
+     "start": 40.03,
+     "ende": 40.328
+    },
+    {
+     "w": "von",
+     "start": 40.358,
+     "ende": 40.614
+    },
+    {
+     "w": "einem",
+     "start": 40.644,
+     "ende": 40.984
+    },
+    {
+     "w": "Fuchs!",
+     "start": 41.014,
+     "ende": 41.354
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Hinterher!",
+   "start": 42.804,
+   "ende": 43.312,
+   "woerter": [
+    {
+     "w": "Hinterher!",
+     "start": 42.804,
+     "ende": 43.312
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Über hundert Schuhe!",
+   "start": 45.962,
+   "ende": 47.126,
+   "woerter": [
+    {
+     "w": "Über",
+     "start": 45.962,
+     "ende": 46.26
+    },
+    {
+     "w": "hundert",
+     "start": 46.29,
+     "ende": 46.714
+    },
+    {
+     "w": "Schuhe!",
+     "start": 46.744,
+     "ende": 47.126
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Und das gab es wirklich, in Berlin!",
+   "start": 47.376,
+   "ende": 49.6,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 47.376,
+     "ende": 47.632
+    },
+    {
+     "w": "das",
+     "start": 47.662,
+     "ende": 47.918
+    },
+    {
+     "w": "gab",
+     "start": 47.948,
+     "ende": 48.204
+    },
+    {
+     "w": "es",
+     "start": 48.234,
+     "ende": 48.448
+    },
+    {
+     "w": "wirklich,",
+     "start": 48.478,
+     "ende": 48.944
+    },
+    {
+     "w": "in",
+     "start": 48.974,
+     "ende": 49.188
+    },
+    {
+     "w": "Berlin!",
+     "start": 49.218,
+     "ende": 49.6
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Einige Nachbarn bekommen ihre zurück.",
+   "start": 51.65,
+   "ende": 53.764,
+   "woerter": [
+    {
+     "w": "Einige",
+     "start": 51.65,
+     "ende": 52.032
+    },
+    {
+     "w": "Nachbarn",
+     "start": 52.062,
+     "ende": 52.528
+    },
+    {
+     "w": "bekommen",
+     "start": 52.558,
+     "ende": 53.024
+    },
+    {
+     "w": "ihre",
+     "start": 53.054,
+     "ende": 53.352
+    },
+    {
+     "w": "zurück.",
+     "start": 53.382,
+     "ende": 53.764
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Aber wo ist Oskars Schuh?",
+   "start": 55.414,
+   "ende": 57.024,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 55.414,
+     "ende": 55.712
+    },
+    {
+     "w": "wo",
+     "start": 55.742,
+     "ende": 55.956
+    },
+    {
+     "w": "ist",
+     "start": 55.986,
+     "ende": 56.242
+    },
+    {
+     "w": "Oskars",
+     "start": 56.272,
+     "ende": 56.654
+    },
+    {
+     "w": "Schuh?",
+     "start": 56.684,
+     "ende": 57.024
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Orange!",
+   "start": 59.074,
+   "ende": 59.456,
+   "woerter": [
+    {
+     "w": "Orange!",
+     "start": 59.074,
+     "ende": 59.456
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Nein, zu klein.",
+   "start": 61.206,
+   "ende": 62.118,
+   "woerter": [
+    {
+     "w": "Nein,",
+     "start": 61.206,
+     "ende": 61.504
+    },
+    {
+     "w": "zu",
+     "start": 61.534,
+     "ende": 61.748
+    },
+    {
+     "w": "klein.",
+     "start": 61.778,
+     "ende": 62.118
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Seiner ist nicht dabei.",
+   "start": 63.768,
+   "ende": 65.176,
+   "woerter": [
+    {
+     "w": "Seiner",
+     "start": 63.768,
+     "ende": 64.15
+    },
+    {
+     "w": "ist",
+     "start": 64.18,
+     "ende": 64.436
+    },
+    {
+     "w": "nicht",
+     "start": 64.466,
+     "ende": 64.806
+    },
+    {
+     "w": "dabei.",
+     "start": 64.836,
+     "ende": 65.176
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "„Jetzt hat wenigstens einer das ganze Paar!“",
+   "start": 68.526,
+   "ende": 71.086,
+   "woerter": [
+    {
+     "w": "„Jetzt",
+     "start": 68.526,
+     "ende": 68.866
+    },
+    {
+     "w": "hat",
+     "start": 68.896,
+     "ende": 69.152
+    },
+    {
+     "w": "wenigstens",
+     "start": 69.182,
+     "ende": 69.732
+    },
+    {
+     "w": "einer",
+     "start": 69.762,
+     "ende": 70.102
+    },
+    {
+     "w": "das",
+     "start": 70.132,
+     "ende": 70.388
+    },
+    {
+     "w": "ganze",
+     "start": 70.418,
+     "ende": 70.758
+    },
+    {
+     "w": "Paar!“",
+     "start": 70.788,
+     "ende": 71.086
+    }
+   ]
+  }
+ ]
+}

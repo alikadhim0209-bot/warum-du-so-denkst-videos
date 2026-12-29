@@ -1,0 +1,693 @@
+{
+ "vorlaeufig": true,
+ "dauer": 70.742,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Zwölf Meter unter Flos Balkon steht ein Krug Limo.",
+   "start": 0.12,
+   "ende": 3.252,
+   "woerter": [
+    {
+     "w": "Zwölf",
+     "start": 0.12,
+     "ende": 0.46
+    },
+    {
+     "w": "Meter",
+     "start": 0.49,
+     "ende": 0.83
+    },
+    {
+     "w": "unter",
+     "start": 0.86,
+     "ende": 1.2
+    },
+    {
+     "w": "Flos",
+     "start": 1.23,
+     "ende": 1.528
+    },
+    {
+     "w": "Balkon",
+     "start": 1.558,
+     "ende": 1.94
+    },
+    {
+     "w": "steht",
+     "start": 1.97,
+     "ende": 2.31
+    },
+    {
+     "w": "ein",
+     "start": 2.34,
+     "ende": 2.596
+    },
+    {
+     "w": "Krug",
+     "start": 2.626,
+     "ende": 2.924
+    },
+    {
+     "w": "Limo.",
+     "start": 2.954,
+     "ende": 3.252
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Er gehört der Nachbarin.",
+   "start": 3.702,
+   "ende": 5.152,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 3.702,
+     "ende": 3.916
+    },
+    {
+     "w": "gehört",
+     "start": 3.946,
+     "ende": 4.328
+    },
+    {
+     "w": "der",
+     "start": 4.358,
+     "ende": 4.614
+    },
+    {
+     "w": "Nachbarin.",
+     "start": 4.644,
+     "ende": 5.152
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Noch!",
+   "start": 5.402,
+   "ende": 5.7,
+   "woerter": [
+    {
+     "w": "Noch!",
+     "start": 5.402,
+     "ende": 5.7
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Flo wettet:",
+   "start": 6.55,
+   "ende": 7.218,
+   "woerter": [
+    {
+     "w": "Flo",
+     "start": 6.55,
+     "ende": 6.806
+    },
+    {
+     "w": "wettet:",
+     "start": 6.836,
+     "ende": 7.218
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "„Den trink ich leer, mit Strohhalm!“ Wer verliert, putzt einen Monat die Treppe!",
+   "start": 7.468,
+   "ende": 12.642,
+   "woerter": [
+    {
+     "w": "„Den",
+     "start": 7.468,
+     "ende": 7.724
+    },
+    {
+     "w": "trink",
+     "start": 7.754,
+     "ende": 8.094
+    },
+    {
+     "w": "ich",
+     "start": 8.124,
+     "ende": 8.38
+    },
+    {
+     "w": "leer,",
+     "start": 8.41,
+     "ende": 8.708
+    },
+    {
+     "w": "mit",
+     "start": 8.738,
+     "ende": 8.994
+    },
+    {
+     "w": "Strohhalm!“",
+     "start": 9.024,
+     "ende": 9.532
+    },
+    {
+     "w": "Wer",
+     "start": 10.082,
+     "ende": 10.338
+    },
+    {
+     "w": "verliert,",
+     "start": 10.368,
+     "ende": 10.834
+    },
+    {
+     "w": "putzt",
+     "start": 10.864,
+     "ende": 11.204
+    },
+    {
+     "w": "einen",
+     "start": 11.234,
+     "ende": 11.574
+    },
+    {
+     "w": "Monat",
+     "start": 11.604,
+     "ende": 11.944
+    },
+    {
+     "w": "die",
+     "start": 11.974,
+     "ende": 12.23
+    },
+    {
+     "w": "Treppe!",
+     "start": 12.26,
+     "ende": 12.642
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Er saugt.",
+   "start": 13.692,
+   "ende": 14.276,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 13.692,
+     "ende": 13.906
+    },
+    {
+     "w": "saugt.",
+     "start": 13.936,
+     "ende": 14.276
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Die Limo steigt!",
+   "start": 14.526,
+   "ende": 15.522,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 14.526,
+     "ende": 14.782
+    },
+    {
+     "w": "Limo",
+     "start": 14.812,
+     "ende": 15.11
+    },
+    {
+     "w": "steigt!",
+     "start": 15.14,
+     "ende": 15.522
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Erster Stock … und Schluss.",
+   "start": 17.372,
+   "ende": 20.266,
+   "woerter": [
+    {
+     "w": "Erster",
+     "start": 17.372,
+     "ende": 17.754
+    },
+    {
+     "w": "Stock",
+     "start": 17.784,
+     "ende": 18.124
+    },
+    {
+     "w": "…",
+     "start": 18.154,
+     "ende": 18.326
+    },
+    {
+     "w": "und",
+     "start": 19.556,
+     "ende": 19.812
+    },
+    {
+     "w": "Schluss.",
+     "start": 19.842,
+     "ende": 20.266
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Also holt er eine Pumpe.",
+   "start": 26.716,
+   "ende": 28.284,
+   "woerter": [
+    {
+     "w": "Also",
+     "start": 26.716,
+     "ende": 27.014
+    },
+    {
+     "w": "holt",
+     "start": 27.044,
+     "ende": 27.342
+    },
+    {
+     "w": "er",
+     "start": 27.372,
+     "ende": 27.586
+    },
+    {
+     "w": "eine",
+     "start": 27.616,
+     "ende": 27.914
+    },
+    {
+     "w": "Pumpe.",
+     "start": 27.944,
+     "ende": 28.284
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Zweiter Stock!",
+   "start": 29.734,
+   "ende": 30.528,
+   "woerter": [
+    {
+     "w": "Zweiter",
+     "start": 29.734,
+     "ende": 30.158
+    },
+    {
+     "w": "Stock!",
+     "start": 30.188,
+     "ende": 30.528
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Dritter Stock!",
+   "start": 30.778,
+   "ende": 31.572,
+   "woerter": [
+    {
+     "w": "Dritter",
+     "start": 30.778,
+     "ende": 31.202
+    },
+    {
+     "w": "Stock!",
+     "start": 31.232,
+     "ende": 31.572
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Die Nachbarin verdächtigt den Hund.",
+   "start": 33.422,
+   "ende": 35.452,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 33.422,
+     "ende": 33.678
+    },
+    {
+     "w": "Nachbarin",
+     "start": 33.708,
+     "ende": 34.216
+    },
+    {
+     "w": "verdächtigt",
+     "start": 34.246,
+     "ende": 34.838
+    },
+    {
+     "w": "den",
+     "start": 34.868,
+     "ende": 35.124
+    },
+    {
+     "w": "Hund.",
+     "start": 35.154,
+     "ende": 35.452
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Nur noch ein Stück!",
+   "start": 37.602,
+   "ende": 38.842,
+   "woerter": [
+    {
+     "w": "Nur",
+     "start": 37.602,
+     "ende": 37.858
+    },
+    {
+     "w": "noch",
+     "start": 37.888,
+     "ende": 38.186
+    },
+    {
+     "w": "ein",
+     "start": 38.216,
+     "ende": 38.472
+    },
+    {
+     "w": "Stück!",
+     "start": 38.502,
+     "ende": 38.842
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Aber die Limo steht.",
+   "start": 42.692,
+   "ende": 43.974,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 42.692,
+     "ende": 42.99
+    },
+    {
+     "w": "die",
+     "start": 43.02,
+     "ende": 43.276
+    },
+    {
+     "w": "Limo",
+     "start": 43.306,
+     "ende": 43.604
+    },
+    {
+     "w": "steht.",
+     "start": 43.634,
+     "ende": 43.974
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Ein Loch?",
+   "start": 45.824,
+   "ende": 46.408,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 45.824,
+     "ende": 46.08
+    },
+    {
+     "w": "Loch?",
+     "start": 46.11,
+     "ende": 46.408
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Nein.",
+   "start": 46.658,
+   "ende": 46.956,
+   "woerter": [
+    {
+     "w": "Nein.",
+     "start": 46.658,
+     "ende": 46.956
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Sein Kumpel?",
+   "start": 48.606,
+   "ende": 49.316,
+   "woerter": [
+    {
+     "w": "Sein",
+     "start": 48.606,
+     "ende": 48.904
+    },
+    {
+     "w": "Kumpel?",
+     "start": 48.934,
+     "ende": 49.316
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Auch nicht!",
+   "start": 49.566,
+   "ende": 50.234,
+   "woerter": [
+    {
+     "w": "Auch",
+     "start": 49.566,
+     "ende": 49.864
+    },
+    {
+     "w": "nicht!",
+     "start": 49.894,
+     "ende": 50.234
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Wer hält die Limo fest?",
+   "start": 51.884,
+   "ende": 53.41,
+   "woerter": [
+    {
+     "w": "Wer",
+     "start": 51.884,
+     "ende": 52.14
+    },
+    {
+     "w": "hält",
+     "start": 52.17,
+     "ende": 52.468
+    },
+    {
+     "w": "die",
+     "start": 52.498,
+     "ende": 52.754
+    },
+    {
+     "w": "Limo",
+     "start": 52.784,
+     "ende": 53.082
+    },
+    {
+     "w": "fest?",
+     "start": 53.112,
+     "ende": 53.41
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Niemand!",
+   "start": 56.66,
+   "ende": 57.084,
+   "woerter": [
+    {
+     "w": "Niemand!",
+     "start": 56.66,
+     "ende": 57.084
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Die Pumpe zieht gar nicht.",
+   "start": 57.334,
+   "ende": 58.986,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 57.334,
+     "ende": 57.59
+    },
+    {
+     "w": "Pumpe",
+     "start": 57.62,
+     "ende": 57.96
+    },
+    {
+     "w": "zieht",
+     "start": 57.99,
+     "ende": 58.33
+    },
+    {
+     "w": "gar",
+     "start": 58.36,
+     "ende": 58.616
+    },
+    {
+     "w": "nicht.",
+     "start": 58.646,
+     "ende": 58.986
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "Die Luft unten drückt die Limo hoch!",
+   "start": 59.836,
+   "ende": 62.144,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 59.836,
+     "ende": 60.092
+    },
+    {
+     "w": "Luft",
+     "start": 60.122,
+     "ende": 60.42
+    },
+    {
+     "w": "unten",
+     "start": 60.45,
+     "ende": 60.79
+    },
+    {
+     "w": "drückt",
+     "start": 60.82,
+     "ende": 61.202
+    },
+    {
+     "w": "die",
+     "start": 61.232,
+     "ende": 61.488
+    },
+    {
+     "w": "Limo",
+     "start": 61.518,
+     "ende": 61.816
+    },
+    {
+     "w": "hoch!",
+     "start": 61.846,
+     "ende": 62.144
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "Aber nur etwa zehn Meter!",
+   "start": 63.594,
+   "ende": 65.204,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 63.594,
+     "ende": 63.892
+    },
+    {
+     "w": "nur",
+     "start": 63.922,
+     "ende": 64.178
+    },
+    {
+     "w": "etwa",
+     "start": 64.208,
+     "ende": 64.506
+    },
+    {
+     "w": "zehn",
+     "start": 64.536,
+     "ende": 64.834
+    },
+    {
+     "w": "Meter!",
+     "start": 64.864,
+     "ende": 65.204
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "text": "Moment … wer wohnt eigentlich im zweiten Stock?",
+   "start": 67.254,
+   "ende": 70.142,
+   "woerter": [
+    {
+     "w": "Moment",
+     "start": 67.254,
+     "ende": 67.636
+    },
+    {
+     "w": "…",
+     "start": 67.666,
+     "ende": 67.838
+    },
+    {
+     "w": "wer",
+     "start": 67.868,
+     "ende": 68.124
+    },
+    {
+     "w": "wohnt",
+     "start": 68.154,
+     "ende": 68.494
+    },
+    {
+     "w": "eigentlich",
+     "start": 68.524,
+     "ende": 69.074
+    },
+    {
+     "w": "im",
+     "start": 69.104,
+     "ende": 69.318
+    },
+    {
+     "w": "zweiten",
+     "start": 69.348,
+     "ende": 69.772
+    },
+    {
+     "w": "Stock?",
+     "start": 69.802,
+     "ende": 70.142
+    }
+   ]
+  }
+ ]
+}
