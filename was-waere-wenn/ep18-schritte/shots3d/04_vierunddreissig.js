@@ -8,7 +8,7 @@ module.exports = (S, T) => {
       if (k.t > e - .5) { c.font = '120px Lilita'; c.textAlign = 'center'; c.fillStyle = '#ff6a55'; c.fillText('2 fehlen', 380, 930); } }); });
   S([1, 'Und'], D, f(D, 'weit'), k => { H.raum(k, 'r_nacht', .5); k.weg([0, .6, 'sanft']); k.sfx('r_grillen', 0, .4, { dauer: k.d }); A(k, 'du', [-1.7, -1.7], { blick: 20, emo: 'worried', look: [.6, -.2], ...H.fest(), arms: { L: [.3, .3, 'fist', 0, 'front'], R: [.3, .3, 'fist', 0, 'front'] }, sp: { zahl: 0, zahlgross: 2 } }); });
   // 2 DU fragt Papa
-  S(2, W, f(W, 'tot'), k => { innen(k); k.weg([0, .5, 'sanft']); PA(k, { blick: k.t < .5 ? -85 : -125, look: k.t < .5 ? [0, .3] : [-.7, .1] }); DU(k); });
+  S(2, W, f(W, 'tot'), k => { innen(k); k.weg([0, .5, 'sanft']); PA(k, { blick: [[0, -85], [.5 - .1, -85], [.5 + .2, -125]], look: k.t < .5 ? [0, .3] : [-.7, .1] }); DU(k); });
   S([2, 'Die'], W, f(W, 'halb'), k => { innen(k); k.weg([0, .6, 'sanft']); PA(k, { blick: -125, look: [-.7, .1] }); DU(k, { arms: { L: [.16, .9, 'relax', 0, 'front'], R: [.35, .25, 'open', 0, 'front'] }, sp: { zahlan: 'L' } }); });
   // 3 seine 34
   S(3, W, f(W, 'sessel'), k => { innen(k); k.weg([0, .5, 'sanft']); PA(k, { emo: 'worried', look: [-.2, .8], pitch: .3, arms: { L: [.1, .16, 'relax', 0, 'front', undefined, .5], R: [.3, .62, 'relax', 0, 'front'] }, sp: { zahlgross: 1.5 } }); });
