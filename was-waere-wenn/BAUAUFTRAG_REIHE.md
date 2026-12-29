@@ -18,7 +18,7 @@ Ein Chat je Folge ist die **Regie**. Er schreibt das Drehbuch, plant und baut di
 - Selbst dreimal überarbeiten, dann **einmal** unabhängig gegenlesen lassen. Dann an die Leitung melden und auf Freigabe warten.
 
 ## Schritt 2: Regie und Basis
-`REGIE.md` (Einstellungen je Kapitel), Probestimmen mit `engine/platzhalter.py` (Kopf der Datei lesen: Modelle, Ablage), danach `engine/tts.py` und `engine/laute.py`. Figuren, Helfer `_h.js`, Kulissen: **zuerst Vorhandenes umbauen**, höchstens drei neue Kulissen. Bogen mit Figuren und Orten an die Leitung, warten nicht nötig.
+`REGIE.md` (Einstellungen je Kapitel), Probestimmen mit `engine/platzhalter.py` (kostenlos, lokal; `pip install piper-tts`, siehe unten), danach `engine/tts.py` und `engine/laute.py`. Figuren, Helfer `_h.js`, Kulissen: **zuerst Vorhandenes umbauen**, höchstens drei neue Kulissen. Bogen mit Figuren und Orten an die Leitung, warten nicht nötig.
 
 ## Schritt 3: Kapitel als Entwurf
 Regeln, Kamera, Geräusche und häufige Fehler wie in `BAUAUFTRAG_17.md`. Wer es schafft, lässt Kapitel von Unteragenten parallel bauen, prüft aber jede Einstellung selbst groß. Je Kapitel ein Bogen mit zwei Bildern je Einstellung an die Leitung.
@@ -38,3 +38,12 @@ Regeln, Kamera, Geräusche und häufige Fehler wie in `BAUAUFTRAG_17.md`. Wer es
 - Das Repository ist öffentlich und fast voll: keine Videos hinein, Bögen unter 400 KB, nichts Privates. Nie `git fetch origin` ohne Branchnamen (24 GB).
 - Unteragenten immer mit Modell `opus`.
 - Fragen und Meldungen an die Leitung, kurz, ganzer Filmtitel zuerst. Nie an den Kanalbetreiber.
+
+## Probestimmen einrichten
+Ordner außerhalb des Repositorys, je Modell ein Unterordner. Nur diese drei laden, andere gibt es dort nicht:
+```
+B=https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE
+for v in thorsten_emotional/medium/de_DE-thorsten_emotional-medium kerstin/low/de_DE-kerstin-low karlsson/low/de_DE-karlsson-low; do
+  n=$(basename $v); mkdir -p $n; curl -sSL -o $n/$n.onnx $B/$v.onnx; curl -sSL -o $n/$n.onnx.json $B/$v.onnx.json; done
+```
+Neue Rollen in `<ep>/stimmen_platzhalter.json` auf `N`, `MAMA` oder `PAPA` legen (Muster: `ep17-wetter/`). Diese Stimmen sind nur zum Planen und kommen nie in einen fertigen Film.
