@@ -1,0 +1,104 @@
+[
+{
+"id": "wecker.1",
+"sp": "N",
+"text": "Opas Wecker klingelt jede Nacht um drei Uhr zwölf. Seit zwanzig Jahren.",
+"tag": "[dry, amused, brisk]"
+},
+{
+"id": "wecker.2",
+"sp": "N",
+"text": "Er zieht die Jacke über den Schlafanzug und nimmt die Laterne. Um drei Uhr neunzehn steht er am Bahnübergang. Der Güterzug kommt. Opa hebt die Laterne. Der Zug ist vorbei. Opa geht wieder ins Bett.",
+"tag": "[matter of fact, a little proud of him]"
+},
+{
+"id": "wecker.3",
+"sp": "N",
+"text": "Die Schranke funktioniert. Das hat ihm die Bahn schriftlich gegeben. Viermal.",
+"tag": "[dry, bureaucratic]"
+},
+{
+"id": "wecker.4",
+"sp": "OPA",
+"text": "Schön. Weiß die Schranke das auch?",
+"tag": "[deadpan, perfectly calm, sly]"
+},
+{
+"id": "wecker.5",
+"sp": "N",
+"text": "Im Dorf nennen sie ihn Sankt Martin.",
+"tag": "[warm, amused]"
+},
+{
+"id": "wecker.6",
+"sp": "N",
+"text": "In der Nacht auf Dienstag fällt der Strom aus. Im ganzen Tal.",
+"tag": "[suddenly low and serious]"
+},
+{
+"id": "wecker.7",
+"sp": "N",
+"text": "Die Schranke bleibt oben. Der Nachtbus fährt auf die Schienen. Und geht aus. Zwölf Leute sitzen drin.",
+"tag": "[tense, quickening]"
+},
+{
+"id": "wecker.8",
+"sp": "N",
+"text": "Drei Uhr zwölf. Opas Wecker hängt auch am Strom.",
+"tag": "[quiet, tense]"
+},
+{
+"id": "wecker.9",
+"sp": "N",
+"text": "Opa schläft.",
+"tag": "[very quiet, warm, almost tender]"
+},
+{
+"id": "wecker.10",
+"sp": "N",
+"text": "Drei Uhr achtzehn. Im Zug sitzt ein Lokführer. Den Bus sieht er nicht. Er sieht nur: Da ist keine Laterne. Zum ersten Mal seit zwanzig Jahren.",
+"tag": "[tense, building, slowing down at the lantern]"
+},
+{
+"id": "wecker.11",
+"sp": "LOK",
+"text": "Wo ist der Alte? Da stimmt was nicht!",
+"tag": "[alarmed, then sharp and certain]"
+},
+{
+"id": "wecker.12",
+"sp": "N",
+"text": "Und er bremst.",
+"tag": "[short, decisive]"
+},
+{
+"id": "wecker.13",
+"sp": "N",
+"text": "Zwei Meter.",
+"tag": "[breathless relief, slow]"
+},
+{
+"id": "wecker.14",
+"sp": "N",
+"text": "Um vier klopft es bei Opa. Die beiden haben sich zwanzig Jahre lang gesehen, jede Nacht eine Sekunde.",
+"tag": "[warm, calm again]"
+},
+{
+"id": "wecker.15",
+"sp": "LOK",
+"text": "Sie waren nicht da. Ich hab mir Sorgen gemacht.",
+"tag": "[gruff, embarrassed, tender underneath]"
+},
+{
+"id": "wecker.16",
+"sp": "N",
+"text": "Opa hat jetzt einen Wecker zum Aufziehen. Um drei Uhr neunzehn hebt er die Laterne.",
+"tag": "[cheerful, light]"
+},
+{
+"id": "wecker.17",
+"sp": "N",
+"text": "Und der Zug hupt. Ganz leise.",
+"tag": "[warm, smiling, last words very slow]"
+}
+]

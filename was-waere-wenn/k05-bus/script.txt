@@ -15,4 +15,4 @@ N: Am Freitag sitzt der Chef selber am Steuer. Er hält in der Ahornstraße. Er 
 N: Eine Minute. Zwei Minuten. [p2.9]
 N: Hinter ihm winken vierzig Leute. [p1.9]
 N: Im neuen Fahrplan steht es jetzt drin. Ahornstraße, acht Uhr vier bis acht Uhr sechs. [p0.3]
-N: Kein Einstieg. Nur winken.
+N: Kein Einstieg. Nur winken. [p0.5]

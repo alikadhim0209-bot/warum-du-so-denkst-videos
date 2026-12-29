@@ -10,7 +10,7 @@ Chef (Anzug, falscher Schnurrbart) · Fahrer (weißer Schnauzer) · die Neue · 
 ## Orte
 Ahornstraße mit Almas Haus im Herbst, Almas Flur, Büro (**neu**, `k5_ahorn`). Der Bus ist der 3D-Bus aus „Opas Wecker“.
 
-## Einstellungen (Probestimmen, 1:12)
+## Einstellungen (Probestimmen, 1:13)
 | Nr | Sek. | Bild | Klang |
 |---|---|---|---|
 | 1 | 0,0 | Beschwerden über EINEN Bus. Alma sieht man erst nur als Hand am Fenster, ihr Gesicht erst in Bild "Hinter ihm winken vierzig Leute". | papier 0,3, papier 0,9, papier 2,0, papier 2,2 |
@@ -46,7 +46,7 @@ Ahornstraße mit Almas Haus im Herbst, Almas Flur, Büro (**neu**, `k5_ahorn`). 
 | 31 | 62,5 | Alma winkt, unten der Bus voller Hände | – |
 | 32 | 64,1 | (wie davor) | papier 64,2, ding 67,5, ding 68,5 |
 | 33 | 69,4 | Kein Einstieg. Nur winken. | – |
-| 34 | 70,7 | (wie davor) | – |
+| 34 | 70,6 | (wie davor) | – |
 
 **Fehlende Klänge:** keine. `stoppuhr_klick` und `tick` sind eingebaut.
 **Wasserzeichen:** Beschwerdebrief (Bild 1), Bus (2, 5), Fahrplan (32).

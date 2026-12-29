@@ -1,0 +1,22 @@
+milo.1 dry, amused, brisk
+milo.3 stern, instant, clipped
+milo.4 drier than before
+milo.5 stern, even faster
+milo.6 cheerful, then expecting the worst
+milo.7 formal, almost kind, then stern and clipped
+milo.8 indignant on behalf of the class, amused at the end
+milo.9 suspenseful, faster and faster
+milo.10 caught, trying to keep his dignity
+milo.11 deadpan boy, completely relaxed, dry wit
+milo.12 surprised, amused, enjoying every detail
+milo.13 slowing down, reading aloud, quietly noticing something
+milo.14 plain, quiet, no pity at all
+milo.15 very stern, official, ominous
+milo.16 quiet, a smile creeping in
+milo.17 stern as before, critical food judge
+milo.18 deadpan boy, long-suffering expert
+milo.19 warm, curious
+milo.20 solemn boy, confessing a serious crime
+milo.21 stern, but softer at the edges
+milo.22 warm, building
+milo.23 dry, very fond

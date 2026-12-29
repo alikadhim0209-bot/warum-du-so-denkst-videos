@@ -84,7 +84,7 @@ module.exports = (S0, T) => {
   // 15a Kein Einstieg. Nur winken.
   S(15, 's', 'nahf', k => { k.weg([.2, .6, 'lin']); k.cam([[0, 540, 830, 1.35], [k.d, 540, 830, 1.5]]); k.hand(1.2); raum(k, 'r_garten', .35); almafenster(k, { emo: 'joy' }); vorhang(k, .82); });
   // Letztes Bild schließt an das erste an: derselbe Schreibtisch, jetzt leer, Almas Brief im Rahmen, der Chef winkt
-  S([15, 'Nur'], 'c', 'tisch', k => { k.weg([.1, 0, 'lin']); k.cam([[0, 540, 920, 1.42], [k.d, 540, 930, 1.32]]); wand(k, c => { c.translate(-60, 0); c.scale(.62, .62); shape(c, rr(-470, -610, 940, 1180, 14), '#c9973a', { lw: 16, shW: 30 }); almabrief(c, 0, 9); }); k.hand(1.8); raum(k, 'r_wohnung', .3); A(k, 'chef', [.05, 1.35], { blick: -92, emo: 'happy', arms: { L: [.15, .05, 'open', 0, 'front'], R: [.42, -.6 + .08 * Math.sin(k.t * 9), 'open', 0, 'front'] } }); }, { off: .35 });
+  S([15, 'Nur'], 'c', 'tisch', k => { k.weg([.1, 0, 'lin']); k.cam([[0, 432, 920, 1.34], [k.d, 450, 925, 1.24]]); wand(k, c => { c.translate(120, 30); c.scale(.74, .74); shape(c, rr(-470, -610, 940, 1180, 14), '#c9973a', { lw: 16, shW: 30 }); almabrief(c, 0, 9); }); k.hand(1.8); raum(k, 'r_wohnung', .3); A(k, 'chef', [.05, 1.35], { blick: -92, emo: 'happy', arms: { L: [.15, .05, 'open', 0, 'front'], R: [.42, -.6 + .08 * Math.sin(k.t * 9), 'open', 0, 'front'] } }); }, { off: .2 });
 
   // ---------- Kleinteile ----------
   function alma(k, y, nah) { const s = Math.sin(k.t * 3.1); const f = A(k, 'alma', [0, y], { blick: 91, legs: 'walk', freq: .75, arms: { L: [.2, .42, 'grip', 0, 'front'], R: [.2, .42, 'grip', 0, 'front'] }, lean: 3 }); k.prop('k5_rollator', { welt: [0, y + .42], s: 1.0, schatten: .6 }); return f; }

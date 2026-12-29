@@ -1,0 +1,21 @@
+ausgang.1 dry, amused, brisk
+ausgang.2 fast, deadpan
+ausgang.3 stern, impatient, chairing a meeting
+ausgang.4 sympathetic, amused
+ausgang.5 deadpan, like breaking news
+ausgang.6 fast, mysterious
+ausgang.7 polite, timid, a bit lost
+ausgang.8 excited, breathless, delighted
+ausgang.9 cheerful, then sly
+ausgang.10 deadpan, resigned
+ausgang.11 festive, quick
+ausgang.12 beaming, overjoyed, solemn at the end
+ausgang.13 desperate, relieved, shouting
+ausgang.14 very dry
+ausgang.15 festive, then perfectly flat
+ausgang.16 curious, slower, conspiratorial
+ausgang.17 whispering across to him, polite, a little desperate
+ausgang.18 matter of fact, warm
+ausgang.19 slowing down, full of wonder
+ausgang.20 thrilled little girl, calling from the doorway
+ausgang.21 flat, comfortable, not even looking up

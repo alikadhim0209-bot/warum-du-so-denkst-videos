@@ -1,0 +1,26 @@
+{
+ "N": {
+  "name": "Enno",
+  "voice_id": "0ZCNS8ylUzwSNXteStas"
+ },
+ "KRUSE": {
+  "name": "Christian",
+  "voice_id": "A3zVAMPSHAGDmSEDcIbz"
+ },
+ "RAETIN": {
+  "name": "Irene",
+  "voice_id": "NkMe1eztMQReztnhYfeX"
+ },
+ "BEAMTER": {
+  "name": "Willy Lübke",
+  "voice_id": "U2swAVvmpE98PJAkPUMP"
+ },
+ "FRAU": {
+  "name": "Maria",
+  "voice_id": "BzlFz2ECxs3AuwflSpSK"
+ },
+ "KIND": {
+  "name": "Quirky",
+  "voice_id": "D2z0vTYS2LVarc0bUt1u"
+ }
+}
