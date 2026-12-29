@@ -33,3 +33,6 @@ if ANSICHT == 'r':
     _F('d_knopf', *zug((.22, .28, 1.4), (-.42, 2.5, 1.24), (-.12, .5, 1.38), (-.42, 2.5, 1.26), 27, 3), ohne=_o, vorher=_vor)
     # d_leer: vom Fenster zur offenen Tuer links, rechts der leere Stuhl
     _F('d_leer', *zug((-1.35, 4.25, 1.45), (.5, .6, .92), (-1.2, 4.0, 1.38), (.46, .6, .92), 24, 3), ohne=gruppen('h'), vorher=lambda: _vor(True))
+# Folge 17, Teil F, 05 wolke: Zahnarzt kniet mit Blumen vor dem Stuhl
+if ANSICHT == 'a':
+    _F('e17_kniet', *zug((-1.35, .35, 1.25), (.05, 2.9, 1.0), (-.95, .75, 1.15), (.08, 2.9, 1.02), 27, 2), puppen=[_du], ohne=gruppen('v'))

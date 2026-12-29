@@ -1,9 +1,9 @@
 // Pommes: vierzehn, kniehoch (Schulter 44 cm), sandfarbenes Zottelfell, graue Schnauze, ein Ohr steht, eines haengt, rotes Halsband.
 // Echte 3D-Punkte (vorn f, hoch u, seitlich q in Metern), gedreht mit dreh und flach gezeichnet. Haltungen werden weich gemischt.
-// P 'pommes17' { dreh, kopf (Grad), nick (Grad, + = Nase runter), posen: { stand: .., sitz: .., liegt: .., schlaf: .. } Gewichte, gang (Phase), geht 0..1, wedel (-1..1), rute 0..1 (0 haengt, 1 hoch), lid 0..1 (1 = zu), maul 0..1 (gaehnt), ohr -1..1 (gespitzt), pfote 0..1, nass 0..1, seufz 0..1, look [x, y], zunge }
+// P 'pommes17' { dreh, kopf (Grad), nick (Grad, + = Nase runter), posen: { stand: .., sitz: .., liegt: .., schlaf: .. } Gewichte, gang (Phase), geht 0..1, wedel (-1..1), rute 0..1 (0 haengt, 1 hoch), grau 0..1 (0 = jung, Schnauze braun), lid 0..1 (1 = zu), maul 0..1 (gaehnt), ohr -1..1 (gespitzt), pfote 0..1, nass 0..1, seufz 0..1, look [x, y], zunge }
 const R = require('../engine/rig.js'), { INK, col, shade, shape, line, ell, smooth } = R, P = require('../engine/props.js');
 const D = Math.PI / 180, mix = (a, b, k) => a + (b - a) * k, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), rnd = i => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
-const F0 = '#e0b67c', FD = '#b98549', FH = '#f3d9ac', GR = '#eee7dc', GRD = '#c9beb0', NASE = '#33222f', ROT = '#d6322c', M = 400;
+const F0 = '#e0b67c', FD = '#b98549', FH = '#f3d9ac', GR0 = '#eee7dc', GRD0 = '#c9beb0', NASE = '#33222f', ROT = '#d6322c', M = 400;
 // Schulter, Huefte (f, u, r), Kopf (f, u), Vorderpfote f, Hinterpfote f, Art
 const POSE = {
   stand: { S: [.185, .335, .125], H: [-.2, .325, .118], B: [0, .315, .122], K: [.345, .545], v: .2, h: -.235, el: .2, kn: .0, liegt: 0, sitz: 0 },
@@ -21,7 +21,9 @@ const spitz = p => c => { const n = p.length; c.moveTo((p[n - 1][0] + p[0][0]) /
 const fuell = (c, w, f) => { c.beginPath(); w(c); c.fillStyle = col(f); c.fill(); };
 const haar = (c, x, y, l, w, b, f) => { c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + Math.cos(w) * l * .5 + Math.cos(w + 1.57) * l * .18, y + Math.sin(w) * l * .5 + Math.sin(w + 1.57) * l * .18, x + Math.cos(w) * l, y + Math.sin(w) * l); c.lineWidth = b; c.lineCap = 'round'; c.strokeStyle = col(f); c.stroke(); };
 
+const fm = (a, b, k) => '#' + [1, 3, 5].map(i => Math.round(mix(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), k)).toString(16).padStart(2, '0')).join('');
 function pommes(c, o, t) {
+  const alt = o.grau === undefined ? 1 : o.grau, GR = alt === 1 ? GR0 : fm('#d29a58', GR0, alt), GRD = alt === 1 ? GRD0 : fm('#b07a3e', GRD0, alt); // grau 0..1: jung = braune Schnauze (Fotos in 03)
   const G = o.posen || { [o.pose || 'stand']: 1 }, ges = Object.values(G).reduce((a, b) => a + b, 0) || 1, w3 = f => { let r = null; for (const n in G) { if (!G[n]) continue; const v = f(POSE[n]), k = G[n] / ges; r = r === null ? (Array.isArray(v) ? v.map(x => x * k) : v * k) : Array.isArray(v) ? r.map((x, i) => x + v[i] * k) : r + v * k; } return r; };
   const d0 = ((o.dreh === undefined ? 60 : o.dreh) + 540) % 360 - 180, s = Math.sin(d0 * D), z = Math.cos(d0 * D), geht = o.geht || 0, ph = o.gang || 0, atem = Math.sin(t * 1.9) * .004 * (1 + (o.seufz || 0)) + (o.seufz || 0) * .016, na = o.nass || 0;
   const FE = na ? R.shade(F0, -.2 * na) : F0, DU = shade(FE, -.24), tief = (na ? mix(15, 9, na) : 15), fall = .5 + .9 * na;
