@@ -8225,5 +8225,1271 @@
     "neu": "Schau auf die Tankanzeige: Das zeigt dir ein winziger Pfeil!"
    }
   ]
+ },
+ "65-falsche-haltestelle": {
+  "kanal": "Ali.Clips",
+  "vier_saetze": {
+   "neu": "Bei manchen Pflegeheimen steht eine Bushaltestelle, an der mit Absicht nie ein Bus hält, und ausgerechnet der Mann, der dort am lautesten auf den Bus schimpft, ist der, für den sie gebaut wurde.",
+   "irrtum": "Alle glauben: Der Mann im Anzug steckt fest, und mit der alten Dame, die jeden Tag dasitzt, nie einsteigt und etwas in ihrer Tasche versteckt, stimmt etwas nicht. In Wirklichkeit wohnt er im Heim, und sie ist die Frau, zu der er nach Hause will.",
+   "uhr": "Es ist Hochzeitstag, seine Frau wartet, und der Bus kommt nicht. Dann fährt einer vorbei, dann will er zu Fuß los, dann beobachtet eine Fremde die beiden und kommt näher. Der Blumenstrauß verliert dabei immer mehr Blütenblätter.",
+   "beweis": "Solche Scheinhaltestellen gibt es wirklich, zuerst bekannt wurde die am Seniorenzentrum Benrath in Düsseldorf. Im Film steckt der Beweis in seinen Schuhen: Er trägt vom ersten Bild an Hausschuhe zum Anzug. Man kann zurückspulen und nachsehen."
+  },
+  "muster": "Vorbild: Zug (Ali.Clips, YouTube 351.000) | Muster: 1. Sekunde 0 bis 3 ein wütender Mensch mitten in der Handlung. 2. Offene Fragen in Kette: Warum kommt kein Bus? Wem winkt der Fahrer? Was versteckt sie in der Tasche? Wer ist die Fremde? 3. Alle 6 bis 10 Sekunden kippt es: Bus fährt vorbei, er will zu Fuß los, sie steigt nie ein, eine Fremde beobachtet sie, die Haltestelle ist falsch. 4. Drei Antworten in steigender Stärke: Die Haltestelle ist falsch, sie ist für ihn da und nicht für sie, und die Dame ist seine Frau. Die letzte fällt rund 4 Sekunden vor Schluss. 5. Rund 71 Sekunden, der Titel nennt nur das Rätsel. | neu: Thema, Figuren, Ort, Wendung, erster Satz, Titel (6 von 6 neu). NEUES MUSTER: Niemand streitet darum, wer recht hat, und niemand behält recht. Der Zuschauer hat die beiden Rollen vertauscht: Er verdächtigt die Dame, dabei geht es um den Mann. | Geprüfte Titel: Sie sitzt jeden Tag an der Haltestelle und steigt nie ein (gewählt, 57 Zeichen); 38 Minuten kein Bus, und die alte Dame lächelt nur; Der Busfahrer winkt und hält einfach nicht an; Sein Hochzeitstag, aber der Bus kommt nie; Er tobt an der Haltestelle, sie weiß warum; Er will zu seiner Frau, aber kein Bus hält; Diese alte Dame wartet nicht auf den Bus; Was versteckt die alte Dame an der Haltestelle?; An dieser Haltestelle stimmt etwas nicht; Er wartet auf den Bus, sie wartet auf etwas anderes.",
+  "geschichte": "Ein Mann mit Blumenstrauß tobt an einer Bushaltestelle: Es ist Hochzeitstag, seine Frau wartet, und kein Bus kommt. Neben ihm schmunzelt eine alte Dame. Ein Bus fährt vorbei, der Fahrer winkt nur. Der Mann will zu Fuß los, sie hält ihn mit einer einzigen Frage auf. Sie ist jeden Tag hier, steigt nie ein und hält ihre Tasche auffällig fest. Als sie nach seiner Frau fragt, wird er leise und schwärmt von deren Apfelkuchen. Da raschelt die Hecke, eine Fremde beobachtet die beiden, kommt heraus, bringt Kaffee und vertröstet ihn auf den nächsten Bus. Das stimmt nicht: Die Haltestelle ist mit Absicht falsch und gehört zu einem Pflegeheim. Alle denken, sie sei für die alte Dame. Aber er wohnt hier. Und die Dame? Sie öffnet endlich ihre Tasche: Apfelkuchen, und zwar von seiner Frau, seit fünfzig Jahren. Morgen ist für ihn wieder Hochzeitstag. Geändert gegenüber der ersten Fassung: Der Kuchen kam schon in der Mitte, dadurch erriet man das Ende rund 25 Sekunden zu früh. Jetzt ist er die Pointe, und die geheimnisvolle Tasche ist der zweite Haken in der Mitte. Die Rückblende in die Küche ist gestrichen, damit bleibt es bei einem einzigen Ort mit Garten dahinter.",
+  "skript": "„Achtunddreißig Minuten! Und kein Bus! Meine Frau wartet! Heute ist unser Hochzeitstag!“ Neben ihm schmunzelt eine alte Dame. „Finden Sie das lustig?“ „Ein bisschen“, sagt sie. Da! Ein Bus! Krawatte gerade, Arm hoch! Und der? Fährt vorbei! Der Fahrer winkt sogar! Aber wem? „Dann eben zu Fuß!“ „Und wenn der Bus genau dann kommt?“, fragt sie. Mist. Er setzt sich wieder. „Warten Sie auch schon lange?“ „Ich bin jeden Tag hier. Aber ich steige nie ein.“ Nie? Warum denn nicht? Und was versteckt sie in der Tasche? „Wie ist denn Ihre Frau so?“ Da wird er leise. „Keine backt so guten Apfelkuchen.“ Da raschelt die Hecke. Eine Fremde beobachtet die beiden! Sie kommt näher! Mit Kaffee? „Der nächste Bus kommt später!“ Stimmt nicht! Hier hält nie ein Bus! Mit Absicht! So eine falsche Haltestelle steht wirklich bei manchen Pflegeheimen. Manche Bewohner vergessen vieles und wollen nach Hause. Hier sollen sie warten, statt sich zu verlaufen. Wohnt die Dame also hier? Nein! Er wohnt hier! Und wer ist dann die Dame? Sie öffnet ihre Tasche. Apfelkuchen! Er kaut und stutzt. „Der schmeckt ja wie von meiner Frau!“ „Ist er auch“, sagt sie. „Ich backe ihn dir seit fünfzig Jahren.“ Und morgen ist wieder Hochzeitstag.",
+  "stimme": "[furious] „Achtunddreißig Minuten! Und kein Bus! Meine Frau wartet! Heute ist unser Hochzeitstag!“ [calm] Neben ihm schmunzelt eine alte Dame. [annoyed] „Finden Sie das lustig?“ [amused] „Ein bisschen“, sagt sie. [excited] Da! Ein Bus! Krawatte gerade, Arm hoch! Und der? … Fährt vorbei! [surprised] Der Fahrer winkt sogar! Aber wem? [annoyed] „Dann eben zu Fuß!“ [mischievously] „Und wenn der Bus genau dann kommt?“, fragt sie. … Mist. Er setzt sich wieder. [calm] „Warten Sie auch schon lange?“ „Ich bin jeden Tag hier. Aber ich steige … nie ein.“ [curious] Nie? Warum denn nicht? [whispers] Und was versteckt sie in der Tasche? [warmly] „Wie ist denn Ihre Frau so?“ Da wird er leise. [softly] „Keine backt so guten … Apfelkuchen.“ [urgent] Da raschelt die Hecke. Eine Fremde beobachtet die beiden! Sie kommt näher! [surprised] Mit Kaffee? [cheerfully] „Der nächste Bus kommt später!“ [serious] Stimmt nicht! Hier hält … nie ein Bus! Mit Absicht! [calm] So eine falsche Haltestelle steht wirklich bei manchen Pflegeheimen. Manche Bewohner vergessen vieles und wollen nach Hause. Hier sollen sie warten, statt sich zu verlaufen. [curious] Wohnt die Dame also hier? … Nein! [softly] Er wohnt hier! [curious] Und wer ist dann die Dame? Sie öffnet ihre Tasche. Apfelkuchen! Er kaut und stutzt. [surprised] „Der schmeckt ja wie … von meiner Frau!“ [warmly] „Ist er auch“, sagt sie. „Ich backe ihn dir seit … fünfzig Jahren.“ [amused] Und morgen ist wieder Hochzeitstag.",
+  "hook_text": "Heute ist Hochzeitstag!",
+  "erstes_bild": "Goldener Herbsttag, offene Haltestelle unter einer Linde: nur Holzbank, Schildmast und grüner Mülleimer, kein Wartehäuschen. Ein eleganter Mann im nachtblauen Anzug tritt mit Schwung gegen den Mülleimer, in der Faust einen orangegelben Dahlienstrauß, aus dem Blütenblätter fliegen. Sein Gesicht ist zu uns gedreht, der Mund mitten im Ruf. Links auf der Bank sitzt ruhig die alte Dame im korallenroten Mantel, die Hände auf ihrer Tasche, und zieht nur eine Augenbraue hoch. Der Fuß liegt in Bewegungsunschärfe am unteren Bildrand, die dunkelblauen Filzhausschuhe sind schon da, wirken aber wie dunkle Halbschuhe. Vorschaubild-Idee 2, Mittelpunkt: Strauß und Gesicht leuchten, alles andere ist matter.",
+  "schleife": "Beim letzten Satz ist es der nächste Morgen: gleiche Bank, gleiches Licht wie in Bild 1. Er kommt mit einem frischen Dahlienstrauß, schaut auf die Armbanduhr und holt mit dem Fuß aus. Der Schnitt sitzt im Ausholen, und Bild 1 beginnt mit dem Tritt und „Achtunddreißig Minuten!“. Beim zweiten Ansehen sieht man die Hausschuhe, die leicht welke Dahlie an ihrem Mantel (die von gestern), dass der Busfahrer ihr zuwinkt und dass sie beim Wort Apfelkuchen schnell wegschaut.",
+  "titel": "Sie sitzt jeden Tag an der Haltestelle und steigt nie ein",
+  "beschreibung": "Schau ihn dir ein zweites Mal an und achte auf seine Schuhe. Solche Haltestellen gibt es wirklich: Vor dem Seniorenzentrum Benrath in Düsseldorf wurde eine genaue Kopie einer normalen Haltestelle aufgestellt, an der nie ein Bus hielt. Berichte darüber gab es schon 2008. Sie war für Menschen mit Demenz gedacht, die nach Hause wollten und sich dabei verlaufen konnten. Die Pfleger sagten ihnen, der Bus komme später, und luden sie auf einen Kaffee ein. Am Anfang sollen sogar Nachbarn dort auf den Bus gewartet haben. Später gab es solche Haltestellen auch anderswo, 2018 zum Beispiel in einer Klinik in Osnabrück. Unumstritten ist das nicht: Kritiker sagen, man täuscht damit Menschen mit Demenz und nimmt sie nicht ernst. Das Paar, die Pflegerin und alle Gespräche sind frei erfunden. #Demenz #Pflege #Haltestelle #Shorts",
+  "kommentar": "Freundlicher Trick oder gemeine Lüge: Wie würdest du es bei deinen eigenen Eltern machen, und warum? Und an welcher Stelle hast du gemerkt, wer sie ist?",
+  "tags": [
+   "Haltestelle",
+   "Demenz",
+   "Pflegeheim",
+   "Bus",
+   "Scheinhaltestelle",
+   "Liebe",
+   "Hochzeitstag",
+   "Alltag",
+   "Pflege",
+   "Shorts"
+  ],
+  "figuren": [
+   {
+    "name": "Der Mann mit den Blumen",
+    "aussehen": "Um die siebzig, wirkt aber zehn Jahre jünger: groß, breitschultrig, aufrecht. Olivfarbene warme Haut, dichtes, nach hinten gekämmtes silbernes Haar mit Welle, kräftige dunkle Brauen, gepflegter dichter silberner Schnurrbart, kein Bart am Kinn, keine Brille, haselnussgrüne wache Augen mit Lichtpunkt, klare Kieferlinie, Lachfalten. Nachtblauer Anzug, weißes Hemd, sonnengelbe Krawatte, silberne Armbanduhr, schmaler goldener Ehering rechts. Dunkelblaue Filzhausschuhe mit fester Sohle, aus der Entfernung wie Halbschuhe. Strauß aus orangen und gelben Dahlien, mit Küchengarn gebunden, aus dem Garten des Heims.",
+    "rolle": "Hauptfigur. Wirkt wie der wütende, wichtige Fahrgast und lebt in Wahrheit in dem Heim hinter der Hecke. Laut, stolz und liebevoll, sobald es um seine Frau geht. Er wird nie als dumm gezeigt: Seine Wut kommt daher, dass er sie nicht warten lassen will."
+   },
+   {
+    "name": "Die alte Dame",
+    "aussehen": "Mitte siebzig, schlank, sehr aufrecht. Warme braune Haut, kurze dichte silberne Locken, dunkelbraune Augen mit Lichtpunkt, hohe Wangenknochen, dezenter roter Lippenstift, kleine Perlenohrringe, keine Brille. Korallenroter Wollmantel, petrolfarbenes Halstuch, dunkelgraue Hose, geputzte schwarze Schnürschuhe. Am Kragen eine leicht welke orange Dahlie. Gleicher schmaler goldener Ehering rechts wie er, vor Bild 25 nie nah zu sehen. Große helle Stofftasche auf dem Schoß.",
+    "rolle": "Zweite Hauptfigur mit Würde und trockenem Witz. Sie sagt den ganzen Film über kein unwahres Wort. Der Zuschauer hält sie für die Rätselhafte, dabei ist sie seine Frau, die ihn jeden Tag besucht."
+   },
+   {
+    "name": "Die Fremde hinter der Hecke",
+    "aussehen": "Um die dreißig, vietnamesische Familie, helle warme Haut, langes schwarzes Haar in einem hohen lockeren Knoten, freundliche dunkle Augen mit Lichtpunkt, Grübchen. Langer hellgrauer Mantel, bis Bild 18 zugeknöpft. Darunter ein türkisfarbener Kasack, der erst ab Bild 19 zu sehen ist.",
+    "rolle": "Pflegerin. Wirkt erst wie eine Beobachterin mit einem Geheimnis, bringt dann zwei Becher Kaffee."
+   },
+   {
+    "name": "Busfahrer (Statist)",
+    "aussehen": "Um die fünfzig, rundes freundliches Gesicht, Glatze, hellblaues Hemd, nur hinter der Scheibe zu sehen.",
+    "rolle": "Fährt vorbei und winkt der Dame zu, weil er sie jeden Tag dort sieht."
+   },
+   {
+    "name": "Bewohner (Statisten)",
+    "aussehen": "Drei bis vier einfache Figuren verschiedenen Alters mit bunten Strickjacken im Garten des Heims.",
+    "rolle": "Nur ab Bild 19 im Hintergrund, ruhig und würdevoll."
+   }
+  ],
+  "bilder": [
+   {
+    "satz": "„Achtunddreißig Minuten! Und kein Bus!",
+    "bild": "Der Mann schreit und tritt gegen den grünen Kunststoffmülleimer, Blütenblätter fliegen aus dem Strauß. Links auf der Bank die Dame mit hochgezogener Braue. Auf kein Bus reißt er den Arm zur Straße: völlig leer, nur Laub weht darüber. Zeichen: @alis.clips_22 mit 22 groß auf der Vorderseite des Mülleimers, nahe der Bildmitte. Füße nur in Bewegungsunschärfe am unteren Rand.",
+    "kamera": "Halbnah von der Straße aus, leicht von unten, schneller weicher Ranzoom auf sein Gesicht, dann kurzer Schwenk mit seinem Arm",
+    "ton": "Dumpfer Schlag auf Kunststoff, Klappern, wütendes Schnauben, Vögel, leichter Wind"
+   },
+   {
+    "satz": "Meine Frau wartet! Heute ist unser Hochzeitstag!“",
+    "bild": "Er tippt auf die Armbanduhr und hält den Strauß hoch. Auf Hochzeitstag schaut er auf die Blumen, für einen Moment wird sein Gesicht weich, dann wieder wütend.",
+    "kamera": "Langsame Fahrt von der Uhr hoch zum Strauß und in sein Gesicht",
+    "ton": "Uhr tickt, Blumenpapier raschelt, verspielte Musik setzt ein"
+   },
+   {
+    "satz": "Neben ihm schmunzelt eine alte Dame.",
+    "bild": "Die Schärfe wechselt von ihm auf die Dame. Sie sitzt kerzengerade da, wischt ein Blütenblatt von ihrer Tasche und schmunzelt mit einem Mundwinkel. Zeichen: aufgedruckt auf der großen Stofftasche auf ihrem Schoß, nahe der Bildmitte.",
+    "kamera": "Seitliche Fahrt an seiner Schulter vorbei auf sie, ruhig, sie bleibt links der Mitte",
+    "ton": "Stoff raschelt, leises Lachen der Dame, Musik kurz leiser"
+   },
+   {
+    "satz": "„Finden Sie das lustig?“ „Ein bisschen“, sagt sie.",
+    "bild": "Er beugt sich vor, die Krawatte baumelt zwischen beiden. Sie lässt sich Zeit, schaut hoch und hält zwei Finger einen Spalt auseinander. Er schnappt nach Luft.",
+    "kamera": "Beide im Profil, bei ihrer Antwort Schnitt auf ihr Gesicht groß",
+    "ton": "Wütendes Schnauben, kurze Stille"
+   },
+   {
+    "satz": "Da! Ein Bus! Krawatte gerade, Arm hoch!",
+    "bild": "Hinten in der Allee taucht ein blauer Bus auf. Der Mann zieht hastig die Krawatte gerade, streicht den Schnurrbart glatt, bleibt auf dem Gehweg hinter der Bordsteinkante stehen und hebt den Arm mit dem Strauß.",
+    "kamera": "Über seine Schulter auf den herankommenden Bus, dann kurz nah auf Krawatte und Arm",
+    "ton": "Bus kommt näher, Stoffzupfen, Musik steigt an"
+   },
+   {
+    "satz": "Und der? Fährt vorbei!",
+    "bild": "Der Bus zieht an ihm vorbei, ohne langsamer zu werden. Haar, Krawatte und Laub wehen, der Arm bleibt starr oben. Zeichen: groß auf der Seitenwand des Busses, läuft genau durch die Bildmitte.",
+    "kamera": "Feste Position gegenüber, der Bus wischt durchs ganze Bild und gibt den Mann wieder frei",
+    "ton": "Lautes Vorbeifahren, Windstoß, Whoosh genau auf vorbei"
+   },
+   {
+    "satz": "Der Fahrer winkt sogar! Aber wem?",
+    "bild": "Kurz nah: Der Fahrer winkt fröhlich durch die Seitenscheibe. Der Mann winkt verwirrt zurück und merkt, dass der Blick an ihm vorbeiging. Hinter ihm, nur kurz am Bildrand, sinkt gerade die Hand der Dame.",
+    "kamera": "Vom Bus aus gesehen, die Kamera fährt mit, Mann und Dame ziehen vorbei, der Blick bleibt auf seinem ratlosen Gesicht",
+    "ton": "Zwei kurze freundliche Huptöne, Bus wird leiser"
+   },
+   {
+    "satz": "„Dann eben zu Fuß!“ „Und wenn der Bus genau dann kommt?“, fragt sie.",
+    "bild": "Er klemmt den Strauß unter den Arm und marschiert los. Nach wenigen Schritten schaut er nach links und nach rechts, einen Augenblick zu lang: Er weiß den Weg nicht. Hinter ihm sitzt die Dame, sie ruft es ihm nach, ohne sich umzudrehen, und klopft neben sich auf die Bank. Er erstarrt mitten im Schritt.",
+    "kamera": "Mitfahrt von vorn auf Brusthöhe, hält weich an, als er stehen bleibt, Schärfe wechselt zur Dame hinter ihm. Füße nicht im Bild",
+    "ton": "Schritte im Laub, Krähe weit weg, zweimal Klopfen auf Holz"
+   },
+   {
+    "satz": "Mist. Er setzt sich wieder.",
+    "bild": "Er stapft zurück und lässt sich auf die Bank plumpsen. Ein Blütenblatt segelt ihm auf die Nase, sie schaut stur geradeaus. Zeichen: auf ihrer Stofftasche in der Bildmitte neben ihm.",
+    "kamera": "Bank von vorn, ruhig, ganz leicht näher",
+    "ton": "Schritte zurück, Bank knarrt, langes Seufzen, kleines Boing"
+   },
+   {
+    "satz": "„Warten Sie auch schon lange?“ „Ich bin jeden Tag hier. Aber ich steige nie ein.“",
+    "bild": "Beide schauen auf die leere Straße, dann er zu ihr. Sie sagt es ganz selbstverständlich und zupft die leicht welke Dahlie an ihrem Kragen zurecht. Er sieht die Blume nicht.",
+    "kamera": "Frontal auf beide, langsame Fahrt heran, bei jeden Tag nur noch ihr Gesicht",
+    "ton": "Musik wechselt zu leiser Spannung, Laub rieselt"
+   },
+   {
+    "satz": "Nie? Warum denn nicht?",
+    "bild": "Gleiche Bank im Zeitraffer: Nur die Dame sitzt da, das Licht wandert, Autos und Busse huschen als Streifen vorbei, das Laub häuft sich. Kein Mal steht sie auf.",
+    "kamera": "Feste Position gegenüber der Bank, Licht und Laub wechseln weich",
+    "ton": "Uhr tickt, mehrere Wischgeräusche"
+   },
+   {
+    "satz": "Und was versteckt sie in der Tasche?",
+    "bild": "Zurück im Jetzt: Er schielt neugierig auf ihre Tasche, in der sich etwas Kantiges abzeichnet. Sie zieht sie sofort näher an sich und hält sie mit beiden Händen oben zu. Der Handrücken mit dem Ring bleibt verdeckt. Zeichen: groß auf der Vorderseite der Stofftasche, Bildmitte.",
+    "kamera": "Langsame Fahrt auf die Tasche in der oberen Bildhälfte, dann hoch zu ihrem Gesicht",
+    "ton": "Stoff raschelt, tiefer Streicherton, kurze Stille"
+   },
+   {
+    "satz": "„Wie ist denn Ihre Frau so?“ Da wird er leise.",
+    "bild": "Die Dame fragt, ohne ihn anzusehen. Seine Schultern sinken, die Zornesfalten verschwinden, er dreht den Strauß in den Händen.",
+    "kamera": "Nah auf ihr Gesicht, Schärfe wandert zu ihm, ganz ruhige Fahrt",
+    "ton": "Warmes Klavier setzt ein, Vögel, Mann atmet aus"
+   },
+   {
+    "satz": "„Keine backt so guten Apfelkuchen.“",
+    "bild": "Er schließt die Augen, schnuppert, als stünde der Kuchen vor ihm, und lächelt wie ein Junge. Die Dame schaut schnell zur anderen Seite weg.",
+    "kamera": "Sehr nah auf sein Gesicht, sie unscharf dahinter",
+    "ton": "Klavier, leises Männerlachen"
+   },
+   {
+    "satz": "Da raschelt die Hecke. Eine Fremde beobachtet die beiden!",
+    "bild": "Auf raschelt zucken die Blätter der hohen dichten Hecke hinter der Bank. Die Kamera gleitet darauf zu: Zwischen den Blättern zwei dunkle Augen, die ohne zu blinzeln herüberschauen. Dahinter nur helles Gegenlicht im Dunst, kein Gebäude.",
+    "kamera": "Langsame Fahrt über die Köpfe der beiden zur Hecke, endet nah auf den Augen",
+    "ton": "Zweige rascheln, Klavier bricht ab, ein tiefer Streicherton"
+   },
+   {
+    "satz": "Sie kommt näher! Mit Kaffee?",
+    "bild": "Die Fremde schiebt sich durch die Lücke in der Hecke und geht langsam auf den Rücken des Mannes zu, erst nur grauer Mantel und Gesicht. Auf Kaffee fährt der Blick auf ihre Hände: zwei dampfende Becher. Er dreht sich um und strahlt. Zeichen: auf dem vorderen Becher, nahe der Bildmitte.",
+    "kamera": "Kamera weicht vor ihr zurück, senkt sich auf Kaffee weich auf die Becher in der oberen Bildhälfte",
+    "ton": "Schritte im Laub, Spannung steigt und löst sich mit einem kleinen Glitzern"
+   },
+   {
+    "satz": "„Der nächste Bus kommt später!“",
+    "bild": "Sie hält ihm einen Becher hin und lächelt freundlich. Er nimmt ihn, der Strauß liegt jetzt auf seinem Schoß, und brummt zufrieden. Den zweiten Becher bekommt die Dame, die beiden Frauen wechseln einen kurzen Blick. Zeichen: auf dem Becher in seiner Hand, nahe der Bildmitte.",
+    "kamera": "Von vorn auf alle drei, Fremde in der Mitte hinter der Bank",
+    "ton": "Leises Männerbrummen, darunter beginnt ein ansteigender Ton"
+   },
+   {
+    "satz": "Stimmt nicht! Hier hält nie ein Bus!",
+    "bild": "Schnitt auf das Haltestellenschild von unten gegen den Himmel. Auf nie rutscht der Blick am Mast herunter zum Fahrplankasten: Er ist innen völlig leer. Kein Kanalzeichen, das ist der Beweis.",
+    "kamera": "Schnelle, weich endende Fahrt vom Schild zum leeren Kasten in der oberen Bildhälfte",
+    "ton": "Ansteigender Ton endet in einem gedämpften Einschlag genau auf nie, dann Stille"
+   },
+   {
+    "satz": "Mit Absicht! So eine falsche Haltestelle steht wirklich bei manchen Pflegeheimen.",
+    "bild": "Die Kamera steigt vom Schild über die Hecke. Zum ersten Mal sieht man, was dahinter liegt: ein freundliches Haus mit Garten, Dahlienbeete in Orange und Gelb, Bewohner in bunten Strickjacken, ein Kiesweg genau zur Lücke in der Hecke. Unten öffnet die Fremde den grauen Mantel, darunter ein türkisfarbener Kasack. Kein Name am Haus.",
+    "kamera": "Ruhige Kranfahrt nach oben, Bank unten, Haus und Garten in der oberen Bildhälfte",
+    "ton": "Klavier setzt wieder ein, Vögel, Schritte auf Kies"
+   },
+   {
+    "satz": "Manche Bewohner vergessen vieles und wollen nach Hause.",
+    "bild": "Alles schaut nach der alten Dame aus: Sie blickt still die leere Straße hinunter, das Halstuch weht. Der Mann ist nur als Schulter am Rand zu sehen. Der Zuschauer soll glauben, es gehe um sie. Zeichen: auf der Stofftasche auf ihrem Schoß, nahe der Bildmitte.",
+    "kamera": "Langsame Fahrt von der Straße auf sie zu",
+    "ton": "Klavier, Wind, Laub"
+   },
+   {
+    "satz": "Hier sollen sie warten, statt sich zu verlaufen.",
+    "bild": "Ihr Blick die Straße hinunter: Sie teilt sich im Herbstdunst in mehrere Wege, die alle gleich aussehen. Dann zurück zur Bank, die warm in der Sonne liegt, ein Bewohner am Gartentor winkt herüber, die Dame winkt zurück.",
+    "kamera": "Ruhiger Halbkreis von der Straße zurück auf die Bank",
+    "ton": "Wind, leises Laub, Klavier"
+   },
+   {
+    "satz": "Wohnt die Dame also hier? Nein! Er wohnt hier!",
+    "bild": "Ihre Füße: geputzte Straßenschuhe. Die Kamera gleitet am Boden entlang weiter. Auf Er wohnt hier stehen da die dunkelblauen Filzhausschuhe unter der Anzughose, groß und scharf in der oberen Bildhälfte. Langsam hoch in sein ahnungsloses, zufriedenes Gesicht. Kein Kanalzeichen, das ist der Beweis.",
+    "kamera": "Ganz tief am Boden, Fahrt von ihren Schuhen zu seinen, dann hoch bis zum Gesicht",
+    "ton": "Musik hält an, ein einzelner Klavierton auf Er, Filzsohlen schlurfen leise"
+   },
+   {
+    "satz": "Und wer ist dann die Dame? Sie öffnet ihre Tasche. Apfelkuchen!",
+    "bild": "Er stellt den Becher neben sich ab. Sie atmet durch, lässt die Tasche zum ersten Mal los und klappt sie auf. Heraus kommt eine flache Blechdose, der Deckel klappt auf: zwei Stücke Apfelkuchen, golden glänzend. Die bedruckte Seite der Tasche ist aus dem Bild gedreht.",
+    "kamera": "Erst nah auf ihr Gesicht, dann hinunter auf Hände und Dose, der Kuchen kommt groß in die obere Bildhälfte",
+    "ton": "Stoff raschelt, trockenes Klicken des Deckels, Klavier setzt ganz leise ein"
+   },
+   {
+    "satz": "Er kaut und stutzt. „Der schmeckt ja wie von meiner Frau!“",
+    "bild": "Er beißt ab, kaut, hört auf zu kauen. Langsam dreht er den Kopf zu ihr und mustert sie, das Kuchenstück in der Hand. Zeichen: auf dem abgestellten Becher zwischen beiden, nahe der Bildmitte und unter den Gesichtern, noch über den Untertiteln.",
+    "kamera": "Nah auf beide, er vorn rechts, sie links, langsam näher an sein Gesicht",
+    "ton": "Kauen, dann Stille, Klavier hält einen Ton"
+   },
+   {
+    "satz": "„Ist er auch“, sagt sie. „Ich backe ihn dir seit fünfzig Jahren.“",
+    "bild": "Ihr Gesicht, die Augen glänzen, sie lächelt. Er strahlt und drückt ihr den zerzausten Strauß in die Hand. Auf fünfzig legt sie ihre Hand auf seine: zwei gleiche goldene Ringe nebeneinander in der oberen Bildhälfte. Kein Kanalzeichen, das ist die Pointe.",
+    "kamera": "Nah auf ihr Gesicht, dann kurze weiche Fahrt auf die beiden Hände am Strauß",
+    "ton": "Gerührtes Ausatmen, warmes Klavier mit Streichern löst sich auf"
+   },
+   {
+    "satz": "Und morgen ist wieder Hochzeitstag.",
+    "bild": "Weicher Lichtwechsel zum nächsten Morgen. Dieselbe Bank, sie sitzt schon da, am Kragen eine Dahlie von gestern. Er stürmt mit einem frischen Strauß heran, schaut auf die Uhr und holt mit dem Fuß aus. Schnitt im Schwung in Bild 1. Zeichen: auf dem Mülleimer, genau wie in Bild 1.",
+    "kamera": "Fährt weich in exakt dieselbe Position wie Bild 1",
+    "ton": "Vögel, schnelle Schritte, leises Lachen der Dame, verspielte Musik setzt ein und läuft ohne Loch in den Anfang"
+   }
+  ],
+  "klaenge": [
+   "musik-verspielt_2",
+   "musik-spannung_2",
+   "musik-warm_2",
+   "raum-voegel_garten",
+   "effekt-wind",
+   "neu-laub_rascheln",
+   "neu-faust_kunststoff",
+   "alltag-ruetteln",
+   "effekt-boing",
+   "mensch-schnauben_wut",
+   "mensch-schnauben_wut_2",
+   "alltag-uhr_tickt",
+   "effekt-paper",
+   "alltag-stoff_jacke",
+   "alltag-stoff_wolle",
+   "mensch-lachen_leise_oma",
+   "mensch-lachen_leise_oma_2",
+   "alltag-auto_vorbei",
+   "neu-bus_faehrt_an",
+   "neu-autohupe_kurz",
+   "effekt-whoosh2",
+   "effekt-swish",
+   "neu-schritt_laub",
+   "neu-schritt_laub_2",
+   "neu-kraehe",
+   "neu-holz_klopf",
+   "alltag-stuhl_knarrt",
+   "alltag-seufzer_mann",
+   "mensch-lachen_leise_mann",
+   "effekt-glitzer",
+   "neu-mann_mhm",
+   "horror-spannung_steigt",
+   "effekt-einschlag",
+   "horror-schritt_kies_1",
+   "horror-klavier_ton",
+   "horror-hausschuhe_1",
+   "alltag-ablegen_leicht",
+   "alltag-klick_trocken",
+   "effekt-munch",
+   "mensch-atem_geruehrt"
+  ],
+  "quellen": [
+   "https://globalag.igc.org/health/world/2008/fake.htm (Nachdruck des Telegraph-Berichts von Juni 2008, nur Suchauszug)",
+   "https://hekint.org/2017/01/23/the-phantom-bus-stop/ (nur Suchauszug)",
+   "https://radiolab.org/podcast/91948-the-bus-stop/transcript (März 2010, nur Suchauszug)",
+   "https://radiolab.org/podcast/121385-bus-nowhere/transcript (April 2011, nur Suchauszug)",
+   "https://www.planetizen.com/node/33375 (Aussage des Heimleiters zu Bus und Kaffee, nur Suchauszug)",
+   "https://www.aerzteblatt.de/news/bushaltestelle-im-klinikum-osnabrueck-soll-demenzkranken-helfen-bd638407-fe41-4357-9a80-49dbcfb7d45e (dpa, 2018, nur Suchauszug)",
+   "https://mein-mmo.de/schein-bushalte-stellen-deutschland/ (neue Haltestelle im Garten einer Demenz-WG in Altona, Kritik, nur Suchauszug)",
+   "https://www.heilpraxisnet.de/?p=417765 (Zweck und Kritik, nur Suchauszug)",
+   "https://www.malaymail.com/news/life/2023/10/21/fake-bus-stop-calms-swedish-dementia-sufferers-who-want-to-go-home/97669 (Heim in Schweden, 2023, nur Suchauszug)",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6407192 (Fachartikel 2018 zu Täuschung und Kritik, nur Suchauszug)"
+  ],
+  "belege": [
+   {
+    "aussage": "Hier hält nie ein Bus. Mit Absicht. Die Haltestelle ist falsch.",
+    "quelle": "Telegraph 2008 (Nachdruck globalag.igc.org): genaue Nachbildung einer normalen Haltestelle vor dem Seniorenzentrum Benrath in Düsseldorf, Busse nutzen sie nicht. Unabhängig davon Radiolab 2010 mit eigenen Gesprächen vor Ort und Hektoen International: Kopie einer Düsseldorfer Haltestelle vor dem Eingang."
+   },
+   {
+    "aussage": "So eine falsche Haltestelle steht wirklich bei manchen Pflegeheimen.",
+    "quelle": "Telegraph 2008: Deutsche Pflegeheime nutzen solche Haltestellen. mein-mmo.de: neue Haltestelle im Garten einer Demenz-WG in Altona. Malay Mail 2023: Heim in Södertälje in Schweden. Darum manche, und bei statt vor, weil einige im Garten stehen."
+   },
+   {
+    "aussage": "Manche Bewohner vergessen vieles und wollen nach Hause. Hier sollen sie warten, statt sich zu verlaufen.",
+    "quelle": "Telegraph 2008: Die Haltestellen sollen verhindern, dass Bewohner weglaufen. mein-mmo.de: sicherer Ort zum Warten, teils mit Betreuung. heilpraxisnet.de: sollen Menschen mit Demenz vom Weglaufen abhalten. Sollen steht bewusst da, es beschreibt die Absicht, keine geprüfte Wirkung."
+   },
+   {
+    "aussage": "„Der nächste Bus kommt später!“ und Kaffee, auch in der Beschreibung",
+    "quelle": "Heimleiter Richard Neureither laut Suchauszug (Planetizen und weitere): Man sagt den Bewohnern, der Bus komme später, und lädt sie auf einen Kaffee ein. Im Film frei nachgespielt, kein Zitat."
+   },
+   {
+    "aussage": "Beschreibung: Am Anfang sollen sogar Nachbarn dort auf den Bus gewartet haben.",
+    "quelle": "Radiolab 2010 laut Suchauszug: Nachbarn stellten sich dazu, das Personal musste es erklären. Mit sollen abgeschwächt."
+   },
+   {
+    "aussage": "Beschreibung: 2018 in einer Klinik in Osnabrück",
+    "quelle": "Deutsches Ärzteblatt (dpa, Juli 2018): Haltestelle samt Fahrplan auf einem Flur im Klinikum Osnabrück."
+   },
+   {
+    "aussage": "Beschreibung: Kritiker sagen, man täuscht Menschen mit Demenz und nimmt sie nicht ernst.",
+    "quelle": "PMC6407192 (2018) zur Täuschung. mein-mmo.de: Eine Stellungnahme des Medizinischen Dienstes bemängelt, dass Menschen mit Demenz so nicht ernst genommen würden."
+   }
+  ],
+  "offen": "Alle Quellen nur als Suchauszug gelesen, keine Seite im Volltext. Ob die Haltestelle in Benrath heute noch steht, ist nicht belegt, darum steht sie in der Beschreibung in der Vergangenheit und kommt im Sprechtext nicht vor. Die Stellungnahme des Medizinischen Dienstes kennen wir nur über mein-mmo.de. Gestrichen wurde der unbelegte Satz mit der verschlossenen Tür. Frei erfunden sind das Paar, die Pflegerin, 38 Minuten, 50 Jahre, Hochzeitstag, Kuchen, vorbeifahrender Bus und alle Sätze. Bewusste Abweichung vom Themenvorschlag: Die Hausschuhe trägt der Mann, weil er der Bewohner ist. Beim Bau beachten: Vor Bild 19 nie das Haus zeigen, auch nicht zwischen den Blättern. Hausschuhe vor Bild 22 nie scharf oder mittig, aber von Bild 1 an wirklich an den Füßen. Die Ringe vor Bild 25 nie nah zeigen. Strauß: ab Bild 17 auf seinem Schoß, in Bild 25 an sie. Becher: ab Bild 17 in seiner Hand, in Bild 23 auf die Bank gestellt. Haltestellenmast und Bus als einfache eigene Modelle einplanen, falls der Welt-Katalog nichts Passendes hat, ohne echte Farben oder Logos eines Verkehrsbetriebs. Der Mann bleibt würdevoll, über seine Krankheit macht niemand einen Witz. 199 Wörter sind bei 2,8 Wörtern je Sekunde rund 71 Sekunden, mit den Pausen eher 72 bis 75. Wird die Stimme länger als 74 Sekunden, zuerst die Pausen zwischen den Sätzen kürzen.",
+  "aenderungen": [
+   {
+    "alt": "„Ich bin jeden Tag hier.“ Jeden Tag? Und steigt nie ein?",
+    "neu": "„Ich bin jeden Tag hier. Aber ich steige nie ein.“ Nie? Warum denn nicht?"
+   },
+   {
+    "alt": "Und jetzt kommt sie näher!",
+    "neu": "Sie kommt näher!"
+   },
+   {
+    "alt": "Aber die Dame wohnt gar nicht hier.",
+    "neu": "Wohnt die Dame also hier? Nein!"
+   },
+   {
+    "alt": "„Seit fünfzig Jahren.“",
+    "neu": "„Ich backe ihn dir seit fünfzig Jahren.“"
+   }
+  ]
+ },
+ "66-hausarbeit": {
+  "kanal": "Die Psyche",
+  "vier_saetze": {
+   "neu": "Zwei Leute können im selben Haushalt zusammen auf mehr als alles kommen, ohne dass einer lügt, und beim Streit halten sich beide sogar selbst für den Schuldigen.",
+   "irrtum": "Alle glauben: Wer sich zu viel anrechnet, ist ein Angeber oder ein Lügner. Aber ein Angeber würde beim Streit auf den anderen zeigen.",
+   "uhr": "Die Eieruhr läuft ab Sekunde 18 sichtbar ab, der rote Rest wird in jedem Küchenbild kleiner. Beim Klingeln fällt das Urteil, und wer lügt, putzt einen Monat das Klo. Dazu wächst und wackelt der Beweisberg.",
+   "beweis": "Der echte Versuch mit Ehepaaren (Ross und Sicoly, 1979): Beide wurden getrennt gefragt, zusammen kam zu viel heraus, auch beim Auslösen von Streit. Merkbild: Beide zeigen beim Streit auf sich selbst."
+  },
+  "muster": "Vorbild: Baum (Die Psyche, YouTube 703.000, zwei Seiten nebeneinander) | Muster: 1. Sekunde 0 bis 3 ein Mensch, der mitten im Streit etwas auf den Tisch knallt. 2. Offene Frage bis Sekunde 11: Wer von beiden lügt? 3. Zweiter Haken ab der Mitte: Bei echten Paaren kam auch zu viel heraus, lügen die alle? Dazu läuft die Eieruhr ab. 4. Keine kluge Person hatte die ganze Zeit recht: Beide Streithähne überführen sich selbst, die Frage „Wer lügt?“ war falsch gestellt, und am Ende trifft es die Richterin. 5. Rund 72 Sekunden, Titel ist ein Rechenrätsel mit Frage. | neu: Thema, Figuren, Ort (Küche als Gericht), Wendung, erster Satz, Titel (6 von 6 neu)",
+  "geschichte": "Jonas und Lea wollen beide am meisten im Haushalt machen, und ihre Zettel ergeben zusammen mehr als den ganzen Haushalt. Tochter Emmi spielt mit Kochmütze und Kochlöffel Gericht: Wenn die Eieruhr klingelt, fällt das Urteil, und wer lügt, putzt einen Monat das Klo. Deshalb stapeln die Eltern Beweise bis zur Lampe, aber das klärt nichts. Und es wird noch rätselhafter: Auch bei echten Ehepaaren kam im Versuch zu viel heraus. Lügen die alle? Kurz vor dem Klingeln stellt Emmi die letzte Frage: Wer fängt immer den Streit an? Die Uhr klingelt, der Berg stürzt um, und als die Wäsche weg ist, zeigt jeder auf sich selbst. Ein Angeber täte das nicht. Keiner lügt, jeder merkt sich wohl nur das Eigene besser, denn beim Müll am Morgen und bei der Wäsche um Mitternacht schlief der andere. Bleibt das Klo: Der Berg bestand vor allem aus Emmis grünen Ringelsocken, also schauen beide auf die Richterin. Die knallt empört ihren eigenen Zettel auf den Tisch, und alles geht von vorn los.",
+  "skript": "Siebzig Prozent! Jonas knallt den Zettel auf den Tisch. „So viel mache ich im Haushalt!“ Lea knallt ihren daneben. Sechzig Prozent! Zusammen ist das mehr als der ganze Haushalt! Einer lügt. Nur wer? Tochter Emmi setzt die Kochmütze auf. „Ruhe im Gericht! Wenn die Eieruhr klingelt, fällt das Urteil. Wer lügt, putzt einen Monat das Klo!“ Jonas schleppt Beweise an: Müll! Einkauf! Teller! Lea legt nach: Brotdosen! Wäsche! Wäsche! Der Berg wächst bis zur Lampe. Und wackelt. „Wer schrubbt die Pfanne?“ „Ich!“, rufen beide. Sind nur die zwei so? Forscher fragten echte Ehepaare einzeln. Auch da kam zusammen zu viel heraus! Lügen die alle? Gleich klingelt die Uhr! „Letzte Frage! Wer fängt immer den Streit an? Zeigt auf den Schuldigen!“ Kling! Emmi fällt der Löffel aus der Hand. Rums! Es regnet grüne Ringelsocken! Und mittendrin zeigt jeder auf sich selbst! Hä? Ein Angeber nimmt doch keine Schuld auf sich! Auch die echten Paare nahmen beim Streit zu viel Schuld auf sich. Sein Müll am Morgen? Da schläft sie. Ihre Wäsche um Mitternacht? Da schläft er. Jeder merkt sich wohl besser, was er selbst macht. Also lügt keiner! Und das Klo? Wem gehören eigentlich die ganzen Ringelsocken? Emmi! „Ich? Ich mache hier achtzig Prozent!“",
+  "stimme": "[excited] Siebzig Prozent! Jonas knallt den Zettel auf den Tisch. [proudly] „So viel mache ich im Haushalt!“ [playfully] Lea knallt ihren daneben. Sechzig Prozent! [surprised] Zusammen ist das mehr als der ganze Haushalt! [curious] Einer … lügt. Nur wer? [mischievously] Tochter Emmi setzt die Kochmütze auf. [shouting] „Ruhe im Gericht! Wenn die Eieruhr klingelt, fällt das Urteil. Wer lügt, putzt einen Monat … das Klo!“ [excited] Jonas schleppt Beweise an: Müll! Einkauf! Teller! Lea legt nach: Brotdosen! Wäsche! Wäsche! [nervous] Der Berg wächst bis zur Lampe. Und wackelt. [curious] „Wer schrubbt die Pfanne?“ [shouting] „Ich!“, rufen beide. [curious] Sind nur die zwei so? Forscher fragten echte Ehepaare einzeln. Auch da kam zusammen zu viel heraus! Lügen die alle? [whispers] Gleich klingelt die Uhr! [serious] „Letzte Frage! Wer fängt immer den Streit an? Zeigt auf den Schuldigen!“ … [excited] Kling! [surprised] Emmi fällt der Löffel aus der Hand. [excited] Rums! Es regnet grüne Ringelsocken! [surprised] Und mittendrin zeigt jeder … auf sich selbst! [curious] Hä? Ein Angeber nimmt doch keine Schuld auf sich! [calm] Auch die echten Paare nahmen beim Streit zu viel Schuld auf sich. [softly] Sein Müll am Morgen? Da schläft sie. Ihre Wäsche um Mitternacht? Da schläft er. [warmly] Jeder merkt sich wohl besser, was er selbst macht. Also lügt … keiner! [mischievously] Und das Klo? Wem gehören eigentlich die ganzen Ringelsocken? … Emmi! [indignant] „Ich? Ich mache hier achtzig Prozent!“",
+  "hook_text": "Das geht nicht auf!",
+  "erstes_bild": "Helle Küche am Sonntagmorgen, Kamera vorn auf Tischhöhe. Jonas beugt sich von links über den Tisch, Mund weit offen, und knallt mit der flachen Hand einen großen Zettel genau in die Bildmitte. Darauf steht dick mit Filzstift „70 %“. Im selben Moment hüpft das Frühstücksei aus dem Eierbecher. Rechts sitzt Lea mit der Tasse in der Hand und zieht eine Braue hoch. Hinten auf dem Tisch steht ein großer Müslikarton mit dem Zeichen des Kanals. Vorschaubild-Idee 2, Mittelpunkt: Nur Jonas und der Zettel leuchten kräftig, die Küche dahinter ist blass.",
+  "schleife": "Im letzten Bild knallt Emmi ihren Zettel „80 %“ genau an die Stelle, an der am Anfang der von Jonas lag: gleiche Kamera, gleicher Schlag, und wieder hüpft das Ei. Nach dem ganz gesprochenen Wort „Prozent“ holt Jonas von links schon wieder mit einem Zettel aus. Der Schnitt sitzt in dieser Bewegung, und wir sind in Bild 1: „Siebzig Prozent!“",
+  "titel": "Er macht 70 %. Sie macht 60 %. Wer von beiden LÜGT?",
+  "beschreibung": "Frag zu Hause mal alle getrennt, wie viel sie im Haushalt machen, und zähl dann zusammen. Michael Ross und Fiore Sicoly haben 1979 beschrieben, was dabei oft herauskommt: 37 Ehepaare schätzten getrennt voneinander, wer von beiden wie viel zu verschiedenen Dingen im Alltag beiträgt. Bei vielen davon kam zusammengezählt zu viel heraus, auch beim Auslösen von Streit. Prozente schrieb dort niemand auf, jeder machte einen Strich auf einer Linie. Im Schnitt soll es nur ein wenig zu viel gewesen sein, so wild wie bei Jonas und Lea also nicht. Eine gut passende Erklärung ist die Erinnerung: Eigene Taten fallen einem leichter ein als die des anderen. Endgültig bewiesen ist das nicht, und natürlich gibt es Paare, bei denen einer wirklich viel mehr macht. Jonas, Lea, Emmi und alle Zahlen auf den Zetteln sind frei erfunden. Quelle: Journal of Personality and Social Psychology, 1979. #Psychologie #Familie #Haushalt #Shorts",
+  "kommentar": "Fragt zu Hause alle getrennt nach ihren Prozent: Was kommt bei euch zusammen heraus? Und welche Arbeit von dir hat bisher keiner bemerkt?",
+  "tags": [
+   "Psychologie",
+   "Haushalt",
+   "Hausarbeit",
+   "Beziehung",
+   "Familie",
+   "Ehepaar",
+   "Streit",
+   "Experiment",
+   "Alltag",
+   "Shorts"
+  ],
+  "figuren": [
+   {
+    "name": "Jonas, der Vater",
+    "aussehen": "Ende dreißig, groß und breit gebaut, warme olivfarbene Haut, glattes kastanienbraunes Haar zu einem kleinen Dutt am Hinterkopf gebunden, voller gepflegter brauner Bart, klare Kieferlinie, wache graue Augen mit Lichtpunkt, Lachfältchen. Weinrotes langärmliges Shirt mit Knopfleiste, dunkelblaue Jogginghose, graue Hausschuhe. Kleidung in der Küche immer gleich. Am Morgen im Hof (Bild 21) dazu eine dunkelblaue Jacke, nachts im Bett (Bild 22) ein hellgraues T-Shirt. Keine Brille, keine Sommersprossen, keine Locken (hatten die letzten Filme).",
+    "rolle": "Laut, stolz, große Gesten. Wirkt wie der Angeber, ist aber ehrlich überzeugt. Zeigt beim Klingeln auf sich selbst."
+   },
+   {
+    "name": "Lea, die Mutter",
+    "aussehen": "Mitte dreißig, klein und sportlich, ostasiatische Züge, helle warme Haut, glänzendes schwarzes schulterlanges Haar mit Seitenscheitel, eine Seite hinter das Ohr gesteckt, kein Pony und kein Bob (den hatte schon das Mädchen in Film 57), hohe Wangenknochen, dunkelbraune wache Augen mit Lichtpunkt, Grübchen auf der rechten Wange. Fliederfarbener Strickpulli mit Ärmeln bis zum Handgelenk, weiße Jeans, blaue Wollsocken. Kleidung in der Küche immer gleich. Im Bett (Bild 21) ein weiß-blau gestreifter Schlafanzug, nachts im Flur (Bild 22) derselbe Pulli.",
+    "rolle": "Schlagfertig und kühl, kontert mit hochgezogener Braue. Genauso überzeugt wie Jonas. Zeigt beim Klingeln auch auf sich selbst."
+   },
+   {
+    "name": "Emmi, die Tochter und Richterin",
+    "aussehen": "Elf Jahre, schmal, helle, leicht olivfarbene Haut, langes glattes dunkelbraunes Haar als tiefer Pferdeschwanz über einer Schulter, graue Augen wie Papa mit Lichtpunkt, runde Wangen, spitzes Kinn. Himmelblaue Latzhose mit dem gestickten Zeichen des Kanals auf dem Latz (nicht korallenrot, die Farbe trug das Mädchen in Film 57), weißes Langarmshirt, viel zu große weiße Kochmütze. An den Füßen grüne Ringelsocken, die bis Bild 25 vom Tisch oder vom Bildrand verdeckt bleiben. Kochlöffel als Richterhammer.",
+    "rolle": "Spielt mit großem Ernst Gericht. Weiß selbst nicht, was herauskommt, erschrickt am meisten und ist am Ende die Ertappte."
+   },
+   {
+    "name": "Echtes Ehepaar von damals (Statisten)",
+    "aussehen": "Frei erfunden, um die fünfzig. Der Mann schlank mit graublondem Seitenscheitel und braunem Pullunder, die Frau rundlich mit rotbraunem Lockenkopf und dunkelgrünem Kleid. Sitzen Rücken an Rücken, eine Trennwand dazwischen.",
+    "rolle": "Zeigen in drei Bildern den echten Versuch. Kein Wort, nur Stirnrunzeln und Staunen."
+   }
+  ],
+  "bilder": [
+   {
+    "satz": "Siebzig Prozent! Jonas knallt den Zettel auf den Tisch.",
+    "bild": "KÜCHE. Jonas beugt sich von links über den Tisch und knallt den Zettel „70 %“ mit der flachen Hand in die Bildmitte. Die Zahl steht groß in Filzstift, zur Kamera gedreht, im oberen Bildteil. Das Frühstücksei hüpft eine Handbreit aus dem Eierbecher und landet schief wieder darin, Tasse und Löffel springen kurz hoch. Zeichen: @die.psyche_22 mit 22 auf dem großen Müslikarton hinten auf dem Tisch, neben Jonas, nahe der Bildmitte.",
+    "kamera": "Frontal auf Tischhöhe, kleiner Ruck beim Schlag, danach langsame Fahrt auf Jonas zu.",
+    "ton": "effekt-holz_treffer genau auf dem Schlag, alltag-tasse_laut, neu-flummi_hopp für das Ei, dazu alltag-amb_wohnung und musik-verspielt_1 leise"
+   },
+   {
+    "satz": "„So viel mache ich im Haushalt!“",
+    "bild": "KÜCHE. Jonas richtet sich auf, Daumen auf die eigene Brust, Kinn hoch. Lea stellt rechts ganz ruhig die Tasse ab und zieht unter dem Teller einen eigenen Zettel hervor, noch mit der Rückseite zu uns.",
+    "kamera": "Halbnah auf beide, sanfter Schwenk von Jonas zu Lea.",
+    "ton": "alltag-tasse_ab, alltag-papier_schieben"
+   },
+   {
+    "satz": "Lea knallt ihren daneben. Sechzig Prozent!",
+    "bild": "KÜCHE. Lea schlägt ihren Zettel neben den von Jonas, ihre Hand liegt darauf. Erst auf dem Wort hebt sie die Hand, darunter steht groß „60 %“. Beide Zettel liegen nebeneinander, beide Zahlen sind voll lesbar. Lea grinst mit hochgezogener Braue. Zeichen auf dem Müslikarton wie in Bild 1, ganz im Bild.",
+    "kamera": "Schräg von vorn oben, damit beide Zettel zur Kamera zeigen, kleiner Ruck beim Schlag.",
+    "ton": "alltag-holzklotz auf dem Schlag, mensch-lachen_leise_frau"
+   },
+   {
+    "satz": "Zusammen ist das mehr als der ganze Haushalt! Einer lügt. Nur wer?",
+    "bild": "KÜCHE. Emmi taucht zwischen den Eltern hinter dem Tisch auf, hält in jeder Hand einen der Zettel und schaut hin und her. Links und rechts von ihr zeigen Jonas und Lea ab „lügt“ gleichzeitig mit dem Finger aufeinander. Diese Geste muss klar zu sehen sein, sie wird später umgedreht. Danach legt Emmi die Zettel zurück.",
+    "kamera": "Langsame Fahrt auf Emmis Gesicht in der Mitte, auf „lügt“ kurzer Halt.",
+    "ton": "effekt-plopp beim Auftauchen, alltag-papier_leicht, auf „lügt“ alltag-treffer_tief leise"
+   },
+   {
+    "satz": "Tochter Emmi setzt die Kochmütze auf.",
+    "bild": "KÜCHE. Emmi stülpt sich die viel zu große Kochmütze über, sie rutscht bis zu den Brauen, ein Finger schiebt sie hoch. Ernstes Richtergesicht. Zeichen: gestickt auf dem Latz ihrer Latzhose, nahe der Bildmitte.",
+    "kamera": "Halbnah von leicht unten, damit sie groß wirkt.",
+    "ton": "alltag-stoff_jacke, effekt-boing leise"
+   },
+   {
+    "satz": "„Ruhe im Gericht! Wenn die Eieruhr klingelt, fällt das Urteil.",
+    "bild": "KÜCHE. Emmi haut mit dem Kochlöffel auf ein Holzbrett. Dann dreht sie eine große runde Eieruhr auf und stellt sie zwischen die beiden Zettel: keine Ziffern, nur ein roter Bereich, der kleiner wird. Er schrumpft ab jetzt in jedem Küchenbild, in dem die Uhr zu sehen ist.",
+    "kamera": "Von Emmis Gesicht weich hinunter auf die Eieruhr.",
+    "ton": "effekt-holz_treffer zweimal, alltag-klick_trocken beim Aufdrehen, ab dann alltag-uhr_tickt durchgehend leise"
+   },
+   {
+    "satz": "Wer lügt, putzt einen Monat das Klo!“",
+    "bild": "KÜCHE. Auf „Klo“ stellt Emmi eine nagelneue Klobürste mit roter Schleife in eine Vase auf den Tisch, neben den Müslikarton. Jonas und Lea weichen gleichzeitig zurück.",
+    "kamera": "Kurzer Schwenk zur Klobürste, weich abgebremst, dann Schärfe auf die Eltern dahinter.",
+    "ton": "auf „Klo“ effekt-squeak, mensch-erschrecken_mann leise"
+   },
+   {
+    "satz": "Jonas schleppt Beweise an: Müll! Einkauf! Teller!",
+    "bild": "KÜCHE, Sitzbank hinter dem Tisch, Mitte. Jonas lädt genau auf die drei Wörter ab: einen zugebundenen blauen Müllsack, eine volle Holzkiste mit Einkauf, einen Stapel Teller. Die Teller stehen ganz außen am Rand der Bank, nicht im Turm, sie bleiben später heil. Zeichen: Schablone auf der Holzkiste, über dem Untertitelbereich.",
+    "kamera": "Fest von vorn, drei kleine Rucke, Jonas bleibt links im Bild.",
+    "ton": "neu-mehlsack_plumps, neu-krug_holz, alltag-tasse_laut für die Teller, Ticken weiter"
+   },
+   {
+    "satz": "Lea legt nach: Brotdosen! Wäsche! Wäsche!",
+    "bild": "KÜCHE, gleicher Platz. Lea setzt genau auf die drei Wörter einen Turm Plastik-Brotdosen auf Kiste und Müllsack, dann einen vollen Wäschekorb, dann noch einen obendrauf. Zwischen Handtüchern schauen ganz nebenbei ein paar grüne Ringelsocken heraus, niemand beachtet sie. Zeichen: gleiche Holzkiste wie in Bild 8.",
+    "kamera": "Gleiche Einstellung wie Bild 8, Lea kommt von rechts, langsame Fahrt nach oben mit dem Berg.",
+    "ton": "alltag-karton_muenzen, neu-korb_knarzen, neu-mehlsack_plumps, Ticken weiter"
+   },
+   {
+    "satz": "Der Berg wächst bis zur Lampe. Und wackelt.",
+    "bild": "KÜCHE. Jonas und Lea werfen von beiden Seiten noch Handtücher obendrauf, bis der Berg die Hängelampe über der Bank anstößt, das Licht schwingt. Alle drei schauen mit offenem Mund hoch. Auf „wackelt“ neigt sich der Turm nach links, dann zurück.",
+    "kamera": "Von unten nach oben, danach leichtes Kippen mit dem Turm.",
+    "ton": "neu-kupfertoepfe_wackeln, alltag-diele_knarrt, musik-spannung_1 setzt leise ein"
+   },
+   {
+    "satz": "„Wer schrubbt die Pfanne?“ „Ich!“, rufen beide.",
+    "bild": "KÜCHE. Emmi hält eine Pfanne am Stiel hoch. Von links und rechts greifen Jonas und Lea gleichzeitig an den Rand, ziehen einmal hin und her und starren sich an. Zeichen: Latz von Emmis Latzhose, unter der Pfanne frei zu sehen.",
+    "kamera": "Nah auf Pfanne und drei Gesichter, Kamera geht mit dem Ziehen mit.",
+    "ton": "effekt-metal, neu-metall_wischen, mensch-schnauben_wut"
+   },
+   {
+    "satz": "Sind nur die zwei so? Forscher fragten echte Ehepaare einzeln.",
+    "bild": "STUDIO, ruhiger blauer Hintergrund. Das Ehepaar von damals sitzt Rücken an Rücken, eine Trennwand dazwischen. Auf „einzeln“ macht jeder heimlich einen Strich auf eine Linie auf seinem Blatt. Zeichen: auf der Trennwand in der Mitte.",
+    "kamera": "Schneller weicher Schwenk herein, dann langsame Fahrt um die Trennwand.",
+    "ton": "effekt-whoosh_sanft, alltag-stift_schreibt, Musik läuft durch, Ticken ganz leise weiter"
+   },
+   {
+    "satz": "Auch da kam zusammen zu viel heraus! Lügen die alle?",
+    "bild": "STUDIO. Zwei farbige Pappstreifen, einer von ihm, einer von ihr, werden nacheinander in einen Rahmen gelegt und ragen ein kleines Stück über den Rand. Beide beugen sich darüber und schauen sich verblüfft an. Keine Zahlen.",
+    "kamera": "Von oben auf den Rahmen, auf „Lügen“ hoch zu den Gesichtern.",
+    "ton": "alltag-papier_schieben zweimal, neu-frau_hm"
+   },
+   {
+    "satz": "Gleich klingelt die Uhr! „Letzte Frage! Wer fängt immer den Streit an?",
+    "bild": "KÜCHE. Zuerst groß die Eieruhr: Vom roten Bereich ist nur noch ein schmaler Rest da. Dann beugt sich Emmi über den Tisch und zeigt mit dem Kochlöffel erst auf Jonas, dann auf Lea. Beide holen empört Luft. Hinter ihr schwankt der Berg.",
+    "kamera": "Nah auf die Uhr, dann weich hoch zu Emmi auf Augenhöhe.",
+    "ton": "alltag-uhr_tickt jetzt laut, effekt-holz_treffer einmal, neu-einatmen_schreck_frau, neu-kupfertoepfe_wackeln leise"
+   },
+   {
+    "satz": "Zeigt auf den Schuldigen!“",
+    "bild": "KÜCHE. Jonas links und Lea rechts im Profil, Nase an Nase, Augen schmal, die Zeigefinger erhoben neben dem Gesicht. In der Lücke hinten der schwankende Berg und die Holzkiste mit dem Zeichen, ganz im Bild.",
+    "kamera": "Sehr langsam näher, Jonas und Lea bleiben auf ihren Seiten.",
+    "ton": "alltag-uhr_tickt, horror-spannung_steigt kurz als Riser, bricht vor „Kling“ ab"
+   },
+   {
+    "satz": "Kling! Emmi fällt der Löffel aus der Hand.",
+    "bild": "KÜCHE. Nur Emmi von vorn: Die Eieruhr klingelt, ihr Mund klappt auf, die Mütze rutscht, der Kochlöffel gleitet ihr aus der Hand. Sie schaut von links nach rechts, weicht vor Schreck einen Schritt zurück und stößt mit dem Rücken an den Berg. Die Eltern sind NICHT zu sehen, auch nicht gespiegelt oder unscharf.",
+    "kamera": "Nah auf Emmis Gesicht, beim Zurückweichen ein Stück zurück.",
+    "ton": "neu-schreibmaschine_glocke genau auf „Kling“, Ticken hört auf, effekt-gasp, neu-holzloeffel_pflaster"
+   },
+   {
+    "satz": "Rums! Es regnet grüne Ringelsocken!",
+    "bild": "KÜCHE, weit. Der Berg kippt nach vorn über den Tisch: Körbe, Brotdosen und Handtücher, eine weiße Wolke aus Stoff verdeckt alle drei ganz. Die Teller stehen unberührt am Rand der Bank. Dann fallen Dutzende grüne Ringelsocken von oben, eine bleibt an der Lampe hängen.",
+    "kamera": "Weit von vorn, Ruck beim Aufprall, dann ruhig, während die Socken fallen.",
+    "ton": "effekt-crash leise mit dem Höhepunkt auf „Rums“, neu-becherturm, neu-mehlsack_plumps, danach effekt-plopp_2 für einzelne Socken"
+   },
+   {
+    "satz": "Und mittendrin zeigt jeder auf sich selbst!",
+    "bild": "KÜCHE, stärkste Szene. Die letzten Handtücher rutschen weg. Jonas links und Lea rechts stehen hinter dem Wäschehaufen auf dem Tisch, Socken auf dem Kopf, und jeder tippt sich mit dem Zeigefinger auf die eigene Brust. Beide schauen verlegen, sehen dann den Finger des anderen und erstarren. Zeichen: auf dem umgekippten Wäschekorb in der Mitte zwischen beiden, nicht über Gesicht oder Finger.",
+    "kamera": "Weiche Fahrt nach vorn, Halt genau auf „sich selbst“.",
+    "ton": "kurze Stille, dann effekt-trommel auf „sich selbst“, danach alltag-loeffel_ab"
+   },
+   {
+    "satz": "Hä? Ein Angeber nimmt doch keine Schuld auf sich!",
+    "bild": "KÜCHE. Emmi taucht mit einer Socke auf der Mütze zwischen beiden aus der Wäsche auf und schaut von Finger zu Finger. Sie drückt den Finger von Jonas testweise zu Lea hinüber, er springt zurück auf seine Brust.",
+    "kamera": "Halbnah, kleine Schwenks mit Emmis Blick.",
+    "ton": "alltag-stoff_wolle, effekt-boing leise, musik-verspielt_2 setzt ein"
+   },
+   {
+    "satz": "Auch die echten Paare nahmen beim Streit zu viel Schuld auf sich.",
+    "bild": "STUDIO wie vorher. Vor dem Paar liegt eine Karte mit zwei Strichmännchen und einem Blitz dazwischen. Wieder kommen seine und ihre Pappe in den Rahmen, wieder ragen sie ein kleines Stück über den Rand. Beide sehen es und zucken verlegen mit den Schultern. Zeichen: auf der Trennwand hinter ihnen.",
+    "kamera": "Von der Karte ruhig zum Rahmen, dann hoch zu den Gesichtern.",
+    "ton": "alltag-papier_schieben, effekt-ding leise auf „Schuld“"
+   },
+   {
+    "satz": "Sein Müll am Morgen? Da schläft sie.",
+    "bild": "SCHLAFZIMMER, Morgengrau. Durch das große Fenster sieht man im Hof Jonas in dunkelblauer Jacke, der einen blauen Müllsack in die Tonne stopft. Vorn schläft Lea tief und fest, seine Betthälfte ist leer. Zeichen: auf der grauen Mülltonne im Hof, groß genug und nah am Fenster gebaut.",
+    "kamera": "Seitliche Fahrt vom Fenster zu Leas Gesicht.",
+    "ton": "raum-voegel_garten leise, neu-mehlsack_plumps gedämpft, neu-gaehnen_frau"
+   },
+   {
+    "satz": "Ihre Wäsche um Mitternacht? Da schläft er.",
+    "bild": "SCHLAFZIMMER, Nacht, gespiegelter Bildaufbau. Durch die offene Tür sieht man im warm beleuchteten Flur Lea, die eine hohe Säule Wäsche faltet und gähnt. Vorn schnarcht Jonas mit offenem Mund, ihre Betthälfte ist leer. Zeichen: auf dem Wäschekorb neben ihr, derselbe Korb wie in der Küche.",
+    "kamera": "Gleiche Fahrt wie Bild 21, aber in die andere Richtung, von der Tür zu Jonas.",
+    "ton": "raum-grillen_nacht leise, alltag-stoff_wolle, effekt-snore"
+   },
+   {
+    "satz": "Jeder merkt sich wohl besser, was er selbst macht. Also lügt keiner!",
+    "bild": "KÜCHE. Jonas und Lea hinter dem Wäschehaufen schauen sich an, müssen lachen und pflücken sich gegenseitig eine Ringelsocke vom Kopf. Auf „keiner“ haut Emmi feierlich mit einer Brotdose als Hammer auf den Tisch.",
+    "kamera": "Ruhige Fahrt nach vorn, Jonas links, Lea rechts, Emmi dahinter in der Mitte.",
+    "ton": "musik-warm_1 kurz, mensch-lachen_leise_mann, mensch-lachen_leise_frau_2, alltag-holzklotz auf „keiner“"
+   },
+   {
+    "satz": "Und das Klo?",
+    "bild": "KÜCHE, nah. Die Klobürste mit der roten Schleife ragt unversehrt aus der Wäsche, eine grüne Ringelsocke hängt darüber. Alle drei Gesichter dahinter drehen sich langsam zu ihr. Kein Zeichen.",
+    "kamera": "Nah auf die Bürste, dann Schärfe auf die Gesichter dahinter.",
+    "ton": "Musik hält an, effekt-squeak"
+   },
+   {
+    "satz": "Wem gehören eigentlich die ganzen Ringelsocken? Emmi!",
+    "bild": "KÜCHE. Jonas und Lea halten jeder eine grüne Ringelsocke hoch und sehen den riesigen Haufen gleicher Socken. Auf „Emmi“ drehen beide den Kopf zu ihr. Sie steht jetzt neben dem Tisch, die Kamera gleitet an ihr hinunter bis zu den Füßen: genau dieselben grünen Ringelsocken, sie versucht einen Fuß hinter dem anderen zu verstecken. Zeichen: gestickt auf ihrem Latz, kurz im Bild, dann fährt die Kamera weiter.",
+    "kamera": "Weicher Schwenk von den Socken zu Emmi, dann nach unten zu ihren Füßen, die dabei im oberen Bildteil bleiben.",
+    "ton": "effekt-whoosh_sanft, auf Emmis Socken effekt-ding"
+   },
+   {
+    "satz": "„Ich? Ich mache hier achtzig Prozent!“",
+    "bild": "KÜCHE, gleiche Kamera wie Bild 1. Emmi schiebt mit dem Arm die Wäsche beiseite, zieht empört einen Zettel aus der Latztasche und knallt ihn in die Bildmitte, genau dorthin, wo am Anfang der von Jonas lag. Darauf groß „80 %“, zu sehen erst auf dem Wort. Das Ei hüpft wieder. Nach „Prozent“ holt Jonas von links schon mit einem Zettel aus, der Schnitt zurück zu Bild 1 sitzt in dieser Bewegung.",
+    "kamera": "Frontal auf Tischhöhe wie Bild 1, gleicher Ruck beim Schlag.",
+    "ton": "alltag-papier_leicht, effekt-holz_treffer genau auf „achtzig“, neu-flummi_hopp, alltag-amb_wohnung läuft bis zum letzten Bild durch"
+   }
+  ],
+  "klaenge": [
+   "alltag-amb_wohnung",
+   "effekt-holz_treffer",
+   "alltag-holzklotz",
+   "alltag-tasse_laut",
+   "alltag-tasse_ab",
+   "alltag-loeffel_ab",
+   "neu-flummi_hopp",
+   "alltag-papier_schieben",
+   "alltag-papier_leicht",
+   "mensch-lachen_leise_frau",
+   "mensch-lachen_leise_frau_2",
+   "mensch-lachen_leise_mann",
+   "mensch-erschrecken_mann",
+   "effekt-plopp",
+   "effekt-plopp_2",
+   "alltag-treffer_tief",
+   "alltag-stoff_jacke",
+   "alltag-stoff_wolle",
+   "effekt-boing",
+   "effekt-squeak",
+   "neu-mehlsack_plumps",
+   "neu-krug_holz",
+   "alltag-karton_muenzen",
+   "neu-becherturm",
+   "neu-korb_knarzen",
+   "neu-kupfertoepfe_wackeln",
+   "alltag-diele_knarrt",
+   "effekt-metal",
+   "neu-metall_wischen",
+   "neu-einatmen_schreck_frau",
+   "alltag-klick_trocken",
+   "alltag-uhr_tickt",
+   "mensch-schnauben_wut",
+   "horror-spannung_steigt",
+   "neu-schreibmaschine_glocke",
+   "effekt-gasp",
+   "neu-holzloeffel_pflaster",
+   "effekt-crash",
+   "effekt-trommel",
+   "neu-frau_hm",
+   "alltag-stift_schreibt",
+   "effekt-ding",
+   "raum-voegel_garten",
+   "neu-gaehnen_frau",
+   "raum-grillen_nacht",
+   "effekt-snore",
+   "effekt-whoosh_sanft",
+   "musik-verspielt_1",
+   "musik-verspielt_2",
+   "musik-spannung_1",
+   "musik-warm_1"
+  ],
+  "quellen": [
+   "https://typeset.io/pdf/egocentric-biases-in-availability-and-attribution-1ntw49677c.pdf",
+   "https://anderson-review.ucla.edu/wp-content/uploads/2021/03/Caruso-et_al_Undoing_Egocentrism_JPSP2006.pdf",
+   "https://en.wikipedia.org/wiki/Egocentric_bias",
+   "https://sk.sagepub.com/ency/edvol/embed/socialpsychology/chpt/egocentric-bias",
+   "https://www.today.com/today/amp/tdna56646",
+   "https://www.yahoo.com/health/why-everyone-thinks-theyre-doing-all-the-work-120202012468.html",
+   "https://www.taylorfrancis.com/books/9780203720615/chapters/10.4324/9780203720615-15",
+   "https://artfulparent.com/?p=676450"
+  ],
+  "belege": [
+   {
+    "aussage": "Forscher fragten echte Ehepaare einzeln: 37 Ehepaare, jeder machte seine Striche außer Sicht des anderen auf einer Linie.",
+    "quelle": "Ross und Sicoly 1979, Journal of Personality and Social Psychology 37, 322 bis 336. Die 37 Ehepaare stehen im Kurztext, „getrennt“ und „Linie“ in Suchauszügen. Volltext nicht gelesen."
+   },
+   {
+    "aussage": "Zusammen kam zu viel heraus.",
+    "quelle": "Caruso, Epley und Bazerman 2006 als Rückblick auf die alte Studie sowie ein Buchkapitel bei Taylor und Francis (Summe über hundert Prozent), beides Suchauszüge."
+   },
+   {
+    "aussage": "Auch die echten Paare nahmen beim Streit zu viel Schuld auf sich.",
+    "quelle": "Auf der Liste stand das Auslösen von Streit, auch da nahmen die Paare zu viel in Anspruch (Suchauszüge zu Ross und Sicoly). Unabhängig davon: Sage-Lexikon „Egocentric bias“ und TODAY (Suchauszüge) sowie Wikipedia (Seite über das Lesewerkzeug abgefragt)."
+   },
+   {
+    "aussage": "Was man selbst macht, merkt man sich wohl besser.",
+    "quelle": "Kurztext von Ross und Sicoly 1979: Eigene Beiträge fallen einem leichter ein. Laut Suchauszug konnten die Autoren nicht beweisen, dass die Erinnerung die Ursache ist, darum steht „wohl“ im Text."
+   },
+   {
+    "aussage": "Im Schnitt soll es nur ein wenig zu viel gewesen sein (nur Beschreibung; im Film ragen die Pappstreifen nur ein kleines Stück über den Rand).",
+    "quelle": "Nur eine Zusammenfassung aus zweiter Hand (Suchauszug, wohl artfulparent.com), darum steht „soll“ dabei."
+   }
+  ],
+  "offen": "Keine Studie im Volltext gelesen, nur Kurztext, Suchauszüge und Wikipedia, viele Seiten sind gesperrt. „27 von 37 Paaren“ steht nur in einem Blog und kommt nirgends vor. Die Zahlen 70, 60 und 80 sind erfunden, das steht in der Beschreibung. Dass beide mit dem Finger auf sich selbst zeigen, ist eine gespielte Zuspitzung: In der Studie wurden Striche auf einer Linie gemacht. Die Aussage zum Streit gilt für die Paare im Durchschnitt, nicht für jedes, und ein Lexikonartikel sagt, dass unglückliche Paare bei Schlechtem eher dem anderen die Schuld geben. Eine direkte Wiederholung mit Ehepaaren habe ich nicht gefunden. „Also lügt keiner“ gilt für diese Geschichte. Die Figuren der Filme 65, 67 und 68 lagen nicht vor: vor dem Bau kurz auf ähnliche Typen prüfen. Film 56 (ruht) hat ebenfalls eine Tochter, die den Vater überführt: beide nicht kurz nacheinander zeigen.",
+  "aenderungen": [
+   {
+    "alt": "Ein Angeber macht so was nicht!",
+    "neu": "Ein Angeber nimmt doch keine Schuld auf sich!"
+   },
+   {
+    "alt": "Was man selbst macht, merkt man sich wohl besser.",
+    "neu": "Jeder merkt sich wohl besser, was er selbst macht."
+   },
+   {
+    "alt": "Beide schauen auf die Ringelsocken. Dann auf Emmi.",
+    "neu": "Wem gehören eigentlich die ganzen Ringelsocken? Emmi!"
+   }
+  ]
+ },
+ "67-phantom-fahrer": {
+  "kanal": "Ali.Clips",
+  "vier_saetze": {
+   "neu": "Ein einziger Name steht über fünfzig Mal im Polizeicomputer, jedes Mal mit einer anderen Adresse, und diesen Menschen gibt es gar nicht.",
+   "irrtum": "Alle denken an einen Meister der Verkleidung, eine Bande oder gefälschte Papiere. In Wirklichkeit sind alle Papiere echt, und Polizisten haben den Mann aus Versehen selbst erschaffen, weil sie die Überschrift der Karte als Namen abgeschrieben haben.",
+   "uhr": "Bis morgen früh will die Chefin den Täter sehen. Der Tag läuft von der Morgensonne über das Abendlicht durch die Nacht bis zum ersten Tageslicht, und statt eines Verdächtigen hat Finn am Ende drei gleichzeitig.",
+   "beweis": "Die Karte selbst: oben groß die polnische Überschrift, darunter klein die echten Namen, die Finns Daumen die ganze Zeit verdeckt hat. Dazu das Schreiben der irischen Verkehrspolizei vom Juni 2007 und der Ig-Nobelpreis für Literatur 2009."
+  },
+  "muster": "Vorbild: Blitzer und Dashcam (Ali.Clips, YouTube 324.000, Polizei und Autofahrer) | Muster: 1. Sekunde 0 bis 3 eine Kontrolle, bei der sofort etwas nicht stimmt. 2. Offene Frage: Wer ist dieser Kerl? Der Erzähler verspricht den Namen offen für den Schluss. 3. Zweiter Haken bei rund 32 Sekunden: Für den Fall gab es wirklich einen Preis, aber welchen? 4. Doppelte Wendung: Rund 16 Sekunden vor Schluss gibt es den Mann gar nicht, das Warum fällt erst rund 5 Sekunden vor Schluss mit dem Schlüsselwort. 5. Gut 70 Sekunden, der Titel nennt nur die verrückte Lage. | neu: Thema, Figuren, Ort, Wendung (die Polizei hat den Gejagten selbst erschaffen, niemand hatte still recht), erster Satz, Titel (6 von 6 neu)",
+  "geschichte": "Polizist Finn will unbedingt den Kerl schnappen, dessen Name über fünfzig Mal im Computer steht, denn dafür erhofft er sich einen Orden. Aber während er noch auf den Laptop starrt, fährt der Fahrer mit genau diesem Namen gemütlich davon. Deshalb klappert Finn die Adressen aus dem Computer ab, aber schon an der ersten öffnet ein ganz anderer Mann. Deshalb glaubt Finn an eine Verkleidung und zieht ihn am echten Bart. Deshalb sperrt er die Straße, aber jetzt stehen alle Verdächtigen gleichzeitig da, und eine davon ist eine Frau. Es wird schon hell, die Chefin ist im Flur, da tippt er den Namen aus Verzweiflung in ein Wörterbuch: Den Mann gibt es gar nicht. Polizisten haben ihn selbst erfunden, weil sie das große Wort ganz oben auf der Karte abgeschrieben haben, und das heißt Führerschein. Statt des Ordens gibt es einen Scherzpreis, und draußen meldet schon der Nächste denselben Namen.",
+  "skript": "„Schon wieder dieser Name!“ Über fünfzig Mal steht er im Polizeicomputer! Jedes Mal mit einer anderen Adresse! Falsch geparkt. Zu schnell gefahren. Quer durch Irland! Und der Fahrer? Längst weg! Wer ist dieser Kerl? Den Namen zeig ich dir zum Schluss! „Den schnappe ich!“, ruft Polizist Finn. „Dafür gibt es einen Orden!“ Die Chefin gibt ihm Zeit bis morgen früh. Ab zur ersten Adresse! Ein Riese macht auf, mit Baby! Der Name? Stimmt! Das Gesicht? Ganz anders als vorhin! „Aha! Verkleidet!“ Finn zieht ihm am Bart. Autsch! Der ist echt! Für diesen Fall bekam Irlands Polizei später wirklich einen Preis. Nur anders, als Finn denkt! Jetzt sperrt er die Straße. Erstes Auto: der Fahrer von heute früh! Zweites Auto: der Riese! Drittes Auto: derselbe Name! Aber eine Frau! Eine Bande? Aber alle Papiere sind echt! Es wird hell! Gleich kommt die Chefin! Finn hat nichts! Nur diesen Namen. Ein Geheimwort? Er tippt es ins Wörterbuch. Klick! Diesen Mann gibt es gar nicht! Die Polizei hat ihn selbst erfunden. Aus Versehen! Dafür gab es den Preis. Einen Scherzpreis! Aber wie ging das? Auf den Papieren steht ganz oben etwas Polnisches. Polizisten dachten: Das ist der Name! Es heißt aber: Führerschein! Da knackt der Funk: „Schon wieder dieser Name!“",
+  "stimme": "[surprised] „Schon wieder … dieser Name!“ [urgent] Über fünfzig Mal steht er im Polizeicomputer! Jedes Mal mit einer anderen Adresse! [rushed] Falsch geparkt. Zu schnell gefahren. Quer durch Irland! [amused] Und der Fahrer? … Längst weg! [curious] Wer ist dieser Kerl? [mischievously] Den Namen zeig ich dir … zum Schluss! [smug] „Den schnappe ich!“, ruft Polizist Finn. „Dafür gibt es … einen Orden!“ [serious] Die Chefin gibt ihm Zeit bis morgen früh. [excited] Ab zur ersten Adresse! Ein Riese macht auf, mit Baby! Der Name? Stimmt! Das Gesicht? … Ganz anders als vorhin! [smug] „Aha! Verkleidet!“ [amused] Finn zieht ihm am Bart. Autsch! Der ist … echt! [mischievously] Für diesen Fall bekam Irlands Polizei später wirklich einen Preis. Nur anders, als Finn denkt! [excited] Jetzt sperrt er die Straße. Erstes Auto: der Fahrer von heute früh! Zweites Auto: der Riese! Drittes Auto: derselbe Name! [surprised] Aber … eine Frau! [curious] Eine Bande? Aber alle Papiere sind echt! [whispers] Es wird hell! Gleich kommt die Chefin! Finn hat nichts! Nur diesen Namen. [curious] Ein Geheimwort? Er tippt es ins Wörterbuch. [surprised] Klick! Diesen Mann … gibt es gar nicht! [amused] Die Polizei hat ihn selbst erfunden. Aus Versehen! Dafür gab es den Preis. … Einen Scherzpreis! [curious] Aber wie ging das? [mischievously] Auf den Papieren steht ganz oben etwas Polnisches. Polizisten dachten: Das ist der Name! [excited] Es heißt aber: … Führerschein! Da knackt der Funk: [surprised] „Schon wieder … dieser Name!“",
+  "hook_text": "Wer ist das nur?",
+  "erstes_bild": "Sonnige, windige Landstraße zwischen Steinmauern am frühen Morgen, eine Schafherde drängt sich um ein angehaltenes blaues Auto. Mitten aus den Schafen ragt Polizist Finn in blauer Uniform und gelber Warnweste (Vorschaubild-Idee 3, Kopf über der Menge). Er steht am rechten Fahrerfenster, hält in der linken Hand eine kleine rosa Karte, deren obere Hälfte sein Daumen verdeckt, und schreit mit aufgerissenen Augen in das Funkgerät in seiner rechten Hand. Der junge Fahrer daneben schaut ihn freundlich und völlig ratlos an. Ein Schaf knabbert an Finns Weste.",
+  "schleife": "Am Ende knackt in der Wache das Funkgerät neben Finns Kopf, durchs Fenster fällt das erste goldene Morgenlicht, und eine Stimme sagt denselben Satz wie am Anfang. Finn reißt den Kopf mit großen Augen zum Funkgerät herum, das Gesicht an derselben Stelle im Bild wie in Bild 1. Der Schnitt sitzt in dieser Drehung, und wir sind wieder auf der Landstraße in derselben Morgensonne, wo er mit demselben Gesicht ins Funkgerät ruft. Wer den Film ein zweites Mal sieht, bemerkt jetzt Finns Daumen auf der Karte.",
+  "titel": "Dieser Polizist jagt einen Mann mit über 50 Adressen",
+  "beschreibung": "Ein Name, über fünfzig Einträge, jedes Mal eine andere Adresse. Schau erst den Film zu Ende, hier unten steht die Auflösung.\n\nDas steckt dahinter: Im Computer der irischen Polizei standen bis Juni 2007 über 50 Einträge, unter anderem zu Tempo- und Parkverstößen, unter dem Namen „Prawo Jazdy“. Ein Beamter der Verkehrsabteilung schrieb damals, dass das gar kein Vor- und Nachname ist, sondern Polnisch für Führerschein. Es steht groß oben auf der Karte, der echte Name steht kleiner darunter. Es war also ein Fehler beim Abschreiben. Laut Polizei wurde er schnell bemerkt und behoben. Bekannt wurde die Sache im Februar 2009. Im selben Jahr bekam die irische Polizei dafür den Ig-Nobelpreis für Literatur, einen Scherzpreis. Finn, die Chefin, der Hausbesuch, die Straßensperre und alle Gespräche sind frei erfunden. #WahreGeschichte #Polizei #Irland #Shorts",
+  "kommentar": "Ehrlich: Ab welcher Stelle hattest du einen Verdacht, und was hast du zuerst geglaubt? Und was hat ein Amt bei dir schon mal völlig falsch aufgeschrieben?",
+  "tags": [
+   "wahre Geschichte",
+   "Polizei",
+   "Irland",
+   "Verkehrskontrolle",
+   "Auto",
+   "kurios",
+   "Behörde",
+   "Rätsel",
+   "lustig",
+   "Shorts"
+  ],
+  "figuren": [
+   {
+    "name": "Finn, der Polizist (erfunden)",
+    "aussehen": "Mitte dreißig, stämmig mit breiten Schultern, helle, vom Wind leicht gebräunte Haut, aschbraunes, nach hinten gekämmtes Haar mit kurz geschnittenen Seiten, sauber gestutzter kurzer Vollbart, haselnussbraune wache Augen mit Lichtpunkt, kräftige bewegliche Brauen, kleine Lücke zwischen den Schneidezähnen. Dunkelblaue Fantasieuniform ohne Wappen und Abzeichen, gelbe Warnweste mit Kanalzeichen auf dem Rücken, schwarzes Funkgerät mit Spiralkabel an der Schulter. Keine Mütze, damit das Gesicht frei bleibt. In der Wache am frühen Morgen ohne Weste, Haare zerzaust, Ärmel hochgekrempelt. In den beiden Preis-Bildern (13, 14 und Anfang von 26) ohne Weste, frisch gekämmt, Ärmel lang.",
+    "rolle": "Hauptfigur, laut, eitel und übereifrig. Träumt vom Orden, verdächtigt jeden und verdeckt mit seinem eigenen Daumen die Lösung. Er findet sie am Ende selbst, aus reiner Verzweiflung."
+   },
+   {
+    "name": "Der Riese mit Baby (erfunden)",
+    "aussehen": "Ende dreißig, fast zwei Meter groß, kräftig, freundliches breites Gesicht, helle Haut, dichter dunkelblonder Bart bis zur Brust, kahl rasierter Kopf, graublaue sanfte Augen mit Lachfalten. Waldgrüner Strickpullover, dunkle Jeans, Hausschuhe. Auf dem linken Arm ein Baby von etwa zehn Monaten im sonnengelben Strampler mit weißem Mützchen.",
+    "rolle": "Angeblicher Verdächtiger. Geduldig und höflich, lässt sich verdutzt am Bart ziehen und sitzt später im zweiten Auto."
+   },
+   {
+    "name": "Die Fahrerin (erfunden)",
+    "aussehen": "Ende zwanzig, schlank, warmes ovales Gesicht mit hohen Wangenknochen, helle Haut mit warmem Ton, glattes dunkelbraunes Haar mit geradem Pony und tief gebundenem Zopf, graugrüne Augen mit Lichtpunkt, kleine silberne Ohrstecker. Himbeerfarbene Jacke, weißes Shirt, dunkle Hose.",
+    "rolle": "Sitzt im dritten Auto und bringt Finns Theorie zum Einsturz. Freundlich, amüsiert, kein bisschen verdächtig."
+   },
+   {
+    "name": "Statisten",
+    "aussehen": "Der junge Fahrer aus Bild 1: Anfang zwanzig, schmal, weizenblondes, verwuscheltes Haar, runde Brille, glatt rasiert, türkisfarbene Windjacke, blauer Kleinwagen. Die Chefin: Mitte fünfzig, groß, tiefbraune Haut, graumelierte kurze Naturlocken, perfekter dunkelblauer Uniformblazer ohne Abzeichen, knallrote Lesebrille, roter Nagellack, eine immer hochgezogene Augenbraue. Etwa zwölf einfache Schafe mit schwarzen Gesichtern. Eine lebensgroße schwarze Pappfigur mit Hut, das Phantom.",
+    "rolle": "Der junge Fahrer ist das erste Gesicht zum Namen, fährt unbemerkt davon und sitzt später im ersten Auto. Die Chefin ist die laufende Uhr. Die Schafe kommentieren alles mit Blicken. Die Pappfigur zeigt, wen Finn jagt, und fällt bei der Wendung um."
+   }
+  ],
+  "bilder": [
+   {
+    "satz": "„Schon wieder dieser Name!“",
+    "bild": "Sonnige Landstraße zwischen Steinmauern, Morgenlicht. Finn ragt mitten aus einer Schafherde, steht am rechten Fahrerfenster und ruft mit aufgerissenen Augen ins Funkgerät in seiner rechten Hand. In der linken Hand die kleine rosa Karte, sein Daumen liegt fest auf der oberen Hälfte, wir sehen fast nur die Rückseite. Der junge blonde Fahrer schaut ratlos. Ein Schaf zupft an der Weste.",
+    "kamera": "Halbnah auf Finns Gesicht, schneller weicher Schub heran, Fahrer am Bildrand",
+    "ton": "Wind, Schaf blökt, Funk knackt"
+   },
+   {
+    "satz": "Über fünfzig Mal steht er im Polizeicomputer!",
+    "bild": "Finn drückt dem Fahrer die Karte zurück in die Hand, ohne ihn anzusehen, und rennt durch die Schafe zu seinem Dienstwagen gleich dahinter. Auf der Motorhaube steht ein aufgeklappter Laptop. Rote Zeilen ohne lesbare Schrift stapeln sich rasend schnell nach oben und färben sein Gesicht. Zeichen @alis.clips_22 mit 22 groß auf dem Rücken der gelben Warnweste, beim Hinlaufen nahe der Bildmitte.",
+    "kamera": "Mitfahrt hinter Finn her, dann um ihn herum auf sein rot beleuchtetes Gesicht",
+    "ton": "Schritte, Taste, schnelle Pieptöne"
+   },
+   {
+    "satz": "Jedes Mal mit einer anderen Adresse!",
+    "bild": "Noch am Dienstwagen: Aus einem kleinen Drucker neben dem Laptop schießt ein endloser Papierstreifen mit unscharfen Zeilen. Finn zieht ihn mit beiden Händen heraus, immer schneller, der Streifen legt sich um seine Schultern und über zwei Schafe. Ein Schaf kaut schon am Ende.",
+    "kamera": "Schräg von vorn, zieht langsam zurück und zeigt die Menge Papier",
+    "ton": "Papier rattert, Pieptöne, Schaf blökt"
+   },
+   {
+    "satz": "Falsch geparkt. Zu schnell gefahren. Quer durch Irland!",
+    "bild": "Drei kurze Ansichten, genau auf die drei Sätze: Ein roter Kleinwagen steht quer vor einem Hoftor, dahinter drängeln Schafe und kommen nicht heraus. Ein gelber Wagen saust vorbei und wirbelt Laub auf. Ein kleines Spielzeugauto rast im Zickzack über eine grüne Inselkarte und zieht einen roten Strich hinter sich her. Niemand am Steuer ist zu erkennen.",
+    "kamera": "Drei Schnitte auf die drei Sätze, beim zweiten Mitschwenk mit dem Auto, beim dritten steil von oben",
+    "ton": "Schaf blökt, Auto saust vorbei, Filzstift quietscht"
+   },
+   {
+    "satz": "Und der Fahrer? Längst weg!",
+    "bild": "Zurück am Dienstwagen: Finn, eingewickelt in Papier wie eine Mumie, dreht sich triumphierend zum Fahrerfenster um. Da ist keins mehr. Hinten auf der Straße fährt der blaue Wagen gemütlich davon, ein Arm in Türkis winkt freundlich aus dem Fenster. Finn klappt der Mund auf, die Schafe schauen erst dem Auto nach, dann ihm.",
+    "kamera": "Halbnah auf Finns Drehung, Schärfe wandert nach hinten zum Auto, dann zurück auf sein Gesicht",
+    "ton": "Motor fährt weg, Papier raschelt, Schaf blökt trocken"
+   },
+   {
+    "satz": "Wer ist dieser Kerl?",
+    "bild": "Polizeiwache am Vormittag mit einer grünen Inselkarte voller bunter Nadeln an der Wand. Finn zieht mit einem Ruck ein Tuch von einer lebensgroßen schwarzen Pappfigur mit Hut. Kein Gesicht, nur ein leeres helles Oval. Er stellt sich Nase an Nase davor und kneift die Augen zusammen.",
+    "kamera": "Profil von Finn und Pappfigur, langsame Fahrt heran",
+    "ton": "Stoff rauscht, tiefer Trommelschlag"
+   },
+   {
+    "satz": "Den Namen zeig ich dir zum Schluss!",
+    "bild": "Finn hält ein Blatt in der Hand, auf das er den Namen geschrieben hat. Die Kamera will neugierig darauf schauen, da presst er es sich mit der Schrift nach innen an die Brust, schaut ertappt in die Kamera und legt den Zeigefinger an die Lippen. Wir sehen nur die leere Rückseite. Danach klebt er das Blatt verkehrt herum der Pappfigur auf die Brust.",
+    "kamera": "Schneller neugieriger Schub auf das Blatt, der weich vor Finns Hand stoppt",
+    "ton": "Papier schnappt, kleines Boing, Klebeband"
+   },
+   {
+    "satz": "„Den schnappe ich!“, ruft Polizist Finn. „Dafür gibt es einen Orden!“",
+    "bild": "Finn haut der Pappfigur auf die Schulter, sie wackelt. Dann poliert er stolz einen leeren goldenen Bilderrahmen an der Wand, in dem schon ein Samtkissen auf den Orden wartet, und prüft im Glas sein Lächeln. Zeichen groß auf dem Aktenkarton auf dem Tisch neben ihm, nahe der Bildmitte.",
+    "kamera": "Halbnah von vorn, Schwenk von der Pappfigur zum Rahmen",
+    "ton": "Klaps auf Pappe, Quietschen beim Polieren, kleiner Tusch, der schief abbricht"
+   },
+   {
+    "satz": "Die Chefin gibt ihm Zeit bis morgen früh.",
+    "bild": "Hinter Finns Schulter steht plötzlich die Chefin mit roter Brille. Sie hebt nur eine Augenbraue, tippt auf die Wanduhr und zeichnet mit dem Finger einmal rundherum. Finns Lächeln rutscht weg.",
+    "kamera": "Finn vorn, Schärfe wandert nach hinten zur Chefin und zur Uhr, dann zurück",
+    "ton": "Absatzschritt, Uhr tickt, Mann erschrickt"
+   },
+   {
+    "satz": "Ab zur ersten Adresse! Ein Riese macht auf, mit Baby!",
+    "bild": "Mittag. Finn springt über ein Gartentor, rennt auf ein weißes Haus mit roter Tür zu und klingelt. Zeichen auf der großen Fußmatte vor der Tür, von schräg oben gut lesbar. Die Tür geht auf, eine Hand liegt am Griff. Finn schaut auf eine Brust in grünem Strick, dann höher, immer höher. Auf Baby gluckst das Baby auf dem Arm des Riesen.",
+    "kamera": "Mitfahrt neben Finn, endet schräg von oben auf Tür und Matte im oberen Bilddrittel, Schnitt über Finns Schulter, Fahrt mit seinem Blick nach oben",
+    "ton": "Schritte, Türklingel, Klinke, Baby gluckst"
+   },
+   {
+    "satz": "Der Name? Stimmt! Das Gesicht? Ganz anders als vorhin!",
+    "bild": "Der Riese reicht seine rosa Karte. Finn packt sie wieder mit dem Daumen auf der oberen Hälfte, linst darunter und nickt heftig. Auf Gesicht vergleicht er: links in einer Gedankenblase der schmale blonde Fahrer mit Brille, rechts der riesige Kahlkopf mit Bart, beide gleichzeitig zu sehen.",
+    "kamera": "Nah auf Finns Augen über der Karte, dann Zweier-Einstellung mit Gedankenblase oben links",
+    "ton": "Papier, Ding, dann kleines Boing"
+   },
+   {
+    "satz": "„Aha! Verkleidet!“ Finn zieht ihm am Bart. Autsch! Der ist echt!",
+    "bild": "Finn reckt triumphierend den Zeigefinger hoch, das Baby macht es ihm nach. Dann hält er den Bart mit einer Hand ganz unten an der Spitze und zieht. Der Bart dehnt sich comichaft und schnalzt zurück. Der Riese schaut nur verdutzt nach unten. Auf echt starrt Finn auf ein einzelnes Haar zwischen seinen Fingern, das Baby klatscht. Zeichen auf dem Rücken von Finns Weste, im Gegenschuss nahe der Bildmitte.",
+    "kamera": "Tief von unten auf den Zeigefinger, dann seitlich auf beide, beim Zurückschnalzen kurzer Ruck, dann nah auf Finn und das Haar",
+    "ton": "Zupfende Musik, Dehnen, Boing, Mann zieht Luft ein, Baby gluckst"
+   },
+   {
+    "satz": "Für diesen Fall bekam Irlands Polizei später wirklich einen Preis.",
+    "bild": "Blick nach vorn: Ein Lichtkegel fällt in der dunklen Wache auf einen Sockel, darauf etwas unter einem roten Samttuch. Finn, frisch gekämmt und ohne Weste, schleicht heran, richtet seinen Kragen und verbeugt sich schon vor einem gedachten Publikum. Zeichen als Schablone auf der Holzkiste, die als Sockel dient.",
+    "kamera": "Langsame Fahrt auf das Tuch zu, Finn kommt von links ins Licht",
+    "ton": "Glitzern, Musik wird geheimnisvoll"
+   },
+   {
+    "satz": "Nur anders, als Finn denkt!",
+    "bild": "Finn hebt einen Zipfel des Tuchs und linst darunter. Wir sehen nur sein Gesicht: Das Strahlen kippt in blankes Entsetzen. Die Hand der Chefin mit rotem Nagellack klapst ihm auf die Finger, das Tuch fällt wieder. Man sieht nicht, was darunter liegt.",
+    "kamera": "Aus Sicht des verdeckten Preises, nah auf Finns Gesicht",
+    "ton": "Musik stoppt, Klaps, Stoff fällt"
+   },
+   {
+    "satz": "Jetzt sperrt er die Straße.",
+    "bild": "Dieselbe Landstraße im goldenen Abendlicht. Finn, wieder in Weste, zieht ein rot-weißes Sperrgitter quer über die Fahrbahn und hebt streng die Hand. Als Erstes bleibt brav die ganze Schafherde stehen. Zeichen groß auf der Tafel in der Mitte des Sperrgitters.",
+    "kamera": "Frontal, tief über der Straße, langsame Fahrt auf Finn zu",
+    "ton": "Metall schabt, Schaf blökt, Bremsen"
+   },
+   {
+    "satz": "Erstes Auto: der Fahrer von heute früh! Zweites Auto: der Riese!",
+    "bild": "Auf Fahrer winkt der blonde junge Mann mit Brille aus dem blauen Wagen, genau wie am Morgen. Auf Riese rollt dahinter ein weißer Transporter heran, der Riese muss den Kopf einziehen, das Baby sitzt hinten im Kindersitz und zeigt mit dem Finger auf Finn. Beide sind jetzt gleichzeitig im Bild. Finn schaut von einem zum anderen, seine Verkleidungs-Idee ist hin.",
+    "kamera": "Seitliche Fahrt an den Autos entlang, Finn bleibt an derselben Stelle im Bild, am Ende alle zusammen",
+    "ton": "Reifen halten, Ding, Baby gluckst, Boing"
+   },
+   {
+    "satz": "Drittes Auto: derselbe Name! Aber eine Frau!",
+    "bild": "Finn schaut auf die dritte Karte, Daumen oben drauf, triumphiert und will zum Fenster hinein losbrüllen. Auf Frau gleitet die Scheibe ganz herunter: Die Fahrerin in der himbeerfarbenen Jacke lächelt ihn an. Finn schaut auf die Karte, auf sie, auf die Karte. Hinter ihm schauen zwölf Schafe genauso.",
+    "kamera": "Erst nur Finn, dann Schwenk durch das Fenster auf die Fahrerin und schneller Gegenschuss auf Finn mit Schafen",
+    "ton": "Trommelwirbel stoppt, kurze Stille, Schaf blökt"
+   },
+   {
+    "satz": "Eine Bande? Aber alle Papiere sind echt!",
+    "bild": "Finns Einbildung: Die drei Fahrer stehen mit schwarzen Hüten wie Gangster nebeneinander, das Baby trägt auch einen. Auf Aber platzt das Bild: Die drei lehnen gemütlich an der Steinmauer, Finn hängt mit einer riesigen Lupe über den drei Karten auf der Motorhaube und beißt sogar in eine hinein. Sein Unterarm verdeckt den oberen Rand aller drei Karten.",
+    "kamera": "Frontal auf die Bande, Schnitt auf Plopp, dann durch die Lupe auf sein riesiges Auge und Aufzug auf die ganze Reihe",
+    "ton": "Trommelschlag, Plopp, Lupe klackt, Frau lacht leise"
+   },
+   {
+    "satz": "Es wird hell! Gleich kommt die Chefin!",
+    "bild": "Wache kurz vor Sonnenaufgang, die Schreibtischlampe brennt noch, draußen am Fenster wird der Himmel erst blau, dann rosa. Finn sitzt mit zerzaustem Haar zwischen Bergen von Zetteln, die Pappfigur steht hinter ihm. Durch die Milchglasscheibe der Tür nähert sich ein Schatten mit Brille. Zeichen auf dem großen Kaffeebecher vorn neben der Lampe, nahe der Bildmitte.",
+    "kamera": "Langsame Fahrt über den Schreibtisch auf Finn zu, Tür unscharf hinten",
+    "ton": "Letzte Grillen draußen, Uhr tickt, Absatzschritte im Flur"
+   },
+   {
+    "satz": "Finn hat nichts! Nur diesen Namen.",
+    "bild": "Finn zieht die Schublade auf, sie ist leer, und legt den Kopf auf den Tisch. Auf Namen rutscht das Blatt von der Pappfigur und segelt direkt vor seine Nase. Er starrt es mit einem Auge an. Wir sehen nur die leere Rückseite.",
+    "kamera": "Auf Tischhöhe, nah auf Finns plattgedrückte Wange",
+    "ton": "Schublade, Seufzer, Papier"
+   },
+   {
+    "satz": "Ein Geheimwort? Er tippt es ins Wörterbuch.",
+    "bild": "Finn schießt hoch, reißt die Augen auf und zieht den Laptop heran. Er tippt mit zwei Zeigefingern, Buchstabe für Buchstabe. Der Bildschirm ist von uns weggedreht und färbt nur sein Gesicht hellblau. Hinter ihm drückt sich die Türklinke langsam nach unten. Zeichen auf dem Laptopdeckel, der zu uns zeigt, unter seinem Gesicht und über dem Untertitelband.",
+    "kamera": "Von hinter dem Laptop auf sein Gesicht, sehr langsame Fahrt heran, der Deckel wandert dabei ganz aus dem Bild",
+    "ton": "Tippen, Klinke, Spannung steigt"
+   },
+   {
+    "satz": "Klick! Diesen Mann gibt es gar nicht!",
+    "bild": "Auf Klick eine halbe Sekunde gar nichts. Dann weicht Finn die Farbe aus dem Gesicht, der Stift fällt ihm aus dem Mund. Auf gar nicht kippt hinter ihm die Pappfigur mit dem leeren Gesicht nach vorn und schlägt flach auf den Boden.",
+    "kamera": "Nah auf Finn, auf dem Schlag Schärfe nach hinten auf die umfallende Figur",
+    "ton": "Taste, Stille, Einschlag genau auf das Aufschlagen"
+   },
+   {
+    "satz": "Die Polizei hat ihn selbst erfunden. Aus Versehen!",
+    "bild": "Die Chefin steht in der Tür, die Hand noch an der Klinke. Finn schaut auf seine tintenblauen Finger, dann auf die Berge handgeschriebener Zettel, alle unscharf. Beide schauen langsam auf die umgefallene Pappfigur, an deren Rückseite noch Finns Klebeband hängt.",
+    "kamera": "Hinter der Pappfigur am Boden, hoch auf beide Gesichter",
+    "ton": "Neonröhre surrt, Klebeband löst sich mit einem Schnalzen"
+   },
+   {
+    "satz": "Dafür gab es den Preis. Einen Scherzpreis! Aber wie ging das?",
+    "bild": "Wieder der Lichtkegel aus Bild 13, Finn frisch gekämmt: Auf Scherzpreis zieht die Chefin das rote Tuch vom Sockel, darauf liegt eine goldene Clownsnase auf dem Samtkissen. Schnitt zurück in die Wache im ersten goldenen Morgenlicht: Das Funkgerät neben Finn blinkt, er greift es mit der rechten Hand und reißt den Kopf mit großen Augen herum, genau in die Haltung von Bild 1. Die Kiste ist hier nur am Rand angeschnitten frei von Schrift, kein Zeichen im Bild.",
+    "kamera": "Kurze Fahrt auf den Preis, dann halbnah auf Finn wie in Bild 1, Schnitt in der Kopfdrehung",
+    "ton": "Tuch rauscht, schiefer Tusch, Quietschen der Nase, Funk knackt"
+   },
+   {
+    "satz": "Auf den Papieren steht ganz oben etwas Polnisches. Polizisten dachten: Das ist der Name!",
+    "bild": "Rückblick auf die Motorhaube im Abendlicht: Die drei rosa Karten liegen nebeneinander, drei verschiedene Gesichter. Endlich zieht Finn seine Hand weg: Auf Polnisches sieht man oben auf jeder Karte groß dieselben zwei Wörter, PRAWO JAZDY. Auf Name rutscht sein Finger eine Zeile tiefer, dort stehen klein die echten, erfundenen Namen: Marek, Tomasz, Ewa. Kein Zeichen im Bild.",
+    "kamera": "Steil von oben, langsame Fahrt auf die Karten, alles über dem Untertitelband",
+    "ton": "Papier schiebt, Musik hält an, Riser steigt"
+   },
+   {
+    "satz": "Es heißt aber: Führerschein!",
+    "bild": "Auf Führerschein klappt die Überschrift der mittleren Karte wie ein Schild um und zeigt FÜHRERSCHEIN. Gegenschnitt: Finn am Schreibtisch klatscht sich die Hand vor die Stirn, die Chefin hebt jetzt beide Augenbrauen. Kein Zeichen im Bild.",
+    "kamera": "Schlag auf die Karte, dann Schnitt halbnah auf Finn und Chefin",
+    "ton": "Einschlag genau auf dem Umklappen, Klatscher"
+   },
+   {
+    "satz": "Da knackt der Funk: „Schon wieder dieser Name!“",
+    "bild": "Wieder der Lichtkegel aus Bild 13, Finn frisch gekämmt: Auf Scherzpreis zieht die Chefin das rote Tuch vom Sockel, darauf liegt eine goldene Clownsnase auf dem Samtkissen. Schnitt zurück in die Wache im ersten goldenen Morgenlicht: Das Funkgerät neben Finn blinkt, er greift es mit der rechten Hand und reißt den Kopf mit großen Augen herum, genau in die Haltung von Bild 1. Die Kiste ist hier nur am Rand angeschnitten frei von Schrift, kein Zeichen im Bild.",
+    "kamera": "Kurze Fahrt auf den Preis, dann halbnah auf Finn wie in Bild 1, Schnitt in der Kopfdrehung",
+    "ton": "Tuch rauscht, schiefer Tusch, Quietschen der Nase, Funk knackt"
+   }
+  ],
+  "klaenge": [
+   "musik-verspielt_1",
+   "musik-verspielt_2",
+   "musik-spannung_1",
+   "raum-voegel_garten",
+   "raum-grillen_nacht",
+   "alltag-amb_buero",
+   "effekt-wind",
+   "horror-funk_1",
+   "horror-funk_3",
+   "alltag-schritte_stein",
+   "alltag-taste_klick",
+   "neu-melder_piep",
+   "alltag-papier_schieben",
+   "alltag-papier_leicht",
+   "alltag-auto_vorbei",
+   "alltag-auto_faehrt",
+   "alltag-filzstift",
+   "alltag-stoff_jacke",
+   "effekt-trommel",
+   "neu-klaps_stoff",
+   "effekt-squeak",
+   "effekt-tada",
+   "horror-schritt_absatz_1",
+   "horror-schritt_absatz_3",
+   "alltag-uhr_tickt",
+   "mensch-erschrecken_mann",
+   "mensch-erschrecken_mann_2",
+   "alltag-tuerklingel",
+   "horror-klinke_1",
+   "alltag-tuer_auf",
+   "effekt-ding",
+   "effekt-boing",
+   "effekt-glitzer",
+   "effekt-metal",
+   "horror-taxi_haelt",
+   "neu-trommelwirbel_stopp",
+   "effekt-plopp",
+   "alltag-klick_trocken",
+   "mensch-lachen_leise_frau",
+   "alltag-schublade_auf",
+   "alltag-seufzer_mann",
+   "alltag-tippen_tastatur",
+   "effekt-aufladen",
+   "horror-spannung_steigt",
+   "effekt-einschlag",
+   "horror-neonroehre",
+   "alltag-klebeband",
+   "effekt-whoosh_sanft",
+   "effekt-whoosh2",
+   "NEU: ein einzelnes Schaf blökt kurz und trocken, draußen, 1 Sekunde",
+   "NEU: Baby gluckst und lacht kurz vergnügt, ohne Worte, 1,2 Sekunden"
+  ],
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Driving_licence_in_Poland",
+   "https://www.irishtimes.com/news/dictionary-helps-crack-case-of-notorious-polish-serial-offender-1.702863",
+   "https://www.irishtimes.com/news/phantom-pole-haunts-garda-at-alternative-nobel-awards-1.749764",
+   "https://www.theregister.com/2009/02/19/prawo_jazdy/",
+   "https://www.thestar.com.my/news/true-or-not/2025/06/06/quickcheck-did-ireland039s-police-log-50-cases-linked-to-a-non-existent-person",
+   "https://jalopnik.com/polish-for-drivers-license-the-mystery-of-irelands-wor-5157109",
+   "https://nowiknow.com/?p=915",
+   "https://improbable.com/tag/driving-license",
+   "https://phys.org/news/2009-10-ig-nobel-prizewinners.html",
+   "https://aps.org/publications/apsnews/200912/zerogravity.cfm",
+   "https://languagehat.com/prawo-jazdy/"
+  ],
+  "belege": [
+   {
+    "aussage": "Der Name stand über fünfzig Mal im Polizeicomputer.",
+    "quelle": "Suchauszüge aus Presseberichten vom Februar 2009: über 50 Einträge im System PULSE bis Juni 2007, dazu der Satz aus dem Polizeischreiben über eine Person mit über 50 Identitäten. Wikipedia (abgerufen): mindestens 50 Verstöße. The Star (Faktencheck 2025, Suchauszug): Urteil wahr, dort 50 Fälle"
+   },
+   {
+    "aussage": "Jedes Mal mit einer anderen Adresse.",
+    "quelle": "Wikipedia (abgerufen): jeder Vorfall war mit einer anderen Adresse verbunden. The Star und weitere Presseberichte (Suchauszüge): bei jeder Kontrolle eine andere Adresse"
+   },
+   {
+    "aussage": "Falsch geparkt, zu schnell gefahren, quer durch Irland.",
+    "quelle": "Wikipedia (abgerufen): Tempo- und Parkverstöße, im ganzen Land erfasst. Presseberichte (Suchauszug): Tempo- und Parkstrafen, von Cork bis Cavan"
+   },
+   {
+    "aussage": "Der Name wurde in einem Wörterbuch nachgeschlagen, und es kam heraus, dass es kein Name ist.",
+    "quelle": "Wikipedia (abgerufen): internes Schreiben vom Juni 2007 nach Blick in ein polnisch-englisches Online-Wörterbuch. Der Titel der Irish Times vom Februar 2009 nennt ebenfalls das Wörterbuch"
+   },
+   {
+    "aussage": "Auf den Papieren steht ganz oben etwas Polnisches, und Polizisten hielten es für den Namen.",
+    "quelle": "Irish Times (Suchauszug): Schreiben vom 17. Juni 2007, Beamte notierten Prawo Jazdy als Namen des Inhabers. The Register (Suchauszug): Die Wörter stehen groß oben, der echte Name kleiner darunter. Wikipedia: oben auf der Karte gedruckt"
+   },
+   {
+    "aussage": "Es heißt Führerschein.",
+    "quelle": "Irish Times, The Register, Improbable Research und APS News (Suchauszüge), dazu Wikipedia (abgerufen): Prawo Jazdy ist Polnisch für driving licence"
+   },
+   {
+    "aussage": "Irlands Polizei bekam für diesen Fall später wirklich einen Preis, einen Scherzpreis.",
+    "quelle": "Ig-Nobelpreis für Literatur 2009 an die irische Polizei: Irish Times (Phantom Pole haunts Garda), Improbable Research, phys.org und APS News (Suchauszüge), dazu Wikipedia, dort satirisch genannt. Die Polizei kam nicht zur Verleihung"
+   },
+   {
+    "aussage": "Beschreibung: Laut Polizei wurde der Fehler schnell bemerkt und behoben.",
+    "quelle": "Irish Times (Suchauszug): Eine Quelle bei der Polizei sagte, die Fehler seien schnell aufgefallen und das Problem sei behoben, die Wachen bekamen einen Hinweis"
+   }
+  ],
+  "offen": "Fakten: Selbst nachgeprüft mit sechs normalen Suchen. Geöffnet wurde nur Wikipedia, und auch das nur als Auszug. Alle anderen Quellen sind Suchauszüge. Der Kern ist mehrfach belegt, die meisten Presseberichte gehen aber auf denselben Artikel der Irish Times vom Februar 2009 zurück. Der Preis ist davon getrennt belegt.\n\nNicht ganz sicher: 1. Manche Quellen sagen „50“ oder „mindestens 50“, die meisten „über 50“. 2. Dass die Polizei den Mann wirklich gejagt hat, ist zweifelhaft: Eine Quelle bei der Polizei sagte, der Fehler sei schnell bemerkt worden, und ein Sprachblog hält den Ausreißer-Dreh für Zuspitzung der Presse. Deshalb jagt nur die erfundene Figur Finn, und die Beschreibung sagt es. 3. Orden und Frist sind erfunden.\n\nGespielt, nicht belegt: Finn, die Chefin, Pappfigur, Hausbesuch, Bart, Straßensperre, die drei Fahrer und die Wache am Morgen. Die goldene Clownsnase ist unser Bild für den Scherzpreis, der echte Preis sah anders aus.\n\nWas gegenüber der ersten Fassung geändert wurde: 1. Logiklücke am Anfang: Der Mann mit dem Namen saß direkt vor Finn, und trotzdem suchte er ihn. Jetzt fährt er weg, während Finn auf den Laptop starrt. 2. Der Zuschauer fragt sofort, wie der Name heißt. Jetzt verspricht der Erzähler ihn offen für den Schluss, und Bild 24 löst das groß ein. 3. „Neueste Adresse“ hätte die des jungen Fahrers sein müssen, jetzt ist es die erste Adresse aus der Liste. 4. „Zweites Auto, neues Gesicht“ stimmte nicht, denn den Riesen kannte man schon. Jetzt stehen die bekannten Verdächtigen gleichzeitig da, das widerlegt die Verkleidung. 5. Die Frist war „morgen früh“, die Chefin kam aber nachts. Jetzt wird es hell, das passt auch zur Schleife in die Morgensonne. 6. Der Zauberer ist raus. 7. Der Preis wird in derselben Vorblende enthüllt, in der er angekündigt wurde.\n\nDer Name „Prawo Jazdy“ ist nur in Bild 24 zu lesen und wird nie gesprochen, damit die deutsche Stimme ihn nicht falsch ausspricht. Vor der Auflösung sagt der Text absichtlich nur „Papiere“. Wer Polnisch kann, kennt die Pointe erst ab Bild 24.\n\nPointe schützen: Vor Bild 24 darf auf keiner Karte, keinem Papierstreifen, keinem Blatt und keinem Bildschirm Schrift lesbar sein. Finns Daumen liegt in Bild 1, 11 und 17 immer auf der oberen Hälfte der Karte, in Bild 18 sein Unterarm. Das ist der Hinweis fürs zweite Ansehen. Die Vorderseite nie zur Kamera drehen. Die Karte ist eine vereinfachte Fantasiekarte in Rosa mit Foto, ohne Flagge, Wappen und Nummern. Vorschaubild, Titel, Tags und Kommentar verraten nichts, die Beschreibung erst nach einer Warnung.\n\nTon: Der Witz trifft Finn und die Behörde. Die drei Fahrer sind freundlich und normal, kein Klischee, keine Flagge, kein Akzent. Marek, Tomasz und Ewa sind erfundene Vornamen.\n\nFür den Bau: Vier Orte: Landstraße (morgens und abends, dort auch das Hoftor), Wache (Tag, Morgendämmerung und als dunkle Ecke mit Lichtkegel), Haustür, kurz die Inselkarte von oben. In Irland fährt man links, das Lenkrad sitzt rechts, Finn steht also am rechten Fenster. Der blaue Wagen fährt erst los, wenn die Schafe zu Finn gelaufen sind. Der Papierstreifen liegt über Schultern und Bauch, nie um den Hals. Der Bart: nur an der Spitze anfassen, mindestens eine Handbreit unter dem Kinn. Uniform ohne Wappen, kein echtes Polizeizeichen. Alle Fahrer tragen den ganzen Tag dieselbe Kleidung. Das Blatt aus Bild 7 hängt in Bild 8, 9 und 19 mit der leeren Seite nach vorn an der Pappfigur und fällt in Bild 20 herunter. In Bild 26 hält Finn das Funkgerät in der rechten Hand wie in Bild 1. Der Laptop trägt das Zeichen auf dem Deckel, in Bild 2 den Deckel deshalb nicht gleichzeitig mit der Weste groß zeigen. Die Holzkiste aus Bild 13 trägt das Zeichen auf der Vorderseite, in Bild 26 deshalb nur Preis und Kissen zeigen, die Vorderseite liegt unter dem Bildrand.\n\nWasserzeichen in neun Bildern: 2 Weste, 8 Aktenkarton, 10 Fußmatte, 12 Weste, 13 Holzkiste, 15 Sperrgitter, 19 Kaffeebecher, 21 Laptopdeckel, dazu die Weste nebenbei in 16.\n\nNicht direkt nach Film 62 zeigen, dort legt sich auch ein Uniformierter selbst herein. Die Filme 65, 66 und 68 lagen mir nicht vor, bitte Finn, den Riesen und die Fahrerin damit abgleichen.\n\nLänge: 200 Wörter, rechnerisch rund 71 Sekunden bei 2,8 Wörtern je Sekunde, mit den Pausen am oberen Rand. Wird die Aufnahme länger als 74 Sekunden, das Sprechtempo leicht anheben statt neu zu sprechen.\n\nWeitere geprüfte Titel: „Ein Name, über 50 Adressen, und keiner versteht warum“, „Er zieht dem Verdächtigen am Bart, aber der ist echt“, „Drei Autos, drei Gesichter, ein einziger Name“, „Über 50 Einträge, aber wer ist dieser Mann?“, „Dieser Name steht über 50 Mal im Polizeicomputer“, „Er will einen Orden und blamiert die ganze Polizei“, „Die Polizei jagt ein Phantom mit über 50 Adressen“, „Dieser Polizist sperrt die Straße für ein Phantom“, „Der Fahrer, der an über 50 Orten wohnt“.",
+  "aenderungen": [
+   {
+    "alt": "Aus Versehen!",
+    "neu": "Aus Versehen! Dafür gab es den Preis. Einen Scherzpreis! Aber wie ging das?"
+   },
+   {
+    "alt": "Der Preis? Ein Scherzpreis! Da knackt der Funk:",
+    "neu": "Da knackt der Funk:"
+   }
+  ]
+ },
+ "68-schal-mantel": {
+  "kanal": "Die Psyche",
+  "vier_saetze": {
+   "neu": "Wer mehr Geld ausgibt, kann trotzdem als der Geizige dastehen, obwohl die Beschenkte alle Preise kennt.",
+   "irrtum": "Alle denken: Das teurere Geschenk kommt besser an, und wenn nicht, wird der Bruder eben bevorzugt. In Wahrheit wird der Mantel nur mit Mänteln verglichen und der Schal nur mit Schals.",
+   "uhr": "Das letzte Stück Torte. Es wandert zu Leo, dann zu Tim, dann wird es geteilt, und jedes Mal ist die Gabel schon am Mund. Ab der Mitte läuft eine zweite Frage mit: Was hat Leo im Prospekt entdeckt, dass Rosi rot wird?",
+   "beweis": "Der echte Versuch, veröffentlicht 1998, mit genau diesen Zahlen (Schal für 45, Mantel für 55 Dollar), 2023 erfolgreich wiederholt. Dazu der Beweis im Bild: Zwei Sekunden vor Schluss stehen beide Tortenstücke nebeneinander, und das verschmähte ist das größere."
+  },
+  "muster": "Vorbild: Baum (Die Psyche, YouTube 703.000, zwei Wege nebeneinander) | Muster: 1. Sekunde 0 bis 3 eine Ungerechtigkeit in der Familie, die man sofort versteht. 2. Offene Frage: Wieso gilt der als geizig, der mehr bezahlt hat? 3. Zweiter Haken in der Mitte: Bei denselben Geschenken kippt das Urteil, danach wird Rosi rot, und wir erfahren nicht, warum. 4. Die Antwort kommt erst in den letzten zwölf Sekunden, die Wendung zwei Sekunden vor Schluss: Tim hat gerade denselben Fehler gemacht wie seine Tante. 5. Rund 72 Sekunden, der Titel ist ein Widerspruch in einem Satz. | neu: Thema, Figuren, Ort, Wendung (Rollentausch, niemand hatte still recht), erster Satz, Titel (6 von 6 neu)",
+  "geschichte": "Tim schenkt Tante Rosi einen Mantel und wird geizig genannt. Sein Bruder Leo schenkt einen billigeren Schal und bekommt das letzte Stück Torte. Dabei kennt Rosi alle Preise. Tim knallt beide Geschenke nebeneinander, da kippt das Urteil, und die Torte wechselt den Besitzer. Leo findet in den Prospekten etwas, zeigt es nur Rosi, sie wird rot und will es gutmachen: Sie teilt. Leo bekommt ein überquellendes Tellerchen, Tim einen Riesenteller, auf dem sein Stück verloren aussieht. Sofort nennt er sie geizig und reißt Leo das Tellerchen weg. Erst jetzt sehen wir, was im Prospekt stand: Tims Mantel war fast der billigste unter den Mänteln, Leos Schal fast der teuerste unter den Schals. Rosi hatte beides nur mit seinesgleichen verglichen, und Tim hat gerade dasselbe mit Torte und Teller getan. Auf dem großen lag mehr. Er endet mit Rosis Satz vom Anfang.",
+  "skript": "„Fünfundfünfzig Euro? Das ist alles?“ Tante Rosi zieht einen Mantel aus Tims Geschenk. „Bist du geizig!“ Sein Bruder Leo bringt einen Schal. Nur fünfundvierzig Euro! Rosi jubelt: „Wie großzügig!“ Das letzte Stück Torte kriegt Leo! Moment! Tim hat doch mehr bezahlt! Weiß Rosi das nicht? Doch! Sie kennt alle Preise aus den Prospekten! Mag sie Leo lieber? Nein! Auch in einem echten Versuch wirkte das billigere Geschenk großzügiger! Leo grinst, die Gabel schon am Mund. Da knallt Tim den Mantel neben den Schal! Rosi schaut nach links. Nach rechts. „Huch! Tim schenkt ja mehr!“ Zack, weg ist Leos Torte! Dieselbe Tante, dieselben Geschenke! Und jetzt ist Leo geizig? Leo blättert in den Prospekten. Stutzt. Zeigt Rosi etwas. Sie wird rot! Was steht da? „Na gut! Ich teile!“ Leo bekommt ein winziges Tellerchen. Die Sahne quillt über! Tim bekommt einen Riesenteller. Sein Stück wirkt wie ein Krümel! „Bist du geizig!“ Er tauscht einfach mit Leo die Teller! Was stand im Prospekt? Mäntel bis fünfhundert Euro! Tims war fast der billigste! Und Leos Schal? Fast der teuerste! Rosi sah nur: billiger Mantel, teurer Schal! Und Tim? Der sah nur einen Krümel! Dabei war der Krümel das größere Stück! Happs! „Das ist alles?“",
+  "stimme": "[outraged] „Fünfundfünfzig Euro? … Das ist alles?“ [amused] Tante Rosi zieht einen Mantel aus Tims Geschenk. [annoyed] „Bist du geizig!“ [amused] Sein Bruder Leo bringt einen Schal. Nur … fünfundvierzig Euro! [delighted] Rosi jubelt: „Wie großzügig!“ [mischievously] Das letzte Stück Torte kriegt … Leo! [surprised] Moment! Tim hat doch mehr bezahlt! [curious] Weiß Rosi das nicht? … Doch! Sie kennt alle Preise aus den Prospekten! Mag sie Leo lieber? [serious] Nein! Auch in einem echten Versuch wirkte das … billigere Geschenk großzügiger! [mischievously] Leo grinst, die Gabel schon am Mund. [excited] Da knallt Tim den Mantel neben den Schal! [curious] Rosi schaut nach links. … Nach rechts. [surprised] „Huch! Tim schenkt ja mehr!“ [amused] Zack, weg ist Leos Torte! [curious] Dieselbe Tante, dieselben Geschenke! Und jetzt ist … Leo geizig? Leo blättert in den Prospekten. … Stutzt. [whispers] Zeigt Rosi etwas. Sie wird rot! … Was steht da? [cheerfully] „Na gut! Ich teile!“ [amused] Leo bekommt ein winziges Tellerchen. Die Sahne quillt über! Tim bekommt einen … Riesenteller. Sein Stück wirkt wie ein Krümel! [annoyed] „Bist du geizig!“ [excited] Er tauscht einfach mit Leo die Teller! [curious] Was stand im Prospekt? … Mäntel bis fünfhundert Euro! Tims war fast der … billigste! [excited] Und Leos Schal? … Fast der teuerste! [calm] Rosi sah nur: billiger Mantel, … teurer Schal! [mischievously] Und Tim? … Der sah nur einen Krümel! Dabei war der Krümel … das größere Stück! [amused] Happs! [outraged] „Das ist alles?“",
+  "hook_text": "Nur 55 Euro?",
+  "erstes_bild": "Rosis Wohnzimmer am Nachmittag, bunte Girlande ohne Schrift. Rosi steht hinter dem runden Kaffeetisch, Bildmitte, und reißt mit beiden Händen einen großen, schlaffen weinroten Mantel an den Schultern aus Tims Paket, das vor ihr auf dem Tisch steht. Am Kragen baumelt ein Preisschild mit 55 €. Ihr Gesicht über dem Mantel ist pure Empörung: eine Braue hoch, Mund offen. Links daneben steht Tim mit stolz ausgebreiteten Armen, sein Lächeln fällt gerade in sich zusammen. Vorn auf dem Paket steht groß das Zeichen. Vorschaubild-Idee 2, Mittelpunkt: Rosi und der Mantel leuchten, das Zimmer dahinter ist ruhig und hell.",
+  "schleife": "Letztes Bild: Tim hält das leere Tellerchen mit beiden Händen vor sich, Bildmitte, Kamera genau wie in Bild 1, und macht haargenau Rosis Gesicht vom Anfang: Braue hoch, Mund offen, „Das ist alles?“. Der Schnitt springt auf Rosi an derselben Bildstelle mit demselben Gesicht und dem Mantel in den Händen: „Fünfundfünfzig Euro? Das ist alles?“ Aus Tims Satz wird wieder Rosis Satz.",
+  "titel": "Er zahlt mehr als sein Bruder und gilt trotzdem als geizig",
+  "beschreibung": "Tim zahlt mehr als sein Bruder und steht trotzdem als Geizhals da. Den Versuch dahinter gibt es wirklich, der Forscher Christopher Hsee veröffentlichte ihn 1998. Die Teilnehmer stellten sich vor, ein Freund schenkt ihnen etwas zum Abschied: entweder einen Mantel für 55 Dollar aus einem Laden, in dem Mäntel 50 bis 500 Dollar kosten, oder einen Schal für 45 Dollar aus einem Laden, in dem Schals 5 bis 50 Dollar kosten. Wer den Schal schenkte, wirkte im Schnitt großzügiger. 2023 wurden drei Versuche aus dieser Arbeit mit zusammen 403 Leuten wiederholt, und der Effekt kam wieder heraus. In anderen Versuchen der Arbeit drehte sich das Urteil, sobald beides nebeneinander lag, das klappte bei der Wiederholung aber schwächer. Auch das Ende mit den Tellern hat ein echtes Vorbild aus derselben Arbeit: Einzeln betrachtet war Leuten ein übervoller kleiner Becher Eis mehr wert als ein halb leerer großer, in dem mehr Eis war. Tim, Leo und Tante Rosi sind frei erfunden, die Preise stehen hier in Euro. Quellen: Hsee, Journal of Behavioral Decision Making, 1998. Vonasch und Kollegen, Collabra: Psychology, 2023. #Psychologie #Geschenke #Familie #Shorts",
+  "kommentar": "Welches billige Geschenk kam bei dir richtig gut an? Und welches teure war ein totaler Reinfall?",
+  "tags": [
+   "Psychologie",
+   "Geschenke",
+   "Geschenkidee",
+   "Familie",
+   "Brüder",
+   "geizig",
+   "großzügig",
+   "Weniger ist mehr",
+   "Experiment",
+   "Shorts"
+  ],
+  "figuren": [
+   {
+    "name": "Tante Rosi",
+    "aussehen": "Mitte fünfzig, klein und rundlich, schönes volles Gesicht mit hohen Wangen und Lachfalten, warme goldbraune Haut, glänzend schwarzes Haar zu einer hohen Turmfrisur gesteckt (ohne helle Strähne), dunkelbraune große Augen mit Lichtpunkt, kleiner Schönheitsfleck am Mundwinkel, keine Brille. Smaragdgrünes Kleid mit großen weißen Blüten, große pinke Ohrringe, pinker Lippenstift. Sehr bewegliche Augenbrauen.",
+    "rolle": "Hauptfigur. Laut, herzlich und ungerecht, wechselt ihr Urteil in Sekunden. Fühlt sich in der Mitte ertappt, will gerecht sein und wird dafür selbst geizig genannt. Sie hatte nie heimlich recht."
+   },
+   {
+    "name": "Tim",
+    "aussehen": "Mitte zwanzig, sehr groß und schlaksig, gleiche warme goldbraune Haut wie Rosi, halblanges glattes schwarzes Haar hinter die Ohren gestrichen, kurzer gepflegter Vollbart, lange gerade Nase, haselnussbraune Augen mit Lichtpunkt. Türkisfarbener Strickpullover, dunkelblaue Jeans, weiße Turnschuhe.",
+    "rolle": "Hauptfigur. Stolz, schnell gekränkt, große Gesten. Ihm geschieht Unrecht, und am Ende tut er seiner Tante genau dasselbe an."
+   },
+   {
+    "name": "Leo",
+    "aussehen": "Anfang zwanzig, einen Kopf kleiner als Tim, sportlich und breitschultrig, gleiche Hautfarbe und gleiche gerade Nase, kurze schwarze Naturlocken oben, Seiten kurz, glatt rasiert, tiefe Grübchen, dunkelbraune Augen mit Lichtpunkt. Weißes T-Shirt unter offener königsblauer Collegejacke ohne Aufdruck, hellgraue Hose.",
+    "rolle": "Hauptfigur. Freches Dauergrinsen, denkt nur an die Torte. Findet die Erklärung nicht aus Klugheit, sondern aus Hunger."
+   },
+   {
+    "name": "Zwei Versuchspersonen (Statisten)",
+    "aussehen": "Eine junge Frau mit sandblondem Bob und grauem Pullover, ein Mann um die vierzig mit dunkler Haut, Glatze und hellblauem Hemd. Frei erfunden.",
+    "rolle": "Zeigen den echten Versuch ohne Worte, jeder stellt sich nur ein Geschenk vor."
+   }
+  ],
+  "bilder": [
+   {
+    "satz": "„Fünfundfünfzig Euro? Das ist alles?“",
+    "bild": "Rosi reißt den großen, schlaffen weinroten Mantel an den Schultern aus dem Paket, am Kragen baumelt das Preisschild 55 €, das auf dem Zahlwort zur Kamera dreht. Empörtes Gesicht. Links lässt Tim die stolz ausgebreiteten Arme sinken. Zeichen: @die.psyche_22 mit 22 groß auf der Vorderseite von Tims Paket, Bildmitte, über dem Untertitelband.",
+    "kamera": "Kamera A: halbnah frontal über den Tisch, Rosi Mitte, Tim links, schneller weicher Schub auf Rosis Gesicht",
+    "ton": "Paket reißt auf, Stoff raschelt schwer, Schreck einer Frau, Wohnungsklang"
+   },
+   {
+    "satz": "Tante Rosi zieht einen Mantel aus Tims Geschenk.",
+    "bild": "Der Mantel nimmt kein Ende: Ein langer Ärmel nach dem anderen klappt aus dem Paket und fegt eine Serviette vom Tisch. Tim zeigt hoffnungsvoll auf die Knöpfe. Zeichen weiter auf dem Paket.",
+    "kamera": "Seitlich mitwandernd, Rosi bleibt in der Mitte",
+    "ton": "Stoff, Bügel klappert, leise verspielte Musik setzt ein"
+   },
+   {
+    "satz": "„Bist du geizig!“",
+    "bild": "Rosi tippt Tim mit dem Zeigefinger auf den Oberarm, hängt den Mantel in den Schrank hinter sich und schiebt die Tür mit der Hüfte zu, eine Hand am Griff. Tim steht wie ein begossener Pudel da. Der Mantel ist jetzt sichtbar weg.",
+    "kamera": "Nah auf Tims fallendes Gesicht, dann kleiner Schwenk mit Rosi zum Schrank",
+    "ton": "Klaps auf Stoff, Schranktür zu"
+   },
+   {
+    "satz": "Sein Bruder Leo bringt einen Schal. Nur fünfundvierzig Euro!",
+    "bild": "Leo schlittert grinsend von rechts durch die offene Zimmertür, zieht aus einer Papiertüte einen leuchtend gelben Wollschal und lässt ihn durch die Luft tanzen. Preisschild 45 € dreht sich auf dem Zahlwort zur Kamera. Tim schielt vom linken Rand herüber. Zeichen: auf Leos Papiertüte.",
+    "kamera": "Halbtotale, Fahrt mit Leo nach links bis zum Tisch",
+    "ton": "Türklingel, schnelle Schritte auf Teppich, Papier, Wolle raschelt"
+   },
+   {
+    "satz": "Rosi jubelt: „Wie großzügig!“",
+    "bild": "Rosi wickelt sich den Schal um, dreht sich wie eine Tänzerin und drückt Leo so fest, dass seine Füße kurz vom Boden abheben. Nahe Hand auf seinem Oberarm, Gesichter frei.",
+    "kamera": "Kamera kreist halb um beide, Tim unscharf dahinter mit offenem Mund",
+    "ton": "Tada, Lachen einer Frau, Stoff"
+   },
+   {
+    "satz": "Das letzte Stück Torte kriegt Leo!",
+    "bild": "Auf einer Kuchenplatte steht genau ein sehr dickes Stück Sahnetorte mit Kirsche. Rosi hebt es auf einen normalen Teller und lässt ihn über den Tisch gleiten: an Tims ausgestreckter Hand vorbei, genau vor Leo. Zeichen: auf der flachen Tortenschachtel, die offen hinter der Platte steht.",
+    "kamera": "Tief über dem Tisch mit dem Teller mitfahrend, bremst weich bei Leo",
+    "ton": "Teller rutscht über Holz, Plopp"
+   },
+   {
+    "satz": "Moment! Tim hat doch mehr bezahlt!",
+    "bild": "Hinter Rosis Rücken baut Tim für uns zwei Münztürme auf die Kommode: links ein höherer mit weinroter Schleife, rechts ein niedrigerer mit gelber. Er zeigt fassungslos auf beide. Beide sind gleichzeitig zu sehen, ohne Zahl. Rosi bekommt nichts mit, sie tanzt hinten mit dem Schal vor dem Spiegel.",
+    "kamera": "Nah auf Tim, dann Ranfahrt auf beide Türme im oberen Bildteil",
+    "ton": "Münzen klackern, ein tiefer Schlag"
+   },
+   {
+    "satz": "Weiß Rosi das nicht? Doch! Sie kennt alle Preise aus den Prospekten!",
+    "bild": "Rosi zieht unter der Kaffeekanne zwei zerlesene, geschlossene Prospekte hervor: weinroter Umschlag mit gezeichnetem Mantel, gelber Umschlag mit gezeichnetem Schal. Auf Doch blättert sie beide mit den Daumen kurz durch wie ein Kartenspiel und nickt wissend. Die Seiten bleiben unscharf, noch verrät nichts den Grund.",
+    "kamera": "Über Tims Schulter auf Rosi, dann Schwenk auf die zwei Umschläge",
+    "ton": "Papier, Seiten schnurren, Ding"
+   },
+   {
+    "satz": "Mag sie Leo lieber?",
+    "bild": "Rosi kneift Leo in die Wange, wie bei einem kleinen Jungen. Leo schaut an ihr vorbei zu Tim und wackelt mit den Augenbrauen. Zeichen: auf dem bestickten Sofakissen, an dem Leo lehnt, neben ihm nahe der Bildmitte.",
+    "kamera": "Zweier-Einstellung Rosi und Leo auf dem Sofa, langsame Fahrt nach vorn",
+    "ton": "Boing, leises Frauenlachen"
+   },
+   {
+    "satz": "Nein! Auch in einem echten Versuch wirkte das billigere Geschenk großzügiger!",
+    "bild": "Schlichter heller Raum mit Trennwand. Die Frau mit Bob stellt sich in einer Gedankenblase nur einen Mantel vor, der Mann mit Glatze nur einen Schal. Beide schieben auf einem Brett einen Anzeiger nach oben, der beim Schal rastet auf großzügiger ein Stück höher ein, nicht riesig. Keine Zahlen, keine Läden, kein Hinweis auf den Grund.",
+    "kamera": "Reißschwenk vom Sofa hinein, dann frontal, beide zugleich im Bild, langsame Rückfahrt",
+    "ton": "Schieberegler zweimal, Ding"
+   },
+   {
+    "satz": "Leo grinst, die Gabel schon am Mund.",
+    "bild": "Zurück im Wohnzimmer, riesig nah: Die Gabel mit Sahne schwebt eine Fingerbreite vor Leos grinsendem Mund. Er schließt genießerisch die Augen. Die Gabel hält an, denn hinter ihm wird es dunkel: Tims Schatten. Das Stück auf dem Teller ist noch ganz, auf der Gabel ist nur ein Sahnetupfer.",
+    "kamera": "Sehr nah von vorn, Schärfe zieht von der Gabel auf Tim im Hintergrund",
+    "ton": "Musik stoppt, Herzschlag, ansteigender Ton"
+   },
+   {
+    "satz": "Da knallt Tim den Mantel neben den Schal!",
+    "bild": "Tim hat die Schranktür aufgerissen, schwingt den Mantel heran und lässt ihn schwer auf den Tisch fallen, direkt neben den gelben Schal. Tassen hüpfen, Leos Haare wehen. Zeichen: groß aufgemalt auf der offenen Schranktür hinter Tim, nahe der Bildmitte.",
+    "kamera": "Von vorn, Tim kommt auf die Kamera zu, Schlag genau auf neben",
+    "ton": "Schrank auf, dumpfer Einschlag, Geschirr klirrt"
+   },
+   {
+    "satz": "Rosi schaut nach links. Nach rechts.",
+    "bild": "Mantel links, Schal rechts, Preisschilder 55 € und 45 € liegen erstmals nebeneinander. Dazwischen wandert Rosis Kopf langsam hin und her. Tim und Leo beugen sich synchron mit ihr.",
+    "kamera": "Streng symmetrisch frontal, ganz langsame Fahrt auf Rosi",
+    "ton": "Nur Uhrticken"
+   },
+   {
+    "satz": "„Huch! Tim schenkt ja mehr!“ Zack, weg ist Leos Torte!",
+    "bild": "Rosis Brauen schießen hoch, sie zeigt auf den Mantel und tätschelt Tim den Kopf. Auf Zack beißt Leo zu, aber seine Zähne klappen auf Luft: Rosi hat ihm Teller und Gabel weggezogen. Der Teller landet bei Tim, der sich eine Serviette in den Kragen stopft.",
+    "kamera": "Nah auf Rosi, dann seitlich mit dem Teller von rechts nach links",
+    "ton": "Frau zieht Luft ein, Ding, Wisch, Teller rutscht, Plopp"
+   },
+   {
+    "satz": "Dieselbe Tante, dieselben Geschenke! Und jetzt ist Leo geizig?",
+    "bild": "Die Kamera kreist einmal um den Tisch: Rosi, Mantel, Schal, Tim, Leo. Rosi wackelt mit dem Finger vor Leo. Leo zeigt ungläubig auf sich selbst. Zeichen: auf der offenen Schranktür hinter Rosi.",
+    "kamera": "Halbe Umrundung, langsam beginnend und endend, Schluss leicht von oben auf Leo",
+    "ton": "Musik wird leise, Trommelwirbel stoppt abrupt"
+   },
+   {
+    "satz": "Leo blättert in den Prospekten. Stutzt.",
+    "bild": "Während Tim die Gabel hebt, reißt Leo die zwei Prospekte an sich und blättert hektisch. Wir sehen nur die Umschläge von außen. Auf Stutzt erstarrt er, die Augen werden groß, dann kommt das Grinsen zurück.",
+    "kamera": "Leo frontal hinter den Umschlägen, Schub auf seine Augen über dem Papierrand",
+    "ton": "Seiten schnurren, Papier stoppt, ansteigender Ton"
+   },
+   {
+    "satz": "Zeigt Rosi etwas. Sie wird rot! Was steht da?",
+    "bild": "Leo dreht die offenen Prospekte zu Rosi, für uns bleibt nur die Rückseite. Sein Finger tippt innen auf eine Stelle. Rosis Wangen glühen, sie fächelt sich mit dem Schalende Luft zu. Hinten macht Tim sich lang, kann aber nichts sehen und lässt vor Neugier die Gabel sinken. Zeichen: auf dem bestickten Sofakissen zwischen Leo und Rosi.",
+    "kamera": "Hinter den Prospekten langsam seitwärts, sie bleiben immer verdeckt, endet nah auf Rosis Gesicht",
+    "ton": "Papier, Boing, Musik setzt leise wieder ein"
+   },
+   {
+    "satz": "„Na gut! Ich teile!“",
+    "bild": "Rosi zieht Tim den noch vollen Teller weg, hebt den Kuchenheber wie ein Schwert, schaut noch einmal auf das Schild 55 € am Mantel, nickt und schneidet. Ihr Arm und die Kaffeekanne verdecken die beiden Stücke. Beide Brüder starren gierig.",
+    "kamera": "Nah auf Rosi zwischen beiden, leicht von unten, kein Blick auf die Schnittstelle",
+    "ton": "Teller rutscht, Messer auf Porzellan"
+   },
+   {
+    "satz": "Leo bekommt ein winziges Tellerchen. Die Sahne quillt über!",
+    "bild": "Rosi stellt Leo ganz rechts am Tisch eine winzige Untertasse hin. Das kleinere Stück hängt an allen Seiten über, Sahne kippt weich über den Rand, die Kirsche thront oben. Daneben liegt eine Kuchengabel als Maßstab. Leos Augen werden riesig. Zeichen: auf der flachen Tortenschachtel hinter ihm.",
+    "kamera": "Tief und nah, das Tellerchen füllt das Bild",
+    "ton": "Tellerchen klackt, Sahne macht Plopp"
+   },
+   {
+    "satz": "Tim bekommt einen Riesenteller. Sein Stück wirkt wie ein Krümel!",
+    "bild": "Ganz links am anderen Tischende, durch den Mantelberg von Leo getrennt, wuchtet Rosi Tim mit liebevollem Lächeln eine Platte hin, so groß wie ein Lenkrad. Das größere Stück liegt einsam am Rand, rundherum leeres Porzellan, daneben die gleiche Kuchengabel. Tim beugt sich darüber und sucht es. Leos Tellerchen ist hier nicht im Bild.",
+    "kamera": "Weit und leicht von oben, damit der Teller leer wirkt, langsamer Schub auf Tims langes Gesicht",
+    "ton": "Schwerer Teller setzt auf, einzelne Grille"
+   },
+   {
+    "satz": "„Bist du geizig!“ Er tauscht einfach mit Leo die Teller!",
+    "bild": "Tim springt auf und tippt Rosi mit dem Zeigefinger auf den Oberarm, genau wie sie vorhin bei ihm. Rosi klappt der Mund auf. Dann langt er über den Mantelberg, zieht das Tellerchen zu sich und schiebt Leo achtlos die Platte hinüber. Leos Gabel sticht ins Leere.",
+    "kamera": "Gleiche Nähe wie in Bild 3, dann seitlich mit dem Tellerchen von rechts nach links",
+    "ton": "Klaps auf Stoff, Schnauben, Wisch, Teller rutscht"
+   },
+   {
+    "satz": "Was stand im Prospekt? Mäntel bis fünfhundert Euro! Tims war fast der billigste!",
+    "bild": "Tim hebt die Gabel, da klatscht Leo den weinroten Prospekt offen auf den Tisch, und die Kamera fliegt hinein: ein Mantelladen mit langer Kleiderstange, unter jedem Mantel ein Münzturm. Vorbei an immer höheren Türmen bis zum prächtigsten Mantel mit Schild 500 €. Auf Tims fährt die Kamera zurück in die Totale: Sein weinroter Mantel, Schild 55 €, hängt als vorletzter am anderen Ende, sein Turm ist winzig neben den Riesen. Alle sind zugleich im Bild.",
+    "kamera": "Flug in die Seite, Fahrt an der Stange von links nach rechts, bremst bei 500 €, dann Reißschwenk zurück in die Halbtotale",
+    "ton": "Seite blättert, Wisch, Ladenglocke, Münzen steigen in der Tonhöhe, einzelne Münze fällt"
+   },
+   {
+    "satz": "Und Leos Schal? Fast der teuerste!",
+    "bild": "Gelber Prospekt, gelber Laden: Schals auf Haken, fast alle Münztürme nur wenige Münzen hoch. Leos Schal, Schild 45 €, steht mit seinem Turm fast ganz oben, nur einer ist einen Hauch höher. Zeichen: auf dem Emailleschild an der Ladenwand über den Schals, fern von Schild und Türmen.",
+    "kamera": "Gleiche Fahrt wie eben, nur gespiegelt, endet auf Leos Schal in der Bildmitte",
+    "ton": "Ladenglocke, Ding"
+   },
+   {
+    "satz": "Rosi sah nur: billiger Mantel, teurer Schal!",
+    "bild": "Beide Läden stehen wie zwei Puppenstuben nebeneinander. Rosi steckt den Kopf erst links hinein, misst den kleinen Turm an den Riesen und zieht eine Schnute, dann rechts und strahlt. In der Mitte ist eine Wand, darum sieht sie nie beide zugleich. Die Münztürme haben links und rechts denselben Maßstab.",
+    "kamera": "Frontal auf beide Stuben, sanfte Fahrt von links nach rechts und zurück in die Totale",
+    "ton": "Zweimal Wisch, ein Plopp, ein Ding, ansteigender Ton"
+   },
+   {
+    "satz": "Und Tim? Der sah nur einen Krümel! Dabei war der Krümel das größere Stück!",
+    "bild": "Zurück am Tisch: Tim strahlt sein übervolles Tellerchen an. Auf Dabei schiebt Leo die Platte grinsend dicht daneben. Auf mehr sieht man beide Stücke zum ersten Mal direkt nebeneinander: Das auf der Platte ist klar größer, etwa drei zu zwei. Leo legt den Finger an die Lippen, Rosi schlägt die Hände an die Wangen. Kein Zeichen im Bild.",
+    "kamera": "Nah auf Tim, dann steil von oben auf beide Stücke, Stillstand genau auf mehr",
+    "ton": "Teller rutscht, tiefer Einschlag genau auf mehr"
+   },
+   {
+    "satz": "Happs! „Das ist alles?“",
+    "bild": "Tim schiebt sich das kleine Stück auf einmal in den Mund, Sahne im Bart. Er hält das leere Tellerchen mit beiden Händen vor sich und macht haargenau Rosis Gesicht aus Bild 1. Neben ihm kaut Leo selig, und das Stück auf seiner Platte ist immer noch groß.",
+    "kamera": "Kamera A wie in Bild 1, Tim an Rosis Bildstelle, harter Schnitt zurück auf Bild 1 nach dem letzten Wort",
+    "ton": "Mampfen, Gabel klingt auf Porzellan, Musik stoppt, Raumklang läuft weiter"
+   }
+  ],
+  "klaenge": [
+   "alltag-amb_wohnung",
+   "alltag-amb_flur",
+   "musik-verspielt_1",
+   "musik-verspielt_2",
+   "alltag-klebeband",
+   "alltag-papier_schwer",
+   "alltag-papier_leicht",
+   "alltag-buchseite",
+   "alltag-stoff_jacke",
+   "alltag-stoff_jacke_2",
+   "alltag-stoff_wolle",
+   "neu-buegel_an_tuer",
+   "neu-einatmen_schreck_frau",
+   "neu-klaps_stoff",
+   "horror-klappe_zu_1",
+   "alltag-tuer_auf",
+   "alltag-tuerklingel",
+   "alltag-schritte_teppich",
+   "alltag-ladenglocke",
+   "effekt-tada",
+   "mensch-lachen_leise_frau",
+   "mensch-lachen_leise_mann",
+   "neu-platte_schieben",
+   "neu-schieberegler",
+   "alltag-tasse_ab",
+   "alltag-tasse_laut",
+   "alltag-muenzen_rasseln",
+   "alltag-muenze",
+   "alltag-treffer_tief",
+   "alltag-uhr_tickt",
+   "mensch-herzschlag_laut",
+   "effekt-aufladen",
+   "neu-trommelwirbel_stopp",
+   "effekt-thud",
+   "effekt-ding",
+   "effekt-plopp",
+   "effekt-plopp_2",
+   "effekt-boing",
+   "effekt-swish",
+   "effekt-whoosh_sanft",
+   "effekt-whoosh2",
+   "effekt-munch",
+   "alltag-loeffel_ab",
+   "mensch-schnauben_wut",
+   "mensch-erschrecken_mann_2",
+   "raum-grillen_nacht"
+  ],
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Less-is-better_effect",
+   "https://is.muni.cz/el/phil/jaro2017/PSX_512/um/BE_1998_Hsee.pdf?lang=en",
+   "https://hub.hku.hk/handle/10722/348356",
+   "https://forrt.org/flora-replication-atlas/doi/10.1525/collabra.77859/",
+   "https://www.readthesequences.com/Evaluability-And-Cheap-Holiday-Shopping",
+   "https://siliconcanals.com/t-ice-cream-less-is-better-cup-size/"
+  ],
+  "belege": [
+   {
+    "aussage": "Auch in einem echten Versuch wirkte das billigere Geschenk großzügiger.",
+    "quelle": "Hsee 1998, Journal of Behavioral Decision Making, Versuch 1: Wer den Schal für 45 Dollar schenkte, wirkte großzügiger als mit dem Mantel für 55 Dollar, Mittelwerte 5,63 gegen 5,00, p unter 0,01. Suchauszug aus der Arbeit, dazu Wikipedia (Seite gelesen)"
+   },
+   {
+    "aussage": "Mäntel bis fünfhundert Euro, Tims Mantel fast der billigste, Leos Schal fast der teuerste, und die Preise sind bekannt.",
+    "quelle": "Hsee 1998, Suchauszug aus der Aufgabe: Der schlechteste Mantel im Laden kostet 50, der beste 500 Dollar, das Geschenk 55. Schals 5 bis 50 Dollar, das Geschenk 45: Wikipedia und weitere Zusammenfassungen. Euro ist eine Übertragung"
+   },
+   {
+    "aussage": "Rosi verglich Mantel nur mit Mänteln, Schal nur mit Schals.",
+    "quelle": "Erklärung von Hsee (Wikipedia und Auszüge): Einzeln urteilt man nach dem, was leicht zu beurteilen ist, hier nach dem Platz innerhalb der eigenen Warengruppe. Im Film ist es eine Aussage über die erfundene Rosi"
+   },
+   {
+    "aussage": "Liegen beide Sachen nebeneinander, kippt das Urteil (gespielte Szene).",
+    "quelle": "Zusammenfassung von Hsee 1998: Der Effekt trat nur bei getrennter Beurteilung auf und drehte sich im direkten Vergleich um. In der Wiederholung 2023 war diese Umkehr schwächer, beim Geschirr nahe null (0,09)"
+   },
+   {
+    "aussage": "Drei Versuche wurden 2023 mit zusammen 403 Leuten wiederholt, der Effekt kam wieder heraus (nur in der Beschreibung).",
+    "quelle": "Vonasch und Kollegen 2023, Collabra: Psychology, vorab angemeldete Wiederholung der Versuche 1, 2 und 4. Versuch 1: 0,99 statt 0,70, Versuch 2: 0,32 statt 0,74. Suchauszüge (HKU-Verzeichnis) und Wikipedia"
+   },
+   {
+    "aussage": "Das kleinere, überquellende Tellerchen schlägt das größere Stück auf dem Riesenteller (gespielte Szene, in der Beschreibung mit dem Eisbecher erklärt).",
+    "quelle": "Hsee 1998, Versuch 2: 7 Unzen Eis im übervollen 5-Unzen-Becher waren Leuten mehr wert als 8 Unzen im 10-Unzen-Becher, wenn sie nur einen beurteilten. Wikipedia und Suchauszüge"
+   }
+  ],
+  "offen": "Nicht sicher belegt:\n- Die Arbeiten selbst konnte ich nicht im Volltext lesen (Seiten gesperrt), nur Suchauszüge und den Wikipedia-Artikel. Fünf Suchen, keine ausführliche.\n- Dass jede Person nur ein Geschenk beurteilte, ergibt sich aus der Beschreibung des Versuchs. Wörtlich steht es in den Auszügen nur beim Eis.\n- Die Umkehr im direkten Vergleich ist für Eis und Geschirr beschrieben, für Schal und Mantel fand ich sie nicht. Darum steht der Satz über den echten Versuch VOR dem Kippen. Bitte beim Bauen nicht verschieben.\n- Rosi sieht beide Geschenke kurz nacheinander, Tim sieht beide Teller. Im Versuch sah jeder nur eins. Das ist gespielte Zuspitzung.\n\nGeändert:\n- Die Antwort kam im alten Text nach zwei Dritteln. Jetzt entdeckt Leo sie in der Mitte, zeigt sie aber nur Rosi. Gezeigt wird sie erst in den letzten rund 15 Sekunden, die Wendung mit der Torte rund zwei Sekunden vor Schluss.\n- Logiklücke geschlossen: Nebeneinander urteilt Rosi richtig, also durfte Tim die Teller nicht nebeneinander sehen. Sie stehen jetzt an beiden Tischenden, dazwischen liegt der Mantelberg.\n- Die Münztürme baut Tim hinter Rosis Rücken, sonst hätte sie den Vergleich zu früh gesehen.\n\nBeim Bauen wichtig:\n- 200 Wörter, geschätzt 72 bis 74 Sekunden, also zügig sprechen lassen.\n- Vier Orte: Wohnzimmer, Versuchsraum, Mantelladen, Schalladen (die Läden sind derselbe Bau in zwei Farben).\n- Bild 16 und 17: Die Innenseiten der Prospekte dürfen nie zu sehen sein.\n- Bild 18: Der Schnitt bleibt verdeckt. In Bild 19, 20, 21 und 25 bleiben beide Stücke gleich groß (etwa zwei zu drei), die gleiche Kuchengabel dient als ehrlicher Maßstab. Vor Bild 26 beißt niemand vom Stück ab.\n- Nur drei Zahlen: 55, 45 und 500. Alle anderen Preise nur als Münztürme im selben Maßstab.\n- Bild 1 und 26 brauchen dieselbe Kamera und dieselbe Miene.\n- Mantel weinrot und Pullover türkis nicht ändern, sonst verschwimmen Arm und Stoff.\n- Viele horror-Klänge haben keine Beschreibung in der Liste, horror-klappe_zu_1 (Schranktür) vorher anhören.\n\nAbstand: In Film 57 und 63 fällt ein Auslacher selbst herein. Hier lacht Tim niemanden aus, er gibt ein Unrecht weiter. Trotzdem nicht direkt neben 63 zeigen. Die Figuren aus 65 bis 67 lagen mir nicht vor, bitte abgleichen.\n\nZehn Titel zur Wahl: 1. Er zahlt mehr als sein Bruder und gilt trotzdem als geizig (gewählt, 58 Zeichen). 2. Er schenkt mehr als sein Bruder und gilt als geizig. 3. Sein Geschenk ist teurer, trotzdem ist die Tante sauer. 4. Er zahlt mehr und kriegt keine Torte. 5. Der billige Schal schlägt den teuren Mantel. 6. Sie nennt ihn geizig, dabei hat er mehr bezahlt. 7. Zwei Brüder, zwei Geschenke, ein Stück Torte. 8. Warum sein teures Geschenk nach Geiz aussieht. 9. Tante Rosi belohnt das billigere Geschenk. 10. Mehr bezahlt, weniger Dank.",
+  "aenderungen": [
+   {
+    "alt": "Er reißt Leo das Tellerchen weg!",
+    "neu": "Er tauscht einfach mit Leo die Teller!"
+   },
+   {
+    "alt": "Rosi verglich Mantel nur mit Mänteln, Schal nur mit Schals!",
+    "neu": "Rosi sah nur: billiger Mantel, teurer Schal!"
+   },
+   {
+    "alt": "Torte nur mit Teller! Dabei lag auf dem großen mehr!",
+    "neu": "Der sah nur einen Krümel! Dabei war der Krümel das größere Stück!"
+   }
+  ]
  }
 }

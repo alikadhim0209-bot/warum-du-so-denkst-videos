@@ -8,7 +8,7 @@ W=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');TEMPO=1.16;VOR=.
 PAUSE=.30;ZIEL=31.0;TMAX=1.30
 S=json.load(open(f'{W}/skripte.json'));st=json.load(open(sys.argv[1]))
 # Ab Video 41: Aufnahme mit Gefühl (Regieangaben in eckigen Klammern stehen nur im Sprechtext), Tempo und Pausen bleiben, wie sie gesprochen sind. Ab Video 53 (lange Geschichten) leicht schneller, Ziel 71 s, höchstens 1,10
-norm=lambda t:' '.join(re.sub(r'\[[^\]]*\]',' ',t).split())
+norm=lambda t:' '.join(w for w in re.sub(r'\[[^\]]*\]',' ',t).split() if w!='…')  # ab Film 65 steht ein einzelnes … nur als Pause im Sprechtext
 by={norm(v['skript']):k for k,v in S.items()}
 def eins(m):
     i=by.get(norm(m['prompt']))
@@ -17,7 +17,7 @@ def eins(m):
     subprocess.run(['curl','-sS','-f','-m','60','-o',roh,m['url']],check=True)
     w=[];regie=False  # Regieangaben überspringen, auch mehrteilige wie [laughs softly]
     for x in m['words']:
-        if x.get('type')!='word':continue
+        if x.get('type')!='word' or x['text']=='…':continue
         regie=regie or x['text'].startswith('[')
         if not regie:w.append(dict(x))
         if ']' in x['text']:regie=False
