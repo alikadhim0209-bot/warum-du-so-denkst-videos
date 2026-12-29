@@ -307,6 +307,17 @@ Aus dem Bau von Film 61 bis 64:
 - Durchsichtige Fläche vor einem Gesicht: auf Ebene 1 legen, sonst scheinen Nase und Bart dunkel durch.
 - Tonliste: Schleifen, die nicht `raum-…` oder `…-amb_…` heißen, werden gut viermal lauter gemischt. Mit `vol` 0,07 bis 0,10 anfangen.
 
+Aus der Prüfung von Film 61 bis 64:
+- Glattes Tuch vor dem ganzen Gesicht wirkt wie Papier: Taschentuch als geraffter Bausch in einer Faust, nur vor Nase und Mund, Augen frei.
+- Braune Hose aus der Nähe wirkt wie nackte Beine: Hosen nie in Hautnähe färben (nicht braun, beige, rosa).
+- Zeigearm knickt nach außen: Figur eine gute Armlänge vom Ziel wegstellen, Ellbogen nach unten.
+- Schürze im Sitzen: ein Tuch über beide Oberschenkel legen, das Rockteil weglassen.
+- Wasserzeichen je Einstellung festlegen: ganz im Bild oder ganz draußen, nie angeschnitten.
+- Gast im Hintergrund (zum Beispiel auf einer Bank) fest an den Ort und die Filmzeit binden, sonst fehlt er in einzelnen Szenen.
+- Auflösung hinter einem Hindernis: Blicklinie vorher ausrechnen, Kamera steil von oben.
+- Aussteigen, Hinsetzen und Ähnliches in einer Einstellung zeigen, die Figur bleibt immer im Bild.
+- Keine helle Strähne im dunklen Haar, keine langen Striche als Wasserspritzer: Beides wirkt wie ein Fehler.
+
 ## Vorbild nehmen, nie kopieren (Regel 17)
 Ein starker Film als Vorbild, nur das Muster in 5 Punkten: Sekunde 0 bis 3, offene Frage, Wendung, Länge, Titelbau. **Mindestens 5 von 6 sind neu:** Thema, Figuren, Ort, Wendung, erster Satz, Titel. Dasselbe Vorbild höchstens zweimal nacheinander, jeder vierte Film probiert ein neues Muster. In die Meldung: `Vorbild: … | Muster: … | neu: …`.
 

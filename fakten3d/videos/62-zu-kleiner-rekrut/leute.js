@@ -13,7 +13,7 @@ const FO=(g,t,x={})=>({schnitt:g,farbe:t,...x}),MESSING={3:{farbe:'#c39a48',gewe
 export function schneide(m,re,wo,U){m.traverse(o=>{if(!o.isSkinnedMesh||!re.test(o.name))return;const vor=o.material,mt=o.material=vor.clone();mt.onBeforeCompile=(q,r)=>{vor.onBeforeCompile?.call(mt,q,r);q.uniforms.uS62=U;q.vertexShader='varying vec3 vS62;\n'+q.vertexShader.replace(/void main\(\)\s*\{/,'void main(){vS62=position;');q.fragmentShader='uniform float uS62;varying vec3 vS62;\n'+q.fragmentShader.replace(/void main\(\)\s*\{/,`void main(){if(${wo})discard;`)};mt.customProgramCacheKey=()=>'s62'+wo+(vor.customProgramCacheKey?.call(vor)??'')});return m}
 export const ur=(m,k)=>m.ur[m.skelett.bones.indexOf(m.k[k])];
 export const TOMOP={gesicht:'Tom62',alter:20,groesse:1.63,gewicht:.26,muskel:.48,haut:'beige',haar:'zopftief',haarfarbe:'#b8843a',brauenfarbe:'#8a5f28',auge:'#7c8560',gummi:'#5a3a22',sommersprossen:.12,stoppel:0};
-export const GRAU='#85888d',HOSE='#6b4428';
+export const GRAU='#85888d',HOSE='#46562a';
 // Fußhaut in Strumpffarbe, sonst scheinen Zehen durch das Gestrick
 export function fusston(m,farbe){const f=new T.Color(farbe),o=m.teile.haut,vor=o.material,mt=o.material=vor.clone();mt.onBeforeCompile=(q,r)=>{vor.onBeforeCompile?.call(mt,q,r);q.vertexShader='varying float vF62;\n'+q.vertexShader.replace(/void main\(\)\s*\{/,'void main(){vF62=position.y;');q.fragmentShader='varying float vF62;\n'+q.fragmentShader.replace(/void main\(\)\s*\{/,'void main(){if(vF62<.40)discard;')};mt.customProgramCacheKey=()=>'fu62'+(vor.customProgramCacheKey?.call(vor)??'');return m}
 // Kniehose: lange Hose am Knie abgeschnitten und zum Bündchen gerafft; Strümpfe kommen von einer Zwillingsfigur, weil der Stoff darunter sonst ausgeblendet wird
