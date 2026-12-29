@@ -1,0 +1,770 @@
+[
+{
+"id": "socke.1",
+"sp": "N",
+"text": "Was wäre, wenn deine Laune das Wetter macht?",
+"tag": "[intrigued, mischievous]"
+},
+{
+"id": "socke.2",
+"sp": "N",
+"text": "Montag, sieben Uhr vierzig. Du findest deine zweite Socke nicht.",
+"tag": "[brisk, mildly annoyed]"
+},
+{
+"id": "socke.3",
+"sp": "MAMA",
+"text": "Kind! Die Wäsche hängt draußen!",
+"tag": "[calling, hurried]"
+},
+{
+"id": "socke.4",
+"sp": "N",
+"text": "Der Hund liegt drauf. Da musst du lachen.",
+"tag": "[amused]"
+},
+{
+"id": "socke.5",
+"sp": "N",
+"text": "Sonne.",
+"tag": "[bright, simple]"
+},
+{
+"id": "socke.6",
+"sp": "N",
+"text": "So ist das in eurer Stadt. Freust du dich, scheint die Sonne. Bist du wütend, blitzt es. Hast du Angst, kommt Wind. Und wenn du weinst, regnet es.",
+"tag": "[quick, delighted]"
+},
+{
+"id": "socke.7",
+"sp": "N",
+"text": "In hundert Tagen steht die ganze Stadt vor dir und bettelt, dass du endlich weinst.",
+"tag": "[low, serious]"
+},
+{
+"id": "socke.8",
+"sp": "N",
+"text": "Weil dich zweitausend Leute angelogen haben. Wegen diesem Hund.",
+"tag": "[quiet, dry]"
+},
+{
+"id": "igel.1",
+"sp": "N",
+"text": "Bei euch am Frühstückstisch sitzt der Mann vom Wetterbericht.",
+"tag": "[cosy, amused]"
+},
+{
+"id": "igel.2",
+"sp": "BLANK",
+"text": "Und? Wie wird's?",
+"tag": "[cheerful TV weatherman]"
+},
+{
+"id": "igel.3",
+"sp": "DU",
+"text": "Doppelstunde Erdkunde.",
+"tag": "[flat, bored]"
+},
+{
+"id": "igel.4",
+"sp": "BLANK",
+"text": "Vormittags Nebel.",
+"tag": "[professional]"
+},
+{
+"id": "igel.5",
+"sp": "N",
+"text": "Langeweile ist nämlich Nebel. In der dritten Stunde findet der Lehrer die Tafel nicht mehr.",
+"tag": "[sleepy, amused]"
+},
+{
+"id": "igel.6",
+"sp": "N",
+"text": "Beim Fußball pfeift der Schiedsrichter Elfmeter gegen dich. Er guckt nach oben. Er überlegt es sich noch mal.",
+"tag": "[lively sports commentary]"
+},
+{
+"id": "igel.7",
+"sp": "N",
+"text": "Am Ortsschild hört dein Wetter auf. Ganz genau. Eine Hälfte vom Bus ist nass.",
+"tag": "[precise, deadpan]"
+},
+{
+"id": "igel.8",
+"sp": "N",
+"text": "Beschummeln kannst du den Himmel nicht. Der merkt sich alles.",
+"tag": "[confidential, serious]"
+},
+{
+"id": "igel.9",
+"sp": "N",
+"text": "Und manchmal klingelt Bauer Harms. Er braucht Regen für die Gurken.",
+"tag": "[dry]"
+},
+{
+"id": "igel.10",
+"sp": "HARMS",
+"text": "Da war mal ein kleiner Igel. Der hatte keine Freunde.",
+"tag": "[heartbroken, laying it on thick]"
+},
+{
+"id": "igel.11",
+"sp": "N",
+"text": "Zwanzig Liter pro Quadratmeter.",
+"tag": "[very dry]"
+},
+{
+"id": "igel.12",
+"sp": "HARMS",
+"text": "Danke. Das reicht.",
+"tag": "[instantly businesslike]"
+},
+{
+"id": "pommes.1",
+"sp": "N",
+"text": "Der Hund heißt Pommes. Er ist vierzehn. Du bist zehn. Er war also zuerst da.",
+"tag": "[warm, fond]"
+},
+{
+"id": "pommes.2",
+"sp": "N",
+"text": "Pommes hasst Regen. Aber wenn du draußen sitzt und weinst, kommt er trotzdem raus. Er legt den Kopf auf deinen Schuh. Dann regnet es nur noch halb so lang.",
+"tag": "[tender, slower]"
+},
+{
+"id": "pommes.3",
+"sp": "N",
+"text": "Am nächsten Morgen ist sein Körbchen leer.",
+"tag": "[quiet, still]"
+},
+{
+"id": "pommes.4",
+"sp": "N",
+"text": "Mama macht den Mund auf. Draußen macht gerade das Freibad auf. Und Frau Sommer, die Chefin vom Freibad, guckt über den Zaun.",
+"tag": "[hesitant, then sunny]"
+},
+{
+"id": "pommes.5",
+"sp": "SOMMER",
+"text": "Nur bis heute Abend. Bitte.",
+"tag": "[pleading, hushed]"
+},
+{
+"id": "pommes.6",
+"sp": "MAMA",
+"text": "Pommes ist... zur Kur.",
+"tag": "[searching for words]"
+},
+{
+"id": "pommes.7",
+"sp": "DU",
+"text": "Geht's ihm da gut?",
+"tag": "[small, careful]"
+},
+{
+"id": "pommes.8",
+"sp": "MAMA",
+"text": "Sehr gut.",
+"tag": "[too quick, too bright]"
+},
+{
+"id": "pommes.9",
+"sp": "N",
+"text": "Du guckst lange auf das Körbchen. Dann lachst du. Die Sonne scheint.",
+"tag": "[slow, watchful]"
+},
+{
+"id": "pommes.10",
+"sp": "N",
+"text": "Fast überall.",
+"tag": "[quiet, after a thought]"
+},
+{
+"id": "kur.1",
+"sp": "N",
+"text": "Am Donnerstag kommt eine Postkarte. Vom Hund.",
+"tag": "[cheerful]"
+},
+{
+"id": "kur.2",
+"sp": "MAMA",
+"text": "Liebe Grüße von der Kur. Das Essen ist gut. Wuff.",
+"tag": "[reading aloud, overly cheerful]"
+},
+{
+"id": "kur.3",
+"sp": "N",
+"text": "Schreiben kann er jetzt auch.",
+"tag": "[deadpan]"
+},
+{
+"id": "kur.4",
+"sp": "DU",
+"text": "Wann kommt er denn wieder?",
+"tag": "[innocent, direct]"
+},
+{
+"id": "kur.5",
+"sp": "N",
+"text": "Alle gucken nach oben.",
+"tag": "[dry, tense]"
+},
+{
+"id": "kur.6",
+"sp": "PAPA",
+"text": "Er hat verlängert.",
+"tag": "[improvising]"
+},
+{
+"id": "kur.7",
+"sp": "N",
+"text": "Die nächste Karte ist aus den Bergen. Die übernächste ist vom Meer. Und alle spielen mit. Der Metzger lässt sogar schöne Grüße ausrichten.",
+"tag": "[lively, amused]"
+},
+{
+"id": "kur.8",
+"sp": "N",
+"text": "Tag dreißig ohne Regen. Das Freibad ist voll. Frau Sommer hängt eine Tafel auf und zählt mit.",
+"tag": "[festive, sunny]"
+},
+{
+"id": "kur.9",
+"sp": "SOMMER",
+"text": "Bei hundert sind wir die sonnigste Stadt im ganzen Land!",
+"tag": "[thrilled, announcing]"
+},
+{
+"id": "kur.10",
+"sp": "N",
+"text": "Und mittendrin steht Herr Wieland von nebenan. Gelber Regenmantel, riesiger Schirm. Bei vierunddreißig Grad.",
+"tag": "[amused, observing]"
+},
+{
+"id": "kur.11",
+"sp": "WIELAND",
+"text": "Da kommt noch was. Das Kind hat doch was.",
+"tag": "[calm, gentle]"
+},
+{
+"id": "kur.12",
+"sp": "SOMMER",
+"text": "Das Kind strahlt!",
+"tag": "[laughing it off, beaming]"
+},
+{
+"id": "kur.13",
+"sp": "N",
+"text": "Alle lachen über ihn. Du auch.",
+"tag": "[light, then a shadow]"
+},
+{
+"id": "wolke.1",
+"sp": "N",
+"text": "Ab jetzt darf dich nichts mehr traurig machen.",
+"tag": "[brisk, setting a rule]"
+},
+{
+"id": "wolke.2",
+"sp": "N",
+"text": "Beim Kartenspielen gewinnst du. Achtundvierzigmal hintereinander.",
+"tag": "[bored winner, dry]"
+},
+{
+"id": "wolke.3",
+"sp": "N",
+"text": "Der Zahnarzt entschuldigt sich schon, bevor er anfängt.",
+"tag": "[amused]"
+},
+{
+"id": "wolke.4",
+"sp": "N",
+"text": "Im Kino geht das große Schiff nicht mehr unter. Es legt pünktlich an.",
+"tag": "[amused, then deadpan]"
+},
+{
+"id": "wolke.5",
+"sp": "N",
+"text": "Bauer Harms versucht es noch mal.",
+"tag": "[dry]"
+},
+{
+"id": "wolke.6",
+"sp": "HARMS",
+"text": "Da war mal ein kleiner Igel.",
+"tag": "[starting the sad story again]"
+},
+{
+"id": "wolke.7",
+"sp": "SOMMER",
+"text": "Dem geht es gut!",
+"tag": "[cutting in fast, bright]"
+},
+{
+"id": "wolke.8",
+"sp": "N",
+"text": "Nur eine Sache passt nicht. Über Herrn Wielands Apfelbaum steht eine Wolke. Klein, grau, ungefähr so groß wie ein Hund. Sie regnet nicht. Sie zieht auch nicht weiter.",
+"tag": "[curious, slower]"
+},
+{
+"id": "wolke.9",
+"sp": "BLANK",
+"text": "Die steht nicht in meinem Bericht.",
+"tag": "[puzzled]"
+},
+{
+"id": "wolke.10",
+"sp": "N",
+"text": "Und jeden Abend, wenn du ins Bett gehst, ist sie ein kleines Stück größer.",
+"tag": "[quiet, close]"
+},
+{
+"id": "trocken.1",
+"sp": "N",
+"text": "Tag siebzig. Die Gurken von Bauer Harms sind so groß wie Erdnüsse.",
+"tag": "[dry, hot]"
+},
+{
+"id": "trocken.2",
+"sp": "N",
+"text": "Die Enten gehen jetzt zu Fuß.",
+"tag": "[deadpan]"
+},
+{
+"id": "trocken.3",
+"sp": "N",
+"text": "Im Freibad reicht das Wasser bis zum Knöchel. Vom Beckenrand springen ist trotzdem verboten.",
+"tag": "[deadpan, official]"
+},
+{
+"id": "trocken.4",
+"sp": "N",
+"text": "Herr Wieland stellt Regentonnen auf. Sieben Stück. Alle leer. Er ist der Einzige, der dich fragt, wie es dir geht.",
+"tag": "[warm, observant]"
+},
+{
+"id": "trocken.5",
+"sp": "DU",
+"text": "Super.",
+"tag": "[a bit too fast]"
+},
+{
+"id": "trocken.6",
+"sp": "N",
+"text": "Hinter dir knurrt die Wolke.",
+"tag": "[low, short]"
+},
+{
+"id": "trocken.7",
+"sp": "WIELAND",
+"text": "Sagen Sie es dem Kind doch endlich.",
+"tag": "[quiet, urgent]"
+},
+{
+"id": "trocken.8",
+"sp": "MAMA",
+"text": "Morgen.",
+"tag": "[evasive, ashamed]"
+},
+{
+"id": "trocken.9",
+"sp": "N",
+"text": "Das sagt sie seit siebzig Tagen.",
+"tag": "[dry, sober]"
+},
+{
+"id": "trocken.10",
+"sp": "N",
+"text": "Abends setzt sich Mama auf dein Bett. Sie holt ganz tief Luft.",
+"tag": "[soft, expectant]"
+},
+{
+"id": "trocken.11",
+"sp": "MAMA",
+"text": "Du, wegen Pommes...",
+"tag": "[gathering courage]"
+},
+{
+"id": "trocken.12",
+"sp": "DU",
+"text": "Hat er wieder geschrieben?",
+"tag": "[cutting in quickly, bright]"
+},
+{
+"id": "trocken.13",
+"sp": "MAMA",
+"text": "Ja.",
+"tag": "[defeated, soft]"
+},
+{
+"id": "trocken.14",
+"sp": "N",
+"text": "Du lässt sie nie ausreden. Das fällt ihr nicht auf.",
+"tag": "[quiet, meaningful]"
+},
+{
+"id": "trocken.15",
+"sp": "N",
+"text": "Die Wolke ist jetzt so groß wie euer Haus.",
+"tag": "[low, ominous]"
+},
+{
+"id": "hundert.1",
+"sp": "N",
+"text": "Tag hundert. Stadtfest. Zweitausend Leute, und auf der Wiese eine riesige Hundert aus Stroh. Der Wetterbericht kommt live.",
+"tag": "[festive, excited]"
+},
+{
+"id": "hundert.2",
+"sp": "BLANK",
+"text": "Heute heiter. Und morgen auch. Und übermorgen auch.",
+"tag": "[beaming TV showman]"
+},
+{
+"id": "hundert.3",
+"sp": "N",
+"text": "Frau Sommer hat noch eine Überraschung für dich. Eine Postkarte. Mit Mikrofon.",
+"tag": "[cheerful]"
+},
+{
+"id": "hundert.4",
+"sp": "SOMMER",
+"text": "Liebes Kind! Hier ist es so schön, ich bleibe für immer. Vergiss mich ruhig. Dein Pommes!",
+"tag": "[reading aloud, sugary, proud]"
+},
+{
+"id": "hundert.5",
+"sp": "N",
+"text": "Alle klatschen.",
+"tag": "[flat]"
+},
+{
+"id": "hundert.6",
+"sp": "N",
+"text": "Vergiss mich ruhig.",
+"tag": "[very quiet, slow]"
+},
+{
+"id": "hundert.7",
+"sp": "N",
+"text": "Du lachst nicht mehr. Du wirst wütend.",
+"tag": "[still, cold]"
+},
+{
+"id": "hundert.8",
+"sp": "N",
+"text": "Der erste Blitz seit hundert Tagen trifft genau die Hundert.",
+"tag": "[sharp, hard]"
+},
+{
+"id": "wind.1",
+"sp": "N",
+"text": "Ein Blitz ohne Regen. In eine Wiese, so trocken wie Zwieback.",
+"tag": "[tense, urgent]"
+},
+{
+"id": "wind.2",
+"sp": "N",
+"text": "Die Feuerwehr ist sofort da. Aus dem Schlauch kommt ein Frosch.",
+"tag": "[fast, then deadpan]"
+},
+{
+"id": "wind.3",
+"sp": "FEUER",
+"text": "Das war's. Mehr haben wir nicht.",
+"tag": "[calm, sober]"
+},
+{
+"id": "wind.4",
+"sp": "N",
+"text": "Der Nachbarort hat Wasser. Der braucht zwanzig Minuten. Bis zu den Gärten braucht das Feuer fünf.",
+"tag": "[fast, calculating]"
+},
+{
+"id": "wind.5",
+"sp": "N",
+"text": "Noch ist es klein. Aber du hast Angst. Und Angst macht Wind.",
+"tag": "[tense, quickening]"
+},
+{
+"id": "wind.6",
+"sp": "N",
+"text": "Und Wind macht das Feuer groß. Und das macht dir noch mehr Angst.",
+"tag": "[racing, spiralling]"
+},
+{
+"id": "wind.7",
+"sp": "PAPA",
+"text": "Hab keine Angst!",
+"tag": "[shouting, panicking]"
+},
+{
+"id": "wind.8",
+"sp": "N",
+"text": "Das hat noch nie geholfen.",
+"tag": "[very dry]"
+},
+{
+"id": "wind.9",
+"sp": "SOMMER",
+"text": "Dann wein doch! Bitte! Wein!",
+"tag": "[desperate, shouting]"
+},
+{
+"id": "wind.10",
+"sp": "N",
+"text": "Hundert Tage solltest du nicht. Jetzt sollst du sofort.",
+"tag": "[bitter, slow]"
+},
+{
+"id": "zwiebeln.1",
+"sp": "N",
+"text": "Sie holen Zwiebeln. Dir laufen die Tränen runter. Kein Tropfen. Zwiebeln zählen nicht.",
+"tag": "[hectic, then flat]"
+},
+{
+"id": "zwiebeln.2",
+"sp": "N",
+"text": "Der Lehrer gibt dir eine Sechs. In allem.",
+"tag": "[quick, dry]"
+},
+{
+"id": "zwiebeln.3",
+"sp": "HARMS",
+"text": "Der Igel! Der hatte überhaupt keine Freunde!",
+"tag": "[desperate, shouting]"
+},
+{
+"id": "zwiebeln.4",
+"sp": "DU",
+"text": "Dem geht's doch gut.",
+"tag": "[helpless, honest]"
+},
+{
+"id": "zwiebeln.5",
+"sp": "N",
+"text": "Zweitausend Leute gucken dich an. So kann kein Mensch weinen.",
+"tag": "[quiet, oppressive]"
+},
+{
+"id": "zwiebeln.6",
+"sp": "N",
+"text": "Das Feuer läuft auf die Gärten zu. Noch zwei Zäune bis zum Apfelbaum. Alle rennen weg.",
+"tag": "[urgent, fast]"
+},
+{
+"id": "zwiebeln.7",
+"sp": "N",
+"text": "Du auch. Aber in die falsche Richtung.",
+"tag": "[suddenly calm, clear]"
+},
+{
+"id": "zwiebeln.8",
+"sp": "MAMA",
+"text": "Nicht da lang!",
+"tag": "[screaming in fear]"
+},
+{
+"id": "apfelbaum.1",
+"sp": "N",
+"text": "Unter dem Apfelbaum sitzt nur noch einer. Er sagt nicht, dass du weinen sollst. Er rückt ein Stück.",
+"tag": "[very quiet, slow, warm]"
+},
+{
+"id": "apfelbaum.2",
+"sp": "WIELAND",
+"text": "Der Pommes ist nicht zur Kur.",
+"tag": "[very gentle, honest]"
+},
+{
+"id": "apfelbaum.3",
+"sp": "DU",
+"text": "Ich weiß.",
+"tag": "[very quiet, calm]"
+},
+{
+"id": "apfelbaum.4",
+"sp": "N",
+"text": "Du hast es schon gewusst, bevor das Körbchen leer war. Du hast nachts am Fenster gestanden. Du hast Mama gesehen, und Papa, und Herrn Wieland mit dem Spaten. Und Pommes, in seiner Decke. Unter diesem Baum.",
+"tag": "[soft, slow]"
+},
+{
+"id": "apfelbaum.5",
+"sp": "WIELAND",
+"text": "Warum hast du denn nichts gesagt?",
+"tag": "[gentle, without reproach]"
+},
+{
+"id": "apfelbaum.6",
+"sp": "DU",
+"text": "Alle haben sich so gefreut. Über die Sonne.",
+"tag": "[quiet, sad]"
+},
+{
+"id": "apfelbaum.7",
+"sp": "N",
+"text": "Hundert Abende hast du das Weinen runtergeschluckt. Weg war es nie. Es hing die ganze Zeit da oben.",
+"tag": "[soft, slow]"
+},
+{
+"id": "apfelbaum.8",
+"sp": "DU",
+"text": "Er mag ja auch gar keinen Regen.",
+"tag": "[close to tears]"
+},
+{
+"id": "apfelbaum.9",
+"sp": "WIELAND",
+"text": "Und wenn es geregnet hat?",
+"tag": "[very soft, a small smile]"
+},
+{
+"id": "apfelbaum.10",
+"sp": "DU",
+"text": "Dann ist er trotzdem rausgekommen.",
+"tag": "[slow, starting to cry]"
+},
+{
+"id": "apfelbaum.11",
+"sp": "N",
+"text": "Ein Tropfen.",
+"tag": "[almost whispering]"
+},
+{
+"id": "regen.1",
+"sp": "N",
+"text": "Kein Sturm. Kein Blitz. Nur Regen. Hundert Tage auf einmal.",
+"tag": "[quiet, deep relief]"
+},
+{
+"id": "regen.2",
+"sp": "N",
+"text": "Das Feuer schafft es bis zum letzten Zaun. Dann macht es: Zisch.",
+"tag": "[building, then dry]"
+},
+{
+"id": "regen.3",
+"sp": "N",
+"text": "Sieben Regentonnen laufen über.",
+"tag": "[soft, satisfied]"
+},
+{
+"id": "regen.4",
+"sp": "N",
+"text": "Mama kommt ohne Jacke. Sie setzt sich neben dich in den Matsch.",
+"tag": "[tender]"
+},
+{
+"id": "regen.5",
+"sp": "MAMA",
+"text": "Ich wollte doch nur, dass du nicht traurig bist.",
+"tag": "[crying softly, honest]"
+},
+{
+"id": "regen.6",
+"sp": "DU",
+"text": "Bin ich aber.",
+"tag": "[sad, simple]"
+},
+{
+"id": "regen.7",
+"sp": "MAMA",
+"text": "Ich auch.",
+"tag": "[very soft, crying]"
+},
+{
+"id": "regen.8",
+"sp": "N",
+"text": "Und dann kommen die anderen. Alle zweitausend. Keiner wird gern nass. Sie kommen trotzdem raus.",
+"tag": "[warm, slow]"
+},
+{
+"id": "regen.9",
+"sp": "SOMMER",
+"text": "Mir hat er mal ein ganzes Schnitzel geklaut.",
+"tag": "[sniffling]"
+},
+{
+"id": "regen.10",
+"sp": "HARMS",
+"text": "Mir auch.",
+"tag": "[gruff, moved]"
+},
+{
+"id": "regen.11",
+"sp": "N",
+"text": "Da musst du lachen. Mitten im Weinen.",
+"tag": "[smiling through tears]"
+},
+{
+"id": "regen.12",
+"sp": "N",
+"text": "Was der Himmel dann macht, hat in dieser Stadt noch keiner gesehen. Es sieht auch keiner. Zum ersten Mal guckt niemand nach oben.",
+"tag": "[soft wonder, slow]"
+},
+{
+"id": "schirm.1",
+"sp": "N",
+"text": "Herr Wieland macht seinen Schirm zu. Er ist nass bis auf die Knochen. Hundert Tage hat er ihn mitgeschleppt. Für dich.",
+"tag": "[warm, quiet]"
+},
+{
+"id": "schirm.2",
+"sp": "N",
+"text": "Auf der Tafel am Freibad steht jetzt eine Null. Frau Sommer hat sie selbst hingemalt. Das Becken ist wieder voll.",
+"tag": "[light, friendly]"
+},
+{
+"id": "schirm.3",
+"sp": "N",
+"text": "Montag, sieben Uhr vierzig.",
+"tag": "[fresh, like morning]"
+},
+{
+"id": "schirm.4",
+"sp": "BLANK",
+"text": "Und? Wie wird's?",
+"tag": "[friendly, a little careful]"
+},
+{
+"id": "schirm.5",
+"sp": "DU",
+"text": "Weiß ich noch nicht.",
+"tag": "[honest, relaxed]"
+},
+{
+"id": "schirm.6",
+"sp": "N",
+"text": "Du findest deine zweite Socke nicht.",
+"tag": "[light]"
+},
+{
+"id": "schirm.7",
+"sp": "N",
+"text": "Dann guckst du in das Körbchen. Ganz hinten, unter der Decke.",
+"tag": "[curious, slowing down]"
+},
+{
+"id": "schirm.8",
+"sp": "N",
+"text": "Elf Socken.",
+"tag": "[very soft]"
+},
+{
+"id": "schirm.9",
+"sp": "N",
+"text": "Draußen scheint die Sonne. Und es tröpfelt ein bisschen.",
+"tag": "[warm, peaceful]"
+},
+{
+"id": "schirm.10",
+"sp": "MAMA",
+"text": "Kind? Die Wäsche!",
+"tag": "[calling, hurried]"
+},
+{
+"id": "schirm.11",
+"sp": "DU",
+"text": "Lass hängen.",
+"tag": "[calm, a small smile]"
+}
+]

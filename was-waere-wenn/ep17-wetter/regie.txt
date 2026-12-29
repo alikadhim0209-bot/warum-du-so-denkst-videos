@@ -1,0 +1,128 @@
+socke.1 intrigued, mischievous
+socke.2 brisk, mildly annoyed
+socke.3 calling, hurried
+socke.4 amused
+socke.5 bright, simple
+socke.6 quick, delighted
+socke.7 low, serious
+socke.8 quiet, dry
+igel.1 cosy, amused
+igel.2 cheerful TV weatherman
+igel.3 flat, bored
+igel.4 professional
+igel.5 sleepy, amused
+igel.6 lively sports commentary
+igel.7 precise, deadpan
+igel.8 confidential, serious
+igel.9 dry
+igel.10 heartbroken, laying it on thick
+igel.11 very dry
+igel.12 instantly businesslike
+pommes.1 warm, fond
+pommes.2 tender, slower
+pommes.3 quiet, still
+pommes.4 hesitant, then sunny
+pommes.5 pleading, hushed
+pommes.6 searching for words
+pommes.7 small, careful
+pommes.8 too quick, too bright
+pommes.9 slow, watchful
+pommes.10 quiet, after a thought
+kur.1 cheerful
+kur.2 reading aloud, overly cheerful
+kur.3 deadpan
+kur.4 innocent, direct
+kur.5 dry, tense
+kur.6 improvising
+kur.7 lively, amused
+kur.8 festive, sunny
+kur.9 thrilled, announcing
+kur.10 amused, observing
+kur.11 calm, gentle
+kur.12 laughing it off, beaming
+kur.13 light, then a shadow
+wolke.1 brisk, setting a rule
+wolke.2 bored winner, dry
+wolke.3 amused
+wolke.4 amused, then deadpan
+wolke.5 dry
+wolke.6 starting the sad story again
+wolke.7 cutting in fast, bright
+wolke.8 curious, slower
+wolke.9 puzzled
+wolke.10 quiet, close
+trocken.1 dry, hot
+trocken.2 deadpan
+trocken.3 deadpan, official
+trocken.4 warm, observant
+trocken.5 a bit too fast
+trocken.6 low, short
+trocken.7 quiet, urgent
+trocken.8 evasive, ashamed
+trocken.9 dry, sober
+trocken.10 soft, expectant
+trocken.11 gathering courage
+trocken.12 cutting in quickly, bright
+trocken.13 defeated, soft
+trocken.14 quiet, meaningful
+trocken.15 low, ominous
+hundert.1 festive, excited
+hundert.2 beaming TV showman
+hundert.3 cheerful
+hundert.4 reading aloud, sugary, proud
+hundert.5 flat
+hundert.6 very quiet, slow
+hundert.7 still, cold
+hundert.8 sharp, hard
+wind.1 tense, urgent
+wind.2 fast, then deadpan
+wind.3 calm, sober
+wind.4 fast, calculating
+wind.5 tense, quickening
+wind.6 racing, spiralling
+wind.7 shouting, panicking
+wind.8 very dry
+wind.9 desperate, shouting
+wind.10 bitter, slow
+zwiebeln.1 hectic, then flat
+zwiebeln.2 quick, dry
+zwiebeln.3 desperate, shouting
+zwiebeln.4 helpless, honest
+zwiebeln.5 quiet, oppressive
+zwiebeln.6 urgent, fast
+zwiebeln.7 suddenly calm, clear
+zwiebeln.8 screaming in fear
+apfelbaum.1 very quiet, slow, warm
+apfelbaum.2 very gentle, honest
+apfelbaum.3 very quiet, calm
+apfelbaum.4 soft, slow
+apfelbaum.5 gentle, without reproach
+apfelbaum.6 quiet, sad
+apfelbaum.7 soft, slow
+apfelbaum.8 close to tears
+apfelbaum.9 very soft, a small smile
+apfelbaum.10 slow, starting to cry
+apfelbaum.11 almost whispering
+regen.1 quiet, deep relief
+regen.2 building, then dry
+regen.3 soft, satisfied
+regen.4 tender
+regen.5 crying softly, honest
+regen.6 sad, simple
+regen.7 very soft, crying
+regen.8 warm, slow
+regen.9 sniffling
+regen.10 gruff, moved
+regen.11 smiling through tears
+regen.12 soft wonder, slow
+schirm.1 warm, quiet
+schirm.2 light, friendly
+schirm.3 fresh, like morning
+schirm.4 friendly, a little careful
+schirm.5 honest, relaxed
+schirm.6 light
+schirm.7 curious, slowing down
+schirm.8 very soft
+schirm.9 warm, peaceful
+schirm.10 calling, hurried
+schirm.11 calm, a small smile

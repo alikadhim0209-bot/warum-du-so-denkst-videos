@@ -1,0 +1,20 @@
+# Opas Wecker klingelt JEDE NACHT um 3:12 Uhr
+
+## 01 wecker
+N: Opas Wecker klingelt jede Nacht um drei Uhr zwölf. Seit zwanzig Jahren. [p0.3]
+N: Er zieht die Jacke über den Schlafanzug und nimmt die Laterne. Um drei Uhr neunzehn steht er am Bahnübergang. Der Güterzug kommt. Opa hebt die Laterne. Der Zug ist vorbei. Opa geht wieder ins Bett. [p0.4]
+N: Die Schranke funktioniert. Das hat ihm die Bahn schriftlich gegeben. Viermal. [p0.3]
+OPA: Schön. Weiß die Schranke das auch? [p0.3]
+N: Im Dorf nennen sie ihn Sankt Martin. [p0.5]
+N: In der Nacht auf Dienstag fällt der Strom aus. Im ganzen Tal. [p0.4]
+N: Die Schranke bleibt oben. Der Nachtbus fährt auf die Schienen. Und geht aus. Zwölf Leute sitzen drin. [p0.4]
+N: Drei Uhr zwölf. Opas Wecker hängt auch am Strom. [p0.3]
+N: Opa schläft. [p0.9]
+N: Drei Uhr achtzehn. Im Zug sitzt ein Lokführer. Den Bus sieht er nicht. Er sieht nur: Da ist keine Laterne. Zum ersten Mal seit zwanzig Jahren. [p0.4]
+LOK: Wo ist der Alte? Da stimmt was nicht! [p0.3]
+N: Und er bremst. [p1.0]
+N: Zwei Meter. [p0.6]
+N: Um vier klopft es bei Opa. Die beiden haben sich zwanzig Jahre lang gesehen, jede Nacht eine Sekunde. [p0.3]
+LOK: Sie waren nicht da. Ich hab mir Sorgen gemacht. [p0.7]
+N: Opa hat jetzt einen Wecker zum Aufziehen. Um drei Uhr neunzehn hebt er die Laterne. [p0.3]
+N: Und der Zug hupt. Ganz leise.

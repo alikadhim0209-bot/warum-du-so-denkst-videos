@@ -212,5 +212,30 @@
   "name": "Timon",
   "voice_id": "0i5UT3fATBWphA0jBZug",
   "rolle": "Postbote mit 15 (Folge 16)"
+ },
+ "SOMMER": {
+  "name": "Dana",
+  "voice_id": "nF7t9cuYo0u3kuVI9q4B",
+  "rolle": "Frau Sommer, Chefin vom Freibad (Folge 17); kostet mehr als doppelt so viel je Zeichen"
+ },
+ "WIELAND": {
+  "name": "Dieter",
+  "voice_id": "cLemPw4efsDYbUMhZbhl",
+  "rolle": "Herr Wieland, Nachbar (Folge 17)"
+ },
+ "HARMS": {
+  "name": "Willy Lübke",
+  "voice_id": "U2swAVvmpE98PJAkPUMP",
+  "rolle": "Bauer Harms (Folge 17)"
+ },
+ "BLANK": {
+  "name": "Volker",
+  "voice_id": "76ZsWRKclBS6MNPWxaLc",
+  "rolle": "Mann vom Wetterbericht (Folge 17)"
+ },
+ "FEUER": {
+  "name": "Clara",
+  "voice_id": "E13qNLHLLuVPKQvesCoy",
+  "rolle": "Feuerwehrfrau (Folge 17)"
  }
 }
