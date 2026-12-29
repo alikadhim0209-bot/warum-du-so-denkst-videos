@@ -320,6 +320,8 @@ Aus der Prüfung von Film 61 bis 64:
 
 **Aus den Filmen 65 bis 68 (29.12.):**
 - **Verdächtige nie mit Zeichen einer Gruppe zeigen:** keine schwarzen Krempenhüte mit langem Bart, keine Kopftücher, Kreuze, Trachten, auch nicht aus Versehen neben Wörtern wie „Bande“, „Dieb“ oder „Betrüger“. Comic-Zeichen nehmen: Sonnenbrille oder Augenmaske.
+- **Hautfarbe und Rolle zusammen prüfen:** nie eine dunkelhäutige Figur neben einen Affen oder Affenvergleich stellen, nie als einzige falsch verdächtigt oder mit Handschellen bedroht. Dunkelhäutige Figuren gehören in kluge, normale und lustige Rollen.
+- **Polizei klar zeigen:** blaue Schirmmütze mit goldener Kordel, nie dunkler Krempenhut mit langem Mantel.
 - Tritt zur Kamera hin wirkt wie Marschieren -> quer zum Bild treten, Figur eine Beinlänge neben das Ziel stellen, das Ziel kippt sichtbar.
 - Fallendes Laub zieht vor Gesichter -> Blätter von Anfang an um die Linie Kamera–Kopf herumleiten.
 - Haken-Text verdeckt das Ortsschild -> vor dem Bau eine freie Ecke für den Text und eine für das Schild festlegen.
