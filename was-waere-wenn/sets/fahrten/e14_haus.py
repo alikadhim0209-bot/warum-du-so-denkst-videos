@@ -172,3 +172,4 @@ if ANSICHT == 's':
     if _w == 'alle' or 's_e17_gehweg' in _w.split(','): fahrt('e14_haus', 's_e17_gehweg', [{'pos': (-1.6, -2.2, 1.5), 'ziel': (.3, 5.2, 1.5), 'linse': 27}, {'pos': (-.9, -1.1, 1.42), 'ziel': (.3, 5.2, 1.5), 'linse': 27}])
     if _w == 'alle' or 's_e17_papa' in _w.split(','): fahrt('e14_haus', 's_e17_papa', [{'pos': (.9, 1.7, 1.45), 'ziel': (-.55, 5.0, 1.55), 'linse': 30}, {'pos': (.65, 2.2, 1.45), 'ziel': (-.55, 5.0, 1.58), 'linse': 30}])
     if _w == 'alle' or 's_e17_enten' in _w.split(','): fahrt('e14_haus', 's_e17_enten', [{'pos': (.4, -2.35, .5), 'ziel': (1.3, 3.2, .62), 'linse': 27}, {'pos': (1.3, -2.1, .46), 'ziel': (2.0, 3.2, .62), 'linse': 27}])
+    if _w == 'alle' or 's_e17_tief' in _w.split(','): fahrt('e14_haus', 's_e17_tief', [{'pos': (-.35, 1.35, .32), 'ziel': (-.05, 5.0, 1.75), 'linse': 23}, {'pos': (-.2, 1.75, .3), 'ziel': (-.05, 5.0, 1.85), 'linse': 23}])
