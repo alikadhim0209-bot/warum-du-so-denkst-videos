@@ -61,9 +61,9 @@ a(A(26),-.44,'horror-aufzug_ruck_2',.18,{von:2.70,raus:.3,dauer:.8}),a(A(26),-.4
 a(A(26,'blass'),.50,'mensch-herzrasen',.26,{von:1.6,dauer:2.2,rein:.4,raus:.5}),a(A(27),-.20,'effekt-gasp',.20,{von:.8,dauer:.6,raus:.15}),a(A(28,'Oma'),.08,'alltag-papier_leicht',.34),a(A(28,'gefragt'),.10,'effekt-boing',.12),
 // 22 Lichtstreifen (Pause) bis Oma
 a(A(28,'Und'),-1.32,'horror-aufzugtuer_1',.20,{von:2.45,dauer:.55,raus:.15}),a(A(28,'Und'),-1.06,'horror-aufzugtuer_1',.18,{von:2.45,dauer:.5,raus:.15}),a(A(28,'Und'),-.50,'neu-trippeln_matte',.34,{von:1.35,dauer:.95,raus:.15}),
-a(A(28,'Nein'),-.06,'horror-spannung_steigt',.20,{von:3.0,dauer:1.36,rein:.3,raus:.05}),flur(A(28,'Und'),-.05,A(29)),
+a(A(28,'nie'),-.06,'horror-spannung_steigt',.20,{von:3.0,dauer:1.36,rein:.3,raus:.05}),flur(A(28,'Und'),-.05,A(29)),
 // 23 NEIN
-a(A(28,'Nein'),0,'effekt-trommel',.34),a(A(28,'Nein'),.08,'effekt-tada',.30),a(A(28,'Nein'),.05,'horror-aufzugtuer_1',.10,{von:2.5,dauer:.4,raus:.15}),a(A(28,'Nein'),.62,'effekt-swish',.24),a(A(28,'Nein'),1.00,'neu-kuh_schnaubt',.46),a(A(28,'Nein'),.72,'mensch-lachen_leise_oma',.26),
+a(A(28,'nie'),0,'effekt-trommel',.34),a(A(28,'nie'),.08,'effekt-tada',.30),a(A(28,'nie'),.05,'horror-aufzugtuer_1',.10,{von:2.5,dauer:.4,raus:.15}),a(A(28,'Nein'),.30,'effekt-swish',.24),a(A(28,'Nein'),.74,'neu-kuh_schnaubt',.46),a(A(28,'Nein'),.72,'mensch-lachen_leise_oma',.26),
 {klang:'musik-verspielt_1',ab:A(28,'Nein'),versatz:.45,schleife:true,vol:.13,rein:.3,raus:0},
 // 24 Hufe (Pause)
 ...wohn(A(29),-1.80,null).map(x=>({...x,raus:0})),...hufe(A(29),-1.72,9,.203,.34),a(A(29),-.86,'alltag-papier_leicht',.36),a(A(29),-.40,'mensch-lachen_leise_oma',.36),

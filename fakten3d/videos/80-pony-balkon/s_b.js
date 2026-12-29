@@ -42,7 +42,7 @@ const s6=S('Gestern und heute',10,'Gestern',null,null,b=>{const R=zimmer(b,{zk:f
 // Sockenrutsch mit Drehung, Klatscher, Zettel fällt
 const T7=.98,ZL=V(.21,.0195,1.80);// Klatscher; Landeplatz des Päckchens vor Papas Pantoffel
 const flachQ=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(V(0,0,1),V(1,0,0),V(0,1,0)));
-const s7=S('Sockenrutsch',12,'Dann',null,-1.95,b=>{const R=zimmer(b,{zk:false,zp:false,sessel:false}),G=gestern(b),f=L.frida(b),p=L.papa(b),pk=D.paeckchen(b);D.staub(b,i=>{const a=zufall(i,31)*6.28,r=.7*Math.sqrt(zufall(i,32));return[GS[0]-.1,.80+sin(a)*r*.9,GS[1]+cos(a)*r*.7]},.05,{n:420,weit:.6,farben:['#c9d4ea','#8fb0ff','#ff9cc0','#ffffff']});
+const s7=S('Sockenrutsch',12,'Dann',null,-1.95,b=>{const R=zimmer(b,{zk:false,sessel:false}),G=gestern(b),f=L.frida(b),p=L.papa(b),pk=D.paeckchen(b);D.staub(b,i=>{const a=zufall(i,31)*6.28,r=.7*Math.sqrt(zufall(i,32));return[GS[0]-.1,.80+sin(a)*r*.9,GS[1]+cos(a)*r*.7]},.05,{n:420,weit:.6,farben:['#c9d4ea','#8fb0ff','#ff9cc0','#ffffff']});
   const hb=D.hamsterBild(b,.40);geist(hb,{ton:'#e6dccb',st:.35});hb.position.set(D.KISTE.x-.235,.72,D.KISTE.z-.03);hb.rotation.set(-.10,-PI/2+.10,.05,'YXZ');
   const zf=t=>t<.42?lerp(-1.25,.10,t/.42):.10+D.bremst(t-.42,3.25,1.35),TL_=T7+1.02;
   return t=>{G.setze(t,0,s1(t,.0,.22));hb.weg.value=s1(t,.02,.26);hb.visible=t<.28;G.p.visible=G.g.visible=t<.24;mf(G.p,t,[[0,'schreck',1]]);const z=zf(t),run=t<.42,sp=s1(t,.46,.92),x=-.38;
