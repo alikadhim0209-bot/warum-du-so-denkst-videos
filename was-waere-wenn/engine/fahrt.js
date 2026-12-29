@@ -174,6 +174,8 @@ const BODEN = Object.assign({
   e11_wueste: { rgb: [72, 38, 40], schlag: .5, kontakt: .74 }, e11_strand: { rgb: [70, 44, 44], schlag: .46, kontakt: .72 }, e11_eis: { rgb: [58, 74, 130], schlag: .46, kontakt: .6 }, e11_leuchtturm: { rgb: [38, 30, 48], schlag: .5, kontakt: .74 }, e11_leuchtturm_s: { rgb: [18, 16, 38], schlag: .4, kontakt: .74 },
   e11_zahnarzt: { rgb: [44, 30, 46], schlag: .44, kontakt: .72 },
   e11_schild: { rgb: [48, 24, 48], schlag: .54, kontakt: .76 }, e11_wagen: { rgb: [18, 26, 30], schlag: .4, kontakt: .78, gras: .08 },
+  // Folge 17, Teil F
+  e17_freibad: { rgb: [44, 26, 58], schlag: .54, kontakt: .74 }, e17_freibad_n: { rgb: [44, 26, 58], schlag: .36, kontakt: .74 }, e17_zimmer: { rgb: [30, 20, 52], schlag: .44, kontakt: .74 }, e17_kueche: { rgb: [58, 24, 34], schlag: .5, kontakt: .74 },
   // Folge 14: Haus mit Vorgarten (Schluessel mit Ansicht geht vor)
   e14_haus: { rgb: [30, 26, 50], schlag: .54, kontakt: .76, gras: .06 }, e14_haus_d: { rgb: [22, 22, 58], schlag: .4, kontakt: .74, gras: .06 }, e14_haus_z: { rgb: [22, 22, 58], schlag: .4, kontakt: .74, gras: .06 }, e14_haus_n: { rgb: [12, 14, 48], schlag: .44, kontakt: .74, gras: .06 }, e14_haus_a: { rgb: [44, 24, 58], schlag: .5, kontakt: .74, gras: .06 },
   // Folge 8, Kulissen Gruppe 2 (Schluessel mit Ansicht geht vor)
