@@ -1,0 +1,1 @@
+import a from './s_a.js';import c from './s_b.js';import d from './s_c.js';import e from './s_d.js';import f from './s_e.js';import g from './s_f.js';import h from './s_g.js';export const teile=[...a,...c,...d,...e,...f,...g,...h];

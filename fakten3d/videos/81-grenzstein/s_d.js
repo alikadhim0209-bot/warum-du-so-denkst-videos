@@ -1,0 +1,44 @@
+import {T,V,W,kf,lerp,clamp,stufe,zufall,umfass,flach,frei,kuppe,misch,armMisch,kamBahn,wisch,PI,sin,cos,abs,exp,kneif,s1,haut,mund,achsen,mix,strecken,hook,L,F,S,haeng,wo,steh,geh,Q,mess,nick,pulse,nach,hz,schnitt,kopfP,stemm,mf,SX} from './platz.js';
+import * as D from './dinge.js';import {claraMit} from './s_b.js';import {kuh,kuhLebt} from './kuh.js';
+// Zeitung unter dem Arm: an der Brust befestigt, Hand hält die Unterkante. n = Seite
+export function mitZeitung(b,m,n='l'){const z=D.zeitungZu(b),s=n==='l'?1:-1,k=m.scale.x;m.updateMatrixWorld(true);const X=m.name==='meister'?.245:.205,Y=m.name==='meister'?1.12:1.13;z.position.copy(m._p(s*X,Y,.05));z.quaternion.setFromEuler(new T.Euler(0,PI/2,0)).premultiply(m.quaternion);z.rotateZ(PI/2+.12*s);b.s.attach(z);m.k.brust.attach(z);m.zeit=z;m.zeitHand=(o={})=>{m.updateMatrixWorld(true);const c=z.localToWorld(V(0,0,0)),un=m._r_(0,-1,0),P=c.clone().addScaledVector(un,.085*k).add(m._r_(s*.012,0,.06));m.hand(n,P.clone().add(m._r_(s*.030,-.028,-.055)),{finger:m._r_(-s*.15,.10,1),flaeche:m._r_(-s*.8,.6,0),ellbogen:m._r_(s*.75,-.55,-.8)});m.finger(n,.30,{dau:.2});m.updateMatrixWorld(true)};return m}
+export default [
+// ---- drei rennen an der Kuh vorbei, bremsen, der Bürgermeister rutscht weiter
+S('drei',13,'Was',0,null,b=>{const O=F.feld(b,{tag:'mittag',ziel:[3.6,1,1],weite:6,nah:[3.8,2.2],halme:5200,gras:[[12,8,3.8,.2,5600]]});const c=claraMit(b),m=mitZeitung(b,L.meister(b)),q=mitZeitung(b,L.kollegin(b)),k=kuh(b);D.laubImHaar(b,c);k.position.set(5.9,0,-1.75);k.rotation.y=.75;const TE=b.dauer,TB=TE-1.02,v=3.9;
+  const W_=[[c,3.50,1.10,0,1.0],[m,3.78,1.78,.33,.86],[q,4.22,1.25,.6,.98]];const sw=(T0,l)=>{const x=(t)=>{if(t<T0)return v*(T0-t);return 0};return x};
+  const bs=(t,T0,L_)=>t<T0?-v*(T0-t):L_*(1-(1-clamp((t-T0)/(2*L_/v)))**2);// Weg relativ zum Bremsbeginn, danach gleichmäßig gebremst
+  b.teilchen(46,'ballen',(i,t)=>{const j=i%3,[f,xe,z]=W_[j],Lb=[.62,2.25,.55][j],T0=TB+[0,.10,.16][j],a=t-T0-Math.floor(i/3)*.028;if(a<0||a>.8)return null;const x=xe-bs(T0+Math.floor(i/3)*.028,T0,Lb)+(j===1?0:0);return{p:[x-.25*a+.05,.05+.40*a,z+(zufall(i,1)-.5)*.35],s:.05+.20*a,a:.38*(1-a/.8)*(t-T0<2*Lb/v+.8?1:0),c:[.60,.52,.36]}});
+  return t=>{O.setzeStein(SX);W_.forEach(([f,xe,z,ph,la],j)=>{const Lb=[.62,2.25,.55][j],T0=TB+[0,.10,.16][j],s=bs(t,T0,Lb),x=xe-s-0,yaw=-PI/2;const br=clamp((t-T0)/(2*Lb/v)),an=stufe(.72,1,br);
+      const lf=()=>{wo(f,x,z,yaw);const w=7+s;f.gehen(f.gehPhase(w,{laenge:la})+ph,{laenge:la,rennen:1,beugen:.12})};
+      const bre=()=>{const wk=j===1?1:.55;wo(f,x,z,yaw);f.pose({beugen:lerp(-.24*wk,.10,an)+(j===1?.10*sin(t*13)*(1-an):0),tief:lerp(.16,.03,an),kopf:[.10*(1-an),0,0],atem:sin(t*6),neigen:j===1?.10*sin(t*11)*(1-an):0});f.updateMatrixWorld(true);f.fuss('l',f._p(.11,.0,lerp(.38,.06,an)),{spitze:-.30*(1-an),drehung:.12});f.fuss('r',f._p(-.11,0,lerp(.24,-.04,an)),{spitze:-.26*(1-an),drehung:.12})};
+      misch(f,lf,bre,stufe(T0-.04,T0+.12,t));f.updateMatrixWorld(true);
+      if(j){f.zeitHand();if(j===1&&br>0){const a=t*15,r=1-an;armMisch(f,'r',()=>frei(f,'r',[.30,1.35,.30],[.3,.7,.6],[0,0,1],[.6,-.6,-.5],.3),()=>frei(f,'r',[.42,1.30+.22*sin(a),.18+.24*cos(a)],[.6,.5*cos(a),.4],[0,-1,0],[.6,-.5,-.5],.10,{spreiz:.5}),r)}}
+      else{for(const n of ['l','r']){if(br>0){const u=stufe(T0,T0+.15,t);if(u>.99)frei(f,n,[.36,lerp(1.25,1.02,an),.26],[.3,.3,.9],[0,-1,0],[.7,-.6,-.5],.15,{spreiz:.4})}}}
+      mf(f,t+j,[[0,'eilig'],[T0+j,'schreck',.8,.10],[T0+2*Lb/v+.05+j,j===1?'puste':'staunt',1,.2]]);f.schau(t<T0?V(x-5,1.2,z-.5):V(SX,.6,.1),.75)});
+    const mx=W_[1][1]-bs(t,TB+.1,2.25);kuhLebt(k,t,{kau:1-stufe(.25,.4,t)*(1-stufe(1.6,2,t)),gier:lerp(.55,-.62,stufe(.15,1.55,t)),kopf:-.10*stufe(.2,.5,t),senk:.10});
+    const xc=t<TB?W_[1][1]-bs(t,TB+.1,2.25)+.02:null;const cx=tt=>{const a=3.80+v*(TB-tt),e=2.62;return tt<TB?a:e+(3.80-e)*(1-clamp((tt-TB)/.6))**2};const X=cx(t);kamBahn(b,0,[[0,[X-.25,1.42,6.55],[X+.16,1.0,1.2],42,0]],{schuettel:.002*pulse(t,[TB+.05],.03,.3)});b.fokus(m.k.kopf,{blende:.5});mess(b,c.sack.zeichen,t,'Sack')}}),
+// ---- Weg mit dem Moos! 1819
+S('moos',14,'Weg',0,null,b=>{const O=F.feld(b,{tag:'mittag',ziel:[2.3,.6,.2],weite:3,nah:[2.3,.9]});const c=claraMit(b),m=mitZeitung(b,L.meister(b),'l'),q=mitZeitung(b,L.kollegin(b));D.laubImHaar(b,c);const TW=b.zeit(15,'Achtzehnhundertneunzehn'),TE=b.dauer;
+  b.s.attach(m.zeit);m.zeit.position.set(SX+1.15,.05,.2);m.zeit.rotation.set(-PI/2,0,.4);const bahn=(t,s)=>{const a=t*11+(s>0?1.6:0);return V(SX+s*(.085+.05*sin(a*.37))+.055*sin(a),.60+.075*sin(a*.71+s)*.7+.03*cos(a*2),.172)};
+  b.teilchen(70,'ballen',(i,t)=>{const T0=.12+i*(TW-.05)/70,a=t-T0;if(a<0||a>.75)return null;const p=bahn(T0,i%2?1:-1),vx=(zufall(i,1)-.5)*1.5,vy=.6+1.5*zufall(i,2),vz=.45+.7*zufall(i,3),y=p.y+vy*a-4.905*a*a;if(y<.02)return null;return{p:[p.x+vx*a,y,.20+vz*a],s:.010+.020*zufall(i,4)**2,a:1,c:[.14+.06*zufall(i,5),.24+.06*zufall(i,6),.05],r:i+a*9}});
+  const kni=(f,x,z,yaw,bg)=>{wo(f,x,z,yaw);f.pose({beugen:bg,tief:.40,kopf:[-.12,0,0],atem:sin(t_*6)});f.updateMatrixWorld(true);f.fuss('l',f._p(.17,0,.20),{drehung:.3,knie:f._r_(.5,1,.7)});f.fuss('r',f._p(-.17,.0,-.02),{drehung:.3,spitze:.3,knie:f._r_(-.5,1,.7)});f.updateMatrixWorld(true)};let t_=0;
+  return t=>{t_=t;O.setzeStein(SX);const u=clamp((t-.08)/(TW-.02-.08));O.stein.frei(t>=TW-.02?1:.86*u**1.15);O.stein.zahl(stufe(TW-.07,TW+.04,t));const weg=stufe(TW-.07,TW+.07,t);
+    kni(c,SX-.44-.22*weg,.58,PI*.5+.62,.48+.04*sin(t*11)*(1-weg)-.22*weg);kni(m,SX+.44+.20*weg,.56,-PI*.5-.62,.46+.04*sin(t*11+2)*(1-weg)-.18*weg);
+    armMisch(c,'l',()=>flach(c,'l',bahn(t,-1),{finger:V(.55,.75,0).normalize(),flaeche:V(0,0,-1),ellbogen:V(-.5,-.8,.6)},.12,{spreiz:.15},.05,.014),()=>frei(c,'l',[.16,.78,.34],[-.2,.9,.4],[-.8,0,.3],[.7,-.7,-.2],.3),weg);
+    c.updateMatrixWorld(true);frei(c,'r',[.20,.60,.20],[0,-.5,1],[0,-1,0],[.7,-.3,-.5],.3);
+    armMisch(m,'r',()=>flach(m,'r',bahn(t,1),{finger:V(-.55,.75,0).normalize(),flaeche:V(0,0,-1),ellbogen:V(.5,-.8,.6)},.12,{spreiz:.15},.05,.014),()=>frei(m,'r',[.16,.78,.34],[-.2,.9,.4],[-.8,0,.3],[.7,-.7,-.2],.3),weg);m.updateMatrixWorld(true);frei(m,'l',[.20,.60,.20],[0,-.5,1],[0,-1,0],[.7,-.3,-.5],.3);
+    steh(q,SX+.06,-.70,0,t,{beugen:.50,tief:.26});q.zeitHand();q.schau(V(SX,.8,.3),.7);mf(q,t,[[0,'neugier'],[TW+.05,'staunt',1,.15]]);
+    mf(c,t,[[0,'fordernd'],[TW,'staunt',1,.14]]);mf(m,t,[[0,'drueckt'],[TW+.05,'staunt',1,.14]]);c.schau(V(SX,.6,.17),.8);m.schau(V(SX,.6,.17),.8);
+    kamBahn(b,t,[[0,[SX+.02,1.10,2.35],[SX,.80,.2],37,0],[TW-.10,[SX+.01,.86,1.62],[SX,.58,.16],36,0],[TW+.22,[SX,.76,1.36],[SX,.50,.16],35,0],[TE,[SX,.74,1.22],[SX,.50,.16],35,0]]);b.fokus([SX,.60,.17],{blende:.5})}}),
+// ---- Hier Belgien. Da Frankreich.
+S('fahnen',16,'Hier',0,null,b=>{const O=F.feld(b,{tag:'mittag',ziel:[2.3,1,0],weite:3.6,nah:[2.3,1.2],frei:1});const c=claraMit(b),m=mitZeitung(b,L.meister(b),'l'),q=mitZeitung(b,L.kollegin(b),'r'),f1=D.fahne(b,D.BELGIEN),f2=D.fahne(b,D.FRANKREICH);D.laubImHaar(b,c);const T1=b.zeit(16,'Belgien'),T2=b.zeit(17,'Frankreich'),TE=b.dauer,TN=T2+.42;
+  const X1=SX-.62,X2=SX+.27,Z=.34;f2.rotation.y=0;
+  return t=>{O.setzeStein(SX);const wer=(f,fl,X,n,s,T0,x,ho)=>{const st=clamp((t-(T0-.12))/.12),y=t<T0-.12?.52-.02*sin(t*4):lerp(.52,-.10,st*st),los=stufe(T0+.08,T0+.36,t),na=stufe(TN-.25,TN+.10,t),hh=lerp(.47,.64,st);fl.position.set(X,y,Z);fl.rotation.z=.05*nach(t,[T0],7,30)-s*.10*(1-st);fl.weh(t+s,.8);fl.updateMatrixWorld(true);
+      const bg=lerp(.10+.50*st*(1-los),lerp(.10,ho,na),los);wo(f,x+s*(.02*na),.02,s>0?PI/2:-PI/2);f.stehen(t+s,{beugen:bg,tief:.02+.30*st*(1-los)+.015*na});f.updateMatrixWorld(true);f.zeitHand();const P=fl.localToWorld(V(0,hh,0));
+      const gr=()=>umfass(f,n,P,{achse:V(0,1,0),flaeche:V(s*.6,0,.8).normalize(),ellbogen:V(-s*.5,-.6,.8)},{r:.007,f:.92,dau:.8,d:.012}),hf=()=>{const e=n==='l'?1:-1;f.hand(n,f._p(e*(f.name==='meister'?.27:.235),1.0,.06),{finger:f._r_(-e*.75,-.35,.50),flaeche:f._r_(-e*.65,0,-.5),ellbogen:f._r_(e,-.05,-.45)});f.finger(n,.30,{dau:-.1})};armMisch(f,n,gr,hf,los)};
+    wer(m,f1,X1,'r',1,T1,SX-.52,.70);wer(q,f2,X2,'l',-1,T2,SX+.54,.62);
+    mf(m,t,[[0,'fordernd'],[T1,'stolz',1,.15],[T2+.1,'streng',1,.2]]);mf(q,t,[[0,'streng'],[T2,'stolz',.9,.15],[TN-.1,'streng',1,.2]]);
+    m.schauFolge(t,[[0,V(X1,.4,Z),.8],[T1+.16,V(2.9,1.6,1.6),.7,.2],[T2-.05,V(X2,.7,Z),.8,.16],[TN-.2,V(SX+.55,1.52,.03),.8,.2]]);q.schauFolge(t,[[0,V(X1,.7,Z),.7],[T2-.35,V(X2,.4,Z),.8,.18],[TN-.2,V(SX-.45,1.40,.03),.8,.2]]);
+    steh(c,SX,-.72,0,t,{beugen:.34,tief:.44});mf(c,t,[[0,'neugier'],[TN,'ratlos',1,.2]]);c.schauFolge(t,[[0,V(X1,.8,Z),.8],[T1+.5,V(X2,.8,Z),.8,.25],[TN,V(SX-.5,1.4,0),.7,.2],[TN+.28,V(SX+.5,1.5,0),.7,.2]]);
+    kamBahn(b,t,[[0,[SX+.0,1.25,3.95],[SX,.70,0],38,0],[TN,[SX,1.27,3.8],[SX,.70,0],38,0],[TE,[SX,1.36,3.5],[SX,.80,0],38,0]]);b.fokus(t>TN-.3?m.k.kopf:[SX,.9,.2],{blende:.45})}}),
+];
