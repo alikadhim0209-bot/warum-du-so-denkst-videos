@@ -3,7 +3,7 @@
 module.exports = (S, T) => {
   const H = require('./_h')(T), G = require('./_teil_g')(T), { A } = H, { mix, gl } = G, { P, shape, line, ell, poly, rnd, clamp } = T, C = require('../cast.js');
   const DU = [-13.8, -37.2, 1], SO = [-15.3, -37.1, 1], HU = [4, -48], VOLK = G.block(-31, -60, -8, -41.5, 520, 3), VORN = G.block(-21, -45.6, -7, -41, 70, 5);
-  const wolke = (k, b = 26, o = {}) => H.wolke(k, b, { welt: [13, -5, 6 + b * .38], ...o }), fest = (k, v = .35) => k.sfx('raum', 0, v, { was: 'r_menge', dauer: k.d });
+  const wolke = (k, b = 26, o = {}) => H.wolke(k, b, { welt: [13, -5, 6 + Math.min(b, 40) * .38 + Math.max(0, b - 40) * .12], ...o }), fest = (k, v = .35) => k.sfx('raum', 0, v, { was: 'r_menge', dauer: k.d });
   const lap = { L: [.12, .92, 'relax'], R: [.12, .92, 'relax'] };
 
   // Sonnenschirm der Badegaeste, klappt zu: zu 0..1
@@ -48,8 +48,8 @@ module.exports = (S, T) => {
   S([7, 'mehr'], 'x', { ...G.fg('t_g_faust'), off: .2 }, k => { k.mood('keine'); k.weg([0, .85, 'sanft']); k.hand(1.5); k.sfx('donner', .15, .35, { dist: 9 }); k.sfx('stoff', .3, .6); karte(k, { weich: 6 }); const z = k.t > .5 ? .006 * Math.sin(k.t * 70) : 0;
     A(k, 'du', DU, { zu: [-13.2, -40], emo: 'angry', arms: [[0, { L: [.2, .9, 'relax'], R: [.2, .9, 'open'] }], [.12, { L: [.2, .9, 'relax'], R: [.2, .88, 'relax'] }], [.34, { L: [.2, .9, 'fist'], R: [.17 + z, .84, 'fist'] }]] }); kalt(k, .5); });
   // 8a weit: die Wolke waechst in einer Sekunde ueber den ganzen Himmel, die Sonnenschirme klappen einer nach dem anderen zu, alle Koepfe gehen hoch
-  const SCH = [[-9.6, -59.5, '#e2563c'], [-7.6, -61, '#3f8fc0'], [-5.6, -59, '#ffbf3a'], [4.2, -61, '#5aa86a'], [6.4, -59.5, '#e2563c']], LINKS = G.block(-26, -58, -9.5, -42, 260, 3);
-  S([7, 'wütend'], 'x', { ...G.fg('t_g_schlag'), off: .02 }, k => { k.mood('keine'); k.weg([0, .8, 'sanft']); k.hand(1.5); const u = gl(k.t / .75); wolke(k, mix(26, 130, u)); G.menge(k, VOLK, { zu: HU, art: 'still' });
+  const SCH = [[-9.6, -59.5, '#e2563c'], [-7.6, -61, '#3f8fc0'], [-5.6, -59, '#ffbf3a'], [4.2, -61, '#5aa86a'], [6.4, -59.5, '#e2563c']], LINKS = G.block(-9, -39.5, -1, -34, 46, 3);
+  S([7, 'wütend'], 'x', { ...G.fg('t_g_schlag'), off: .02 }, k => { k.mood('keine'); k.weg([0, .8, 'sanft']); k.hand(1.5); const u = gl(k.t / .75); H.himmel(k, 'sturm', .8 * u); wolke(k, mix(26, 130, u)); G.menge(k, VOLK, { zu: HU, art: 'still' });
     SCH.forEach(([x, y, f], i) => { const t0 = .06 + i * .13; k.sfx('schirm_zu', t0, .5); k.prop('sonnenschirm17', { welt: [x, y, 0], farbe: f, zu: [[t0, 0], [t0 + .16, 1, 'in']], schatten: .5 }); }); kalt(k, .5 * u); });
   // 8b tief am Boden, die Hundert ragt ueber uns auf · nichts bewegt sich, voellige Stille
   const gross = (k, o) => { H.himmel(k, 'sturm', .8); wolke(k, 130, { dunkel: 1 }); G.menge(k, LINKS, { zu: HU, art: 'still', ...o }); };
