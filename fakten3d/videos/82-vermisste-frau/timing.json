@@ -1,0 +1,865 @@
+{
+ "vorlaeufig": true,
+ "dauer": 76.688,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "„Wo bist du?!“ Rund fünfzig Leute brüllen in die Nacht.",
+   "start": 0.12,
+   "ende": 3.632,
+   "woerter": [
+    {
+     "w": "„Wo",
+     "start": 0.12,
+     "ende": 0.334
+    },
+    {
+     "w": "bist",
+     "start": 0.364,
+     "ende": 0.662
+    },
+    {
+     "w": "du?!“",
+     "start": 0.692,
+     "ende": 0.906
+    },
+    {
+     "w": "Rund",
+     "start": 1.156,
+     "ende": 1.454
+    },
+    {
+     "w": "fünfzig",
+     "start": 1.484,
+     "ende": 1.908
+    },
+    {
+     "w": "Leute",
+     "start": 1.938,
+     "ende": 2.278
+    },
+    {
+     "w": "brüllen",
+     "start": 2.308,
+     "ende": 2.732
+    },
+    {
+     "w": "in",
+     "start": 2.762,
+     "ende": 2.976
+    },
+    {
+     "w": "die",
+     "start": 3.006,
+     "ende": 3.262
+    },
+    {
+     "w": "Nacht.",
+     "start": 3.292,
+     "ende": 3.632
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "In Islands Vulkanland ist eine Touristin verschwunden!",
+   "start": 4.082,
+   "ende": 7.146,
+   "woerter": [
+    {
+     "w": "In",
+     "start": 4.082,
+     "ende": 4.296
+    },
+    {
+     "w": "Islands",
+     "start": 4.326,
+     "ende": 4.75
+    },
+    {
+     "w": "Vulkanland",
+     "start": 4.78,
+     "ende": 5.33
+    },
+    {
+     "w": "ist",
+     "start": 5.36,
+     "ende": 5.616
+    },
+    {
+     "w": "eine",
+     "start": 5.646,
+     "ende": 5.944
+    },
+    {
+     "w": "Touristin",
+     "start": 5.974,
+     "ende": 6.482
+    },
+    {
+     "w": "verschwunden!",
+     "start": 6.512,
+     "ende": 7.146
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Die Beschreibung:",
+   "start": 7.396,
+   "ende": 8.316,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 7.396,
+     "ende": 7.652
+    },
+    {
+     "w": "Beschreibung:",
+     "start": 7.682,
+     "ende": 8.316
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "klein, dunkle Kleidung.",
+   "start": 8.566,
+   "ende": 9.814,
+   "woerter": [
+    {
+     "w": "klein,",
+     "start": 8.566,
+     "ende": 8.906
+    },
+    {
+     "w": "dunkle",
+     "start": 8.936,
+     "ende": 9.318
+    },
+    {
+     "w": "Kleidung.",
+     "start": 9.348,
+     "ende": 9.814
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "„Die finde ich sofort!“, prahlt Kalle.",
+   "start": 10.364,
+   "ende": 12.47,
+   "woerter": [
+    {
+     "w": "„Die",
+     "start": 10.364,
+     "ende": 10.62
+    },
+    {
+     "w": "finde",
+     "start": 10.65,
+     "ende": 10.99
+    },
+    {
+     "w": "ich",
+     "start": 11.02,
+     "ende": 11.276
+    },
+    {
+     "w": "sofort!“,",
+     "start": 11.306,
+     "ende": 11.688
+    },
+    {
+     "w": "prahlt",
+     "start": 11.718,
+     "ende": 12.1
+    },
+    {
+     "w": "Kalle.",
+     "start": 12.13,
+     "ende": 12.47
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "„Und du bleibst bei mir.",
+   "start": 13.12,
+   "ende": 14.646,
+   "woerter": [
+    {
+     "w": "„Und",
+     "start": 13.12,
+     "ende": 13.376
+    },
+    {
+     "w": "du",
+     "start": 13.406,
+     "ende": 13.62
+    },
+    {
+     "w": "bleibst",
+     "start": 13.65,
+     "ende": 14.074
+    },
+    {
+     "w": "bei",
+     "start": 14.104,
+     "ende": 14.36
+    },
+    {
+     "w": "mir.",
+     "start": 14.39,
+     "ende": 14.646
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Sonst fehlt noch eine!“ Da!",
+   "start": 14.896,
+   "ende": 17.926,
+   "woerter": [
+    {
+     "w": "Sonst",
+     "start": 14.896,
+     "ende": 15.236
+    },
+    {
+     "w": "fehlt",
+     "start": 15.266,
+     "ende": 15.606
+    },
+    {
+     "w": "noch",
+     "start": 15.636,
+     "ende": 15.934
+    },
+    {
+     "w": "eine!“",
+     "start": 15.964,
+     "ende": 16.262
+    },
+    {
+     "w": "Da!",
+     "start": 17.712,
+     "ende": 17.926
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Klein!",
+   "start": 18.176,
+   "ende": 18.516,
+   "woerter": [
+    {
+     "w": "Klein!",
+     "start": 18.176,
+     "ende": 18.516
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Dunkel!",
+   "start": 18.766,
+   "ende": 19.148,
+   "woerter": [
+    {
+     "w": "Dunkel!",
+     "start": 18.766,
+     "ende": 19.148
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Kalle springt!",
+   "start": 20.298,
+   "ende": 21.092,
+   "woerter": [
+    {
+     "w": "Kalle",
+     "start": 20.298,
+     "ende": 20.638
+    },
+    {
+     "w": "springt!",
+     "start": 20.668,
+     "ende": 21.092
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Ein Schaf.",
+   "start": 22.242,
+   "ende": 22.868,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 22.242,
+     "ende": 22.498
+    },
+    {
+     "w": "Schaf.",
+     "start": 22.528,
+     "ende": 22.868
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "„Kein Wort!“ Fast drei Uhr nachts.",
+   "start": 24.718,
+   "ende": 28.518,
+   "woerter": [
+    {
+     "w": "„Kein",
+     "start": 24.718,
+     "ende": 25.016
+    },
+    {
+     "w": "Wort!“",
+     "start": 25.046,
+     "ende": 25.344
+    },
+    {
+     "w": "Fast",
+     "start": 27.194,
+     "ende": 27.492
+    },
+    {
+     "w": "drei",
+     "start": 27.522,
+     "ende": 27.82
+    },
+    {
+     "w": "Uhr",
+     "start": 27.85,
+     "ende": 28.106
+    },
+    {
+     "w": "nachts.",
+     "start": 28.136,
+     "ende": 28.518
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Alle sind heiser.",
+   "start": 28.768,
+   "ende": 29.806,
+   "woerter": [
+    {
+     "w": "Alle",
+     "start": 28.768,
+     "ende": 29.066
+    },
+    {
+     "w": "sind",
+     "start": 29.096,
+     "ende": 29.394
+    },
+    {
+     "w": "heiser.",
+     "start": 29.424,
+     "ende": 29.806
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Dann entdeckt Kalle etwas im schwarzen Sand:",
+   "start": 33.056,
+   "ende": 35.7,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 33.056,
+     "ende": 33.354
+    },
+    {
+     "w": "entdeckt",
+     "start": 33.384,
+     "ende": 33.85
+    },
+    {
+     "w": "Kalle",
+     "start": 33.88,
+     "ende": 34.22
+    },
+    {
+     "w": "etwas",
+     "start": 34.25,
+     "ende": 34.59
+    },
+    {
+     "w": "im",
+     "start": 34.62,
+     "ende": 34.834
+    },
+    {
+     "w": "schwarzen",
+     "start": 34.864,
+     "ende": 35.372
+    },
+    {
+     "w": "Sand:",
+     "start": 35.402,
+     "ende": 35.7
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Fußspuren!",
+   "start": 35.95,
+   "ende": 36.458,
+   "woerter": [
+    {
+     "w": "Fußspuren!",
+     "start": 35.95,
+     "ende": 36.458
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Kleine Schuhe.",
+   "start": 37.408,
+   "ende": 38.202,
+   "woerter": [
+    {
+     "w": "Kleine",
+     "start": 37.408,
+     "ende": 37.79
+    },
+    {
+     "w": "Schuhe.",
+     "start": 37.82,
+     "ende": 38.202
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Ein Stern in der Sohle.",
+   "start": 38.452,
+   "ende": 39.978,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 38.452,
+     "ende": 38.708
+    },
+    {
+     "w": "Stern",
+     "start": 38.738,
+     "ende": 39.078
+    },
+    {
+     "w": "in",
+     "start": 39.108,
+     "ende": 39.322
+    },
+    {
+     "w": "der",
+     "start": 39.352,
+     "ende": 39.608
+    },
+    {
+     "w": "Sohle.",
+     "start": 39.638,
+     "ende": 39.978
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Ganz frisch!",
+   "start": 40.228,
+   "ende": 40.938,
+   "woerter": [
+    {
+     "w": "Ganz",
+     "start": 40.228,
+     "ende": 40.526
+    },
+    {
+     "w": "frisch!",
+     "start": 40.556,
+     "ende": 40.938
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "„Sie ist hier!",
+   "start": 41.488,
+   "ende": 42.358,
+   "woerter": [
+    {
+     "w": "„Sie",
+     "start": 41.488,
+     "ende": 41.744
+    },
+    {
+     "w": "ist",
+     "start": 41.774,
+     "ende": 42.03
+    },
+    {
+     "w": "hier!",
+     "start": 42.06,
+     "ende": 42.358
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Ganz nah!“ Er kriecht hinterher.",
+   "start": 42.608,
+   "ende": 45.448,
+   "woerter": [
+    {
+     "w": "Ganz",
+     "start": 42.608,
+     "ende": 42.906
+    },
+    {
+     "w": "nah!“",
+     "start": 42.936,
+     "ende": 43.192
+    },
+    {
+     "w": "Er",
+     "start": 44.242,
+     "ende": 44.456
+    },
+    {
+     "w": "kriecht",
+     "start": 44.486,
+     "ende": 44.91
+    },
+    {
+     "w": "hinterher.",
+     "start": 44.94,
+     "ende": 45.448
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Um den Felsen.",
+   "start": 45.698,
+   "ende": 46.61,
+   "woerter": [
+    {
+     "w": "Um",
+     "start": 45.698,
+     "ende": 45.912
+    },
+    {
+     "w": "den",
+     "start": 45.942,
+     "ende": 46.198
+    },
+    {
+     "w": "Felsen.",
+     "start": 46.228,
+     "ende": 46.61
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "Durch den Bach!",
+   "start": 46.86,
+   "ende": 47.814,
+   "woerter": [
+    {
+     "w": "Durch",
+     "start": 46.86,
+     "ende": 47.2
+    },
+    {
+     "w": "den",
+     "start": 47.23,
+     "ende": 47.486
+    },
+    {
+     "w": "Bach!",
+     "start": 47.516,
+     "ende": 47.814
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "Läuft sie etwa vor ihm weg?",
+   "start": 49.864,
+   "ende": 51.676,
+   "woerter": [
+    {
+     "w": "Läuft",
+     "start": 49.864,
+     "ende": 50.204
+    },
+    {
+     "w": "sie",
+     "start": 50.234,
+     "ende": 50.49
+    },
+    {
+     "w": "etwa",
+     "start": 50.52,
+     "ende": 50.818
+    },
+    {
+     "w": "vor",
+     "start": 50.848,
+     "ende": 51.104
+    },
+    {
+     "w": "ihm",
+     "start": 51.134,
+     "ende": 51.39
+    },
+    {
+     "w": "weg?",
+     "start": 51.42,
+     "ende": 51.676
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "text": "Und plötzlich hört die Spur auf.",
+   "start": 53.226,
+   "ende": 55.248,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 53.226,
+     "ende": 53.482
+    },
+    {
+     "w": "plötzlich",
+     "start": 53.512,
+     "ende": 54.02
+    },
+    {
+     "w": "hört",
+     "start": 54.05,
+     "ende": 54.348
+    },
+    {
+     "w": "die",
+     "start": 54.378,
+     "ende": 54.634
+    },
+    {
+     "w": "Spur",
+     "start": 54.664,
+     "ende": 54.962
+    },
+    {
+     "w": "auf.",
+     "start": 54.992,
+     "ende": 55.248
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "text": "„Ach, nur du!“ Wieder falscher Alarm!",
+   "start": 57.698,
+   "ende": 61.682,
+   "woerter": [
+    {
+     "w": "„Ach,",
+     "start": 57.698,
+     "ende": 57.954
+    },
+    {
+     "w": "nur",
+     "start": 57.984,
+     "ende": 58.24
+    },
+    {
+     "w": "du!“",
+     "start": 58.27,
+     "ende": 58.484
+    },
+    {
+     "w": "Wieder",
+     "start": 60.434,
+     "ende": 60.816
+    },
+    {
+     "w": "falscher",
+     "start": 60.846,
+     "ende": 61.312
+    },
+    {
+     "w": "Alarm!",
+     "start": 61.342,
+     "ende": 61.682
+    }
+   ]
+  },
+  {
+   "nr": 25,
+   "text": "Da klingelt es bei der Polizei.",
+   "start": 63.532,
+   "ende": 65.512,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 63.532,
+     "ende": 63.746
+    },
+    {
+     "w": "klingelt",
+     "start": 63.776,
+     "ende": 64.242
+    },
+    {
+     "w": "es",
+     "start": 64.272,
+     "ende": 64.486
+    },
+    {
+     "w": "bei",
+     "start": 64.516,
+     "ende": 64.772
+    },
+    {
+     "w": "der",
+     "start": 64.802,
+     "ende": 65.058
+    },
+    {
+     "w": "Polizei.",
+     "start": 65.088,
+     "ende": 65.512
+    }
+   ]
+  },
+  {
+   "nr": 26,
+   "text": "„Ich habe sie gefunden!“ „Wo ist sie?“ „Am Telefon.“ Sie hatte sich nur umgezogen.",
+   "start": 65.762,
+   "ende": 74.01,
+   "woerter": [
+    {
+     "w": "„Ich",
+     "start": 65.762,
+     "ende": 66.018
+    },
+    {
+     "w": "habe",
+     "start": 66.048,
+     "ende": 66.346
+    },
+    {
+     "w": "sie",
+     "start": 66.376,
+     "ende": 66.632
+    },
+    {
+     "w": "gefunden!“",
+     "start": 66.662,
+     "ende": 67.128
+    },
+    {
+     "w": "„Wo",
+     "start": 67.878,
+     "ende": 68.092
+    },
+    {
+     "w": "ist",
+     "start": 68.122,
+     "ende": 68.378
+    },
+    {
+     "w": "sie?“",
+     "start": 68.408,
+     "ende": 68.664
+    },
+    {
+     "w": "„Am",
+     "start": 70.514,
+     "ende": 70.728
+    },
+    {
+     "w": "Telefon.“",
+     "start": 70.758,
+     "ende": 71.182
+    },
+    {
+     "w": "Sie",
+     "start": 72.232,
+     "ende": 72.488
+    },
+    {
+     "w": "hatte",
+     "start": 72.518,
+     "ende": 72.858
+    },
+    {
+     "w": "sich",
+     "start": 72.888,
+     "ende": 73.186
+    },
+    {
+     "w": "nur",
+     "start": 73.216,
+     "ende": 73.472
+    },
+    {
+     "w": "umgezogen.",
+     "start": 73.502,
+     "ende": 74.01
+    }
+   ]
+  },
+  {
+   "nr": 27,
+   "text": "Und dann sich selbst gesucht!",
+   "start": 74.36,
+   "ende": 76.138,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 74.36,
+     "ende": 74.616
+    },
+    {
+     "w": "dann",
+     "start": 74.646,
+     "ende": 74.944
+    },
+    {
+     "w": "sich",
+     "start": 74.974,
+     "ende": 75.272
+    },
+    {
+     "w": "selbst",
+     "start": 75.302,
+     "ende": 75.684
+    },
+    {
+     "w": "gesucht!",
+     "start": 75.714,
+     "ende": 76.138
+    }
+   ]
+  }
+ ]
+}
