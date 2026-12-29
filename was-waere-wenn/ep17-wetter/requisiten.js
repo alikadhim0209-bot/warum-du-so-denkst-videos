@@ -6,9 +6,9 @@ module.exports = C => {
   const tx = (c, s, x, y, gr, f, o = {}) => { c.save(); c.font = `${o.w || 800} ${gr}px ${o.font || 'Baloo'}`; c.textAlign = o.a || 'center'; c.textBaseline = 'middle'; c.fillStyle = f; c.translate(x, y); if (o.rot) c.rotate(o.rot * D); c.fillText(s, 0, 0); c.restore(); }; C.TEILE.tx = tx;
   const klip = (c, w, f) => { c.save(); c.beginPath(); w(c); c.clip(); f(); c.restore(); };
   // ---------- Schirm ---------- sehr gross (1,65 m), dunkelgruen, Holzgriff. Ursprung = Hand am Griff. auf 0..1, dreht leicht. innen: 1 zeigt die Unterseite (Kamera von unten)
-  reg('schirm17', (c, o, t) => { const a = cl(o.auf === undefined ? 1 : o.auf), B = mix(26, 330, a), H = mix(330, 168, a), z = -350, sw = Math.sin((t || 0) * 1.6) * 3 * a;
+  reg('schirm17', (c, o, t) => { const a = cl(o.auf === undefined ? 1 : o.auf), B = mix(26, 330, a), H = mix(420, 172, a), z = -505, sw = Math.sin((t || 0) * 1.6) * 3 * a;
     const stock = () => { c.beginPath(); c.arc(-17, 38, 17, 0, Math.PI); c.lineWidth = 21; c.strokeStyle = col(INK); c.lineCap = 'round'; c.stroke(); line(c, [[0, 38], [0, z]], 21); c.beginPath(); c.arc(-17, 38, 17, 0, Math.PI); c.lineWidth = 11; c.strokeStyle = col('#b9743a'); c.stroke(); line(c, [[0, 38], [0, 0]], 11, '#b9743a'); line(c, [[0, -2], [0, z]], 9, '#8d98a8'); };
-    const y0 = z - 8, yr = y0 + (a < .1 ? 300 : H * .98); // Spitze oben, Rand unten
+    const y0 = z - 8, yr = y0 + (a < .1 ? 390 : H * .98); // Spitze oben, Rand unten
     if (a > .1) { shape(c, k => { k.moveTo(-B, yr + sw); k.quadraticCurveTo(0, yr - 62 * a, B, yr - sw); k.quadraticCurveTo(0, yr + 22 * a, -B, yr + sw); k.closePath(); }, shade(GRUEN, -.42), { lw: 7, sh: false }); stock(); for (const u of [-.62, -.25, .25, .62]) line(c, [[u * B, yr - 14 * a], [0, y0 + H * .42]], 4, '#9aa5b4'); }
     else stock();
     const n = 6, w = k => { k.moveTo(-B, yr + sw); k.bezierCurveTo(-B * .95, y0 + H * .34, -B * .5, y0 + 4, 0, y0); k.bezierCurveTo(B * .5, y0 + 4, B * .95, y0 + H * .34, B, yr - sw); for (let i = 0; i < n; i++) { const x0 = B - 2 * B * i / n, x1 = B - 2 * B * (i + 1) / n; k.quadraticCurveTo((x0 + x1) / 2, yr - 26 * a, x1, yr + (i === n - 1 ? sw : 0)); } k.closePath(); };
