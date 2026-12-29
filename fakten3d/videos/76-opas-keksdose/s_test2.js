@@ -1,0 +1,5 @@
+import {T,V,L,D,kamBahn,steh,mf,umfass,flach,GE} from './platz.js';
+import * as AK from './altkueche.js';import {Katze} from './katze.js';import {katzeAuf} from './s_d.js';
+// Vorlage für foto.jpg
+export default [{name:'T',ab:0,bau:b=>{AK.altkueche(b);const u=L.uropa(b),y=L.baby(b),d=AK.blechdose(b),k=new Katze(b),lo=D.loeffel(b),fe=D.feder(b);b.s.add(k);return t=>{katzeAuf(k,0);steh(u,-.10,-.70,.05,0,{});const G=u._p(-.20,1.10,.24),R=u._r_(-.12,.95,.2).normalize();lo.position.copy(G);lo.quaternion.setFromUnitVectors(V(0,1,0),R);lo.updateMatrixWorld(true);umfass(u,'r',G,{achse:R,flaeche:u._r_(.45,-.1,.75).normalize(),ellbogen:u._r_(-.9,-.6,-.2)},{r:.0095,f:.80,dau:.55});GE.trag(u,fe,[.17,1.08,.24],[.06,.95,.15]);mf(u,0,[[0,'froh76',.6]]);
+ y.position.set(-.585,0,-.80);y.rotation.set(0,.22,0);y.updateMatrixWorld(true);y.sitzen(0,.555,{});y.updateMatrixWorld(true);for(const [n,q] of [['l',1],['r',-1]])flach(y,n,y._p(q*.085,.9,.24).setY(.83),{finger:y._r_(-q*.1,-.05,1),flaeche:V(0,-1,0),ellbogen:y._r_(q*.8,.1,-.5)},.12,{spreiz:.3});mf(y,0,[[0,'froh76',1]]);kamBahn(b,0,[[0,[.13,1.30,3.6],[.13,1.24,-.5],43.5]])}}}];
