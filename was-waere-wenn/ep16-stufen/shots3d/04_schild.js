@@ -48,7 +48,7 @@ module.exports = (S, T) => {
   // 1c Blatt gross: „10 JAHRE“ und die Schleife wachsen unter dem Buntstift · die andere Hand haelt das Blatt · Geraeusch: Stift kratzt · 3D: echtes Papier auf der Tischplatte
   S([1, '=Du'], KU, { fahrt: 'e11_kueche_t_k04_blatt' }, k => { k.weg([0, .9, 'lin']); k.hand(2); const z = k.w('zehn') - .15, e = k.d - .52, u = k.kf([[0, U1 * .9], [z, U1, 'lin'], [z + (e - z) * .58, U2, 'lin'], [e, 1, 'lin']]); k.sfx('stift', 0, .7, { dauer: e });
     const bl = createCanvas(1000, 714), c = bl.getContext('2d'); papier(c, 1000, 714); kritzel(c, GS[0][2], '#7fb2e6', 13, 5, 0, 2.6); c.fillStyle = 'rgba(255,248,230,.86)'; c.fillRect(262, 384, 480, 164); const sp = waechst(c, GS, u); kornig(c); c.strokeStyle = 'rgba(120,80,50,.35)'; c.lineWidth = 4; c.strokeRect(0, 0, 1000, 714);
-    const o = [2.14, .36, .748], sch = createCanvas(700, 500), q = sch.getContext('2d'); q.fillStyle = 'rgba(60,20,30,.3)'; q.fillRect(0, 0, 700, 500); H.flaeche(k, sch, { o: [o[0] + .008, o[1] + .008, .7465], r: [0, .38, 0], u: [.271, 0, 0], vor: .1 }); H.flaeche(k, bl, { o, r: [0, .38, 0], u: [.271, 0, 0], vor: .1 });
+    const o = [2.14, .36, .748], sch = createCanvas(700, 500), q = sch.getContext('2d'); q.fillStyle = 'rgb(60,20,30)'; q.fillRect(0, 0, 700, 500); for (const [x, y, f] of [[1.924, .3621, '#ea5f49'], [2.443, .7852, '#f8efdc']]) { const e = k.p3(x, y, .7465); k.draw(c => { c.fillStyle = f; c.beginPath(); c.ellipse(e.x, e.y, e.ppm * .013, e.ppm * .0068, 0, 0, 7); c.fill(); }); } /* zwei Konfettipunkte der Kulisse liegen uebereinander und haben dort einen schwarzen Fleck */ H.flaeche(k, sch, { o: [o[0] + .008, o[1] + .008, .7465], r: [0, .38, 0], u: [.271, 0, 0], vor: .1, alpha: .3 }); H.flaeche(k, bl, { o, r: [0, .38, 0], u: [.271, 0, 0], vor: .1 });
     const p = k.p3(o[0] + .271 * sp[1] / 714, o[1] + .38 * sp[0] / 1000, .748); const w = gl((k.t - e) / .32); schreibhand(k, p.x + 620 * w, p.y + 330 * w, 4.6, sp[3], sp[2] * .8 + w); });
 
   // ==================== 2 Kinderzeichnung ====================
@@ -70,7 +70,7 @@ module.exports = (S, T) => {
     figur(c, 965, FB, 1.14, ph, { haar: '#a8a4b8', frisur: 'dutt', kleid: BLAU, rock: 1, brille: 1, arm: [.95 + .25 * Math.sin(tk / 2), .95 - .25 * Math.sin(tk / 2)], hop: h(1.4) * 1.5, neig: n(1.4) * 1.3, seed: 2 }); // Oma in der Mitte, huepft am hoechsten
     figur(c, 1190, FB, 1.2, ph, { haar: '#d9772e', frisur: 'lang', kleid: ROT, rock: 1, arm: [w(1), w(3)], hop: h(.7), neig: n(3), seed: 3 });                                      // Mama
     figur(c, 1395, FB, 1.06, ph, { haar: LILA, frisur: 'dutt', kleid: GRUEN, rock: 1, arm: [w(2), w(0)], hop: h(2.1), neig: n(2), seed: 4 });                                        // Becker
-    figur(c, 1580, FB, 1.2, ph, { haar: GELB, frisur: 'muetze', kleid: GELB, arm: [w(3), w(1)], hop: h(2.8), neig: n(1), seed: 5 });                                                // Postbote
+    figur(c, 1580, FB, 1.2, ph, { haar: '#e8752c', frisur: 'muetze', kleid: '#e8752c', arm: [w(3), w(1)], hop: h(2.8), neig: n(1), seed: 5 });                                                // Postbote
     // DU auf der Treppe (dritte Stufe), Beine baumeln, winkt
     figur(c, -150, 500, 1.3, ph, { haar: BRAUN, kleid: GELB, sitzt: 1, bein: 9 * Math.sin(tk / 2), arm: [-.5, 1.0 + .35 * Math.sin(tk * .8)], neig: 3 * Math.sin(tk / 2), seed: 6, extra: (q, b, y0) => { for (const x of [-15, 7]) b([[x - 6, y0 - 58], [x + 5, y0 - 60], [x + 5, y0 - 46], [x - 6, y0 - 30], [x + 7, y0 - 31]], DUNKEL, 4.5, 50 + x); } });
     c.restore(); kornig(c); });
