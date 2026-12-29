@@ -13,13 +13,13 @@ module.exports = (S, T) => {
     A(k, 'uwe', [1.35, 9.95, .05], { blick: 132, kopf: [[0, 0], [g, 16]], emo: [[0, 'strain'], [k.w('hilft'), 'determined'], [g, 'worried']], legs: 'wide', lean: [[0, 7], [g, 7], [g + .35, 12]], look: [-.3, -.8], pitch: -.4, greif: { L: seil(.15 + z * .1), R: seil(.128 + z * .1) } }); H.wind(k, { staerke: .5, n: 16 }); });
   // Totale tief · hinauf · die Leiter faehrt aus und haelt · — · — · Hydraulik
   S(2, HA('f'), fh('k08_leitertot_f'), k => { k.weg([0, 1]); k.hand(3); wind(k); k.sfx('hydraulik', .1, .5);
-    A(k, 'feuer1', [.95, 4.65, 7.35], { blick: 90, emo: 'curious', arms: 'pointup', look: [0, -1], schatten: 0 }); A(k, 'feuer2', [3.4, 9.6, .05], { blick: 100, emo: 'surprised', arms: 'palm', look: [-.3, -1] }); });
+    A(k, 'feuer1', [1.02, 5.05, 5.2], { blick: 90, emo: 'curious', arms: 'pointup', look: [0, -1], schatten: 0 }); A(k, 'feuer2', [3.4, 9.6, .05], { blick: 100, emo: 'surprised', arms: 'hips', look: [-.3, -1] }); });
   // Nah oben · herum · er reckt sich auf Zehen · eine Hand am Holm, ein Finger nach oben · sieht auf den fehlenden Meter, dann zu uns · Blick · Wind
   S([2, 'Die', 2], HA('f'), fh('k08_leiter_f'), k => { k.weg([0, 1]); k.hand(5); wind(k); const m = k.w('Meter');
-    A(k, 'feuer1', [.95, 4.65, 7.35], { blick: 75, kopf: [[0, 0], [m + .2, 0], [m + .6, 30]], emo: [[0, 'strain'], [m + .3, 'deadpan']], arms: { L: [.25, .3, 'grip', 0, 'front'], R: [.12, -1.02, 'point', 0, 'back'] }, legs: [[0, 'stand'], [.35, 'zehen']], look: k.t < m + .4 ? [0, -1] : [.5, 0], schatten: 0 }); });
+    A(k, 'feuer1', [1.02, 5.05, 5.2], { blick: 75, kopf: [[0, 0], [m + .2, 0], [m + .6, 30]], emo: [[0, 'strain'], [m + .3, 'deadpan']], arms: { L: [.25, .3, 'grip', 0, 'front'], R: [.5, -.92, 'point', 0, 'front'] }, legs: [[0, 'stand'], [.35, 'zehen']], look: k.t < m + .4 ? [0, -1] : [.5, 0], schatten: 0 }); });
   // Halb · seitlich · Papa rutscht, haelt sich am Tisch · zeigt nach oben · Papa Angst, DU sieht zu den Geschenken · — · Kartons reiben
   S(3, 'e20_zimmer_s', fz('k08_streit_s'), k => { k.weg([0, 1]); k.hand(4); k.sfx('raum', 0, .3, { was: 'r_wohnung', dauer: k.d }); k.sfx('geschenke_druecken', .1, .4);
-    A(k, 'papa', kippe(1.35, -.1), { blick: 172, emo: 'scared', legs: 'wide', lean: -8, arms: [[0, 'balance'], [k.w('raus') - .1, { L: [.75, -.8, 'point', 0, 'back'], R: [.5, .45, 'open', 0, 'front'] }]] });
+    A(k, 'papa', kippe(1.35, -.1), { blick: 222, kopf: -22, emo: 'scared', legs: 'wide', lean: -8, arms: [[0, 'balance'], [k.w('raus') - .1, { L: [.95, -.62, 'point', 0, 'back'], R: [.45, .5, 'open', 0, 'front'] }]] });
     A(k, 'du', kippe(-.75, -.4), { blick: -25, sp: { socken: 1 }, emo: [[0, 'neutral'], [.9, 'surprised']], arms: 'down', look: [.5, -.4] }); H.staub(k, [-3, 3], [-2, 2], [.4, 2.2], 26); });
   // Nah auf DU · heran · DU steht fest · Haende gehen hoch, will etwas festhalten · empoert, Blick zu Papa · 0,5 s stehen lassen · —
   S(4, 'e20_zimmer_s', fz('tot_s'), k => { k.weg([.2, 1]); k.cam([[0, 960, 640, 1.12], [k.d, 930, 620, 1.2]]); k.sfx('raum', 0, .3, { was: 'r_wohnung', dauer: k.d });
@@ -51,16 +51,19 @@ module.exports = (S, T) => {
     A(k, 'papa', kippe(2.65, .8), { blick: -115, emo: [[0, 'shocked'], [g + .2, 'scared']], arms: [[0, 'cheeks'], [g + .15, 'down']], tilt: [[g, 0], [g + .25, 9, 'in']], lean: [[g, 0], [g + .25, -7, 'in']], pitch: [[g, 0], [g + .25, -.6]] }); });
   // DER ZETTEL, bildfuellend · ganz langsam heran · — · ihr Finger faehrt die Zeilen entlang, stockt am falschen N · nur Schrift und die zwei gemalten Leute · nach dem letzten Wort geht der Finger weg · Papier, sonst nur Wind
   S(14, HA('z'), fh('nah_z'), k => { k.weg([0, 1, 'lin']); k.hand(1.5); wind(k, .2, .16); k.sfx('papier', .15, .35); const w = (n, i) => k.w(n, i), e = k.le(14);
-    const P = [[0, 560, 400], [w('Einmal'), 630, 500], [w('Einmal') + .5, 880, 440], [w('Das') + .1, 945, 425], [w('falsch'), 940, 412], [w('Einmal', 2), 640, 500], [w('nicht'), 945, 425], [w('nicht') + .3, 1195, 385], [w('allein'), 655, 615], [w('allein') + .35, 985, 560], [w('sein'), 1115, 555], [e, 1320, 490], [e + .45, 1700, 1250]], x = k.kf(P.map(p => [p[0], p[1]])), y = k.kf(P.map(p => [p[0], p[2]])) + 34;
-    k.draw(c => { c.translate(x, y); c.rotate(-.32); c.fillStyle = 'rgba(40,20,70,.16)'; c.beginPath(); c.ellipse(22, 40, 46, 26, .3, 0, 7); c.fill(); const h = '#eec3a0';
+    const U = 80, P = [[0, 560, 720], [w('Einmal'), 625, 505 + U], [w('Einmal') + .5, 880, 440 + U], [w('Das') + .1, 950, 425 + U], [w('falsch'), 945, 412 + U], [w('Einmal', 2), 640, 505 + U], [w('nicht'), 945, 425 + U], [w('nicht') + .3, 1195, 385 + U], [w('allein'), 650, 622 + U], [w('allein') + .35, 990, 565 + U], [w('sein'), 1115, 560 + U], [e - .05, 1320, 495 + U], [e + .4, 1500, 1300]], x = k.kf(P.map(p => [p[0], p[1]])), y = k.kf(P.map(p => [p[0], p[2]])) + 6;
+    if (k.t < e + .45) k.draw(c => { c.translate(x, y); c.rotate(-.12); c.scale(.72, .72); c.fillStyle = 'rgba(40,20,70,.16)'; c.beginPath(); c.ellipse(22, 40, 46, 26, .3, 0, 7); c.fill(); const h = '#eec3a0';
       line(c, [[120, 330], [260, 900]], 214, '#1f1440'); line(c, [[120, 330], [260, 900]], 194, '#33548a'); shape(c, rr(8, 262, 214, 70, 20), '#ffffff', { lw: 9, sh: false });
       shape(c, smooth([[30, 120], [112, 92], [190, 128], [212, 220], [192, 290], [64, 292], [22, 220]]), h, { lw: 9, shW: 18 }); for (const i of [2, 1, 0]) shape(c, rr(74 + i * 40, 98 + i * 14, 44, 92 - i * 8, 21), h, { lw: 8, shW: 8 });
       shape(c, smooth([[-22, 14], [-14, -8], [8, -12], [24, 6], [50, 70], [74, 142], [58, 186], [26, 176], [0, 90]]), h, { lw: 9, shW: 12 }); shape(c, ell(-4, 4, 12, 15), '#f7dcc6', { lw: 5, sh: false }); shape(c, smooth([[34, 226], [0, 196], [-18, 160], [2, 142], [32, 164], [66, 200]]), h, { lw: 8, shW: 8 }); }); });
-  // Weit, Uwe am Seil · langsam heran · er steht still · eine Hand am Seil · sieht vom Zettel hinauf zum Haus · der Kopf geht hoch · nur Wind
-  S(15, HA('l'), { ...fh('k08_uwe_l'), lead: 1.35 }, k => { k.weg([.5, .8, 'lin']); wind(k, .3, .22);
-    A(k, 'uwe', [1.35, 9.95, .05], { blick: 118, emo: 'touched', legs: 'stand', kopf: [[0, 12], [.7, -6]], look: k.t < .5 ? [-.4, .9] : [-.3, -.9], pitch: [[.2, .5], [.8, -.5]], greif: { R: seil(.13) } }); });
-  // Halb, DU vorn am Loch, Mama dahinter unscharf · heran · DU sitzt, dreht sich dann um · Haende auf den Knien · DU ratlos nach unten, Mama sieht DU an · Schaerfe wandert zu ihr, „Du.“ · Stille
-  S(15, 'e20_flur_s', ff('k08_du_s'), k => { k.weg([0, .35]); k.hand(1.5); wind(k, .2, .16); const m = k.l(16) - .55, d = k.le(16) + .3;
-    A(k, 'mama', kippe(.66, 1.95), { blick: -108, emo: [[0, 'worried'], [m, 'gefasst20']], arms: 'down', look: [-.6, .5], weich: k.kf([[0, 5], [m, 5], [m + .45, 0]]) });
-    A(k, 'du', kippe(-.42, 1.0), { blick: [[0, -78], [d, -78], [d + .8, 30]], ...H.sitzt('du', { boden: 'knie' }), sp: { socken: 1 }, noblink: k.t > k.l(16) - .3 && k.t < k.le(16) + .8 ? 1 : 0, emo: [[0, 'confused'], [k.le(16), 'surprised']], pitch: [[0, .6], [.9, .1]], look: k.t < .8 ? [.2, 1] : [.2, .1], weich: k.kf([[0, 0], [m, 0], [m + .45, 3.5], [d, 3.5], [d + .5, 0]]) }); });
+  // Halb, DU vorn am Loch, Mama dahinter unscharf · heran · DU sitzt · Haende auf den Knien · ratlos nach unten, dann zu ihr · Mama sieht DU an · Wind
+  S(15, 'e20_flur_s', ff('k08_du_s'), k => { k.weg([0, .3]); k.hand(1.5); wind(k, .2, .16); const e = k.le(15) + .1;
+    A(k, 'mama', kippe(.66, 1.95), { blick: -108, emo: 'worried', arms: 'down', look: [-.6, .5], weich: 4 });
+    A(k, 'du', kippe(-.42, 1.0), { blick: [[0, -78], [e, -78], [e + .6, -40]], ...H.sitzt('du', { boden: 'knie' }), sp: { socken: 1 }, emo: 'confused', pitch: [[0, .6], [.9, .1]], look: k.t < .8 ? [.2, 1] : k.t < e ? [.2, .1] : [.8, -.5] }); });
+  // DER MOMENT. Gross, Mamas Gesicht · Kamera fast still · sie atmet ein, sagt „Du.“ · — · Augen offen, gefasst, sieht DU an · danach nur ein Lidschlag · Stille
+  S(16, 'e20_flur_s', { ...ff('k08_mama_s'), lead: .75 }, k => { k.weg([0, 1, 'lin']); k.sfx('raum', 0, .08, { was: 'r_sturmwind', dauer: k.d });
+    A(k, 'mama', kippe(.66, 1.95), { blick: -108, emo: 'gefasst20', arms: 'down', look: [-.45, .55], pitch: .15, traenen: .3, noblink: k.t < k.le(16) + .5 ? 1 : 0 }); });
+  // Gross, DUs Gesicht · Kamera fast still · nichts ringsum bewegt sich · — · erst der Blick zu ihr, dann hinunter zum Zettel, dann begreift DU: Brauen hoch, Mund geht einen Spalt auf · 2 s · Stille
+  S([16, 'Du'], 'e20_flur_s', { ...ff('k08_dunah_s'), off: .62 }, k => { k.weg([0, 1, 'lin']); k.sfx('raum', 0, .08, { was: 'r_sturmwind', dauer: k.d });
+    A(k, 'du', kippe(-.42, 1.0), { blick: -72, kopf: [[0, 14], [.7, 14], [1.2, 2]], ...H.sitzt('du', { boden: 'knie' }), sp: { socken: 1 }, emo: [[0, 'neutral'], [1.15, 'wach20'], [1.7, 'gefasst20']], pitch: [[.7, 0], [1.2, .5]], look: k.t < .75 ? [.75, -.45] : [.25, .9], traenen: [[1.2, 0], [2.2, .3]], noblink: 1 }); });
 };

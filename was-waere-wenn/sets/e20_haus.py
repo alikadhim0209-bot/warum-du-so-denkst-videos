@@ -118,7 +118,7 @@ if ZU in 'lzfh': seil(ZH if OFFEN else (ZX, ZY, .155 + ZR), OBEN(ZX, ZY, -.3))
 if ZU in 'lzf': light_day(sun=(44, 0, 152), power=3.5, sky='#4fa8f2', sky2='#d6edff', ambient=.74, soft=1.4); EX = -.12
 elif ZU in 'bh': light_day(sun=(48, 0, -34), power=3.5, sky='#4fa8f2', sky2='#d6edff', ambient=.72, soft=1.4); EX = -.12
 else: light_day(sun=(66 if ZU == 't' else 74, 0, -52), power=3.4, sky='#7fb4ea', sky2='#ffdca8', ambient=.68, soft=2.2, warm='#ffc27a'); EX = -.02
-FUSS, KOPF = Vector((5.0, 8.2, 2.35)), Vector((.9, 4.6, 8.5))   # Leiter: 6,2 m Auszug auf 2,35 m hohem Wagen; oben fehlt gut ein Meter bis zum Haus
+FUSS, KOPF = Vector((5.0, 8.2, 2.35)), Vector((1.0, 5.0, 6.35))   # Leiter endet deutlich unter dem Haus: ueber dem Feuerwehrmann bleibt eine klare Luecke
 if ZU == 'f':
     rt, sb, dk = mat('#d2322b', .35, noise=.05), mat('#cfd6de', .3, .7), mat('#2a2f42', .5)
     def auto():

@@ -39,3 +39,7 @@ Bogen je Kapitel mit zwei Bildern je Einstellung: `uebergabe/ep20/bogen/NN_kapit
 - Zwei Figuren in einer Einstellung brauchen Abstand der Köpfe: im Standbild prüfen, dann `welt` schieben.
 - `noblink` für den Moment nach einem wichtigen Satz.
 - Bogen: `ep20-geschenke/bogen.sh <kapitel> <NN_kapitel> <Zahl der Einstellungen>`.
+- Der stärkste Satz einer Szene bekommt ein eigenes nahes Bild: erst wer spricht, dann wer es begreift, 2 s ruhig (Kamera fast still, `noblink`).
+- Zeigt jemand auf Schrift: Finger **unter** der Zeile, zum Schluss Hand weg und mindestens 1 s freie Sicht.
+- Ein Witz über „zu kurz, zu klein, zu weit“ braucht im Bild eine klare Lücke.
+- Wer im Profil zeigt oder greift, dreht den Körper rund 40 Grad zur Kamera.

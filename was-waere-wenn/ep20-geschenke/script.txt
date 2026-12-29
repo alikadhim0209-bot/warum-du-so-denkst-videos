@@ -100,9 +100,9 @@ AMT: Da steht ja was! [p0.3]
 N: Du liegst oben auf dem Bauch und guckst durchs Loch. [p0.3]
 AMT: Gutschein! [p0.3]
 PAPA: Oh Gott. [p0.6]
-AMT: Einmal... Das N ist falsch rum. Einmal... nicht allein sein. [p1.3]
+AMT: Einmal... Das N ist falsch rum. Einmal... nicht allein sein. [p1.6]
 DU: Wer schreibt denn so was? [p0.9]
-MAMA: Du. [p1.3]
+MAMA: Du. [p2.6]
 
 ## 09 vier
 N: Mama setzt sich auf den Boden. Da, wo sie immer sitzt. [p0.5]
