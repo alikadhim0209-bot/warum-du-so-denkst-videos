@@ -1,0 +1,43 @@
+python3 sets/e19_klasse.py --fahrt a_c_zeigt --view a --final   # kalt#3
+python3 sets/e19_klasse.py --fahrt a_c_sicht --view a --final   # kalt#4 kalt#5 kalt#6
+python3 sets/e19_klasse.py --fahrt a_c_rutscht --view a --final   # kalt#7
+python3 sets/e19_klasse.py --fahrt a_c_tuer --view a --final   # kalt#8
+python3 sets/e19_klasse.py --fahrt a_c_hand --view a --final   # kalt#11
+python3 sets/e14_haus.py --fahrt e19c_klingel_g --view g --final   # kalt#12
+python3 sets/e14_haus.py --fahrt e19c_voss_g --view g --final   # kalt#13
+python3 sets/e19_voss.py --fahrt w_e19c_tisch --view w --final   # kalt#14
+python3 sets/e19_voss.py --fahrt w_e19c_stuhl --view w --final   # kalt#15
+python3 sets/e19_voss.py --fahrt w_e19c_herr --view w --final   # kalt#16
+python3 sets/e19_halle.py --fahrt c_uhr --view a --final   # halle#1
+python3 sets/e19_halle.py --fahrt c_voll --view a --final   # halle#2 halle#17
+python3 sets/e19_halle.py --fahrt c_du --view a --final   # halle#3
+python3 sets/e19_halle.py --fahrt c_voss --view a --final   # halle#4
+python3 sets/e19_halle.py --fahrt c_frage --view a --final   # halle#5
+python3 sets/e19_halle.py --fahrt c_probst --view a --final   # halle#6
+python3 sets/e19_halle.py --fahrt c_schulter --view a --final   # halle#7
+python3 sets/e19_halle.py --fahrt c_anton --view a --final   # halle#8
+python3 sets/e19_halle.py --fahrt c_mama --view a --final   # halle#9
+python3 sets/e19_halle.py --fahrt c_papa --view a --final   # halle#10
+python3 sets/e19_halle.py --fahrt c_aus --view a --final   # halle#11
+python3 sets/e19_halle.py --fahrt c_danke --view a --final   # halle#12
+python3 sets/e19_halle.py --fahrt c_weit --view a --final   # halle#13
+python3 sets/e19_halle.py --fahrt c_profil --view a --final   # halle#14
+python3 sets/e19_halle.py --fahrt c_stille --view a --final   # halle#15
+python3 sets/e19_halle.py --fahrt c_total --view a --final   # halle#16
+python3 sets/e19_halle.py --fahrt c_nah --view a --final   # halle#18
+python3 sets/e19_halle.py --fahrt c_mikro --view a --final   # halle#19
+python3 sets/e19_halle.py --fahrt c_benno --view a --final   # halle#20
+python3 sets/e19_halle.py --fahrt c_hier --view a --final   # halle#21 halle#26
+python3 sets/e19_halle.py --fahrt c_klatsch --view a --final   # halle#22
+python3 sets/e19_halle.py --fahrt c_boden --view a --final   # halle#23
+python3 sets/e19_halle.py --fahrt c_fvoss --view a --final   # halle#24
+python3 sets/e19_halle.py --fahrt c_hvoss --view a --final   # halle#25
+python3 sets/e9_markt.py --fahrt e19c_hut --view a --final   # schaukel#4
+python3 sets/e19_voss.py --fahrt v_e19c_pudding --view v --final   # schaukel#5
+python3 sets/e19_voss.py --fahrt d_e19c_mama --view d --final   # schaukel#6
+python3 sets/e17_zimmer.py --fahrt n_e19c_radio --view n --final   # schaukel#7
+python3 sets/e19_spielplatz.py --fahrt a_c_du --view a --final   # schaukel#8
+python3 sets/e19_spielplatz.py --fahrt a_schluss --view a --final   # schaukel#9
+python3 sets/e19_spielplatz.py --fahrt a_c_anton --view a --final   # schaukel#10
+python3 sets/e19_spielplatz.py --fahrt a_c_benno --view a --final   # schaukel#11
+python3 sets/e19_spielplatz.py --fahrt a_c_ende --view a --final   # schaukel#12

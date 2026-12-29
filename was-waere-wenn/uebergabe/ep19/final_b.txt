@@ -1,0 +1,38 @@
+python3 sets/e17_kino.py --fahrt a_e19reihe --view a --final   # kuchen#2 kuchen#3
+python3 sets/e11_schule.py --fahrt s_e19dir --view s --final   # kuchen#4
+python3 sets/e11_schule.py --fahrt s_e19dirnah --view s --final   # kuchen#5
+python3 sets/e19_lehrerzimmer.py --fahrt a_rein --view a --final   # kuchen#6
+python3 sets/e19_lehrerzimmer.py --fahrt a_kuchen --view a --final   # kuchen#7
+python3 sets/e19_lehrerzimmer.py --fahrt a_sofa --view a --final   # kuchen#8
+python3 sets/e19_lehrerzimmer.py --fahrt a_zurueck --view a --final   # kuchen#9
+python3 sets/e14_bus.py --fahrt f_e19platz --view f --final   # teller#1 kalt#2
+python3 sets/e14_bus.py --fahrt f_e19platt --view f --final   # teller#2
+python3 sets/e19_voss.py --fahrt d_e19b_tisch --view d --final   # teller#3
+python3 sets/e19_voss.py --fahrt d_e19b_tuer --view d --final   # teller#4
+python3 sets/e19_voss.py --fahrt d_e19b_hand --view d --final   # teller#5
+python3 sets/e19_voss.py --fahrt d_e19b_drei --view d --final   # teller#7
+python3 sets/e9_schulhof.py --fahrt t_e19anton --final   # teller#10
+python3 sets/e9_schulhof.py --fahrt t_e19anah --final   # teller#11
+python3 sets/e9_schulhof.py --fahrt t_e19leer --final   # teller#12
+python3 sets/e9_schulhof.py --fahrt t_e19weit --final   # hand#1
+python3 sets/e9_schulhof.py --fahrt t_e19bank --final   # hand#2
+python3 sets/e9_schulhof.py --fahrt t_e19gesicht --final   # hand#3
+python3 sets/e9_schulhof.py --fahrt t_e19fleck --final   # hand#4
+python3 sets/e9_schulhof.py --fahrt t_e19hand --final   # hand#5 hand#7
+python3 sets/e9_schulhof.py --fahrt t_e19leerbank --final   # hand#6
+python3 sets/e9_schulhof.py --fahrt t_e19lauf --final   # hand#8
+python3 sets/e9_schulhof.py --fahrt f_e19kweit --final   # kreide#1
+python3 sets/e9_schulhof.py --fahrt f_e19kname --final   # kreide#2 kreide#3
+python3 sets/e9_schulhof.py --fahrt f_e19kdu --final   # kreide#4
+python3 sets/e9_schulhof.py --fahrt f_e19ktext --final   # kreide#5
+python3 sets/e9_schulhof.py --fahrt f_e19kbild --final   # kreide#6
+python3 sets/e9_schulhof.py --fahrt f_e19kauch --final   # kreide#7
+python3 sets/e9_schulhof.py --fahrt f_e19knein --final   # kreide#8
+python3 sets/e9_schulhof.py --fahrt f_e19kbild2 --final   # kreide#9
+python3 sets/e9_schulhof.py --fahrt f_e19kspalte --final   # kreide#10
+python3 sets/e9_schulhof.py --fahrt f_e19kzwei --final   # kreide#11
+python3 sets/e9_schulhof.py --fahrt f_e19kpfeffer --final   # kreide#12
+python3 sets/e9_schulhof.py --fahrt f_e19kso --final   # kreide#13
+python3 sets/e9_schulhof.py --fahrt f_e19kalles --final   # kreide#14
+python3 sets/e9_schulhof.py --fahrt f_e19kschuh --final   # kreide#15
+python3 sets/e9_schulhof.py --fahrt f_e19bank --final   # kreide#16
