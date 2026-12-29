@@ -55,6 +55,6 @@ def make(z,B,W,k,ks,name,res='10m'):
     # Meeresboden: dunkel, mit leichtem Relief
     t=np.minimum(a,0);ss=np.clip(shade(weich(t),ks),0,1.2)[...,None];ti=np.clip(1+t/6500,0,1)[...,None]
     sea=(np.array([10,24,40])*(1-ti)+np.array([24,58,82])*ti)*(.62+.66*ss)+np.array([14,28,40])*gl[...,None]*.8
-    fl=np.exp(np.minimum(weich(a),0)/14)[...,None];sea=sea+(np.array([52,122,132])-sea)*fl*.62 # flache Bänke hell
+    fl=np.exp(np.minimum(weich(a),0)/14);fl=(np.array(Image.fromarray((fl*255).astype('uint8')).filter(ImageFilter.GaussianBlur(26)))/255.)[...,None];sea=sea+(np.array([52,122,132])-sea)*fl*.62 # flache Bänke hell
     o=land*m[...,None]+sea*(1-m[...,None]);Image.fromarray(np.clip(o,0,255).astype('uint8')).save(name,quality=93);print(name,W,H,round(W/H,2))
 make(8,(-84,23,-74.5,31),3000,.02,.004,'flight19/bilder/k_florida.jpg')

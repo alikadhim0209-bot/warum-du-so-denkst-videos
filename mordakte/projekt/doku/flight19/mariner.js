@@ -1,0 +1,29 @@
+// Flugboot „Mariner" (PBM-5): Nase +x, rechts +z. Spannweite 36 m, Länge rund 24 m. Knickflügel, zwei Motoren, schräge Doppelleitwerke. Frei nach Fotos.
+import*as T from'three';import{cl,mix,ss,rnd}from'/lib.js';import{PI,mat,glow,add,box,zyl,tex}from'/bau.js';import{herm,gitter,rohr,stab,schein,farben}from'./avenger.js';
+const V=(...a)=>new T.Vector3(...a),pr5=(s,d)=>5*d*(.2969*Math.sqrt(s)-.126*s-.3516*s*s+.2843*s**3-.1036*s**4);
+const RU=[[11.6,.3,.05,.05,.05],[11.3,.25,.6,.75,.6],[10.4,.2,1.15,1.35,1.2],[8.8,.2,1.5,1.75,1.75],[6,.2,1.62,2.0,2.05],[2,.2,1.65,2.1,2.15],[-1.0,.2,1.62,2.05,2.05],[-4.5,.45,1.35,1.75,1.5],[-8.5,1.0,.95,1.2,1.05],[-11.5,1.55,.55,.75,.65],[-13.0,1.8,.12,.25,.22]];
+export const boot=(x,a,d=0)=>{const[y,w,o,u]=herm(RU,x),c=Math.cos(a),s=Math.sin(a);if(s>=0){const e=.86;return V(x,y+o*Math.pow(s,e)+d*s,Math.sign(c)*(w*Math.pow(Math.abs(c),e)+d*Math.abs(c)))}const q=Math.abs(c),st=x<-1?.86:1;return V(x,y-u*st*Math.pow(1-q,.72)-d,Math.sign(c)*w*Math.pow(q,.62))};
+const FL=[[.6,3.0,4.9,1.95,.17],[2.4,3.0,4.85,2.5,.17],[4.7,2.95,4.7,3.35,.16],[7,2.75,4.3,3.52,.15],[13,2.1,3.0,3.8,.12],[17.2,1.5,1.9,4.0,.10],[18,1.0,.8,4.04,.09]];
+const fl=(z,s,o,sg,e=0)=>{const[le,t,y,d]=herm(FL,z),h=pr5(s,d)*t,k=.03*t*4*s*(1-s);return V(le-s*t,y+k+(o?h+e:-h*.8-e),sg*z)};
+export function mariner(P){const G=new T.Group();P.add(G);const M=farben(),fe=mat('#0a0f16',.12,.4);
+ const ru=(x0,x1,n)=>gitter(48,n,(u,v)=>boot(mix(x0,x1,v),u*2*PI),M.rum,G,{uv:(u,v)=>[u,(11.6-mix(x0,x1,v))/12]});ru(11.6,-1,40);ru(-1.02,-13,40);gitter(24,1,(u,v)=>{const a=PI+u*PI,p=boot(-1,a),q=boot(-1.03,a);return v?q:p},M.rum,G);
+ // Kanzel
+ gitter(30,10,(u,v)=>{const x=mix(8.6,5.6,v),b=boot(x,PI/2),h=.62*Math.sin(PI*Math.pow(v,.6)*.93+.12),w=1.05,a=u*PI;return V(x-.1*Math.sin(a),b.y-.32+h*1.35*Math.pow(Math.sin(a),.6),Math.cos(a)*w)},M.rum,G);for(const s of[-1,1])for(let i=0;i<4;i++){const x=8.05-i*.55,q=box(.42,.34,.02,fe,x,2.44,s*1.0,0,G);q.rotation.x=-s*.42}for(let i=0;i<4;i++){const q=box(.02,.36,.40,fe,8.52,2.32,-.66+i*.44,0,G);q.rotation.z=.75}
+ // Bug- und Rückenstand
+ for(const[x,y,r]of[[11.0,.75,.62],[-2.9,2.35,.75]]){const k=new T.Mesh(new T.SphereGeometry(r,24,16),M.gl);k.position.set(x,y,0);k.renderOrder=4;G.add(k);for(const w of[0,PI/3,-PI/3]){const q=new T.Mesh(new T.TorusGeometry(r+.01,.018,5,32),M.ra);q.rotation.y=w;q.position.copy(k.position);G.add(q)}}
+ for(const s of[-1,1])for(const x of[4,2.6,-3.8,-5.2]){const p=boot(x,s>0?.32:PI-.32,.02),q=new T.Mesh(new T.CircleGeometry(.17,18),fe);q.position.copy(p);q.lookAt(p.x,p.y+.45,p.z+s*4);G.add(q)}
+ for(const s of[-1,1])for(const o of[1,0])gitter(18,34,(u,v)=>fl(mix(.6,18,Math.pow(v,.92)),u*u*.4+u*.6,o,s),M.flu,G);
+ const props=[],discs=[];const naz=[[4.9,.72],[4.75,.80],[4.2,.86],[3.0,.86],[1.4,.80],[-.6,.55],[-2.2,.08]].map(([x,r])=>[x,r]);
+ for(const s of[-1,1]){const N=new T.Group();N.position.set(0,3.2,s*4.7);G.add(N);gitter(32,24,(u,v)=>{const x=mix(4.9,-2.2,v),[r]=herm(naz.map(q=>[q[0],q[1]]),x),a=u*2*PI;return V(x,Math.sin(a)*r*(x<0?.9:1),Math.cos(a)*r)},M.cow,N);const c=zyl(.70,.70,.05,M.du,4.6,0,0,0,N,28);c.rotation.z=PI/2;const l=new T.Mesh(new T.TorusGeometry(.72,.07,10,32),M.cow);l.rotation.y=PI/2;l.position.x=4.86;N.add(l);const pr=new T.Group();pr.position.set(5.2,0,0);N.add(pr);const na=add(new T.Mesh(new T.SphereGeometry(.24,16,12),M.me),0,0,0,1,pr);na.scale.x=1.4;for(let i=0;i<4;i++){const b=box(.05,2.2,.30,M.bl,0,1.15,0,0,(()=>{const g=new T.Group();g.rotation.x=i*PI/2;pr.add(g);return g})());b.rotation.y=.7}const d=new T.Mesh(new T.CircleGeometry(2.3,48),M.di);d.rotation.y=PI/2;d.renderOrder=3;pr.add(d);props.push(pr);discs.push(d);
+  // Stützschwimmer
+  gitter(18,16,(u,v)=>{const x=mix(3.2,-1.8,v),r=.42*Math.pow(Math.max(0,1-Math.pow((x-.9)/2.6,2)),.6),a=u*2*PI;return V(x,1.0+Math.sin(a)*r*1.15,s*12.6+Math.cos(a)*r)},M.rum,G);for(const x of[1.7,.2])stab(G,V(x,1.3,s*12.6),V(x-.1,3.7,s*12.4),.06,M.ra);stab(G,V(1.0,1.3,s*12.6),V(1.0,3.7,s*11.0),.05,M.ra);
+  // Leitwerk: schräg, Seitenflossen nach innen geneigt
+  for(const o of[1,-1])gitter(10,10,(u,v)=>{const t=mix(2.7,2.2,v);return V(mix(-10.0,-10.2,v)-u*t,mix(2.0,3.4,v)+o*pr5(u,.10)*t,s*mix(.1,4.0,v))},M.lei,G);const F=new T.Group();F.position.set(-10.0,3.45,s*4.0);F.rotation.x=-s*.24;G.add(F);for(const o of[1,-1])gitter(12,20,(u,v)=>{const y=mix(-1.35,1.95,v),k=(y-.3)/1.65,t=2.6*Math.pow(Math.max(.02,1-Math.pow(Math.abs(k),2.4)),.5);return V(.25-u*t-(2.6-t)*.38,y,o*pr5(u,.09)*t)},M.lei,F)}
+ // Sterne
+ const st=gitter(16,8,(u,v)=>boot(mix(-4.6,-7.4,u),mix(-.35,.62,v),.02),M.st,G,{sh:0,uv:(u,v)=>[1-u,v]}),st2=gitter(16,8,(u,v)=>boot(mix(-4.6,-7.4,u),PI-mix(-.35,.62,v),.02),M.st,G,{sh:0});st.renderOrder=st2.renderOrder=1;gitter(20,8,(u,v)=>fl(mix(9.4,13.6,u),mix(.72,.14,v),1,-1,.02),M.st,G,{sh:0,uv:(u,v)=>[1-u,v]}).renderOrder=1;
+ // Radarhaube und Antenne
+ const rd=add(new T.Mesh(new T.CapsuleGeometry(.55,1.3,8,18),mat('#2c3a4c',.5,.1)),4.6,2.75,0,1,G);rd.rotation.z=PI/2;rd.scale.set(1.35,1,1);stab(G,V(1.2,2.2,0),V(1.0,4.2,0),.05,M.ra);stab(G,V(1.0,4.1,0),V(-10.8,3.3,0),.012,M.du,4);
+ const le=[['#ff2a1a',V(.6,4.08,-18.0)],['#25ff6a',V(.6,4.08,18.0)],['#fff1d0',V(-12.9,2.1,0)]].map(([c,p],i)=>{const b=add(new T.Mesh(new T.SphereGeometry(.09,10,8),glow(c,1)),p.x,p.y,p.z,0,G),s=schein(c,i===2?2.6:3.8);s.position.copy(p);G.add(s);return{b,s,c}});
+ const kab=[];for(const s of[-1,1]){const q=schein('#ffc070',1.6);q.position.set(7.4,2.5,s*1.1);G.add(q);kab.push(q)}
+ G.userData={props,le,an(t,{nacht=0,ph=0}={}){discs.forEach(d=>d.material=nacht?M.dn:M.di);props.forEach((p,i)=>p.rotation.x=t*9.7+i+ph);le.forEach(({b,s,c},i)=>{b.material.color.set(c).multiplyScalar(nacht?4:.8);s.visible=!!nacht;s.material.opacity=nacht*(.8+.1*Math.sin(t*1.3+i))});kab.forEach(q=>{q.visible=!!nacht;q.material.opacity=.35*nacht})}};
+ return G}
