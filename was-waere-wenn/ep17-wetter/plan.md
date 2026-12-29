@@ -17,7 +17,7 @@
 ## Wer weiß was
 | Wer | Was |
 |---|---|
-| DU | alles, seit der ersten Nacht (Fenster) |
+| DU | alles, seit der Nacht, bevor das Körbchen leer war (Fenster) |
 | Mama, Papa, Herr Wieland | haben Pommes nachts unter dem Apfelbaum begraben. Wieland findet das Schweigen falsch, überlässt es aber Mama |
 | Stadt | weiß, dass Pommes tot ist, und spielt mit. Keiner merkt, dass DU es weiß |
 | Zuschauer | glaubt bis 10, mehr zu wissen als DU |
