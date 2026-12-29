@@ -56,7 +56,7 @@
 [tense] Die Sonne sinkt, der Wind wird stärker. Die Gruppe fliegt nach Norden, nach Osten, nach Westen und dann wieder nach Osten.
 @3d {"f":"cockpit","m":"schueler","o":"nach dem Funkprotokoll nachgestellt","amb":"motor"}
 [frustrated] Einer der Männer ruft: „Verdammt, wenn wir einfach nach WESTEN fliegen würden, kämen wir nach Hause!“ [sad] Wer das war, wissen wir nicht.
-@karte {"k":"k_florida","von":[-79.6,27.1,1.0],"bis":[-79.5,27.35,1.0],"pk":[[-80.15,26.07,"Fort Lauderdale",0,1],[-79.0,29.25,"Peilung 17:50 Uhr",1,1]],"l":"FUNKPEILUNG, SEHR UNGENAU"}
+@karte {"k":"k_florida","von":[-79.6,27.1,1.0],"bis":[-79.5,27.5,1.0],"pk":[[-80.15,26.07,"Fort Lauderdale",0,1],[-79.0,29.25,"Peilung 17:50 Uhr",1,1]],"l":"FUNKPEILUNG, SEHR UNGENAU"}
 [urgent] Um kurz vor achtzehn Uhr können Funkstationen sie grob anpeilen. Weit weg von ^Fort Lauderdale. Und nicht im Süden, sondern im ^NORDEN, draußen über dem Atlantik.
 @3d {"f":"funk","m":"warten","o":"nachgestellt","amb":"raum","snd":[["tick",0.6,0.25],["tick",1.6,0.25],["tick",2.6,0.25]]}
 [frustrated] Nach allem, was wir wissen, hat diese Position die Männer NIE erreicht.
@@ -141,7 +141,7 @@
 ## fazit | Was bleibt | b
 @3d {"f":"luft","m":"fern","o":"nachgestellt","amb":"motor"}
 [calm] Am besten passt für mich die Verwechslung der Inseln. Kein Monster, kein Dreieck. [gently] Ein Mensch hat sich geirrt, und dann ging Stück für Stück alles schief. [firm] Das ist meine Einordnung, kein Beweis.
-@foto {"f":"fuenf","c":"Fünf Avenger in Formation","c2":"Symbolbild, Norfolk, September 1942 · Foto: Horace Bristol, U.S. Navy","zz":0.1,"amb":"wind"}
+@foto {"f":"fuenf","c":"Fünf Avenger in Formation","c2":"Symbolbild, 1940er-Jahre · Library of Congress","zz":0.1,"amb":"wind"}
 [sad, slower] Was bleibt, sind siebenundzwanzig Männer, die nach Hause wollten. In Fort Lauderdale erinnert man an sie, jedes Jahr am fünften Dezember.
 @frage {"t":"Warum fand man nie etwas?","u":"Schreib es in die Kommentare"}
 [warm] Was glaubst du: ^Warum hat man bis heute kein einziges Teil von ihnen gefunden? ^Schreib es mir in die Kommentare.
