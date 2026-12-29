@@ -34,6 +34,7 @@ if V in 'mdt':
     _F('gegennah', *zug((1.5, -7.9, 1.6), (1.0, -11, 1.72), (1.35, -8.5, 1.62), (1.0, -11, 1.72), 34, 2), puppen=_li, z=dict(fenster=0))
 if V == 'm':
     _F('gegenauf', *zug((1.5, -7.9, 1.6), (1.0, -11, 1.72), (1.35, -8.5, 1.62), (1.0, -11, 1.72), 34, 2), puppen=_li, z=dict(fenster=100))
+    _F('start', *zug((2.7, -3.1, .95), (.72, -.6, .82), (2.25, -2.6, .95), (.76, -.55, .84), 29, 2), puppen=_du)      # 01 Bild 1: Fuesse und Klingel zugleich
     _F('gegenoffen', *zug((2.3, -3.0, 1.6), (.2, -11, 1.75), (2.0, -3.9, 1.6), (.3, -11, 1.75), 32, 2), puppen=_li, z=dict(fenster=100))
     _F('lindnertuer', *zug((.9, -6.6, 1.5), (-1.3, -11, 1.15), (.5, -7.2, 1.45), (-1.3, -11, 1.15), 31, 2), puppen=[P((1.5, '#a884d0'), -1.6, -10.4)], z=dict(lindner=AUF))
     _F('ausfenster', *zug((1.35, -12.6, 1.6), (.7, 0, .9), (1.2, -12.2, 1.6), (.7, 0, .85), 30, 2), puppen=_du, z=dict(fenster=100))
@@ -51,5 +52,7 @@ if V == 't':
 if V == 'a':
     _F('alle', *zug((13.0, -5.5, 2.5), (-9, -5.4, 1.0), (10.0, -5.5, 2.1), (-9, -5.4, 1.05), 29, 3), puppen=[P(PAPA, x, .1) for x in (7, 0, -7, -14)] + [P(PAPA, x, -11.1) for x in (7, -1.6, -7, -14)])
     _F('gegen', *zug((3.6, -2.6, 1.7), (-.4, -11, 1.75), (2.4, -2.9, 1.65), (-.6, -11, 1.7), 27, 2), puppen=_li, z=dict(fenster=100))
+if V == 'd':
+    _F('papa', *zug((.95, -2.2, 1.5), (.05, -.1, 1.38), (.75, -1.85, 1.5), (.05, -.1, 1.4), 33, 2), puppen=[P(PAPA, .02, -.12)], z=dict(haupt=AUF))      # 09: Papa nah in der offenen Tuer
 if V == 'd':                                                                          # wie weit, von der anderen Seite: Mira vor DUs Tuer (08 Z13)
     _F('weits', *zug((-6.4, -9.2, 1.75), (.3, 0, 1.6), (-5.7, -8.3, 1.65), (.35, 0, 1.5), 31, 2), puppen=_du)

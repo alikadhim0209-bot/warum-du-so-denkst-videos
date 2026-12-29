@@ -28,7 +28,7 @@ module.exports = (S, T) => {
   S([12, 'dir'], B, f('du', { off: .4 }), k => { nacht(k, .2); k.weg([.5, 1, 'sanft']); H.vorTuer(k, 'du', { u: 0, blick: 196, emo: [[0, 'worried'], [.35, 'surprised']], look: [.2, 0], sp: { zahl: undefined, handschuhe: 0 } }); });
   // 13 gespiegelt: Mira vor DUs Tuer, mit Taschenlampe
   const D = 'e18_strasse_d', g = (n, o = {}) => ({ fahrt: D + '_' + n, ...o }), LA = { hold: { L: { p: 'taschenlampe18', an: 1 } }, arms: { L: [.2, .55, 'kraft', 0, 'front'], R: [.16, .92, 'relax', 0, 'front'] } }, MI = (k, o = {}) => H.vorTuer(k, 'mira', { ...o, sp: { backpack: '#5f7fc0', ...(o.sp || {}) } });
-  S(13, D, g('weits'), k => { nacht(k); k.weg([0, .7, 'sanft']); MI(k, { u: .9, sp: { zahlgross: 2 } }); });
+  S(13, D, g('weits', { off: .62 }), k => { nacht(k); k.weg([0, .7, 'sanft']); MI(k, { u: .9, sp: { zahlgross: 2 } }); });
   S([13, 'Vor'], D, g('tuer'), k => { nacht(k); k.weg([0, .5, 'sanft']); MI(k, { u: 0, ...LA, blick: 70, look: [0, -.4], sp: { zahlan: 'R' } }); });
   S([13, 'Auf'], D, g('tuer', { blur: 10 }), k => { nacht(k); k.weg([.5, .6, 'lin']); H.zaehler(k, 0, { haut: T.shade ? '#b97a50' : '#b97a50' }); });
   S([13, 'Die'], D, g('klingel'), k => { nacht(k, .3); k.weg([0, .5, 'sanft']); H.finger(k, mix(420, 815, rampe(k, 0, .7)), 560, { haut: '#b97a50' }); });
