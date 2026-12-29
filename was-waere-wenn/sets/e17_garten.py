@@ -314,7 +314,10 @@ if TROCKEN:                                                # trockenes Laub unte
     N.fertig()
 # Weisse Steine auf der Hausseite des Baums: ruhig, ohne Schrift
 if VIEW != 'n':
-    box(GRAB[0], GRAB[1], -.09, 1.0, .62, .12, mat('#8d6a42' if TROCKEN else '#6d4e34', .97, noise=.35, noise_scale=8, bump=.7), .05)
+    # flacher, bewachsener Huegel: nie dunkle Erde, sonst sieht es wie ein Loch aus
+    ball(GRAB[0], GRAB[1], -.02, .5, mat({'t': '#cfa85a', 'f': '#b99a58', 'b': '#c49a52', 'm': '#cfa85a', 'r': '#8fa050'}.get(VIEW, '#79b84a'), .95, noise=.25, noise_scale=5, bump=.6), (1.02, .64, .2), sub=4)
+    _hg = lambda x, y: -.02 + .1 * math.sqrt(max(0, 1 - ((x - GRAB[0]) / .51) ** 2 - ((y - GRAB[1]) / .32) ** 2))
+    rasen([(GRAB[0] - .46, GRAB[1] - .28, GRAB[0] + .46, GRAB[1] + .28, 190)], _hg, cols=HALM, h=.06, frei=lambda x, y: ((x - GRAB[0]) / .47) ** 2 + ((y - GRAB[1]) / .29) ** 2 > 1, seed=21)
     for i in range(15):
         a = i / 15 * 6.2832; ball(GRAB[0] + math.cos(a) * .55, GRAB[1] + math.sin(a) * .36, .035, R.uniform(.062, .085), mat(tint('#f6f2ea', R.uniform(.94, 1.03)), .35 if NASS else .75, noise=.06), (1.1, 1, .78), lumpy=.2, sub=3)
 if VIEW == 'e':                                            # Gaensebluemchen und ein Napf mit Wasser
