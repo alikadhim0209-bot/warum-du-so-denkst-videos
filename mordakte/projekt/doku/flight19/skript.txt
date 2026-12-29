@@ -34,7 +34,7 @@
 [curious] Mittwochmittag. Taylor kommt zu spät zur Besprechung. Und er bittet um einen Ersatzmann. [mysterious] Einen richtigen Grund nennt er nicht. [firm] Es ist keiner da.
 @foto {"f":"navikarte","c":"Die geplante Route","c2":"Echte Karte der U.S. Navy, 1945 · Nationalarchiv der USA","zz":0.1,"snd":[["papier",0.4,0.25]]}
 [calm] Das hier ist die echte Karte. Eine ganz normale Übung, mehr nicht.
-@karte {"k":"k_florida","von":[-79.2,26.4,1.5],"bis":[-79.0,26.6,1.7],"pk":[[-80.15,26.07,"Fort Lauderdale",0,1],[-79.11,26.05,"Bombenübung",1],[-78.45,26.65,"Grand Bahama",1,1]],"weg":[[[-80.15,26.07],[-79.11,26.05],[-77.87,26.03],[-78.2,27.21],[-80.15,26.24]]],"wz":[[1,11]],"l":"GEPLANT: ÜBER 500 KILOMETER"}
+@karte {"k":"k_florida","von":[-79.2,26.4,1.5],"bis":[-79.0,26.6,1.7],"pk":[[-80.15,26.07,"Fort Lauderdale",1,1],[-79.11,26.05,"Bombenübung",0],[-78.45,26.65,"Grand Bahama",1,1]],"weg":[[[-80.15,26.07],[-79.11,26.05],[-77.87,26.03],[-78.2,27.21],[-80.15,26.24]]],"wz":[[1,11]],"l":"GEPLANT: ÜBER 500 KILOMETER"}
 [calm] Von ^Fort Lauderdale nach Osten, unterwegs Bomben ^üben, dann über ^Grand Bahama und wieder heim. Gut zweieinhalb Stunden. Für Taylor ist diese Strecke neu.
 @3d {"f":"luft","m":"start","o":"nachgestellt","l":"14:10 UHR","amb":"motor"}
 [hopeful] Kurz nach vierzehn Uhr heben sie ab. Volle Tanks, gutes Flugwetter, nur die See ist etwas rau.
@@ -56,7 +56,7 @@
 [tense] Die Sonne sinkt, der Wind wird stärker. Die Gruppe fliegt nach Norden, nach Osten, nach Westen und dann wieder nach Osten.
 @3d {"f":"cockpit","m":"schueler","o":"nach dem Funkprotokoll nachgestellt","amb":"motor"}
 [frustrated] Einer der Männer ruft: „Verdammt, wenn wir einfach nach WESTEN fliegen würden, kämen wir nach Hause!“ [sad] Wer das war, wissen wir nicht.
-@karte {"k":"k_florida","von":[-79.6,27.4,1.0],"bis":[-79.3,28.3,1.3],"pk":[[-80.15,26.07,"Fort Lauderdale",0,1],[-79.0,29.25,"Peilung 17:50 Uhr",1,1]],"l":"FUNKPEILUNG, SEHR UNGENAU"}
+@karte {"k":"k_florida","von":[-79.6,27.1,1.0],"bis":[-79.5,27.35,1.0],"pk":[[-80.15,26.07,"Fort Lauderdale",0,1],[-79.0,29.25,"Peilung 17:50 Uhr",1,1]],"l":"FUNKPEILUNG, SEHR UNGENAU"}
 [urgent] Um kurz vor achtzehn Uhr können Funkstationen sie grob anpeilen. Weit weg von ^Fort Lauderdale. Und nicht im Süden, sondern im ^NORDEN, draußen über dem Atlantik.
 @3d {"f":"funk","m":"warten","o":"nachgestellt","amb":"raum","snd":[["tick",0.6,0.25],["tick",1.6,0.25],["tick",2.6,0.25]]}
 [frustrated] Nach allem, was wir wissen, hat diese Position die Männer NIE erreicht.
@@ -97,7 +97,7 @@
 [firm] Theorie eins: die falschen Inseln.
 @foto {"f":"abaco","c":"Die Abaco-Inseln, Bahamas","c2":"Satellitenbild, 2019 · Copernicus-Sentinel-Daten / Pierre Markuse, CC BY 2.0","zz":0.1,"amb":"wind"}
 [mysterious] Schau dir diese Inseln an. Sie sehen fast aus wie die Keys. [firm] Aber das sind die BAHAMAS.
-@karte {"k":"k_florida","von":[-79.4,26.0,1.1],"bis":[-79.2,26.5,1.2],"pk":[[-81.0,24.7,"Hier glaubte er zu sein",0,1],[-77.2,26.5,"Hier war er vermutlich",0,1]],"weg":[[[-77.4,26.9],[-77.7,28.0],[-78.4,29.0]]],"wz":[[2,8]],"l":"VERMUTLICHER WEG"}
+@karte {"k":"k_florida","von":[-79.4,26.0,1.1],"bis":[-79.3,25.95,1.1],"pk":[[-81.0,24.7,"Hier glaubte er zu sein",0,1],[-77.2,26.5,"Hier war er vermutlich",1,1]],"weg":[[[-77.4,26.9],[-77.7,28.0],[-78.4,29.0]]],"wz":[[2,8]],"l":"VERMUTLICHER WEG"}
 [tense] Taylor glaubte, er sei ^hier. Vermutlich war er aber ^dort, genau auf der richtigen Strecke! [shocked] Und wer von den Bahamas nach Norden und Osten fliegt, um Florida zu finden … der fliegt aufs offene MEER.
 @foto {"f":"notwasser","c":"Avenger nach einer Notwasserung","c2":"Pazifik, April 1944 · Diese Besatzung wurde gerettet · Foto: U.S. Navy","zz":0.1,"amb":"see"}
 [gently] So sieht ein Avenger nach einer Notwasserung aus. Diese Männer hier wurden gerettet. [sad] Flight Nineteen hatte hohe Wellen und Dunkelheit gegen sich.

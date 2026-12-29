@@ -9,3 +9,4 @@ export*from'./o_stube.js';
 export*from'./o_gast.js';
 export*from'./o_scheune.js';
 export*from'./o_keller.js';
+export*from'./o_amt.js';
