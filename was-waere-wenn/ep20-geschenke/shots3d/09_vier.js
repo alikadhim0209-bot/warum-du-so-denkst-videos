@@ -22,9 +22,9 @@ module.exports = (S, T) => {
   // SCHNITT auf dieselbe Stelle, sechs Jahre frueher. Weit · ganz langsam heran · Mama allein am Boden, Jacke an, Tasche neben sich, Knie angezogen · Haende auf den Knien · Augen nass, sieht ins Leere · eine Traene loest sich · nur Nacht
   S(3, N, { ...ff('k09_allein_n'), off: -.15 }, k => { k.weg([0, .9]); k.hand(1); nacht(k); k.sfx('atem', 1.6, .3); tasche(k);
     damals(k, { look: [-.2, .5], pitch: .25, traenen: [[0, .3], [1.5, .55]] }); H.staub(k, [-2, .2], [.4, 1.6], [.3, 1.9], 16, '190,206,255'); });
-  // Halb, an Mama vorbei zur Treppe · heran · DU, vier, barfuss im Schlafanzug, kommt zwei Stufen herunter, bleibt stehen · eine Hand am Gelaender · sieht Mama · sie wischt sich schnell ueber die Wange, sieht hoch · nackte Fuesse auf Holz
+  // Halb, an Mama vorbei zur Treppe · heran · DU, vier, barfuss im Schlafanzug, kommt zwei Stufen herunter, bleibt stehen · Haende haengen · sieht Mama · sie wischt sich schnell ueber die Wange, sieht hoch · nackte Fuesse auf Holz
   S([3, 'bist'], N, { ...ff('k09_kommt_n'), off: -.2 }, k => { k.weg([0, 1]); k.hand(1.2); nacht(k); k.sfx('schritte_barfuss', .1, .4); k.sfx('schritte_barfuss', .75, .35);
-    kind(k, [[0, 2.62, 1.64, 1.08], [.1, 2.62, 1.64, 1.08], [.45, 2.42, 1.64, .9], [.7, 2.42, 1.64, .9], [1.05, 2.19, 1.64, .72]], { blick: -158, legs: [[0, 'walk'], [1.05, 'crouch']], crouch: .34, arms: 'down', greif: { L: { welt: [2.09, 1.48, 1.12], k: [[1.0, 0], [1.4, 1]] } }, look: [-.4, .5], schatten: .4 });
+    kind(k, [[0, 2.62, 1.64, 1.08], [.1, 2.62, 1.64, 1.08], [.45, 2.42, 1.64, .9], [.7, 2.42, 1.64, .9], [1.05, 2.1, 1.64, .72]], { blick: -158, legs: [[0, 'walk'], [1.05, 'crouch']], crouch: .34, arms: 'down', look: [-.4, .5], schatten: .4 });
     damals(k, { blick: [[0, -104], [.9, -104], [1.5, -60]], look: k.t < .7 ? [-.2, .6] : [.7, -.4], traenen: .5, emo: [[0, 'traurig20'], [1.1, 'worried']] }); });
   // Nah, Zweier auf Augenhoehe: sie sitzt, das Kind steht · heran · keiner sagt etwas · Kind legt eine Hand auf ihr Knie · es sieht die Traene an, sie versucht zu laecheln und schafft es nicht · die Hand kommt nach 1 s · Stille
   S(4, N, ff('k09_zwei_n'), k => { k.weg([0, 1]); k.hand(1); nacht(k);

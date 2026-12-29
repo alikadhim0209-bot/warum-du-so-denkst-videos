@@ -24,7 +24,7 @@ R2 = random.Random(20)
 ZU = sys.argv[sys.argv.index('--view') + 1] if '--view' in sys.argv else 'l'
 assert ZU in 'bhlzfte'
 OFFEN = ZU in 'zte'
-ZEIT = {'b': (16, 5), 't': (17, 15), 'e': (17, 15)}.get(ZU, (16, 12))
+ZEIT = (10, 20) if any(q in ' '.join(sys.argv) for q in ('k02_', 'k03_', 'k04_')) else {'b': (16, 5), 't': (17, 15), 'e': (17, 15)}.get(ZU, (16, 12))
 ZX, ZY = .35, 11.2                               # hier liegt der Zettel, darueber war das Loch im Flur
 LOCH = Vector((ZX, ZY, -.12))
 
