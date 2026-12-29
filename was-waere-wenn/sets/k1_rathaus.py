@@ -142,8 +142,8 @@ def welt(v):
         for z in (.9, 2.33): box(x - .004, 2.2, z, .112, 1.57, .085, l, .01)
         box(x, 2.2, .92, .06, .05, 1.42, l, .01); box(x - .06, 2.2, .84, .26, 1.7, .05, l, .01)
         box(16, 5, -1.2, 26, 60, .3, mat('#7cc25a', .95, noise=.2, noise_scale=1), 0); a = set(bpy.data.objects); achterbahn(0, 0, 0, .34, .55)
-        for o in set(bpy.data.objects) - a: q = o.location.copy(); o.location = (13 - q.y, 13.5 + q.x, -.6 + q.z); o.rotation_euler.z += math.radians(90)
-        cyl(13, 15.2, -1, .11, 6.4, mat('#f2c53d', .5)); box(13, 13.6, 5.2, .2, 5.4, .22, mat('#f2c53d', .5), .02); tube([(13, 11.6, 5.2), (13, 11.6, 3.4)], .03, '#3b3f55'); box(13, 11.6, 3.1, .3, .9, .3, mat('#e2473a', .5), .02); box(48, 30, -10, .2, 120, 40, mat('#8ccdf4', 1, emit=.85), 0)
+        for o in set(bpy.data.objects) - a: q = o.location.copy(); o.location = (13 - q.y, 9.6 + q.x, -.6 + q.z); o.rotation_euler.z += math.radians(90)
+        cyl(13, 11.3, -1, .11, 6.4, mat('#f2c53d', .5)); box(13, 9.7, 5.2, .2, 5.4, .22, mat('#f2c53d', .5), .02); tube([(13, 7.7, 5.2), (13, 7.7, 3.4)], .03, '#3b3f55'); box(13, 7.7, 3.1, .3, .9, .3, mat('#e2473a', .5), .02); box(48, 30, -10, .2, 120, 40, mat('#8ccdf4', 1, emit=.85), 0)
         for i in range(9): ball(24 + (i % 3), -2 + i * 3, .6, 2.1, mat('#5aa845', .9, noise=.3), lumpy=.25, sub=3)
         o = box(1.95, 2.2, .95, .02, 1.4, 1.4, mat('#cfeaff', .1, alpha=.12), 0)
         for y, s, t in ((3.9, -1, 'AUSGANG >'), (3.9, 1, '< AUSGANG')):       # Schilder widersprechen sich
