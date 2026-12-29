@@ -46,15 +46,15 @@ module.exports = (S, T) => {
   // 7a dasselbe Gesicht: das Laecheln ist weg, Brauen tief, Haar hebt sich; das Licht kippt von warm zu kalt
   S(7, 'x', { ...G.fg('t_g_gesicht'), off: -.1 }, k => { k.mood('keine'); k.weg([.86, .94, 'lin']); const u = gl(k.t / (k.w('mehr') + .3)); k.hand(1 + 2 * u); nah(k, { emo: [[0, 'kalt07'], [k.w('nicht'), 'angry']], look: [0, .05], noblink: true, haarschwung: -14 * u }); k.draw(c => { c.globalCompositeOperation = 'multiply'; c.fillStyle = `rgba(120,142,196,${.72 * u})`; c.fillRect(-60, -60, 2040, 1200); }); });
   // 7b sehr nah: eine Hand. Erst locker, dann rollen sich die Finger ein, der Daumen legt sich darueber, sie zittert · tiefes Grollen, Stoff knarzt
-  S([7, 'mehr'], 'x', { ...G.fg('t_g_faust'), off: .2 }, k => { k.mood('keine'); k.weg([0, .85, 'sanft']); k.hand(1.5); k.sfx('donner', .15, .35, { dist: 9 }); k.sfx('stoff', .3, .6); karte(k, { weich: 6 }); const z = k.t > .5 ? .006 * Math.sin(k.t * 70) : 0;
+  S([7, 'mehr'], 'x', { ...G.fg('t_g_faust'), off: .12 }, k => { k.mood('keine'); k.weg([0, .85, 'sanft']); k.hand(1.5); k.sfx('donner', .15, .35, { dist: 9 }); k.sfx('stoff', .3, .6); karte(k, { weich: 6 }); const z = k.t > .5 ? .006 * Math.sin(k.t * 70) : 0;
     A(k, 'du', DU, { zu: [-13.2, -40], emo: 'angry', arms: [[0, { L: [.2, .9, 'relax'], R: [.2, .9, 'open'] }], [.12, { L: [.2, .9, 'relax'], R: [.2, .88, 'relax'] }], [.34, { L: [.2, .9, 'fist'], R: [.17 + z, .84, 'fist'] }]] }); kalt(k, .5); });
   // 8a weit: die Wolke waechst in einer Sekunde ueber den ganzen Himmel, die Sonnenschirme klappen einer nach dem anderen zu, alle Koepfe gehen hoch
   const SCH = [[-9.6, -59.5, '#e2563c'], [-7.6, -61, '#3f8fc0'], [-5.6, -59, '#ffbf3a'], [4.2, -61, '#5aa86a'], [6.4, -59.5, '#e2563c']], LINKS = G.block(-9, -39.5, -1, -34, 46, 3);
-  S([7, 'wütend'], 'x', { ...G.fg('t_g_schlag'), off: .02 }, k => { k.mood('keine'); k.weg([0, .8, 'sanft']); k.hand(1.5); const u = gl(k.t / .75); H.himmel(k, 'sturm', .8 * u); wolke(k, mix(26, 130, u)); G.menge(k, VOLK, { zu: HU, art: 'still' });
+  S([7, 'wütend'], 'x', { ...G.fg('t_g_schlag'), off: -.06 }, k => { k.mood('keine'); k.weg([0, .8, 'sanft']); k.hand(1.5); const u = gl(k.t / .75); H.himmel(k, 'sturm', .8 * u); wolke(k, mix(26, 130, u)); G.menge(k, VOLK, { zu: HU, art: 'still' });
     SCH.forEach(([x, y, f], i) => { const t0 = .06 + i * .13; k.sfx('schirm_zu', t0, .5); k.prop('sonnenschirm17', { welt: [x, y, 0], farbe: f, zu: [[t0, 0], [t0 + .16, 1, 'in']], schatten: .5 }); }); kalt(k, .5 * u); });
   // 8b tief am Boden, die Hundert ragt ueber uns auf · nichts bewegt sich, voellige Stille
   const gross = (k, o) => { H.himmel(k, 'sturm', .8); wolke(k, 130, { dunkel: 1 }); G.menge(k, LINKS, { zu: HU, art: 'still', ...o }); };
-  S(8, 'x', { ...G.fg('t_g_tief'), off: -.76 }, k => { k.mood('keine'); k.sfx('raum', 0, 0, { was: 'keine' }); k.weg([0, .06, 'lin']); k.hand(.6); gross(k); kalt(k, .5); });
+  S(8, 'x', { ...G.fg('t_g_tief'), off: -1.02 }, k => { k.mood('keine'); k.sfx('raum', 0, 0, { was: 'keine' }); k.weg([0, .06, 'lin']); k.hand(.6); gross(k); kalt(k, .5); });
   // 8c DER BLITZ, lautester Moment des Films: genau in die Hundert. Stroh fliegt uns entgegen, die Kamera wackelt und klingt aus. Aus der Hundert wird eine brennende Null. Nicht wegschneiden
   S([8, 'Der'], 'x', { ...G.fg('f_g_tief'), off: -.25 }, k => { k.mood('keine'); k.weg([.06, .85, 'sanft']); k.hand(1.2); const b = .02, u = k.t - b; gross(k, { emo: 'shocked' });
     G.rauch(k, [3.6, -47.6, 2.5], { r: 1.7, hoch: 13, n: 26, t0: b + .2, wind: [.3, .7] });
