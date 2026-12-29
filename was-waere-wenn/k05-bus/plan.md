@@ -29,7 +29,7 @@ Ahornstraße mit Almas Haus im Herbst, Almas Flur, Büro (**neu**, `k5_ahorn`). 
 | 14 | 24,6 | Zwei Minuten! Fürs Winken!; er reißt sich den Bart ab | klebeband 25,6 |
 | 15 | 27,0 | Am Montag fährt eine Neue: Blick stur geradeaus | – |
 | 16 | 28,7 | Linie sieben ist pünktlich: der Bus rauscht am Haus vorbei, der Vorhang wackelt | wusch 29,0, r_bus 28,7 |
-| 17 | 30,3 | Zum ersten Mal seit sechs Jahren: der Chef mit Feuerzeugkerze am Kuchen, leerer Schreibtisch | schirm_auf 30,8 |
+| 17 | 30,3 | Zum ersten Mal seit sechs Jahren: der Chef jubelt am leeren Schreibtisch, Kuchen mit einer Kerze | schirm_auf 30,8 |
 | 18 | 32,2 | Beschwerden: null | stift 32,7 |
 | 19 | 34,0 | Am Donnerstag kommt doch eine: ein einziger Brief segelt auf den leeren Tisch | briefschlitz 34,3, papier 35,3 |
 | 20 | 35,8 | Mit der Hand geschrieben, ganz krumm: der Brief bildfüllend | papier 35,8 |
@@ -50,6 +50,7 @@ Ahornstraße mit Almas Haus im Herbst, Almas Flur, Büro (**neu**, `k5_ahorn`). 
 | 35 | 66,0 | Kein Einstieg. Nur winken. | – |
 | 36 | 67,3 | Letztes Bild schließt an das erste an: Chef am Schreibtisch, davor ein neuer Berg, diesmal lacht er | papier 67,7 |
 
+**Fehlende Klänge:** keine. Schöner wäre `stoppuhr_tick` (trocken, Schleife) statt des Uhrentickens.
 **Wasserzeichen:** Beschwerdebrief (Bild 2), Fahrplan (33, 34).
 **Titel:** 214 Beschwerden über EINEN Bus
 **Erster Kommentar:** Wem winkst du heute? 👋
