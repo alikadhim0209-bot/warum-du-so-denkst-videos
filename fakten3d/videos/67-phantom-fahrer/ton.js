@@ -28,7 +28,7 @@ export default()=>[{ende:.015,ab:0},
   k('alltag-papier_leicht',23.90,.34),k('effekt-ding',24.40,.20,{dauer:.8,raus:.5}),k('effekt-plopp',25.02,.30),k('effekt-whoosh_sanft',25.92,.18),k('effekt-swish',27.36,.20),k('mensch-baby_kichert_1',27.95,.34),k('effekt-swish',28.08,.18),
   k('neu-seil_ziehen',30.05,.34,{von:.5,dauer:1.15,raus:.03}),k('effekt-aufladen',30.36,.14,{von:.9}),k('eigene-gummi-schlag',30.42,.42,{von:1.40}),k('mensch-erschrecken_mann',30.55,.32),k('neu-klettverschluss',30.45,.16,{tempo:1.3}),k('effekt-ding',31.70,.16,{dauer:.7,raus:.4}),...[31.78,31.99,32.20].map(T=>k('neu-klaps_stoff',T,.16,{tempo:1.25})),k('mensch-baby_lacht_kurz',32.05,.30),
   // Preis unter dem Tuch
-  ...[32.55,32.86,33.17,33.48].map((T,i)=>k(i%2?'horror-schritt_holz_3':'horror-schritt_holz_2',T,.18)),k('effekt-glitzer',33.95,.16),k('alltag-stoff_jacke',34.9,.22),k('effekt-tada',35.33,.14),k('alltag-stoff_jacke',36.08,.32),k('mensch-erschrecken_mann_2',36.55,.18),k('neu-klaps_stoff',36.97,.52),k('effekt-whoosh_sanft',37.20,.28),
+  ...[32.55,32.86,33.17,33.48].map((T,i)=>k(i%2?'horror-schritt_holz_3':'horror-schritt_holz_2',T,.18)),k('effekt-glitzer',33.95,.16),k('alltag-stoff_jacke',34.9,.22),k('effekt-tada',35.33,.14),k('alltag-stoff_jacke',36.08,.32),k('mensch-erschrecken_mann_2',36.55,.18),k('neu-klaps_stoff',36.97,.52),k('effekt-whoosh_sanft',37.36,.28),
   // Straßensperre
   k('neu-platte_schieben',38.05,.34,{tempo:1.4}),k('effekt-metal',38.24,.26),k('neu-schaf_bloekt',38.80,.30),k('effekt-skid',39.80,.20,{tempo:.85}),k('neu-autohupe_kurz',40.15,.32),k('effekt-luftbremse',42.20,.28),k('neu-autohupe_kurz',42.50,.26,{tempo:.72}),k('mensch-baby_kichert_1',42.95,.30),
   k('alltag-papier_leicht',43.45,.26),k('effekt-ding',44.72,.22,{dauer:.9,raus:.6}),k('neu-schieberegler',45.55,.30,{tempo:.5}),k('effekt-boing',46.02,.14,{tempo:.8}),k('neu-schaf_bloekt',46.25,.22),
@@ -43,7 +43,7 @@ export default()=>[{ende:.015,ab:0},
   // Scherzpreis
   k('neu-trommelwirbel_stopp',61.98,.24),k('alltag-stoff_jacke',62.10,.40),k('effekt-whoosh2',62.15,.22),k('effekt-tada',62.30,.24),k('effekt-boing',62.62,.16,{tempo:.75}),k('effekt-squeak',63.32,.24),k('mensch-lachen_leise_frau',63.85,.26),
   // Karten
-  ...[64.62,65.02,65.42].map(T=>k('neu-holz_klopf',T,.14)),k('alltag-papier_schieben',66.36,.42),k('effekt-glitzer',66.50,.20),...[68.36,68.58].map(T=>k('neu-holz_klopf',T,.26)),k('alltag-papier_leicht',69.02,.20),
+  ...[64.59,64.99].map(T=>k('neu-holz_klopf',T,.20)),k('alltag-papier_leicht',65.62,.24),k('alltag-papier_leicht',66.55,.20,{tempo:.9}),k('effekt-glitzer',66.50,.20),...[68.36,68.58].map(T=>k('neu-holz_klopf',T,.26)),k('alltag-papier_leicht',69.02,.20),
   k('effekt-aufladen',70.36,.22,{von:.95,raus:.04}),k('effekt-einschlag',70.43,.34,{raus:.4}),k('effekt-ding',70.43,.30,{dauer:1,raus:.7}),
   // Stirn, Funk, zurück in Bild 1
   k('neu-klaps_stoff',70.98,.50),k('horror-funk_1',71.52,.40),k('neu-melder_piep',71.78,.18),k('alltag-ablegen_weich',71.88,.22),k('horror-funk_3',72.35,.24),k('effekt-whoosh_sanft',72.55,.14)

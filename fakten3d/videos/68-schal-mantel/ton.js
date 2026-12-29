@@ -63,7 +63,7 @@ export default [{ende:.015,ab:0},
   // 24: Puppenstuben
   a(65.45,'effekt-whoosh_sanft',.18),a(66.05,'effekt-swish',.16),a(66.52,'effekt-plopp',.30,{tempo:.85}),a(67.15,'effekt-swish',.18),a(67.46,'effekt-ding',.17,{dauer:.8,raus:.5}),a(67.80,'mensch-lachen_leise_frau_2',.24),
   // 25: Krümel, Auflösung
-  a(68.55,'mensch-lachen_leise_mann_2',.24),a(69.76,'effekt-plopp_2',.24,{tempo:1.3}),a(70.85,'neu-platte_schieben',.55),a(71.64,'effekt-aufladen',.17),a(71.67,'alltag-treffer_tief',.60),a(71.69,'alltag-tasse_laut',.30),
+  a(68.55,'mensch-lachen_leise_mann_2',.24),a(69.76,'effekt-plopp_2',.24,{tempo:1.3}),a(70.85,'neu-platte_schieben',.55),a(71.47,'alltag-tasse_ab',.24,{tempo:1.3}),a(71.64,'effekt-aufladen',.17),a(71.67,'alltag-treffer_tief',.60),a(71.69,'alltag-tasse_laut',.30),
   // 26: Happs
   a(72.80,'effekt-plopp',.42,{tempo:.85}),a(72.98,'effekt-munch',.42,{dauer:.75,raus:.2}),a(74.45,'effekt-boing',.12,{tempo:.8,dauer:.4,raus:.05}),
 ].filter(q=>!q.klang||q.vol>.001);

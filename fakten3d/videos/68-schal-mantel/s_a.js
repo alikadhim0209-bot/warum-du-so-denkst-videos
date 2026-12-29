@@ -1,5 +1,5 @@
 // Szenen 0 bis 3: Mantel aus dem Paket, nimmt kein Ende, geizig, Schrank zu
-import {T,V,kf,lerp,clamp,zufall,umfass,flach,frei,kuppe,misch,armMisch,kamBahn,PI,sin,cos,abs,exp,kneif,s1,haut,mund,mix,strecken,hook,L,D,P,ST,M,mf,S,steh,haengt,mess,TH,PT,PR,PL,Y1,mantelGriff,zeigArm,huefte,buehne,auge} from './ort.js';
+import {T,V,kf,lerp,clamp,zufall,umfass,flach,frei,kuppe,misch,armMisch,kamBahn,PI,sin,cos,abs,exp,kneif,s1,haut,mund,mix,strecken,hook,L,D,P,ST,M,mf,S,steh,haengt,mess,TH,PT,PR,PL,Y1,mantelGriff,zeigArm,huefte,buehne,auge,br} from './ort.js';
 export const KA=[[0,1.55,1.42],[0,1.315,-.5],43];
 export const PK=[0,TH,-.12];
 export const empoert=[[0,'empoert',1.05]];
@@ -35,7 +35,7 @@ const max=Math.max;
 const geizig=S('2_geizig',2,b=>{const r=buehne(b),R=L.rosi(b),A=L.tim(b),W=b.worte(2).slice(0,3),TT=[b.zeit(2,'Bist')+.10,b.zeit(2,'geizig')+.02];D.gedeck(b,{});
   return t=>{r.tick(t);const ti=TT.reduce((a,x)=>a+exp(-Math.pow((t-x)/.055,2)),0);
     steh(A,[-.42,0,-.80],.50,t,{beugen:.02,neigen:.03*ti,kopf:[.20,0,-.10]});haengt(A,'r');haengt(A,'l');A.updateMatrixWorld(true);
-    steh(R,[.10,0,-.66],-1.05,t,{beugen:.02,tief:-.015,kopf:[-.16,0,.06*sin(t*6)]});haengt(R,'l');L.schaukel(R,t,.3);const Z=A.k.oa_l.getWorldPosition(V()).lerp(A.k.ua_l.getWorldPosition(V()),.42).add(V(.052,.01,.030));kuppe(R,'r',Z.add(V(.075*(1-ti*.96),.012*(1-ti),.03*(1-ti))),{finger:V(-.93,.12,-.22).normalize(),flaeche:V(-.1,-.95,.2),ellbogen:V(.5,-.9,.3)});
+    steh(R,[.18,0,-.80],-1.32,t,{beugen:.02,tief:-.015,kopf:[-.16,0,.06*sin(t*6)]});haengt(R,'r');L.schaukel(R,t,.3);const Z=br(A,.150,1.085,.125).add(V(.012,0,.010));kuppe(R,'l',Z.add(V(.075*(1-ti*.96),.012*(1-ti),.03*(1-ti))),{finger:V(-.95,-.02,-.16).normalize(),flaeche:V(-.1,-.95,.2),ellbogen:V(.35,-.95,.30)});
     R.schau(auge(A),.9);mf(R,t,[[0,'meckert',1.1]]);R.reden(t,{worte:W});A.schauFolge(t,[[0,V(.05,1.45,-.6),.7],[.12,Z,.75,.14]]);mf(A,t,[[0,'fleht',.8],[.2,'gekraenkt',1.15,.2]]);
     b.kamera([.02-.05*t,1.62,.95],[-.13,1.54,-.76],40,{t,wackeln:.003});b.fokus(A,{blende:.004})}});
 // Schranktür mit der Hüfte zu
