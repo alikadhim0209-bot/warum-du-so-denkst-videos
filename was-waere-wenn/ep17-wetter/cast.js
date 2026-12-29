@@ -87,7 +87,9 @@ for (let i = 1; i <= 8; i++) { const g = E14['k' + (i + 12)], f = BADE[(i * 3) %
 C.badkind = { ...C.m5, ...OHNE, build: 'kid', h: 1.2, short: 1, sleeve: '#eab892', skin: '#eab892', top: '#eab892', outfit: 'tshirt', shorts: '#3f8fc4', pants: '#3f8fc4', shoes: '#eab892', schuh: NACKT, hair: 'messy', hairC: '#c98a3f', hat: undefined, lash: undefined, seed: 1750 };
 
 // ---------- DUs Zustaende: Socken, Schuhe ---------- (laeuft vor jedem Zeichnen)
-const zeichne = R.drawChar; if (!zeichne._17) { const neu = (c, sp, st, t) => { if (sp._du && sp.socken !== undefined && sp.socken < 2) { const n = sp.socken; sp = T16.kleiden({ ...sp, schuhe: 0 }); sp._du = 0; sp.schuh = (c2, i) => (n && i.d > 0 ? strumpf : NACKT)(c2, i); } return zeichne(c, sp, st, t); }; neu._17 = 1; R.drawChar = neu; }
+const zeichne = R.drawChar; if (!zeichne._17) { const neu = (c, sp, st, t) => { if (!schmal && sp._du) druckSchmal(); if (sp._du && sp.socken !== undefined && sp.socken < 2) { const n = sp.socken; sp = T16.kleiden({ ...sp, schuhe: 0 }); sp._du = 0; sp.schuh = (c2, i) => (n && i.d > 0 ? strumpf : NACKT)(c2, i); } return zeichne(c, sp, st, t); }; neu._17 = 1; R.drawChar = neu; }
 
+// Aufdruck: Schriftzug schmaler (die Aermel verdeckten die letzte 2), die 22 bleibt
+let schmal = 0; const druckSchmal = () => { const zi = C.TEILE.zeichen; if (schmal || !zi || !zi.width) return; schmal = 1; const B = T16.druck(), z = createCanvas(900, 140); z.getContext('2d').drawImage(B, 0, 0, 900, 140, 0, 0, 900, 140); const c = B.getContext('2d'); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, 900, 142); c.imageSmoothingQuality = 'high'; c.drawImage(z, 0, 0, 900, 140, 104, 24, 650, 106); };
 module.exports = C; Object.defineProperty(C, 'TEILE', { enumerable: false, value: { ...T16, STIEFEL, SOCKE, INK, rnd, mix, cl, norm, D, GELBM } });
 require('./pommes.js')(C); require('./requisiten.js')(C);
