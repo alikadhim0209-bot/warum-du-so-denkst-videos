@@ -318,6 +318,22 @@ Aus der Prüfung von Film 61 bis 64:
 - Aussteigen, Hinsetzen und Ähnliches in einer Einstellung zeigen, die Figur bleibt immer im Bild.
 - Keine helle Strähne im dunklen Haar, keine langen Striche als Wasserspritzer: Beides wirkt wie ein Fehler.
 
+**Aus den Filmen 65 bis 68 (29.12.):**
+- Tritt zur Kamera hin wirkt wie Marschieren -> quer zum Bild treten, Figur eine Beinlänge neben das Ziel stellen, das Ziel kippt sichtbar.
+- Fallendes Laub zieht vor Gesichter -> Blätter von Anfang an um die Linie Kamera–Kopf herumleiten.
+- Haken-Text verdeckt das Ortsschild -> vor dem Bau eine freie Ecke für den Text und eine für das Schild festlegen.
+- Gegenstand fällt außerhalb des Bildes oder verschwindet -> Loslasspunkt, Landeplatz und Kamera vorher festlegen; Fall, Aufschlag und Liegenbleiben bleiben im Bild.
+- Zettel zeigt die leere Rückseite -> hintere Kante hoch, Hand nur am oberen Rand, Schrift ab dem ersten Bild zur Kamera. Eine genannte Sache ab dem ersten Wort groß zeigen, nie ein leeres Blatt davor.
+- Zwei Figuren beugen sich über dieselbe Stelle -> die erste tritt sichtbar zur Seite, bevor die zweite kommt.
+- Zeigearm verschwindet hinter Körper oder Kopf -> immer mit dem kameranahen Arm zeigen, Hand unter der Untertitelzeile.
+- Hand verschwindet im Pullover -> Griffpunkt eine Handbreit vor den Körper legen.
+- Größenvergleich nicht lesbar -> beide Dinge gleich ausgerichtet auf dieselbe Fläche, Unterschied mindestens 1,7-fach, Größe an **einer** Stelle festlegen und in jeder Szene gleich halten.
+- Weißes Geschirr auf Weiß wirkt wie ein Klotz -> breiter farbiger Rand.
+- Licht, Sichtbarkeit und Startlage in **jedem** Bild aus `t` setzen, nicht nur beim Übergang, sonst hängt das Bild von der Rechenreihenfolge ab.
+- Gekürzte Hose zeigt ein Loch am Knöchel -> eigenen Strumpfschaft aus der Körperfläche bauen.
+- Wasserzeichen auch in den letzten 10 Sekunden groß genug (260 Pixel) einplanen, nicht nur am Anfang.
+- Untertitel samt Rand höchstens 90 % der Breite (macht `film.html` selbst, am fertigen Film trotzdem messen).
+
 ## Schnitt, Spannung, Titel (Regel 23 vom 29.12., gilt ab dem nächsten Film)
 - Aufbau: Haken, neue Frage, zweiter Haken in der Mitte, noch eine Frage, Antwort ganz am Ende, dann sofort Schluss. Der letzte Satz ist ganz zu hören und führt möglichst zum ersten zurück.
 - Erster Satz ganz genau: Zahl, Ort oder Uhrzeit statt „irgendwann“. Nur, was stimmt oder klar erfunden ist.
