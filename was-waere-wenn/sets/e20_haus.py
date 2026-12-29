@@ -86,56 +86,13 @@ for i in range(4):                               # ein Stueck Flurdiele liegt no
 
 
 # ---------- Zettel und Seil ----------
-def knaeuel(x, y, z, r, seed=4, m=None):
-    """Zerknuelltes Papier: harte Falten, keine Kugel."""
-    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=5, radius=1)
-    R = random.Random(seed); E = []
-    for _ in range(30):
-        n = Vector((R.gauss(0, 1), R.gauss(0, 1), R.gauss(0, 1))).normalized(); E.append((n, R.uniform(.70, .98)))
-    for v in bm.verts:
-        n = v.co.normalized(); d = min([k / max(.05, n.dot(e)) for e, k in E if n.dot(e) > .05] + [1.12])       # Vieleck aus zufaelligen Ebenen
-        d += .15 * abs(mn.noise(n * 1.9 + Vector((seed, 1, 2)))) - .13 * max(0, .12 - abs(mn.noise(n * 2.6 + Vector((3, seed, 2))))) / .12
-        v.co = n * d * r; v.co.z *= .86
-    me = bpy.data.meshes.new('knaeuel'); bm.to_mesh(me); bm.free()
-    o = bpy.data.objects.new('knaeuel', me); o.location = (x, y, z); return bl._link(o, m or mat('#fbf7ea', .85))
-
-
-def seil(a, b, r=.02, windung=.3, m=None):
-    """Straffes Seil aus drei gedrehten Straengen."""
-    a, b = Vector(a), Vector(b); d = b - a; L = d.length; d.normalize(); u = d.orthogonal().normalized(); w = d.cross(u); n = int(L / windung * 10)
-    for s in range(3):
-        P = [a + d * (L * i / n) + (u * math.cos(i / 10 * 6.283 + s * 2.094) + w * math.sin(i / 10 * 6.283 + s * 2.094)) * r for i in range(n + 1)]
-        tube([tuple(p) for p in P], r * 1.12, m or mat(('#d9b071', '#cfa361', '#e0bb80')[s], .95, noise=.25, noise_scale=30, bump=.6))
-
-
+from e20_zettel import papier, knaeuel, blatt, seil
 ZR = .115
-
-
-def blatt(x, y, z, b, h, rot):
-    """Aufgezogenes Blatt: Knicke als Flaechen zwischen zufaelligen Punkten, oben (v 1) vom Seil zusammengerafft."""
-    import numpy as np
-    from scipy.interpolate import LinearNDInterpolator
-    q = np.random.RandomState(6); P = q.rand(150, 2) * 1.2 - .1; f = LinearNDInterpolator(P, q.rand(150) * .021); P2 = q.rand(520, 2) * 1.2 - .1; f2 = LinearNDInterpolator(P2, q.rand(520) * .0055)
-    n, m = 260, 220; u, v = np.meshgrid(np.linspace(0, 1, n + 1), np.linspace(0, 1, m + 1)); Z = np.nan_to_num(f(u, v)) + np.nan_to_num(f2(u, v))
-    k = np.clip((v - .84) / .16, 0, 1); k = k * k * (3 - 2 * k); rand_ = np.minimum(np.minimum(u, 1 - u), v)
-    X = (u - .5) * b * (1 - .86 * k); Y = (v - .5) * h * (1 - .0 * k) - .02 * k
-    Z = Z * (1 - .4 * k) + .02 * np.exp(-rand_ / .05) + k ** 2 * .085 + k * .02 * np.sin(u * 46)
-    me = bpy.data.meshes.new('blatt'); V = np.stack([X, Y, Z], -1).reshape(-1, 3)
-    me.from_pydata(V.tolist(), [], [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(m) for i in range(n)])
-    uv = me.uv_layers.new(); lu = np.zeros(len(me.loops), int); me.loops.foreach_get('vertex_index', lu); W_ = np.stack([u, v], -1).reshape(-1, 2)[lu]; uv.data.foreach_set('uv', W_.ravel())
-    if not os.path.exists(os.path.join(ROOT, 'ep20-geschenke', 'zettel.png')):                              # liegt nicht im Repository, entsteht aus zettel.js
-        import subprocess; subprocess.run(['node', os.path.join(ROOT, 'ep20-geschenke', 'zettel.js')], check=True)
-    g = bpy.data.materials.new('schrift'); g.use_nodes = True; nt = g.node_tree; p = nt.nodes['Principled BSDF']; p.inputs['Roughness'].default_value = .9; b_ = nt.nodes.new('ShaderNodeTexImage'); b_.image = bpy.data.images.load(os.path.join(ROOT, 'ep20-geschenke', 'zettel.png')); nt.links.new(b_.outputs['Color'], p.inputs['Base Color'])
-    o = bpy.data.objects.new('blatt', me); o.location = (x, y, z); o.rotation_euler = (0, 0, math.radians(rot)); bl._link(o, g); return o
-
-
 if OFFEN:
     blatt(ZX, ZY + .187, .082, .42, .457, 180 + 5); ZH = (ZX + .014, ZY - .025, .175)
 else:
-    knaeuel(ZX, ZY, .075 + ZR * .8, ZR, m=mat('#fffdf4', .85, emit=.06))
-    for a, l, h_, w in ((.6, .1, .05, .5), (2.7, .085, .1, -.4), (4.4, .09, .02, .2)):                     # Ecken stehen heraus
-        c_, s_ = math.cos(a), math.sin(a); p = lambda r, q, z: (ZX + c_ * r - s_ * q, ZY + s_ * r + c_ * q, .15 + z)
-        mesh([p(.07, -.045, h_ - .05), p(.07, .045, h_ - .02), p(.075 + l * .6, .03, h_ + .012), p(.075 + l, w * .03, h_ + .03), p(.075 + l * .55, -.035, h_ - .008)], [(0, 1, 2), (0, 2, 4), (2, 3, 4)], mat('#fffdf4', .85, emit=.06), 'ecke')
+    knaeuel(ZX, ZY, .075 + ZR * .84, ZR)
+    area(ZX + .7, ZY + 1.5, .75, .5, 5, '#fff6e2', rot=(66, 0, 155))                      # Aufheller: der Zettel ist das Wichtigste im Bild
 SM = mat('#d9b071', .95, noise=.25, noise_scale=30, bump=.6)
 if OFFEN:
     for q in range(3): tube([(ZH[0] + math.cos(a / 20 * 6.283) * .036, ZH[1] + math.sin(a / 20 * 6.283) * .03, ZH[2] - .012 + q * .013 + .004 * math.sin(a + q)) for a in range(20)], .008, SM, True)

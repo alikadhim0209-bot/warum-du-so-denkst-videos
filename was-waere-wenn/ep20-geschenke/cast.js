@@ -18,4 +18,6 @@ function SOCKE(c, i) {
   const o = k => { const a = P(h - 8, B + 8), b = P(h + 9, B + 8), d = P(h + 9, -B - 8), e = P(h - 8, -B - 8); k.moveTo(...a); k.lineTo(...b); k.lineTo(...d); k.lineTo(...e); k.closePath(); }; shape(c, o, CREME, { lw: 8, shW: 8 }); for (let q = -B; q <= B; q += 12) line(c, [P(h - 5, q), P(h + 6, q)], 2.4, '#dcc297');
 }
 const zeichne = R.drawChar; if (!zeichne._20) { const neu = (c, sp, st, t) => { if (sp._du && sp.socken) { sp = kleiden({ ...sp }); sp._du = 0; sp.schuh = SOCKE; } return zeichne(c, sp, st, t); }; neu._20 = 1; neu._16 = 1; R.drawChar = neu; }
+// Mienen mit offenen Augen: wach20 trocken, aber hellwach (statt deadpan) | gefasst20 haelt sich zusammen | traurig20 innere Brauen hoch, Augen offen
+Object.assign(R.EMO, { wach20: { eyes: 'open', brow: [6, 14], mouth: 'flat' }, traurig20: { eyes: 'open', brow: [14, 29], mouth: 'frown' }, gefasst20: { eyes: 'open', brow: [10, 20], mouth: 'flat' } });
 module.exports = C16;
