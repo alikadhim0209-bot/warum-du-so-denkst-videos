@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#000}</style><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+// Pruefseite fuer das Fundbuero: zelle({ort:'sr'|'lg', cam:[pos,ziel,fov], w, h, weg:[Wandnamen], proben-Felder siehe web/proben-fundbuero.js})
+import * as M from '/maschine.js'; const { THREE } = M; const c = document.getElementById('c'), ma = new M.Maschine(c, { w: 540, h: 960, erhalten: true }), kam = new THREE.PerspectiveCamera(36, .5625, .02, 70);
+let P = null; try { P = await import('/regie-fundbuero.js'); } catch (e) { console.log('ohne Regie: ' + e.message); } const O = P?.O || await import('/orte-fundbuero.js'); const ORT = P?.ORT || {}; const LOOK = { hell: 1.08, vig: .5, korn: .02, linie: 2.4 };
+let W = 0, H = 0; window.zelle = async (o) => { const T = ORT[o.ort || 'sr'] ||= (o.ort === 'lg' ? O.lager() : O.schalter()), ow = o.w || 540, oh = o.h || 960; if (ow !== W || oh !== H) { ma.groesse(W = ow, H = oh); kam.aspect = W / H; } ma.look({ ...LOOK, ...(o.look || {}) });
+  if (o.probe) { P.probe(o.probe, o.t || 0, kam, T); } else if (o.cam) { const [p, z, f] = o.cam; kam.position.set(...p); kam.lookAt(...z); kam.fov = f; }
+  for (const k in T.waende) T.waende[k].visible = !(o.weg || (o.probe ? P.wegVon(kam, o.ort || 'sr') : [])).includes(k); if (o.licht !== undefined) T.licht(o.licht);
+  kam.updateProjectionMatrix(); P?.hauptlicht ? P.hauptlicht(T, kam, o) : (T.w.key.position.copy(kam.position).add(new THREE.Vector3(.8, 1.0, .3)), T.w.key.target.position.set(...(o.cam?.[1] || [0, 1, 0])), T.w.key.intensity = 5); T.w.zeit(o.t || 0); ma.zeichne(T.w.s, kam, o.t || 0); return c.toDataURL('image/jpeg', .93).slice(23); };
+window.bereit = true;
+</script>
