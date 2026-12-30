@@ -6,6 +6,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from e9_g1hilfe import *
 import bl
+from mathutils import Matrix
 VIEW = sys.argv[sys.argv.index('--view') + 1] if '--view' in sys.argv else 'n'
 NACHT = VIEW in 'nm'
 bl.reset(18)
@@ -116,8 +117,38 @@ def weide(x, y):
         me = bpy.data.meshes.new('l'); me.from_pydata(V, [], F); lk(bpy.data.objects.new('laub', me), mat(c, .8))
 
 
+def muehle(x, y, gier=14, gr=.8):
+    """Windmuehle am linken Ufer (nur Ansicht m): verputzter Turm, Holzkappe, vier Gitterfluegel zur Kamera, warme Fenster"""
+    alt = set(bpy.data.objects)
+    pu, so, ho, da, tu = mat('#efe0c4', .9, noise=.2, noise_scale=3, bump=.35), mat('#8b8690', .9, noise=.3, noise_scale=5, bump=.6), mat('#6d4a33', .85), mat('#b0523a', .8, noise=.2), mat('#dcd2bd', .9)
+    li, ra = mat('#ffd27a', emit=2.6), mat('#ffffff', .7); z0 = H(x, y) - .15
+    cyl(x, y, z0, 1.62, .9, so, r2=1.5, bevel=.03); cyl(x, y, z0 + .85, 1.45, 3.9, pu, r2=1.02, bevel=.02)
+    cyl(x, y, z0 + 4.7, 1.2, .16, ho, bevel=.03); ball(x, y, z0 + 4.8, 1.12, da, (1, 1, .95), sub=4)
+    a = math.radians(gier); vx, vy = math.sin(a), -math.cos(a); qx, qy = math.cos(a), math.sin(a)      # v = nach vorn (zur Kamera), q = quer
+    def pt(q, v, z): return (x + vx * v + qx * q, y + vy * v + qy * q, z0 + z)
+    tube([pt(0, .6, 5.0), pt(0, 1.75, 5.0)], .13, ho); ball(*pt(0, 1.75, 5.0), .22, ho, sub=3)
+    for i in range(4):
+        w = math.radians(28 + 90 * i); c_, s_ = math.cos(w), math.sin(w)
+        def fl(r, t): return pt(c_ * r - s_ * t, 1.68, 5.0 + s_ * r + c_ * t)
+        tube([fl(.1, 0), fl(3.05, 0)], .055, ho)
+        for t in (.3, .6): tube([fl(.75, t), fl(3.0, t)], .024, ho)
+        for k in range(8): r = .75 + k * .32; tube([fl(r, 0), fl(r, .6)], .024, ho)
+        P_ = [fl(.8, .04), fl(2.96, .04), fl(2.96, .56), fl(.8, .56)]; me = bpy.data.meshes.new('tuch'); me.from_pydata(P_, [], [(0, 1, 2, 3)]); lk(bpy.data.objects.new('tuch', me), tu)
+    def platte(q, z, b, h, v, m, d=.08): X_, Y_, Z_ = pt(q, v, z - h / 2); box(X_, Y_, Z_, b, d, h, m, bevel=.015, rot=gier)
+    platte(0, 1.0, .98, 1.72, 1.46, ra); platte(0, .97, .8, 1.6, 1.51, ho)
+    for z, v in ((2.75, 1.24), (3.85, 1.13)):
+        platte(0, z, .74, .84, v, ra); platte(0, z, .58, .68, v + .05, li if NACHT else mat('#bfe6ff', .2)); platte(0, z, .05, .68, v + .09, ra); platte(0, z, .58, .05, v + .09, ra)
+    if NACHT:
+        point(*pt(0, 2.4, 2.4), 25, '#ffce86', .2)
+    bpy.context.view_layer.update(); O_ = Vector((x, y, z0)); G = Matrix.Translation(O_) @ Matrix.Scale(gr, 4) @ Matrix.Translation(-O_)
+    for o in set(bpy.data.objects) - alt:
+        o.matrix_world = G @ o.matrix_world
+
+
 if VIEW != 'm':
     weide(-3.3, 3.2)
+else:
+    muehle(-3.0, 18.5, gr=.92)
 LB = ('#4f9e35', '#458f33', '#5aa83c')
 for x, y, h, s in ((-10, 15, 5.5, 1.5), (11.5, 14, 5.8, 1.6), (17, 20, 6.2, 1.7), (-16, 20, 6.4, 1.7), (3, 34, 6.5, 1.8), (-4, 36, 6.5, 1.8), (24, 12, 6, 1.6), (-24, 12, 6, 1.6)):
     tree(x, y, h, R.choice(LB), s=s)
@@ -126,6 +157,8 @@ for x, y, r in ((-6.2, 4.6, .5), (5.6, 5.4, .55), (6.6, 4.9, .4), (-7.6, 1.8, .4
 random.seed(4)
 WA, DA = ('#f6dfb2', '#e8b9a0', '#cfe0d8', '#f2e6c8', '#d8c8e4', '#f0c98a'), ('#c65a3a', '#7a4a3a', '#5f6f9a')
 for i, (x, y, rot) in enumerate(((-19, 9, 40), (-14.5, 16.5, 24), (-7.8, 20.5, 10), (-1.2, 24, 2), (7.2, 26, -8), (13.8, 21.5, -18), (19.5, 14, -36), (-22, 1, 62), (22.5, 5, -60), (-26, 24, 20), (27, 25, -20))):
+    if VIEW == 'm' and i == 3:
+        continue                                             # hinter der Muehle bleibt der Himmel frei
     haus(x, y, rot, 5.6, 5, 4.6, WA[i % 6], DA[i % 3], H(x, y) - .1, lit=.62 if NACHT else 0, shutters=(None, '#4a78b8', '#3f7f6a')[i % 3])
 for x, y in ((-2.35, 1.75), (3.0, 1.9), (-9.5, 1.4), (10.5, 1.6)):
     lamp_post(x, y, 3.0, on=NACHT)
