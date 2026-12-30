@@ -13,7 +13,7 @@ const s6=b=>{const r=studio(b,true),bl=D.blase(b),{f}=r,TA=b.zeit(7),TJ=b.zeit(7
   const re=t<TA+.2?V(-FX,1.0,.72):t<TJ-.1?V(.1,1.2,.8):V(FX,1.0,.72);f.schau(t>TJ+.25?b.cam.position:re,.5);mf(f,t,[[0,'geniesst',1.4],[.55,'froh',1.6,.2],[TA+.1,'horcht',1.5,.2],[TJ+.06,'jubel',1.4,.14]]);
   // linke Figur fragt, Blase fliegt hinüber
   const mu=x=>Math.max(0,sin(x*17))*.8;const fr=kfade(t,TA-.05,TA+.05,TA+.75,TA+.85);r.a.mund(fr*mu(t));r.a.kopf.rotation.set(.08*sin(t*17)*fr,0,.05*sin(t*6));r.a.position.y=TY+.012*abs(sin(t*8.5))*w*(1-fr);
-  const p=s1(t,TA-.02,TA+.28),q=s1(t,TA+.45,TA+1.0),weg=s1(t,TJ-.22,TJ-.06);bl.visible=p>.01&&weg<1;bl.scale.setScalar(Math.max(.01,(p+.12*sin(PI*p))*(1-weg)*.92));bl.position.set(lerp(-.13,.10,q),TY+.345+.02*sin(q*PI)-.06*weg,FZ+.02);bl.rotation.set(0,lerp(.10,-.10,q),lerp(.03,-.03,q)+.02*sin(t*5));
+  const p=s1(t,TA-.02,TA+.28),q=s1(t,TA+.45,TA+1.0),weg=s1(t,TJ-.22,TJ-.06);bl.visible=p>.01&&weg<1;bl.scale.setScalar(Math.max(.01,(p+.12*sin(PI*p))*(1-weg)*.60));bl.position.set(lerp(-.045,.035,q),TY+.245+.02*sin(q*PI)-.06*weg,FZ+.13);bl.rotation.set(0,lerp(.10,-.10,q),lerp(.03,-.03,q)+.02*sin(t*5));
   const ja=s1(t,TJ-.03,TJ+.05);const zu=s1(t,TJ+.34,TJ+.46);r.c.mund(ja*(1-zu*.55)*1.05);r.c.kopf.rotation.set(nick(t,TJ+.05,3,.26,.42)-.10*ja,0,0);r.c.position.y=TY+Math.max(0,.055*sin(PI*clamp((t-TJ+.02)/.24)))+.012*abs(sin(t*8.5))*w*(1-ja);
   mess(b,r.zeichen,t,'tisch')}};
 // 7: die Figur schweigt, Uhr läuft in den roten Bereich
@@ -32,11 +32,11 @@ const s8=b=>{const r=studio(b,false),{f}=r,u=D.taschenuhr(b,{r:.082,kette:false}
   sitz(f,0,.02,0,t,{beugen:.34-.36*ek,drehen:.10*(1-ek),neigen:-.03*ek,kopf:[-.10-.02*ek,.10-.34*ek*(1-s1(t,T9-.1,T9+.25))+.20*sin((t-T9)*7.5)*s1(t,T9+.75,T9+1.0),-.14*(1-zu)+.10*feder(t,sn,1,26,8)]});f.hoerer(Math.max(0,.085*(1-zu)+wz),0);
   const dn=lerp(.95,.95,1),dr=s1(t,T9+.02,T9+.62);const Tr=()=>flach(f,'r',V(-.19,TY+.004,TZ-.16),{finger:V(.35,-.05,1),flaeche:V(0,-1,0),ellbogen:V(-.9,-.3,-.4)},.35,{spreiz:.2});
   // Daumen: erst waagerecht, dann kippt er langsam nach unten
-  armMisch(f,'r',Tr,()=>{const a=lerp(.42,1,dr)*PI;frei(f,'r',[.25,1.16-.02*dr,.32],[-.80,-.52*dr,.10],[0,-sin(a),-cos(a)],[.9,-.5+.9*dr,0],.95,{dau:0})},s1(t,T9-.34,T9-.02));
+  armMisch(f,'r',Tr,()=>{const a=lerp(.42,1,dr)*PI;frei(f,'r',[.215,1.17-.015*dr+.012*sin(t*7)*dr,.34],[-1,.10*dr,.12],[0,-sin(a),-cos(a)],[1,-.4+.9*dr,-.1],1,{dau:-.15})},s1(t,T9-.34,T9-.02));
   const Tl=()=>flach(f,'l',V(.20,TY+.004,TZ-.16),{finger:V(-.35,-.05,1),flaeche:V(0,-1,0),ellbogen:V(.9,-.3,-.4)},.25,{spreiz:.2});const los=s1(t,sn-.02,sn+.35);if(los<1){Tl();const mz=f.muschel[0].getWorldPosition(V());armMisch(f,'l',()=>{const X=f._r_(1,0,0);umfass(f,'l',mz.clone().addScaledVector(X,.026),{achse:f._r_(0,.95,-.3),flaeche:X.clone().negate(),ellbogen:f._r_(1,-.8,.3)},{r:.040,f:lerp(.45,.1,zu),dau:.4})},Tl,los)}else Tl();
   f.schau(t<T9?V(.38,1.0,.72):b.cam.position,.5);mf(f,t,[[0,'angewidert',1.1],[J+.1,'staunt',1.2,.12],[J+.42,'angewidert',1.7,.2]]);
   const m=s1(t,J,J+.45);r.c.mund(m*.75*(1-.7*s1(t,J+.75,J+.95)));r.c.kopf.rotation.set(nick(t,J+.40,2,.52,.34)+.30*s1(t,T9+.9,T9+1.2),-.25*s1(t,T9+.9,T9+1.2),.04*sin(t*2));
   // die fragende Figur kippt um
-  const x=t-(T9+.18),fa=x<0?0:Math.min(1.45,.12*x+7.5*x*x),nb=x>.45?.14*abs(sin((x-.45)*14))*exp(-(x-.45)*6):0;r.a.rotation.set(0,.85,0);r.a.position.set(-FX,TY,FZ);if(x>0){const c=.098*FS;r.a.rotation.set(0,0,-Math.max(0,fa-nb));r.a.rotation.order='XYZ';r.a.position.x=-FX+c-c*cos(fa-nb);r.a.position.y=TY+c*sin(Math.max(0,fa-nb));r.a.kopf.rotation.y=.85}else r.a.kopf.rotation.set(0,.1*sin(t*2),0);
+  const x=t-(T9+.18),fa=x<0?0:Math.min(1.45,.12*x+7.5*x*x),nb=x>.45?.14*abs(sin((x-.45)*14))*exp(-(x-.45)*6):0;r.a.rotation.set(0,.85,0);r.a.position.set(-FX,TY,FZ);if(x>0){const c=.098*FS;const w=Math.max(0,fa-nb),fr=V(cos(.60),0,sin(.60)),Q=new T.Quaternion().setFromAxisAngle(V(0,1,0).cross(fr),w),pv=V(-FX,TY,FZ).addScaledVector(fr,c);r.a.quaternion.copy(Q).multiply(new T.Quaternion().setFromAxisAngle(V(0,1,0),.85));r.a.position.copy(pv).add(fr.clone().multiplyScalar(-c).applyQuaternion(Q));r.a.kopf.rotation.set(0,-1.42*s1(w,.2,1.3),0)}else r.a.kopf.rotation.set(0,.1*sin(t*2),0);
   u.position.set(.188+.4*s1(t,T9-.35,T9-.05),1.455+.008*sin(t*3),TZ+.12);u.rotation.set(0,-.10,.08*sin(t*2.6));u.zeiger(lerp(.80,.97,clamp(t/(T9)))) }};
 export const A=[S('studio',6,null,null,null,s6),S('warten',8,null,null,null,s7),S('keinelust',8,'klang',null,null,s8)];

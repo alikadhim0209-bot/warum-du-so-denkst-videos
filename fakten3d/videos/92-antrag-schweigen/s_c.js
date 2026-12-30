@@ -6,12 +6,12 @@ const FARB=['#8a2438','#2f5a4a','#2b4a78'],SO=[.35,.62,-.80];
 export const boxZu=(m,n,bx,P,vor,auf=V(0,1,0))=>{const s=n==='l'?1:-1;leg(bx,P,vor,auf,[0,.032,0]);bx.auf(0);umfass(m,n,P,{achse:V(0,0,1).applyQuaternion(bx.quaternion).multiplyScalar(-1),flaeche:m._r_(-s*1,0,.1),ellbogen:m._r_(s*.8,-.6,-.6)},{r:.036,f:.42,dau:.4})};
 // 9: sie macht mit Händen und Augen „Moment!“, er kniet davor und deutet es falsch
 const s9=b=>{O.platz(b,{seite:'s',ziel:[0,.9,.9],weite:3.0,sonne:SO});const e=L.er(b),m=L.sie(b),bx=D.schachtel(b),G=gaeste(b,[2,3,5]),K=G.map((g,i)=>D.karte(b,FARB[i%3])),ti=ihrTisch(b);bx.scale.setScalar(1.12);O.cstuhl(b,{pos:[.02,0,2.05],rot:PI-.3});const TS=b.zeit(10,'sie'),d=b.dauer,p0=ti.papier.position;p0.y-=.0;
- return t=>{kamBahn(b,t,[[0,[-1.02,1.02,-1.50],[.115,1.26,.9],41,0],[d,[-.98,1.05,-1.42],[.115,1.28,.9],39,0]]);
+ return t=>{kamBahn(b,t,[[0,[-.92,1.14,-1.16],[.10,1.27,.95],38,0],[d,[-.86,1.17,-1.04],[.10,1.29,.95],36,0]]);
   const w=t*8.2,ho=.05*abs(sin(t*7.4)),K1=d-.85;
   einKnie(e,0,-.10,.10,t,{beugen:.06+.06*s1(t,.5,1.3),neigen:.03*sin(t*2),drehen:-.40*s1(t,K1,K1+.35),kopf:[-.12+.14*s1(t,K1,K1+.4),-.30*s1(t,K1,K1+.35),.05+.10*s1(t,.6,1.2)]});boxHand(e,'l',bx,e._p(.06,.95-.06*s1(t,.7,1.5),.44),e._r_(0,.1,1),1,{kipp:.1});frei(e,'r',[.27,.88+.06*s1(t,.4,.8),.24],[.2,-.1,.9],[-.1,.9,.2],[.8,-.8,-.3],.2,{spreiz:.35});
   e.schau(t<K1?V(0,1.55,1.25):b.cam.position,.6);mf(e,t,[[0,'hoffnung',1.4],[.45,'zweifel',1.7,.25],[K1,'sackt',1.8,.3]]);
   steh(m,.0,1.25,PI+.22,t,{tief:.02+.02*sin(t*7.4),beugen:.12+.04*sin(t*4),neigen:.05*sin(t*3.7),kopf:[.02+.05*sin(t*7.4),.05*sin(t*3),.09*sin(t*3.7)]});
-  frei(m,'l',[.24,1.40+ho*.5,.30],[-.05,1,.12],[-.1,.1,1],[.8,-1,0],.95,{zei:0,dau:.75});frei(m,'r',[.31+.04*sin(w),1.18,.30],[.15+.55*sin(w),.9,.15],[-.1,.05,1],[.8,-.9,0],.06,{spreiz:.5});
+  frei(m,'l',[.20,1.38+ho*.5,.38],[-.05,1,.12],[-.1,.1,1],[.8,-1,0],.95,{zei:0,dau:.75});frei(m,'r',[.31+.04*sin(w),1.18,.30],[.15+.55*sin(w),.9,.15],[-.1,.05,1],[.8,-.9,0],.06,{spreiz:.5});
   m.schau(t<K1+.1?kopfP(e):V(-.4,2.2,-.2),.6);mf(m,t,[[0,'momentz',1.6],[.42,'flehz',1.6,.16],[TS+.45,'momentz',1.7,.14],[1.25,'freudez',1.3,.18],[K1+.15,'notz',1.7,.16]]);m.brauen92(.003+.002*sin(t*9));m.flechte(t,{seit:x=>.35*sin(x*3.7-.5),heb:()=>.10});
   G.forEach((g,i)=>{gastSitzt(g,t,{beugen:.14,kopf:[.06,0,.05*sin(t*3+i)]});g.schau(kopfP(m),.6);mitKarte(g,K[i],.72+.2*(i%2)-.25*s1(t,.8+i*.1,1.1+i*.1),t);mf(g,t,[[0,'peinlich',1.7],[1.0,'lauscht',1.7,.2]])})}};
 // 10: der Kellner schiebt strahlend die Torte herein, bremst, die Torte federt, er dreht um und schleicht davon
@@ -32,7 +32,7 @@ const s10=b=>{O.platz(b,{seite:'s',ziel:[-.4,1,1.6],weite:3.4,sonne:SO});const o
 const TAKT=.52;
 export const NICK=t=>sin(PI*((((t%TAKT)+TAKT)%TAKT)/TAKT))**2;// gemeinsamer Takt für Bild 11 und 18
 export const BZ=.55,OBEN=1.66,ERZ=-.28;
-export const nickt=(m,t)=>{const n=NICK(t),h=.055*abs(sin(PI*t/TAKT));steh(m,.02,.88,PI,t,{y:h,tief:.11,beugen:.05,kopf:[-.16+.50*n,0,0]});for(const [k,s] of [['l',1],['r',-1]])frei(m,k,[.15,1.18+.05*n,.24],[-.5,.75,.2],[-.7,0,-.4],[.7,-.9,0],.75,{dau:.4});m.flechte(t,NZ)};
+export const nickt=(m,t,{tief=.11,yaw=PI}={})=>{const n=NICK(t),h=.055*abs(sin(PI*t/TAKT));steh(m,.02,.88,yaw,t,{y:h,tief,beugen:.05,kopf:[-.16+.50*n,0,0]});for(const [k,s] of [['l',1],['r',-1]])frei(m,k,[.15,1.18+.05*n,.24],[-.5,.75,.2],[-.7,0,-.4],[.7,-.9,0],.75,{dau:.4});m.flechte(t,NZ)};
 export const NZ={heb:x=>.9+2.1*NICK(x-.04),seit:x=>.40*sin(x*PI/TAKT),lag:.05};
 // beide Bilder: Banner hängt, Helfer halten
 export const vorhang=(ba,h1,h2,t,{y=OBEN,yr=y,zug=0,auf=1,m1,m2,blick}={})=>{const A=V(.80+zug,y,BZ),C=V(-.80+zug,yr,BZ);ba.zwischen(A,C,t,{hang:.03,auf,w:.8});for(const [h,s,P,k] of [[h1,1,A,0],[h2,-1,C,1]]){steh(h,s*1.10+zug,BZ+.16,PI+s*.35,t+k,{beugen:.10,tief:.03,kopf:[.05,0,s*.06]});haelt(h,s>0?'r':'l',P,h._r_((s>0?-1:1)*.7,-.8,0));frei(h,s>0?'l':'r',[.22,1.20+.03*sin(t*9),.28],[-.4,.8,.2],[-.6,0,-.7],[.8,-.9,0],.4,{spreiz:.4});h.schau(blick||P,.6);mf(h,t+.1*k,m1)}};
@@ -40,7 +40,7 @@ export const traurigKniet=(e,bx,t,tief=1)=>{einKnie(e,0,ERZ,PI-.10,t*.7,{beugen:
 const s11=b=>{O.platz(b,{seite:'s',ziel:[0,1,.1],weite:2.6,sonne:[.25,.62,-.80]});const e=L.er(b),m=L.sie(b),h1=L.hilda(b),h2=L.hilf(b),ba=D.banner(b),bx=D.schachtel(b),d=b.dauer;bx.scale.setScalar(1.12);const FL=.34,FF=d-1.05;
  return t=>{kamBahn(b,t,[[0,[.04,1.26,-2.62],[0,1.20,.3],52,0],[.75,[.04,1.26,-2.48],[0,1.20,.3],52,0],[FF-.05,[.05,1.14,-1.62],[.02,1.13,ERZ],47,0],[d,[.05,1.12,-1.48],[.02,1.12,ERZ],46,0]]);
   const fa=s1(t,-.10,FL),y=lerp(1.94,OBEN,fa)+.03*feder(t,FL,1,18,5);vorhang(ba,h1,h2,t,{y,yr:y-.14*kfade(t,-.05,.1,.16,FL),auf:lerp(.4,1,s1(t,-.1,FL)),m1:[[0,'entsetzt',1.7],[FL+.35,'peinlich',1.9,.2]],blick:t<1.1?null:V(0,1.2,ERZ)});
-  nickt(m,t);m.schau(V(0,1.5,-1),.3);kopfDazu(m,-.12+.50*NICK(t));m.flechte(t,NZ);mf(m,t,[[0,'strahlz',1.4]]);
+  nickt(m,t,{tief:.30});m.schau(V(0,1.5,-1),.3);kopfDazu(m,-.12+.50*NICK(t));m.flechte(t,NZ);mf(m,t,[[0,'strahlz',1.4]]);
   traurigKniet(e,bx,t,s1(t,.3,1.4));schultern(e,1.0*kfade(t,.9,1.25,1.5,1.9)-.5*s1(t,1.5,2.1));e.schau(t<.8?V(.5,1.0,-1.4):V(-.12,.55,-1.4),.45);mf(e,t,[[0,'sackt',1.7],[.75,'schluck',1.6,.25],[1.35,'traurig',1.7,.4],[2.1,'traurig2',1.8,.4]]);
   e.fliegeDreh(1.15*s1(t,FF,FF+.16)+.30*feder(t,FF+.16,1,16,4))}};
 // 12: Schachtel zu, er geht; ein Zipfel der Tischdecke steckt im Gürtel und wandert mit
@@ -79,22 +79,23 @@ const s13=b=>{O.platz(b,{seite:'a',ziel:[0,.9,-1.2],weite:3.2,sonne:[-.75,.60,-.
   const zu=s1(t,TF-.02,TF+.06);boxZu(e,'l',bx,e._p(lerp(.235,.265,zu),lerp(.90,.98,zu),lerp(.10,.18,zu)+.05*sin(w)*(1-zu)),e._r_(-.2,0,1));frei(e,'r',[.26,.90+.25*aufS,.08-.10*sin(w)*(1-aufS)+.22*aufS],[.1+.4*aufS,-1+1.3*aufS,.35],[-1,0,0],[.5,-.4,-.8],.3,{spreiz:.35*aufS});
   e.fliegeDreh(1.15);e.wind.set(0,0,.012*aufS);e.schau(t<TF+.75?e._p(0,1.3-.4*(1-aufS),2):kopfP(m),.6);mf(e,t,[[0,'traurig',1.8],[HALT+.02,'baff',1.8,.10],[TF+.75,'hoffnung',1.7,.3]]);
   // sie: Absprung, Flug, Landung, Griff
-  wo(m,-.18,mz,PI+.08,y);const fl=f>0&&f<1?1:0,la=feder(t,AB+FT,.10,15,6),zi=s1(t,AB+FT-.02,TF);m.pose({atem:sin(t*3),tief:.03+.05*Math.max(0,la)+(t<AB?.10:0)+.03*zi,beugen:lerp(.10,.20,fl)+la-.10*s1(t,TF,TF+.2),becken:[-.10*zi*s1(t,TF-.05,TF+.1),0,0],kopf:[-.14,0,.05*sin(t*5)]});
+  wo(m,-.18,mz,PI+.08,y);const fl=f>0&&f<1?1:0,la=feder(t,AB+FT,.10,15,6),zi=s1(t,AB+FT-.02,TF);m.pose({atem:sin(t*3),tief:.03+.05*Math.max(0,la)+(t<AB?.10:0)+.03*zi,beugen:lerp(.10,.20,fl)+la-.10*s1(t,TF,TF+.2),becken:[-.10*zi*s1(t,TF-.05,TF+.1),0,0],kopf:[-.14,.22*s1(t,TF+.3,TF+.8),.05*sin(t*5)]});
   if(fl){const q=sin(PI*f);m.fuss('l',m._p(.09,.10*q,lerp(.18,.42,Math.min(1,f*1.6))-.30*s1(f,.7,1)),{spitze:-.2*q});m.fuss('r',m._p(-.09,.16*q,lerp(-.10,-.42,Math.min(1,f*1.6))+.40*s1(f,.7,1)),{spitze:1.0*q})}else{m.fuss('l',m._p(.10,0,t<AB?.14:.16));m.fuss('r',m._p(-.10,0,t<AB?-.10:-.14),{spitze:.4})}
   m.updateMatrixWorld(true);
-  const S0=e.k.oa_l.getWorldPosition(V()),E0=e.k.ua_l.getWorldPosition(V()),H0=e.k.ha_l.getWorldPosition(V());for(const [n,s,Q] of [['l',1,S0.clone().lerp(E0,.72)],['r',-1,E0.clone().lerp(H0,.12)]]){const ax=(n==='l'?S0.clone().sub(E0):E0.clone().sub(H0)).normalize();armMisch(m,n,()=>frei(m,n,[.30+.08*fl,1.25+.25*fl,.30],[.1,.5,.9],[-.3,-.7,.2],[.9,-.3,-.2],.12,{spreiz:.45}),()=>umfass(m,n,Q,{achse:ax.multiplyScalar(1),flaeche:m._r_(-.2*s,-.15,1),ellbogen:m._r_(s*1,-.6,-.2)},{r:.052,f:.50,dau:.45}),zi)}
+  const S0=e.k.oa_l.getWorldPosition(V()),E0=e.k.ua_l.getWorldPosition(V()),H0=e.k.ha_l.getWorldPosition(V());for(const [n,s,Q] of [['l',1,S0.clone().lerp(E0,.55)],['r',-1,S0.clone().lerp(E0,1.0)]]){const ax=S0.clone().sub(E0).normalize();armMisch(m,n,()=>frei(m,n,[.30+.08*fl,1.25+.25*fl,.30],[.1,.5,.9],[-.3,-.7,.2],[.9,-.3,-.2],.12,{spreiz:.45}),()=>umfass(m,n,Q,{achse:ax.multiplyScalar(1),flaeche:n==='l'?V(1,0,-.30):V(-1,0,-.45),ellbogen:m._r_(s*.7,-1,.1)},{r:.068,f:.52,dau:.35}),zi)}
   m.schau(kopfP(e),.55);mf(m,t,[[0,'schreckz',1.7],[AB+.15,'neinz',1.6,.12],[TF-.05,'niesz',1.0,.14],[TF+.35,'flehz',1.8,.2]]);m.flechte(t,{heb:q=>lerp(.15,1.60,kfade(q,AB,AB+.18,AB+FT,AB+FT+.35)),seit:q=>.3*sin(q*6)*s1(q,AB+FT,TF)});
   // Decke hängt noch am Gürtel, rutscht bei „fest“ heraus und sinkt zu Boden
-  const B0=e.k.huefte.localToWorld(V(.05,.06,-.150)),ab=clamp((t-TF)/.42),B=B0.clone();if(ab>0){B.y=Math.max(.03,B0.y-(B0.y-.03)*ab*ab)}const R=.605,lz=t>HALT?1:0;de.position.set(0,0,0);de.stell((p,r,a)=>{const X=r*R*cos(a),Z=r*R*sin(a),u=(R+Z)*1.32,LH=lerp(1.12,.10,ab),f2=Math.min(1,u/LH),br=lerp(.12,.75,Math.min(1,u*1.3));let l,yy;if(u<LH){l=.52*f2;yy=lerp(B.y,.015,f2**.92)}else{l=.52+(u-LH)*(1-.35*ab);yy=.014}const fq=.018*sin(X*28+u*5)*Math.min(1,u*2);return[B.x+.36*f2+X*br+.02*sin(u*4+t*5)*f2*(1-ab),yy+Math.max(0,fq)*(.6+.8*ab),B.z+l+fq*.6]})}};
+  const B0=e.k.huefte.localToWorld(V(.05,.06,-.150)),ab=clamp((t-TF)/.42),B=B0.clone();if(ab>0){B.y=Math.max(.03,B0.y-(B0.y-.03)*ab*ab)}const R=.605,lz=t>HALT?1:0;de.position.set(0,0,0);de.stell((p,r,a)=>{const X=r*R*cos(a),Z=r*R*sin(a),u=(R+Z)*1.32,LH=lerp(1.12,.10,ab),f2=Math.min(1,u/LH),br=lerp(.12,.75,Math.min(1,u*1.3));let l,yy;if(u<LH){l=.10*f2+.42*f2**2.4;yy=lerp(B.y,.015,f2**.80)}else{l=.52+(u-LH)*(1-.35*ab);yy=.014}l+=(1-ab)*((.045+.13*f2)*sin(X*15+u*1.2)+.30*X*f2);const fq=.018*sin(X*28+u*5)*Math.min(1,u*2);return[B.x+.36*f2+X*br+.02*sin(u*4+t*5)*f2*(1-ab),yy+Math.max(0,fq)*(.6+.8*ab),B.z+l+fq*.6]})}};
 // 14: er dreht sich hoffnungsvoll um; sie schüttelt den Kopf, der Zopf streift ihn
 const s14=b=>{O.platz(b,{seite:'a',ziel:[0,1.1,-1.1],weite:2.2,sonne:[-.80,.55,-.20]});const e=L.er(b),m=L.sie(b),bx=D.schachtel(b),TS=b.zeit(14,'schüttelt'),TK=b.zeit(14,'Kopf'),d=b.dauer;bx.scale.setScalar(1.12);
- const A0=TS-.08,SW=q=>q<A0?0:sin((q-A0)*2*PI/.58)*Math.min(1,(q-A0)/.12)*(1-.0*s1(q,d-.5,d));
- return t=>{kamBahn(b,t,[[0,[-2.02,1.50,-1.00],[0,1.30,-.95],43,0],[TK+.5,[-1.92,1.51,-1.00],[0,1.31,-.95],43,0],[d,[-1.52,1.51,-1.16],[0,1.34,-1.10],43,0]]);
-  const hf=s1(t,0,.34),sk=s1(t,TK+.05,TK+1.1),w=SW(t);
-  steh(e,.03,-1.36,lerp(-1.5,-.62,hf),t*.8,{beugen:-.03+.18*sk,neigen:.0,tief:.02+.03*sk,kopf:[-.10*hf+.26*sk,.10*hf,.08-.14*sk]});schultern(e,.7*hf*(1-sk)-.6*sk);
-  boxHand(e,'l',bx,e._p(.12,lerp(1.02,1.10,hf)-.13*sk,.32),e._r_(-.2,.1,1),kfade(t,.12,.34,TK+.75,TK+.92),{kipp:.1});frei(e,'r',[.17,1.12-.16*sk,.26],[-.5,.6,.4],[-.5,0,-.8],[.7,-.9,0],.45);
-  const ts=[[0,'baff',1.3],[.10,'hoffnung',1.9,.18],[A0+.45,'starr2',1.7,.2],[TK+.25,'schief',1.9,.25],[TK+.75,'sackt',1.9,.3],[TK+1.25,'traurig2',1.9,.4]];e.fliegeDreh(1.15);
-  steh(m,-.02,-.72,PI+.62,t,{tief:.02,beugen:.10,drehen:-.16*w,neigen:.02*w,kopf:[.02,-.50*w,.04*w]});
-  frei(m,'l',[.20,1.17,.30],[-.2,.9,.4],[-.2,.1,1],[.8,-.9,0],.12,{spreiz:.4});frei(m,'r',[.24+.02*w,1.20,.28],[-.1,.95,.3],[-.2,.1,1],[.8,-.9,0],.12,{spreiz:.4});
-  e.schau(kopfP(m),.55);mf(e,t,ts);m.schau(kopfP(e),.25);kopfDazu(m,-.03,-.62*w,.05*w);mf(m,t,[[0,'flehz',1.6],[A0-.02,'neinz',1.8,.12],[d-.9,'notz',1.8,.2]]);m.flechte(t,{seit:q=>{const x=-SW(q-.10);return x*(x>0?1.9:.55)},heb:q=>.22+.50*Math.min(1,1.6*abs(SW(q-.08))),lag:.10})}};
+ const A0=TS-.08,SW=q=>q<A0?0:sin((q-A0)*2*PI/.58)*Math.min(1,(q-A0)/.12);
+ return t=>{kamBahn(b,t,[[0,[-1.98,1.50,-1.55],[.05,1.29,-.95],44,0],[TK+.5,[-1.92,1.51,-1.55],[.05,1.30,-.95],43,0],[d,[-1.76,1.51,-1.58],[.05,1.32,-.97],43,0]]);
+  const hf=s1(t,0,.34),sk=s1(t,TK-.05,TK+.9),w=SW(t);
+  steh(e,.03,-1.34,lerp(-1.75,-1.35,hf),t*.8,{beugen:-.03+.18*sk,neigen:.0,tief:.02+.03*sk,kopf:[-.10*hf+.26*sk,.10*hf,.08-.14*sk]});schultern(e,.7*hf*(1-sk)-.6*sk);
+  // Schachtel bleibt zu; seinen linken Ärmel halten beide Hände von ihr
+  const zg=.012*w;boxZu(e,'l',bx,e._p(.25+zg,1.0-.05*sk,.30),e._r_(-.35,0,1));frei(e,'r',[.20,1.10-.18*sk,.26],[-.3,.6,.5],[-.6,.1,-.7],[.7,-.9,0],.35,{spreiz:.15});
+  const ts=[[0,'baff',1.3],[.10,'hoffnung',1.7,.18],[TK-.35,'starr2',1.5,.16],[TK+.02,'schief',1.8,.18],[TK+.42,'sackt',1.9,.25],[TK+1.05,'traurig2',1.9,.4]];e.fliegeDreh(1.15);
+  steh(m,.10,-.70,PI+.22,t,{tief:.02+.02*abs(w),beugen:.10,drehen:.14-.10*w,neigen:.03*w,kopf:[.02,-.50*w,.05*w]});e.updateMatrixWorld(true);
+  const S0=e.k.oa_l.getWorldPosition(V()),E0=e.k.ua_l.getWorldPosition(V()),H0=e.k.ha_l.getWorldPosition(V());for(const [n,s,Q,ax] of [['l',1,S0.clone().lerp(E0,.55),S0.clone().sub(E0)],['r',-1,S0.clone().lerp(E0,.95),S0.clone().sub(E0)]]){ax.normalize();umfass(m,n,Q,{achse:ax,flaeche:n==='l'?V(1,0,-.35):V(-1,0,-.45),ellbogen:m._r_(s*.5,-1,.5)},{r:.068,f:.52,dau:.35})}
+  e.schau(kopfP(m),.55);mf(e,t,ts);m.schau(V(-1.0,1.52,-1.45),.35);kopfDazu(m,-.03,-.55*w,.06*w);mf(m,t,[[0,'flehz',1.6],[A0-.02,'neinz',1.7,.12],[d-.9,'flehz',1.9,.2]]);m.flechte(t,{seit:q=>{const x=-SW(q-.10);return x*1.25},heb:q=>.22+.75*Math.min(1,1.6*abs(SW(q-.08))),lag:.10})}};
 export const A=[S('undsie',10,null,null,null,s9),S('torte',11,null,null,null,s10),S('vorhang',12,null,null,-2.8,s11),S('ergeht',12,null,null,null,s12),S('haltfest',13,null,null,null,s13),S('kopfschuetteln',14,null,null,null,s14)];
