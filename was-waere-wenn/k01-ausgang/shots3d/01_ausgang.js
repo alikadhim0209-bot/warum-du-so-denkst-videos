@@ -87,7 +87,7 @@ module.exports = (S0, T) => {
   const aus = (k, o) => { const t = k.tuer({ welt: [0, 0, 0], freistehend: false, farbe: 'holz', raum: true, klinke: 1, oeffnet: 'innen', ...o }); return t; };
   S(19, 'a', 'tuer', k => { k.weg([0, .7, 'lin']); k.hand(1.8); raum(k, 'r_wohnung', .25); k.mood('keine'); const a = k.w('Tür') - .05; k.sfx('klinke', a, .8); k.sfx('tuer_auf', a + .15, .8); const u = gl((k.t - a - .1) / .7); aus(k, { auf: [[a + .1, 0], [a + .8, .82]], druck: [[a - .1, 0], [a, 1], [a + .4, 0]] }); A(k, 'kind', [[0, .5, -1.6], [a - .15, .34, -.55, 'lin']], { blick: 90, legs: [[0, 'walk'], [a - .15, 'stand']], arms: { L: ruhe.L, R: [.2, -.2, 'grip', 0, 'front'] } }); H.schein(k, 540, 860, 1300 * u, '255,244,200', .5 * u); });
   // 19b Sonne. Voegel. Eine Achterbahn.
-  S([19, 'Sonne'], 'a', 'raus', k => { k.weg([0, .9, 'lin']); k.hand(1.6); raum(k, 'r_garten', .5); k.mood('m_ukulele'); const w = k.w('Achterbahn'); k.sfx('kinder_lachen', w + .3, .7, { dist: 4 }); vogel(k); wagen(k, w); });
+  S([19, 'Sonne'], 'a', 'raus', k => { k.weg([0, .9, 'lin']); k.hand(1.6); raum(k, 'r_garten', .5); k.mood('m_ukulele'); const w = k.w('Achterbahn'); k.sfx('achterbahn_vorbei', w + .2, .7, { dist: 4 }); vogel(k); wagen(k, w); });
   // 20a Papa! Hier geht's raus!
   S(20, 'a', 'tuer', k => { k.weg([.7, 1, 'lin']); k.hand(1.6); raum(k, 'r_garten', .4); aus(k, { auf: .82 }); wagen(k, -3); A(k, 'kind', [.05, .1], { blick: -92, emo: 'joy', arms: { L: ruhe.L, R: [.62, -.35, 'point', 0, 'front'] }, dy: k.kf([[0, 0], [.18, -26, 'steig'], [.36, 0, 'fall'], [.5, 0], [.68, -20, 'steig'], [.86, 0, 'fall']]) }); });
   // 20b Die Familie auf dem Sofa schaut
