@@ -233,7 +233,7 @@ class K {
 // ---------- Ausgabe eines Bildes ----------
 function recOf(E, s) {
   if (s.rec) return s.rec;
-  const k = new K(E, s); k.rec = { cam: null, freeze: [], fo: {}, shakes: [], sfx: [], flash: [], blur: s.opt.blur || 0, tint: s.opt.tint, amb: s.opt.amb };
+  const k = new K(E, s); k.rec = { cam: null, freeze: [], fo: {}, shakes: [], sfx: [], flash: [], blur: s.opt.blur || 0, tint: s.opt.tint, amb: s.opt.amb, haus: s.opt.haus };
   k.ctx = createCanvas(8, 8).getContext('2d'); k.t = 0; k.wt = 0; k.T = s.t0; k.plate = plates.get(s.set) || { anchors: {}, name: s.set }; if (s.opt.fahrt) k.q3 = F3.leer(s); k.hud = []; k.frozen = false; k.rec0 = k.rec; k.EASE = EASE; E.active = null;
   s.fn(k); return s.rec = k.rec;
 }
@@ -253,7 +253,7 @@ function world(E, s, ctx, t, frozen, hud) {
   const [cx, cy, z] = q3 ? F3.kamera2d(module.exports, rec, t, s.d) : camAt(rec, t, s.d); k.camNow = [cx, cy, z];
   R.Look.freeze = frozen ? 1 : 0; R.Look.amb = rec.amb || null;
   ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-cx, -cy);
-  if (q3) ctx.drawImage(F3.hintergrund(q3, frozen, rec.tint), 0, 0); else ctx.drawImage(variant(plate, 'bg', frozen, rec.blur, rec.tint), -OX, -OY);
+  if (q3) ctx.drawImage(F3.hintergrund(q3, frozen, rec.haus ? 'hausfarbe:' + rec.haus : rec.tint), 0, 0); else ctx.drawImage(variant(plate, 'bg', frozen, rec.blur, rec.tint), -OX, -OY);
   s.fn(k); ctx.restore(); R.Look.freeze = 0; R.Look.amb = null;
   if (frozen) FX.motes(ctx, k.t + s.t0);
   return k;

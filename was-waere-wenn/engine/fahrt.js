@@ -98,9 +98,22 @@ function rahmen(s, T, C) {
   }
   letzte.push(q); if (letzte.length > 3) letzte.shift(); return q;
 }
+// Einstellung { haus: '270>20,150>210' } faerbt nur Flaechen eines Farbtons um (gleiche Kulisse, anderes Haus). von>nach in Grad, dahinter |breite (Standard 38)
+function hausfarbe(x, tint) {
+  const L = tint.slice(10).split(',').map(t => { const [a, b] = t.split('>'), [n, w] = b.split('|'); return [+a, +n, +(w || 38)]; }), d = x.getImageData(0, 0, W, H), p = d.data;
+  const T = new Float32Array(360 * 2); for (let h = 0; h < 360; h++) for (const [a, n, w] of L) { let q = Math.abs(((h - a + 540) % 360) - 180); q = 1 - Math.min(1, Math.max(0, (q - w * .6) / (w * .4))); if (q > T[h * 2]) { T[h * 2] = q; T[h * 2 + 1] = ((n - a + 540) % 360) - 180; } }
+  for (let i = 0; i < p.length; i += 4) {
+    const r = p[i], g = p[i + 1], b = p[i + 2], hi = Math.max(r, g, b), lo = Math.min(r, g, b), c = hi - lo; if (c < 12) continue;
+    let h = hi === r ? (g - b) / c : hi === g ? 2 + (b - r) / c : 4 + (r - g) / c; h *= 60; if (h < 0) h += 360; const j = (h | 0) % 360, w = T[j * 2]; if (!w) continue;
+    const s = c / hi, v = w * Math.min(1, Math.max(0, (s - .14) / .1)); if (!v) continue;
+    const m = ((h + T[j * 2 + 1]) % 360 + 360) % 360 / 60, f = k => { const u = (k + m) % 6; return hi - c * Math.max(0, Math.min(u, 4 - u, 1)); }, R = f(5), G = f(3), B = f(1), l0 = .3 * r + .59 * g + .11 * b, l1 = .3 * R + .59 * G + .11 * B, e = Math.min(255 / hi, l1 ? 1 + (l0 / l1 - 1) * .7 : 1);
+    p[i] = r + (R * e - r) * v; p[i + 1] = g + (G * e - g) * v; p[i + 2] = b + (B * e - b) * v;
+  }
+  x.putImageData(d, 0, 0);
+}
 function hintergrund(q, frozen, tint) {
   if (!frozen && !tint) return q.bild; const k = (frozen ? 'f' : '') + (tint || ''); if (q[k]) return q[k];
-  const c = createCanvas(W, H), x = c.getContext('2d'); x.drawImage(q.bild, 0, 0); if (tint) { x.globalCompositeOperation = 'multiply'; x.fillStyle = tint; x.fillRect(0, 0, W, H); }
+  const c = createCanvas(W, H), x = c.getContext('2d'); x.drawImage(q.bild, 0, 0); if (tint && tint.startsWith('hausfarbe:')) hausfarbe(x, tint); else if (tint) { x.globalCompositeOperation = 'multiply'; x.fillStyle = tint; x.fillRect(0, 0, W, H); }
   if (frozen) { const d = x.getImageData(0, 0, W, H), p = d.data; for (let i = 0; i < p.length; i += 4) { const r = p[i], g = p[i + 1], b = p[i + 2], l = .3 * r + .55 * g + .15 * b; p[i] = (l * .66 + 22) * .86 + r * .14; p[i + 1] = (l * .82 + 38) * .86 + g * .14; p[i + 2] = (l * .92 + 66) * .86 + b * .14; } x.putImageData(d, 0, 0); }
   return q[k] = c;
 }

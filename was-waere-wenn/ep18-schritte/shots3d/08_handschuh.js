@@ -31,5 +31,5 @@ module.exports = (S, T) => {
   S(13, D, g('weits', { off: .62 }), k => { nacht(k); k.weg([0, .7, 'sanft']); MI(k, { u: .9, sp: { zahlgross: 2 } }); });
   S([13, 'Vor'], D, g('tuer'), k => { nacht(k); k.weg([0, .5, 'sanft']); MI(k, { u: 0, ...LA, blick: 70, look: [0, -.4], sp: { zahlan: 'R' } }); });
   S([13, 'Auf'], D, g('tuer', { blur: 10 }), k => { nacht(k); k.weg([.5, .6, 'lin']); H.zaehler(k, 0, { haut: T.shade ? '#b97a50' : '#b97a50' }); });
-  S([13, 'Die'], D, g('klingel'), k => { nacht(k, .3); k.weg([0, .5, 'sanft']); H.finger(k, mix(420, 815, rampe(k, 0, .7)), 560, { haut: '#b97a50' }); });
+  S([13, 'Die'], D, g('klingel'), k => { nacht(k, .3); k.weg([0, .5, 'sanft']); H.finger(k, mix(300, 610, rampe(k, 0, .7)), 560, { haut: '#b97a50' }); });
 };
