@@ -34,7 +34,7 @@ const ehe=S('05_ehepaar',5,null,0,null,b=>{const f0=film0(b),R=bus(b,{}),f=L.ehf
   return t=>{const T0=t+f0;R.fahr(VF*T0);const k=s1(t,T1-.30,.34),q=sin(2*PI*ph(t)),w=k*(.02+.025*s1(t,T1,E-T1)),se=s1(t,T1+.5,.5);
     sitzt(f,.47,-1.00,t+2.1,{beugen:.10+.08*k,yaw:lerp(.05,.26,s1(t,.05,.35)),neigen:.05*k+w*q,kopf:[.05-.12*se,0,-.10*se+.05*q*k]});sitzt(m,.93,-1.00,t+.6,{beugen:.12+.08*k,yaw:lerp(-.12,-.50,s1(t,.05,.35)),neigen:-.05*k-w*q,kopf:[.05-.12*se,0,.10*se-.05*q*k]});ruhig(f,'r');ruhig(m,'l');
     const pm=punkt(m,[-.10,m._r('hals').y-.045,-.05],/weste|hemdzu/,[-.1,1,-.6]),pw=punkt(f,[.10,f._r('hals').y-.045,-.05],/jacke/,[.1,1,-.6]);
-    const zu=(a,n,P,s)=>misch(a,()=>ruhig(a,n),()=>kratz(a,n,{P:P.P,N:P.N,fi:V(s*.75,.35,.35),ell:V(-s*.1,-.8,-.7)},q*(t>T1?1:0),{hub:.024}),k);zu(f,'l',pm,1);zu(m,'r',pw,-1);
+    const zu=(a,n,P,s)=>misch(a,()=>ruhig(a,n),()=>kratz(a,n,{P:P.P,N:P.N,fi:V(s*.75,.35,.35),ell:V(-s*.1,-.8,-.7)},q*(t>T1?1:0),{hub:.024,neig:.12,f:.55}),k);zu(f,'l',pm,1);zu(m,'r',pw,-1);
     f.schau(kopfP(m),.8*(1-.6*se));m.schau(kopfP(f),.8*(1-.6*se));mf(f,t,[[0,'schaut',1],[T1,'strahlt',.8,.25],[T1+.7,'selig',1,.35],[E-.55,'wonne',1,.25]]);mf(m,t,[[0,'schaut',1],[T1+.1,'strahlt',.8,.25],[T1+.9,'selig',1,.35],[E-.45,'zunge',1,.25]]);
     kamBahn(b,t,[[0,[-.16,1.60,.50],[.67,1.06,-1.0],36],[E,[.06,1.56,.42],[.70,1.06,-1.0],33]],{wackeln:.004});b.fokus(f.k.kopf,{blende:.35})}});
 export default {stange,baer,dame,schueler,ehe};

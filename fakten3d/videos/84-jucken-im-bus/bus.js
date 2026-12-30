@@ -16,7 +16,7 @@ const stadtBlock=(b,saat)=>{const B=new W.Bauer(b,saat);const PU=['#e3b98a','#c9
   // Bäume, Laternen, geparkte Autos
   for(let k=0;k<5;k++){const zb=6+k*13.2;B.fern(Q=>W.baum(Q,{pos:[-5.35,u+.12,zb],hoehe:5.2,saat:k+2}));B.fern(Q=>W.laterne(Q,{pos:[7.6,u+.12,zb+5]}));B.fern(Q=>W.auto(Q,{form:['kompakt','kombi','suv','klassiker','limousine'][k],farbe:['#c5392e','#2f4f6f','#dfe2e4','#e3b341','#3f5a48'][k],starr:true,pos:[5.85,u,zb+1.5],rot:PI}))}
   B.schatten=false;const g=B.ende();g.traverse(o=>{o.castShadow=false});return g};
-export function bus(b,{stadt=true,halt=false,tuerAuf=0,sonne=[2.35,1.55,1.05],staerke=3.0,weite=2.7,ziel=[0,1.05,.2],spiegel=false,vorn=true,plakat=true,letzte=true,reihen=RZ,um=.80,auf=.42,karte=2048}={}){
+export function bus(b,{stadt=true,halt=false,tuerAuf=0,sonne=[2.35,1.55,1.05],staerke=3.0,weite=2.7,ziel=[0,1.05,.2],spiegel=false,vorn=true,plakat=true,letzte=true,reihen=RZ,um=.80,auf=.42,karte=2048,tuergriff=1.35}={}){
   const R={};b.umgebung('park',{staerke:um});b.himmel('#7db4e6','#f3e4cc',{nebel:.012,wolken:.35,umgebung:'park'});
   b.licht({sonne,farbe:'#ffdca8',staerke,umgebung:um,weite,ziel,weich:3.2,kante:.22,kantenfarbe:'#ffe9c8',karte});b.aufheller(auf,'#ffeedd');b.look('warm',{farbtreu:.4,bloom:.45});
   b.punkt([0,2.15,2.2],'#fff0d8',1.5,4);b.punkt([0,2.15,-1.6],'#fff0d8',1.4,4);
@@ -62,7 +62,7 @@ export function bus(b,{stadt=true,halt=false,tuerAuf=0,sonne=[2.35,1.55,1.05],st
     // Punkt am Kranz: Winkel a (0 = vorn, + = links), Tangente
     R.kranz=a=>({P:h.localToWorld(V(sin(a)*.215,0,cos(a)*.215)),ta:V(cos(a),0,-sin(a)).applyQuaternion(h.getWorldQuaternion(new T.Quaternion())),n:V(0,1,0).applyQuaternion(h.getWorldQuaternion(new T.Quaternion()))})}
   // Türflügel: schwenken nach außen und gleiten zur Seite
-  {const tb=new W.Bauer(b,5),w=TU.b/2-.012;tb.q(.026,SO-.03,w,DUNKEL,[0,.01,0],null,{r:.008});const mk=()=>{const Q=new W.Bauer(b,6);for(const z of [-w/2+.035,w/2-.035])Q.q(.030,SO-.03,.07,DUNKEL,[0,.01,z],null,{r:.010});for(const [y,h] of [[.01,.42],[SO-.13,.11]])Q.q(.030,h,w,DUNKEL,[0,y,0],null,{r:.010});Q.fl(w-.1,SO-.5,'scheibe:#cfe6ea',[.002,SO/2+.15,0],[0,PI/2,0]);Q.stab([.045,.80,0],[.045,1.35,0],.011,G,{seg:10});const e=Q.ende();b.s.add(e);return e};
+  {const tb=new W.Bauer(b,5),w=TU.b/2-.012;tb.q(.026,SO-.03,w,DUNKEL,[0,.01,0],null,{r:.008});const mk=()=>{const Q=new W.Bauer(b,6);for(const z of [-w/2+.035,w/2-.035])Q.q(.030,SO-.03,.07,DUNKEL,[0,.01,z],null,{r:.010});for(const [y,h] of [[.01,.42],[SO-.13,.11]])Q.q(.030,h,w,DUNKEL,[0,y,0],null,{r:.010});Q.fl(w-.1,SO-.5,'scheibe:#cfe6ea',[.002,SO/2+.15,0],[0,PI/2,0]);Q.stab([.045,.80,0],[.045,tuergriff,0],.011,G,{seg:10});const e=Q.ende();b.s.add(e);return e};
     const F1=mk(),F2=mk();R.tuer=u=>{const a=min(1,u*3.2),s=clamp((u-.18)/.82);for(const [f,z] of [[F1,-1],[F2,1]])f.position.set(-B1-.005-.095*a,0,TU.z+z*(TU.b/4+ (TU.b/2-.04)*s))};R.tuer(tuerAuf)}
   // Innenspiegel
   R.sp={x:.30,y:1.90,z:4.18,b:.60,h:.225};{const s=R.sp,h=new T.Group();h.position.set(s.x,s.y,s.z);h.lookAt(V(FA.x-.10,1.42,FA.z-1.2));b.s.add(h);b.quader(s.b+.045,s.h+.045,.035,b.mat('#1b1e21',{rau:.6}),[0,0,-.02],null,{r:.03,eltern:h});b.rohr([[-.12,.10,-.03],[-.12,.24,.0],[-.12,.34,.02]],.012,b.mat('#1b1e21'),{eltern:h});R.spg=h;

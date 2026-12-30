@@ -54,7 +54,7 @@ a(A(17),-1.70,'effekt-swish',.20),a(A(17),-1.25,'effekt-squeak',.11),a(A(17),-.6
 // 21 der Bus fährt an, alle kratzen weiter, ertappt
 a(A(17,'Warum'),-.02,'neu-bus_faehrt_an',.26,{dauer:3.4,raus:.8}),...kr(A(17,'kratzen'),-.25,14,.21,.2174),a(A(17,'trotzdem'),.80,'effekt-plopp',.22),a(A(17,'trotzdem'),1.02,'neu-frau_hm',.30),
 // 22 Schläfer wacht auf, Hand gegen Hand
-a(A(18),-3.55,'effekt-snore',.22,{von:1.4,dauer:.85,rein:.1,raus:.05}),a(A(18),-3.32,'effekt-plopp',.18),a(A(18),-2.70,'effekt-swish',.10),a(A(18),-1.85,'alltag-stoff_jacke',.20),a(A(18),-1.28,'neu-klaps_stoff',.36),a(A(18),-.85,'alltag-stoff_jacke_2',.22),...kr(A(18),-.42,3,.22,.15),
+a(A(18),-3.55,'effekt-snore',.22,{von:1.4,dauer:.85,rein:.1,raus:.05}),a(A(18),-3.32,'effekt-plopp',.18),a(A(18),-2.70,'effekt-swish',.10),a(A(18),-1.85,'alltag-stoff_jacke',.20),a(A(18),-1.28,'neu-klaps_stoff',.36),a(A(18),-.85,'alltag-stoff_jacke_2',.22),
 // 23 Labor, der Film auf dem Schirm
 a(A(18,'Im'),-.02,'effekt-whoosh_sanft',.14),a(A(18,'Leute'),.10,'alltag-stuhl_rollt',.12,{dauer:.5,raus:.2}),a(A(18,'vom'),-.06,'alltag-taste_klick',.34),a(A(18,'vom'),-.02,'effekt-swish',.16),...kr(A(18,'vom'),.14,5,.19,.227,1),
 // 24 zwei von drei
