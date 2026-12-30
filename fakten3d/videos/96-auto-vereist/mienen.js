@@ -81,4 +81,7 @@ liest:[{browInnerUp:.30,browOuterUp:.50,eyeWide:.10,mouthPucker:.16},{blinz:.1}]
 liest2:[{browInnerUp:.60,browDown:.30,browOuterUp:-.10,mouthFrown:.44,mouthPress:.20},{blinz:.2}],
 neutral:[{mouthSmile:.26,browInnerUp:.12,browOuterUp:.16},{blinz:.7}]};
 for(const n in RR){const [r,o]=RR[n];registriereAusdruck(n+'96',{r,rot:.08,blinz:.6,unruhe:.2,...o})}
-export const mf=(m,t,l,o={kopf:false},v=3.45)=>m.mimikFolge(t+v,l.map(([a,n,...r],i)=>[i?a+v:0,n+'96',...r]),o);
+// Holger spielt größer als die anderen: Stärke je Miene und schräge Brauen dazu (Höhe innen, außen)
+const GR={kratzt:1.35,knurrt:1.35,wuetend:1.35,zaehne:1.25,argwohn:1.35,misstrau:1.2,fassungslos:1.35,entsetzt:1.2,schreck:1.25,baff:1.25,verdutzt:1.35,spaeht:1.6,ratlos:1.3,wehmut:1.3,bettelt:1.15,triumph:1.12,selig:1.1,sieg:1.08,jubel:1.08,kapiert:1.2,gross:1.15,halt:1.3},
+ BW={kratzt:[-.0042,.0075],knurrt:[-.0050,.0085],wuetend:[-.0050,.0100],zaehne:[-.0045,.0085],argwohn:[-.0045,.0050],trotzig:[-.0045,.0070],fassungslos:[.0060,-.0050],entsetzt:[.0075,-.0010],schreck:[.0060,.0010],baff:[.0055,.0015],verdutzt:[.0045,.0015],wehmut:[.0060,-.0065],bettelt:[.0065,-.0060],triumph:[.0030,.0030],jubel:[.0030,.0030],kapiert:[.0055,.0020],gross:[.0050,.0020],spaeht:[-.0040,.0045]};
+export const mf=(m,t,l,o={kopf:false},v=3.45)=>{const H=m.name==='holger';if(H&&m.brauen){let g=BW[l[0][1]]||[0,0];for(let i=1;i<l.length;i++){const [a,n,,d=.25]=l[i];if(t<a)break;let u=Math.min(1,(t-a)/d);u=u*u*(3-2*u);const z=BW[n]||[0,0];g=[g[0]+(z[0]-g[0])*u,g[1]+(z[1]-g[1])*u]}m.brauenB=[g[0],g[1],g[1]];m.brauen()}return m.mimikFolge(t+v,l.map(([a,n,k=1,...r],i)=>[i?a+v:0,n+'96',k*(H?GR[n]||1:1),...r]),o)};
