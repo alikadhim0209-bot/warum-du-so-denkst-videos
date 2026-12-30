@@ -1,0 +1,722 @@
+{
+ "vorlaeufig": true,
+ "dauer": 71.496,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Schon wieder klatscht er flach auf die Brücke!",
+   "start": 0.12,
+   "ende": 2.966,
+   "woerter": [
+    {
+     "w": "Schon",
+     "start": 0.12,
+     "ende": 0.46
+    },
+    {
+     "w": "wieder",
+     "start": 0.49,
+     "ende": 0.872
+    },
+    {
+     "w": "klatscht",
+     "start": 0.902,
+     "ende": 1.368
+    },
+    {
+     "w": "er",
+     "start": 1.398,
+     "ende": 1.612
+    },
+    {
+     "w": "flach",
+     "start": 1.642,
+     "ende": 1.982
+    },
+    {
+     "w": "auf",
+     "start": 2.012,
+     "ende": 2.268
+    },
+    {
+     "w": "die",
+     "start": 2.298,
+     "ende": 2.554
+    },
+    {
+     "w": "Brücke!",
+     "start": 2.584,
+     "ende": 2.966
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Kopf runter.",
+   "start": 3.616,
+   "ende": 4.326,
+   "woerter": [
+    {
+     "w": "Kopf",
+     "start": 3.616,
+     "ende": 3.914
+    },
+    {
+     "w": "runter.",
+     "start": 3.944,
+     "ende": 4.326
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Strich.",
+   "start": 4.576,
+   "ende": 4.958,
+   "woerter": [
+    {
+     "w": "Strich.",
+     "start": 4.576,
+     "ende": 4.958
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Weiter!",
+   "start": 5.208,
+   "ende": 5.59,
+   "woerter": [
+    {
+     "w": "Weiter!",
+     "start": 5.208,
+     "ende": 5.59
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Was soll das?",
+   "start": 6.34,
+   "ende": 7.21,
+   "woerter": [
+    {
+     "w": "Was",
+     "start": 6.34,
+     "ende": 6.596
+    },
+    {
+     "w": "soll",
+     "start": 6.626,
+     "ende": 6.924
+    },
+    {
+     "w": "das?",
+     "start": 6.954,
+     "ende": 7.21
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Studenten messen die Brücke!",
+   "start": 7.46,
+   "ende": 9.078,
+   "woerter": [
+    {
+     "w": "Studenten",
+     "start": 7.46,
+     "ende": 7.968
+    },
+    {
+     "w": "messen",
+     "start": 7.998,
+     "ende": 8.38
+    },
+    {
+     "w": "die",
+     "start": 8.41,
+     "ende": 8.666
+    },
+    {
+     "w": "Brücke!",
+     "start": 8.696,
+     "ende": 9.078
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Er ist der Kleinste.",
+   "start": 10.028,
+   "ende": 11.31,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 10.028,
+     "ende": 10.242
+    },
+    {
+     "w": "ist",
+     "start": 10.272,
+     "ende": 10.528
+    },
+    {
+     "w": "der",
+     "start": 10.558,
+     "ende": 10.814
+    },
+    {
+     "w": "Kleinste.",
+     "start": 10.844,
+     "ende": 11.31
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Also ist er das Lineal!",
+   "start": 12.46,
+   "ende": 13.986,
+   "woerter": [
+    {
+     "w": "Also",
+     "start": 12.46,
+     "ende": 12.758
+    },
+    {
+     "w": "ist",
+     "start": 12.788,
+     "ende": 13.044
+    },
+    {
+     "w": "er",
+     "start": 13.074,
+     "ende": 13.288
+    },
+    {
+     "w": "das",
+     "start": 13.318,
+     "ende": 13.574
+    },
+    {
+     "w": "Lineal!",
+     "start": 13.604,
+     "ende": 13.986
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Für die ganze Brücke!",
+   "start": 15.336,
+   "ende": 16.66,
+   "woerter": [
+    {
+     "w": "Für",
+     "start": 15.336,
+     "ende": 15.592
+    },
+    {
+     "w": "die",
+     "start": 15.622,
+     "ende": 15.878
+    },
+    {
+     "w": "ganze",
+     "start": 15.908,
+     "ende": 16.248
+    },
+    {
+     "w": "Brücke!",
+     "start": 16.278,
+     "ende": 16.66
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Hält er das durch?",
+   "start": 18.21,
+   "ende": 19.408,
+   "woerter": [
+    {
+     "w": "Hält",
+     "start": 18.21,
+     "ende": 18.508
+    },
+    {
+     "w": "er",
+     "start": 18.538,
+     "ende": 18.752
+    },
+    {
+     "w": "das",
+     "start": 18.782,
+     "ende": 19.038
+    },
+    {
+     "w": "durch?",
+     "start": 19.068,
+     "ende": 19.408
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Nein!",
+   "start": 22.458,
+   "ende": 22.756,
+   "woerter": [
+    {
+     "w": "Nein!",
+     "start": 22.458,
+     "ende": 22.756
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Egal.",
+   "start": 25.206,
+   "ende": 25.504,
+   "woerter": [
+    {
+     "w": "Egal.",
+     "start": 25.206,
+     "ende": 25.504
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Dann tragen sie ihn eben!",
+   "start": 25.754,
+   "ende": 27.364,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 25.754,
+     "ende": 26.052
+    },
+    {
+     "w": "tragen",
+     "start": 26.082,
+     "ende": 26.464
+    },
+    {
+     "w": "sie",
+     "start": 26.494,
+     "ende": 26.75
+    },
+    {
+     "w": "ihn",
+     "start": 26.78,
+     "ende": 27.036
+    },
+    {
+     "w": "eben!",
+     "start": 27.066,
+     "ende": 27.364
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Dreihundertvierundsechzig Komma vier Längen.",
+   "start": 32.414,
+   "ende": 34.704,
+   "woerter": [
+    {
+     "w": "Dreihundertvierundsechzig",
+     "start": 32.414,
+     "ende": 33.594
+    },
+    {
+     "w": "Komma",
+     "start": 33.624,
+     "ende": 33.964
+    },
+    {
+     "w": "vier",
+     "start": 33.994,
+     "ende": 34.292
+    },
+    {
+     "w": "Längen.",
+     "start": 34.322,
+     "ende": 34.704
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Und ein Ohr!",
+   "start": 35.354,
+   "ende": 36.182,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 35.354,
+     "ende": 35.61
+    },
+    {
+     "w": "ein",
+     "start": 35.64,
+     "ende": 35.896
+    },
+    {
+     "w": "Ohr!",
+     "start": 35.926,
+     "ende": 36.182
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Jahrzehnte später wird die Brücke repariert.",
+   "start": 37.732,
+   "ende": 40.258,
+   "woerter": [
+    {
+     "w": "Jahrzehnte",
+     "start": 37.732,
+     "ende": 38.282
+    },
+    {
+     "w": "später",
+     "start": 38.312,
+     "ende": 38.694
+    },
+    {
+     "w": "wird",
+     "start": 38.724,
+     "ende": 39.022
+    },
+    {
+     "w": "die",
+     "start": 39.052,
+     "ende": 39.308
+    },
+    {
+     "w": "Brücke",
+     "start": 39.338,
+     "ende": 39.72
+    },
+    {
+     "w": "repariert.",
+     "start": 39.75,
+     "ende": 40.258
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Striche weg!",
+   "start": 41.308,
+   "ende": 42.018,
+   "woerter": [
+    {
+     "w": "Striche",
+     "start": 41.308,
+     "ende": 41.732
+    },
+    {
+     "w": "weg!",
+     "start": 41.762,
+     "ende": 42.018
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Da kommt die Polizei.",
+   "start": 43.468,
+   "ende": 44.792,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 43.468,
+     "ende": 43.682
+    },
+    {
+     "w": "kommt",
+     "start": 43.712,
+     "ende": 44.052
+    },
+    {
+     "w": "die",
+     "start": 44.082,
+     "ende": 44.338
+    },
+    {
+     "w": "Polizei.",
+     "start": 44.368,
+     "ende": 44.792
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Ärger?",
+   "start": 46.042,
+   "ende": 46.382,
+   "woerter": [
+    {
+     "w": "Ärger?",
+     "start": 46.042,
+     "ende": 46.382
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Nein!",
+   "start": 48.032,
+   "ende": 48.33,
+   "woerter": [
+    {
+     "w": "Nein!",
+     "start": 48.032,
+     "ende": 48.33
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Sie will die Striche zurück!",
+   "start": 48.58,
+   "ende": 50.316,
+   "woerter": [
+    {
+     "w": "Sie",
+     "start": 48.58,
+     "ende": 48.836
+    },
+    {
+     "w": "will",
+     "start": 48.866,
+     "ende": 49.164
+    },
+    {
+     "w": "die",
+     "start": 49.194,
+     "ende": 49.45
+    },
+    {
+     "w": "Striche",
+     "start": 49.48,
+     "ende": 49.904
+    },
+    {
+     "w": "zurück!",
+     "start": 49.934,
+     "ende": 50.316
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "Damit meldet sie, wo es kracht.",
+   "start": 51.666,
+   "ende": 53.604,
+   "woerter": [
+    {
+     "w": "Damit",
+     "start": 51.666,
+     "ende": 52.006
+    },
+    {
+     "w": "meldet",
+     "start": 52.036,
+     "ende": 52.418
+    },
+    {
+     "w": "sie,",
+     "start": 52.448,
+     "ende": 52.704
+    },
+    {
+     "w": "wo",
+     "start": 52.734,
+     "ende": 52.948
+    },
+    {
+     "w": "es",
+     "start": 52.978,
+     "ende": 53.192
+    },
+    {
+     "w": "kracht.",
+     "start": 53.222,
+     "ende": 53.604
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "Und der Weltverband für Normen?",
+   "start": 55.054,
+   "ende": 56.916,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 55.054,
+     "ende": 55.31
+    },
+    {
+     "w": "der",
+     "start": 55.34,
+     "ende": 55.596
+    },
+    {
+     "w": "Weltverband",
+     "start": 55.626,
+     "ende": 56.218
+    },
+    {
+     "w": "für",
+     "start": 56.248,
+     "ende": 56.504
+    },
+    {
+     "w": "Normen?",
+     "start": 56.534,
+     "ende": 56.916
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "text": "Der bestimmt sogar die Größe vom A-vier-Blatt!",
+   "start": 58.066,
+   "ende": 60.794,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 58.066,
+     "ende": 58.322
+    },
+    {
+     "w": "bestimmt",
+     "start": 58.352,
+     "ende": 58.818
+    },
+    {
+     "w": "sogar",
+     "start": 58.848,
+     "ende": 59.188
+    },
+    {
+     "w": "die",
+     "start": 59.218,
+     "ende": 59.474
+    },
+    {
+     "w": "Größe",
+     "start": 59.504,
+     "ende": 59.844
+    },
+    {
+     "w": "vom",
+     "start": 59.874,
+     "ende": 60.13
+    },
+    {
+     "w": "A-vier-Blatt!",
+     "start": 60.16,
+     "ende": 60.794
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "text": "Er hat einen neuen Präsidenten.",
+   "start": 62.044,
+   "ende": 63.906,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 62.044,
+     "ende": 62.258
+    },
+    {
+     "w": "hat",
+     "start": 62.288,
+     "ende": 62.544
+    },
+    {
+     "w": "einen",
+     "start": 62.574,
+     "ende": 62.914
+    },
+    {
+     "w": "neuen",
+     "start": 62.944,
+     "ende": 63.284
+    },
+    {
+     "w": "Präsidenten.",
+     "start": 63.314,
+     "ende": 63.906
+    }
+   ]
+  },
+  {
+   "nr": 25,
+   "text": "Ist der sauer?",
+   "start": 64.156,
+   "ende": 65.068,
+   "woerter": [
+    {
+     "w": "Ist",
+     "start": 64.156,
+     "ende": 64.412
+    },
+    {
+     "w": "der",
+     "start": 64.442,
+     "ende": 64.698
+    },
+    {
+     "w": "sauer?",
+     "start": 64.728,
+     "ende": 65.068
+    }
+   ]
+  },
+  {
+   "nr": 26,
+   "text": "Der Präsident ist das Lineal!",
+   "start": 66.918,
+   "ende": 68.696,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 66.918,
+     "ende": 67.174
+    },
+    {
+     "w": "Präsident",
+     "start": 67.204,
+     "ende": 67.712
+    },
+    {
+     "w": "ist",
+     "start": 67.742,
+     "ende": 67.998
+    },
+    {
+     "w": "das",
+     "start": 68.028,
+     "ende": 68.284
+    },
+    {
+     "w": "Lineal!",
+     "start": 68.314,
+     "ende": 68.696
+    }
+   ]
+  }
+ ]
+}

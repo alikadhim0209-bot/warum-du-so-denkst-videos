@@ -1,0 +1,654 @@
+{
+ "vorlaeufig": true,
+ "dauer": 65.522,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Vor Finns Nase hängt Geld am Baum!",
+   "start": 0.12,
+   "ende": 2.344,
+   "woerter": [
+    {
+     "w": "Vor",
+     "start": 0.12,
+     "ende": 0.376
+    },
+    {
+     "w": "Finns",
+     "start": 0.406,
+     "ende": 0.746
+    },
+    {
+     "w": "Nase",
+     "start": 0.776,
+     "ende": 1.074
+    },
+    {
+     "w": "hängt",
+     "start": 1.104,
+     "ende": 1.444
+    },
+    {
+     "w": "Geld",
+     "start": 1.474,
+     "ende": 1.772
+    },
+    {
+     "w": "am",
+     "start": 1.802,
+     "ende": 2.016
+    },
+    {
+     "w": "Baum!",
+     "start": 2.046,
+     "ende": 2.344
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Er duckt sich drunter durch.",
+   "start": 2.794,
+   "ende": 4.53,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 2.794,
+     "ende": 3.008
+    },
+    {
+     "w": "duckt",
+     "start": 3.038,
+     "ende": 3.378
+    },
+    {
+     "w": "sich",
+     "start": 3.408,
+     "ende": 3.706
+    },
+    {
+     "w": "drunter",
+     "start": 3.736,
+     "ende": 4.16
+    },
+    {
+     "w": "durch.",
+     "start": 4.19,
+     "ende": 4.53
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Dabei ist er pleite!",
+   "start": 5.18,
+   "ende": 6.462,
+   "woerter": [
+    {
+     "w": "Dabei",
+     "start": 5.18,
+     "ende": 5.52
+    },
+    {
+     "w": "ist",
+     "start": 5.55,
+     "ende": 5.806
+    },
+    {
+     "w": "er",
+     "start": 5.836,
+     "ende": 6.05
+    },
+    {
+     "w": "pleite!",
+     "start": 6.08,
+     "ende": 6.462
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "„Leih mir was!“ Er kommt zurück.",
+   "start": 6.712,
+   "ende": 9.428,
+   "woerter": [
+    {
+     "w": "„Leih",
+     "start": 6.712,
+     "ende": 7.01
+    },
+    {
+     "w": "mir",
+     "start": 7.04,
+     "ende": 7.296
+    },
+    {
+     "w": "was!“",
+     "start": 7.326,
+     "ende": 7.582
+    },
+    {
+     "w": "Er",
+     "start": 8.432,
+     "ende": 8.646
+    },
+    {
+     "w": "kommt",
+     "start": 8.676,
+     "ende": 9.016
+    },
+    {
+     "w": "zurück.",
+     "start": 9.046,
+     "ende": 9.428
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Sieht er es jetzt?",
+   "start": 9.678,
+   "ende": 10.876,
+   "woerter": [
+    {
+     "w": "Sieht",
+     "start": 9.678,
+     "ende": 10.018
+    },
+    {
+     "w": "er",
+     "start": 10.048,
+     "ende": 10.262
+    },
+    {
+     "w": "es",
+     "start": 10.292,
+     "ende": 10.506
+    },
+    {
+     "w": "jetzt?",
+     "start": 10.536,
+     "ende": 10.876
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Moment!",
+   "start": 15.326,
+   "ende": 15.708,
+   "woerter": [
+    {
+     "w": "Moment!",
+     "start": 15.326,
+     "ende": 15.708
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Wer hängt da Geld auf?",
+   "start": 15.958,
+   "ende": 17.442,
+   "woerter": [
+    {
+     "w": "Wer",
+     "start": 15.958,
+     "ende": 16.214
+    },
+    {
+     "w": "hängt",
+     "start": 16.244,
+     "ende": 16.584
+    },
+    {
+     "w": "da",
+     "start": 16.614,
+     "ende": 16.828
+    },
+    {
+     "w": "Geld",
+     "start": 16.858,
+     "ende": 17.156
+    },
+    {
+     "w": "auf?",
+     "start": 17.186,
+     "ende": 17.442
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Wie übersieht man das?",
+   "start": 23.892,
+   "ende": 25.258,
+   "woerter": [
+    {
+     "w": "Wie",
+     "start": 23.892,
+     "ende": 24.148
+    },
+    {
+     "w": "übersieht",
+     "start": 24.178,
+     "ende": 24.686
+    },
+    {
+     "w": "man",
+     "start": 24.716,
+     "ende": 24.972
+    },
+    {
+     "w": "das?",
+     "start": 25.002,
+     "ende": 25.258
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Forscher hängten echtes Geld über einen Uni-Weg.",
+   "start": 26.108,
+   "ende": 28.92,
+   "woerter": [
+    {
+     "w": "Forscher",
+     "start": 26.108,
+     "ende": 26.574
+    },
+    {
+     "w": "hängten",
+     "start": 26.604,
+     "ende": 27.028
+    },
+    {
+     "w": "echtes",
+     "start": 27.058,
+     "ende": 27.44
+    },
+    {
+     "w": "Geld",
+     "start": 27.47,
+     "ende": 27.768
+    },
+    {
+     "w": "über",
+     "start": 27.798,
+     "ende": 28.096
+    },
+    {
+     "w": "einen",
+     "start": 28.126,
+     "ende": 28.466
+    },
+    {
+     "w": "Uni-Weg.",
+     "start": 28.496,
+     "ende": 28.92
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Fast alle wichen aus.",
+   "start": 29.47,
+   "ende": 30.794,
+   "woerter": [
+    {
+     "w": "Fast",
+     "start": 29.47,
+     "ende": 29.768
+    },
+    {
+     "w": "alle",
+     "start": 29.798,
+     "ende": 30.096
+    },
+    {
+     "w": "wichen",
+     "start": 30.126,
+     "ende": 30.508
+    },
+    {
+     "w": "aus.",
+     "start": 30.538,
+     "ende": 30.794
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Am Handy sahen es nur sechs von hundert!",
+   "start": 32.244,
+   "ende": 34.838,
+   "woerter": [
+    {
+     "w": "Am",
+     "start": 32.244,
+     "ende": 32.458
+    },
+    {
+     "w": "Handy",
+     "start": 32.488,
+     "ende": 32.828
+    },
+    {
+     "w": "sahen",
+     "start": 32.858,
+     "ende": 33.198
+    },
+    {
+     "w": "es",
+     "start": 33.228,
+     "ende": 33.442
+    },
+    {
+     "w": "nur",
+     "start": 33.472,
+     "ende": 33.728
+    },
+    {
+     "w": "sechs",
+     "start": 33.758,
+     "ende": 34.098
+    },
+    {
+     "w": "von",
+     "start": 34.128,
+     "ende": 34.384
+    },
+    {
+     "w": "hundert!",
+     "start": 34.414,
+     "ende": 34.838
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Ohne Handy?",
+   "start": 35.588,
+   "ende": 36.256,
+   "woerter": [
+    {
+     "w": "Ohne",
+     "start": 35.588,
+     "ende": 35.886
+    },
+    {
+     "w": "Handy?",
+     "start": 35.916,
+     "ende": 36.256
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Auch nur zwanzig.",
+   "start": 36.506,
+   "ende": 37.544,
+   "woerter": [
+    {
+     "w": "Auch",
+     "start": 36.506,
+     "ende": 36.804
+    },
+    {
+     "w": "nur",
+     "start": 36.834,
+     "ende": 37.09
+    },
+    {
+     "w": "zwanzig.",
+     "start": 37.12,
+     "ende": 37.544
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "„Leg mal auf!“, ruft es aus dem Handy.",
+   "start": 42.694,
+   "ende": 45.036,
+   "woerter": [
+    {
+     "w": "„Leg",
+     "start": 42.694,
+     "ende": 42.95
+    },
+    {
+     "w": "mal",
+     "start": 42.98,
+     "ende": 43.236
+    },
+    {
+     "w": "auf!“,",
+     "start": 43.266,
+     "ende": 43.522
+    },
+    {
+     "w": "ruft",
+     "start": 43.552,
+     "ende": 43.85
+    },
+    {
+     "w": "es",
+     "start": 43.88,
+     "ende": 44.094
+    },
+    {
+     "w": "aus",
+     "start": 44.124,
+     "ende": 44.38
+    },
+    {
+     "w": "dem",
+     "start": 44.41,
+     "ende": 44.666
+    },
+    {
+     "w": "Handy.",
+     "start": 44.696,
+     "ende": 45.036
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Geld!",
+   "start": 48.286,
+   "ende": 48.584,
+   "woerter": [
+    {
+     "w": "Geld!",
+     "start": 48.286,
+     "ende": 48.584
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Er ruft zurück.",
+   "start": 48.834,
+   "ende": 49.788,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 48.834,
+     "ende": 49.048
+    },
+    {
+     "w": "ruft",
+     "start": 49.078,
+     "ende": 49.376
+    },
+    {
+     "w": "zurück.",
+     "start": 49.406,
+     "ende": 49.788
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Im Busch klingelt es.",
+   "start": 50.538,
+   "ende": 51.862,
+   "woerter": [
+    {
+     "w": "Im",
+     "start": 50.538,
+     "ende": 50.752
+    },
+    {
+     "w": "Busch",
+     "start": 50.782,
+     "ende": 51.122
+    },
+    {
+     "w": "klingelt",
+     "start": 51.152,
+     "ende": 51.618
+    },
+    {
+     "w": "es.",
+     "start": 51.648,
+     "ende": 51.862
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Seine Schwester lacht sich kaputt.",
+   "start": 53.912,
+   "ende": 55.9,
+   "woerter": [
+    {
+     "w": "Seine",
+     "start": 53.912,
+     "ende": 54.252
+    },
+    {
+     "w": "Schwester",
+     "start": 54.282,
+     "ende": 54.79
+    },
+    {
+     "w": "lacht",
+     "start": 54.82,
+     "ende": 55.16
+    },
+    {
+     "w": "sich",
+     "start": 55.19,
+     "ende": 55.488
+    },
+    {
+     "w": "kaputt.",
+     "start": 55.518,
+     "ende": 55.9
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Und über ihr?",
+   "start": 58.35,
+   "ende": 59.22,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 58.35,
+     "ende": 58.606
+    },
+    {
+     "w": "über",
+     "start": 58.636,
+     "ende": 58.934
+    },
+    {
+     "w": "ihr?",
+     "start": 58.964,
+     "ende": 59.22
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Da hängt von Anfang an sein Geschenk!",
+   "start": 59.47,
+   "ende": 61.82,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 59.47,
+     "ende": 59.684
+    },
+    {
+     "w": "hängt",
+     "start": 59.714,
+     "ende": 60.054
+    },
+    {
+     "w": "von",
+     "start": 60.084,
+     "ende": 60.34
+    },
+    {
+     "w": "Anfang",
+     "start": 60.37,
+     "ende": 60.752
+    },
+    {
+     "w": "an",
+     "start": 60.782,
+     "ende": 60.996
+    },
+    {
+     "w": "sein",
+     "start": 61.026,
+     "ende": 61.324
+    },
+    {
+     "w": "Geschenk!",
+     "start": 61.354,
+     "ende": 61.82
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Genau dafür ist er pleite!",
+   "start": 62.37,
+   "ende": 64.022,
+   "woerter": [
+    {
+     "w": "Genau",
+     "start": 62.37,
+     "ende": 62.71
+    },
+    {
+     "w": "dafür",
+     "start": 62.74,
+     "ende": 63.08
+    },
+    {
+     "w": "ist",
+     "start": 63.11,
+     "ende": 63.366
+    },
+    {
+     "w": "er",
+     "start": 63.396,
+     "ende": 63.61
+    },
+    {
+     "w": "pleite!",
+     "start": 63.64,
+     "ende": 64.022
+    }
+   ]
+  }
+ ]
+}

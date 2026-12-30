@@ -1,0 +1,669 @@
+{
+ "vorlaeufig": true,
+ "dauer": 69.088,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Sechs Uhr früh.",
+   "start": 0.12,
+   "ende": 1.074,
+   "woerter": [
+    {
+     "w": "Sechs",
+     "start": 0.12,
+     "ende": 0.46
+    },
+    {
+     "w": "Uhr",
+     "start": 0.49,
+     "ende": 0.746
+    },
+    {
+     "w": "früh.",
+     "start": 0.776,
+     "ende": 1.074
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Aus einem Strohberg platzt ein Bauer im Schlafanzug!",
+   "start": 1.324,
+   "ende": 4.422,
+   "woerter": [
+    {
+     "w": "Aus",
+     "start": 1.324,
+     "ende": 1.58
+    },
+    {
+     "w": "einem",
+     "start": 1.61,
+     "ende": 1.95
+    },
+    {
+     "w": "Strohberg",
+     "start": 1.98,
+     "ende": 2.488
+    },
+    {
+     "w": "platzt",
+     "start": 2.518,
+     "ende": 2.9
+    },
+    {
+     "w": "ein",
+     "start": 2.93,
+     "ende": 3.186
+    },
+    {
+     "w": "Bauer",
+     "start": 3.216,
+     "ende": 3.556
+    },
+    {
+     "w": "im",
+     "start": 3.586,
+     "ende": 3.8
+    },
+    {
+     "w": "Schlafanzug!",
+     "start": 3.83,
+     "ende": 4.422
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "„Nur Stroh!“, erklärt er der Nachbarin.",
+   "start": 5.272,
+   "ende": 7.42,
+   "woerter": [
+    {
+     "w": "„Nur",
+     "start": 5.272,
+     "ende": 5.528
+    },
+    {
+     "w": "Stroh!“,",
+     "start": 5.558,
+     "ende": 5.898
+    },
+    {
+     "w": "erklärt",
+     "start": 5.928,
+     "ende": 6.352
+    },
+    {
+     "w": "er",
+     "start": 6.382,
+     "ende": 6.596
+    },
+    {
+     "w": "der",
+     "start": 6.626,
+     "ende": 6.882
+    },
+    {
+     "w": "Nachbarin.",
+     "start": 6.912,
+     "ende": 7.42
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Und warum raucht es?",
+   "start": 10.27,
+   "ende": 11.552,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 10.27,
+     "ende": 10.526
+    },
+    {
+     "w": "warum",
+     "start": 10.556,
+     "ende": 10.896
+    },
+    {
+     "w": "raucht",
+     "start": 10.926,
+     "ende": 11.308
+    },
+    {
+     "w": "es?",
+     "start": 11.338,
+     "ende": 11.552
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Da frisst die Kuh ein Loch ins Stroh.",
+   "start": 14.702,
+   "ende": 17.17,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 14.702,
+     "ende": 14.916
+    },
+    {
+     "w": "frisst",
+     "start": 14.946,
+     "ende": 15.328
+    },
+    {
+     "w": "die",
+     "start": 15.358,
+     "ende": 15.614
+    },
+    {
+     "w": "Kuh",
+     "start": 15.644,
+     "ende": 15.9
+    },
+    {
+     "w": "ein",
+     "start": 15.93,
+     "ende": 16.186
+    },
+    {
+     "w": "Loch",
+     "start": 16.216,
+     "ende": 16.514
+    },
+    {
+     "w": "ins",
+     "start": 16.544,
+     "ende": 16.8
+    },
+    {
+     "w": "Stroh.",
+     "start": 16.83,
+     "ende": 17.17
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Dahinter geht Licht an!",
+   "start": 18.02,
+   "ende": 19.428,
+   "woerter": [
+    {
+     "w": "Dahinter",
+     "start": 18.02,
+     "ende": 18.486
+    },
+    {
+     "w": "geht",
+     "start": 18.516,
+     "ende": 18.814
+    },
+    {
+     "w": "Licht",
+     "start": 18.844,
+     "ende": 19.184
+    },
+    {
+     "w": "an!",
+     "start": 19.214,
+     "ende": 19.428
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Vier Jahre lang darf das keiner sehen!",
+   "start": 23.178,
+   "ende": 25.57,
+   "woerter": [
+    {
+     "w": "Vier",
+     "start": 23.178,
+     "ende": 23.476
+    },
+    {
+     "w": "Jahre",
+     "start": 23.506,
+     "ende": 23.846
+    },
+    {
+     "w": "lang",
+     "start": 23.876,
+     "ende": 24.174
+    },
+    {
+     "w": "darf",
+     "start": 24.204,
+     "ende": 24.502
+    },
+    {
+     "w": "das",
+     "start": 24.532,
+     "ende": 24.788
+    },
+    {
+     "w": "keiner",
+     "start": 24.818,
+     "ende": 25.2
+    },
+    {
+     "w": "sehen!",
+     "start": 25.23,
+     "ende": 25.57
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Im Kindergarten malen alle ihr Zuhause.",
+   "start": 29.12,
+   "ende": 31.436,
+   "woerter": [
+    {
+     "w": "Im",
+     "start": 29.12,
+     "ende": 29.334
+    },
+    {
+     "w": "Kindergarten",
+     "start": 29.364,
+     "ende": 29.998
+    },
+    {
+     "w": "malen",
+     "start": 30.028,
+     "ende": 30.368
+    },
+    {
+     "w": "alle",
+     "start": 30.398,
+     "ende": 30.696
+    },
+    {
+     "w": "ihr",
+     "start": 30.726,
+     "ende": 30.982
+    },
+    {
+     "w": "Zuhause.",
+     "start": 31.012,
+     "ende": 31.436
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Sein Sohn?",
+   "start": 31.986,
+   "ende": 32.612,
+   "woerter": [
+    {
+     "w": "Sein",
+     "start": 31.986,
+     "ende": 32.284
+    },
+    {
+     "w": "Sohn?",
+     "start": 32.314,
+     "ende": 32.612
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Bleibt daheim.",
+   "start": 32.862,
+   "ende": 33.656,
+   "woerter": [
+    {
+     "w": "Bleibt",
+     "start": 32.862,
+     "ende": 33.244
+    },
+    {
+     "w": "daheim.",
+     "start": 33.274,
+     "ende": 33.656
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Endlich!",
+   "start": 37.606,
+   "ende": 38.03,
+   "woerter": [
+    {
+     "w": "Endlich!",
+     "start": 37.606,
+     "ende": 38.03
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Ein Schloss!",
+   "start": 42.88,
+   "ende": 43.59,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 42.88,
+     "ende": 43.136
+    },
+    {
+     "w": "Schloss!",
+     "start": 43.166,
+     "ende": 43.59
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Ohne Erlaubnis!",
+   "start": 45.64,
+   "ende": 46.476,
+   "woerter": [
+    {
+     "w": "Ohne",
+     "start": 45.64,
+     "ende": 45.938
+    },
+    {
+     "w": "Erlaubnis!",
+     "start": 45.968,
+     "ende": 46.476
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Damals galt:",
+   "start": 47.326,
+   "ende": 48.036,
+   "woerter": [
+    {
+     "w": "Damals",
+     "start": 47.326,
+     "ende": 47.708
+    },
+    {
+     "w": "galt:",
+     "start": 47.738,
+     "ende": 48.036
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Meckert das Amt vier Jahre nicht, darf ein Haus bleiben!",
+   "start": 48.286,
+   "ende": 51.746,
+   "woerter": [
+    {
+     "w": "Meckert",
+     "start": 48.286,
+     "ende": 48.71
+    },
+    {
+     "w": "das",
+     "start": 48.74,
+     "ende": 48.996
+    },
+    {
+     "w": "Amt",
+     "start": 49.026,
+     "ende": 49.282
+    },
+    {
+     "w": "vier",
+     "start": 49.312,
+     "ende": 49.61
+    },
+    {
+     "w": "Jahre",
+     "start": 49.64,
+     "ende": 49.98
+    },
+    {
+     "w": "nicht,",
+     "start": 50.01,
+     "ende": 50.35
+    },
+    {
+     "w": "darf",
+     "start": 50.38,
+     "ende": 50.678
+    },
+    {
+     "w": "ein",
+     "start": 50.708,
+     "ende": 50.964
+    },
+    {
+     "w": "Haus",
+     "start": 50.994,
+     "ende": 51.292
+    },
+    {
+     "w": "bleiben!",
+     "start": 51.322,
+     "ende": 51.746
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Ausgerechnet die Nachbarin ist vom Bauamt!",
+   "start": 52.396,
+   "ende": 54.838,
+   "woerter": [
+    {
+     "w": "Ausgerechnet",
+     "start": 52.396,
+     "ende": 53.03
+    },
+    {
+     "w": "die",
+     "start": 53.06,
+     "ende": 53.316
+    },
+    {
+     "w": "Nachbarin",
+     "start": 53.346,
+     "ende": 53.854
+    },
+    {
+     "w": "ist",
+     "start": 53.884,
+     "ende": 54.14
+    },
+    {
+     "w": "vom",
+     "start": 54.17,
+     "ende": 54.426
+    },
+    {
+     "w": "Bauamt!",
+     "start": 54.456,
+     "ende": 54.838
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "„Zu spät!“, jubelt er.",
+   "start": 56.188,
+   "ende": 57.386,
+   "woerter": [
+    {
+     "w": "„Zu",
+     "start": 56.188,
+     "ende": 56.402
+    },
+    {
+     "w": "spät!“,",
+     "start": 56.432,
+     "ende": 56.73
+    },
+    {
+     "w": "jubelt",
+     "start": 56.76,
+     "ende": 57.142
+    },
+    {
+     "w": "er.",
+     "start": 57.172,
+     "ende": 57.386
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Das Gericht sagt:",
+   "start": 58.736,
+   "ende": 59.774,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 58.736,
+     "ende": 58.992
+    },
+    {
+     "w": "Gericht",
+     "start": 59.022,
+     "ende": 59.446
+    },
+    {
+     "w": "sagt:",
+     "start": 59.476,
+     "ende": 59.774
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Solange er es versteckt, zählt die Zeit nicht!",
+   "start": 60.024,
+   "ende": 62.828,
+   "woerter": [
+    {
+     "w": "Solange",
+     "start": 60.024,
+     "ende": 60.448
+    },
+    {
+     "w": "er",
+     "start": 60.478,
+     "ende": 60.692
+    },
+    {
+     "w": "es",
+     "start": 60.722,
+     "ende": 60.936
+    },
+    {
+     "w": "versteckt,",
+     "start": 60.966,
+     "ende": 61.474
+    },
+    {
+     "w": "zählt",
+     "start": 61.504,
+     "ende": 61.844
+    },
+    {
+     "w": "die",
+     "start": 61.874,
+     "ende": 62.13
+    },
+    {
+     "w": "Zeit",
+     "start": 62.16,
+     "ende": 62.458
+    },
+    {
+     "w": "nicht!",
+     "start": 62.488,
+     "ende": 62.828
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Jahre später ist das Schloss weg.",
+   "start": 63.978,
+   "ende": 66.042,
+   "woerter": [
+    {
+     "w": "Jahre",
+     "start": 63.978,
+     "ende": 64.318
+    },
+    {
+     "w": "später",
+     "start": 64.348,
+     "ende": 64.73
+    },
+    {
+     "w": "ist",
+     "start": 64.76,
+     "ende": 65.016
+    },
+    {
+     "w": "das",
+     "start": 65.046,
+     "ende": 65.302
+    },
+    {
+     "w": "Schloss",
+     "start": 65.332,
+     "ende": 65.756
+    },
+    {
+     "w": "weg.",
+     "start": 65.786,
+     "ende": 66.042
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Nur ein Strohballen wackelt noch.",
+   "start": 66.592,
+   "ende": 68.538,
+   "woerter": [
+    {
+     "w": "Nur",
+     "start": 66.592,
+     "ende": 66.848
+    },
+    {
+     "w": "ein",
+     "start": 66.878,
+     "ende": 67.134
+    },
+    {
+     "w": "Strohballen",
+     "start": 67.164,
+     "ende": 67.756
+    },
+    {
+     "w": "wackelt",
+     "start": 67.786,
+     "ende": 68.21
+    },
+    {
+     "w": "noch.",
+     "start": 68.24,
+     "ende": 68.538
+    }
+   ]
+  }
+ ]
+}

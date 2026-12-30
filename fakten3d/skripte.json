@@ -19816,5 +19816,915 @@
    }
   ],
   "offen": "Fast alle Quellen nur als Suchauszüge gelesen, nur Wikipedia wurde als Seite ausgelesen. Die Umschulung von Polizisten steht bei Beautiful Trouble und RT, eine Quelle kann von der anderen abstammen. Darum zeigt der Film sie nur an der erfundenen Figur und nennt keine Zahl. „Ersetzte“ heißt nicht, dass es gar keine Polizei oder Strafen mehr gab, das stellt die Beschreibung klar.\n\nGeändert gegenüber der ersten Fassung: Rückblende mit dem Polizisten gestrichen (sie war laut Anleitung verboten und verriet das Ende). Die Spur legt jetzt die blaue Kringel-Unterschrift auf dem Strafzettel in Bild 7, die in Bild 21 wiederkommt. Auch die Polizeimütze am Haken in Bild 11 ist weg, sie hätte die Auflösung verraten. Doppelte Frage „Wer ist das / Wer ist der Kerl“ ersetzt. Die Auto-Szene hängt jetzt durch eine Frage an der Geschichte. Der Bus und die Uhr am zweiten Tag gehen auf.\n\nRechnung: 91 Wörter durch 2,8 sind 32,5 Sekunden, dazu 29,7 Sekunden Pausen, zusammen 62,2 Sekunden.\n\nFür den Bau: Ramón darf in Bild 7 nur mit einer Braue zucken. Der Kringel muss in Bild 7 und 21 gleich groß und gleich blau sein, über der Untertitelzeile. Der Polizist in Bild 11 darf nicht wie Ramón aussehen. Bei allen Sprüngen über Rot ist die Fahrbahn leer und der Bus steht. Ramón steigt am Anfang von Bild 22 schon in den Absprung ein, die Tasche nimmt er am Ende von Bild 21 vom Laternenmast. Der Kern der Bindung an die Bürohinweise ist geprüft: keine Zahlen, keine Unfallwirkung, Meinung als Meinung, Bürgermeister ohne Namen und Ähnlichkeit, Pantomimen statt Clowns."
+ },
+ "102-geld-am-baum": {
+  "kanal": "Die Psyche",
+  "vier_saetze": {
+   "neu": "Man kann sauber um etwas herumgehen und es trotzdem nicht bemerken: Leute wichen einem Ast mit echtem Geld aus und sahen das Geld nicht.",
+   "irrtum": "Alle glauben: Was genau vor meiner Nase hängt, das sehe ich doch.",
+   "uhr": "Die Hand im Busch wird immer verzweifelter: erst drei Scheine am Ast, dann eine ganze Leine voll mit Glocke, dann ein riesiger Pfeil. Und Finn geht jedes Mal wieder weg.",
+   "beweis": "Der echte Versuch an einem Uni-Weg (Hyman und Kollegen, 2014): Am Handy sahen das Geld nur sechs von hundert, ohne Handy auch nur zwanzig. Merkbild: Das lila Geschenk hängt von Bild 1 an sichtbar im Film."
+  },
+  "muster": "Vorbild: Kasse (Die Psyche, TikTok 206.286, Alltag mit einem Menschen in Not) | Muster: 1. Sekunde 0 bis 3 ein Mensch mitten in einer Bewegung, die nicht zu seinem Problem passt. 2. Offene Frage: Wann sieht er es endlich? 3. Zweiter Haken bei rund 18 Sekunden: Eine Hand im Busch hängt noch mehr auf, wer ist das? 4. Niemand hatte die ganze Zeit recht: Die Lachende hat genau dasselbe übersehen, und der Zuschauer vielleicht auch. 5. Rund 66 Sekunden, Titel aus zwei kurzen Sätzen mit Widerspruch. | neu: Thema, Figuren, Ort, Wendung, erster Satz, Titel (6 von 6 neu)",
+  "geschichte": "Finn ist pleite und bettelt am Handy um Geld. Dabei läuft er im Kreis um einen Baum, an dem genau vor seiner Nase drei Geldscheine hängen. Er duckt sich nur drunter durch. Er kommt zurück, aber er tupft sich mit einem Schein nur die Tränen ab und lässt ihn wieder los. Deshalb greift eine Hand im grünen Handschuh aus dem Busch und legt nach: erst zwei Scheine an einer Leine, dann zieht sie eine ganze Leine voll Geld über den Weg, mit Glocke. Er hält sich nur das Ohr zu. Wie übersieht man das? Im echten Versuch ging es den meisten so, auch ohne Handy. Die Hand hält ihm einen riesigen Pfeil hin, aber er fächelt sich damit Luft zu. Da sagt das Handy: Leg mal auf! Er legt auf, schaut hoch und sieht endlich das Geld. Er ruft sofort zurück, und es klingelt im Busch. Dort sitzt seine Schwester, die er die ganze Zeit angebettelt hat, und lacht sich kaputt. Aber über ihr baumelt ein lila Geschenk von ihm. Dafür ist sein Geld weg. Es hing von der ersten Sekunde an im Bild, sie hat es sogar mit der Hand weggeschoben, denn sie hat ja auch telefoniert. Dann klingelt sein Handy, und er duckt sich wieder unter den drei Scheinen am Ast durch.",
+  "skript": "Vor Finns Nase hängt Geld am Baum! Er duckt sich drunter durch. Dabei ist er pleite! „Leih mir was!“ Er kommt zurück. Sieht er es jetzt? Moment! Wer hängt da Geld auf? Wie übersieht man das? Forscher hängten echtes Geld über einen Uni-Weg. Fast alle wichen aus. Am Handy sahen es nur sechs von hundert! Ohne Handy? Auch nur zwanzig. „Leg mal auf!“, ruft es aus dem Handy. Geld! Er ruft zurück. Im Busch klingelt es. Seine Schwester lacht sich kaputt. Und über ihr? Da hängt von Anfang an sein Geschenk! Genau dafür ist er pleite!",
+  "stimme": "[excited] Vor Finns Nase hängt … Geld am Baum! [surprised] Er duckt sich drunter durch. Dabei ist er … pleite! [desperate] „Leih mir was!“ [hopeful] Er kommt zurück. Sieht er es … jetzt? [suspicious] Moment! Wer hängt da … Geld auf? [curious] Wie übersieht man das? [calm] Forscher hängten echtes Geld über einen Uni-Weg. Fast alle wichen aus. [surprised] Am Handy sahen es nur … sechs von hundert! [curious] Ohne Handy? … Auch nur zwanzig. [firmly] „Leg mal auf!“, ruft es aus dem Handy. [excited] Geld! Er ruft zurück. [whispers] Im Busch … klingelt es. [amused] Seine Schwester lacht sich kaputt. [mischievously] Und über ihr? Da hängt … von Anfang an … sein Geschenk! [warmly] Genau dafür ist er … pleite!",
+  "hook_text": "Er sieht es nicht!",
+  "erstes_bild": "Heller Morgen im Park, Kamera dicht unter dem Ast, schräg von unten durch drei flatternde, orange gemalte Comic-Scheine mit großer 10. Finn kommt mit großen Schritten auf uns zu, Handy am rechten Ohr, Mund weit offen, Brauen hoch, freie Hand rudert durch die Luft. Genau vor den Scheinen taucht er in einer großen Bewegung nach links unten weg, seine Locken fliegen hinterher. Gesicht und Scheine sind zusammen in der oberen Bildhälfte. Ganz rechts oben baumelt klein, aber erkennbar ein lila Päckchen über einem Busch, ohne dass etwas darauf hinweist. Vorschaubild-Idee 5: Ein Schein liegt für einen Moment wie ein Balken vor seinen Augen.",
+  "schleife": "Der vorletzte Satz sagt „von Anfang an“ und schickt die Leute zurück zum Anfang, denn das lila Päckchen hängt dort wirklich schon im Bild. Der letzte Satz „Dafür ist er pleite!“ beantwortet das „Dabei ist er pleite!“ vom Anfang. Im letzten Bild klingelt Finns Handy, er nimmt es ans rechte Ohr, reißt den Mund auf, stürmt los und duckt sich unter den drei Scheinen am Ast nach links unten weg: gleiche Kamera, gleiche Haltung, gleiche Bildlage wie Bild 1. Der Schnitt sitzt mitten im Ducken.",
+  "titel": "Er bettelt um GELD. Es hängt vor seiner NASE",
+  "beschreibung": "Den Versuch mit dem Geldbaum gab es wirklich: Ein Forscherteam in den USA hängte drei echte Dollarscheine an Zweige, die über einen Weg an einer Uni ragten. Fast alle wichen den Zweigen aus. Das Geld bemerkten aber nur 6 Prozent der Leute, die telefonierten oder tippten. Ehrlich dazu: Auch ohne Handy waren es nur 20 Prozent. Man kann also einem Ding ausweichen, ohne zu merken, was es ist. Finn, die Hand im Busch, die Leine, die Glocke und der Pfeil sind frei erfunden und nur unser Spaß. Quelle: Frontiers in Psychology, 2014, „Failure to see money on a tree“. #Psychologie #Handy #Aufmerksamkeit #Geld #Shorts",
+  "kommentar": "Was hing, lag oder stand schon mal direkt vor deiner Nase, während du es überall gesucht hast? Und wer hat es dann gefunden?",
+  "tags": [
+   "Psychologie",
+   "Aufmerksamkeit",
+   "Handy",
+   "Geld",
+   "Experiment",
+   "Unaufmerksamkeitsblindheit",
+   "Wahrnehmung",
+   "Alltag",
+   "Lustig",
+   "Shorts"
+  ],
+  "figuren": [
+   {
+    "name": "Finn (erfunden)",
+    "aussehen": "Anfang zwanzig, mittelgroß, weich und kräftig gebaut, helle, warm goldene Haut ohne Sommersprossen, hübsches breites Gesicht mit klarer Kieferlinie und Grübchen im Kinn, dichter Schopf honigblonder Locken bis über die Ohren, haselnussbraune große Augen mit Lichtpunkt, dichte bewegliche Brauen, glatt rasiert, keine Brille. Königsblaue Collegejacke mit weißen Ärmeln bis zum Handgelenk, offen über einem weißen Shirt mit dem Kanalzeichen auf der Brust, dunkelgraue Jeans, rote Turnschuhe. Handy immer in der rechten Hand. Kleidung in allen Bildern gleich.",
+    "rolle": "Pleite, verzweifelt, redet mit dem ganzen Körper und läuft beim Telefonieren im Kreis. Er wird nie verspottet und hat am Ende den liebsten Grund für seine leere Tasche."
+   },
+   {
+    "name": "Die Schwester (erfunden, im Film ohne Namen)",
+    "aussehen": "Anfang dreißig, klein und sportlich, dieselbe warm goldene Haut und dieselben honigblonden Locken wie Finn, lang und mit einem korallenroten Tuch hochgebunden, herzförmiges Gesicht mit hohen Wangen, haselnussbraune Augen mit Lichtpunkt, breites freches Lächeln. Korallenroter Pulli mit Ärmeln bis zum Handgelenk, olivgrüne Latzhose, grüne Gartenhandschuhe mit langem grünem Schaft, ein paar Blätter im Haar, Wäscheklammern am Träger. Bis Bild 20 sieht man von ihr NUR den grünen Handschuh mit Schaft, nie Haare, Pulli, Gesicht oder Handy.",
+    "rolle": "Die geheimnisvolle Hand im Busch. Wird immer ungeduldiger, lacht am Ende und hat genau dasselbe übersehen wie er."
+   },
+   {
+    "name": "Leute auf dem Uni-Weg (Statisten, erfunden)",
+    "aussehen": "Eine Frau Mitte vierzig, groß, tiefbraune warme Haut, kurze schwarze Naturlocken, senfgelber Mantel, Handy am Ohr. Ein Mann um die sechzig, schmal, ostasiatische Züge, silbergraues Haar, grauer Pullover, Rucksack, ohne Handy. Dazu im Zählbild einfache kleine Figuren in bunter Kleidung.",
+    "rolle": "Zeigen den echten Versuch ohne Worte."
+   }
+  ],
+  "bilder": [
+   {
+    "satz": "Vor Finns Nase hängt Geld am Baum!",
+    "bild": "PARK, Weg unter dem Ast. Finn kommt mit Handy am rechten Ohr, Mund weit offen, auf uns zugestürmt. Genau drei orange gemalte Comic-Scheine mit großer 10 flattern an Wäscheklammern in Augenhöhe zwischen ihm und uns. Rechts oben baumelt klein ein lila Päckchen mit Goldband an einem höheren Ast über dem Busch, erkennbar, aber nicht betont. Zeichen: @die.psyche_22 mit 22 auf der Brust seines weißen Shirts in der offenen Jacke, nahe der Bildmitte.",
+    "kamera": "Dicht unter dem Ast, schräg von unten durch die Scheine hindurch, schnelle weiche Fahrt auf Finn zu.",
+    "ton": "alltag-schritte_stein, effekt-flap leise für die Scheine, raum-voegel_garten, musik-verspielt_1 leise",
+    "stille": 0.2
+   },
+   {
+    "satz": "Er duckt sich drunter durch.",
+    "bild": "PARK, gleiche Richtung. Finn taucht in einem großen, eleganten Bogen nach links unten unter den Scheinen weg, seine Locken streifen sie, alle drei schaukeln. Er schaut dabei an ihnen vorbei ins Leere und redet weiter. Das Päckchen hängt weiter rechts oben.",
+    "kamera": "Kamera taucht mit ihm mit und kommt mit ihm wieder hoch.",
+    "ton": "effekt-swish auf dem Ducken, alltag-schein",
+    "stille": 0.4
+   },
+   {
+    "satz": "Dabei ist er pleite! „Leih mir was!“",
+    "bild": "PARK, zwei Schritte weiter. Auf „pleite“ zieht Finn mit der freien linken Hand die leere Hosentasche nach außen, ein einzelner Knopf fällt heraus und hüpft auf dem Weg. Dann fleht er ins Handy, Augen riesig. Hinter ihm schaukeln gut sichtbar die drei Scheine. Zeichen: Shirt wie in Bild 1.",
+    "kamera": "Halbnah von vorn, Finn bleibt in der Bildmitte, auf „pleite“ kleiner Ruck.",
+    "ton": "alltag-stoff_jacke, neu-flummi_hopp für den Knopf, effekt-boing leise",
+    "stille": 0.6
+   },
+   {
+    "satz": "Er kommt zurück. Sieht er es jetzt?",
+    "bild": "PARK. Finn läuft beim Telefonieren im Kreis um den Baumstamm, kommt dahinter hervor und wieder auf die Scheine zu, noch verzweifelter, Tränen in den Augen. Direkt vor dem mittleren Schein bleibt er abrupt stehen, die Nase eine Handbreit davor. Seine freie Hand geht langsam hoch zum Schein. Zeichen: gemaltes Holzschild am Baumstamm hinter ihm, ganz im Bild.",
+    "kamera": "Seitlich mitlaufend um den Stamm, dann langsame Fahrt auf Gesicht und Schein.",
+    "ton": "alltag-schritte_stein_2, kurzer Riser aus horror-spannung_steigt, bricht ab",
+    "stille": 0.4
+   },
+   {
+    "satz": "",
+    "bild": "PARK, nah. Er greift den hängenden Schein, tupft sich damit die Tränen ab, erst links, dann rechts, und nickt dankbar ins Leere, das Handy die ganze Zeit am Ohr. Der Schein bleibt dabei an seiner Klammer am biegsamen Zweig.",
+    "kamera": "Nah von vorn, Gesicht und Schein oben im Bild.",
+    "ton": "neu-kind_schnieft, alltag-papier_leicht, musik-verspielt_1 hält kurz an",
+    "stille": 2.4
+   },
+   {
+    "satz": "",
+    "bild": "PARK. Er lässt los, der Zweig schnellt hoch, der nasse Schein klatscht ihm sanft auf die Stirn. Er wischt ihn weg wie eine Fliege und läuft weiter um den Baum aus dem Bild. Der Busch hinter ihm zittert einmal.",
+    "kamera": "Halbnah, schwenkt nicht mit, sondern bleibt auf Zweig und Busch.",
+    "ton": "eigene-gummi-schlag sehr leise, neu-klaps_stoff, neu-laub_rascheln für den Busch",
+    "stille": 1.4
+   },
+   {
+    "satz": "Moment! Wer hängt da Geld auf?",
+    "bild": "PARK, am Busch. Auf „Wer“ schiebt sich eine Hand im grünen Gartenhandschuh aus den Blättern, schiebt achtlos das lila Päckchen zur Seite, das im Weg baumelt, und klammert einen neuen Schein an eine Wäscheleine, die aus dem Busch kommt. Klick. Noch einer. Klick. Von der Person sieht man nur den Handschuh mit langem grünem Schaft.",
+    "kamera": "Weiche Fahrt vom leeren Weg auf Busch und Hand, leicht von oben.",
+    "ton": "neu-laub_rascheln, alltag-klick_trocken je Klammer, musik-spannung_1 setzt leise ein",
+    "stille": 1
+   },
+   {
+    "satz": "",
+    "bild": "PARK. Die Hand zieht kräftig an der Leine, und mit jedem Ruck fährt mehr Geld aus dem Busch quer über den Weg, bis eine ganze Reihe flatternder Scheine dort hängt, in der Mitte eine goldene Glocke. Die Hand reckt zufrieden den Daumen hoch. Der Ast mit den ersten drei Scheinen ist daneben unverändert. Zeichen: Holzschild am Stamm, daneben, ganz im Bild.",
+    "kamera": "Fest von vorn auf Augenhöhe, am Ende kleine Fahrt auf Glocke und Daumen.",
+    "ton": "neu-seil_ziehen, alltag-scheine_zaehlen, effekt-ding für die Glocke",
+    "stille": 2.4
+   },
+   {
+    "satz": "",
+    "bild": "PARK. Finn kommt wieder um den Baum, muss diesmal tief in die Hocke und watschelt im Entengang unter der Geldleine durch, Handy am Ohr. Sein Kopf stößt die Glocke an, sie bimmelt laut neben ihm. Er verzieht genervt das Gesicht, hält sich mit der linken Hand das freie Ohr zu, damit er das Handy besser hört, und watschelt weiter.",
+    "kamera": "Von tief unten seitlich, Kamera gleitet mit ihm unter der Leine durch.",
+    "ton": "alltag-ladenglocke auf dem Anstoßen, effekt-flap, neu-socken_rutschen leise",
+    "stille": 2.8
+   },
+   {
+    "satz": "Wie übersieht man das?",
+    "bild": "PARK, nah. Finn richtet sich auf, klatscht sich verzweifelt an die Wange, hinter ihm wehen lauter Scheine. Er reißt die Augen auf und schaut haarscharf an allem vorbei.",
+    "kamera": "Schnelle Fahrt auf seine Augen, weich abgebremst.",
+    "ton": "effekt-whoosh_sanft, effekt-boing leise",
+    "stille": 0.6
+   },
+   {
+    "satz": "Forscher hängten echtes Geld über einen Uni-Weg.",
+    "bild": "UNI-WEG, helle Backsteinhäuser. An Zweigen über dem Weg hängen genau drei grüne gemalte Scheine mit Dollarzeichen. Eine Hand im weißen Kittelärmel steckt gerade den letzten fest und zieht sich zurück. Zeichen: Emailleschild an einem Fahrradständer nahe der Bildmitte.",
+    "kamera": "Kranfahrt von den Scheinen hinunter auf den Weg, auf dem Leute kommen.",
+    "ton": "alltag-schein, raum-menge_murmelt sehr leise, Musik läuft durch",
+    "stille": 0.3
+   },
+   {
+    "satz": "Fast alle wichen aus.",
+    "bild": "UNI-WEG. Die Frau im senfgelben Mantel mit Handy am Ohr beugt sich im Gehen nach links um den Zweig herum, dicht hinter ihr weicht der Mann mit Rucksack nach rechts aus. Beide schauen geradeaus, keiner sieht hoch. Die drei Scheine schaukeln in ihrem Luftzug.",
+    "kamera": "Von hinten über dem Ast, Scheine groß im Vordergrund, Leute gehen daran vorbei.",
+    "ton": "alltag-schritte_stein, effekt-swish zweimal",
+    "stille": 1.2
+   },
+   {
+    "satz": "Am Handy sahen es nur sechs von hundert!",
+    "bild": "UNI-WEG von oben. Links stehen genau hundert kleine Figuren mit Handy in zehn Reihen. Auf „sechs“ springen genau sechs davon golden leuchtend hoch und zeigen nach oben, daneben ploppt eine große 6 auf, oberhalb der Untertitel.",
+    "kamera": "Steil von oben, langsam näher.",
+    "ton": "effekt-plopp auf „sechs“, effekt-ding",
+    "stille": 0.5
+   },
+   {
+    "satz": "Ohne Handy? Auch nur zwanzig.",
+    "bild": "UNI-WEG von oben. Die Kamera gleitet weiter, rechts daneben stehen genau hundert Figuren ohne Handy. Auf „zwanzig“ springen genau zwanzig golden hoch, eine große 20 ploppt auf. Beide Gruppen und beide Zahlen sind gleichzeitig zu sehen, die übrigen Figuren zucken verdutzt mit den Schultern.",
+    "kamera": "Weiche Seitfahrt, bis beide Gruppen im Bild sind.",
+    "ton": "effekt-plopp_2 auf „zwanzig“, neu-mann_mhm",
+    "stille": 0.9
+   },
+   {
+    "satz": "",
+    "bild": "PARK. Finn kommt wieder um den Baum. Der grüne Handschuh streckt ihm einen riesigen gelben Papppfeil vor die Brust, der genau auf die Scheine zeigt. Finn redet weiter, nimmt den Pfeil höflich nickend mit der linken Hand und fächelt sich damit Luft zu. Alle Scheine wehen hinter ihm im Takt. Zeichen: Holzschild am Stamm hinter ihm, vom Pfeil nicht verdeckt.",
+    "kamera": "Halbnah, Finn in der Mitte, der Pfeil kommt von rechts ins Bild.",
+    "ton": "neu-laub_rascheln, effekt-wisch_schnell, danach effekt-flap im Takt des Fächelns",
+    "stille": 2.8
+   },
+   {
+    "satz": "",
+    "bild": "PARK, Busch. Die Handschuhhand bleibt leer in der Luft hängen, sackt langsam herunter und verschwindet. Dann klatscht es im Busch, die Blätter fliegen hoch wie nach einem Schlag an die Stirn.",
+    "kamera": "Fest auf den Busch, kleiner Ruck beim Klatschen.",
+    "ton": "eigene-backpfeife leise, neu-laub_rascheln",
+    "stille": 1.2
+   },
+   {
+    "satz": "„Leg mal auf!“, ruft es aus dem Handy.",
+    "bild": "PARK. Finns Handy ganz groß an seinem Ohr, es bebt bei jedem Wort. Finn erstarrt, die Locken wippen nach. Dann nimmt er es vom Ohr, schaut es beleidigt an und drückt mit dem Daumen auf den roten Knopf. Den Pfeil lässt er dabei aus der linken Hand auf den Weg segeln.",
+    "kamera": "Sehr nah auf Handy und Auge, dann ein Stück zurück, bis man den Pfeil fallen sieht.",
+    "ton": "alltag-handy_vibriert, alltag-aufgelegt nach dem Drücken, Musik hört auf",
+    "stille": 0.4
+   },
+   {
+    "satz": "",
+    "bild": "PARK, ganz ruhig. Finn lässt die Schultern hängen. Ein Schein an der Leine weht langsam heran und kitzelt ihn an der Nase. Er schielt darauf. Seine Augen wandern hoch, zum nächsten Schein, zum übernächsten. Sein Mund geht immer weiter auf, Licht glitzert in den Augen.",
+    "kamera": "Langsame Fahrt auf sein Gesicht, am Ende sieht man die Scheine um ihn herum.",
+    "ton": "raum-voegel_garten allein, alltag-papier_leicht, dann effekt-aufladen leise ansteigend",
+    "stille": 2.6
+   },
+   {
+    "satz": "Geld! Er ruft zurück.",
+    "bild": "PARK. Finn springt auf „Geld“ mit beiden Füßen hoch, reißt mit der linken Hand die ganze Leine voll Scheine herunter und drückt das Bündel an den Bauch. Am Ast daneben bleiben genau die ersten drei hängen. Noch lachend tippt er mit dem rechten Daumen auf sein Handy und hält es ans Ohr. Zeichen: Holzschild am Stamm nahe der Bildmitte.",
+    "kamera": "Von oben durch die Zweige, federt beim Landen kurz nach.",
+    "ton": "effekt-tada auf „Geld“, effekt-landung, alltag-geldstapel, alltag-tippen_handy",
+    "stille": 0.5
+   },
+   {
+    "satz": "Im Busch klingelt es.",
+    "bild": "PARK. Finn mit Handy am Ohr und breitem Grinsen. Auf „klingelt“ friert das Grinsen ein. Hinter ihm leuchtet es im Takt des Klingelns aus dem Busch. Er dreht langsam den Kopf, nimmt das Handy herunter und schleicht hin. Von der Person ist noch nichts zu sehen.",
+    "kamera": "Finn links nah, Busch rechts, dann langsame Fahrt mit ihm auf den Busch zu.",
+    "ton": "alltag-klingelton gedämpft genau nach dem Wort, darunter horror-spannung_steigt als Riser",
+    "stille": 1.8
+   },
+   {
+    "satz": "Seine Schwester lacht sich kaputt.",
+    "bild": "PARK, stärkste Szene. Finn schiebt mit dem Unterarm die Zweige beiseite: Da hockt seine Schwester auf einer Holzkiste, Blätter im Haar, das klingelnde Handy in der grünen Handschuhhand. Sie prustet los und hält sich den Bauch. Er steht mit offenem Mund davor. Das Päckchen ist hier knapp oberhalb des Bildes. Zeichen: groß als Schablone auf der Holzkiste, nahe der Bildmitte, über den Untertiteln.",
+    "kamera": "Über Finns Schulter, Ruck genau beim Öffnen der Zweige, dann ruhig.",
+    "ton": "effekt-treffer auf dem Öffnen, Klingeln laut und dann aus, neu-frau_prustet_los, musik-verspielt_2 setzt ein",
+    "stille": 1.2
+   },
+   {
+    "satz": "",
+    "bild": "PARK. Mitten in ihrem Lachen schaut Finn an ihr vorbei nach oben, zieht eine Braue hoch und zeigt mit dem Bündel Scheine über ihren Kopf. Ihr Lachen bleibt stecken, ihre Augen gehen langsam nach oben. Man sieht noch nicht, worauf er zeigt.",
+    "kamera": "Nah auf beide Gesichter, Finn links, Schwester rechts.",
+    "ton": "Lachen bricht ab, Musik hält an, neu-frau_hm",
+    "stille": 1
+   },
+   {
+    "satz": "Und über ihr? Da hängt von Anfang an sein Geschenk!",
+    "bild": "PARK. Auf „Geschenk“ ist das lila Päckchen mit Goldband und Herzanhänger groß im Bild, es baumelt genau über ihr. Auf „über ihr“ stupst es ihr sanft auf die Locken. Sie schlägt die Hände vor den Mund. Zeichen: groß auf der Holzkiste, frei vom Päckchen.",
+    "kamera": "Weiche, zügige Fahrt von ihren Augen hoch zum Päckchen, dann etwas zurück, bis Päckchen, Schwester und Kiste im Bild sind.",
+    "ton": "effekt-glitzer auf „Geschenk“, effekt-hop auf „über ihr“, musik-warm_1 leise",
+    "stille": 0.3
+   },
+   {
+    "satz": "Genau dafür ist er pleite!",
+    "bild": "PARK. Finn grinst schief und zieht mit der linken Hand noch einmal die leere Hosentasche heraus, genau wie in Bild 3. Das Bündel Scheine steckt jetzt in seiner Jacke. Daneben drückt die Schwester gerührt das Päckchen an sich, ohne es vom Band zu nehmen. Zeichen: groß auf seinem Shirt, nahe der Bildmitte.",
+    "kamera": "Halbnah von vorn, gleiche Bildlage wie Bild 3, kleiner Ruck auf „pleite“.",
+    "ton": "alltag-stoff_jacke, effekt-boing leise, mensch-atem_geruehrt",
+    "stille": 0.5
+   },
+   {
+    "satz": "",
+    "bild": "PARK, gleiche Kamera wie Bild 1. Finns Handy klingelt, er reißt es ans rechte Ohr, Mund weit offen, freie Hand rudert, und stürmt los. Vor ihm hängen genau die drei Scheine am Ast. Er duckt sich nach links unten weg, der Schnitt zurück zu Bild 1 sitzt mitten in dieser Bewegung. Das Päckchen hängt wieder rechts oben, die Schwester ist hinter dem Busch verdeckt. Zeichen: groß auf seinem Shirt.",
+    "kamera": "Dicht unter dem Ast, schräg von unten durch die Scheine, gleiche Fahrt wie Bild 1.",
+    "ton": "alltag-klingelton kurz, alltag-schritte_stein, effekt-flap, raum-voegel_garten und musik-verspielt_1 laufen in den Anfang hinein",
+    "stille": 1
+   }
+  ],
+  "klaenge": [
+   "raum-voegel_garten",
+   "raum-menge_murmelt",
+   "musik-verspielt_1",
+   "musik-verspielt_2",
+   "musik-spannung_1",
+   "musik-warm_1",
+   "horror-spannung_steigt",
+   "alltag-schritte_stein",
+   "alltag-schritte_stein_2",
+   "alltag-schein",
+   "alltag-scheine_zaehlen",
+   "alltag-geldstapel",
+   "alltag-papier_leicht",
+   "alltag-klick_trocken",
+   "alltag-ladenglocke",
+   "alltag-stoff_jacke",
+   "alltag-handy_vibriert",
+   "alltag-aufgelegt",
+   "alltag-tippen_handy",
+   "alltag-klingelton",
+   "effekt-flap",
+   "effekt-swish",
+   "effekt-wisch_schnell",
+   "effekt-whoosh_sanft",
+   "effekt-boing",
+   "effekt-ding",
+   "effekt-plopp",
+   "effekt-plopp_2",
+   "effekt-aufladen",
+   "effekt-tada",
+   "effekt-landung",
+   "effekt-treffer",
+   "effekt-glitzer",
+   "effekt-hop",
+   "eigene-gummi-schlag",
+   "eigene-backpfeife",
+   "neu-flummi_hopp",
+   "neu-klaps_stoff",
+   "neu-kind_schnieft",
+   "neu-laub_rascheln",
+   "neu-seil_ziehen",
+   "neu-socken_rutschen",
+   "neu-mann_mhm",
+   "neu-frau_hm",
+   "neu-frau_prustet_los",
+   "mensch-atem_geruehrt"
+  ],
+  "quellen": [
+   "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2014.00356/full",
+   "https://bps.org.uk/research-digest/would-you-walk-past-money-tree",
+   "https://www.psychologytoday.com/ca/blog/mental-mishaps/201404/the-dangers-of-going-on-autopilot",
+   "https://www.evilhrlady.org/2014/06/are-you-walking-past-money-trees.html",
+   "https://westerntoday.wwu.edu/hyman-publishes-paper-as-followup-to-unicycling-clown-study"
+  ],
+  "belege": [
+   {
+    "aussage": "Forscher hängten echtes Geld über einen Uni-Weg: drei Dollarscheine an Zweigen, die über einen Weg auf dem Unigelände ragten.",
+    "quelle": "Hyman, Sarb und Wise-Swanson 2014, Frontiers in Psychology 5:356, beschrieben im BPS Research Digest; Psychology Today (Text des Studienautors) beschreibt ebenfalls Dollarscheine an einem Ast über einem schmalen Weg in Kopfhöhe. Nur Suchauszüge gelesen."
+   },
+   {
+    "aussage": "Fast alle wichen aus.",
+    "quelle": "Kurzfassung der Studie (auch Leute am Handy liefen nicht in den Geldbaum) und BPS Research Digest, Suchauszüge. Der Blog Evil HR Lady nennt 12 von 396, die hineinliefen; diese genauen Zahlen stehen nicht im Film und nicht in der Beschreibung."
+   },
+   {
+    "aussage": "Am Handy sahen das Geld nur sechs von hundert (6 Prozent der Leute, die telefonierten oder tippten).",
+    "quelle": "BPS Research Digest, Suchauszug, in mehreren eigenen Suchen gleich. Die Kurzfassung der Studie bestätigt die Richtung: Leute am Handy bemerkten das Geld seltener."
+   },
+   {
+    "aussage": "Ohne Handy waren es auch nur zwanzig von hundert (20 Prozent).",
+    "quelle": "BPS Research Digest, Suchauszug, in mehreren eigenen Suchen gleich."
+   }
+  ],
+  "offen": "Alle Fakten stammen aus Suchauszügen, der Volltext der Studie ist nicht gelesen. Die genauen Werte 6 und 20 Prozent stehen in den Auszügen nur beim BPS Research Digest. Die Zeitschrift Mindfood nennt passend dazu 94 Prozent, die es am Handy übersahen, beschreibt den Ort aber anders (Straße in Chicago, hundert Scheine). Laut Psychology Today gehören die hundert Scheine zu einem YouTube-Video, das die Forscher angeregt hat, darum zählt hier die Fassung mit dem Uni-Weg. „396 Leute, 12 liefen hinein“ fand ich nur über einen Blog, ein anderer Auszug nennt 141 Leute; deshalb aus der Beschreibung gestrichen. „Sechs von hundert“ und „zwanzig von hundert“ sind umgerechnete Prozente, es waren nicht genau hundert Leute je Gruppe. Finn, Schwester, Geschenk, Leine, Glocke und Pfeil sind erfunden. Bewusste Entscheidung zu Regel 23: Das lila Päckchen hängt ab Bild 1 klein und unbetont im Bild, weil „von Anfang an“ sonst nicht stimmt. Es verrät nicht, wer im Busch sitzt, und muss in jedem Parkbild mit passender Blickrichtung an derselben Stelle hängen. Beschreibung, Kommentar und Tags verraten Schwester und Geschenk jetzt nicht mehr. Gerechnet: 92 Wörter durch 2,8 sind rund 32,9 Sekunden, dazu 28,4 Sekunden Pausen, zusammen rund 61,3 Sekunden."
+ },
+ "103-stroh-schloss": {
+  "kanal": "Ali.Clips",
+  "vier_saetze": {
+   "neu": "Eine ganze Familie wohnt vier Jahre lang hinter einem Berg aus Strohballen, und dahinter steht ein selbst gebautes Haus mit Burgtürmen.",
+   "irrtum": "Alle glauben, das Versteck rettet ihn: Vier Jahre merkt keiner etwas, also ist es für das Amt zu spät. In Wirklichkeit macht genau das Verstecken den Plan kaputt, denn solange es versteckt ist, zählt die Zeit nicht.",
+   "uhr": "Der Wandkalender füllt sich Kreuz für Kreuz, während das Versteck immer löchriger wird: erst Rauch, dann ein Loch mit Licht, dann der Mal-Tag im Kindergarten. Am letzten freien Kästchen soll alles gut sein.",
+   "beweis": "Merkbild: links sein Kalender voller Kreuze, rechts ihre Stoppuhr, die noch auf null steht. Dazu der echte Fall aus Surrey in England: Urteil 2010, 2011 vom Berufungsgericht im Ergebnis bestätigt, Abriss 2016."
+  },
+  "muster": "Vorbild: Bürgermeister-Straße (Ali.Clips, YouTube 361.000, einer trickst ein Amt aus) | Muster: 1. Sekunde 0 bis 3 platzt ein Mensch an einem unmöglichen Ort heraus. 2. Offene Frage: Was steckt im Stroh? 3. Zweiter Haken bei rund 27 Sekunden: Das eigene Kind könnte alles verraten. Nach dem Enthüllen (rund 39 s) die neue Frage: Darf er es behalten? Bei rund 51 s glaubt er sich mit „Zu spät!“ schon als Sieger. 4. Wendung rund 5 Sekunden vor Schluss: Keiner hat ihn durchschaut, sein eigener Trick hat seine Uhr nie laufen lassen. 5. Rund 62 bis 67 Sekunden, der Titel nennt nur die verrückte Lage. | neu: Thema, Figuren, Ort, Wendung (der Trick schlägt sich selbst, niemand hatte still recht, auch die Nachbarin fiel vier Jahre darauf herein), erster Satz, Titel (6 von 6 neu)",
+  "geschichte": "Ein Bauer platzt im Schlafanzug aus einem haushohen Strohberg, direkt vor die Nachbarin. Er tut, als wäre nichts, aber oben steigt Rauch auf. Er schiebt es auf die Kuh. Deshalb schaut die Nachbarin genauer hin, und die Kuh frisst auch noch ein Loch in die Wand, hinter der Licht angeht. Er stopft das Loch mit dem eigenen Hintern. Vier Jahre darf keiner etwas sehen, also streicht er Tag für Tag im Kalender ab und flickt bei jedem Wetter das Stroh. Aber im Kindergarten malen alle ihr Zuhause, deshalb bleibt sein Sohn daheim, und der malt trotzdem fröhlich einen gelben Haufen mit drei Gesichtern. Endlich ist das letzte Kästchen voll, und er zieht mit dem Traktor die Ballen weg: ein Haus mit Türmen und Zinnen, gebaut ohne Erlaubnis! Er feiert sich als König, denn wenn das Amt vier Jahre nicht meckert, darf ein Haus bleiben. Aber die Nachbarin, die er selbst zum Zuschauen gerufen hat, arbeitet beim Bauamt. „Zu spät!“, triumphiert er und klopft auf den vollen Kalender. Da dreht sie ihre Stoppuhr um: Sie steht auf null. Solange er es versteckt hat, zählte die Zeit nicht. Jahre später ist das Feld leer. Nur ein Ballen liegt noch da, wackelt, und wieder platzt er heraus.",
+  "skript": "Sechs Uhr früh. Aus einem Strohberg platzt ein Bauer im Schlafanzug! „Nur Stroh!“, erklärt er der Nachbarin. Und warum raucht es? Da frisst die Kuh ein Loch ins Stroh. Dahinter geht Licht an! Vier Jahre lang darf das keiner sehen! Im Kindergarten malen alle ihr Zuhause. Sein Sohn? Bleibt daheim. Endlich! Ein Schloss! Ohne Erlaubnis! Damals galt: Meckert das Amt vier Jahre nicht, darf ein Haus bleiben! Ausgerechnet die Nachbarin ist vom Bauamt! „Zu spät!“, jubelt er. Das Gericht sagt: Solange er es versteckt, zählt die Zeit nicht! Jahre später ist das Schloss weg. Nur ein Strohballen wackelt noch.",
+  "stimme": "[excited] Sechs Uhr früh. Aus einem Strohberg platzt … ein Bauer im Schlafanzug! [nervous] „Nur Stroh!“, erklärt er der Nachbarin. [curious] Und warum … raucht es? [amused] Da frisst die Kuh ein Loch ins Stroh. [surprised] Dahinter geht … Licht an! [whispers] Vier Jahre lang darf das keiner sehen! [mischievously] Im Kindergarten malen alle ihr Zuhause. Sein Sohn? … Bleibt daheim. [excited] Endlich! [surprised] Ein … Schloss! [amused] Ohne Erlaubnis! [curious] Damals galt: Meckert das Amt vier Jahre nicht, darf ein Haus … bleiben! [surprised] Ausgerechnet die Nachbarin ist … vom Bauamt! [proudly] „Zu spät!“, jubelt er. [serious] Das Gericht sagt: Solange er es versteckt, zählt die Zeit … nicht! [calm] Jahre später ist das Schloss weg. [mischievously] Nur ein Strohballen … wackelt noch.",
+  "hook_text": "Da wohnt jemand?!",
+  "erstes_bild": "Goldenes Morgenlicht auf einem Bauernhof. Die Kamera liegt am Boden und schaut steil nach oben an einer haushohen Wand aus gelben Strohballen hinauf. Genau in der Bildmitte platzt der Bauer mit Kopf, Brust und beiden Armen aus der Wand, Mund riesig offen, Augen aufgerissen, die rote Kaffeetasse in der rechten Hand hoch über dem Kopf. Strohhalme fliegen in alle Richtungen am Rand vorbei, nicht vor seinem Gesicht. Hellblauer Schlafanzug mit weißen Sternen, rote Gummistiefel. Links, über der Untertitelzone, steht eine große Milchkanne mit dem Kanalzeichen auf einem Hauklotz, von rechts schiebt sich eine Kuhnase ins Bild. Vorschaubild-Idee 2, Mittelpunkt: Nur er leuchtet blau und rot, alles um ihn ist strohgelb.",
+  "schleife": "Im letzten Bild liegt die Kamera wieder an derselben Stelle am Boden, die Milchkanne steht wieder links, die Kuhnase kommt wieder von rechts. In der Mitte wackelt der letzte große Strohballen, und nach dem Wort „noch“ platzt der Bauer in derselben Haltung heraus: Arme hoch, Mund offen, Tasse in der rechten Hand. Der Schnitt sitzt in dieser Bewegung, und wir hören wieder: „Sechs Uhr früh. Aus einem Strohberg platzt ein Bauer im Schlafanzug!“",
+  "titel": "4 JAHRE wohnt er im STROHBERG. Keiner darf es wissen",
+  "beschreibung": "Vier Jahre lang glaubt er, sein Versteck ist perfekt. Schau erst den Film zu Ende, hier unten steht die Auflösung.\n\nDas steckt dahinter: In Surrey, England, baute ein Bauer Anfang der 2000er Jahre ohne Genehmigung ein Wohnhaus mit Türmen im Burgstil und versteckte es hinter hohen Ballen und einer Plane. Sein Plan: Damals konnte ein Haus stehen bleiben, wenn das Amt vier Jahre lang nichts dagegen unternahm. 2006 kamen die Ballen weg. Das Gericht machte aber nicht mit: Solange das Haus versteckt war, zählte die Zeit nicht. Nach langem Streit wurde es 2016 abgerissen, rund zehn Jahre nach dem Enthüllen. Laut Medienberichten blieb der Sohn wirklich daheim, als er für die Vorschule sein Zuhause malen sollte.\n\nUnsere Figuren sind frei erfunden, auch die Nachbarin vom Bauamt, der Schlafanzug, die Kuh, der Rauch, der Kalender, die Stoppuhr und der letzte Strohballen. Bitte nicht nachmachen, der Plan ging ja schief.\n\n#WahreGeschichte #Bauernhof #Schloss #Shorts",
+  "kommentar": "Hättest du als Nachbarin etwas gemerkt, und woran zuerst? Und was hast du schon mal versteckt, das eigentlich viel zu groß dafür war?",
+  "tags": [
+   "wahre Geschichte",
+   "Bauernhof",
+   "Schloss",
+   "Stroh",
+   "Versteck",
+   "Bauamt",
+   "England",
+   "kurios",
+   "lustig",
+   "Shorts"
+  ],
+  "figuren": [
+   {
+    "name": "Der Bauer (erfunden, im Film ohne Namen)",
+    "aussehen": "Mitte vierzig, mittelgroß, kräftig mit rundem Bauch, warme olivfarbene Haut, hübsches rundes Gesicht mit klarer Kieferlinie, dichte schwarze Locken bis über die Ohren, voller schwarzer Walross-Schnauzer (kein Zwirbel), wache dunkelgrüne Augen mit Lichtpunkt, sehr bewegliche Brauen. Hellblauer Schlafanzug mit weißen Sternen, lange Ärmel bis zum Handgelenk, rote Gummistiefel, immer drei kurze Strohhalme fest im Haar. In allen Szenen gleich. Nur in Bild 17 bis 19 zusätzlich eine rote Wolldecke als Königsumhang, in Bild 20 liegt sie über dem Traktorsitz. Keine Ähnlichkeit mit dem echten Mann, bewusst anderes Alter und anderes Haar.",
+    "rolle": "Hauptfigur, stur, stolz und liebenswert. Grüßt immer übertrieben unschuldig. Sein eigener Trick schlägt am Ende auf ihn zurück."
+   },
+   {
+    "name": "Die Nachbarin (erfunden, im Film ohne Namen)",
+    "aussehen": "Ende zwanzig, groß und schlank, tiefbraune warme Haut, schönes schmales Gesicht mit hohen Wangenknochen, kurzer runder schwarzer Afro, große goldene Kreolen, dunkelbraune funkelnde Augen mit Lichtpunkt, kleine Lücke zwischen den Schneidezähnen. Korallenrote Regenjacke über weißem Shirt, dunkelblaue Jeans, weiße Turnschuhe. Türkisfarbenes Fahrrad mit großer Holzkiste vorn, darin eine geschlossene braune Tasche. In Bild 21 trägt sie zusätzlich einen senfgelben Schal, damit man sieht, dass Zeit vergangen ist.",
+    "rolle": "Neugierig, freundlich, fällt vier Jahre lang auf jede Ausrede herein. Sie ist selbst völlig überrascht, als sie ihren eigenen Ausweis vom Bauamt braucht. Keine heimliche Besserwisserin."
+   },
+   {
+    "name": "Der Sohn (erfunden)",
+    "aussehen": "Fünf Jahre, kindliche Proportionen, warme olivfarbene Haut, schwarze Locken wie der Vater, runde Wangen, große dunkelgrüne Augen, Zahnlücke. Grüner Schlafanzug mit aufgenähter Dinokapuze.",
+    "rolle": "Malt fröhlich die Wahrheit. Nur in Bild 12 nah, in Bild 17 klein hinter dem geschlossenen Turmfenster. Immer sicher auf festem Boden."
+   },
+   {
+    "name": "Statisten",
+    "aussehen": "Eine schwarz-weiße Kuh mit rosa Nase und Glocke. Vier Kindergartenkinder von oben, ohne nahe Gesichter. Die Mutter nur als Schatten auf der Treppe (Bild 7).",
+    "rolle": "Die Kuh ist Ausrede und Gefahr zugleich."
+   }
+  ],
+  "bilder": [
+   {
+    "satz": "Sechs Uhr früh. Aus einem Strohberg platzt ein Bauer im Schlafanzug!",
+    "bild": "Ort 1, Feld mit Strohwand, goldenes Morgenlicht. Der Bauer platzt schon im ersten Bild mit Kopf, Brust und Armen in der Mitte aus der haushohen Wand, knapp über Mannshöhe, Mund riesig offen, Tasse hoch. Auf „Schlafanzug“ purzelt er heraus, landet auf beiden Stiefeln und reißt die Augen noch weiter auf: Vor ihm bremst jemand mit dem Fahrrad (nur ein langer Schatten im Gras). Wasserzeichen groß auf der Milchkanne links neben ihm, über der Untertitelzone.",
+    "kamera": "Liegt am Boden, steil nach oben, fährt mit seiner Landung weich zurück. Gesicht im oberen Drittel der Mitte.",
+    "ton": "effekt-plopp genau auf dem Durchbruch, neu-laub_rascheln und neu-mehlsack_plumps bei der Landung, raum-voegel_garten als Bett. Musik ab 0: musik-froehlich_ukulele, leise.",
+    "stille": 0.6
+   },
+   {
+    "satz": "„Nur Stroh!“, erklärt er der Nachbarin.",
+    "bild": "Zu zweit im Bild: Links lehnt er sich mit dem Ellbogen übertrieben lässig an die Ballen und winkt mit der Tasse, rechts sitzt die Nachbarin auf dem Rad und schaut mit offenem Mund am Berg hoch. Wasserzeichen auf der Holzkiste vorn am Fahrrad, frei zur Kamera.",
+    "kamera": "Halbnah auf Brusthöhe, kurze Fahrt von ihm zu ihr, beide bleiben im Bild.",
+    "ton": "alltag-fahrradklingel kurz am Anfang, neu-frau_hm am Ende.",
+    "stille": 0.5
+   },
+   {
+    "satz": "",
+    "bild": "Er lehnt sich fester an, der Ellbogen bricht durch, der ganze Mann kippt seitlich bis zur Hüfte in den Berg. Nur ein Stiefel zappelt heraus. Dann schießt er wieder hervor, lächelt breit, ein Büschel Stroh auf der Schulter, und klopft einen Ballen glatt.",
+    "kamera": "Gleiche Seite, etwas weiter, damit der ganze Körper zu sehen ist. Leichter Ruck beim Kippen.",
+    "ton": "effekt-boing beim Durchbrechen, neu-laub_rascheln zweimal, neu-mann_pfeift_unschuldig zum Lächeln.",
+    "stille": 2.1
+   },
+   {
+    "satz": "Und warum raucht es?",
+    "bild": "Die Nachbarin zeigt mit dem kameranahen Arm nach oben. Schwenk: Ganz oben aus dem Stroh steigen dicke, weiße Comic-Rauchkringel in den Himmel. Zurück zu ihm: Er erstarrt mit großen Augen und zeigt blitzschnell auf die Kuh neben sich. Die Kuh dreht den Kopf empört zu ihm. Wasserzeichen auf dem Blechschild am Weidepfosten neben der Kuh, beim Halten ganz im Bild.",
+    "kamera": "Weicher Schwenk von ihrer Hand nach oben und als Reißschwenk zurück auf Bauer und Kuh.",
+    "ton": "effekt-whoosh_sanft zum Schwenk, effekt-plopp_2 je Kringel, neu-kuh_muh_fragend auf den Zeigefinger.",
+    "stille": 1.5
+   },
+   {
+    "satz": "",
+    "bild": "Großaufnahme: Die Nachbarin beugt sich ganz nah an die Kuh, Nase an Nase, eine Braue hoch. Die Kuh schnaubt ihr kräftig ins Gesicht, ihre Kreolen schaukeln. Sie zuckt zurück und lacht.",
+    "kamera": "Seitlich, Nase an Nase in der oberen Bildmitte, langsam näher.",
+    "ton": "neu-kuh_schnaubt, danach mensch-lachen_leise_frau.",
+    "stille": 1.4
+   },
+   {
+    "satz": "Da frisst die Kuh ein Loch ins Stroh.",
+    "bild": "Hinter dem Rücken des Bauern reißt die Kuh fröhlich ein Maul voll nach dem anderen aus der Wand. Das Loch wächst sichtbar auf Kopfhöhe. Vorn winkt der Bauer noch ahnungslos.",
+    "kamera": "Dicht über seiner Schulter vorbei auf die Kuh, Schärfe wandert von ihm auf das Loch.",
+    "ton": "neu-kuh_rupft_gras (Ausschnitt), effekt-munch.",
+    "stille": 0.6
+   },
+   {
+    "satz": "Dahinter geht Licht an!",
+    "bild": "Durch das Loch fällt plötzlich ein warmer Lichtstrahl genau auf das Gesicht der Nachbarin. Im Loch erkennt man nur Licht und den Schatten einer Person, die eine Treppe hinaufgeht. Keine Mauer, kein Turm, keine Zinne. Sie blinzelt, die Kuh kaut weiter.",
+    "kamera": "Aus dem dunklen Loch heraus auf ihr Gesicht, dann Gegenschuss auf den Schatten.",
+    "ton": "horror-lichtschalter_1 genau auf „Licht“, alltag-schritte_treppe leise, neu-einatmen_schreck_frau.",
+    "stille": 1.4
+   },
+   {
+    "satz": "",
+    "bild": "Der Bauer hechtet mit dem Rücken voran vor das Loch und steckt mit dem Hintern fest, Arme und Beine nach vorn gestreckt, breites Zahnpasta-Lächeln. Das Licht geht hinter ihm aus. Die Nachbarin schüttelt den Kopf und radelt nach rechts aus dem Bild. Kaum ist sie weg, fällt sein Lächeln in sich zusammen. Wasserzeichen auf der Holzkiste ihres Rads im Wegfahren.",
+    "kamera": "Frontal, halbnah, er bleibt genau in der Mitte.",
+    "ton": "effekt-boing beim Steckenbleiben, alltag-fahrradklingel_2, danach mensch-aufatmen_mann.",
+    "stille": 2.1
+   },
+   {
+    "satz": "Vier Jahre lang darf das keiner sehen!",
+    "bild": "Ort 2, schmaler dunkler Flur, nur eine Lampe. Eine ganze Wand ist Kalender, lauter Kästchen ohne Zahlen, etwa die Hälfte schon durchgekreuzt. Der Bauer schaut über die Schulter zu uns, Finger vor den Lippen, und zieht dann mit dickem rotem Stift das nächste Kreuz. Nichts verrät ein Schloss.",
+    "kamera": "Fährt von seinem Gesicht zurück, bis die Kalenderwand das Bild füllt. Kreuze im oberen Teil.",
+    "ton": "alltag-filzstift auf dem Kreuz, alltag-uhr_tickt leise. Musik wechselt auf musik-verspielt_1.",
+    "stille": 0.9
+   },
+   {
+    "satz": "",
+    "bild": "Ort 1, immer dieselbe Einstellung im Zeitraffer: Er stopft in der Sonne einen Ballen in die Lücke, es fällt Schnee, er stopft mit weißer Haube auf den Locken, Wind bläst, er hängt waagerecht am Ballen und hält ihn fest. Dahinter fährt die Nachbarin jedes Mal in die andere Richtung vorbei und winkt. Wasserzeichen groß auf der grünen Plane, die mitten an der Strohwand hängt.",
+    "kamera": "Fest wie in einem Daumenkino, drei schnelle Wetterwechsel, er bleibt an derselben Stelle.",
+    "ton": "effekt-wisch_schnell je Wechsel, effekt-wind (Ausschnitt), neu-waesche_flattert, alltag-fahrradklingel leise.",
+    "stille": 2.4
+   },
+   {
+    "satz": "Im Kindergarten malen alle ihr Zuhause.",
+    "bild": "Ort 3, eine bunte Kindergartenecke. Blick von oben auf einen Tisch: Kinderhände malen rote Dächer und blaue Türen, Blätter werden stolz hochgehalten. In der Mitte ein leerer Platz mit leerem Stuhl. Wasserzeichen als Aufdruck auf der großen Malunterlage am leeren Platz, von oben gut lesbar.",
+    "kamera": "Von oben, dreht sich langsam und endet auf dem leeren Platz.",
+    "ton": "mensch-klasse_murmelt, alltag-filzstift.",
+    "stille": 0.3
+   },
+   {
+    "satz": "Sein Sohn? Bleibt daheim.",
+    "bild": "Ort 2, der Flur, kleiner Hocker. Der Sohn im Dino-Schlafanzug reißt stolz sein Bild hoch: ein riesiger gelber Haufen, aus dem drei lachende Gesichter schauen. Der Vater strahlt, sieht das Bild, seine Gesichtszüge rutschen, dann nimmt er es hastig und hält es hinter den Rücken. Der Sohn zieht sofort ein zweites, größeres hervor. Beide müssen lachen.",
+    "kamera": "Erst nah auf das Kinderbild in der oberen Mitte, dann weich hoch auf das Gesicht des Vaters.",
+    "ton": "alltag-papier_leicht beim Hochreißen, mensch-erschrecken_mann, alltag-papier_schwer beim Verstecken, am Ende mensch-lachen_leise_mann.",
+    "stille": 1.6
+   },
+   {
+    "satz": "",
+    "bild": "Ort 2, dieselbe Kalenderwand, jetzt voller roter Kreuze, nur ein einziges Kästchen ganz oben ist frei. Er nimmt Anlauf, springt hoch und macht im Sprung das letzte Kreuz. Landet, starrt darauf, zittert vor Freude und rennt nach rechts aus dem Bild.",
+    "kamera": "Schräg von unten, folgt dem Sprung, bleibt kurz auf dem letzten Kreuz.",
+    "ton": "alltag-filzstift und effekt-ding auf dem Kreuz, effekt-landung, danach schnelle alltag-schritte_treppe_2.",
+    "stille": 2.1
+   },
+   {
+    "satz": "Endlich!",
+    "bild": "Ort 1, strahlender Mittag. Er sitzt schon auf dem alten blauen Traktor, reckt die Faust und ruckelt nach rechts los. Weit hinter ihm, in sicherem Abstand, steht die herbeigerufene Nachbarin mit ihrem Rad und staunt. Das dicke Seil zwischen Traktor und Strohwand spannt sich, es ist an beiden Enden fest verknotet. Die Ballen zittern, ein Halm nach dem anderen fällt. Wasserzeichen groß auf der Motorhaube des Traktors, im Profil.",
+    "kamera": "Tief am Seil entlang vom Traktor zur Wand. Weicher Anfang, weiches Ende.",
+    "ton": "effekt-engine leise, neu-seil_ziehen, darüber horror-spannung_steigt als Riser. Die Musik verstummt.",
+    "stille": 2.4
+   },
+   {
+    "satz": "",
+    "bild": "Die Wand gibt nach: Ballen kippen, hüpfen und purzeln in Wellen nach links und rechts weg, weit weg von den Menschen. Eine goldene Staubwolke verschluckt alles. Der Bauer dreht sich auf dem Sitz um, Haare und Schnauzer wehen nach hinten. In der Wolke ist nichts zu erkennen.",
+    "kamera": "Weit und frontal, langsamer Zoom in den Staub.",
+    "ton": "neu-mehlsack_plumps mehrfach versetzt, effekt-rumble (Ausschnitt), effekt-wind.",
+    "stille": 2.2
+   },
+   {
+    "satz": "Ein Schloss!",
+    "bild": "Der Staub sinkt, und auf dem Wort steht es da: ein großes Fachwerkhaus mit zwei runden Türmen, Zinnen und Fahne. Die Nachbarin lässt den Lenker los und schlägt beide Hände an die Wangen, das Rad kippt neben ihr ins Stroh. Das ist der große Moment, hier steht kein Wasserzeichen.",
+    "kamera": "Kranfahrt von ihrem Gesicht nach oben über Tür und Fenster bis zu den Zinnen.",
+    "ton": "effekt-einschlag genau auf „Schloss“, danach effekt-tada, neu-einatmen_schreck_frau.",
+    "stille": 1.8
+   },
+   {
+    "satz": "Ohne Erlaubnis!",
+    "bild": "Der Bauer steht hinter der hohen Brüstung auf dem Turm, rote Wolldecke als Umhang, und winkt wie ein König. Auf „Erlaubnis“ zuckt er frech mit den Schultern. Der Sohn winkt hinter dem geschlossenen Turmfenster mit.",
+    "kamera": "Von unten den Turm hinauf, dann nah auf sein stolzes Gesicht.",
+    "ton": "musik-piraten_abenteuer setzt ein, neu-kuh_muh_mehrere, neu-waesche_flattert für den Umhang.",
+    "stille": 0.6
+   },
+   {
+    "satz": "Damals galt: Meckert das Amt vier Jahre nicht, darf ein Haus bleiben!",
+    "bild": "Er rollt den ganzen Kalender wie einen Königsteppich vom Turm herunter. Bahn um Bahn voller Kreuze läuft an der Mauer hinab bis vor die Füße der Nachbarin. Er zeigt auf die Kreuze, dann aufs Schloss und küsst auf „bleiben“ eine Zinne. Wasserzeichen auf dem Holzschild über der Schlosstür, neben der Kalenderbahn.",
+    "kamera": "Fährt mit der Rolle nach unten und kippt am Ende wieder hoch zu ihm.",
+    "ton": "alltag-papier_schwer, effekt-flap zum Abrollen, neu-holz_klopf beim Aufschlag, mensch-kuss.",
+    "stille": 0.4
+   },
+   {
+    "satz": "Ausgerechnet die Nachbarin ist vom Bauamt!",
+    "bild": "Vor dem Schloss, beide unten, er noch mit Umhang. Die Nachbarin greift langsam in die braune Tasche und zieht einen großen Ausweis am Band heraus. Darauf steht nur „BAUAMT“. Sie schaut den Ausweis an, dann das Schloss, dann ihn, und ist selbst völlig verdattert. Sein Winken wird immer langsamer.",
+    "kamera": "Nah auf Hand und Ausweis in der oberen Mitte, dann rascher Zoom auf sein Gesicht.",
+    "ton": "alltag-stoff_jacke beim Griff in die Tasche, effekt-ding auf „Bauamt“, dann Musik weg, effekt-crack als Bruch.",
+    "stille": 1.1
+   },
+   {
+    "satz": "„Zu spät!“, jubelt er.",
+    "bild": "Er fängt sich, grinst breiter als je zuvor, der Umhang liegt jetzt über dem Traktorsitz. Er ruft es selbst (sein Mund bewegt sich mit), klopft mit dem Finger siegessicher auf das allerletzte Kreuz am unteren Ende des Kalenders und tanzt einen kleinen Siegestanz. Die Nachbarin schaut ratlos von Kreuz zu Kreuz. Wasserzeichen auf der Traktorhaube zwischen den beiden im Hintergrund, frei.",
+    "kamera": "Halbnah, er links mit Kalender, sie rechts.",
+    "ton": "effekt-knock auf dem Kreuz, mensch-lachen_leise_mann_2, neu-trommelwirbel_stopp beginnt leise.",
+    "stille": 1.1
+   },
+   {
+    "satz": "Das Gericht sagt: Solange er es versteckt, zählt die Zeit nicht!",
+    "bild": "Herbstblätter wehen am Rand, dieselben zwei vor dem Schloss, sie trägt jetzt einen gelben Schal: Es ist Zeit vergangen. In der einen Hand hält sie einen Brief hoch, darauf groß nur „GERICHT“. Auf „versteckt“ hebt sie mit der anderen Hand eine große Stoppuhr mit dem Rücken zu uns. Auf „zählt“ dreht sie sie um: Der Zeiger steht noch auf null. Links sein Kalender voller Kreuze, rechts die Uhr, beide gleichzeitig im Bild. Er schaut hin und her, der Mund wird klein, der Schnauzer sinkt herab. Nach „nicht“ macht der Zeiger seinen allerersten kleinen Ruck.",
+    "kamera": "Nah auf beide, langsamer Zoom, bis Kalender, Uhr und sein Gesicht das obere Bild füllen. Kein Wasserzeichen auf Uhr, Brief oder Kalender.",
+    "ton": "neu-trommelwirbel_stopp endet genau auf „nicht“, dann Stille, alltag-klick_trocken auf dem ersten Ruck des Zeigers.",
+    "stille": 0.9
+   },
+   {
+    "satz": "Jahre später ist das Schloss weg.",
+    "bild": "Reißschwenk: gleiche Hügel, gleicher Zaun, goldenes Morgenlicht, aber das Feld ist leer. Nur Gras weht. Vorn stehen die Milchkanne mit dem großen Wasserzeichen und, genau in der Mitte, ein einziger mannshoher Strohballen. Die Kuh kommt von rechts angetrottet.",
+    "kamera": "Sinkt weich über das leere Feld zum Boden, genau an den Platz der Kamera aus Bild 1.",
+    "ton": "effekt-whoosh_sanft, effekt-wind leise, raum-voegel_garten, musik-froehlich_ukulele beginnt wieder.",
+    "stille": 0.3
+   },
+   {
+    "satz": "Nur ein Strohballen wackelt noch.",
+    "bild": "Die Kuh schnuppert am Ballen. Er wackelt, einmal, zweimal. Nach „noch“ platzt der Bauer heraus, genau wie in Bild 1: Kopf in der Bildmitte, Arme hoch, Mund riesig offen, rote Tasse in der rechten Hand, Stroh fliegt am Rand vorbei. Schnitt mitten in der Bewegung auf Bild 1. Wasserzeichen groß auf der Milchkanne links, an derselben Stelle wie am Anfang.",
+    "kamera": "Liegt wieder am Boden, steil nach oben, gleicher Winkel und gleiche Bildlage wie Bild 1.",
+    "ton": "neu-laub_rascheln zweimal zum Wackeln, effekt-plopp auf dem Durchbruch, der Ton läuft ohne Loch in Bild 1 weiter.",
+    "stille": 0.5
+   }
+  ],
+  "klaenge": [
+   "musik-froehlich_ukulele",
+   "musik-verspielt_1",
+   "musik-piraten_abenteuer",
+   "raum-voegel_garten",
+   "effekt-plopp",
+   "effekt-plopp_2",
+   "effekt-boing",
+   "effekt-whoosh_sanft",
+   "effekt-wisch_schnell",
+   "effekt-munch",
+   "effekt-wind",
+   "effekt-ding",
+   "effekt-landung",
+   "effekt-engine",
+   "effekt-rumble",
+   "effekt-einschlag",
+   "effekt-tada",
+   "effekt-flap",
+   "effekt-crack",
+   "effekt-knock",
+   "horror-spannung_steigt",
+   "horror-lichtschalter_1",
+   "alltag-fahrradklingel",
+   "alltag-fahrradklingel_2",
+   "alltag-schritte_treppe",
+   "alltag-schritte_treppe_2",
+   "alltag-filzstift",
+   "alltag-uhr_tickt",
+   "alltag-papier_leicht",
+   "alltag-papier_schwer",
+   "alltag-stoff_jacke",
+   "alltag-klick_trocken",
+   "mensch-klasse_murmelt",
+   "mensch-lachen_leise_frau",
+   "mensch-lachen_leise_mann",
+   "mensch-lachen_leise_mann_2",
+   "mensch-aufatmen_mann",
+   "mensch-erschrecken_mann",
+   "mensch-kuss",
+   "neu-laub_rascheln",
+   "neu-mehlsack_plumps",
+   "neu-frau_hm",
+   "neu-mann_pfeift_unschuldig",
+   "neu-einatmen_schreck_frau",
+   "neu-kuh_muh_fragend",
+   "neu-kuh_muh_mehrere",
+   "neu-kuh_schnaubt",
+   "neu-kuh_rupft_gras",
+   "neu-waesche_flattert",
+   "neu-seil_ziehen",
+   "neu-holz_klopf",
+   "neu-trommelwirbel_stopp"
+  ],
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Honeycrock_Farm (über das Abrufwerkzeug gelesen)",
+   "https://www.localgovernmentlawyer.co.uk/planning/318-planning-features/27761-mr-fidler-s-castle (nur Suchauszug)",
+   "https://www.planninggeek.co.uk/case-law/fidler-deliberate-concealment/ (nur Suchauszug)",
+   "https://www.landmarkchambers.co.uk/news-and-cases/fidler-v-secretary-of-state-for-communities-and-local-government-2010-ewhc-143 (nur Suchauszug)",
+   "https://www.npr.org/2010/02/03/123333892/is-that-a-castle-youre-hiding-behind-that-haystack (nur Suchtreffer)",
+   "https://www.neatorama.com/2008/01/31/man-hid-castle-behind-giant-bales-of-hay/ (nur Suchauszug)",
+   "https://www.getsurrey.co.uk/news/surrey-news/robert-fidlers-hidden-castle-battle-11545994 (nur Suchauszug)",
+   "https://www.dailyexpress.co.uk/news/uk/669419/1m-mansion-farmer-hid-behind-giant-hay-bales-demolished (nur Suchauszug)"
+  ],
+  "belege": [
+   {
+    "aussage": "Ein Bauer in Surrey baute Anfang der 2000er Jahre ohne Genehmigung ein Haus im Burgstil und versteckte es rund vier Jahre hinter Ballen und Plane.",
+    "quelle": "Wikipedia (Honeycrock Farm, gelesen), Presse- und Fachberichte (Suchauszüge). Die Plane steht nur in den Suchauszügen"
+   },
+   {
+    "aussage": "Die Familie wohnte in dem versteckten Haus.",
+    "quelle": "Suchauszüge: Einzug je nach Bericht 2001 oder rund 2002, Ballen weg im Sommer 2006"
+   },
+   {
+    "aussage": "Damals galt: Schreitet das Amt vier Jahre lang nicht ein, darf ein Haus bleiben. Darauf baute sein Plan.",
+    "quelle": "Wikipedia (gelesen), Local Government Lawyer und Planning Geek (Suchauszüge). „Meckert das Amt nicht“ ist die einfache Fassung davon. Die Regel gilt so heute nicht mehr"
+   },
+   {
+    "aussage": "Der Sohn blieb daheim, als er für die Vorschule sein Zuhause malen sollte.",
+    "quelle": "Presseberichte im Suchauszug: Man behielt ihn zu Hause, falls er einen Heuhaufen malt. Angabe der Familie, nicht im Volltext gelesen"
+   },
+   {
+    "aussage": "Das Gericht: Solange das Haus versteckt war, zählte die Zeit nicht.",
+    "quelle": "Urteil des High Court von 2010 (Local Government Lawyer, Landmark Chambers, Suchauszüge) und Wikipedia (gelesen). Das Berufungsgericht stützte sich 2011 auf die Täuschung: Wer so versteckt, darf sich nicht auf die Frist berufen"
+   },
+   {
+    "aussage": "Jahre später ist das Haus weg.",
+    "quelle": "Wikipedia: 2016 abgerissen, Anfang Juni weitgehend fertig (gelesen), Pressebericht vom Mai 2016 zum Abriss (Suchauszug). Ballen weg 2006, also rund zehn Jahre Abstand"
+   }
+  ],
+  "offen": "1. Außer Wikipedia zählen nur Suchauszüge, auch beim Mal-Tag. Er beruht auf Aussagen der Familie. 2. Wikipedia nennt für das Enthüllen einmal 2004 und einmal August 2006, Fachberichte nennen Sommer 2006. Der Film nennt kein Jahr. 3. Mal heißt es Heu, mal Stroh, im Film ist es Stroh. 4. „Schloss“ meint ein Wohnhaus mit Türmen, die Beschreibung sagt das klar. 5. Die Stoppuhr ist nur ein Sinnbild: Nach dem Urteil von 2010 begann die Zeit mit dem Wegnehmen der Ballen, 2011 zählte vor allem die Täuschung. 6. Erfunden sind Uhrzeit, Bauer, Nachbarin vom Bauamt, Kuh, Rauch, Kalender, der Ruf „Zu spät!“ und der letzte Ballen. 7. Rechnung: 92 Wörter durch 2,8 sind 32,9 s, dazu 28,8 s Pausen, zusammen rund 61,7 s. Wird die Stimme viel länger, zuerst die Pausen in Bild 10, 13 und 15 kürzen. 8. Baustelle: „BAUAMT“, „GERICHT“ und die Stoppuhr müssen über der Untertitelzone liegen. Bei „Zu spät!“ muss man seinen Mund sehen, weil der Text den Sprecher nicht nennt. 9. Ersatztitel: Hinter diesem STROH versteckt er etwas RIESIGES (Vorschlag vom Büro) | Dieser STROHBERG raucht. Darin wohnt eine Familie | Sein Sohn darf das ZUHAUSE nicht malen | Er versteckt es 4 JAHRE. Ein Fehler reicht | Warum frühstückt dieser Bauer im STROH? | Die Kuh frisst fast sein GEHEIMNIS auf | Alle sehen nur STROH. Dann startet er den Traktor | Was verstecken sie im STROHBERG? | 4 JAHRE wohnt er im STROHBERG. Dann zieht er am Seil. Die Titelliste stand vorher in der Beschreibung und ist dort jetzt entfernt, damit sie nicht aus Versehen online geht."
+ },
+ "104-bruecke-lineal": {
+  "kanal": "Ali.Clips",
+  "vier_saetze": {
+   "neu": "Eine echte Brücke wurde mit einem liegenden Studenten vermessen, und die Striche davon sind so nützlich, dass sogar die Polizei sie zurückhaben wollte.",
+   "irrtum": "Alle glauben: Das ist nur ein alberner Streich, die Polizei macht dem Quatsch ein Ende, und die strengen Leute vom Weltverband für Normen müssen entsetzt sein. In Wirklichkeit rettet die Polizei die Striche, und der Präsident der strengen Leute ist selbst das Lineal.",
+   "uhr": "Die Brücke will kein Ende nehmen: Die Strichreihe wird länger, der Mond wandert, der Student wird immer schlapper, bis er getragen werden muss. Später nimmt der Bagger die Striche weg, und zum Schluss kommen strenge Schritte auf das Rednerpult zu.",
+   "beweis": "364,4 Längen und ein Ohr stehen auf der Brücke. Das menschliche Lineal war von 2003 bis 2004 Präsident der Internationalen Organisation für Normung. Merkbild: Am Ohr des älteren Herrn am Rednerpult klebt noch ein weißer Farbklecks."
+  },
+  "muster": "Vorbild: Bürgermeister-Straße (Ali.Clips, YouTube 361.000, einer wirkt dumm, dann dreht es sich) | Muster: 1. Sekunde 0 bis 3 fliegt ein junger Mann flach auf den Boden, direkt vor die Kamera. 2. Offene Fragen: Was soll das, und hält er das durch? 3. Zweiter Haken ab rund 32 Sekunden: Der Bagger nimmt die Striche weg, die Polizei kommt. Danach die letzte Frage: Ist der neue Präsident vom Weltverband für Normen sauer? 4. Doppelte Wendung ohne klugen stillen Gegenspieler: Erst will ausgerechnet die Polizei den Unsinn zurück, dann ist der gefürchtete Präsident selbst das Lineal. Das fällt erst rund 4 Sekunden vor Schluss. 5. Rund 62 Sekunden gerechnet, der Titel nennt nur die verrückte Lage. | neu: Thema, Figuren, Ort, Wendung, erster Satz, Titel (6 von 6 neu)",
+  "geschichte": "Drei Studenten wollen nachts eine lange Brücke messen, aber ohne Maßband. Deshalb muss der Kleinste ran: hinlegen, Strich, aufstehen, weiter. Er findet das selbst lustig, aber die Brücke hört nicht auf. Hält er das durch? Nein, irgendwann schnarcht er mitten auf dem Gehweg. Aufgeben kommt nicht infrage, deshalb tragen ihn die Freunde wie ein Brett von Strich zu Strich. Am Ende ist sogar zu wenig Brücke für ihn übrig, also macht er sich klein. Die Zahl kommt groß auf den Boden, dazu ein Ohr. Jahrzehnte später holt ein Bagger die Striche weg. Aber da springt die Polizei dazwischen, und zwar nicht zum Schimpfen: Sie will die Striche zurück, weil sie damit Unfallorte meldet. Aber da gibt es noch die ganz Genauen: den Weltverband für Normen, der sogar die Größe vom A4-Blatt bestimmt. Auf seiner Leinwand prangt das gemalte Ohr, die Gäste verziehen keine Miene, und harte Schritte nähern sich dem Pult. Ist der neue Präsident sauer? Über dem viel zu hohen Pult taucht der Kleinste von damals auf. Und kaum hält der alte Freund den Pinsel hoch, liegt er schon wieder flach.",
+  "skript": "Schon wieder klatscht er flach auf die Brücke! Kopf runter. Strich. Weiter! Was soll das? Studenten messen die Brücke! Er ist der Kleinste. Also ist er das Lineal! Für die ganze Brücke! Hält er das durch? Nein! Egal. Dann tragen sie ihn eben! Dreihundertvierundsechzig Komma vier Längen. Und ein Ohr! Jahrzehnte später wird die Brücke repariert. Striche weg! Da kommt die Polizei. Ärger? Nein! Sie will die Striche zurück! Damit meldet sie, wo es kracht. Und der Weltverband für Normen? Der bestimmt sogar die Größe vom A-vier-Blatt! Er hat einen neuen Präsidenten. Ist der sauer? Der Präsident ist das Lineal!",
+  "stimme": "[excited] Schon wieder klatscht er flach auf die Brücke! Kopf runter. Strich. Weiter! [curious] Was soll das? Studenten messen die Brücke! [amused] Er ist der Kleinste. Also ist er … das Lineal! [surprised] Für die ganze Brücke! [curious] Hält er das durch? … [amused] Nein! [mischievously] Egal. Dann tragen sie ihn eben! [proudly] Dreihundertvierundsechzig Komma vier Längen. Und … ein Ohr! [serious] Jahrzehnte später wird die Brücke repariert. Striche weg! [nervous] Da kommt die Polizei. … Ärger? [surprised] Nein! Sie will die Striche … zurück! Damit meldet sie, wo es kracht. [curious] Und der Weltverband für Normen? [serious] Der bestimmt sogar die Größe vom A-vier-Blatt! [nervous] Er hat einen neuen Präsidenten. Ist der sauer? … [excited] Der Präsident … ist das Lineal!",
+  "hook_text": "Nochmal hinlegen!",
+  "erstes_bild": "Nacht auf dem breiten Gehweg einer langen Brücke, warmes Laternenlicht, Geländer und dunkler Fluss dahinter, keine Autos. Die Kamera liegt auf dem Boden. Der Student im senfgelben Mantel fliegt von oben ins Bild und landet auf den Händen, flach auf dem Bauch, mit dem Kopf zur Kamera. Sein Gesicht füllt die obere Bildmitte: Augen riesig, Mund weit offen, die Haartolle wippt. Von rechts saust ein dicker Malerpinsel herein und zieht direkt vor seinem Kopf einen weißen Strich, ein Klecks trifft sein linkes Ohr (im Bild rechts). Links neben ihm steht der große weiße Farbeimer mit dem Kanalzeichen. Vorschaubild-Idee 2, Mittelpunkt: Mantel und Gesicht leuchten, alles andere ist nachtblau.",
+  "schleife": "Im letzten Bild landet der ältere Herr im Anzug genauso flach auf dem Bühnenteppich: gleiche Kamera am Boden, gleiches Gesicht an derselben Stelle, gleiche wippende Tolle, nur silbern. Von rechts kommt derselbe Pinsel, links steht statt des Eimers die Holzkiste mit dem Zeichen. Der Schnitt sitzt genau in dem Moment, in dem der Pinsel ansetzt. Der erste Satz macht den Witz fertig: „Schon wieder klatscht er flach auf die Brücke!“ Beim zweiten Ansehen erkennt man, woher der Farbklecks am Ohr stammt.",
+  "titel": "Sie messen eine BRÜCKE mit ihrem Freund. Er ist das Lineal",
+  "beschreibung": "Einmal hinlegen, Strich, weiter. Und das über eine ganze Brücke! Schau erst den Film zu Ende, hier unten steht die Auflösung.\n\nDas steckt dahinter: Im Oktober 1958 vermaßen Studenten in Boston eine lange Brücke mit dem Kleinsten ihrer Gruppe. Er legte sich immer wieder hin, die anderen malten Striche. Als er müde wurde, trugen sie ihn weiter. Ergebnis: 364,4 Längen, plus oder minus ein Ohr. In den 1980ern wurde die Brücke erneuert. Laut mehreren Berichten wollte die Polizei die Striche behalten, weil sie damit Orte auf der Brücke angab, zum Beispiel bei Unfällen. Bis heute werden sie nachgemalt. Und das menschliche Lineal? War Jahre nach der Erneuerung, von 2003 bis 2004, Präsident der Internationalen Organisation für Normung. Von dort kommt zum Beispiel die internationale Norm für die Größe vom A4-Blatt.\n\nAussehen, Szenen und Gags sind frei erfunden, auch der Farbklecks am Ohr, das Bild im Saal und das Hinlegen auf der Bühne. Bitte nicht auf Brücken oder Straßen nachmachen. #WahreGeschichte #Brücke #Studenten #Shorts",
+  "kommentar": "Womit habt ihr schon mal etwas völlig Verrücktes gemessen? Und wen aus eurer Gruppe würdet ihr als Lineal nehmen, und warum?",
+  "tags": [
+   "wahre Geschichte",
+   "Brücke",
+   "Boston",
+   "Studenten",
+   "Streich",
+   "kurios",
+   "Lineal",
+   "Polizei",
+   "A4",
+   "Shorts"
+  ],
+  "figuren": [
+   {
+    "name": "Das Lineal (frei erfundene Comicfigur, im Film ohne Namen)",
+    "aussehen": "Jung: 18, der Kleinste, drahtig und beweglich, warme goldene Haut, hübsches herzförmiges Gesicht mit klarer Kieferlinie, ohne Kinngrübchen, große grüne Augen mit Lichtpunkt, breite dunkle Brauen, dunkelbraunes glattes, dichtes Haar mit einer Tolle, die immer hochsteht und wippt. Keine Brille, kein Bart, keine Ähnlichkeit mit der echten Person. Senfgelber Dufflecoat mit Holzknebeln und langen Ärmeln, dunkelblaue Hose, braune Lederschuhe. Ab Bild 1 ein weißer Farbklecks am linken Ohr, mit jeder Szene mehr Farbtupfer im Haar. Alt (Bild 22 und 23, in Bild 21 nur Schuhe und Hosenbeine): Anfang 60, dasselbe Gesicht mit Lachfalten, dieselbe wippende Tolle in Silber, dunkelblauer Anzug, senfgelbe Krawatte, schwarze blanke Schuhe, kleiner weißer Klecks an demselben Ohr.",
+    "rolle": "Hauptfigur. Gutmütig und stur, macht freiwillig und mit Spaß mit, wirkt wie der Dumme der Gruppe. Am Ende steht genau er am wichtigsten Pult."
+   },
+   {
+    "name": "Der Freund mit dem Pinsel (erfunden)",
+    "aussehen": "Jung: 19, sehr groß und breitschultrig, tiefbraune warme Haut, schönes offenes Gesicht mit hohen Wangenknochen, kurzes schwarzes Naturhaar mit sauberer Kontur, dunkle funkelnde Augen mit Lichtpunkt, großes Lachen. Kirschroter dicker Strickpullover mit Rollkragen ohne Buchstaben, graue Hose, schwarze Schuhe. Breiter Malerpinsel in der rechten Hand; beim Tragen (Bild 9) steckt der Pinsel im Eimer. Alt (Bild 23, nur Arm und Knie): kirschrotes Sakko, derselbe Pinsel.",
+    "rolle": "Kluger Kopf mit den verrückten Ideen, treibt an, lacht mit und nie über ihn."
+   },
+   {
+    "name": "Die Polizistin (erfunden)",
+    "aussehen": "Um die 40, kräftig und sportlich, helle rosige Haut mit Sommersprossen, markantes schönes Gesicht, blaugraue strenge Augen mit Lichtpunkt, kastanienroter kurzer Zopf. Hellblaues Uniformhemd, dunkelblaue Hose, blaue Schirmmütze mit goldener Kordel, keine Wappen, Funkgerät am Gürtel, keine Waffe zu sehen.",
+    "rolle": "Sorgt für den falschen Alarm: sieht nach Strafe aus, will aber die Striche zurück."
+   },
+   {
+    "name": "Statisten",
+    "aussehen": "Zweiter Freund: 19, lang und dünn, ostasiatische Züge, glattes schwarzes Haar, türkisfarbener Anorak, trägt die Füße. Bauarbeiter: Mitte 50, rundlich, grauer Schnurrbart, orange Weste, weißer Helm, schwitzt vor Schreck. Zwei Autofahrer weit hinten. Im Saal einfache, bunt gemischte Gäste in ordentlichen Anzügen und Kostümen, drei davon vorn. Nie mehr als drei Figuren nah im Bild.",
+    "rolle": "Helfen, erschrecken, streng gucken, klatschen. Alle freundlich, niemand wird verletzt."
+   }
+  ],
+  "bilder": [
+   {
+    "satz": "Schon wieder klatscht er flach auf die Brücke!",
+    "bild": "Gehweg der Brücke bei Nacht, keine Autos. Der Student fliegt von oben herein, fängt sich mit beiden Händen ab und liegt flach auf dem Bauch, Gesicht riesig zur Kamera, Mund weit offen, Tolle wippt. Von rechts klatscht der Pinsel an und zieht den Strich vor seinem Kopf, ein Klecks trifft das linke Ohr. Zeichen: groß auf dem weißen Farbeimer links neben seiner Schulter, frei vom Arm.",
+    "kamera": "Auf dem Boden liegend, Blick leicht nach oben, kurzer Ruck beim Aufprall, dann langsam näher",
+    "ton": "effekt-swish, horror-koerper_faellt_1 genau auf der Landung, neu-pinsel_tupft_fell auf dem Strich, effekt-wind leise als Bett, musik-verspielt_1 startet",
+    "stille": 0.4
+   },
+   {
+    "satz": "Kopf runter. Strich. Weiter!",
+    "bild": "Steil von oben: Er springt auf, rückt eine Körperlänge weiter, plumpst wieder auf die Hände und den Bauch. Der Freund rutscht auf den Knien hinterher und zieht den nächsten Strich genau auf dem Wort. Drei fertige Striche hinter ihnen. Zeichen: auf dem Eimer, den der Freund mit der freien Hand mitschiebt.",
+    "kamera": "Von oben, fährt seitlich mit, Student bleibt in der Bildmitte",
+    "ton": "horror-schritt_stein_1, horror-koerper_faellt_2, neu-pinsel_tupft_fell auf „Strich“",
+    "stille": 0.5
+   },
+   {
+    "satz": "Was soll das? Studenten messen die Brücke!",
+    "bild": "Der Student hebt den Kopf und schielt auf die nasse Pinselspitze eine Handbreit vor seiner Nase. Der Freund grinst breit und winkt ihn mit dem Pinsel weiter. Der Student verdreht die Augen, muss selbst lachen und robbt los.",
+    "kamera": "Bodennah von der Seite, beide Gesichter im Bild, langsam näher",
+    "ton": "effekt-squeak, mensch-lachen_leise_mann",
+    "stille": 0.7
+   },
+   {
+    "satz": "Er ist der Kleinste.",
+    "bild": "Kurzer Halt: Die zwei großen Freunde stehen dicht nebeneinander und schauen suchend über alles hinweg. Dann senken beide gleichzeitig den Blick. Zwischen ihnen schiebt sich von unten zuerst die silberne Tolle, dann das empörte Gesicht des Studenten ins Bild, der Klecks sitzt am Ohr.",
+    "kamera": "Auf Höhe der großen Freunde, sinkt mit ihrem Blick nach unten",
+    "ton": "effekt-plopp auf dem Auftauchen der Tolle, neu-mann_mhm",
+    "stille": 0.9
+   },
+   {
+    "satz": "Also ist er das Lineal!",
+    "bild": "Der Student lässt sich wieder fallen und macht sich stocksteif, Arme angelegt, grinst und streckt den Daumen hoch. Der große Freund kniet hinter ihm, kneift ein Auge zu, hält den Pinsel senkrecht und peilt an ihm entlang wie an einem Lineal. Zeichen: auf dem Eimer neben dem knienden Freund, nahe der Bildmitte.",
+    "kamera": "Bodennah von vorn über den Scheitel des Studenten hinweg auf das zugekniffene Auge",
+    "ton": "horror-koerper_faellt_2, effekt-boing auf „Lineal“",
+    "stille": 1.1
+   },
+   {
+    "satz": "Für die ganze Brücke!",
+    "bild": "Der Student dreht den Kopf nach vorn, und das Grinsen fällt ihm aus dem Gesicht. Die Kamera schießt hoch: Vor ihm die Brücke, endlos lang, eine Laterne nach der anderen bis ans andere Ufer. Die drei sind winzig, hinter ihnen gerade mal eine Handvoll Striche.",
+    "kamera": "Schneller Rückzug vom Gesicht hoch in die Luft, weich gebremst",
+    "ton": "effekt-swish, effekt-wind lauter, neu-bugwelle_ruhig für den Fluss, mensch-erschrecken_mann",
+    "stille": 1.3
+   },
+   {
+    "satz": "Hält er das durch?",
+    "bild": "Schneller Rhythmus in einer Mitfahrt: hin, Strich, hoch, hin, Strich, hoch. Hinter dem Geländer wandert der Mond sichtbar über den Himmel. Jedes Mal steht er langsamer auf, jedes Mal hat er mehr weiße Farbe im Haar. Beim letzten Mal kommt nur noch ein zitternder Daumen hoch.",
+    "kamera": "Seitliche Fahrt am Geländer entlang, Figur immer an derselben Stelle im Bild",
+    "ton": "horror-koerper_faellt_1, horror-koerper_faellt_2 und neu-pinsel_tupft_fell im Takt der Musik, jedes Mal etwas langsamer",
+    "stille": 2.8
+   },
+   {
+    "satz": "Nein!",
+    "bild": "Der Daumen kippt um. Er sinkt wie ein nasser Sack auf Hände und Bauch, legt die Wange auf den Ärmel und schnarcht sofort. Der Freund hebt seinen Arm an und lässt los, der Arm plumpst weich herunter. Die beiden Freunde schauen sich ratlos an, dann grinsen sie gleichzeitig.",
+    "kamera": "Tief am Boden, Gesicht des Schlafenden vorn oben, die Freunde beugen sich versetzt dahinter herein",
+    "ton": "horror-koerper_faellt_2, effekt-snore, alltag-stoff_jacke",
+    "stille": 2.2
+   },
+   {
+    "satz": "Egal. Dann tragen sie ihn eben!",
+    "bild": "Die Freunde haben ihn: Einer hält ihn unter den Schultern, einer an den Füßen. Er liegt steif wie ein Brett in der Luft, blinzelt, begreift und lächelt selig. Im Krebsgang trippeln sie zum nächsten Strich, setzen ihn sanft ab und heben ihn gleich wieder hoch. Zeichen: auf dem Eimer, der am Ellbogen des großen Freundes baumelt, nahe der Bildmitte; der Pinsel steckt darin.",
+    "kamera": "Von vorn auf Hüfthöhe, fährt rückwärts vor den dreien her",
+    "ton": "horror-schritt_stein_1 schnell wiederholt, effekt-creak, mensch-lachen_leise_mann",
+    "stille": 2.4
+   },
+   {
+    "satz": "",
+    "bild": "Das andere Ufer, letzter Meter. Sie legen ihn hin, aber er ist zu lang: Seine Schuhe liegen auf dem letzten Strich, der Kopf ragt über das Ende der Brücke hinaus auf den festen Weg. Alle drei starren auf den kurzen Rest. Dann rollt er sich zum kleinen Paket zusammen und passt genau hinein. Der Pinsel zittert schon.",
+    "kamera": "Genau von oben, langsam näher, Brückenende als klare Kante quer im Bild",
+    "ton": "effekt-squeak beim Zusammenrollen, neu-trommelwirbel_stopp, endet mit dem Bild",
+    "stille": 2.4
+   },
+   {
+    "satz": "Dreihundertvierundsechzig Komma vier Längen.",
+    "bild": "Der Pinsel malt groß und weiß „364“ auf den Boden, fertig genau auf „sechzig“, dann mit weitem Schwung „,4“ auf „Komma vier“. Erschöpfte, stolze Gesichter am oberen Rand. Kein Zeichen in diesem Bild.",
+    "kamera": "Schräg von oben, Zahl in der oberen Bildhälfte, Untertitel darunter frei",
+    "ton": "neu-pinsel_tupft_fell, effekt-ding auf der letzten Ziffer",
+    "stille": 0.4
+   },
+   {
+    "satz": "Und ein Ohr!",
+    "bild": "Der Freund zieht den letzten Bogen an einem großen weißen Ohr neben der Zahl. Der Student fasst sich ans eigene Ohr, schaut auf seine weißen Finger, schaut auf das gemalte Ohr. Dann prusten alle drei los und kippen lachend gegeneinander.",
+    "kamera": "Bodennah über das gemalte Ohr hinweg auf die Gesichter",
+    "ton": "effekt-plopp, mensch-brueder_lachen",
+    "stille": 1.3
+   },
+   {
+    "satz": "Jahrzehnte später wird die Brücke repariert.",
+    "bild": "Gleicher Ausschnitt, plötzlich heller Tag: Die Farbe von Zahl und Ohr ist verblasst. Eine riesige Baggerschaufel fährt genau darüber herein, der Boden zittert, Steinchen hüpfen. Dahinter winkt der Bauarbeiter den Bagger ein. Zeichen: auf der rot-weißen Absperrtafel hinten in der Bildmitte.",
+    "kamera": "Harter Bildanschluss am gemalten Ohr, dann hoch zur Schaufel",
+    "ton": "effekt-engine, effekt-rumble leise, Musik wechselt zu musik-spannung_1",
+    "stille": 0.8
+   },
+   {
+    "satz": "Striche weg!",
+    "bild": "Die Schaufel hebt die Gehwegplatte mit dem verblassten Ohr heraus und schwenkt sie über den Bildrand davon. Zurück bleibt nur Schotter. Der Bauarbeiter reibt sich zufrieden die Hände.",
+    "kamera": "Aus der flachen Grube nach oben, die Platte zieht seitlich an der Kamera vorbei",
+    "ton": "effekt-crack, effekt-creak, effekt-engine",
+    "stille": 1.2
+   },
+   {
+    "satz": "Da kommt die Polizei.",
+    "bild": "Blaulicht zuckt über den Beton. Der Bagger steht still. Die Polizistin springt mit ausgebreiteten Armen vor die abgesetzte Schaufel. Der Bauarbeiter reißt beide Hände hoch, der Helm rutscht ihm schief auf die Stirn.",
+    "kamera": "Zwischen den Zähnen der abgesetzten Schaufel hindurch, schneller Zoom auf die Polizistin",
+    "ton": "effekt-sirene_kurz, mensch-erschrecken_mann",
+    "stille": 1
+   },
+   {
+    "satz": "Ärger?",
+    "bild": "Sie beugt sich ganz nah zu ihm, die Augen schmal, und greift langsam hinter ihren Rücken. Er schluckt, eine Schweißperle rollt über seine Wange.",
+    "kamera": "Von schräg unten, beide Gesichter im Bild, langsam näher",
+    "ton": "Musik stoppt kurz, horror-schritt_stein_1, dann nur effekt-wind",
+    "stille": 1.4
+   },
+   {
+    "satz": "Nein! Sie will die Striche zurück!",
+    "bild": "Sie zieht keinen Strafzettel hervor, sondern einen dicken Malerpinsel, und drückt ihn dem Bauarbeiter strahlend in die Hand. Mit dem Fuß schiebt sie ihm einen vollen Farbeimer vor die Schuhe. Er starrt auf den Pinsel, der Mund klappt auf. Zeichen: groß auf dem Farbeimer, nahe der Bildmitte.",
+    "kamera": "Halbnah von vorn, kurzer Ruck nach hinten, wenn der Pinsel auftaucht",
+    "ton": "effekt-tada auf dem Pinsel, effekt-metal beim Eimer, musik-verspielt_1 kommt zurück",
+    "stille": 1.1
+   },
+   {
+    "satz": "Damit meldet sie, wo es kracht.",
+    "bild": "Der neue Gehweg mit frischen weißen Strichen. Die Polizistin zeigt mit dem kameranahen Arm auf einen Strich und spricht ins Funkgerät. Weit hinten auf der Fahrbahn stehen zwei Autos Stoßstange an Stoßstange, ein Dampfwölkchen steigt auf, zwei unverletzte Fahrer fuchteln mit den Armen. Zeichen: auf dem Eimer neben ihr.",
+    "kamera": "Vom Strich am Boden hoch zum Gesicht der Polizistin",
+    "ton": "horror-funk_2, neu-autohupe_kurz, effekt-hiss leise",
+    "stille": 1.2
+   },
+   {
+    "satz": "Und der Weltverband für Normen?",
+    "bild": "Blitzschnitt wie ein Kamerafoto: Die Striche sind jetzt ein riesiges Foto auf der Leinwand eines festlichen Saals, darauf „364,4“ und das weiße Ohr. Davor drehen sich drei streng gekleidete Gäste langsam zur Kamera um, Arme verschränkt, und ziehen gleichzeitig eine Braue hoch. In der Mitte steht ein leeres, viel zu hohes Rednerpult.",
+    "kamera": "Zieht aus dem Foto heraus, über das leere Pult, bis zu den drei Gesichtern",
+    "ton": "effekt-shutter auf dem Schnitt, Musik wechselt zu musik-spannung_1, raum-menge_murmelt leise als Bett",
+    "stille": 0.9
+   },
+   {
+    "satz": "Der bestimmt sogar die Größe vom A-vier-Blatt!",
+    "bild": "Die drei halten ruckartig je ein Blatt in einer anderen Farbe hoch und schieben sie voreinander. Alle Kanten passen haargenau. Sie nicken im Gleichtakt, todernst, einer streicht noch eine winzige Ecke glatt. Zeichen: klein als Stempel auf dem vordersten Blatt, unten in der Ecke.",
+    "kamera": "Frontal, die Blätter in der oberen Bildmitte, langsam näher",
+    "ton": "alltag-papier_leicht dreimal, effekt-stempel, wenn alles passt",
+    "stille": 1
+   },
+   {
+    "satz": "Er hat einen neuen Präsidenten. Ist der sauer?",
+    "bild": "Harte Schritte. Die drei Gäste fahren herum. Hinter dem Pult sieht man nur blanke Schuhe und Hosenbeine herankommen und stehen bleiben. Ein Fuß tippt ungeduldig. Erst ganz am Ende schiebt er eine Holzkiste hinter das Pult und steigt hinauf, die Kiste wackelt. Kein Gesicht, kein Haar zu sehen. Zeichen: groß auf der Vorderseite der Holzkiste, Bildmitte.",
+    "kamera": "Seitlich am Boden, fährt langsam an den Schuhen hoch und stoppt an der Pultkante",
+    "ton": "horror-schritt_holz_1, horror-spannung_steigt (nur die letzten zwei Sekunden), effekt-creak auf der Kiste, Murmeln verstummt",
+    "stille": 1.6
+   },
+   {
+    "satz": "Der Präsident ist das Lineal!",
+    "bild": "Über dem viel zu hohen Pult ploppt zuerst die wippende silberne Tolle hoch, dann auf „Lineal“ das strahlende Gesicht: der Kleinste von damals, Anfang 60, senfgelbe Krawatte. Er tippt sich ans linke Ohr, dort klebt noch der weiße Farbklecks, hinter ihm leuchtet das gemalte Ohr auf der Leinwand. Der Saal springt auf und jubelt. Kein Zeichen in dieser Einstellung, damit die Pointe frei bleibt.",
+    "kamera": "Frontal, Zoom auf Gesicht und Ohr, Stopp genau auf „Lineal“",
+    "ton": "effekt-boing auf der Tolle, effekt-tada auf dem Gesicht, effekt-applause, musik-verspielt_1 kommt zurück",
+    "stille": 1.2
+   },
+   {
+    "satz": "",
+    "bild": "Am Bühnenrand geht ein kirschroter Ärmel mit einem dicken Pinsel hoch. Schnitt in die Bewegung: Der Herr fliegt von oben ins Bild, landet auf den Händen flach auf dem weichen Teppich, Gesicht riesig, Mund weit offen, Tolle wippt. Von rechts setzt der Pinsel vor seinem Kopf an. Zeichen: groß auf der Holzkiste links neben seiner Schulter, genau dort, wo in Bild 1 der Eimer steht.",
+    "kamera": "Auf dem Boden liegend, derselbe Ausschnitt wie Bild 1, Schnitt auf dem Ansetzen des Pinsels",
+    "ton": "effekt-swish, horror-koerper_faellt_1, neu-mann_lacht_tief, Applaus und Musik laufen in die Schleife",
+    "stille": 1.6
+   }
+  ],
+  "klaenge": [
+   "musik-verspielt_1",
+   "musik-spannung_1",
+   "effekt-wind",
+   "neu-bugwelle_ruhig",
+   "raum-menge_murmelt",
+   "horror-koerper_faellt_1",
+   "horror-koerper_faellt_2",
+   "neu-pinsel_tupft_fell",
+   "effekt-swish",
+   "effekt-squeak",
+   "effekt-plopp",
+   "effekt-boing",
+   "effekt-snore",
+   "effekt-creak",
+   "effekt-ding",
+   "effekt-engine",
+   "effekt-rumble",
+   "effekt-crack",
+   "effekt-sirene_kurz",
+   "effekt-tada",
+   "effekt-metal",
+   "effekt-hiss",
+   "effekt-shutter",
+   "effekt-stempel",
+   "effekt-applause",
+   "horror-schritt_stein_1",
+   "horror-schritt_holz_1",
+   "horror-spannung_steigt",
+   "horror-funk_2",
+   "neu-autohupe_kurz",
+   "neu-trommelwirbel_stopp",
+   "neu-mann_mhm",
+   "neu-mann_lacht_tief",
+   "mensch-lachen_leise_mann",
+   "mensch-brueder_lachen",
+   "mensch-erschrecken_mann",
+   "alltag-stoff_jacke",
+   "alltag-papier_leicht"
+  ],
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Smoot",
+   "https://en.wikipedia.org/wiki/Oliver_R._Smoot",
+   "https://www.npr.org/sections/krulwich/2011/10/05/141009438/whats-a-smoot",
+   "https://www.theregister.com/2025/07/18/smoot_mit_measurement/",
+   "https://news.mit.edu/2008/smoot-tt0924.html",
+   "https://oge.mit.edu/the-mysterious-markings-on-the-bridge-to-mit/",
+   "https://atlasobscura.com/places/harvard-bridge-smoot-measurements",
+   "https://www.celebrateboston.com/strange/smoots-bridge.htm",
+   "https://thecrimson.com/article/2024/2/17/smoot",
+   "https://share.ansi.org/Shared%20Documents/News%20and%20Publications/Speeches/Congressional%20Reception%20-%2002-26-03-final%20remarks.pdf",
+   "https://standards.iteh.ai/catalog/standards/iso/9dd0b580-41ec-468f-884f-e5c4c81f9c2c/iso-216-2007"
+  ],
+  "belege": [
+   {
+    "aussage": "Im Oktober 1958 legte sich ein Student immer wieder auf die Brücke, die anderen markierten seine Lage mit Kreide oder Farbe.",
+    "quelle": "Wikipedia „Smoot“ (Seite abgefragt); The Register 2025 und MIT News 2008 (Suchauszüge)"
+   },
+   {
+    "aussage": "Er war der Kleinste der Gruppe und wurde deshalb ausgesucht.",
+    "quelle": "Wikipedia „Smoot“ (abgefragt); MIT-Seiten und Folklore-Archiv der USC (Suchauszüge)"
+   },
+   {
+    "aussage": "Irgendwann konnte er nicht mehr und wurde von den anderen weitergetragen.",
+    "quelle": "Wikipedia „Smoot“ (abgefragt: „he wearied of the exercise and was carried thereafter“); Harvard Crimson 2024 laut Themenprüfer, hier nicht selbst gelesen"
+   },
+   {
+    "aussage": "Ergebnis: 364,4 Längen, plus oder minus ein Ohr.",
+    "quelle": "MIT-Alumni-Seiten, The Register 2025 und weitere (übereinstimmende Suchauszüge)"
+   },
+   {
+    "aussage": "Bei der Erneuerung in den 1980ern kamen die Striche weg, und die Polizei bat darum, sie wiederherzustellen.",
+    "quelle": "Bitte der Polizei: Wikipedia „Smoot“ (abgefragt). Wegfall der Striche 1987: NPR 2011 (Suchauszug). The Register nennt daneben die Brückenbehörde, die das Nachmalen erlaubte"
+   },
+   {
+    "aussage": "Die Polizei gibt mit den Strichen an, wo es auf der Brücke einen Unfall gab.",
+    "quelle": "Mehrere Suchauszüge zu den Brückenstrichen („often use the marks to report accident locations on the bridge“); CelebrateBoston formuliert vorsichtiger („it has been said“); Wikipedia: in Polizeiberichten zur Ortsangabe genutzt"
+   },
+   {
+    "aussage": "Das menschliche Lineal war 2003 bis 2004 Präsident der Internationalen Organisation für Normung.",
+    "quelle": "Wikipedia (abgefragt); Redetext des US-Normungsinstituts vom 26.2.2003 und Vortragsfolie von 2004 (Suchauszüge)"
+   },
+   {
+    "aussage": "Die Größe vom A4-Blatt ist in einer Norm dieser Organisation festgelegt.",
+    "quelle": "ISO 216:2007, 210 mal 297 Millimeter (Suchauszüge vom Normenkatalog und von Adobe)"
+   }
+  ],
+  "offen": "1. Nur die Wikipedia-Seite zum Längenmaß wurde geöffnet, alle anderen Quellen sind Suchauszüge.\n2. Dass die Polizei um die Striche bat, steht ausdrücklich nur bei Wikipedia. Dass sie die Striche für Ortsangaben nutzt, steht in mehreren Quellen. Laut The Register erlaubte außerdem die Brückenbehörde das Nachmalen. Darum heißt es in der Beschreibung „laut mehreren Berichten“, und der Film sagt nur „die Polizei“.\n3. Zeitsprung: Die Reparatur war in den 1980ern, Präsident wurde er erst 2003. Darum sagt der Film „der neue Präsident“, die Beschreibung nennt die Jahre. Einen Ärger im Verband wegen der Striche gab es nach den Quellen nicht. Die Szene ist eine gespielte Frage, die der Film sofort auflöst.\n4. Erfunden sind: Aussehen, Zahl der Freunde (es waren wohl mehr), Schnarchen, Zusammenrollen am Ende, Farbklecks am Ohr, Baggerszene, Auftritt der Polizistin, Foto im Saal, Kiste am Pult und das Hinlegen auf der Bühne. Das steht im Kern in der Beschreibung.\n5. Gesprochen werden zwei Zahlen: 364,4 und das „vier“ in A4.\n6. Rechnung: 91 Wörter durch 2,8 sind 32,5 Sekunden, dazu 29,4 Sekunden Pausen, zusammen 61,9 Sekunden.\n7. Geändert gegenüber der ersten Fassung: „Und das Lineal?“ und „Wer wird Präsident?“ sind raus, weil man das Ende damit zu früh erriet. Bild 5 zeigt kein Tragen mehr, weil das den späteren Gag vorwegnahm. Der Vorraum mit dem fliegenden Blatt entfällt, es bleiben drei Orte."
  }
 }
