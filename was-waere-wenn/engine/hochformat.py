@@ -98,5 +98,5 @@ for c in LISTE[:MAX] if TEILE else LISTE:
              f"[1:a]afade=t=in:d=0.12,afade=t=out:st={n / FPS - .5:.3f}:d=0.5[t]"
         open(d + '/f.txt', 'w').write(fc); ziel = f"{Z}/{c['name']}.mp4"
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a / FPS:.5f}', '-i', FILM, '-ss', f'{a / FPS:.5f}', '-t', f'{n / FPS:.5f}', '-i', TON, '-filter_complex_script', d + '/f.txt', '-map', '[v]', '-map', '[t]', '-frames:v', str(n),
-                        '-c:v', 'libx264', '-preset', 'fast', '-tune', 'animation', '-crf', '20', '-maxrate', '8M' if FPS == 30 else '12M', '-bufsize', '16M' if FPS == 30 else '24M', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', ziel], check=True)
+                        '-c:v', 'libx264', '-preset', 'fast', '-tune', 'animation', '-crf', opt('--crf') or '20', '-maxrate', '8M' if FPS == 30 else '12M', '-bufsize', '16M' if FPS == 30 else '24M', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', ziel], check=True)
     print(f"{c['name']:<14} {n / FPS:6.1f} s  {len(X)} nah, {len(G)} ganz, {len(B)} breit, {luecke} Bilder ohne Angabe  {os.path.getsize(ziel) / 1e6:.0f} MB", flush=True)

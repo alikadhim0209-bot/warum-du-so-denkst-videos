@@ -27,3 +27,4 @@ for _t in ('f', 'g', 'g08', 'g09', 'g10', 'g11', 'g12'):                        
     _p = os.path.join(ROOT, 'sets', 'fahrten', 'e17_garten_%s.py' % _t)
     if os.path.exists(_p):
         exec(compile(open(_p, encoding='utf-8').read(), _p, 'exec'))
+        hundert({'t': 'ganz', 'f': 'null', 'b': 'rest', 'r': 'rest'}.get(ANSICHT, 'weg'))      # vorher= eines Teils (f_schuld) hat die Stroh-100 sonst fuer alle folgenden Fahrten ausgeschaltet
