@@ -11,6 +11,8 @@ Herr Olsen, alt, Strohhut · Rico, jung, Muskeln, Pfeife · Chefin mit Klemmbret
 Strand (`e11_strand`, mit Bademeisterstuhl), Bojen und Tafel als Requisiten. Morgenlicht um sechs.
 **Hochkant geprüft:** `k10_stuhl`, `k10_meer`, `k10_flach` passen, eine Bojenkette ist schon im Meer. Sie muss beweglich werden (als Requisite). Noch offen: Morgenlicht.
 
+**Entwurf:** steht mit 26 Einstellungen. Tafel geprüft: 0, 1, 2, 5, dann 6 bis 11, am Ende 0 mit Stern.
+
 ## Einstellungen (Probestimmen 66 s, mit echten Stimmen erwartet rund 75 s)
 | Nr | Sek. | Bild | Text |
 |---|---|---|---|
@@ -47,7 +49,8 @@ Strand (`e11_strand`, mit Bademeisterstuhl), Bojen und Tafel als Requisiten. Mor
 **Erster Kommentar:** Wer macht bei euch die Arbeit, die keiner sieht? 🛟
 **Zahlen:** 30 Jahre, 0 Rettungen. 1 Matratze, 1 Ente, 3 Damen, 6 weitere im Zeitraffer sind 11. Vier Meter.
 **Unteres Drittel:** frei für Untertitel, Gegenstände und Wasserzeichen darüber.
-**Klänge:** noch keine, erst nach Freigabe.
+**Klänge vorhanden (noch nicht gesetzt):** r_brandung, r_meer, pfeife, schnarchen, applause, splash, waten, kreide, boing, schritte_sand, seil_zieht
+**Klänge fehlen, nur Liste:** Gummiente quietscht; Luftmatratze reibt auf Wasser; Möwen; Tafel wird abgewischt
 
 ## Vorbild | Muster | neu
 | Vorbild | Muster | neu |

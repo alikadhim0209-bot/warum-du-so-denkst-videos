@@ -49,7 +49,8 @@ Freibad (`e17_freibad`). **Neu:** Zehnmeterturm mit Plattform und Flutlicht, daz
 **Erster Kommentar:** Wärst du gesprungen? 🏊
 **Zahlen:** 14 bis 20 Uhr sind sechs Stunden. Von zehn rückwärts. Frau Krause ist 79.
 **Unteres Drittel:** frei für Untertitel, Gegenstände und Wasserzeichen darüber.
-**Klänge:** noch keine, erst nach Freigabe.
+**Klänge vorhanden (noch nicht gesetzt):** r_garten, r_menge, r_nacht, applause, platsch, splash, pfeife, lichtschalter, snore, schritte_stein
+**Klänge fehlen, nur Liste:** Menge zählt im Chor rückwärts; Megafon-Durchsage mit Rückkopplung; Blaskapelle, drei Töne schief; Flutlicht springt an (Klacken, tiefes Summen); lautes Bad im Sommer
 
 ## Vorbild | Muster | neu
 | Vorbild | Muster | neu |

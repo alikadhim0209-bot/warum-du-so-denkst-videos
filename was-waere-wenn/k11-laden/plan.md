@@ -51,7 +51,8 @@ Kleiner Lebensmittelladen (**neu**, `k11_laden`). Die Türschwelle im Rückblick
 **Erster Kommentar:** Was hast du als Kind mal mitgehen lassen? 🍑
 **Zahlen:** 24 geliefert, 2 verkauft, 22 müssten es sein, 23 stehen da. 20 Jahre mal 52 Freitage sind 1.040 Dosen.
 **Unteres Drittel:** frei für Untertitel, Gegenstände und Wasserzeichen darüber.
-**Klänge:** noch keine, erst nach Freigabe.
+**Klänge vorhanden (noch nicht gesetzt):** r_baumarkt, klingel, kasse, glas_ab, klack, stift, papier, schritte_flur, kinder_los
+**Klänge fehlen, nur Liste:** Ladenglocke an der Tür; Palmenblätter rascheln; Dose wird auf Holz abgestellt; Stempel auf Papier (stempel vorhanden, prüfen)
 
 ## Vorbild | Muster | neu
 | Vorbild | Muster | neu |

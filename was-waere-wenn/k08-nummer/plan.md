@@ -49,7 +49,8 @@ Wohnzimmer der Familie Kessler mit Haustür: vorhandenes Wohnzimmer als Grundlag
 **Erster Kommentar:** Hättest du was gesagt? 🌭
 **Zahlen:** Zettel 48, Hausnummer 47, gegenüber die 48. Zwanzig Leute ab Tag vier. Vier Zahnbürsten. Elf Tage.
 **Unteres Drittel:** frei für Untertitel, Gegenstände und Wasserzeichen darüber.
-**Klänge:** noch keine, erst nach Freigabe.
+**Klänge vorhanden (noch nicht gesetzt):** r_wohnung, r_uhr, r_stadt, klopfen, kinder_singen, loeffel_ruehren, papier, raeuspern, tuer_auf
+**Klänge fehlen, nur Liste:** viele Leute warten (Husten, Stühle, Seufzen); zwanzig Leute singen schief; vier Zahnbürsten; Wurst brutzelt
 
 ## Vorbild | Muster | neu
 | Vorbild | Muster | neu |

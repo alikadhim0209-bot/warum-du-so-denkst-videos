@@ -49,7 +49,8 @@ Klassenzimmer und Schulflur (`k4_schule`), Fotowand im Flur als Requisite. Keine
 **Erster Kommentar:** Von wem hast du deine Sachen geerbt? 🧶
 **Zahlen:** Sieben Fotos, sieben Namen, sieben Brüder, Mina ist Nummer acht. Zehn Uhr. Zweite Reihe, ganz links, auf jedem Foto.
 **Unteres Drittel:** frei für Untertitel, Gegenstände und Wasserzeichen darüber.
-**Klänge:** noch keine, erst nach Freigabe.
+**Klänge vorhanden (noch nicht gesetzt):** r_flur, r_klasse, besen_fegt, papier, klopfen, tuer_auf, shutter, klasse_murmelt, schritte_flur
+**Klänge fehlen, nur Liste:** Blitz einer alten Kamera mit Aufladen; Nagel wird leise in die Wand gedrückt
 
 ## Vorbild | Muster | neu
 | Vorbild | Muster | neu |
