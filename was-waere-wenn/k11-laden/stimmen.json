@@ -1,0 +1,22 @@
+{
+ "CHEF": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ "FRAU": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ "N": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ "SPECHT": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ }
+}

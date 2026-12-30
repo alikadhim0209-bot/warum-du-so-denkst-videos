@@ -1,0 +1,21 @@
+# In diesem Laden wird nicht geklaut. Es wird immer MEHR.
+
+## 01 laden
+N: Jeden Freitag steht eine Dose zu viel im Regal. [p0.3]
+N: Herr Specht ist Ladendetektiv. Er zählt nach. Vierundzwanzig Dosen Pfirsiche geliefert. Zwei verkauft. Dreiundzwanzig im Regal. [p0.3]
+CHEF: Dann fehlt ja nichts.
+SPECHT: Eben! [p0.5]
+N: Am nächsten Freitag legt er sich auf die Lauer. Als Zimmerpalme. [p0.5]
+N: Siebzehn Uhr. Ein Mann nimmt zwei Äpfel und legt einen zurück. Verdächtig. [p0.4]
+N: Siebzehn Uhr zehn. Eine alte Frau guckt nach links. Sie guckt nach rechts. Sie macht ihre Tasche auf. [p0.6]
+N: Und stellt eine Dose ins Regal. [p0.4]
+SPECHT: Halt! Was ist in der Tasche?
+FRAU: Nichts mehr. [p0.6]
+N: Mit sieben hat sie hier eine Dose geklaut. Die halbe Straße hat hier geklaut. Aber nur sie hat der Dose versprochen, sie zu bezahlen. [p0.4]
+N: Seit zwanzig Jahren bringt sie jeden Freitag eine zurück. Herr Specht rechnet. Das sind über tausend. [p0.3]
+FRAU: Es waren sehr gute Pfirsiche. [p0.6]
+N: Da nimmt der Chef einen Rahmen von der Wand. Er ist neunzig. Er war damals der Lehrling. [p0.4]
+CHEF: Die hab ich noch am selben Abend bezahlt. [p0.7]
+FRAU: Sie haben mich gesehen?
+CHEF: Du hattest den Dosenöffner vergessen. [p0.6]
+N: Im Rahmen hängt ein alter Kassenzettel. Eine Dose Pfirsiche. Ein Dosenöffner. Bezahlt.

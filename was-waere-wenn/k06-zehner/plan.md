@@ -2,10 +2,10 @@
 
 **Vier Sätze.** Neu: Der Mutlose ist gar kein Springer. Gegenteil: Je mehr sie ihm helfen, desto weniger kommt er zu seiner Arbeit. Uhr: 14, 15, 16, 17, 18, 19, 20 Uhr. Beweis: Das Licht geht an.
 
-**Wer weiß was wann.** Der Werkzeugkasten steht ab Bild 1 klein neben Dieter auf der Plattform, die Lampe hängt dunkel über ihm. Niemand spricht davon. Dieter trägt eine blaue Latzhose, die von unten wie eine Badehose mit Hemd aussieht.
+**Wer weiß was wann.** Der Werkzeugkasten steht ab Bild 1 als unscheinbare graue Kiste am Rand der Plattform, nie im Titelbild, die Lampe hängt dunkel über ihm. Niemand spricht davon. Dieter trägt eine blaue Latzhose, die von unten wie eine Badehose mit Hemd aussieht.
 
 ## Figuren
-Dieter (Latzhose, Schnauzer) · Kind mit Schwimmring · Bademeister mit Megafon · Eismann mit Bauchladen · Frau Krause, 79, geblümte Badekappe · Menge · Blaskapelle
+Dieter (Latzhose, Schnauzer) · Kind mit Schwimmring · Bademeister mit Megafon · Eismann mit Bauchladen · Frau Krause, 79, geblümte Badekappe · Menge · Blaskapelle · Spätsommer, gelbe Blätter am Rand
 
 ## Orte
 Freibad (`e17_freibad`). **Neu:** Zehnmeterturm mit Plattform und Flutlicht, dazu Abend- und Nachtlicht. Das ist die eine neue Kulisse.
@@ -14,8 +14,8 @@ Freibad (`e17_freibad`). **Neu:** Zehnmeterturm mit Plattform und Flutlicht, daz
 ## Einstellungen (Probestimmen 63 s, mit echten Stimmen erwartet rund 72 s)
 | Nr | Sek. | Bild | Text |
 |---|---|---|---|
-| 1 | 0.0 | Steil von unten: winziger Mann auf dem Turm, neben ihm ein roter Kasten | Um vierzehn Uhr steht ein Mann auf dem Zehner. |
-| 2 | 1.8 | Oben: Dieter guckt über die Kante, Kasten am Bildrand | „ |
+| 1 | 0.0 | Steil von unten: winziger Mann auf dem Turm, am Rand eine unscheinbare graue Kiste | Um vierzehn Uhr steht ein Mann auf dem Zehner. |
+| 2 | 1.8 | Oben: Dieter guckt über die Kante, graue Kiste am Bildrand | „ |
 | 3 | 3.2 | Kind mit Schwimmring, Hände am Mund | Spring! |
 | 4 | 4.0 | Dieter schüttelt beide Hände | Ich will gar nicht springen! |
 | 5 | 5.4 | Kind nickt weise, hinter ihm nicken zehn Leute | Das sagen alle! |

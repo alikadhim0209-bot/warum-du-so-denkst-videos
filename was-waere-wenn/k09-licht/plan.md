@@ -1,5 +1,7 @@
 # Sie wohnt ALLEIN. Um 2:14 Uhr brennt unten Licht. (Ali.clips, kurz, hochkant)
 
+**ZURÜCKGESTELLT (30.12.):** Gleiche Auflösung wie ein Film vom 2.1. Nicht weiterbauen, nichts löschen.
+
 **Vier Sätze.** Neu: Der Einbrecher bringt jemanden nach Hause. Gegenteil: Das Unheimliche im Haus ist ihr Schutz. Uhr: 2:14 Uhr, Montag bis Donnerstag. Beweis: im Mehl ein großer Fuß und daneben vier Pfoten.
 
 **Wer weiß was wann.** **Kein Kind unterwegs.** Bruno kommt durch die Haustür, die Ines im Schlaf aufmacht. Dienstag steckt der Schlüssel von innen: Es war jemand aus dem Haus. Der Nachbar gibt den zweiten Hinweis (müder Hund). Den Hund sieht man bis zur Auflösung nie. Auf der Straße fährt kein Auto.
