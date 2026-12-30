@@ -21,9 +21,11 @@ print('neu:', ', '.join(f'{a/FPS:.2f}-{b/FPS:.2f}' for a, b in m), f'= {sum(b-a 
 def alt(a, b):
     o = f'{T}/alt_{a:06d}_{b:06d}.mp4'
     run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a/FPS:.6f}', '-i', film, '-frames:v', str(b - a), '-map', '0:v', '-c', 'copy', '-video_track_timescale', '15360', o]); return o
+SH = json.load(open(next(f for f in (f'{ROOT}/build/{ep}/events_v2.json', f'{ROOT}/build/{ep}/events.json') if os.path.exists(f))))['shots']
 def neu(a, b):
+    ab = next((s[1] + .006 for s in SH if a / FPS <= s[1] + .006 < (a + 1) / FPS), 0)  # beginnt hier eine Einstellung: erstes Bild nicht mehr aus der vorigen (deren Fahrt braucht es dann auch nicht)
     r = f'{T}/neu_{a:06d}_{b:06d}.mp4'
-    if not os.path.exists(r): run(['node', os.path.join(ROOT, 'engine/render.js'), ep, '--from', repr(a / FPS), '--to', repr(b / FPS), '--out', r, '--audio', '/keins', '--jobs', opt('--jobs', '4')], env={**os.environ, 'V2': '1'}, cwd=ROOT)
+    if not os.path.exists(r): run(['node', os.path.join(ROOT, 'engine/render.js'), ep, '--from', repr(a / FPS), '--to', repr(b / FPS), '--out', r, '--audio', '/keins', '--ab', repr(ab), '--jobs', opt('--jobs', '4')], env={**os.environ, 'V2': '1'}, cwd=ROOT)
     o = r[:-4] + '_q.mp4'; run(['ffmpeg', '-v', 'error', '-y', '-i', r, '-map', '0:v', '-c', 'copy', '-video_track_timescale', '15360', o]); return o
 for a, b in m:
     if a > z: liste.append(alt(z, a))
