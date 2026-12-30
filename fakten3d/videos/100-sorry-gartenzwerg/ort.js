@@ -1,5 +1,5 @@
 // Der Ort: zwei Vorgärten am Fuß einer steilen Straße (garten) und die Straße selbst in ihrer eigenen Ebene (hang)
-import {T,V,lerp,clamp,stufe,zufall as zf,rausch} from 'fakten3d';import * as W from 'welt';import {haus} from './haus.js';import {gr,bau,netz,ph} from './dinge.js';import {regenhimmel,regen,nassboden,aufprall} from './regen.js';
+import {T,V,lerp,clamp,stufe,zufall as zf,rausch} from 'fakten3d';import * as W from 'welt';import {haus} from './haus.js';import {gr,bau,netz,ph,tuerzeug} from './dinge.js';import {regenhimmel,regen,nassboden,aufprall} from './regen.js';
 const {sin,cos,abs,PI,tan}=Math;
 export const LT=3.4,UT=-5.6,RZ=[-2.75,3.5],KZ=[1.75,3.9],GAP=[2.35,3.45],SCH=.10;// Türen, Riesenzwerg, kleiner Zwerg, Lücke in der Hecke (z), Schwelle
 export const NF=[1.62,5.55];// Fenster links/rechts bei Frau Lind
@@ -23,7 +23,7 @@ export function garten(b,o={}){const {zeit='morgen',uwe=true,lind=true,strasse=t
   if(lind)bau(b,null,B=>B.in([4.0,0,0],null,1,()=>{O.hL=haus(B,{name:'l',b:7.2,h:5.0,t:7,stein:'salbei',dach:'#8a4a38',laden:'#d98a4a',giebel:2.6,tuer:{x:LT-4.0,w:1.02,h:2.12,farbe:tuerF,innen:innen?'#f0d8b0':0,licht:nacht&&o.tuerlicht!==false},F:[{name:'ll',x:NF[0]-4.0,y:.95,w:1.05,h:1.25,offen:!!o.fensterL,tapete:'#e2bd8c',gardine:'#f7e8cc',an:lichtF('ll')},{name:'lr',x:NF[1]-4.0,y:.95,w:1.25,h:1.25,offen:!!o.fensterR,tapete:'#d9a878',gardine:'#fbeed2',an:lichtF('lr')},{name:'lo1',x:-1.9,y:3.25,w:1.0,h:1.2,blumen:1,an:lichtF('lo1')},{name:'lo2',x:1.5,y:3.25,w:1.0,h:1.2,blumen:1,an:0}]});
       // Klingel rechts neben der Tür
       B.in([LT-4.0+.74,1.28,.010],null,1,()=>{B.q(.085,.15,.018,'gold:#c79a4a',[0,-.075,0],null,{r:.012})});O.knopf=B.teil('knopf',[LT-4.0+.74,1.28,.018],0,Q=>Q.zyl(.021,.018,'porzellan:#fff4e0',[0,0,.006],[PI/2,0,0],{seg:28}))}),4);
-  if(O.hL){O.tuer=O.hL.tuer;for(const n of ['ll','lr'])O['laden_'+n]=O.hL['laden_'+n]}
+  if(O.hL){O.zeug=tuerzeug(b,LT);O.tuer=O.hL.tuer;for(const n of ['ll','lr'])O['laden_'+n]=O.hL['laden_'+n]}
   // Beete, Wege, Hecke, Zaun
   bau(b,null,B=>{B.frei=o.gapfrei;if(heck)hecke(B);wegplatten(B,LT,.42,5.95);if(uwe)wegplatten(B,UT,.42,6.0,'#d8c4a0');B.q(1.30,SCH-.01,.60,'stein:#c4b8a0',[LT,0,.30],null,{r:.02});if(uwe)B.q(1.30,SCH-.01,.60,'stein:#c4b8a0',[UT,0,.30],null,{r:.02});
     if(lind){for(const [x,w] of [[1.55,1.9],[5.7,2.6]]){B.q(w,.05,.62,'erde:#5a3f2a',[x,-.01,.42],null,{r:.02});for(let i=0;i<Math.round(w*3.4);i++)B.q(.17,.09,.10,'stein:#b8ab92',[x-w/2+.1+i*.29,-.01,.76],[0,.1*(i%3-1),0],{r:.02});W.blumen(B,{n:Math.round(w*9),r:.28,hoehe:.34,farben:BL,pos:[x-w*.22,.03,.42]});W.blumen(B,{n:Math.round(w*9),r:.28,hoehe:.30,farben:BL,pos:[x+w*.24,.03,.42]})}

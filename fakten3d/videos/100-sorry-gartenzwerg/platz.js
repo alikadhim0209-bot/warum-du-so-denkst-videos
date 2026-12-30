@@ -58,3 +58,8 @@ export const hopser=(t,L)=>{for(const [a,T1] of L)if(t>=a&&t<=a+T1){const x=t-a;
 // Innenklinke der Haustür von Frau Lind, mit der rechten Hand von innen
 export const klinke=(g,m,f=.5)=>{const P=g.tuer.localToWorld(V(.765,1.055,-.074)),q=g.tuer.getWorldQuaternion(new T.Quaternion());umfass(m,'r',P,{achse:V(-1,0,0).applyQuaternion(q),flaeche:V(0,0,1).applyQuaternion(q).add(V(0,-.35,0)),ellbogen:m._r_(-.8,-.8,-.2)},{r:.012,f,dau:.4})};
 export const tz=(g,a)=>{g.tuer.rotation.y=a;g.tuer.updateMatrixWorld(true)};
+// Mütze steckt in Uwes Brusttasche: nur die Spitze schaut heraus (gleiche Lage in allen Bildern); tief = rutscht weiter hinein
+export const inTasche=(hu,u,tief=0)=>{const e=u.rotation.y-.05;hu.visible=tief<.085;hu.innen.scale.z=.36;hu.innen.rotation.z=.12;hu.schnitt(.088+tief);hu.position.copy(u.taschP(0,-.004).add(V(0,-.095-tief,0)));hu.quaternion.copy(eul(0,e,0));hu.updateMatrixWorld(true)};
+// linke Hand hält die Mütze an der Spitze zwischen Daumen und Zeigefinger. Z = Griffpunkt; r = rechte Hand flach darunter (0..1)
+export const haltMuetze=(u,hu,Z,{r=1,breit=1,ab=false}={})=>{kneif(u,'l',Z,{finger:u._r_(-.62,-.42,.30),flaeche:u._r_(-.25,-.55,-.8),ellbogen:u._r_(.9,-.45,.15)},{mit:.7,rin:.85,kle:.9});const q=eul(0,u.rotation.y,0);if(ab)return;hu.visible=true;hu.quaternion.copy(q);hu.innen.scale.z=breit;hu.innen.rotation.z=0;hu.position.copy(Z).sub(V(0,.156,-.0165*breit).applyQuaternion(q));hu.updateMatrixWorld(true);
+  const T0=hu.position.clone().add(V(0,-.004,0)),op={finger:u._r_(.78,.05,.50),flaeche:u._r_(0,1,.05),ellbogen:u._r_(-.8,-.85,-.1)};if(r>=1)flach(u,'r',T0,op,.22,{dau:.1});else armMisch(u,'r',()=>frei(u,'r',[.20,1.02,.21],[-.6,.1,.8],[-.6,.2,-.8],[.8,-.7,-.2],.35),()=>flach(u,'r',T0,op,.22,{dau:.1}),r)};

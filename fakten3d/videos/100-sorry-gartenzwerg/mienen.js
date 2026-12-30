@@ -105,6 +105,13 @@ ertappt:[{browInnerUp:1.0,browOuterUp:.44,eyeWide:.36,mouthPress:.30,mouthStretc
 liest:[{browInnerUp:.30,browOuterUp:.50,eyeWide:.10,mouthPucker:.16},{blinz:.1}],
 liest2:[{browInnerUp:.60,browDown:.30,browOuterUp:-.10,mouthFrown:.44,mouthPress:.20},{blinz:.2}],
 geruehrt:[{browInnerUp:.95,browOuterUp:.18,mouthSmile:.34,mouthPress:.14,jawOpen:.05,cheekSquint:.16,eyeWide:.08},{blinz:.2,rot:.15,leben:t=>({r:{mouthShrugLower:.10+.06*sin(t*5)}})}],
+sorge:[{browInnerUp:1.25,browOuterUp:.10,eyeWide:.55,mouthFrown:.40,mouthPress:.22,mouthStretch:.38},{blinz:.1,unruhe:.05}],
+gekraenkt:[{browInnerUp:.95,browDown:.30,browOuterUp:-.10,mouthFrown:.85,mouthPress:.30,mouthShrugLower:.55,eyeWide:.22,cheekPuff:.06},{blinz:.2,unruhe:0}],
+traurig:[{browInnerUp:1.25,browOuterUp:-.15,mouthFrown:.75,mouthShrugLower:.60,mouthPress:.10,eyeWide:.14},{blinz:.3,unruhe:0}],
+fassungslosL:[{browInnerUp:1.15,browOuterUp:.55,eyeWide:.85,mouthFrown:.45,jawOpen:.42,mouthLowerDown:.25,mouthFunnel:.10},{blinz:0,unruhe:0}],
+verdutztL:[{browInnerUp:.85,browOuterUp:.95,eyeWide:.65,mouthPucker:.22,jawOpen:.16},{blinz:.2}],
+weichL:[{browInnerUp:.75,browOuterUp:.25,mouthSmile:.72,cheekSquint:.30,mouthDimple:.4,eyeWide:.10},{blinz:.3}],
+geruehrtL:[{browInnerUp:1.20,browOuterUp:.10,mouthSmile:.78,mouthPress:.05,jawOpen:.10,mouthUpperUp:.22,cheekSquint:.30,eyeWide:.18},{blinz:.15,rot:.2,leben:t=>({r:{mouthShrugLower:.16+.10*sin(t*7)}})}],
 weich:[{browInnerUp:.55,browOuterUp:.22,mouthSmile:.40,cheekSquint:.26,mouthDimple:.2},{blinz:.4}],
 tapfer:[{browInnerUp:1.05,browOuterUp:-.05,mouthSmile:.46,mouthPress:.22,mouthStretch:.14,cheekSquint:.16,eyeWide:.06},{blinz:.1,rot:.2,leben:t=>({r:{mouthShrugLower:.22+.16*sin(t*19)*(.6+.4*sin(t*3.1)),mouthFrown:.10+.08*sin(t*13+1)}})}],
 verletzt:[{browInnerUp:.80,browDown:.10,browOuterUp:-.10,mouthFrown:.42,mouthPress:.24,eyeWide:.04},{blinz:.3}],
@@ -112,4 +119,6 @@ eifrig:[{browInnerUp:.80,browOuterUp:.66,mouthSmile:.60,mouthStretch:.18,eyeWide
 staunt:[{browInnerUp:.80,browOuterUp:.62,eyeWide:.40,jawOpen:.34,mouthSmile:.06},{blinz:.1,unruhe:.05}],
 neutral:[{mouthSmile:.26,browInnerUp:.12,browOuterUp:.16},{blinz:.7}]};
 for(const n in RR){const [r,o]=RR[n];registriereAusdruck(n+'100',{r,rot:.08,blinz:.6,unruhe:.2,...o})}
-export const mf=(m,t,l,o={kopf:false},v=3.45)=>m.mimikFolge(t+v,l.map(([a,n,...r],i)=>[i?a+v:0,n+'100',...r]),o);
+// Frau Lind bekommt eigene, deutlich lesbare Mienen; Uwe spielt ruhige Mienen stärker
+const LI={verletzt:'gekraenkt',wehmut:'traurig',fassungslos:'fassungslosL',weich:'weichL',geruehrt:'geruehrtL',verdutzt:'verdutztL'},UW={ertappt:1.25,verdutzt:1.35,wehmut:1.45,ratlos:1.35,staunt:1.25,reue:1.2,halt:1.3,tapfer:1.25,starrlaechel:1.1,stopp:1.25,unschuldig:1.1};
+export const mf=(m,t,l,o={kopf:false},v=3.45)=>m.mimikFolge(t+v,l.map(([a,n,s=1,...r],i)=>{if(m.name==='lind'&&LI[n]){n=LI[n];s=Math.min(1.15,Math.max(.8,s))}else if(m.name==='uwe'&&UW[n])s*=UW[n];return[i?a+v:0,n+'100',s,...r]}),o);

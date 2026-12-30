@@ -42,7 +42,7 @@ a(S13+.25,'alltag-schritte_stein_2',.30),a(S13+.62,'alltag-schritte_stein_2',.28
 // ---- 14 Tonne rollt los
 a(SO,'neu-mehlsack_plumps',.42),a(SO+.02,'effekt-thud',.26),fl('alltag-stuhl_rollt',RO,S15,.09,{rein:.1,raus:.15}),a(RO+.12,'mensch-erschrecken_mann',.34),a(RO+.5,'effekt-creak',.18,{tempo:1.4}),
 // ---- 15, 16 Mütze, Licht aus
-a(S15+.75,'alltag-stoff_jacke_2',.38),a(z(12,'Mütze'),'alltag-stoff_jacke_2',.30,{tempo:1.2}),a(MT+.15,'effekt-plopp_2',.28,{tempo:.9}),a(LA-1.0+.55,'alltag-keks_bricht',.12),a(LA,'horror-lichtschalter_1',.42),a(LA+.75,'mensch-atem_geruehrt',.36),
+a(S15+.75,'alltag-stoff_jacke_2',.38),a(z(12,'Mütze'),'alltag-stoff_jacke_2',.30,{tempo:1.2}),a(MT-.02,'effekt-plopp_2',.28,{tempo:.9}),a(LA-1.0+.55,'alltag-keks_bricht',.12),a(LA,'horror-lichtschalter_1',.42),a(LA+.75,'mensch-atem_geruehrt',.36),
 // ---- 17 die quietschende Karre
 ...[0,.42,.84].map((x,i)=>a(z(13,'quietscht')-.42+x,'effekt-squeak',.30,{tempo:.8+.06*i})),a(C17+.2,'effekt-creak',.24),...[0,1,2,3].map(i=>a(C17+[.30,.62,.92,1.20][i],i%2?'horror-lichtschalter_2':'horror-lichtschalter_1',.34)),a(C17+.75,'effekt-squeak',.18,{tempo:.8}),a(C17+1.35,'effekt-squeak',.16,{tempo:.86}),
 // ---- 18 Tuch im Regen
@@ -52,7 +52,7 @@ a(z(16,'kein')+.06,'alltag-einatmen_nase',.36,{tempo:1.2}),a(z(16,'kein')+.12,'n
 // ---- 20 Tür geht langsam, dann fällt das Tuch
 {klang:'horror-tuer_knarrt',ab:r3(S20+.1),von:2.6,dauer:r3(z(17,'oft')-S20),vol:.20,raus:.3},{klang:'horror-spannung_steigt',ab:r3(EN-1.7),von:2.7,dauer:1.7,vol:.16,rein:.5,raus:.04},a(EN,'horror-vorhang_1',.42),a(EN+.02,'neu-waesche_flattert',.40),a(EN+.02,'effekt-einschlag',.22),a(EN+.45,'neu-mehlsack_plumps',.20),a(EN+.95,'neu-einatmen_schreck_frau',.34),
 // ---- 22 kahler Kreis, Tür weit auf
-a(S22+.6,'mensch-atem_geruehrt',.24),a(AUF,'alltag-tuer_auf',.38),
+a(S22+.6,'mensch-atem_geruehrt',.24),
 // ---- 23 Plumps in die Hecke
 a(PL,'neu-mehlsack_plumps',.45),a(PL+.03,'neu-laub_rascheln',.36),a(PL+.85,'mensch-lachen_leise_frau',.40),
 // ---- 24 und wieder die Tonne; alles rückwärts vom Ende
