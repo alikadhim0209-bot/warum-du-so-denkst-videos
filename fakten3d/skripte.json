@@ -17003,5 +17003,950 @@
    }
   ],
   "offen": "Alle Quellen nur als Suchauszug gelesen. Dass saure Gurken süß schmecken, ist durch Erfahrungsberichte belegt, nicht durch eine Studie; ein gesponserter BuzzFeed-Beitrag beschreibt Gurken abweichend. Salz und Dill schmeckt man weiter, „zuckersüß“ ist komische Übertreibung. Zum Magen gab es nur schwache Quellen, darum steht dort nur, dass die Säure gleich bleibt. Dass die Wirkung bei beiden genau zum Glockenschlag endet, ist gespielt; in Wirklichkeit lässt sie langsam nach.\n\nGeändert: Logiklücke geschlossen. Vorher merkte die Besitzerin der Beeren angeblich selbst nicht, warum die Gurke süß ist, das hätte niemand geglaubt. Jetzt durchschaut sie den Diebstahl am roten Fetzen an der Zange, sagt mit „zuckersüß“ trotzdem die Wahrheit und wird am Ende selbst erwischt. Ihr Name ist jetzt Tilda, ihr Aussehen neu, damit keine Gruppe als trickreich oder verdächtig wirkt. Der Gag mit dem eigenen Arm ist raus, weil er nur wiederholte und eine lange Pause in die ersten 6 Sekunden legte.\n\nGerechnet: 92 Wörter durch 2,8 ergibt 32,9 Sekunden, dazu 28,4 Sekunden Pausen, zusammen rund 61 Sekunden."
+ },
+ "93-oma-riesenkarton": {
+  "kanal": "Die Psyche",
+  "vier_saetze": {
+   "neu": "Wer sich den kleinen Karton schnappt, hat das Gefühl, den schwereren zu heben, obwohl der große genauso viel wiegt. Und das Gefühl bleibt, auch wenn man es weiß.",
+   "irrtum": "Alle glauben: Der kleine Karton ist der leichte. Und wenn er sich schwer anfühlt, muss eben mehr drin sein (Bücher gegen Kissen).",
+   "uhr": "Der Weg nach oben: Oma ist längst da, der Enkel wird immer langsamer und sogar von einer Schnecke überholt. Danach läuft die Waage, der Zeiger wandert zur roten Marke des kleinen Kartons.",
+   "beweis": "Dieselbe Waage, zweimal dieselbe Acht. Danach hebt er noch einmal, und der kleine fühlt sich trotzdem schwerer an. Dazu ganz am Ende der echte Versuch von Flanagan und Beltzner (Nature Neuroscience, 2000)."
+  },
+  "muster": "Vorbild: Kasse und Ausreden (Die Psyche, TikTok 206.286, einer will es sich leicht machen) | Muster: 1. Sekunde 0 bis 3 ein Hechtsprung mitten in die Kamera. 2. Offene Frage ab Sekunde 6: Warum ist der kleine so schwer? 3. Zweiter Haken in der Mitte: Nach dem Tausch ächzt plötzlich Oma. 4. Stolze falsche Lösung (Bücher gegen Kissen, „Ich hab mehr geschleppt!“), und der Angeber holt selbst die Waage, die ihn widerlegt. Niemand hatte vorher recht, auch Oma staunt. 5. Rund 66 Sekunden, der Titel dreht die Schadenfreude um. | neu: Thema, Figuren, Ort, Wendung, erster Satz, Titel (6 von 6 neu)",
+  "geschichte": "Timo will es sich beim Umzug leicht machen, hechtet nach dem kleinen Karton und lässt Oma den Riesen. Aber beim Anheben zieht es ihm fast die Arme lang, und Oma spaziert mit dem Riesen vorbei. Im Treppenhaus wird er sogar von einer Schnecke überholt. Deshalb wittert er einen Streich und tauscht. Den Riesen reißt er so leicht hoch, dass er damit an die Lampe stößt. Aber jetzt ächzt plötzlich Oma: Sie hat also gar nicht getrickst. Deshalb reißt er beide Kartons auf: Bücher im kleinen, Kissen im Riesen. Rätsel gelöst, glaubt er, er war der Held und hat mehr geschleppt. Deshalb will er es stolz auf der Waage beweisen. Aber sie zeigt acht Kilo und wieder acht. Jetzt weiß er es und hebt beide noch einmal, aber der kleine fühlt sich trotzdem schwerer an, genau wie bei Menschen in einem echten Versuch. Deshalb hechtet er beim nächsten Gang freiwillig nach dem Riesen, genau wie am Anfang nach dem kleinen.",
+  "skript": "Vierter Stock, kein Aufzug! „Der kleine Karton ist meiner!“ Oma kriegt den Riesen! Ihr Enkel hebt an. Uff! Und Oma? Spaziert vorbei! „Oma! Was ist da drin?“ „Tauschen!“ Der Riese fühlt sich leicht an! Und jetzt ächzt Oma! Steine? Hanteln? Bücher! Und im Riesen? Kissen! „Rätsel gelöst! Ich hab mehr geschleppt!“ Das will er beweisen! Auf die Waage! Der Kleine: acht Kilo. Und der Riese? Auch acht! Jetzt weiß er es. Fühlen sich jetzt beide gleich an? Der Kleine fühlt sich trotzdem schwerer an! Wie in einem echten Versuch! „Der Riese ist meiner!“",
+  "stimme": "[urgent] Vierter Stock, … kein Aufzug! [smug] „Der kleine Karton ist meiner!“ [playfully] Oma kriegt … den Riesen! Ihr Enkel hebt an. … Uff! [curious] Und Oma? … [amused] Spaziert vorbei! [shouting] „Oma! Was ist da drin?“ „Tauschen!“ [surprised] Der Riese fühlt sich … leicht an! Und jetzt ächzt … Oma! [whispers] Steine? Hanteln? [disappointed] Bücher! [curious] Und im Riesen? … Kissen! [proudly] „Rätsel gelöst! Ich hab … mehr geschleppt!“ [mischievously] Das will er beweisen! [excited] Auf die Waage! Der Kleine: … acht Kilo. [whispers] Und der Riese? … [surprised] Auch acht! [calm] Jetzt weiß er es. [curious] Fühlen sich jetzt beide gleich an? … [laughing] Der Kleine fühlt sich … trotzdem schwerer an! [amused] Wie in einem echten Versuch! [shouting] „Der Riese ist meiner!“",
+  "hook_text": "Was ist da drin?",
+  "erstes_bild": "Hof, Morgensonne. Die Kamera liegt tief im offenen Umzugswagen und schaut zwischen den Kartons hinaus. Timo hechtet mit weit ausgestreckten Armen über die hüfthohe Ladekante direkt auf uns zu, Augen aufgerissen, Mund riesig, Haare und Shirt im Schwung. Sein Gesicht ist in der Bildmitte. Links ragt der Riesenkarton fast bis an den oberen Bildrand, rechts steht der winzige auf einer Holzkiste mit dem Zeichen des Kanals. Hinter Timo joggt Oma mit hochgerissenen Armen heran. Vorschaubild-Idee 2, Mittelpunkt: Timo und die Kartons kräftig farbig, der Hof dahinter blass.",
+  "schleife": "Das letzte Bild ist derselbe Hechtsprung: gleiche Kamera im Wagen, gleiche Haltung, Gesicht an derselben Stelle, Oma an derselben Stelle dahinter, wieder ein Riese links und ein kleiner rechts auf der Holzkiste. Nur schaut Timo jetzt zum Riesen. Der Schnitt sitzt 0,4 Sekunden nach dem ganz gesprochenen Wort „meiner“, kurz bevor seine Hände etwas berühren. In Bild 1 fliegt er in derselben Bewegung weiter, und die Hände landen wieder auf dem kleinen.",
+  "titel": "Er lässt OMA den Riesenkarton tragen. Dann schwitzt ER",
+  "beschreibung": "Zwei Kartons, vier Stockwerke, ein ganz schlauer Enkel. Schau erst den Film zu Ende, hier unten steht die Auflösung.\n\nDas steckt dahinter: Von zwei gleich schweren Dingen fühlt sich das kleinere beim Anheben meist schwerer an. Das heißt Größe-Gewicht-Täuschung und wurde schon Ende des 19. Jahrhunderts von Augustin Charpentier beschrieben. Randall Flanagan und Michael Beltzner ließen Menschen zwei verschieden große, gleich schwere Kästen immer wieder heben (veröffentlicht im Jahr 2000): Die Finger stellten sich auf das echte Gewicht ein, das falsche Gefühl blieb trotzdem. Laut späteren Fachartikeln bleibt es sogar, wenn man weiß, dass beide gleich viel wiegen. Warum das so ist, wird noch erforscht. Nach sehr viel Übung mit besonderen Gewichten kann sich die Täuschung verändern.\n\nEhrlich dazu: Im Versuch waren es kleine Kästen, die man kurz anhebt, keine Umzugskartons. Das Schwitzen im Treppenhaus ist Quatsch für den Film, und ein echter Riesenkarton ist oft unhandlicher. Timo, Oma und die Schnecke sind frei erfunden. Quelle: Nature Neuroscience, 2000. #Psychologie #Umzug #Oma #Shorts",
+  "kommentar": "Stell zwei gleich schwere Dinge hin, ein großes und ein kleines, und lass jemanden aus der Familie heben: Was hat er gesagt? Und wer drückt sich bei euch beim Umzug, und mit welchem Trick?",
+  "tags": [
+   "Psychologie",
+   "Größe-Gewicht-Täuschung",
+   "Umzug",
+   "Oma",
+   "Enkel",
+   "Täuschung",
+   "Gehirn",
+   "Experiment",
+   "lustig",
+   "Shorts"
+  ],
+  "figuren": [
+   {
+    "name": "Timo, der Enkel (erfunden)",
+    "aussehen": "Mitte zwanzig, groß, sehr breite Schultern, kräftige Arme, helle, warm gebräunte Haut, dichtes dunkelbraunes Haar mit kurzen Seiten und längerem, nach vorn fallendem Schopf, markanter Kiefer, kurzer sauberer Kinnbart, große graublaue Augen mit Lichtpunkt, sehr bewegliche Brauen, Grübchen rechts. Kobaltblaues T-Shirt mit dem Zeichen des Kanals auf der Brust, hellgraue Sporthose, weiße Turnschuhe ohne Logo. Kleidung immer gleich. Keine Brille, keine Locken, keine Sommersprossen, kein Stirnband.",
+    "rolle": "Starker Drückeberger mit großer Klappe. Hält sich für schlau, verdächtigt Oma, feiert sich als Held und holt selbst die Waage, die ihn widerlegt. Ändert am Ende sein Verhalten. Schweißtropfen klar als Comic-Übertreibung."
+   },
+   {
+    "name": "Oma (erfunden)",
+    "aussehen": "Mitte siebzig, groß, schlank und sehr aufrecht, helle rosige Haut, langes schneeweißes Haar als hoher, wippender Pferdeschwanz, breites pinkes Haarband über der Stirn, hohe Wangenknochen, Lachfalten, veilchenblaue wache Augen mit Lichtpunkt, breites Lächeln. Fliederfarbener Trainingsanzug mit langen Ärmeln, Zeichen des Kanals auf dem Rücken (der Pferdeschwanz endet darüber), leuchtend gelbe Turnschuhe ohne Logo. Deutlich anders als die kleine, kräftige Oma mit Kurzhaar und Latzhose aus Film 80.",
+    "rolle": "Fit und fröhlich. Weiß selbst nicht, was los ist, glaubt die Kissen-Lösung und staunt an der Waage genauso wie Timo. Wird nie ausgelacht, stolpert nie, geht nie unsicher."
+   },
+   {
+    "name": "Versuchsperson (Statistin, erfunden)",
+    "aussehen": "Ende dreißig, tiefbraune warme Haut, kurze schwarze Naturlocken, weinroter Pullover mit Ärmeln bis zum Handgelenk, kluger, neugieriger Blick. Keine Ähnlichkeit mit echten Personen.",
+    "rolle": "Hebt im Studio kurz zwei verschieden große Kästen am Griff an und wundert sich. Nur ein Bild."
+   },
+   {
+    "name": "Die Schnecke (Nebenfigur)",
+    "aussehen": "Gartenschnecke mit rundem honigbraunem Haus mit klarer Spirale, zwei langen und zwei kurzen Fühlern, spricht nicht und hat kein Menschengesicht.",
+    "rolle": "Überholt Timo auf dem Handlauf und ist später vor ihm oben."
+   }
+  ],
+  "bilder": [
+   {
+    "satz": "Vierter Stock, kein Aufzug!",
+    "bild": "HOF, Blick aus dem offenen Umzugswagen. Timo ist ab dem ersten Bild mitten im Hechtsprung über die hüfthohe Ladekante, Arme weit nach vorn, Mund riesig. Links der Riesenkarton, rechts der winzige (feste Maße für den ganzen Film: Riese rund 80 mal 60 mal 70 Zentimeter, kleiner rund 34 mal 24 mal 22). Hinter ihm joggt Oma mit hochgerissenen Armen, dahinter das hohe Haus. Er landet weich mit dem Bauch auf einer Umzugsdecke. Zeichen: @die.psyche_22 mit 22 als Schablone auf der Holzkiste unter dem kleinen Karton, nahe der Bildmitte, über den Untertiteln.",
+    "kamera": "Ganz tief im Laderaum, Weitwinkel, Timo kommt auf die Linse zu, kleiner Ruck bei der Landung.",
+    "ton": "effekt-whoosh2, neu-mehlsack_plumps auf der Landung, raum-voegel_garten und musik-verspielt_1 leise durchgehend",
+    "stille": 0.2
+   },
+   {
+    "satz": "„Der kleine Karton ist meiner!“",
+    "bild": "HOF, gleiche Einstellung. Timos Hände schließen sich links und rechts um den kleinen Karton. Er drückt nur die Wange daran, ohne ihn anzuheben, grinst mit allen Zähnen und zieht die Brauen zweimal hoch. Zeichen: gleiche Holzkiste, ganz im Bild.",
+    "kamera": "Weiche Fahrt auf Timos Gesicht und Karton zusammen, beide in der Bildmitte.",
+    "ton": "neu-klaps_stoff beim Zugreifen, mensch-lachen_leise_mann",
+    "stille": 0.4
+   },
+   {
+    "satz": "Oma kriegt den Riesen!",
+    "bild": "HOF, von der Seite. Timo steht wieder draußen. Der kleine Karton steht vorn auf der Ladekante. Mit einem frechen Hüftschwung schubst er den Riesen über die Ladefläche zu Oma hin, er bleibt sicher an der Kante stehen. Der Karton ist fast so breit, wie ihre Arme reichen. Oma schaut an ihm hoch, dann lächelt sie und reibt sich tatkräftig die Hände.",
+    "kamera": "Kamera von unten, damit der Riese riesig wirkt, weicher Schwenk von Timo zu Oma.",
+    "ton": "horror-klassentreffen_schrank_schrammt sehr leise und kurz für das Schieben, effekt-boing leise auf dem Hüftschwung",
+    "stille": 0.5
+   },
+   {
+    "satz": "Ihr Enkel hebt an. Uff!",
+    "bild": "HOF. Timo hebt den kleinen Karton lässig von der Ladekante. Genau auf „Uff“ sackt er durch: Arme werden lang, Knie knicken, Augen quellen, der Karton hängt zitternd eine Handbreit über dem Boden. Er drückt sich mit rudernden Schultern Stück für Stück wieder hoch. Zeichen: Brust seines T-Shirts, frei, weil der Karton tief hängt.",
+    "kamera": "Halbnah, auf „Uff“ fällt die Kamera mit ihm nach unten und fährt dann langsam wieder mit hoch.",
+    "ton": "effekt-thud mit dem Höhepunkt auf „Uff“, danach mensch-held_kraft leise beim Hochdrücken",
+    "stille": 1.6
+   },
+   {
+    "satz": "Und Oma? Spaziert vorbei!",
+    "bild": "HOF, vor der offenen Haustür. Zuerst sieht man nur einen Riesenkarton auf zwei federnden Beinen mit gelben Turnschuhen. Er tänzelt an Timo vorbei. Dann schaut Omas Gesicht seitlich heraus, sie zwinkert ihm zu. Timo dreht mit offenem Mund den Kopf mit. Zeichen: Rücken von Omas Trainingsjacke, als sie vorbei ist, nahe der Bildmitte.",
+    "kamera": "Mitfahrt mit den gelben Schuhen, dann weich hoch zu Omas Gesicht.",
+    "ton": "alltag-schritte_stein flott, mensch-lachen_leise_oma, Musik bekommt mehr Schwung",
+    "stille": 1
+   },
+   {
+    "satz": "",
+    "bild": "TREPPENHAUS, steil von oben durch das Treppenauge. Der Riesenkarton wandert zügig Runde um Runde nach oben auf uns zu, Oma geht sicher innen an der Wand und schaut am Karton vorbei auf die Stufen. Weit unten schafft Timo in derselben Zeit genau zwei Stufen, stellt ab, hebt wieder, stellt ab. Hohes festes Geländer, niemand beugt sich darüber.",
+    "kamera": "Blick senkrecht nach unten, langsame weiche Drehung mit der Treppe.",
+    "ton": "alltag-schritte_treppe schnell für Oma, alltag-schritte_treppe_2 langsam für Timo, alltag-amb_flur, mensch-lachen_leise_oma_2 mit Hall",
+    "stille": 2.2
+   },
+   {
+    "satz": "",
+    "bild": "TREPPENHAUS, nah. Timo schleppt sich mit dem Karton vor dem Bauch hoch, Zähne zusammengebissen, Comic-Schweißtropfen laufen die Schläfe hinunter. Neben ihm auf dem Handlauf zieht eine Schnecke gleichmäßig heran, ist auf Augenhöhe, dreht einen Fühler zu ihm und zieht vorbei. Timos Augen folgen ihr, sein Gesicht fällt zusammen. Zeichen: Emailleschild an der Wand neben ihm, in der oberen Bildhälfte, nicht hinter dem Kopf.",
+    "kamera": "Seitliche Fahrt im Tempo der Schnecke, Timo bleibt dahinter zurück.",
+    "ton": "neu-socken_rutschen leise für die Schnecke, horror-keuchen_mann leise und kurz, neu-flummi_hopp, als der Fühler sich dreht",
+    "stille": 2.6
+   },
+   {
+    "satz": "„Oma! Was ist da drin?“",
+    "bild": "TREPPENHAUS, letzter Absatz vor der offenen Wohnungstür. Timo knallt den kleinen Karton auf den Boden und zeigt mit beiden Händen darauf, Haare kleben an der Stirn. Oma sitzt entspannt auf dem Riesenkarton, wippt mit den Schuhen und zuckt ehrlich ratlos mit den Schultern. Oben am Türrahmen sitzt schon die Schnecke.",
+    "kamera": "Schnelle weiche Fahrt auf Timos empörtes Gesicht, Oma bleibt rechts daneben sichtbar.",
+    "ton": "neu-stiefel_fallen nur mit dem ersten Schlag auf dem Absetzen, mensch-schnauben_wut",
+    "stille": 0.6
+   },
+   {
+    "satz": "„Tauschen!“",
+    "bild": "TREPPENHAUS, gleicher Absatz. Oma hüpft vom Riesen herunter und tritt zur Seite. Timo schiebt ihr mit dem Fuß den kleinen hin, breitet die Arme um den Riesen, kneift misstrauisch ein Auge zu und geht tief in die Knie. Zeichen: Brust von Timos T-Shirt, bevor er den Riesen umfasst.",
+    "kamera": "Fest von vorn, kurzer Schub nach vorn, als er in die Knie geht.",
+    "ton": "neu-klaps_stoff beim Umfassen, effekt-trommel leise",
+    "stille": 0.9
+   },
+   {
+    "satz": "Der Riese fühlt sich leicht an!",
+    "bild": "TREPPENHAUS. Timo reißt mit aller Kraft hoch, und auf „leicht“ schießt ihm der Riese bis über den Kopf und stupst die Hängelampe an, die schwingt. Timo steht auf den Zehenspitzen, starrt erst nach oben, dann in die Kamera. Dann strahlt er und dreht sich mit dem Riesen einmal wie beim Tanzen durch die Wohnungstür.",
+    "kamera": "Von unten, Kamera schnellt mit dem Karton hoch und bremst weich ab, danach Drehung mit ihm.",
+    "ton": "effekt-whoosh2 auf dem Hochreißen, alltag-tasse_ab leise für das Anstoßen, musik-froehlich_ukulele kurz",
+    "stille": 1.8
+   },
+   {
+    "satz": "Und jetzt ächzt Oma!",
+    "bild": "TREPPENHAUS. Oma greift mit geradem Rücken und gebeugten Knien den kleinen Karton, hebt ihn eine Handbreit, und ihr Lächeln verschwindet, die Brauen schießen hoch. Sie stellt ihn sofort sicher ab, schüttelt lachend die Hände aus und schaut ihn an wie ein fremdes Tier. Timos Kopf kommt hinter dem Riesen in der Tür hervor, sein Grinsen fällt.",
+    "kamera": "Nah auf Omas Gesicht, dann kleiner weicher Rückzug, bis Timo dazukommt.",
+    "ton": "effekt-creak leise beim Heben, neu-holz_klopf beim Abstellen, Musik stoppt kurz",
+    "stille": 1.4
+   },
+   {
+    "satz": "",
+    "bild": "WOHNUNG, leer und hell, großes Fenster, hinten ein zugedecktes hohes Ding unter einem Tuch und die Holzkiste. Der kleine Karton steht mitten im Raum, der Riese dahinter. Timo und Oma umkreisen den kleinen geduckt von beiden Seiten wie zwei Detektive. Timo legt ein Ohr daran und klopft, Oma klopft von der anderen Seite zurück, Timo springt erschrocken weg.",
+    "kamera": "Tiefe Kreisfahrt um den Karton, gegen die Laufrichtung der beiden.",
+    "ton": "neu-holz_klopf zweimal, dann effekt-knock als Antwort, mensch-erschrecken_mann, musik-spannung_1 leise, alltag-amb_wohnung ab hier in allen Wohnungsbildern",
+    "stille": 2.2
+   },
+   {
+    "satz": "Steine? Hanteln?",
+    "bild": "WOHNUNG. Timo kniet, reißt das Klebeband in einem langen Zug ab, Oma beugt sich gespannt daneben. Beide Gesichter dicht nebeneinander über den Klappen. Zeichen: Brust von Timos T-Shirt.",
+    "kamera": "Blick aus dem Karton nach oben: Zuerst dunkel, dann öffnet sich ein Lichtspalt, beide Gesichter erscheinen.",
+    "ton": "alltag-klebeband, alltag-naht_reissen, musik-spannung_1",
+    "stille": 0.8
+   },
+   {
+    "satz": "Bücher!",
+    "bild": "WOHNUNG. Gegenschuss von oben in den Karton: ordentlich gestapelte bunte Bücher ohne lesbare Titel. Timo wühlt, hebt zwei hoch, schaut darunter, noch mehr Bücher. Er schüttelt ein Buch kopfüber aus. Nichts.",
+    "kamera": "Von oben in den Karton, dann weich hoch zu Timos enttäuschtem Gesicht.",
+    "ton": "alltag-treffer_tief kurz und leise auf „Bücher“, alltag-buchseite",
+    "stille": 0.8
+   },
+   {
+    "satz": "Und im Riesen? Kissen!",
+    "bild": "WOHNUNG. Timo zieht am Riesen eine Klappe auf. Auf „Kissen“ quellen dicht gestopfte bunte Kissen heraus, erst eins, dann ein ganzer Schwall. Timo rudert, bis er bis zur Hüfte in Kissen steht. Oma lässt sich lachend rückwärts auf den weichen Haufen plumpsen.",
+    "kamera": "Halbnah von vorn, weicher Rückzug, während der Haufen wächst.",
+    "ton": "alltag-naht_reissen, effekt-plopp auf dem ersten Kissen, neu-mehlsack_plumps leise, mensch-lachen_leise_oma_3",
+    "stille": 1.7
+   },
+   {
+    "satz": "„Rätsel gelöst! Ich hab mehr geschleppt!“",
+    "bild": "WOHNUNG. Timo springt aus dem Kissenhaufen, in der linken Hand ein Kissen, in der rechten ein Buch, und lässt beide wie Waagschalen auf und ab gehen: Kissen hoch, Buch runter. Auf „mehr“ Heldenpose, Kinn oben, er spannt beide Arme an. Oma nickt beeindruckt und klatscht. Beide sind sich ganz sicher. Zeichen: Brust seines T-Shirts, zwischen den Händen, in der Bildmitte.",
+    "kamera": "Kamera von leicht unten, damit er sich groß fühlt.",
+    "ton": "effekt-tada auf der Pose, Musik wieder musik-verspielt_1",
+    "stille": 0.8
+   },
+   {
+    "satz": "Das will er beweisen!",
+    "bild": "WOHNUNG. Timo stopft hastig alle Kissen zurück in den Riesen und hüpft mit dem Po auf den Deckel, bis er zu ist, damit wieder genau alles drin ist. Der kleine mit allen Büchern steht schon zugeklappt daneben. Beim Hüpfen zeigt er mit beiden Daumen stolz auf sich selbst.",
+    "kamera": "Halbnah von vorn, die Kamera wippt weich mit jedem Hüpfer mit.",
+    "ton": "neu-mehlsack_plumps leise bei den Hüpfern, alltag-klebeband",
+    "stille": 0.6
+   },
+   {
+    "satz": "Auf die Waage!",
+    "bild": "WOHNUNG. Oma zieht mit Schwung das Tuch vom hohen Ding hinten: eine alte Standwaage mit großer runder Anzeige oben. Das Tuch fliegt im Bogen zur Seite. Timo poliert sich die Fingernägel am T-Shirt und lächelt siegessicher. Zeichen: auf der Holzkiste am Fenster neben der Waage, ganz im Bild.",
+    "kamera": "Weicher Reißschwenk vom Tuch hoch zur Anzeige, dann Halt auf beiden.",
+    "ton": "neu-waesche_flattert für das Tuch, musik-spannung_2 setzt leise ein",
+    "stille": 1
+   },
+   {
+    "satz": "Der Kleine: acht Kilo.",
+    "bild": "WOHNUNG. Der kleine Karton steht auf der Waage. Der Zeiger schwingt hoch und rastet genau auf dem Wort „acht“ auf der großen „8 kg“ ein. Oma klebt einen roten Papierpfeil genau an diese Stelle. Er bleibt bis zum Ende dort. Timo nickt am Bildrand zufrieden. Kein Zeichen in diesem Bild.",
+    "kamera": "Nah auf die Anzeige im oberen Bildteil, der Karton unten noch zu sehen.",
+    "ton": "neu-paketwaage mit dem Einrasten auf „acht“, alltag-papier_leicht für den Pfeil",
+    "stille": 0.9
+   },
+   {
+    "satz": "Und der Riese?",
+    "bild": "WOHNUNG. Der kleine ist wieder auf dem Boden. Timo hebt den Riesen auf die Waage, er ragt links und rechts weit über. Wir schauen von hinten an der Anzeige vorbei und sehen den Zeiger nicht. Timo und Oma pressen die Köpfe Wange an Wange aneinander, Augen riesig, ihre Pupillen wandern langsam mit dem Zeiger mit. Timos Siegerlächeln wird immer schmaler.",
+    "kamera": "Sehr langsame Fahrt auf die zwei Gesichter, die Rückseite der Anzeige am Bildrand.",
+    "ton": "neu-trommelwirbel_stopp als anschwellender Ton, bricht genau vor dem nächsten Bild ab, mensch-herzschlag_laut sehr leise",
+    "stille": 2.2
+   },
+   {
+    "satz": "Auch acht!",
+    "bild": "WOHNUNG, stärkste Szene. Umschnitt auf die ganze Anzeige: Der Zeiger klackt genau an den roten Pfeil, „8 kg“, der Riese steht sichtbar darunter, der kleine daneben auf dem Boden. Dann schießen Timos und Omas Köpfe links und rechts ins Bild, beide mit offenem Mund, beide gleich verblüfft. Kein Zeichen auf Waage oder Kartons, es steht klein hinten auf der Holzkiste am Fenster, frei zu sehen.",
+    "kamera": "Kurzer Ruck auf „acht“, dann Halt, danach weicher Rückzug für die Köpfe.",
+    "ton": "neu-messbrett_klack genau auf „acht“, alltag-treffer_tief als Einschlag, effekt-gasp",
+    "stille": 1.3
+   },
+   {
+    "satz": "Jetzt weiß er es.",
+    "bild": "WOHNUNG. Beide Kartons stehen nebeneinander auf dem Boden, dahinter die Waage mit dem roten Pfeil. Timo tippt sich wissend an die Stirn, lässt die Schultern kreisen und reibt sich die Hände. Zeichen: groß auf der Brust seines T-Shirts, Bildmitte.",
+    "kamera": "Halbnah frontal, ruhige Fahrt nach vorn.",
+    "ton": "alltag-klick_trocken auf dem Tippen, alltag-stoff_jacke, musik-verspielt_2 leise",
+    "stille": 0.5
+   },
+   {
+    "satz": "Fühlen sich jetzt beide gleich an?",
+    "bild": "WOHNUNG, gleiche Einstellung. Timo hebt den Riesen kurz an, locker, nickt, stellt ihn ab. Dann greift er lächelnd den kleinen und zieht. Sein Lächeln verrutscht, ein Augenlid zuckt.",
+    "kamera": "Weicher Schwenk vom Riesen zum kleinen Karton, Timos Gesicht bleibt in der Bildmitte.",
+    "ton": "alltag-ablegen_weich, effekt-creak leise, Musik hält den Atem an",
+    "stille": 1.2
+   },
+   {
+    "satz": "Der Kleine fühlt sich trotzdem schwerer an!",
+    "bild": "WOHNUNG. Timos Arme werden wieder lang wie am Anfang, gleiche Augen, gleiches Durchsacken. Er stellt ihn ab und zeigt fassungslos auf die Waage, dann auf den Karton. Oma lacht laut los und schüttelt den Kopf. Auf „an“ schauen beide sich an, dann gleichzeitig zur Tür, und rennen los. Zeichen: groß auf dem Rücken von Omas Jacke, als sie an der Kamera vorbeiläuft.",
+    "kamera": "Kamera sackt mit Timo nach unten wie in Bild 4, dann schneller weicher Schwenk zur Tür.",
+    "ton": "effekt-thud auf „schwerer“, mensch-lachen_leise_oma, effekt-wisch_schnell beim Losrennen",
+    "stille": 0.8
+   },
+   {
+    "satz": "Wie in einem echten Versuch!",
+    "bild": "STUDIO, ruhiger blauer Hintergrund, ein Tisch. Zwei einfarbige Kästen mit Griff oben, einer gut doppelt so breit wie der andere. Die Versuchsperson hebt gerade den kleinen mit den Fingerspitzen am Griff an, ihre Hand sackt ein Stück, sie zieht genau dieselbe verblüffte Miene wie Timo. Dann schaut sie zum großen links und greift schwungvoll hinüber. Keine Zahl, kein Zeichen in diesem kurzen Bild.",
+    "kamera": "Frontal, kurze weiche Fahrt nach vorn, ihr Gesicht an derselben Stelle wie Timos im nächsten Bild. Ihr Griff nach links geht in Timos Sprung über.",
+    "ton": "alltag-ablegen_leicht beim kleinen Kasten, neu-frau_hm, effekt-whoosh2 beginnt schon unter dem Griff",
+    "stille": 0.3
+   },
+   {
+    "satz": "„Der Riese ist meiner!“",
+    "bild": "HOF, Blick aus dem Umzugswagen, exakt wie Bild 1: zwei neue Kartons, Riese links, winziger rechts auf der Holzkiste. Timo hechtet mit ausgestreckten Armen auf uns zu, Mund riesig, die Augen diesmal auf dem Riesen. Oma joggt mit hochgerissenen Armen hinterher. Schnitt nach dem ganzen Wort, kurz bevor die Hände etwas berühren. Zeichen: groß auf derselben Holzkiste, nahe der Bildmitte, wie in Bild 1.",
+    "kamera": "Gleiche tiefe Weitwinkel-Kamera wie Bild 1, Bewegung geht in den Schnitt hinein weiter.",
+    "ton": "effekt-whoosh2 läuft aus dem Bild davor weiter, raum-voegel_garten, musik-verspielt_1 läuft ohne Loch in den Anfang weiter",
+    "stille": 0.4
+   }
+  ],
+  "klaenge": [
+   "effekt-whoosh2",
+   "neu-mehlsack_plumps",
+   "raum-voegel_garten",
+   "musik-verspielt_1",
+   "neu-klaps_stoff",
+   "mensch-lachen_leise_mann",
+   "horror-klassentreffen_schrank_schrammt",
+   "effekt-boing",
+   "effekt-thud",
+   "mensch-held_kraft",
+   "alltag-schritte_stein",
+   "mensch-lachen_leise_oma",
+   "mensch-lachen_leise_oma_2",
+   "mensch-lachen_leise_oma_3",
+   "alltag-schritte_treppe",
+   "alltag-schritte_treppe_2",
+   "alltag-amb_flur",
+   "neu-socken_rutschen",
+   "horror-keuchen_mann",
+   "neu-flummi_hopp",
+   "neu-stiefel_fallen",
+   "mensch-schnauben_wut",
+   "effekt-trommel",
+   "alltag-tasse_ab",
+   "musik-froehlich_ukulele",
+   "effekt-creak",
+   "neu-holz_klopf",
+   "effekt-knock",
+   "mensch-erschrecken_mann",
+   "musik-spannung_1",
+   "musik-spannung_2",
+   "alltag-amb_wohnung",
+   "alltag-klebeband",
+   "alltag-naht_reissen",
+   "alltag-treffer_tief",
+   "alltag-buchseite",
+   "effekt-plopp",
+   "effekt-tada",
+   "neu-waesche_flattert",
+   "neu-paketwaage",
+   "alltag-papier_leicht",
+   "neu-trommelwirbel_stopp",
+   "mensch-herzschlag_laut",
+   "neu-messbrett_klack",
+   "effekt-gasp",
+   "alltag-klick_trocken",
+   "alltag-stoff_jacke",
+   "musik-verspielt_2",
+   "alltag-ablegen_weich",
+   "alltag-ablegen_leicht",
+   "effekt-wisch_schnell",
+   "neu-frau_hm"
+  ],
+  "quellen": [
+   "https://link.springer.com/article/10.1038/76701",
+   "https://www.sciencenews.org/article/hands-not-eyes-hold-clue-illusion",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC3553013",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC4422348",
+   "https://ore.exeter.ac.uk/repository/handle/10871/20169",
+   "https://link.springer.com/10.1007/s00221-024-06849-0",
+   "https://doi.org/10.3758/s13423-018-1519-5",
+   "https://eprints.soton.ac.uk/506062/1/journal.pcbi.1013496.pdf",
+   "https://pubmed.ncbi.nlm.nih.gov/10598479/",
+   "https://www.pubmed.gov/23033750/",
+   "https://pubmed.ncbi.nlm.nih.gov/18801445/",
+   "https://bps.org.uk/research-digest/welcome-weird-world-weight-illusions"
+  ],
+  "belege": [
+   {
+    "aussage": "Kern: In einem echten Versuch fühlte sich das kleinere von zwei gleich schweren Dingen schwerer an, und das blieb auch nach wiederholtem Heben so, obwohl sich die Finger auf das echte Gewicht einstellten.",
+    "quelle": "Flanagan und Beltzner, Nature Neuroscience 3, 737 bis 741 (2000), Suchauszug: https://link.springer.com/article/10.1038/76701. Unabhängig davon: eine Arbeit von 2024 nennt das Ergebnis mehrfach wiederholt, Suchauszug: https://link.springer.com/10.1007/s00221-024-06849-0"
+   },
+   {
+    "aussage": "Im Versuch waren es 40 Personen und zwei Kästen mit Griff, je 0,39 Kilo, Kanten 5,2 und 10,9 Zentimeter. Darum die Kästen mit Griff im Studio-Bild, gut doppelt so breit.",
+    "quelle": "Science News, „Hands, not eyes, hold clue to illusion“, Suchauszug: https://www.sciencenews.org/article/hands-not-eyes-hold-clue-illusion"
+   },
+   {
+    "aussage": "Die Täuschung bleibt auch, wenn man weiß, dass beide gleich viel wiegen.",
+    "quelle": "Mehrere Fachartikel in den Suchauszügen, unter anderem PLOS Computational Biology: https://eprints.soton.ac.uk/506062/1/journal.pcbi.1013496.pdf und die Übersicht https://doi.org/10.3758/s13423-018-1519-5 (die genaue Zuordnung einzelner Sätze zu den Treffern war im Auszug nicht immer angegeben)"
+   },
+   {
+    "aussage": "Beschrieben von Augustin Charpentier Ende des 19. Jahrhunderts, 1891 (steht nur in der Beschreibung).",
+    "quelle": "Murray u. a. 1999: https://pubmed.ncbi.nlm.nih.gov/10598479/ und Nicolas, Ross und Murray 2012: https://www.pubmed.gov/23033750/, beide als Suchauszug"
+   },
+   {
+    "aussage": "Die Ursache ist noch nicht einig geklärt (steht nur in der Beschreibung).",
+    "quelle": "Buckingham, „Getting a grip on heaviness perception“ (2014), Suchauszug: https://ore.exeter.ac.uk/repository/handle/10871/20169"
+   },
+   {
+    "aussage": "Nach sehr viel Übung mit Dingen, bei denen Größe und Gewicht umgekehrt sind, kann sich die Täuschung verändern (steht nur in der Beschreibung).",
+    "quelle": "Flanagan, Bittner und Johansson 2008, Current Biology 18, 1742 bis 1747: https://pubmed.ncbi.nlm.nih.gov/18801445/, dazu BPS Research Digest, Suchauszüge"
+   }
+  ],
+  "offen": "Nur Suchauszüge und Kurzfassungen gelesen, keine Volltexte (die Seiten sind hier gesperrt). Belegt ist die Täuschung für kleine Kästen und kurzes Anheben, für echte Umzugskartons fand sich keine direkte Messung. Der Film zeigt sie deshalb beim Anheben; Treppe, Schweiß und Schnecke sind Übertreibung, das steht auch in der Beschreibung. „Wie im echten Versuch“ heißt: Das Gefühl blieb. Dass es auch bei vollem Wissen bleibt, stützt sich auf spätere Fachartikel. Die acht Kilo und die ganze Geschichte sind erfunden, Kissen dafür bitte sichtbar dicht stopfen.\nGeändert: 1. Der Versuch stand vor der Waage und verriet die Lösung bei gut der Hälfte, jetzt steht er kurz vor dem letzten Satz. 2. Der Gang zur Waage hat jetzt einen Grund: Timo will angeben und widerlegt sich selbst. 3. Drei gleich gebaute „Und …?“-Sätze sind raus oder umgebaut. 4. Die Anzeige ist beim Riesen vor der Wendung nicht mehr zu sehen. 5. Oma trägt jetzt einen hohen Pferdeschwanz statt Seitenzopf, weil Film 88 und 89 schon einen Seitenzopf haben. 6. Unpassende Klänge ersetzt (Klingentreffer, Schubladenrütteln) und nicht vorhandene Namen gestrichen.\nHinweise vom Büro, alle abgehakt: Effekt beim Anheben gezeigt, keine Zahl zum Unterschied, zweimal dieselbe Acht in Bild und Ton, Oma fit und nie in Gefahr, Pointe ist sein neues Verhalten, „Großer Fehler“ nicht im Titel, Oma anders als in Film 80.\nGerechnet: 91 Wörter durch 2,8 (32,5) plus 28,7 Sekunden Pausen ergibt 61,2 Sekunden. Zweite Acht bei rund Sekunde 48, letzte Antwort bei rund 54 bis 57, danach noch gut 4 Sekunden. Die Figuren der gleichzeitig entstehenden Filme 90 bis 92, 94 und 95 lagen nicht vor, bitte vor dem Bau abgleichen."
+ },
+ "94-baby-hilft": {
+  "kanal": "Die Psyche",
+  "vier_saetze": {
+   "neu": "Schon ein Kind mit anderthalb Jahren rennt los, wenn jemand etwas nicht schafft, hilft aber bei absichtlich hingeworfenen Sachen deutlich seltener.",
+   "irrtum": "Alle denken: Ein Kleinkind holt einfach alles, was am Boden liegt, und wenn es damit aufhört, ist es müde oder beleidigt.",
+   "uhr": "Ab der Mitte läuft der Rasensprenger: Sein Strahl wandert mit jedem Tick näher und trifft der Reihe nach Socke, Kissen und Schwimmreifen. Als Nächstes ist das Handy dran.",
+   "beweis": "Der Versuch mit 24 Kindern (Warneken und Tomasello, Science 2006). Merkbild: Mila läuft an Socke, Kissen und Schwimmreifen vorbei und hebt nur das Handy auf."
+  },
+  "muster": "Vorbild: Baum (Die Psyche, YouTube 703.000: zwei Wege nebeneinander, einer geht schief) | Muster: 1. Sekunde 0 bis 3 ein Mensch in einer komischen Notlage, kopfüber und mit gestrecktem Arm. 2. Offene Frage: Warum hilft das Kind allen, nur ihm plötzlich nicht mehr? 3. Zweiter Haken bei rund 36 Sekunden: Auch in einem echten Versuch halfen Kinder „bei einer Sache“ deutlich seltener, aber der Film verrät noch nicht, bei welcher. Direkt danach wandert der Wasserstrahl näher. 4. Die Wendung kommt nicht von einer klugen Person: Das Kind dreht das Spiel um und wirft selbst mit Absicht. Auf den Trick, der bei ihr nicht klappte, fällt der große Bruder sofort herein. 5. Rund 67 Sekunden, Titel nach dem Bau „hilft allen, nur IHM nicht“. | neu: Thema, Figuren, Ort (Garten mit Hängematte), Wendung, erster Satz, Titel (6 von 6 neu)",
+  "geschichte": "Luis (17) baumelt kopfüber aus der Hängematte und kommt nicht an seine Kappe. Seine kleine Schwester Mila bringt sie ihm, sogar zweimal. Deshalb wittert er einen kostenlosen Lieferdienst: Socke, Kissen und Schwimmreifen fliegen ins Gras, er lehnt sich zurück und wartet. Aber Mila setzt sich hin und spielt mit ihrem Stoffhasen. Müde? Nein: Als Papa mit vollen Händen ein Handtuch herunterrutscht, rennt sie sofort. Warum also nicht für Luis? Sogar in einem echten Versuch halfen Kinder bei einer Sache deutlich seltener, doch bei welcher, bleibt offen, denn da springt der Rasensprenger an. Luis erschrickt, die Hängematte wickelt ihn ein und sein Handy rutscht ins Gras. Er kommt nicht heran, und der Strahl kommt näher. Mila steht auf, bückt sich an der Socke, aber nur nach dem Ohr ihres Hasen. Dann läuft sie an allem Geworfenen vorbei und bringt ihm im letzten Moment das Handy. Denn das Handy fiel, den Rest warf er absichtlich. Gerade nickt Luis klug, da wirft Mila grinsend ihren Hasen ins Gras, mit voller Absicht. Und der große Bruder, der sie zur Dienerin machen wollte, hechtet sofort hinterher und hängt wieder kopfüber da wie am Anfang.",
+  "skript": "Neun Uhr vier! Luis baumelt kopfüber aus der Hängematte! Er kommt nicht an seine Kappe! Da stapft Mila los, anderthalb Jahre alt. Und bringt sie ihm! „Praktisch!“ Also fliegt seine Socke! Mila setzt sich hin. Ein Kissen! Ist sie müde? Papa rutscht ein Handtuch runter. Zack, Mila rennt! Nur für Luis nicht mehr! Warum? In einem kleinen Versuch halfen Kinder bei einer Sache deutlich seltener. Klack! Der Rasensprenger! Luis rutscht das Handy weg! Mila steht auf. Holt sie es? Das Handy fiel aus Versehen. Den Rest warf er absichtlich! Da wirft Mila ihren Hasen. Auch absichtlich! Wer fällt drauf rein?",
+  "stimme": "[excited] Neun Uhr vier! Luis baumelt … kopfüber aus der Hängematte! Er kommt nicht an seine Kappe! [warmly] Da stapft Mila los, anderthalb Jahre alt. Und … bringt sie ihm! [mischievously] „Praktisch!“ Also fliegt … seine Socke! [surprised] Mila … setzt sich hin. [excited] Ein Kissen! [curious] Ist sie müde? Papa rutscht ein Handtuch runter. [excited] Zack, Mila rennt! [curious] Nur für Luis nicht mehr! … Warum? [calm] In einem kleinen Versuch halfen Kinder bei … einer Sache deutlich seltener. [nervous] Klack! Der Rasensprenger! Luis rutscht … das Handy weg! [whispers] Mila steht auf. Holt sie es? [calm] Das Handy fiel … aus Versehen. [surprised] Den Rest warf er … absichtlich! [mischievously] Da wirft Mila ihren Hasen. Auch absichtlich! Wer fällt … drauf rein?",
+  "hook_text": "Nur ihm nicht!",
+  "erstes_bild": "Kamera liegt im Gras und schaut schräg nach oben, zwischen großen Halmen hindurch. Vorn links, knapp über der Untertitelzone, die sonnengelbe Kappe. Darüber schwingt Luis kopfüber aus der Hängematte ins Bild: Haare hängen herunter, Augen und Mund riesig aufgerissen, der rechte Arm schnellt zur Kamera, die gespreizten Finger schnappen knapp über der Kappe ins Leere. Die ganze Hängematte wippt, Blätter wirbeln am Rand. Gesicht und Kappe sind zusammen in den oberen 60 Prozent, das Gesicht nahe der Mitte. Beine und Hüfte verdeckt das Tuch der Hängematte. Hinter ihm steht eine Holzkiste mit @die.psyche_22 und der 22. Vorschaubild-Idee 2, Mittelpunkt: Luis und die gelbe Kappe leuchten, der Garten ist blasser.",
+  "schleife": "Auf „Wer fällt drauf rein?“ hechtet Luis dem Hasen hinterher und kippt wieder kopfüber aus der Hängematte: gleiche Kamera im Gras, gleicher Arm, gleiche Finger, gleiches Gesicht. Der Hase saust über die Kamera hinweg aus dem Bild. Dabei rutscht Luis die Kappe vom Kopf und landet genau dort, wo sie im ersten Bild liegt. Der Schnitt sitzt in der wippenden Bewegung, und der erste Satz gibt die Antwort: „Neun Uhr vier! Luis baumelt kopfüber …“ Damit der Anschluss stimmt, bleiben Gesicht, Haare und T-Shirt den ganzen Film trocken. Die nasse Hose und der nackte Fuß sind in beiden Bildern vom Tuch verdeckt, Socke, Kissen und Reifen liegen außerhalb des Bildes.",
+  "titel": "Das BABY hilft allen. Nur IHM plötzlich nicht mehr",
+  "beschreibung": "Zuerst das Ehrliche: Der Versuch war klein, nur 24 Kinder, und eine genaue Wiederholung durch andere Forscher haben wir nicht gefunden. Felix Warneken und Michael Tomasello ließen 2006 vor Kindern mit 18 Monaten zum Beispiel eine Wäscheklammer fallen und kamen nicht mehr heran. Fast jedes Kind half mindestens einmal, meist schnell und ohne Belohnung. Warf der Erwachsene etwas mit Absicht hin und streckte sich nicht danach, halfen die Kinder deutlich seltener. Ob dabei die Absicht zählt oder nur, dass er es nicht zurückhaben will, lässt sich so nicht ganz trennen. Ein echtes Kind kann es im Alltag auch anders machen, zum Beispiel wenn man es bittet oder wenn ihm das Holen einfach Spaß macht. Luis, Mila, Papa und der Rasensprenger sind frei erfunden. Quelle: Science, 2006, Altruistic helping in human infants and young chimpanzees. #Psychologie #Baby #Geschwister #Shorts",
+  "kommentar": "Bei welcher Sache hat dir ein kleines Kind schon mal ganz von allein geholfen, und was ist dabei passiert?",
+  "tags": [
+   "Psychologie",
+   "Baby",
+   "Kleinkind",
+   "Geschwister",
+   "Bruder",
+   "Familie",
+   "Hilfsbereitschaft",
+   "Experiment",
+   "Alltag",
+   "Shorts"
+  ],
+  "figuren": [
+   {
+    "name": "Luis, der große Bruder (erfunden)",
+    "aussehen": "Siebzehn, mittelgroß, sportlich schlank, warme bronzefarbene Haut, schönes längliches Gesicht mit klarer Kieferlinie und hohen Wangenknochen, glatt rasiert, freches breites Lächeln mit Zahnspange, dunkelbraune wache Augen mit Lichtpunkt, kräftige Brauen. Glattes schwarzbraunes Haar bis zum Kinn mit Mittelscheitel, das kopfüber lustig herunterhängt. Mintgrünes T-Shirt ohne Aufdruck, dunkelblaue knielange Shorts, rot-weiß geringelte Socken ohne Schuhe (eine wirft er in Bild 7, danach ist dieser Fuß bis zum Ende nackt), sonnengelbe Kappe ohne Logo. Gesicht, Haare und T-Shirt bleiben immer trocken.",
+    "rolle": "Faul, frech, charmant. Will aus der Hilfe seiner Schwester einen Lieferdienst machen. Der Witz geht auf ihn: Am Ende hechtet er selbst sofort hinterher."
+   },
+   {
+    "name": "Mila, die kleine Schwester (erfunden)",
+    "aussehen": "Achtzehn Monate, kleinkindhafte Proportionen, warme bronzefarbene Haut wie Luis, runde Wangen, große dunkelbraune Augen mit Lichtpunkt, zwei Zähnchen unten sichtbar, feines dunkelbraunes Haar als winziges Palmen-Zöpfchen oben auf dem Kopf. Himbeerrote Latzhose, weißes Langarmshirt mit blauen Punkten, gelbe Gummistiefel. Hält fast immer einen großen, weichen hellblauen Stoffhasen am Ohr, ohne Knöpfe oder Kleinteile.",
+    "rolle": "Hilft, sobald jemand sichtbar etwas nicht schafft. Neugierig, nie böse, nie vorgeführt. Spricht nicht, nur Blick, Gang und Kichern. Immer sicher: weiches Gras, Abstand zur Hängematte, Papa wenige Schritte entfernt, nichts im Mund."
+   },
+   {
+    "name": "Papa (erfunden)",
+    "aussehen": "Mitte vierzig, groß und kräftig, warme bronzefarbene Haut, kurzes schwarzbraunes Haar mit Seitenscheitel und ein paar grauen Schläfenhaaren, gepflegter Dreitagebart, Lachfalten, dunkelbraune Augen mit Lichtpunkt. Korallenfarbenes Leinenhemd mit hochgekrempelten Ärmeln, dunkelgraue Leinenhose, weiße Turnschuhe.",
+    "rolle": "Hängt im Hintergrund die ganze Zeit Wäsche auf und behält Mila im Blick. Braucht in der Mitte wirklich Hilfe und bekommt sie sofort. Dreht am Ende das Wasser ab."
+   }
+  ],
+  "bilder": [
+   {
+    "satz": "Neun Uhr vier! Luis baumelt kopfüber aus der Hängematte!",
+    "bild": "GARTEN, HÄNGEMATTE. Luis schwingt kopfüber aus der niedrigen Hängematte ins Bild, Hüfte und Beine sicher im Tuch und davon verdeckt, Haare hängen herunter, Mund und Augen riesig. Sein Arm schnellt nach vorn, die gespreizten Finger schnappen über der gelben Kappe ins Leere. Unter ihm nur dichtes weiches Gras, der Kopf hängt eine gute Armlänge darüber. Zeichen: @die.psyche_22 mit 22 als Schablone auf der großen Holzkiste gleich hinter ihm, nahe der Bildmitte.",
+    "kamera": "Aus dem Gras steil nach oben, zwischen Halmen hindurch, sanfter Schwung mit der Hängematte.",
+    "ton": "effekt-wisch_schnell und effekt-creak auf dem Schwung, mensch-erschrecken_mann, dazu raum-voegel_garten und musik-verspielt_2 leise durchgehend",
+    "stille": 0.2
+   },
+   {
+    "satz": "Er kommt nicht an seine Kappe!",
+    "bild": "Von der Seite: Luis rudert mit beiden Armen, die Hängematte pendelt, seine Fingerspitzen streifen fast den Schirm, dann schwingt er wieder zurück. Er verzieht das Gesicht und stöhnt lautlos. Hinten hängt Papa ein Laken auf. Zeichen: dieselbe Holzkiste, seitlich neben der Hängematte, ganz im Bild.",
+    "kamera": "Seitlich auf Grashöhe, pendelt weich gegen die Hängematte.",
+    "ton": "effekt-creak zweimal im Takt des Pendelns, effekt-swish für die greifenden Hände",
+    "stille": 0.6
+   },
+   {
+    "satz": "Da stapft Mila los, anderthalb Jahre alt.",
+    "bild": "Umgekehrtes Bild aus Luis’ Augen, das sich zur richtigen Lage dreht: Mila lässt vom Spielen ab, steht auf und stapft mit wackelndem Palmen-Zöpfchen und gelben Gummistiefeln los. Den hellblauen Hasen schleift sie am Ohr hinter sich her. Papa schaut hinten über das Laken und lächelt.",
+    "kamera": "Beginnt auf dem Kopf stehend und dreht sich in einer weichen halben Rolle, dann Fahrt rückwärts vor Mila her auf ihrer Augenhöhe.",
+    "ton": "effekt-whoosh_sanft auf der Drehung, alltag-schritte_gras schnell und leicht",
+    "stille": 0.8
+   },
+   {
+    "satz": "Und bringt sie ihm!",
+    "bild": "Nah: Milas kleine Hand hebt die gelbe Kappe am Schirm hoch und streckt sie Luis hin. Ihr Gesicht richtig herum, seines kopfüber daneben, auf gleicher Höhe. Er staunt, seine Finger schließen sich um die Kappe.",
+    "kamera": "Sehr nah von der Seite, beide Gesichter im oberen Bildteil, langsame Fahrt heran.",
+    "ton": "alltag-stoff_wolle leise, effekt-ding auf der Übergabe",
+    "stille": 0.8
+   },
+   {
+    "satz": "",
+    "bild": "Slapstick: Luis setzt die Kappe kopfüber auf, strahlt, und sie fällt sofort wieder herunter, ganz klar aus Versehen. Verdutzter Blick. Mila gluckst, hebt sie noch einmal auf und hält sie ihm wieder hin. Zeichen: die Holzkiste zwischen beiden im Hintergrund.",
+    "kamera": "Starr auf Grashöhe, damit der Fall komisch wirkt, zum Schluss kleiner weicher Zoom auf Milas Lachen.",
+    "ton": "effekt-plopp beim Fallen, neu-klaps_stoff beim Landen, mensch-baby_lacht_kurz",
+    "stille": 2.4
+   },
+   {
+    "satz": "„Praktisch!“",
+    "bild": "Luis hat sich hochgeschwungen und liegt jetzt richtig herum in der Hängematte, Kappe auf dem Kopf. Er spricht das Wort, zieht eine Braue hoch und grinst mit blitzender Zahnspange. Man sieht ihm die freche Idee an.",
+    "kamera": "Von oben, durch die Schnüre am Ende der Hängematte hindurch, schneller weicher Zoom auf sein Grinsen.",
+    "ton": "effekt-creak, effekt-glitzer sehr leise auf der Zahnspange",
+    "stille": 0.8
+   },
+   {
+    "satz": "Also fliegt seine Socke!",
+    "bild": "Luis streift mit der Hand seine geringelte Socke ab, holt weit aus und wirft sie in hohem Bogen ins Gras. Sofort verschränkt er die Arme hinter dem Kopf, schließt die Augen halb und wartet wie im Hotel. Er zeigt nicht und bittet nicht. Zeichen: die Holzkiste, die Socke fliegt oben daran vorbei.",
+    "kamera": "Fliegt mit der Socke mit und bleibt an ihrem Landeplatz im Gras liegen, Luis groß dahinter.",
+    "ton": "neu-socken_rutschen, effekt-swish auf dem Wurf, alltag-ablegen_weich bei der Landung",
+    "stille": 1.4
+   },
+   {
+    "satz": "Mila setzt sich hin.",
+    "bild": "Mila schaut die Socke an. Dann Luis. Dann plumpst sie mit dem Windelpo weich ins Gras und bleibt sitzen. Das Zöpfchen wippt nach. Hinten geht in der Hängematte ein Auge von Luis auf.",
+    "kamera": "Frontal auf Milas Augenhöhe, langsames Heranfahren, Luis unscharf und dann scharf dahinter.",
+    "ton": "Vögel kurz leiser, neu-mehlsack_plumps ganz leise für den Plumps, effekt-squeak vom Gummistiefel",
+    "stille": 1.6
+   },
+   {
+    "satz": "Ein Kissen!",
+    "bild": "Luis wirft das große hellgraue Hängemattenkissen mit beiden Händen zur anderen Seite, weit weg von Mila. Weil es fehlt, plumpst sein Kopf in die Hängematte zurück und seine Füße fliegen hoch, einer mit Ringelsocke, einer nackt.",
+    "kamera": "Von unten durch das straffe Netz der Hängematte, sein Rücken sackt auf die Kamera zu.",
+    "ton": "effekt-whoosh2, dann effekt-boing auf dem Zurückplumpsen",
+    "stille": 1.4
+   },
+   {
+    "satz": "",
+    "bild": "Der große orangefarbene Schwimmreifen, der eben noch am Baum hinter der Hängematte lehnte, segelt durchs Bild, landet hochkant, kullert in einem Bogen durchs Gras und kippt um. Um Mila herum liegen jetzt mit gutem Abstand Socke, Kissen und Reifen. Sie bleibt sitzen und lässt ihren Hasen tanzen. Zeichen: @die.psyche_22 mit 22 groß auf dem Schwimmreifen aufgedruckt, nach dem Umkippen lesbar nahe der Bildmitte.",
+    "kamera": "Senkrecht von oben, dreht sich langsam mit dem kullernden Reifen.",
+    "ton": "effekt-balloon beim Aufprall, neu-hundebett_rutscht leise fürs Kullern, mensch-baby_kichert_1",
+    "stille": 2.4
+   },
+   {
+    "satz": "Ist sie müde?",
+    "bild": "Luis hängt mit dem Kinn auf dem Rand der Hängematte und starrt Mila ratlos an. Sie starrt mit riesigen wachen Augen zurück. Beide legen gleichzeitig den Kopf schief.",
+    "kamera": "Nah über den Rand der Hängematte hinweg, Luis links, Mila rechts, langsamer Schwenk zu ihr.",
+    "ton": "effekt-creak leise, neu-flummi_hopp auf dem Kopfneigen",
+    "stille": 0.8
+   },
+   {
+    "satz": "Papa rutscht ein Handtuch runter.",
+    "bild": "WÄSCHELEINE im selben Garten. Papa stemmt mit beiden Armen ein riesiges nasses Laken über die Leine, der Wind bläst es ihm entgegen. Das türkise Handtuch rutscht von seiner Schulter ins Gras. Er streckt einen Fuß danach aus, hüpft auf einem Bein und kommt nicht heran. Zeichen: @die.psyche_22 mit 22 auf dem großen Wäschekorb neben ihm.",
+    "kamera": "Von unten am Laken entlang nach oben, der Stoff bläht sich zur Kamera.",
+    "ton": "neu-waesche_flattert, alltag-ablegen_weich beim Handtuch, alltag-seufzer_mann kurz und angestrengt",
+    "stille": 1.2
+   },
+   {
+    "satz": "Zack, Mila rennt!",
+    "bild": "Mila springt auf und flitzt mit fliegendem Hasen quer durchs Gras zu Papa, schnappt das Handtuch und streckt es ihm hoch. Er strahlt und nimmt es mit einer Hand. Das Handtuch hängt ihr nie übers Gesicht.",
+    "kamera": "Tiefe schnelle Mitfahrt neben Milas Gummistiefeln, bremst weich und steigt hoch zu Papas Gesicht.",
+    "ton": "effekt-whoosh2, alltag-schritte_gras sehr schnell, effekt-ding bei der Übergabe",
+    "stille": 1.6
+   },
+   {
+    "satz": "Nur für Luis nicht mehr! Warum?",
+    "bild": "Luis ist in der Hängematte hochgefahren, Mund offen, beide Arme empört ausgebreitet, vor ihm die liegen gebliebenen Sachen. Mila kommt zurück, stapft an allem vorbei und setzt sich wieder. Zeichen: der Schwimmreifen mit dem Zeichen vorn im Gras, ganz im Bild.",
+    "kamera": "Tief hinter dem liegenden Schwimmreifen über seinen Rand hinweg auf Luis, langsames Zurückfahren.",
+    "ton": "horror-spannung_steigt sehr leise ab „Warum“, musik-verspielt_2 dünnt aus",
+    "stille": 0.8
+   },
+   {
+    "satz": "In einem kleinen Versuch halfen Kinder bei einer Sache deutlich seltener.",
+    "bild": "SPIELZIMMER IM VERSUCH, schlicht und hell. Ein frei erfundener Forscher mit rundem Gesicht, rotblonden Haaren und dunkelgrünem Pullover streckt sich vom Tisch nach einer übergroßen Holzklammer am Boden. Ein Kleinkind im gelben Strampler läuft hin und reicht sie ihm. Reißschwenk: Dieselbe Klammer liegt wieder am Boden, das Kind sitzt daneben, schaut sie an und wackelt nur mit den Füßen. Wie die Klammer diesmal dorthin kam, zeigt das Bild NICHT, das ist die offene Frage. Eine Mutter sitzt dahinter. Klammer so groß wie ein Schuh, kein Kleinteil. Kein Zeichen in diesem Bild.",
+    "kamera": "Leicht von oben, in der Mitte ein Reißschwenk vom ersten zum zweiten Fall, gleiche Bildlage. Zum Schluss langsam auf die Klammer zu.",
+    "ton": "alltag-holzklotz einmal bei der Übergabe, effekt-wisch_schnell auf dem Reißschwenk, horror-spannung_steigt läuft leise weiter",
+    "stille": 0.6
+   },
+   {
+    "satz": "Klack! Der Rasensprenger!",
+    "bild": "Zurück im GARTEN. Am Gartenrand springt der Rasensprenger an der Zeitschaltuhr an und schießt einen glitzernden Strahl in den Himmel. Luis erschrickt so sehr, dass die Hängematte schlingert und ihn um Bauch und Beine einwickelt wie eine Frühlingsrolle. Gesicht, Hals und beide Arme bleiben frei. Mila sitzt weit außerhalb des Strahls. Hinten lässt Papa das Laken los und läuft zum Wasserhahn.",
+    "kamera": "Nah vor dem Sprengerkopf, der Strahl reißt die Kamera im Schwenk zu Luis herüber.",
+    "ton": "alltag-klick_trocken genau auf „Klack“, horror-station4_wasser_schiesst, neu-ampel_ticken als Sprenger-Takt, mensch-erschrecken_mann_2, effekt-boing",
+    "stille": 1.6
+   },
+   {
+    "satz": "Luis rutscht das Handy weg!",
+    "bild": "Das Handy gleitet aus dem Tuch der Hängematte, er schnappt einmal, zweimal danach, es hüpft über seine Finger und fällt mit der Hülle voran weich ins Gras. Seine Augen folgen ihm riesig.",
+    "kamera": "Hängt am Handy und schaut auf Luis’ schnappende Hände, Fall in echter Geschwindigkeit, Bild landet im Gras.",
+    "ton": "effekt-swish zweimal, alltag-ablegen_weich bei der Landung, mensch-herzschlag_laut leise ab hier",
+    "stille": 1
+   },
+   {
+    "satz": "",
+    "bild": "Luis streckt sich eingewickelt nach dem Handy, eine Handbreit fehlt. Hinter ihm wandert der Wasserstrahl mit jedem Tick näher: Platsch, die Socke. Platsch, das Kissen. Seine Augen springen vom Strahl zum Handy und zurück. Zeichen: die Holzkiste hinter seiner Schulter.",
+    "kamera": "Gras-Kamera hinter dem Handy, großes Handy vorn, Luis dahinter, der Strahl kommt von links, langsame Fahrt heran.",
+    "ton": "neu-ampel_ticken lauter, effekt-splash auf der Socke, effekt-splat auf dem Kissen, mensch-herzschlag_laut, horror-spannung_steigt",
+    "stille": 2.6
+   },
+   {
+    "satz": "Mila steht auf. Holt sie es?",
+    "bild": "Milas gelbe Gummistiefel stemmen sich ins Gras, sie drückt sich hoch, der Hase baumelt. Ihr Blick geht an den verstreuten Sachen entlang. Im Hintergrund wird Luis ganz starr, die Hand noch ausgestreckt.",
+    "kamera": "Bodennah hinter den Stiefeln, steigt mit ihr hoch bis über ihre Schulter.",
+    "ton": "Musik setzt aus, effekt-squeak vom Stiefel, neu-ampel_ticken läuft weiter",
+    "stille": 1
+   },
+   {
+    "satz": "",
+    "bild": "Mila stapft zur nassen Socke, bückt sich, Luis strahlt schon voller Hoffnung. Sie hebt aber nur das Ohr ihres Hasen auf, das ihr aus der Hand gerutscht ist, und geht weiter. Luis sackt zusammen. Am Kissen vorbei, um den Schwimmreifen herum. Platsch, der Strahl trifft den Reifen hinter ihr, nur ein paar Tropfen glitzern. Zeichen: der Schwimmreifen mit dem Zeichen, groß und nahe der Bildmitte, ganz im Bild.",
+    "kamera": "Seitliche Fahrt auf Milas Höhe, die Dinge ziehen vorn vorbei, zum Schluss etwas schneller.",
+    "ton": "alltag-schritte_gras im Takt, effekt-splash auf dem Reifen, neu-trommelwirbel_stopp steigt an, sein Stopp liegt auf dem Griff nach dem Handy im nächsten Bild",
+    "stille": 2.6
+   },
+   {
+    "satz": "",
+    "bild": "Mila hebt das Handy auf und legt es Luis in die ausgestreckte Hand. Er drückt es an die Brust. Im selben Augenblick klatscht der Strahl ihm von der anderen Seite auf den eingewickelten Po, er bäumt sich auf und wickelt sich mit einem Schwung wieder aus. Mila steht trocken daneben und staunt. Hinten dreht Papa den Hahn zu, der Strahl sinkt in sich zusammen.",
+    "kamera": "Nah auf die beiden Hände, dann schneller weicher Rückzug, bis Luis ganz im Bild zappelt.",
+    "ton": "effekt-ding auf der Übergabe, effekt-wasser_platsch genau auf dem Treffer, effekt-boing, danach neu-ampel_ticken aus",
+    "stille": 2.6
+   },
+   {
+    "satz": "Das Handy fiel aus Versehen. Den Rest warf er absichtlich!",
+    "bild": "Zweigeteiltes Bild: Links rutscht das Handy über Luis’ schnappende Finger und bleibt danach im Gras liegen. Rechts fliegt auf „Den Rest“ die Socke aus Luis’ weit ausholender Hand. Auf „absichtlich“ Reißschwenk nur in der rechten Hälfte ins Spielzimmer: Der Forscher wirft mit genau derselben Armbewegung die Klammer hin und dreht sich weg, das Kind im gelben Strampler bleibt sitzen. So ist auch die Frage aus dem Versuch beantwortet.",
+    "kamera": "Beide Hälften in gleicher Größe und Bildlage, rechts der Reißschwenk, danach weicher Zoom auf das sitzende Kind.",
+    "ton": "effekt-swish links, effekt-whoosh_sanft rechts, effekt-wisch_schnell auf dem Reißschwenk, neu-klaps_stoff als kleiner Einschlag auf „absichtlich“, musik-verspielt_2 kehrt zurück",
+    "stille": 0.9
+   },
+   {
+    "satz": "Da wirft Mila ihren Hasen. Auch absichtlich!",
+    "bild": "GARTEN. Luis liegt wieder in der Hängematte, Kappe auf, und nickt gerade klug. Mila schaut ihn an, grinst mit zwei Zähnchen, holt mit beiden Armen aus und schleudert den hellblauen Hasen im hohen Bogen über das Gras. Zeichen: @die.psyche_22 mit 22 groß auf der Holzkiste direkt zwischen beiden, nahe der Bildmitte.",
+    "kamera": "Auf Milas Höhe, der Hase fliegt groß an der Kamera vorbei.",
+    "ton": "effekt-whoosh2 auf dem Wurf, mensch-baby_kichert_1",
+    "stille": 0.4
+   },
+   {
+    "satz": "Wer fällt drauf rein?",
+    "bild": "Luis hechtet sofort hinterher und kippt kopfüber aus der Hängematte, genau in die Haltung des ersten Bildes: Haare hängen herunter, Mund und Augen riesig, der Arm schnellt vor, die Finger schnappen ins Leere. Der Hase saust über die Kamera weg aus dem Bild, die gelbe Kappe fällt an genau dieselbe Stelle wie am Anfang. Zeichen: die Holzkiste hinter ihm, groß, gleiche Lage wie in Bild 1.",
+    "kamera": "Dieselbe Gras-Kamera wie in Bild 1, steil nach oben zwischen den Halmen, gleicher Schwung. Schnitt mitten im Wippen.",
+    "ton": "effekt-wisch_schnell, effekt-creak, neu-klaps_stoff für die Kappe, mensch-erschrecken_mann, Musik und Vögel laufen ohne Loch in den Anfang",
+    "stille": 0.5
+   }
+  ],
+  "klaenge": [
+   "raum-voegel_garten",
+   "musik-verspielt_2",
+   "effekt-wisch_schnell",
+   "effekt-creak",
+   "effekt-swish",
+   "effekt-whoosh_sanft",
+   "effekt-whoosh2",
+   "effekt-ding",
+   "effekt-plopp",
+   "effekt-glitzer",
+   "effekt-boing",
+   "effekt-squeak",
+   "effekt-balloon",
+   "effekt-splash",
+   "effekt-splat",
+   "effekt-wasser_platsch",
+   "alltag-schritte_gras",
+   "alltag-stoff_wolle",
+   "alltag-ablegen_weich",
+   "alltag-klick_trocken",
+   "alltag-holzklotz",
+   "alltag-seufzer_mann",
+   "neu-klaps_stoff",
+   "neu-socken_rutschen",
+   "neu-mehlsack_plumps",
+   "neu-hundebett_rutscht",
+   "neu-flummi_hopp",
+   "neu-waesche_flattert",
+   "neu-ampel_ticken",
+   "neu-trommelwirbel_stopp",
+   "horror-spannung_steigt",
+   "horror-station4_wasser_schiesst",
+   "mensch-herzschlag_laut",
+   "mensch-erschrecken_mann",
+   "mensch-erschrecken_mann_2",
+   "mensch-baby_lacht_kurz",
+   "mensch-baby_kichert_1"
+  ],
+  "quellen": [
+   "https://pubmed.ncbi.nlm.nih.gov/16513986/",
+   "https://www.mpg.de/532681/pressRelease20060302",
+   "https://www.mpg.de/521163/pressemitteilung20060302",
+   "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.01735/full",
+   "https://www.nbcnews.com/health/health-news/roots-altruism-show-babies-helping-hands-flna1c9466379",
+   "https://greatergood.berkeley.edu/article/item/little_helpers",
+   "https://wissenschaft.de/artikel/affenartiges-teamwork",
+   "https://www.eva.mpg.de/documents/Wiley-Blackwell/Warneken_Helping_Infancy_2007_1554773.pdf"
+  ],
+  "belege": [
+   {
+    "aussage": "24 Kinder mit 18 Monaten (im Film: anderthalb Jahre) wurden in zehn Lagen geprüft, in denen ein fremder Erwachsener etwas nicht schaffte.",
+    "quelle": "Zusammenfassung der Studie, Science 2006, pubmed.ncbi.nlm.nih.gov/16513986, dazu Greater Good Magazine und wissenschaft.de (Suchauszüge)"
+   },
+   {
+    "aussage": "Bei der Wäscheklammer ließ der Forscher sie fallen und zeigte, dass er nicht herankommt. Fast jedes Kind half in mindestens einer Aufgabe, meist sofort, ohne Lohn oder Lob.",
+    "quelle": "Pressemitteilungen der Max-Planck-Gesellschaft vom 2. März 2006, mpg.de/532681 und mpg.de/521163 (Suchauszüge)"
+   },
+   {
+    "aussage": "Die Kinder hoben den Gegenstand eher auf, wenn er aus Versehen fiel und der Erwachsene sich danach streckte, als wenn er ihn absichtlich wegwarf und sich nicht danach streckte. Der Film sagt „deutlich seltener“.",
+    "quelle": "Übersichtsartikel in Frontiers in Psychology 2018, 10.3389/fpsyg.2018.01735, dazu unabhängig NBC News 2006 (Klammer absichtlich auf den Boden geworfen) und wissenschaft.de (Suchauszüge)"
+   },
+   {
+    "aussage": "Ein Team um Dunfield nutzte 2011 einen ähnlichen Vergleich: Der Erwachsene legte etwas absichtlich weg und zeigte kein Interesse daran. Nur als Hintergrund, nicht im Film.",
+    "quelle": "Suchauszug zu einer Übersicht über die Methode, Ergebnis der Arbeit selbst nicht gelesen"
+   }
+  ],
+  "offen": "Alle Quellen nur als Suchauszüge gelesen, nicht im Volltext, die Seiten sind hier gesperrt. Genaue Prozentwerte für Absicht gegen Versehen nicht gefunden, deshalb nur „deutlich seltener“. Eine genaue fremde Wiederholung nicht gefunden, das steht an erster Stelle der Beschreibung. Grenze der Studie: Beim absichtlichen Werfen streckte sich der Erwachsene auch nicht danach, beides lässt sich nicht ganz trennen. Beim Bauen beachten: Luis darf nach dem Werfen nicht zeigen oder bitten, und Bild 15 darf den absichtlichen Wurf des Forschers noch nicht zeigen, erst Bild 22. Milas Wurf und Luis’ Reaktion sind reine Komik, kein Forschungsergebnis. Rechnung: 92 Wörter durch 2,8 sind 32,9 Sekunden, dazu 30,6 Sekunden Pausen, zusammen rund 63,5 Sekunden. Geändert: Der Versuch steht jetzt in der Mitte als zweiter Haken und verrät die Antwort nicht, nach der Auflösung bleiben nur rund 5 Sekunden. „Fliegt“ statt „wirft“ bei der Socke verrät weniger. Neuer Fehlalarm an der Socke, damit man die Rettung nicht so früh errät. Zahl der Orte: Garten und Spielzimmer. Hinweise vom Büro abgehakt: kleine Gruppe im Text und vorn in der Beschreibung, „deutlich seltener“ statt „nie“, Witz geht auf den Bruder, Kind sicher und ohne Kleinteile, Bruder im ersten Bild, nichts von Faulheit erkennen, kein Handy am Mund. Titel weicht vom Bürotitel „Er lässt ALLES fallen. Nur das BABY hilft ihm“ ab, weil er die offene Frage besser trifft. Die zehn Titel: 1. Das BABY hilft allen. Nur IHM plötzlich nicht mehr (gewählt). 2. Er lässt ALLES fallen. Nur das BABY hilft ihm. 3. Er wirft ALLES hin. Das Baby macht etwas Schlaues. 4. Warum rennt das BABY für Papa, aber nicht für ihn? 5. Er macht seine kleine Schwester zur DIENERIN. Dann das. 6. Das Baby STREIKT. Und er versteht nicht, warum. 7. 3 Sachen lässt sie liegen. Die vierte holt sie SOFORT. 8. Dieser Trick klappt bei jedem. Nur nicht beim BABY. 9. Er will sein Handy. Das Baby läuft einfach VORBEI. 10. Sie ist 1 Jahr alt. Und bedient ihn NICHT mehr."
+ },
+ "95-gratis-tickets": {
+  "kanal": "Ali.Clips",
+  "vier_saetze": {
+   "neu": "Es gab wirklich ein Fest mit Gratis-Tickets, Cheerleadern und einem riesigen Huhn, bei dem die Gastgeber heimlich von der Polizei waren.",
+   "irrtum": "Ronny und der Zuschauer denken: Doppelgewinner bekommen doppelt so viel. In Wirklichkeit war es ein Codewort für Gesuchte, die als besonders gefährlich galten.",
+   "uhr": "Gruppe um Gruppe verschwindet hinter derselben Tür, der Saal wird immer leerer, und keiner kommt zurück. Ronny drängelt sich selbst immer näher an diese Tür heran.",
+   "beweis": "Operation Flagship, Washington, 15. Dezember 1985: rund hundert Festnahmen, Beamte als Cheerleader, Caterer und Huhn verkleidet, das Signalwort war „Überraschung“. Merkbild: Das Huhn nimmt den Kopf ab und setzt eine Polizeimütze auf."
+  },
+  "muster": "Vorbild: Minibar und Flugticket (Ali.Clips, ein Frecher will etwas umsonst) | Muster: 1. Sekunde 0 bis 3 großer Jubel, bei dem etwas nicht stimmt. 2. Offene Frage bis Sekunde 8: Warum gewinnt er, obwohl er nirgends mitgespielt hat? 3. Zweiter Haken in der Mitte: Das Fest gab es wirklich, was ist hinter der Tür? 4. Doppelte Wendung kurz vor Schluss: erst die Polizei, dann die wahre Bedeutung des ergaunerten Schildes. Niemand hatte still recht, der Frechste drängelt sich selbst in die Falle. 5. Rund 66 Sekunden, der Titel nennt nur die verrückte Lage. | neu: Thema, Figuren, Ort, Wendung, erster Satz, Titel (6 von 6 neu)",
+  "geschichte": "Ein riesiges Huhn verteilt Gratis-Tickets, und Ronny schreit am lautesten „Ich!“. Er hat zwar nirgends mitgespielt, aber es ist ja umsonst. Deshalb greift er gleich weiter zu und lässt Kuchenlöffel in seinen Ärmeln verschwinden. Eine Cheerleaderin umarmt ihn so stürmisch, dass es in den Ärmeln scheppert. Dann geht eine Tür auf, die ersten Gewinner laufen jubelnd hinein, aber keiner kommt zurück. Statt misstrauisch zu werden, will Ronny als Nächster hinein. Aber das Huhn lässt zuerst die Doppelgewinner durch. Doppelt? Das will er auch. Deshalb vertauscht er beim Tanzen heimlich sein blaues Schild mit dem goldenen einer netten Dame. Er ruft stolz „Doppelgewinner!“, aber plötzlich lächelt keiner mehr. Hinter der Tür ist es dunkel, die Trommel wirbelt, die Ansagerin verspricht die Überraschung, und der Vorhang fällt: Polizei! Sogar das Huhn. Die Gäste waren Gesuchte und sind freiwillig gekommen. Dann erst erfährt Ronny, was sein ergaunertes Schild bedeutet: besonders gefährlich. Die nette Dame zwinkert, denn es war ihres. „Ich klaue doch nur Löffel!“, verrät er sich selbst. „Hände hoch!“, und die Löffel schießen aus seinen Ärmeln, in genau der Haltung, in der er am Anfang gejubelt hat.",
+  "skript": "„Hände hoch, wer zwei Gratis-Tickets will!“ „Ich!“, ruft Ronny. Fürs große Spiel! Mit Kuchen! Komisch. Ronny hat nirgends mitgespielt. „Egal! Ist ja umsonst!“ „Huch, ist die nett!“ „Die ersten Gewinner, bitte!“ Keiner kommt zurück. Dieses Fest gab es wirklich. Nur: Was ist hinter der Tür? Ronny will als Nächster rein! „Zuerst die Doppelgewinner!“ „Doppelt? Will ich auch!“ Heimlich tauscht er die Schilder. „Hier! Doppelgewinner!“ Plötzlich lächelt keiner mehr. „Und jetzt … die Überraschung!“ Polizei! Sogar das Huhn! In echt kamen rund hundert Gesuchte freiwillig! Und Doppelgewinner? Angeblich das Codewort für: besonders gefährlich! „Ich klaue doch nur Löffel!“ „Hände hoch!“",
+  "stimme": "[excited] „Hände hoch, wer zwei Gratis-Tickets will!“ „Ich!“, ruft Ronny. Fürs große Spiel! Mit Kuchen! [curious] Komisch. Ronny hat … nirgends mitgespielt. [smug] „Egal! Ist ja … umsonst!“ [amused] „Huch, ist die nett!“ [cheerful] „Die ersten Gewinner, bitte!“ [whispers] Keiner … kommt zurück. [serious] Dieses Fest gab es wirklich. [curious] Nur: Was ist … hinter der Tür? [amused] Ronny will als Nächster rein! [cheerful] „Zuerst die Doppelgewinner!“ [greedy] „Doppelt? Will ich auch!“ [mischievously] Heimlich … tauscht er die Schilder. [proudly] „Hier! Doppelgewinner!“ [whispers] Plötzlich lächelt … keiner mehr. [mysterious] „Und jetzt … die Überraschung!“ [shouting] Polizei! [surprised] Sogar … das Huhn! [amused] In echt kamen rund hundert Gesuchte … freiwillig! [curious] Und Doppelgewinner? Angeblich das Codewort für: … besonders gefährlich! [indignant] „Ich klaue doch nur … Löffel!“ [shouting] „Hände hoch!“",
+  "hook_text": "Keiner fragt, warum!",
+  "erstes_bild": "Kamera steil von oben, durch einen Ring aus Luftballons hindurch. Ronny springt mit beiden Armen in der Luft genau auf die Kamera zu, Mund riesig offen, Augen weit aufgerissen, in der rechten Hand ein goldener Gewinnbrief ohne lesbaren Text. Direkt hinter ihm reißt ein riesiges gelbes Huhn mit roten Stiefeln beide Flügel hoch. Konfetti schießt von unten an beiden vorbei nach oben. Auf der hellblauen Weste des Huhns steht das Zeichen des Kanals. Vorschaubild-Idee 2, Mittelpunkt: Ronny und das Huhn leuchten kräftig, der Saal dahinter ist blasser.",
+  "schleife": "Das letzte Bild hat dieselbe Kamera steil von oben, dieselben hochgerissenen Arme, denselben offenen Mund und wieder etwas Goldenes in der rechten Hand (jetzt das abgerissene Schild statt des Briefes). Das Huhn hebt hinter ihm wieder beide Flügel, und beide Male ruft das Huhn. Statt Konfetti fliegen Löffel. Der Schnitt sitzt im Hochreißen der Arme: Auf „Hände hoch!“ folgt ohne Lücke „Hände hoch, wer zwei Gratis-Tickets will!“. Beim zweiten Ansehen hat der Satz eine ganz andere Bedeutung.",
+  "titel": "Alle gewinnen TICKETS. Keiner kommt wieder RAUS",
+  "beschreibung": "Gratis-Tickets, Kuchen, Cheerleader und ein riesiges Huhn. Schau erst den Film zu Ende, hier unten steht die Auflösung.\n\nDas steckt dahinter: Am 15. Dezember 1985 luden die US-Marshals und die Polizei von Washington gesuchte Personen zu einem Fest ein. Eine erfundene Sportfirma versprach zwei Gratis-Tickets für ein Football-Spiel und vorher etwas zu essen. Die Gäste wurden in Gruppen in einen Saal geführt. Beim Signalwort „Überraschung“ kamen die Beamten herein. Rund hundert Gesuchte wurden festgenommen. Die Gastgeber waren verkleidete Beamte, zum Beispiel als Cheerleader und als Huhn, und mit den Umarmungen suchten sie nach Waffen. „Doppelgewinner“ soll das Codewort für Gesuchte gewesen sein, die als besonders gefährlich galten. Die Aktion hieß Operation Flagship.\n\nNachgespielt und erfunden: Ronny, die Dame mit der Perlenkette, der Schildertausch, die Löffel, der Vorhang, alle Gesichter und alle Gespräche. #WahreGeschichte #Polizei #Kurios #Shorts",
+  "kommentar": "Mal ehrlich: Ab welcher Stelle wärst du misstrauisch geworden, und womit könnte man dich trotzdem in so einen Saal locken?",
+  "tags": [
+   "wahre Geschichte",
+   "Polizei",
+   "Gratis Tickets",
+   "Gewinnspiel",
+   "Falle",
+   "kurios",
+   "Washington",
+   "Überraschung",
+   "lustig",
+   "Shorts"
+  ],
+  "figuren": [
+   {
+    "name": "Ronny (erfunden)",
+    "aussehen": "Anfang dreißig, mittelgroß und drahtig, helle, leicht goldene Haut ohne Sommersprossen, hübsches kantiges Gesicht mit klarer Kieferlinie, sandblonder Vokuhila mit luftigem Schwung, schmaler gepflegter Schnurrbart, hellgrüne wache Augen mit Lichtpunkt, freches schiefes Grinsen. Mintgrüne Blousonjacke mit weiten Ärmeln und engen Bündchen, weißes Shirt, dunkelblaue Jeans, weiße Turnschuhe. Kleidung immer gleich. Kein Schild in Bild 1 bis 3, ab Bild 4 das blaue Schild an der linken Brust, ab Bild 15 das goldene.",
+    "rolle": "Hauptfigur, laut, gierig und charmant. Lässt Löffel in den Ärmeln verschwinden, wundert sich über nichts und drängelt sich mit einem Trick selbst in die Falle."
+   },
+   {
+    "name": "Das Huhn (Nebenfigur, frei erfunden)",
+    "aussehen": "Riesiges Plüschkostüm in Sonnengelb als feste, geschlossene Masse mit kurzen anliegenden Federn, großer runder Kopf mit orangem Schnabel und Kulleraugen, rote Stiefel, hellblaue Weste mit dem Kanalzeichen auf der Brust (in jedem Bild gleich). Kein echtes Maskottchen als Vorlage. Im Kostüm steckt ein Mann Anfang vierzig mit ovalem freundlichem Gesicht, warmer hellbrauner Haut, kurzem schwarzem Haar, glatt rasiert, bernsteinfarbenen Augen. Ab Bild 21 dazu eine blaue Schirmmütze mit goldener Kordel.",
+    "rolle": "Macht Stimmung, lenkt die Gruppen zur Tür und ruft „Hände hoch“ am Anfang und am Ende. Ist Polizist."
+   },
+   {
+    "name": "Die nette Dame mit der Perlenkette (erfunden)",
+    "aussehen": "Mitte sechzig, klein, zierlich und sehr aufrecht, helle rosige Haut, elegantes schneeweißes Haar als hoher Dutt, himmelblaue Augen mit Lichtpunkt, feines Lächeln. Lavendelfarbenes Kostüm, Perlenkette, weiße Handtasche. Goldenes Schild am Revers, ab Bild 15 das blaue.",
+    "rolle": "Wirkt wie der harmloseste Gast im Saal. Am Ende zeigt sich: Das Schild für die Gefährlichen gehörte ihr."
+   },
+   {
+    "name": "Statisten",
+    "aussehen": "Ansagerin Mitte fünfzig, groß, kinnlange silberne Locken, helle warme Haut, violetter Frack und violetter Zylinder (bewusst eine Frau, keine Ähnlichkeit mit dem echten Ansager). Cheerleaderin Mitte zwanzig, sportlich, glatter kastanienbrauner Pferdeschwanz, türkis-weißes langärmliges Trikot mit langen Hosen, türkise Pompons. Empfangsdame Ende vierzig, dunkle Haut, kurze Locken, runde Brille, pinker Blazer. Zwei Kellner, Ende dreißig mit schwarzem Seitenscheitel und Anfang fünfzig mit grauem Haar, weiße Jacken. Sechs weitere Gäste, sehr gemischt in Alter, Statur und Hautton, bunte Alltagskleidung von 1985. Vier Polizisten mit blauer Uniform und blauer Schirmmütze mit goldener Kordel, sehr gemischt, ohne echte Wappen, ohne Waffen.",
+    "rolle": "Gastgeber und Gäste. Mit Ronny und der Dame genau acht Gäste. Hauttöne auf beiden Seiten gleich gemischt, bei Gästen wie bei Polizisten. Keine Zeichen einer Religion, Gruppe oder eines Vereins, keine Vereinsfarben. Deko nur Türkis, Weiß und Pink."
+   }
+  ],
+  "bilder": [
+   {
+    "satz": "„Hände hoch, wer zwei Gratis-Tickets will!“",
+    "bild": "FESTSAAL mit Luftballons in Türkis, Weiß und Pink. Ronny springt mit hochgerissenen Armen auf die Kamera zu, Mund riesig offen, goldener Brief in der rechten Hand. Hinter ihm wirft das riesige gelbe Huhn beide Flügel hoch und ruft. Konfetti schießt nach oben. Zeichen @alis.clips_22 mit 22 groß auf der hellblauen Weste des Huhns, nahe der Bildmitte neben Ronnys Kopf.",
+    "kamera": "Steil von oben durch einen Ring aus Luftballons, kurzer kräftiger Schub nach unten auf Ronnys Gesicht zu",
+    "ton": "alltag-partytroete auf dem ersten Bild, eigene-crew-jubel, raum-party, musik-froehlich_ukulele leise",
+    "stille": 0
+   },
+   {
+    "satz": "„Ich!“, ruft Ronny.",
+    "bild": "Gleiche Bewegung: Ronny landet und klatscht das Huhn so begeistert am Flügel ab, dass er sich selbst einmal um die Achse dreht und auf den Sohlen Richtung Kuchentisch weiterrutscht. Zwei Gäste springen lachend zur Seite.",
+    "kamera": "Von ganz unten am Boden, die roten Stiefel dicht vorn, Ronnys Gesicht bleibt in der oberen Bildmitte",
+    "ton": "neu-klaps_stoff, effekt-flap, neu-huhn",
+    "stille": 0.7
+   },
+   {
+    "satz": "Fürs große Spiel! Mit Kuchen!",
+    "bild": "Ronny kommt quietschend vor dem hohen Tisch zum Stehen. Der Kellner hebt schwungvoll die Haube von einer dreistöckigen Torte, daneben steht ein Glas mit glänzenden Löffeln. Ronny schaut kurz auf die Torte, dann viel länger auf die Löffel, die Augen riesig. Zeichen auf dem großen Tortenkarton neben der Torte, nahe der Bildmitte.",
+    "kamera": "Blick durch die Etagen der Torte hindurch auf Ronnys Gesicht, weicher Schub",
+    "ton": "effekt-skid kurz, effekt-tada, alltag-loeffel_ab",
+    "stille": 0.6
+   },
+   {
+    "satz": "Komisch. Ronny hat nirgends mitgespielt.",
+    "bild": "Die Empfangsdame heftet ihm ein blaues Namensschild an. Ronny dreht den goldenen Brief um, schaut auf die leere Rückseite, dann wieder nach vorn, und zuckt übertrieben hoch mit den Schultern. Sie strahlt ihn ein bisschen zu lange an.",
+    "kamera": "Halbnah, langsame Fahrt um Ronny herum, bis das Lächeln der Empfangsdame neben seinem Gesicht steht",
+    "ton": "alltag-klick_trocken, alltag-papier_leicht, Musik wird kurz dünner",
+    "stille": 0.8
+   },
+   {
+    "satz": "„Egal! Ist ja umsonst!“",
+    "bild": "Ronny wirft den Brief über die Schulter, das Huhn fängt ihn hinter ihm und trägt ihn weg. Ronny lässt einen Löffel im Ärmel verschwinden. Dann noch einen. Dann das ganze Bündel aus dem Glas. Er schaut unschuldig zur Decke und spitzt die Lippen.",
+    "kamera": "Nah auf Ärmel und Gesicht zusammen, schräg von unten, leichter Schwenk mit jedem Löffel",
+    "ton": "alltag-loeffel_ab dreimal versetzt, neu-mann_pfeift_unschuldig",
+    "stille": 1.6
+   },
+   {
+    "satz": "„Huch, ist die nett!“",
+    "bild": "Die Cheerleaderin fliegt mit Pompons ins Bild und umarmt Ronny so stürmisch, dass seine Füße abheben. Sie klopft ihm im Takt der Musik auf Rücken, Seiten und Ärmel. Dort scheppert es. Beide erstarren einen Moment, sie zieht eine Braue hoch, lächelt weiter und wuschelt ihm mit dem Pompon über die Haare. Ronny strahlt selig. Wirkt wie ein Löffel-Gag, nicht wie eine Kontrolle. Zeichen auf der Weste des Huhns, das dicht neben den beiden mitwippt.",
+    "kamera": "Einmal halb um die beiden herum, erst sein seliges Gesicht, dann ihre hochgezogene Braue über seiner Schulter",
+    "ton": "alltag-stoff_jacke, neu-klaps_stoff im Takt, neu-schneebesen_klirrt für die Löffel",
+    "stille": 2
+   },
+   {
+    "satz": "",
+    "bild": "Die große pinke Flügeltür am Ende des Saals schwingt auf. Zwei Kellner ziehen je an einem Griff. Goldenes Licht fällt über alle Gesichter, dahinter ist nur grelles Leuchten zu sehen. Alle acht Gäste drehen gleichzeitig die Köpfe. Zeichen auf dem weißen Schild über der Tür, groß und mittig.",
+    "kamera": "Über Ronnys Schulter, Fahrt auf das Licht zu",
+    "ton": "horror-klassentreffen_stahltuer_oeffnet leise, effekt-glitzer",
+    "stille": 1.6
+   },
+   {
+    "satz": "„Die ersten Gewinner, bitte!“",
+    "bild": "Das Huhn schwenkt die Flügel wie ein Einweiser. Drei Gäste rennen jubelnd los, einer hüpft, einer wirft seinen Hut hoch. Alle verschwinden im Licht. Die Kellner drücken die Tür zu, der Hut fällt draußen allein auf den Boden und dreht sich noch.",
+    "kamera": "Tief am Boden mit den Rennenden mit, stoppt vor dem kreiselnden Hut",
+    "ton": "eigene-crew-jubel, abgeschnitten durch horror-klassentreffen_fluegeltuer_knallt, danach nur noch raum-party sehr leise",
+    "stille": 1.8
+   },
+   {
+    "satz": "Keiner kommt zurück.",
+    "bild": "Ronny presst das Ohr an die pinke Tür, die Wange plattgedrückt, die Augen wandern. Von innen schnappt ein Riegel. Er springt erschrocken zurück, und das Huhn steht plötzlich direkt hinter ihm. Es winkt fröhlich.",
+    "kamera": "Sehr nah von der Seite auf Ohr und Auge, dann schneller weicher Rückzug, bis das Huhn hinter ihm auftaucht",
+    "ton": "horror-riegel_1, mensch-erschrecken_mann, neu-huhn",
+    "stille": 1.8
+   },
+   {
+    "satz": "Dieses Fest gab es wirklich.",
+    "bild": "Von oben: Der Saal ist sichtbar leerer, nur noch fünf Gäste. Kellner räumen im Takt die benutzten Teller weg, das Huhn tanzt weiter, Ronny steht in der Mitte zwischen den Luftballons und dreht sich um sich selbst. Zeichen auf einem großen runden Tischtuch neben ihm, nahe der Bildmitte.",
+    "kamera": "Kranfahrt von oben, langsam drehend nach unten auf Ronny zu",
+    "ton": "horror-geschirr_tablett_1 leise (Stelle ab Sekunde 12), musik-verspielt_1 löst die Ukulele ab",
+    "stille": 0.6
+   },
+   {
+    "satz": "Nur: Was ist hinter der Tür?",
+    "bild": "Ein Kellner öffnet die Tür nur einen Spalt. Zwei weitere Gäste schlüpfen kichernd hinein. Eine Hand im weißen Handschuh kommt heraus, tastet am Boden, greift den liegengebliebenen Hut und zieht ihn blitzschnell hinein. Zu! Ronny und die Dame mit der Perlenkette schauen sich mit großen Augen an, an ihrem Revers glänzt schon das goldene Schild.",
+    "kamera": "Auf Kniehöhe auf den Hut und den Türspalt, dann Reißschwenk auf die beiden Gesichter",
+    "ton": "effekt-creak, effekt-wisch_schnell, horror-tuer_zu",
+    "stille": 1.5
+   },
+   {
+    "satz": "Ronny will als Nächster rein!",
+    "bild": "Ronny krabbelt unter dem langen Kuchentisch hindurch, das Tischtuch beult sich über ihm, die Teller hüpfen der Reihe nach. Er schießt am anderen Ende heraus, nimmt Anlauf zur Tür und federt vom weichen Bauch des Huhns zurück auf den Po.",
+    "kamera": "Fahrt seitlich am Tisch entlang mit der wandernden Beule, beim Abprall kurzer Ruck",
+    "ton": "alltag-tasse_laut im Lauf, effekt-hop, effekt-boing auf dem Aufprall",
+    "stille": 1.8
+   },
+   {
+    "satz": "„Zuerst die Doppelgewinner!“",
+    "bild": "Das Huhn breitet einen Flügel vor der Tür aus und zeigt mit dem anderen am sitzenden Ronny vorbei auf die nette Dame. An ihrem Revers blitzt das goldene Schild mit dem Wort DOPPELGEWINNER. Sie lächelt bescheiden und richtet ihre Perlenkette.",
+    "kamera": "Aus Ronnys Sicht von unten am gelben Bauch vorbei, Schub auf das goldene Schild",
+    "ton": "effekt-ding, neu-huhn",
+    "stille": 1
+   },
+   {
+    "satz": "„Doppelt? Will ich auch!“",
+    "bild": "Ronny kommt auf die Knie hoch. Er schaut auf sein kleines blaues Schild, dann auf das goldene. Eine Braue wandert nach oben, dann breitet sich sein schiefes Grinsen aus, Goldglanz im Gesicht, die Finger zappeln schon.",
+    "kamera": "Ganz nah und frontal, langsamer Schub auf die Augen",
+    "ton": "effekt-muenze_hell",
+    "stille": 0.8
+   },
+   {
+    "satz": "Heimlich tauscht er die Schilder.",
+    "bild": "Ronny schnappt einen Flügel des Huhns und die Hand der Dame und zieht beide in einen wilden Tanz. In der Drehung pflückt er das goldene Schild ab und heftet ihr das blaue an. Das goldene klebt kurz an seinem Daumen, er schüttelt panisch die Hand, dann klatscht er es sich auf die eigene Brust. Die Dame knickst ahnungslos. Zeichen auf der Weste des Huhns, bei jeder Drehung kurz ganz im Bild.",
+    "kamera": "Kreist mit den Tanzenden, wird in der Drehung kurz sehr nah auf Hand und beide Schilder",
+    "ton": "effekt-whoosh2, neu-klettverschluss zweimal, neu-klaps_stoff, Musik lauter",
+    "stille": 2.3
+   },
+   {
+    "satz": "„Hier! Doppelgewinner!“",
+    "bild": "Ronny springt auf einen Stuhl neben der Tür, Daumen auf das goldene Schild, Brust raus, Arm in die Luft. Er wartet auf Jubel. Eine einzige Luftschlange rieselt herunter.",
+    "kamera": "Heldenhaft von ganz unten, schneller weicher Schub nach oben",
+    "ton": "horror-stuhl_1, alltag-partytroete, dann bricht die Musik mitten im Takt ab",
+    "stille": 1.2
+   },
+   {
+    "satz": "Plötzlich lächelt keiner mehr.",
+    "bild": "Das Huhn hört mitten im Tanzschritt auf und dreht langsam den Kopf. Die Cheerleaderin lässt die Pompons sinken. Alle kommen Schritt für Schritt auf Ronny zu, höflich, mit ernsten Augen. Ronnys Grinsen rutscht Stück für Stück weg, er steigt rückwärts vom Stuhl, genau auf die Tür zu, die ein Kellner hinter ihm öffnet. Zeichen auf dem großen runden Tablett, das der andere Kellner vor der Brust hält.",
+    "kamera": "Aus Ronnys Sicht, die Figuren rücken näher, dann langsame Rückwärtsfahrt mit ihm durch die Tür",
+    "ton": "horror-schritt_absatz_3 im Gleichschritt, mensch-herzschlag_laut, horror-klinke_2",
+    "stille": 2.2
+   },
+   {
+    "satz": "",
+    "bild": "ÜBERRASCHUNGSRAUM, dunkel. Ronny, die Dame und der letzte Gast sind drin, das Huhn schiebt sich als Letztes herein und drückt die Tür zu. Ein Lichtkegel springt an und jagt über den Boden, Ronny weicht im Zickzack aus, das Licht erwischt ihn. Vor ihm ein riesiger pinker Vorhang, der sich an mehreren Stellen von hinten bewegt.",
+    "kamera": "Von oben mit dem Lichtkegel mit, stoppt mit Ronny vor dem Vorhang",
+    "ton": "horror-tuer_knallt, horror-lichtschalter_1, neu-trommelwirbel_stopp, mensch-herzrasen leise",
+    "stille": 2.2
+   },
+   {
+    "satz": "„Und jetzt … die Überraschung!“",
+    "bild": "Die Ansagerin im violetten Frack taucht im zweiten Lichtkegel hinter einem Rednerpult auf, reißt den Zylinder vom Kopf und greift mit der anderen Hand die Vorhangschnur. Ronny beugt sich mit halb zugekniffenen Augen vor, ein letztes hoffnungsvolles Grinsen. Zeichen auf der Vorderseite des Rednerpults, groß und nahe der Bildmitte.",
+    "kamera": "Schräg von unten auf die Ansagerin, dann Schub auf ihre Hand an der Schnur",
+    "ton": "horror-spannung_steigt, Höhepunkt genau auf dem Zug an der Schnur",
+    "stille": 1.2
+   },
+   {
+    "satz": "Polizei!",
+    "bild": "Der Vorhang stürzt herunter. Volles Licht. Vier Polizisten mit blauen Schirmmützen stehen breitbeinig da, die Hände in den Hüften, ohne Waffen. Neben ihnen sitzen die fünf Gewinner von vorhin mit langen Gesichtern auf einer Bank, jeder ein Stück Kuchen auf dem Schoß, einer hat seinen Hut wieder. Ronnys Mund klappt auf, der Luftzug fährt ihm durch die Haare. Huhn und Zeichen sind nicht im Bild, damit die Wendung frei bleibt.",
+    "kamera": "Der fallende Vorhang gibt das Bild frei, schneller Rückzug, bis alle zu sehen sind, Ronny vorn in der Mitte",
+    "ton": "horror-vorhang_1, effekt-einschlag genau auf dem ersten Blick, mensch-klasse_erschrickt",
+    "stille": 1.2
+   },
+   {
+    "satz": "Sogar das Huhn!",
+    "bild": "Ronny flüchtet rückwärts und klammert sich schutzsuchend an das Huhn. Das Huhn nimmt mit beiden Flügeln den großen Kopf ab. Darunter ein freundlicher Mann mit zerzaustem Haar, der eine blaue Schirmmütze unter dem Flügel hervorzieht und aufsetzt. Ronny schaut langsam an ihm hoch und lässt los. Das Zeichen auf der Weste ist unten im Bild durch Ronnys Schulter verdeckt.",
+    "kamera": "Nah auf Ronnys Gesicht im gelben Plüsch, dann Schwenk nach oben zum Mann mit der Mütze",
+    "ton": "effekt-plopp beim Abnehmen, horror-stoff, mensch-erschrecken_mann_2",
+    "stille": 1.2
+   },
+   {
+    "satz": "In echt kamen rund hundert Gesuchte freiwillig!",
+    "bild": "Mitfahrt an der Bank vorbei. Dahinter hängt eine große Tafel mit zehn Reihen zu je zehn abgegebenen Namensschildern (ohne lesbare Namen), so sieht man die Menge, ohne hundert Leute zu zeigen. Davor setzen die beiden Kellner und die Cheerleaderin, die durch eine Seitentür gekommen sind, nacheinander blaue Schirmmützen auf. Zeichen groß auf einem Geschenkkarton am Ende der Bank, nahe der Bildmitte.",
+    "kamera": "Seitliche Fahrt an Bank und Tafel entlang, endet auf Ronny mit dem goldenen Schild",
+    "ton": "alltag-kamera_klick bei jeder Mütze, raum-menge_murmelt",
+    "stille": 0.4
+   },
+   {
+    "satz": "Und Doppelgewinner? Angeblich das Codewort für: besonders gefährlich!",
+    "bild": "Zwei Polizisten machen beim Anblick des goldenen Schildes einen großen Schritt zurück. Ronny zeigt wild auf die Dame und zerrt am Schild, es klebt fest. Im Hintergrund sitzt die nette Dame mit seinem blauen Schild auf der Bank, streicht über ihre Perlen und zwinkert, das Lächeln plötzlich eiskalt.",
+    "kamera": "Nah auf Schild und Ronnys Gesicht, auf „gefährlich“ wechselt die Schärfe nach hinten auf die Dame",
+    "ton": "neu-klettverschluss, horror-klavier_ton auf dem Zwinkern",
+    "stille": 0.8
+   },
+   {
+    "satz": "„Ich klaue doch nur Löffel!“",
+    "bild": "Ratsch, das goldene Schild ist ab, Ronny hält es in der rechten Hand. Er hört, was er gerade gesagt hat, reißt die Augen auf und drückt die linke Hand auf den klappernden Ärmel. Ein einzelner Löffel rutscht heraus und bleibt am Bündchen hängen. Direkt hinter ihm setzt der Mann den Huhnkopf wieder auf, die Polizeimütze obendrauf. Zeichen groß auf der Weste des Huhns.",
+    "kamera": "Halbnah, die Kamera steigt schon weich nach oben, damit der letzte Schnitt in die Haltung von Bild 1 passt",
+    "ton": "alltag-naht_reissen, neu-schneebesen_klirrt",
+    "stille": 0.7
+   },
+   {
+    "satz": "„Hände hoch!“",
+    "bild": "Das Huhn reißt beide Flügel hoch, die Polizeimütze rutscht ihm auf dem Plüschkopf nach hinten. Ronny wirft beide Arme in die Luft, Mund riesig offen, Augen weit, das goldene Schild in der rechten Hand. Aus beiden Ärmeln schießt eine Fontäne aus Löffeln und fliegt um ihn herum nach oben, nie vor sein Gesicht. Gleiche Haltung und Bildlage wie in Bild 1, die Luftballons hängen auch hier an der Decke. Zeichen auf der Weste des Huhns an derselben Stelle wie in Bild 1.",
+    "kamera": "Steil von oben genau wie in Bild 1, Schub auf Ronnys Gesicht, Schnitt mitten in der Bewegung",
+    "ton": "alltag-loeffel_ab mehrfach dicht versetzt, dazu neu-schneebesen_klirrt und alltag-muenzen_rasseln als Löffelregen, neu-huhn, Musik läuft ohne Loch in die Ukulele von Bild 1",
+    "stille": 0.4
+   }
+  ],
+  "klaenge": [
+   "alltag-partytroete",
+   "eigene-crew-jubel",
+   "raum-party",
+   "raum-menge_murmelt",
+   "musik-froehlich_ukulele",
+   "musik-verspielt_1",
+   "neu-klaps_stoff",
+   "effekt-flap",
+   "neu-huhn",
+   "effekt-skid",
+   "effekt-tada",
+   "alltag-loeffel_ab",
+   "alltag-klick_trocken",
+   "alltag-papier_leicht",
+   "neu-mann_pfeift_unschuldig",
+   "alltag-stoff_jacke",
+   "neu-schneebesen_klirrt",
+   "horror-klassentreffen_stahltuer_oeffnet",
+   "effekt-glitzer",
+   "horror-klassentreffen_fluegeltuer_knallt",
+   "horror-riegel_1",
+   "mensch-erschrecken_mann",
+   "mensch-erschrecken_mann_2",
+   "horror-geschirr_tablett_1",
+   "effekt-creak",
+   "effekt-wisch_schnell",
+   "horror-tuer_zu",
+   "alltag-tasse_laut",
+   "effekt-hop",
+   "effekt-boing",
+   "effekt-ding",
+   "effekt-muenze_hell",
+   "effekt-whoosh2",
+   "neu-klettverschluss",
+   "horror-stuhl_1",
+   "horror-schritt_absatz_3",
+   "mensch-herzschlag_laut",
+   "horror-klinke_2",
+   "horror-tuer_knallt",
+   "horror-lichtschalter_1",
+   "neu-trommelwirbel_stopp",
+   "mensch-herzrasen",
+   "horror-spannung_steigt",
+   "horror-vorhang_1",
+   "effekt-einschlag",
+   "mensch-klasse_erschrickt",
+   "effekt-plopp",
+   "horror-stoff",
+   "alltag-kamera_klick",
+   "horror-klavier_ton",
+   "alltag-naht_reissen",
+   "alltag-muenzen_rasseln"
+  ],
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Operation_Flagship",
+   "https://content.time.com/time/magazine/article/0,9171,960503,00.html",
+   "https://prod.usmarshals.gov/es/node/2231",
+   "https://webarchive.library.unt.edu/eot2008/20080916195739/http:/www.usmarshals.gov/history/fist/football.htm",
+   "https://www.si.com/onsi/athlete-lifestyle/business/how-redskins-tickets-and-the-super-bowl-led-to-101-fugitive-arrests-50-years-ago",
+   "https://opera.sportskeeda.com/nfl/what-operation-flagship-how-u-s-marshals-used-super-bowl-tickets-conduct-sting-operation"
+  ],
+  "belege": [
+   {
+    "aussage": "Am 15. Dezember 1985 lockten US-Marshals und die Polizei von Washington Gesuchte mit zwei Gratis-Tickets für ein Football-Spiel und einem Brunch ins Kongresszentrum.",
+    "quelle": "Wikipedia (selbst abgerufen), dazu Suchauszüge zu US-Marshals-Seite und Sports Illustrated"
+   },
+   {
+    "aussage": "Rund hundert Festnahmen: meist 101, TIME titelt mit 98. Die Gesuchten kamen von allein, laut Suchauszug lief alles ohne Zwischenfall ab.",
+    "quelle": "Wikipedia, TIME-Titel „Football Sting: U.S. Marshals 98, Crooks 0“ (Suchauszug), weitere Suchauszüge"
+   },
+   {
+    "aussage": "Die Gäste wurden in Gruppen von etwa 10 bis 20 Personen in einen Saal geführt.",
+    "quelle": "Wikipedia, dort ohne direkten Einzelnachweis am Satz. Ein Suchauszug berichtet unabhängig, dass Marshals im Smoking die Gäste in einen oberen Raum begleiteten"
+   },
+   {
+    "aussage": "Das Signalwort war „surprise“ (Überraschung), danach kamen 25 Beamte einer Sondereinheit herein. Ein Beamter mit Zylinder war der Ansager.",
+    "quelle": "Wikipedia, am Absatzende belegt mit Los Angeles Times vom 16.12.1985 und Sydney Morning Herald vom 21.12.2015 (beide nicht selbst gelesen)"
+   },
+   {
+    "aussage": "„Double winner“ (Doppelgewinner) war ein Codewort für Gesuchte, die als besonders gefährlich galten.",
+    "quelle": "Wikipedia, dort belegt mit dem Film „NFL Films Presents“ über die Aktion (nicht selbst gesehen). Keine zweite unabhängige Quelle gefunden"
+   },
+   {
+    "aussage": "Die Gäste bekamen farbige Namensschilder, nachdem ihre Ausweise geprüft waren.",
+    "quelle": "Wikipedia und Suchauszug"
+   },
+   {
+    "aussage": "Beamtinnen als Cheerleader suchten bei Umarmungen nach Waffen.",
+    "quelle": "Wikipedia, dort belegt mit Sydney Morning Herald 2015"
+   },
+   {
+    "aussage": "Ein Beamter trug ein Hühnerkostüm, gelb mit übergroßen roten Stiefeln.",
+    "quelle": "Wikipedia, dort belegt unter anderem mit Washington Post vom 17.12.1985, dazu ein weiterer Suchauszug zu Farbe und Stiefeln"
+   }
+  ],
+  "offen": "Selbst abgerufen wurde nur der Wikipedia-Artikel, alles andere sind Suchauszüge (Seiten der US-Marshals, Grunge und OJP sind hier gesperrt). Schwächster Beleg ist die Bedeutung von „Doppelgewinner“: nur Wikipedia mit Verweis auf eine Filmdokumentation, deshalb steht in der Beschreibung „soll“. Wer es ganz sicher haben will, sieht vor der Aufnahme die Dokumentation an (youtube.com/watch?v=1LsNBA2XwXU). Gespielt und erfunden sind: Ronny, die Dame, das Löffelklauen, der Schildertausch, der Vorrang der Doppelgewinner an der Tür, das Wort DOPPELGEWINNER auf dem Schild, der fallende Vorhang, die Tafel mit Schildern, die Mützen und „Hände hoch!“. In echt trugen die Beamten verdeckte Waffen, das zeigt der Film bewusst nicht.\n\nBüro-Hinweise abgehakt: Huhn nicht im Titel; keine echten Namen, Vereine, Farben; nur „rund hundert“; keine Größe des Huhns; Gruppen geprüft; Gesuchte erst am Ende verraten; keine Waffen, keine Schläge; genau acht Gäste ohne Gruppenzeichen; Huhn nur Nebenfigur.\n\nGeändert: Kellner, der in den Ärmel flüstert, gestrichen (verriet die Polizei schon bei Sekunde 8); Umarmung als Löffel-Gag statt Kontrolle; „Eine Tür geht auf“ wird nur gezeigt; „Doppelt? Will ich auch!“ macht Ronnys Irrtum klar; Tortenbissen gestrichen (nahe an den verbrauchten dicken Backen); Huhn kommt jetzt sichtbar mit in den zweiten Raum; Tafel mit hundert Schildern passt zur gesprochenen Zahl; keine neuen Klänge mehr nötig.\n\nRechnung: 91 Wörter durch 2,8 sind 32,5 Sekunden, dazu 30,4 Sekunden Pausen, zusammen rund 63 Sekunden. Die Polizei erscheint rund 12,5 Sekunden vor Schluss, die letzte Antwort (Bedeutung von Doppelgewinner) endet rund 3,5 Sekunden vor Schluss. Aussehen von Ronny und der Dame vor dem Bau mit den Filmen 90 bis 94 abgleichen, besonders mit der Oma aus 93."
  }
 }
