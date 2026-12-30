@@ -1,0 +1,675 @@
+{
+ "vorlaeufig": true,
+ "dauer": 66.822,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Zwanzig Meter über der Straße steht ein Auto!",
+   "start": 0.12,
+   "ende": 2.924,
+   "woerter": [
+    {
+     "w": "Zwanzig",
+     "start": 0.12,
+     "ende": 0.544
+    },
+    {
+     "w": "Meter",
+     "start": 0.574,
+     "ende": 0.914
+    },
+    {
+     "w": "über",
+     "start": 0.944,
+     "ende": 1.242
+    },
+    {
+     "w": "der",
+     "start": 1.272,
+     "ende": 1.528
+    },
+    {
+     "w": "Straße",
+     "start": 1.558,
+     "ende": 1.94
+    },
+    {
+     "w": "steht",
+     "start": 1.97,
+     "ende": 2.31
+    },
+    {
+     "w": "ein",
+     "start": 2.34,
+     "ende": 2.596
+    },
+    {
+     "w": "Auto!",
+     "start": 2.626,
+     "ende": 2.924
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Auf dem Dach einer Universität!",
+   "start": 3.174,
+   "ende": 5.036,
+   "woerter": [
+    {
+     "w": "Auf",
+     "start": 3.174,
+     "ende": 3.43
+    },
+    {
+     "w": "dem",
+     "start": 3.46,
+     "ende": 3.716
+    },
+    {
+     "w": "Dach",
+     "start": 3.746,
+     "ende": 4.044
+    },
+    {
+     "w": "einer",
+     "start": 4.074,
+     "ende": 4.414
+    },
+    {
+     "w": "Universität!",
+     "start": 4.444,
+     "ende": 5.036
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Wer war das?",
+   "start": 5.686,
+   "ende": 6.514,
+   "woerter": [
+    {
+     "w": "Wer",
+     "start": 5.686,
+     "ende": 5.942
+    },
+    {
+     "w": "war",
+     "start": 5.972,
+     "ende": 6.228
+    },
+    {
+     "w": "das?",
+     "start": 6.258,
+     "ende": 6.514
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Niemand weiß es, sagt der strenge Dekan.",
+   "start": 7.464,
+   "ende": 9.898,
+   "woerter": [
+    {
+     "w": "Niemand",
+     "start": 7.464,
+     "ende": 7.888
+    },
+    {
+     "w": "weiß",
+     "start": 7.918,
+     "ende": 8.216
+    },
+    {
+     "w": "es,",
+     "start": 8.246,
+     "ende": 8.46
+    },
+    {
+     "w": "sagt",
+     "start": 8.49,
+     "ende": 8.788
+    },
+    {
+     "w": "der",
+     "start": 8.818,
+     "ende": 9.074
+    },
+    {
+     "w": "strenge",
+     "start": 9.104,
+     "ende": 9.528
+    },
+    {
+     "w": "Dekan.",
+     "start": 9.558,
+     "ende": 9.898
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Warum sind die zwei so müde?",
+   "start": 11.048,
+   "ende": 12.902,
+   "woerter": [
+    {
+     "w": "Warum",
+     "start": 11.048,
+     "ende": 11.388
+    },
+    {
+     "w": "sind",
+     "start": 11.418,
+     "ende": 11.716
+    },
+    {
+     "w": "die",
+     "start": 11.746,
+     "ende": 12.002
+    },
+    {
+     "w": "zwei",
+     "start": 12.032,
+     "ende": 12.33
+    },
+    {
+     "w": "so",
+     "start": 12.36,
+     "ende": 12.574
+    },
+    {
+     "w": "müde?",
+     "start": 12.604,
+     "ende": 12.902
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Oh nein, seine Mütze liegt noch oben!",
+   "start": 14.752,
+   "ende": 17.06,
+   "woerter": [
+    {
+     "w": "Oh",
+     "start": 14.752,
+     "ende": 14.966
+    },
+    {
+     "w": "nein,",
+     "start": 14.996,
+     "ende": 15.294
+    },
+    {
+     "w": "seine",
+     "start": 15.324,
+     "ende": 15.664
+    },
+    {
+     "w": "Mütze",
+     "start": 15.694,
+     "ende": 16.034
+    },
+    {
+     "w": "liegt",
+     "start": 16.064,
+     "ende": 16.404
+    },
+    {
+     "w": "noch",
+     "start": 16.434,
+     "ende": 16.732
+    },
+    {
+     "w": "oben!",
+     "start": 16.762,
+     "ende": 17.06
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Polizei!",
+   "start": 18.71,
+   "ende": 19.134,
+   "woerter": [
+    {
+     "w": "Polizei!",
+     "start": 18.71,
+     "ende": 19.134
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Feuerwehr!",
+   "start": 19.384,
+   "ende": 19.892,
+   "woerter": [
+    {
+     "w": "Feuerwehr!",
+     "start": 19.384,
+     "ende": 19.892
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Runter kommt nur die Mütze.",
+   "start": 24.342,
+   "ende": 26.036,
+   "woerter": [
+    {
+     "w": "Runter",
+     "start": 24.342,
+     "ende": 24.724
+    },
+    {
+     "w": "kommt",
+     "start": 24.754,
+     "ende": 25.094
+    },
+    {
+     "w": "nur",
+     "start": 25.124,
+     "ende": 25.38
+    },
+    {
+     "w": "die",
+     "start": 25.41,
+     "ende": 25.666
+    },
+    {
+     "w": "Mütze.",
+     "start": 25.696,
+     "ende": 26.036
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Das Auto stand wirklich da, in Cambridge!",
+   "start": 28.786,
+   "ende": 31.262,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 28.786,
+     "ende": 29.042
+    },
+    {
+     "w": "Auto",
+     "start": 29.072,
+     "ende": 29.37
+    },
+    {
+     "w": "stand",
+     "start": 29.4,
+     "ende": 29.74
+    },
+    {
+     "w": "wirklich",
+     "start": 29.77,
+     "ende": 30.236
+    },
+    {
+     "w": "da,",
+     "start": 30.266,
+     "ende": 30.48
+    },
+    {
+     "w": "in",
+     "start": 30.51,
+     "ende": 30.724
+    },
+    {
+     "w": "Cambridge!",
+     "start": 30.754,
+     "ende": 31.262
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Das Ende glaubt dir keiner!",
+   "start": 31.512,
+   "ende": 33.206,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 31.512,
+     "ende": 31.768
+    },
+    {
+     "w": "Ende",
+     "start": 31.798,
+     "ende": 32.096
+    },
+    {
+     "w": "glaubt",
+     "start": 32.126,
+     "ende": 32.508
+    },
+    {
+     "w": "dir",
+     "start": 32.538,
+     "ende": 32.794
+    },
+    {
+     "w": "keiner!",
+     "start": 32.824,
+     "ende": 33.206
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Der Dekan schaut genau zu ihnen.",
+   "start": 33.756,
+   "ende": 35.778,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 33.756,
+     "ende": 34.012
+    },
+    {
+     "w": "Dekan",
+     "start": 34.042,
+     "ende": 34.382
+    },
+    {
+     "w": "schaut",
+     "start": 34.412,
+     "ende": 34.794
+    },
+    {
+     "w": "genau",
+     "start": 34.824,
+     "ende": 35.164
+    },
+    {
+     "w": "zu",
+     "start": 35.194,
+     "ende": 35.408
+    },
+    {
+     "w": "ihnen.",
+     "start": 35.438,
+     "ende": 35.778
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Er ahnt etwas!",
+   "start": 37.228,
+   "ende": 38.14,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 37.228,
+     "ende": 37.442
+    },
+    {
+     "w": "ahnt",
+     "start": 37.472,
+     "ende": 37.77
+    },
+    {
+     "w": "etwas!",
+     "start": 37.8,
+     "ende": 38.14
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Drei Tage kämpfen die Profis.",
+   "start": 40.19,
+   "ende": 41.968,
+   "woerter": [
+    {
+     "w": "Drei",
+     "start": 40.19,
+     "ende": 40.488
+    },
+    {
+     "w": "Tage",
+     "start": 40.518,
+     "ende": 40.816
+    },
+    {
+     "w": "kämpfen",
+     "start": 40.846,
+     "ende": 41.27
+    },
+    {
+     "w": "die",
+     "start": 41.3,
+     "ende": 41.556
+    },
+    {
+     "w": "Profis.",
+     "start": 41.586,
+     "ende": 41.968
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Fliegen sie jetzt von der Uni?",
+   "start": 43.618,
+   "ende": 45.556,
+   "woerter": [
+    {
+     "w": "Fliegen",
+     "start": 43.618,
+     "ende": 44.042
+    },
+    {
+     "w": "sie",
+     "start": 44.072,
+     "ende": 44.328
+    },
+    {
+     "w": "jetzt",
+     "start": 44.358,
+     "ende": 44.698
+    },
+    {
+     "w": "von",
+     "start": 44.728,
+     "ende": 44.984
+    },
+    {
+     "w": "der",
+     "start": 45.014,
+     "ende": 45.27
+    },
+    {
+     "w": "Uni?",
+     "start": 45.3,
+     "ende": 45.556
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Nachts:",
+   "start": 47.406,
+   "ende": 47.788,
+   "woerter": [
+    {
+     "w": "Nachts:",
+     "start": 47.406,
+     "ende": 47.788
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Schritte auf der Treppe!",
+   "start": 48.038,
+   "ende": 49.488,
+   "woerter": [
+    {
+     "w": "Schritte",
+     "start": 48.038,
+     "ende": 48.504
+    },
+    {
+     "w": "auf",
+     "start": 48.534,
+     "ende": 48.79
+    },
+    {
+     "w": "der",
+     "start": 48.82,
+     "ende": 49.076
+    },
+    {
+     "w": "Treppe!",
+     "start": 49.106,
+     "ende": 49.488
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Keiner da?",
+   "start": 54.938,
+   "ende": 55.564,
+   "woerter": [
+    {
+     "w": "Keiner",
+     "start": 54.938,
+     "ende": 55.32
+    },
+    {
+     "w": "da?",
+     "start": 55.35,
+     "ende": 55.564
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Nur eine Kiste.",
+   "start": 56.614,
+   "ende": 57.568,
+   "woerter": [
+    {
+     "w": "Nur",
+     "start": 56.614,
+     "ende": 56.87
+    },
+    {
+     "w": "eine",
+     "start": 56.9,
+     "ende": 57.198
+    },
+    {
+     "w": "Kiste.",
+     "start": 57.228,
+     "ende": 57.568
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Champagner!",
+   "start": 60.318,
+   "ende": 60.868,
+   "woerter": [
+    {
+     "w": "Champagner!",
+     "start": 60.318,
+     "ende": 60.868
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Glückwunsch vom Dekan!",
+   "start": 61.518,
+   "ende": 62.766,
+   "woerter": [
+    {
+     "w": "Glückwunsch",
+     "start": 61.518,
+     "ende": 62.11
+    },
+    {
+     "w": "vom",
+     "start": 62.14,
+     "ende": 62.396
+    },
+    {
+     "w": "Dekan!",
+     "start": 62.426,
+     "ende": 62.766
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "Draußen sagt er:",
+   "start": 63.416,
+   "ende": 64.412,
+   "woerter": [
+    {
+     "w": "Draußen",
+     "start": 63.416,
+     "ende": 63.84
+    },
+    {
+     "w": "sagt",
+     "start": 63.87,
+     "ende": 64.168
+    },
+    {
+     "w": "er:",
+     "start": 64.198,
+     "ende": 64.412
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "Niemand weiß, wer das war!",
+   "start": 64.662,
+   "ende": 66.272,
+   "woerter": [
+    {
+     "w": "Niemand",
+     "start": 64.662,
+     "ende": 65.086
+    },
+    {
+     "w": "weiß,",
+     "start": 65.116,
+     "ende": 65.414
+    },
+    {
+     "w": "wer",
+     "start": 65.444,
+     "ende": 65.7
+    },
+    {
+     "w": "das",
+     "start": 65.73,
+     "ende": 65.986
+    },
+    {
+     "w": "war!",
+     "start": 66.016,
+     "ende": 66.272
+    }
+   ]
+  }
+ ]
+}

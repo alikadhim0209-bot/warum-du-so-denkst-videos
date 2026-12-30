@@ -1,0 +1,682 @@
+{
+ "vorlaeufig": true,
+ "dauer": 71.28,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Neunzehn Minuten vor der Aufführung rollt der König von der Bühne!",
+   "start": 0.12,
+   "ende": 4.16,
+   "woerter": [
+    {
+     "w": "Neunzehn",
+     "start": 0.12,
+     "ende": 0.586
+    },
+    {
+     "w": "Minuten",
+     "start": 0.616,
+     "ende": 1.04
+    },
+    {
+     "w": "vor",
+     "start": 1.07,
+     "ende": 1.326
+    },
+    {
+     "w": "der",
+     "start": 1.356,
+     "ende": 1.612
+    },
+    {
+     "w": "Aufführung",
+     "start": 1.642,
+     "ende": 2.192
+    },
+    {
+     "w": "rollt",
+     "start": 2.222,
+     "ende": 2.562
+    },
+    {
+     "w": "der",
+     "start": 2.592,
+     "ende": 2.848
+    },
+    {
+     "w": "König",
+     "start": 2.878,
+     "ende": 3.218
+    },
+    {
+     "w": "von",
+     "start": 3.248,
+     "ende": 3.504
+    },
+    {
+     "w": "der",
+     "start": 3.534,
+     "ende": 3.79
+    },
+    {
+     "w": "Bühne!",
+     "start": 3.82,
+     "ende": 4.16
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Die ist schief!",
+   "start": 4.91,
+   "ende": 5.864,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 4.91,
+     "ende": 5.166
+    },
+    {
+     "w": "ist",
+     "start": 5.196,
+     "ende": 5.452
+    },
+    {
+     "w": "schief!",
+     "start": 5.482,
+     "ende": 5.864
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Also Bücher drunter.",
+   "start": 6.414,
+   "ende": 7.578,
+   "woerter": [
+    {
+     "w": "Also",
+     "start": 6.414,
+     "ende": 6.712
+    },
+    {
+     "w": "Bücher",
+     "start": 6.742,
+     "ende": 7.124
+    },
+    {
+     "w": "drunter.",
+     "start": 7.154,
+     "ende": 7.578
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Jetzt rollt er nach vorn.",
+   "start": 8.628,
+   "ende": 10.238,
+   "woerter": [
+    {
+     "w": "Jetzt",
+     "start": 8.628,
+     "ende": 8.968
+    },
+    {
+     "w": "rollt",
+     "start": 8.998,
+     "ende": 9.338
+    },
+    {
+     "w": "er",
+     "start": 9.368,
+     "ende": 9.582
+    },
+    {
+     "w": "nach",
+     "start": 9.612,
+     "ende": 9.91
+    },
+    {
+     "w": "vorn.",
+     "start": 9.94,
+     "ende": 10.238
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Also Ziegel drunter!",
+   "start": 13.888,
+   "ende": 15.052,
+   "woerter": [
+    {
+     "w": "Also",
+     "start": 13.888,
+     "ende": 14.186
+    },
+    {
+     "w": "Ziegel",
+     "start": 14.216,
+     "ende": 14.598
+    },
+    {
+     "w": "drunter!",
+     "start": 14.628,
+     "ende": 15.052
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Jetzt rollt er nach hinten.",
+   "start": 16.302,
+   "ende": 17.996,
+   "woerter": [
+    {
+     "w": "Jetzt",
+     "start": 16.302,
+     "ende": 16.642
+    },
+    {
+     "w": "rollt",
+     "start": 16.672,
+     "ende": 17.012
+    },
+    {
+     "w": "er",
+     "start": 17.042,
+     "ende": 17.256
+    },
+    {
+     "w": "nach",
+     "start": 17.286,
+     "ende": 17.584
+    },
+    {
+     "w": "hinten.",
+     "start": 17.614,
+     "ende": 17.996
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Und was sucht der Hausmeister im Klavier?",
+   "start": 20.046,
+   "ende": 22.564,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 20.046,
+     "ende": 20.302
+    },
+    {
+     "w": "was",
+     "start": 20.332,
+     "ende": 20.588
+    },
+    {
+     "w": "sucht",
+     "start": 20.618,
+     "ende": 20.958
+    },
+    {
+     "w": "der",
+     "start": 20.988,
+     "ende": 21.244
+    },
+    {
+     "w": "Hausmeister",
+     "start": 21.274,
+     "ende": 21.866
+    },
+    {
+     "w": "im",
+     "start": 21.896,
+     "ende": 22.11
+    },
+    {
+     "w": "Klavier?",
+     "start": 22.14,
+     "ende": 22.564
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Links zu tief?",
+   "start": 24.414,
+   "ende": 25.326,
+   "woerter": [
+    {
+     "w": "Links",
+     "start": 24.414,
+     "ende": 24.754
+    },
+    {
+     "w": "zu",
+     "start": 24.784,
+     "ende": 24.998
+    },
+    {
+     "w": "tief?",
+     "start": 25.028,
+     "ende": 25.326
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Dann muss rechts Gewicht drauf!",
+   "start": 25.576,
+   "ende": 27.438,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 25.576,
+     "ende": 25.874
+    },
+    {
+     "w": "muss",
+     "start": 25.904,
+     "ende": 26.202
+    },
+    {
+     "w": "rechts",
+     "start": 26.232,
+     "ende": 26.614
+    },
+    {
+     "w": "Gewicht",
+     "start": 26.644,
+     "ende": 27.068
+    },
+    {
+     "w": "drauf!",
+     "start": 27.098,
+     "ende": 27.438
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "In einem echten Versuch sollten Leute ein wackliges Spielzeugdach reparieren.",
+   "start": 32.888,
+   "ende": 37.272,
+   "woerter": [
+    {
+     "w": "In",
+     "start": 32.888,
+     "ende": 33.102
+    },
+    {
+     "w": "einem",
+     "start": 33.132,
+     "ende": 33.472
+    },
+    {
+     "w": "echten",
+     "start": 33.502,
+     "ende": 33.884
+    },
+    {
+     "w": "Versuch",
+     "start": 33.914,
+     "ende": 34.338
+    },
+    {
+     "w": "sollten",
+     "start": 34.368,
+     "ende": 34.792
+    },
+    {
+     "w": "Leute",
+     "start": 34.822,
+     "ende": 35.162
+    },
+    {
+     "w": "ein",
+     "start": 35.192,
+     "ende": 35.448
+    },
+    {
+     "w": "wackliges",
+     "start": 35.478,
+     "ende": 35.986
+    },
+    {
+     "w": "Spielzeugdach",
+     "start": 36.016,
+     "ende": 36.692
+    },
+    {
+     "w": "reparieren.",
+     "start": 36.722,
+     "ende": 37.272
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Auch da bauten viele etwas dran.",
+   "start": 37.922,
+   "ende": 39.944,
+   "woerter": [
+    {
+     "w": "Auch",
+     "start": 37.922,
+     "ende": 38.22
+    },
+    {
+     "w": "da",
+     "start": 38.25,
+     "ende": 38.464
+    },
+    {
+     "w": "bauten",
+     "start": 38.494,
+     "ende": 38.876
+    },
+    {
+     "w": "viele",
+     "start": 38.906,
+     "ende": 39.246
+    },
+    {
+     "w": "etwas",
+     "start": 39.276,
+     "ende": 39.616
+    },
+    {
+     "w": "dran.",
+     "start": 39.646,
+     "ende": 39.944
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Den einfacheren Trick übersahen sie.",
+   "start": 41.194,
+   "ende": 43.266,
+   "woerter": [
+    {
+     "w": "Den",
+     "start": 41.194,
+     "ende": 41.45
+    },
+    {
+     "w": "einfacheren",
+     "start": 41.48,
+     "ende": 42.072
+    },
+    {
+     "w": "Trick",
+     "start": 42.102,
+     "ende": 42.442
+    },
+    {
+     "w": "übersahen",
+     "start": 42.472,
+     "ende": 42.98
+    },
+    {
+     "w": "sie.",
+     "start": 43.01,
+     "ende": 43.266
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Welchen?",
+   "start": 43.516,
+   "ende": 43.94,
+   "woerter": [
+    {
+     "w": "Welchen?",
+     "start": 43.516,
+     "ende": 43.94
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Eine Minute noch!",
+   "start": 45.19,
+   "ende": 46.228,
+   "woerter": [
+    {
+     "w": "Eine",
+     "start": 45.19,
+     "ende": 45.488
+    },
+    {
+     "w": "Minute",
+     "start": 45.518,
+     "ende": 45.9
+    },
+    {
+     "w": "noch!",
+     "start": 45.93,
+     "ende": 46.228
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Der Saal klatscht schon!",
+   "start": 46.478,
+   "ende": 47.928,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 46.478,
+     "ende": 46.734
+    },
+    {
+     "w": "Saal",
+     "start": 46.764,
+     "ende": 47.062
+    },
+    {
+     "w": "klatscht",
+     "start": 47.092,
+     "ende": 47.558
+    },
+    {
+     "w": "schon!",
+     "start": 47.588,
+     "ende": 47.928
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Nur noch die Triangel.",
+   "start": 49.578,
+   "ende": 50.944,
+   "woerter": [
+    {
+     "w": "Nur",
+     "start": 49.578,
+     "ende": 49.834
+    },
+    {
+     "w": "noch",
+     "start": 49.864,
+     "ende": 50.162
+    },
+    {
+     "w": "die",
+     "start": 50.192,
+     "ende": 50.448
+    },
+    {
+     "w": "Triangel.",
+     "start": 50.478,
+     "ende": 50.944
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Immer noch schief!",
+   "start": 56.794,
+   "ende": 57.874,
+   "woerter": [
+    {
+     "w": "Immer",
+     "start": 56.794,
+     "ende": 57.134
+    },
+    {
+     "w": "noch",
+     "start": 57.164,
+     "ende": 57.462
+    },
+    {
+     "w": "schief!",
+     "start": 57.492,
+     "ende": 57.874
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "„Ach, unter der Bühne!",
+   "start": 61.924,
+   "ende": 63.206,
+   "woerter": [
+    {
+     "w": "„Ach,",
+     "start": 61.924,
+     "ende": 62.18
+    },
+    {
+     "w": "unter",
+     "start": 62.21,
+     "ende": 62.55
+    },
+    {
+     "w": "der",
+     "start": 62.58,
+     "ende": 62.836
+    },
+    {
+     "w": "Bühne!",
+     "start": 62.866,
+     "ende": 63.206
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Mein Türkeil!“ Keil weg, Bühne gerade!",
+   "start": 63.456,
+   "ende": 66.624,
+   "woerter": [
+    {
+     "w": "Mein",
+     "start": 63.456,
+     "ende": 63.754
+    },
+    {
+     "w": "Türkeil!“",
+     "start": 63.784,
+     "ende": 64.208
+    },
+    {
+     "w": "Keil",
+     "start": 65.258,
+     "ende": 65.556
+    },
+    {
+     "w": "weg,",
+     "start": 65.586,
+     "ende": 65.842
+    },
+    {
+     "w": "Bühne",
+     "start": 65.872,
+     "ende": 66.212
+    },
+    {
+     "w": "gerade!",
+     "start": 66.242,
+     "ende": 66.624
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Ans Wegnehmen denken wir oft nicht.",
+   "start": 66.874,
+   "ende": 69.022,
+   "woerter": [
+    {
+     "w": "Ans",
+     "start": 66.874,
+     "ende": 67.13
+    },
+    {
+     "w": "Wegnehmen",
+     "start": 67.16,
+     "ende": 67.668
+    },
+    {
+     "w": "denken",
+     "start": 67.698,
+     "ende": 68.08
+    },
+    {
+     "w": "wir",
+     "start": 68.11,
+     "ende": 68.366
+    },
+    {
+     "w": "oft",
+     "start": 68.396,
+     "ende": 68.652
+    },
+    {
+     "w": "nicht.",
+     "start": 68.682,
+     "ende": 69.022
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "„Der König!",
+   "start": 69.472,
+   "ende": 70.098,
+   "woerter": [
+    {
+     "w": "„Der",
+     "start": 69.472,
+     "ende": 69.728
+    },
+    {
+     "w": "König!",
+     "start": 69.758,
+     "ende": 70.098
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "Bücher!“",
+   "start": 70.348,
+   "ende": 70.73,
+   "woerter": [
+    {
+     "w": "Bücher!“",
+     "start": 70.348,
+     "ende": 70.73
+    }
+   ]
+  }
+ ]
+}

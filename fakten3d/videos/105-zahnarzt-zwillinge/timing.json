@@ -1,0 +1,697 @@
+{
+ "vorlaeufig": true,
+ "dauer": 69.718,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Neun Uhr fünfzehn:",
+   "start": 0.12,
+   "ende": 1.2,
+   "woerter": [
+    {
+     "w": "Neun",
+     "start": 0.12,
+     "ende": 0.418
+    },
+    {
+     "w": "Uhr",
+     "start": 0.448,
+     "ende": 0.704
+    },
+    {
+     "w": "fünfzehn:",
+     "start": 0.734,
+     "ende": 1.2
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Ole krallt sich am Zahnarztstuhl fest.",
+   "start": 1.45,
+   "ende": 3.724,
+   "woerter": [
+    {
+     "w": "Ole",
+     "start": 1.45,
+     "ende": 1.706
+    },
+    {
+     "w": "krallt",
+     "start": 1.736,
+     "ende": 2.118
+    },
+    {
+     "w": "sich",
+     "start": 2.148,
+     "ende": 2.446
+    },
+    {
+     "w": "am",
+     "start": 2.476,
+     "ende": 2.69
+    },
+    {
+     "w": "Zahnarztstuhl",
+     "start": 2.72,
+     "ende": 3.396
+    },
+    {
+     "w": "fest.",
+     "start": 3.426,
+     "ende": 3.724
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Nebenan:",
+   "start": 4.474,
+   "ende": 4.898,
+   "woerter": [
+    {
+     "w": "Nebenan:",
+     "start": 4.474,
+     "ende": 4.898
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Zwillingsschwester Mia.",
+   "start": 5.148,
+   "ende": 6.32,
+   "woerter": [
+    {
+     "w": "Zwillingsschwester",
+     "start": 5.148,
+     "ende": 6.034
+    },
+    {
+     "w": "Mia.",
+     "start": 6.064,
+     "ende": 6.32
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Derselbe Zahn.",
+   "start": 7.27,
+   "ende": 8.064,
+   "woerter": [
+    {
+     "w": "Derselbe",
+     "start": 7.27,
+     "ende": 7.736
+    },
+    {
+     "w": "Zahn.",
+     "start": 7.766,
+     "ende": 8.064
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Ole?",
+   "start": 10.214,
+   "ende": 10.47,
+   "woerter": [
+    {
+     "w": "Ole?",
+     "start": 10.214,
+     "ende": 10.47
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Zack, fertig, raus!",
+   "start": 10.72,
+   "ende": 11.758,
+   "woerter": [
+    {
+     "w": "Zack,",
+     "start": 10.72,
+     "ende": 11.018
+    },
+    {
+     "w": "fertig,",
+     "start": 11.048,
+     "ende": 11.43
+    },
+    {
+     "w": "raus!",
+     "start": 11.46,
+     "ende": 11.758
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Und Mia?",
+   "start": 13.408,
+   "ende": 13.95,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 13.408,
+     "ende": 13.664
+    },
+    {
+     "w": "Mia?",
+     "start": 13.694,
+     "ende": 13.95
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Sitzt und sitzt.",
+   "start": 14.2,
+   "ende": 15.196,
+   "woerter": [
+    {
+     "w": "Sitzt",
+     "start": 14.2,
+     "ende": 14.54
+    },
+    {
+     "w": "und",
+     "start": 14.57,
+     "ende": 14.826
+    },
+    {
+     "w": "sitzt.",
+     "start": 14.856,
+     "ende": 15.196
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "„Die will nie wieder hin!“ Ein halbes Jahr später streikt ein Zwilling.",
+   "start": 18.546,
+   "ende": 23.608,
+   "woerter": [
+    {
+     "w": "„Die",
+     "start": 18.546,
+     "ende": 18.802
+    },
+    {
+     "w": "will",
+     "start": 18.832,
+     "ende": 19.13
+    },
+    {
+     "w": "nie",
+     "start": 19.16,
+     "ende": 19.416
+    },
+    {
+     "w": "wieder",
+     "start": 19.446,
+     "ende": 19.828
+    },
+    {
+     "w": "hin!“",
+     "start": 19.858,
+     "ende": 20.114
+    },
+    {
+     "w": "Ein",
+     "start": 20.964,
+     "ende": 21.22
+    },
+    {
+     "w": "halbes",
+     "start": 21.25,
+     "ende": 21.632
+    },
+    {
+     "w": "Jahr",
+     "start": 21.662,
+     "ende": 21.96
+    },
+    {
+     "w": "später",
+     "start": 21.99,
+     "ende": 22.372
+    },
+    {
+     "w": "streikt",
+     "start": 22.402,
+     "ende": 22.826
+    },
+    {
+     "w": "ein",
+     "start": 22.856,
+     "ende": 23.112
+    },
+    {
+     "w": "Zwilling.",
+     "start": 23.142,
+     "ende": 23.608
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Welcher?",
+   "start": 23.858,
+   "ende": 24.282,
+   "woerter": [
+    {
+     "w": "Welcher?",
+     "start": 23.858,
+     "ende": 24.282
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "„Komm, Mia!“ Drinnen winkt Mia!",
+   "start": 25.332,
+   "ende": 35.246,
+   "woerter": [
+    {
+     "w": "„Komm,",
+     "start": 25.332,
+     "ende": 25.63
+    },
+    {
+     "w": "Mia!“",
+     "start": 25.66,
+     "ende": 25.916
+    },
+    {
+     "w": "Drinnen",
+     "start": 34.166,
+     "ende": 34.59
+    },
+    {
+     "w": "winkt",
+     "start": 34.62,
+     "ende": 34.96
+    },
+    {
+     "w": "Mia!",
+     "start": 34.99,
+     "ende": 35.246
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Am Bein klebt Ole!",
+   "start": 36.996,
+   "ende": 38.194,
+   "woerter": [
+    {
+     "w": "Am",
+     "start": 36.996,
+     "ende": 37.21
+    },
+    {
+     "w": "Bein",
+     "start": 37.24,
+     "ende": 37.538
+    },
+    {
+     "w": "klebt",
+     "start": 37.568,
+     "ende": 37.908
+    },
+    {
+     "w": "Ole!",
+     "start": 37.938,
+     "ende": 38.194
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Warum ausgerechnet der Schnelle?",
+   "start": 40.044,
+   "ende": 41.83,
+   "woerter": [
+    {
+     "w": "Warum",
+     "start": 40.044,
+     "ende": 40.384
+    },
+    {
+     "w": "ausgerechnet",
+     "start": 40.414,
+     "ende": 41.048
+    },
+    {
+     "w": "der",
+     "start": 41.078,
+     "ende": 41.334
+    },
+    {
+     "w": "Schnelle?",
+     "start": 41.364,
+     "ende": 41.83
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Forscher hängten bei einer anderen Untersuchung ein milderes Ende dran.",
+   "start": 42.88,
+   "ende": 47.012,
+   "woerter": [
+    {
+     "w": "Forscher",
+     "start": 42.88,
+     "ende": 43.346
+    },
+    {
+     "w": "hängten",
+     "start": 43.376,
+     "ende": 43.8
+    },
+    {
+     "w": "bei",
+     "start": 43.83,
+     "ende": 44.086
+    },
+    {
+     "w": "einer",
+     "start": 44.116,
+     "ende": 44.456
+    },
+    {
+     "w": "anderen",
+     "start": 44.486,
+     "ende": 44.91
+    },
+    {
+     "w": "Untersuchung",
+     "start": 44.94,
+     "ende": 45.574
+    },
+    {
+     "w": "ein",
+     "start": 45.604,
+     "ende": 45.86
+    },
+    {
+     "w": "milderes",
+     "start": 45.89,
+     "ende": 46.356
+    },
+    {
+     "w": "Ende",
+     "start": 46.386,
+     "ende": 46.684
+    },
+    {
+     "w": "dran.",
+     "start": 46.714,
+     "ende": 47.012
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Und die Leute hatten sie etwas weniger schlimm in Erinnerung.",
+   "start": 47.562,
+   "ende": 51.274,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 47.562,
+     "ende": 47.818
+    },
+    {
+     "w": "die",
+     "start": 47.848,
+     "ende": 48.104
+    },
+    {
+     "w": "Leute",
+     "start": 48.134,
+     "ende": 48.474
+    },
+    {
+     "w": "hatten",
+     "start": 48.504,
+     "ende": 48.886
+    },
+    {
+     "w": "sie",
+     "start": 48.916,
+     "ende": 49.172
+    },
+    {
+     "w": "etwas",
+     "start": 49.202,
+     "ende": 49.542
+    },
+    {
+     "w": "weniger",
+     "start": 49.572,
+     "ende": 49.996
+    },
+    {
+     "w": "schlimm",
+     "start": 50.026,
+     "ende": 50.45
+    },
+    {
+     "w": "in",
+     "start": 50.48,
+     "ende": 50.694
+    },
+    {
+     "w": "Erinnerung.",
+     "start": 50.724,
+     "ende": 51.274
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Ein paar mehr kamen sogar wieder.",
+   "start": 51.524,
+   "ende": 53.588,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 51.524,
+     "ende": 51.78
+    },
+    {
+     "w": "paar",
+     "start": 51.81,
+     "ende": 52.108
+    },
+    {
+     "w": "mehr",
+     "start": 52.138,
+     "ende": 52.436
+    },
+    {
+     "w": "kamen",
+     "start": 52.466,
+     "ende": 52.806
+    },
+    {
+     "w": "sogar",
+     "start": 52.836,
+     "ende": 53.176
+    },
+    {
+     "w": "wieder.",
+     "start": 53.206,
+     "ende": 53.588
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Wie lange es dauert, merkt sich der Kopf kaum.",
+   "start": 54.438,
+   "ende": 57.36,
+   "woerter": [
+    {
+     "w": "Wie",
+     "start": 54.438,
+     "ende": 54.694
+    },
+    {
+     "w": "lange",
+     "start": 54.724,
+     "ende": 55.064
+    },
+    {
+     "w": "es",
+     "start": 55.094,
+     "ende": 55.308
+    },
+    {
+     "w": "dauert,",
+     "start": 55.338,
+     "ende": 55.72
+    },
+    {
+     "w": "merkt",
+     "start": 55.75,
+     "ende": 56.09
+    },
+    {
+     "w": "sich",
+     "start": 56.12,
+     "ende": 56.418
+    },
+    {
+     "w": "der",
+     "start": 56.448,
+     "ende": 56.704
+    },
+    {
+     "w": "Kopf",
+     "start": 56.734,
+     "ende": 57.032
+    },
+    {
+     "w": "kaum.",
+     "start": 57.062,
+     "ende": 57.36
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Er merkt sich vor allem das Schlimmste und den Schluss.",
+   "start": 58.11,
+   "ende": 61.57,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 58.11,
+     "ende": 58.324
+    },
+    {
+     "w": "merkt",
+     "start": 58.354,
+     "ende": 58.694
+    },
+    {
+     "w": "sich",
+     "start": 58.724,
+     "ende": 59.022
+    },
+    {
+     "w": "vor",
+     "start": 59.052,
+     "ende": 59.308
+    },
+    {
+     "w": "allem",
+     "start": 59.338,
+     "ende": 59.678
+    },
+    {
+     "w": "das",
+     "start": 59.708,
+     "ende": 59.964
+    },
+    {
+     "w": "Schlimmste",
+     "start": 59.994,
+     "ende": 60.544
+    },
+    {
+     "w": "und",
+     "start": 60.574,
+     "ende": 60.83
+    },
+    {
+     "w": "den",
+     "start": 60.86,
+     "ende": 61.116
+    },
+    {
+     "w": "Schluss.",
+     "start": 61.146,
+     "ende": 61.57
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Mias Schluss?",
+   "start": 62.72,
+   "ende": 63.472,
+   "woerter": [
+    {
+     "w": "Mias",
+     "start": 62.72,
+     "ende": 63.018
+    },
+    {
+     "w": "Schluss?",
+     "start": 63.048,
+     "ende": 63.472
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Ein Kitzelpinsel!",
+   "start": 63.722,
+   "ende": 64.642,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 63.722,
+     "ende": 63.978
+    },
+    {
+     "w": "Kitzelpinsel!",
+     "start": 64.008,
+     "ende": 64.642
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "„Und wo ist mein Pinsel?“",
+   "start": 67.392,
+   "ende": 68.918,
+   "woerter": [
+    {
+     "w": "„Und",
+     "start": 67.392,
+     "ende": 67.648
+    },
+    {
+     "w": "wo",
+     "start": 67.678,
+     "ende": 67.892
+    },
+    {
+     "w": "ist",
+     "start": 67.922,
+     "ende": 68.178
+    },
+    {
+     "w": "mein",
+     "start": 68.208,
+     "ende": 68.506
+    },
+    {
+     "w": "Pinsel?“",
+     "start": 68.536,
+     "ende": 68.918
+    }
+   ]
+  }
+ ]
+}
