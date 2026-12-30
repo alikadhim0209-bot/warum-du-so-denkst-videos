@@ -41,7 +41,7 @@ export const eul=(x,y,z)=>new T.Quaternion().setFromEuler(new T.Euler(x,y,z,'YXZ
 export const ENDE=TZ.dauer??TZ.gesamt??71.364;
 export const absZ=(b,t)=>b.von+t;
 // ---------- Film 97: Küche mit Turm und Tuch
-export const kuecheMitTurm=(b,o={})=>{const O=OR.kueche(b,o);O.tu=D.turm(b,{schmutz:o.schmutz!==false,saat:o.schmutz===false?2:1,n:o.n||38});O.tu.position.set(0,OR.TH,-.075);if(o.tuch!==false){O.tw=D.geschirrtuch(b);O.tw.position.set(...TW);O.tw.rotation.y=TWR}O.wiege=(t,k=1,ph=0)=>O.tu.schwank(.075*k*sin(t*2.3+ph),.03*k*sin(t*1.7+ph+1),.020*k*sin(t*3.7+ph));return O};
+export const kuecheMitTurm=(b,o={})=>{const O=OR.kueche(b,o);O.tu=D.turm(b,{schmutz:o.schmutz!==false,saat:o.schmutz===false?2:1,n:o.n||(o.oben?34:38)});O.tu.position.set(0,OR.TH,-.075);if(o.tuch!==false){O.tw=D.geschirrtuch(b);O.tw.position.set(...TW);O.tw.rotation.y=TWR}O.wiege=(t,k=1,ph=0)=>O.tu.schwank(.075*k*sin(t*2.3+ph),.03*k*sin(t*1.7+ph+1),.020*k*sin(t*3.7+ph));return O};
 export const TW=[.0,OR.TH+.001,.222],TWR=.05;
 // Rudi im Sessel. bein: 0 beide am Boden, 1 rechtes Bein über dem linken; wipp = Fuß wippt
 export const imSessel=(m,t,{bein=0,wipp=0,x=OR.SE[0],z=OR.SE[1]+.12,h=.455,stampf=0,...o}={})=>{sitzt(m,x,z,0,t,{h,vor:.44,beugen:-.08,...o});if(bein>0){const w=.05*wipp*sin(t*6);m.fuss('r',m._p(lerp(-.11,.19,bein),lerp(0,.34,bein)+w,lerp(.39,.56,bein)),{knie:m._p(lerp(-.15,-.02,bein),1.0,1.4),drehung:.25*bein,spitze:-.25*bein-w*3})}if(stampf)m.fuss('r',m._p(-.12,.09*stampf,.42),{knie:m._p(-.15,.8,1.4),spitze:-.25*stampf});m.updateMatrixWorld(true)};
@@ -52,10 +52,11 @@ export const saetze=(b,s,von,bis)=>b.worte(s).slice(von,bis);
 export const wind=(m,v,t)=>{const q=m.k.kopf.getWorldQuaternion(new T.Quaternion()).invert();const L=V(...v).applyQuaternion(q);if(L.z<0&&m.name!=='lotte')L.z*=.25;m.weh(L.toArray(),t)};
 export const ohr=(m,s)=>m.k.kopf.localToWorld(V(s*.084,.052,-.004));
 export const beb=(t,T0,a=1,d=3,f=1)=>t<T0?0:a*exp(-(t-T0)*d)*sin((t-T0)*70*f);
+export const PX=.335,PZ0=-.55,HUB=.13,HT=.17; // Plätze am Turm, Tellerhöhe vor dem Knall, Fallzeit
 // ---------- Bild 0 / 23 / 24: Blick aus der Lampe
-export const KAM0=(b,z,stoss=0)=>{b.kamera([.05*sin(z*.5),2.50-.018*stoss,1.02],[0,1.10-.012*stoss,.148],63,{t:z,roll:.035*sin(z*.55),wackeln:0});b.cam.updateMatrixWorld(true)};
+export const KAM0=(b,z,stoss=0)=>{b.kamera([.03*sin(z*.5),2.20-.022*stoss,1.10],[0,1.10-.016*stoss,-.08],57,{t:z,roll:.02*sin(z*.55),wackeln:0});b.cam.updateMatrixWorld(true)};
 // wer = links am Turm, knallt den Teller. hub = Tellerhöhe über dem Turm, vor = lehnt um den Turm, u=Mimik
-export const linker=(m,O,P,t,{hub=0,vor=0,gross=0,z=0,x=-.47,nei=-.115,yaw=.50,gr=[-.112,.012,-.052],fi=V(.90,-.12,.34)}={})=>{steh(m,x,-.42,yaw,t,{beugen:.02,neigen:nei,tief:.0+gross,kopf:[0,0,0]});const a=O.tu.lage(O.tu.H+.004+hub,...O.sw),Q=a.p.clone();P.position.copy(Q);P.quaternion.copy(a.q);P.updateMatrixWorld(true);
-  const g=P.localToWorld(V(...gr));kneif(m,'l',g,{finger:fi,flaeche:V(.10,-1,.1),ellbogen:V(-.7,-.6,-.6)},{zei:.30,mit:.34,rin:.5,kle:.6,dau:.45});return a};
-export const rechter=(m,t,{hoch=1,weg=0,gross=0,tipp=0}={})=>{steh(m,.47+.04*weg,-.42,-.50+.75*weg,t,{beugen:.02,neigen:.07-.05*weg,tief:.02+gross});schultern(m,1.25*hoch)};
+export const linker=(m,O,P,t,{hub=0,vor=0,gross=0,z=0,x=-PX,nei=0,yaw=.42,gr=[-.118,.012,.015],fi=V(.93,-.12,.12),beu=.20,y=0}={})=>{steh(m,x,PZ0,yaw,t,{y,beugen:beu,neigen:nei,tief:.0+gross,kopf:[0,0,0]});const a=O.tu.lage(O.tu.H+.004+hub,...O.sw),Q=a.p.clone();P.position.copy(Q);P.quaternion.copy(a.q);P.updateMatrixWorld(true);
+  const g=P.localToWorld(V(...gr));kneif(m,'l',g,{finger:fi,flaeche:V(.10,-1,.1),ellbogen:V(-.55,-1,.05)},{zei:.30,mit:.34,rin:.5,kle:.6,dau:.45});return a};
+export const rechter=(m,t,{hoch=1,weg=0,gross=0,tipp=0}={})=>{steh(m,PX,PZ0,-.42+.20*weg,t,{beugen:.20,neigen:0,tief:.02+gross});schultern(m,1.25*hoch)};
 export const haendeHoch=(m,t,k=1)=>{for(const n of ['l','r'])frei(m,n,[.255+.012*sin(t*5),lerp(1.12,1.36,k),.21],[.42,.86,.20],[-.10,.10,1],[.75,-1,-.15],.14,{spreiz:.42})};

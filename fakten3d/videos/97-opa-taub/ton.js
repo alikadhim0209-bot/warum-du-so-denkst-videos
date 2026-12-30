@@ -11,7 +11,7 @@ export default [{ende:.015,ab:0},
 // ---- Musik: verspielt am Turm, Pause beim Deckelschlag und beim heimlichen Chip, warm bei der Angst, Spannung in der Praxis
 {klang:'musik-verspielt_1',ab:0,bis:deck,schleife:true,vol:.09,raus:.06},fl('musik-verspielt_1',deck,1.4,nicht,.08,{rein:.3,raus:.05}),fl('musik-warm_1',angst,-.10,kurz,.11,{rein:.3,raus:.08}),fl('musik-verspielt_2',abz,-.05,doch,.10,{rein:.05,raus:.5}),fl('musik-spannung_1',doch,-2.15,heu,.08,{rein:.3,raus:.2}),fl('musik-verspielt_2',kin,.02,da,.10,{rein:.06,raus:.4}),fl('musik-spannung_1',da,.0,liest,.08,{rein:.3,raus:.4}),fl('musik-verspielt_2',liest,.1,und,.055,{rein:.4,raus:.4}),fl('musik-verspielt_1',hoe,.20,null,.10,{rein:.08,raus:.02}),
 // ---- 0 Turm: Teller knallt, Turm wackelt
-a(0,.09,'alltag-tasse_laut',.75),{klang:'neu-kupfertoepfe_wackeln',ab:.12,von:.3,vol:.24,raus:.4},a(1.35,0,'mensch-schnauben_wut',.30),a(2.05,0,'alltag-schritte_teppich',.35),
+a(0,.17,'alltag-tasse_laut',.44),{klang:'neu-kupfertoepfe_wackeln',ab:.20,von:.3,vol:.24,raus:.4},a(1.35,0,'mensch-schnauben_wut',.30),a(2.05,0,'alltag-schritte_teppich',.35),
 // ---- 1 Abwasch
 a(s1,.62,'effekt-whoosh_sanft',.20),a(abw,.03,'effekt-swish',.40,{tempo:.8}),a(abw,.52,'effekt-boing',.30,{tempo:1.2}),
 // ---- 2 Beide Ohren, Plumps in den Sessel
@@ -19,13 +19,13 @@ a(bei,.02,'effekt-plopp',.30),a(ohr,.02,'effekt-plopp',.34,{tempo:1.15}),a(nix,.
 // ---- 3 Gießkanne
 a(alles,.18,'effekt-metal',.14,{tempo:.8}),{klang:'alltag-loeffel_ruehren',ab:alles,versatz:.62,vol:.26,bis:mue,raus:.2},a(mue,1.12,'alltag-keks_bricht',.28),a(mue,1.62,'mensch-schnauben_wut',.30),
 // ---- 4 Topfdeckel
-a(ihn,.55,'effekt-swish',.20,{tempo:.7}),a(deck,.34,'effekt-metal',.70),a(deck,.36,'neu-kupfertoepfe_wackeln',.40),a(deck,1.55,'alltag-papier_leicht',.34),
+a(ihn,.55,'effekt-swish',.20,{tempo:.7}),a(deck,.34,'effekt-metal',.42),a(deck,.36,'neu-kupfertoepfe_wackeln',.40),a(deck,1.25,'alltag-papier_leicht',.34),
 // ---- 5 Wecker
-{klang:'effekt-bell',ab:wek,versatz:-.02,vol:.42,tempo:1.35,bis:chi,raus:.35},a(wek,.62,'alltag-tasse_ab',.30),a(wek,.95,'neu-klettverschluss',.25),a(wek,1.42,'mensch-schluck_tasse',.42),
+{klang:'effekt-bell',ab:wek,versatz:-.02,vol:.33,tempo:1.35,bis:chi,raus:.35},a(wek,.62,'alltag-tasse_ab',.30),a(wek,.95,'neu-klettverschluss',.25),a(wek,1.42,'mensch-schluck_tasse',.42),
 // ---- 6 Chips
 a(chi,.12,'neu-klettverschluss',.34,{tempo:1.2}),a(chi,.44,'neu-klettverschluss',.30,{tempo:1.1}),a(chi,.98,'effekt-swish',.26),a(chi,1.24,'neu-klettverschluss',.34,{tempo:1.25}),a(chi,1.55,'neu-klettverschluss',.28),
 // ---- 7 bis 8 Nase an Nase, der heimliche Chip
-a(nicht,.16,'mensch-seufzer_frau',.40),{klang:'alltag-schritte_teppich',ab:nicht,versatz:.55,vol:.34,bis:angst,raus:.4},a(angst,-1.98,'neu-klettverschluss',.22,{tempo:.8}),a(angst,-1.35,'alltag-keks_bricht',.90),a(angst,-1.22,'effekt-swish',.30),a(angst,-1.02,'alltag-papier_leicht',.30),
+a(nicht,.16,'mensch-seufzer_frau',.40),{klang:'alltag-schritte_teppich',ab:nicht,versatz:.55,vol:.34,bis:angst,raus:.4},a(angst,-1.98,'neu-klettverschluss',.22,{tempo:.8}),a(angst,-1.35,'alltag-keks_bricht',.36),a(angst,-1.22,'effekt-swish',.30),a(angst,-1.02,'alltag-papier_leicht',.30),
 // ---- 9 Angst und Scham
 a(schae,-.05,'alltag-seufzer_mann',.36),a(schae,.62,'neu-kupfertoepfe_wackeln',.16),a(kurz,.05,'effekt-plopp',.42),
 // ---- 10 Flur
@@ -35,7 +35,7 @@ a(abz,.05,'neu-socken_rutschen',.40),a(abz,.62,'effekt-skid',.26),a(abz,1.15,'ne
 // ---- 12 fragt nichts
 a(A(13,'nichts'),.42,'neu-frau_hm',.42),
 // ---- 13 Schreiben, Bitte vorlesen, Zeitung
-{klang:'alltag-filzstift',ab:schr,versatz:.05,vol:.42,bis:bitte,raus:.1},a(bitte,.0,'effekt-swish',.22),a(vorl,1.06,'alltag-papier_schwer',.62),a(vorl,1.08,'neu-mehlsack_plumps',.26),a(vorl,1.26,'alltag-stuhl_knarrt',.32),
+{klang:'alltag-filzstift',ab:schr,versatz:.05,vol:.42,bis:bitte,raus:.1},a(bitte,.0,'effekt-swish',.22),a(vorl,1.06,'alltag-papier_schwer',.34),a(vorl,1.08,'neu-mehlsack_plumps',.26),a(vorl,1.26,'alltag-stuhl_knarrt',.32),
 // ---- 14 Kinderspiel
 a(heu,-.02,'alltag-papier_leicht',.36),a(kin,.95,'mensch-lachen_leise_mann',.36),
 // ---- 15 Wagen und Tuch
@@ -47,12 +47,12 @@ a(liest,-1.38,'neu-hebelschalter',.38),{klang:'horror-motor_start_2',ab:liest,ve
 // ---- 19 immer lauter: Flattern und Stampfen, Riser bis zum Aus
 fl('neu-waesche_flattert',gew,.9,son,.16,{rein:.8,raus:.02}),fl('neu-waesche_flattert',und,.6,son,.24,{tempo:1.35,rein:1.2,raus:.02}),{klang:'horror-spannung_steigt',ab:son,versatz:-2.45,von:2.0,bis:son,vol:.26,rein:.3,raus:.02},...[.35,.95,1.45,1.95,2.40].map((d,i)=>a(und,d,'neu-stiefel_fallen',.20+.04*i)),...[0,1,2].map(i=>a(mor,[1.0,1.40,1.70][i],'effekt-plopp',.24,{tempo:1+.12*i})),
 // ---- 20 SONNIG: aus, Riss, Stille, dann die Uhr
-a(son,-.06,'alltag-klick_trocken',.75),a(son,.05,'alltag-naht_reissen',.62),a(son,.03,'effekt-einschlag',.30),a(son,1.10,'mensch-erschrecken_mann',.50),a(son,2.25,'alltag-papier_leicht',.34),
+a(son,-.06,'alltag-klick_trocken',.35),a(son,.05,'alltag-naht_reissen',.40),a(son,.03,'effekt-einschlag',.30),a(son,1.10,'mensch-erschrecken_mann',.50),a(son,2.25,'alltag-papier_leicht',.34),
 // ---- 21 Erwischt: wieder an, drei Stufen
-a(erw,.40,'alltag-klick_trocken',.60),fl('neu-sternmotor_innen',erw,.42,aber,.12,{tempo:1.6,rein:.2,raus:.02}),fl('neu-trafo_brummen',erw,.42,aber,.11,{tempo:1.8,rein:.2,raus:.02}),a(red,.06,'effekt-boing',.26,{tempo:.9}),a(aut,.10,'effekt-boing',.30,{tempo:1.05}),a(lau,.10,'effekt-boing',.36,{tempo:1.25}),
+a(erw,.40,'alltag-klick_trocken',.35),fl('neu-sternmotor_innen',erw,.42,aber,.12,{tempo:1.6,rein:.2,raus:.02}),fl('neu-trafo_brummen',erw,.42,aber,.11,{tempo:1.8,rein:.2,raus:.02}),a(red,.06,'effekt-boing',.26,{tempo:.9}),a(aut,.10,'effekt-boing',.30,{tempo:1.05}),a(lau,.10,'effekt-boing',.36,{tempo:1.25}),
 // ---- 22 aus, Mund zu, Lachen, Schürze
-a(aber,.02,'alltag-klick_trocken',.70),a(aber,.10,'effekt-plopp',.34,{tempo:.8}),a(wenn,.10,'alltag-stuhl_knarrt',.30),a(hoe,.62,'neu-frau_prustet_los',.44),a(hoe,.78,'alltag-stoff_wolle',.42),
+a(aber,.02,'alltag-klick_trocken',.35),a(aber,.10,'effekt-plopp',.34,{tempo:.8}),a(wenn,.10,'alltag-stuhl_knarrt',.30),a(hoe,.62,'neu-frau_prustet_los',.44),a(hoe,.78,'alltag-stoff_wolle',.42),
 // ---- 23 Küche: Teller, Tuch
-a(abt,.12,'alltag-tasse_laut',.70),{klang:'neu-kupfertoepfe_wackeln',ab:abt,versatz:.16,von:.3,vol:.18,raus:.3},a(bo,-.38,'effekt-swish',.44),
+a(abt,.12,'alltag-tasse_laut',.44),{klang:'neu-kupfertoepfe_wackeln',ab:abt,versatz:.16,von:.3,vol:.18,raus:.3},a(bo,-.38,'effekt-swish',.44),
 // ---- 24 Tuch landet, zweimal ans Ohr, der nächste Teller fliegt
 a(bo,.36,'alltag-ablegen_weich',.55),a(bo,.10,'effekt-plopp',.26),a(oh,.08,'effekt-plopp',.30,{tempo:1.15}),a(nx,.05,'effekt-squeak',.24)];
