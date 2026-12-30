@@ -1,5 +1,5 @@
 // Szenen 0 bis 6
-import {S,L,D,OR,V,T,W,steh,wo,kamBahn,mf,hook,misch,armMisch,frei,umfass,flach,kuppe,kneif,leg,setz,lerp,clamp,stufe,s1,sin,cos,abs,exp,PI,mess,schultern,wind,ZA,ZE,luecke,haut,achsen,mix,kf,feder,kfade,ENDE} from './platz.js';
+import {S,L,D,OR,V,T,W,steh,wo,kamBahn,mf,hook,misch,armMisch,frei,umfass,flach,kuppe,kneif,leg,setz,lerp,clamp,stufe,s1,sin,cos,abs,exp,PI,mess,schultern,wind,ZA,ZE,luecke,haut,achsen,mix,kf,feder,kfade,ENDE,nach} from './platz.js';
 import {sprung,sprungOrt,TF,VW,SP,SP2,HF,rudern} from './bewegung.js';import {platsch} from './regen.js';
 export const GH=OR.GH;
 // Koffer oder Tasche in der Faust: N = Breitseite (Welt), oben = Richtung nach oben
@@ -8,30 +8,41 @@ export const kofferAn=(m,k,N,oben=V(0,1,0),n='l')=>{const s=n==='l'?1:-1,P=m.han
 export const traegt=(m,k,{n='l',vor=.04,ab=.17,kipp=0}={})=>{const s=n==='l'?1:-1;m._haengen(n,{vor,ab,beuge:.05});m.finger(n,.9,{dau:.6});kofferAn(m,k,m._r_(s,0,0),m._r_(0,1,kipp).normalize(),n)};
 // leere Faust, als hinge ein Koffer daran
 export const traegtNichts=(m,n='l',o={})=>{m._haengen(n,{vor:.04,ab:.17,beuge:.05,...o});m.finger(n,.9,{dau:.6})};
-export const TAU0=.30,LANG=.165;
-export const KAM0=(b,z)=>{b.kamera([-1.44-.24*z,1.02+.02*z,2.12],[-1.56-.30*z,1.62-.03*z,0],70,{t:z,roll:.035,wackeln:0});b.cam.updateMatrixWorld(true)};
-export const paar=(b,m,r,k,x,{h=.5,N=V(-.12,0,1).normalize(),oben=V(.34,1,.05).normalize(),P=SP,Q=SP2}={})=>{const a=sprung(m,x,{P}),c=sprung(r,x-h,{P:Q});if(k){if(a)kofferAn(m,k,N,oben);else{const u=stufe(TF,TF+.25,x);kofferAn(m,k,N.clone().lerp(m._r_(1,0,0),u).normalize(),oben.clone().lerp(V(0,1,0),u).normalize())}}return[a,c]};
+export const TAU0=.30,LANG=.165,HS=.05,HK=1.9,SPR={A:[-.42,-1.50],yaw:-1.16};
+// Kamera dicht vor ihm: er springt schräg auf die Linse zu. zurück = Ort und Ziel, für den Schlusssprung gleich
+export const KAMZ=z=>[[-2.28-.42*z,1.40,1.16+.16*z],[-1.30-.42*z,1.95-.02*z,.02+.16*z],63];
+export const KAM0=(b,z)=>{const [p,q,f]=KAMZ(z);b.kamera(p,q,f,{t:z,roll:.035,wackeln:0});b.cam.updateMatrixWorld(true)};
+export const rotHinten=(b,O)=>{b.ausschneiden(O.boden,[6,12,-9.5,1.5],{von:9.4,bis:22});return OR.ampel(b,{pos:[3.72,GH,-.85],ry:-.64,h:2.63,weg:[-3.72,0]})};
+export const KN=V(-.25,0,.95).normalize();
+export const paar=(b,m,r,k,x,{h=.5,kh=0,hk=1,N=V(-.12,0,1).normalize(),oben=V(.34,1,.05).normalize(),P=SP,Q=SP2}={})=>{const a=sprung(m,x,{P,kh}),c=sprung(r,x-h,{P:Q,kh,hk});if(k){if(a)kofferAn(m,k,N,oben);else{const u=stufe(TF,TF+.25,x);kofferAn(m,k,N.clone().lerp(m._r_(1,0,0),u).normalize(),oben.clone().lerp(V(0,1,0),u).normalize())}}return[a,c]};
 export const wehk=(m,x)=>{const u=clamp(x/TF),k=x<0?.25:x<TF?1:exp(-(x-TF)*6);m.krawatte.weh=[.66*k,(.70-.35*u)*k,.12*k]};
-const s0=b=>{const O=OR.kreuzung(b,{ziel:[-1.4,1,.0],weite:3.4,ampRy:.30,uhrRy:.30,versteckt:[]});const m=L.mateo(b),r=L.ramon(b),k=D.koffer(b),h=hook(b,'Wer ist DAS denn?',{oben:.075,bis:1.19,breite:.92,akzent:'DAS'});
-  return t=>{const x=TAU0+LANG*t;paar(b,m,r,k,x,{h:.20});wehk(m,x);m.krawatte.zt=t*.35;m.weh([0,.01,-.03],t*.3);KAM0(b,t);m.schau(V(-3.9,1.7,2.0),.3);r.schau(V(-3.9,1.7,2.0),.3);mf(m,t,[[0,'sprung']]);mf(r,t,[[0,'stein']]);m.gl();r.gl();m.krawatte.neu();h(t);mess(b,k.zeichen,t,'koffer')}};
+const s0=b=>{const O=OR.kreuzung(b,{ziel:[-1.4,1,.0],weite:3.4,ampRy:.30,uhrRy:.30,versteckt:[]});rotHinten(b,O);const m=L.mateo(b),r=L.ramon(b),k=D.koffer(b),h=hook(b,'Wer ist DAS denn?',{oben:.075,bis:1.19,breite:.92,akzent:'DAS'});
+  return t=>{const x=TAU0+LANG*t;paar(b,m,r,k,x,{h:HS,Q:SPR,N:KN,kh:1,hk:HK});wehk(m,x);m.krawatte.zt=t*.35;m.weh([0,.01,-.03],t*.3);KAM0(b,t);for(const q of [m,r])q.schau(b.cam.position,.55);mf(m,t,[[0,'sprung']]);mf(r,t,[[0,'sprung',1.05]]);m.gl();r.gl();m.krawatte.neu();h(t);mess(b,k.zeichen,t,'koffer')}};
 // ---------- 1: Rot! Ampel groß, dahinter die Uhr
 const s1r=b=>{const O=OR.kreuzung(b,{ziel:[-3,2,-3],weite:4,ampRy:-.12,uhrRy:.06,schaerfe:.25});const d=b.dauer;O.uhr.setze(8+2/60);return t=>{const p=stufe(0,.10,t);O.uhr.setze(8+(2+stufe(.02,.09,t))/60);O.amp.kopf.scale.setScalar(1+.10*exp(-t*9)*cos(t*28));kamBahn(b,t,[[0,[-3.30,2.36,.30],[-3.40,2.72,-4],39],[d,[-3.28,2.40,-.02],[-3.40,2.75,-4],38]]);b.fokus?.([-3.1,2.85,-2.2],{blende:.25})}};
 // ---------- 2: springt trotzdem. Von vorn links, beide hintereinander
-const s2=b=>{const O=OR.kreuzung(b,{ziel:[-1.4,1,-.4],weite:4});const m=L.mateo(b),r=L.ramon(b),k=D.koffer(b),d=b.dauer;return t=>{const x=kf(t,[[0,-.06],[.35,.17],[d,.72]]);paar(b,m,r,k,x,{h:.34,Q:{A:[-.55,-.98],yaw:-1.16}});wehk(m,x);m.krawatte.zt=t*.7;m.weh([0,.012,-.03],t*.6);{const mx=(m.position.x+r.position.x)/2;b.kamera([lerp(mx,-.9,.35)+1.0,1.0,4.35],[mx-.26,1.28,-.55],49,{t,wackeln:.003,roll:-.02});b.cam.updateMatrixWorld(true)};m.schau(V(-4.4,1.6,2),.4);r.schau(V(-4.4,1.6,2),.4);mf(m,t,[[0,'jubelw']]);mf(r,t,[[0,'stein']]);m.gl();r.gl();m.krawatte.neu()}};
-// ---------- 3: zwei Landungen, das Grinsen friert ein
-const s3=b=>{const O=OR.kreuzung(b,{ziel:[-2.8,1,.4],weite:2.8});const m=L.mateo(b),r=L.ramon(b),k=D.koffer(b),SP2={A:[.05,-1.0],yaw:-1.16},d=b.dauer,X0=TF-.10,H=.52,T1=.10,T2=.10+H,Ts=b.zeit(3,'Schatten');const A=sprungOrt(TF+1,SP),B2=sprungOrt(TF+1,SP2);
+const s2=b=>{const O=OR.kreuzung(b,{ziel:[-1.4,1,-.4],weite:4});const m=L.mateo(b),r=L.ramon(b),k=D.koffer(b),d=b.dauer;return t=>{const x=kf(t,[[0,-.06],[.35,.17],[d,.72]]);paar(b,m,r,k,x,{h:.34,Q:{A:[-.55,-.98],yaw:-1.16}});wehk(m,x);m.krawatte.zt=t*.7;m.weh([0,.012,-.03],t*.6);{const mx=(m.position.x+r.position.x)/2;b.kamera([lerp(mx,-.9,.35)+1.0,1.0,4.35],[mx-.26,1.28,-.55],49,{t,wackeln:.003,roll:-.02});b.cam.updateMatrixWorld(true)};m.schau(V(-4.4,1.6,2),.4);r.schau(V(-4.4,1.6,2),.4);mf(m,t,[[0,'jubelw']]);mf(r,t,[[0,'jubelw',1.1]]);m.gl();r.gl();m.krawatte.neu()}};
+// ---------- 3: zwei Landungen. Mateo richtet Haare und Krawatte, der Pantomime eine halbe Sekunde später auch. Dann merkt er es
+export const kamm=(q,k,x,ober=.205)=>{if(k<=0)return;const A=achsen(q),P=q.k.kopf.localToWorld(V(-.055,ober-.055,lerp(.075,-.055,stufe(0,1,x))));armMisch(q,'r',()=>q._haengen('r'),()=>flach(q,'r',P,{finger:A.li.clone().multiplyScalar(.62).addScaledVector(A.vor,-.45).addScaledVector(A.auf,.45),flaeche:A.auf.clone().negate().addScaledVector(A.li,.55),ellbogen:q._r_(-.95,.10,.35)},.22,{spreiz:.15}),k)};
+export const knotenP=q=>{if(q.krawatte){q.krawatte.neu();return q.krawatte.children[1].position.clone()}const S=q.k.brust.getWorldQuaternion(new T.Quaternion()),a=q.k.oa_l.getWorldPosition(V()).add(q.k.oa_r.getWorldPosition(V())).multiplyScalar(.5);return a.add(V(0,.035,.135).applyQuaternion(S))};
+export const zupft=(q,k,x)=>{if(k<=0)return;const P=knotenP(q).add(V(0,-.012+.020*sin(x*2*PI),0)).addScaledVector(q._r_(1,0,0),.014*sin(x*4*PI)),jetzt=['r'].map(n=>n);for(const n of jetzt)armMisch(q,n,()=>q._haengen(n),()=>kneif(q,n,P.clone().addScaledVector(q._r_(0,0,1),.020),{finger:q._r_(.45,.55,-.55),flaeche:q._r_(.45,-.15,-.85),ellbogen:q._r_(-.95,-.45,.1)},{zei:.42,mit:.5,rin:.6,kle:.65,dau:.4}),k)};
+const s3=b=>{const O=OR.kreuzung(b,{ziel:[-2.8,1,.4],weite:2.8});const m=L.mateo(b),r=L.ramon(b),k=D.koffer(b),SP2={A:[.34,-.80],yaw:-1.16},d=b.dauer,X0=TF-.10,H=.50,T1=.10,T2=.10+H;const A=sprungOrt(TF+1,SP),B2=sprungOrt(TF+1,SP2);
   platsch(b,{t0:T1,ort:[A.x,.02,A.z],n:110,hoch:2.0,weit:1.3,saat:3});platsch(b,{t0:T2,ort:[B2.x,.02,B2.z],n:110,hoch:1.9,weit:1.2,saat:8});
-  return t=>{const x=X0+t;paar(b,m,r,k,x,{h:H,Q:SP2});wehk(m,x);m.krawatte.zt=t;if(x>TF)traegt(m,k,{vor:.04+.25*exp(-(x-TF)*3)*cos((x-TF)*7)});if(x-H>TF){traegtNichts(r,'l',{vor:.04+.25*exp(-(x-H-TF)*3)*cos((x-H-TF)*7)})}const l=t-Ts;
-    schultern(m,.6*stufe(-.3,.1,l));O.nass.ring(0,A.x,A.z,t-T1,1);O.nass.ring(1,B2.x,B2.z,t-T2,1);
-    kamBahn(b,t,[[0,[-3.55,1.05,3.55],[-3.00,1.28,.5],41],[1.1,[-3.40,1.08,3.50],[-2.84,1.24,.45],42],[Ts,[-3.05,1.16,3.40],[-2.76,1.22,.3],42],[d,[-2.95,1.20,3.10],[-2.80,1.20,.25],42]]);
-    const vo=V(-6,1.7,2.4);m.schau(vo.clone().lerp(V(-1.2,1.7,1.6),stufe(-.15,.25,l)),lerp(.4,.55,stufe(-.15,.25,l)));r.schau(vo,.4);mf(m,t,[[0,'jubelw'],[T1+.25,'strahltw'],[T2+.12,'starrlaechel',1,.25],[Ts+.10,'ertappt',1,.3]]);mf(r,t,[[0,'stein']]);m.gl();r.gl();m.krawatte.neu();mess(b,k.zeichen,t,'koffer')}};
+  // a Haare, z Krawatte, M merkt es
+  const a0=.62,z0=1.28,M=b.zeit(3,'Schatten')+.52,spiel=(q,t,o)=>{const ka=stufe(a0,a0+.24,t)*(1-stufe(z0-.02,z0+.20,t)),kz=stufe(z0+.02,z0+.26,t)*(1-stufe(z0+.62,z0+.86,t));if(kz>0)zupft(q,kz,(t-z0-.24)/.42);else kamm(q,ka,(t-a0-.22)/.34,o)};
+  return t=>{const x=X0+t;paar(b,m,r,k,x,{h:H,Q:SP2,N:V(-.55,0,1).normalize()});wehk(m,x);m.krawatte.zt=t;const l=t-M;if(x>TF)traegt(m,k,{vor:.04+.25*exp(-(x-TF)*3)*cos((x-TF)*7)});if(x-H>TF)traegtNichts(r,'l',{vor:.04+.25*exp(-(x-H-TF)*3)*cos((x-H-TF)*7)});
+    schultern(m,.8*stufe(-.05,.15,l));schultern(r,.8*stufe(.20,.40,l));O.nass.ring(0,A.x,A.z,t-T1,1);O.nass.ring(1,B2.x,B2.z,t-T2,1);
+    kamBahn(b,t,[[0,[-3.75,1.10,3.45],[-3.00,1.30,.5],43],[.62,[-4.35,1.45,2.75],[-2.70,1.46,.52],43],[1.6,[-4.40,1.52,2.55],[-2.62,1.50,.50],42],[d,[-4.36,1.55,2.40],[-2.60,1.52,.48],41]]);
+    const vo=V(-5.2,1.75,2.6),zu=V(-4.6,1.72,-.55);if(t>.55)spiel(m,t,.225);if(t-H>.55)spiel(r,t-H,.215);
+    m.schau(vo.clone().lerp(r.k.kopf.getWorldPosition(V()).add(V(0,.05,0)),stufe(-.08,.22,l)),lerp(.35,.62,stufe(-.08,.22,l)));r.schau(vo.clone().lerp(b.cam.position,stufe(.15,.4,l)),.4);
+    const F=[[0,'jubelw'],[T1+.25,'strahltw'],[a0+.05,'selig',.9,.25],[z0+.05,'schalkw',1.1,.25]];mf(m,t,[...F,[M-.02,'schreck',.9,.14]]);mf(r,t,nach(F,H,1.1));m.gl();r.gl();m.krawatte.neu();mess(b,k.zeichen,t,'koffer')}};
 // ---------- 4: das weiße Gesicht über der Schulter
 export const GP=[-4.75,1.55];
 const s4=b=>{const O=OR.kreuzung(b,{ziel:[GP[0],1.4,GP[1]],weite:1.8});const m=L.mateo(b),r=L.ramon(b),d=b.dauer,Tw=b.zeit(4,'weißem'),Tz=b.zeit(4,'Gesicht')+.40;
   return t=>{const u=stufe(.10,Tw+.10,t),z=t-Tz,ho=q=>stufe(0,.10,q)*(1-.75*stufe(.7,1.0,q));steh(m,GP[0]-.14,GP[1],.05,t,{y:GH,beugen:.02,kopf:[0,-.10*stufe(Tw,Tw+.3,t),.05*u],tief:.02});m._haengen('l',{ab:.16});steh(r,GP[0]+lerp(.02,.215,u),GP[1]-.33,-.03,t,{y:GH+.08*u,beugen:.05,neigen:lerp(.0,-.10,u),kopf:[.02,0,-.12*u]});schultern(m,1.5*ho(z));schultern(r,1.5*ho(z-.42));
     kamBahn(b,t,[[0,[GP[0]+.10,1.84,GP[1]+1.78],[GP[0]+.02,1.74,GP[1]],37],[d,[GP[0]+.12,1.83,GP[1]+1.45],[GP[0]+.055,1.75,GP[1]],37]]);
     const nv=V(GP[0]-.3,1.85,GP[1]+3);m.schau(nv.clone().lerp(V(GP[0]+1.6,1.74,GP[1]+.25),stufe(Tw-.05,Tw+.30,t)*(1-stufe(0,.12,z))).lerp(V(GP[0],1.8,GP[1]+2),stufe(0,.12,z)),.45);r.schau(b.cam.position,.5);r.brauen(0,.0,.0);
-    mf(m,t,[[0,'starrlaechel'],[Tw+.05,'ertappt',1,.25],[Tz,'schreck',1,.10]]);mf(r,t,[[0,'stein'],[Tw+.15,'braue',1,.3],[Tz+.42,'schreck',1,.10],[Tz+1.05,'braue',1,.3]]);m.gl();r.gl();m.krawatte.neu()}};
+    mf(m,t,[[0,'starrlaechel'],[Tw+.05,'ertappt',1,.25],[Tz,'schreck',1,.10]]);mf(r,t,[[0,'starrlaechel',1.05],[Tw+.40,'ertappt',1.05,.2],[Tz+.42,'schreck',1.05,.10]]);m.gl();r.gl();m.krawatte.neu()}};
 // ---------- 5: Drehung, dann Naseputzen. Der Pantomime bleibt immer hinter ihm
 // Trippelschritte beim Drehen: k Stärke
 export const trippel=(m,t,k,f=13)=>{if(k<=0)return;for(const [n,s,o] of [['l',1,0],['r',-1,PI]]){const a=Math.max(0,sin(t*f+o));m.fuss(n,m._p(.108*s,.055*a*k,.012*s+.03*k*cos(t*f+o)),{spitze:.3*a*k})}m.updateMatrixWorld(true)};
@@ -42,9 +53,9 @@ const s5=b=>{const O=OR.kreuzung(b,{ziel:[GP[0],1,GP[1]],weite:3,sonne:[.70,.62,
     // Bahn hinter Mateo herum
     const R=.70,a=yr+PI-.62*stufe(T2+.2,T2+.7,t);steh(r,GP[0]-.12+sin(a)*R,GP[1]+cos(a)*R,yr,t,{y:GH,drehen:.35*(stufe(T2-.15,T2+.2,t)-stufe(T2+.3,T2+.7,t)),beugen:.04+.16*zn(q2)+.12*ru(q2),kopf:[.10*zn(q2)+.18*ru(q2),0,0]});trippel(r,t,t>T2-.05&&t<T2+.55?1.4:0,16);
     traegt(m,k,{vor:.04-.2*sin(PI*u)});traegtNichts(r,'l');nase(m,zn(q1),0,1,tu);nase(r,zn(q2),0,2);tu.visible=zn(q1)>.35;
-    const g=stufe(T1-.15,T2+.75,t);const w=lerp(.35,PI+.30,g),ho=lerp(5.2,1.98,stufe(T1+.2,T2+1.0,t)),ra=lerp(2.9,2.62,stufe(T1+.2,T2+1.0,t)),zi=V(GP[0]-.12-.17*stufe(T2+.2,T2+1,t),lerp(1.0,1.55,g),GP[1]+.12*g);b.kamera([GP[0]-.12-.17*stufe(T2+.2,T2+1,t)+sin(w)*ra*.9,ho,GP[1]+cos(w)*ra],[zi.x,zi.y,zi.z],lerp(42,38,g),{t,wackeln:.003});b.cam.updateMatrixWorld(true);
+    const g=stufe(T1-.15,T2+.75,t);const w=lerp(.35,PI+.30,g),ho=lerp(3.25,1.98,stufe(T1+.2,T2+1.0,t)),ra=lerp(2.15,2.95,stufe(T1-.35,T1+.35,t))-.40*stufe(T2+.2,T2+1.0,t),zi=V(GP[0]-.12-.17*stufe(T2+.2,T2+1,t),lerp(1.35,1.55,g),GP[1]+.12*g);b.kamera([GP[0]-.12-.17*stufe(T2+.2,T2+1,t)+sin(w)*ra*.9,ho,GP[1]+cos(w)*ra],[zi.x,zi.y,zi.z],lerp(42,38,g),{t,wackeln:.003});b.cam.updateMatrixWorld(true);
     m.schau(m._p(.0,1.7,3),.3);if(t<Tn)m.schau(m._p(lerp(0,-1.4,stufe(T2+.2,T2+.5,t)),1.7,2),.45);r.schau(r._p(0,1.6,3),.3);
-    mf(m,t,[[0,'schreck'],[T1+.5,'argwohn',1,.2],[Tn+.05,'uff',1,.2],[Tn+.42,'klemmt',1,.1],[Tn+1.3,'argwohn',1,.2]]);mf(r,t,[[0,'stein'],[Tn+.45,'uff',1,.2],[Tn+.80,'klemmt',1.2,.1],[Tn+1.6,'stein',1,.2]]);m.krawatte.weh=[0,0,0];m.gl();r.gl();m.krawatte.neu()}};
+    mf(m,t,[[0,'schreck'],[T1+.5,'argwohn',1,.2],[Tn+.05,'uff',1,.2],[Tn+.42,'klemmt',1,.1],[Tn+1.3,'argwohn',1,.2]]);mf(r,t,[[0,'schreck'],[T1+.8,'argwohn',1.1,.2],[Tn+.45,'uff',1,.2],[Tn+.80,'klemmt',1.2,.1],[Tn+1.6,'argwohn',1.1,.2]]);m.krawatte.weh=[0,0,0];m.gl();r.gl();m.krawatte.neu()}};
 // ---------- 6: schleichen, drei schnelle Schritte, Vollbremsung
 export const BAHN=[[-4.75,2.1],[-4.75,-.9]];
 const wegS=q=>q<0?0:q<.72?.62*stufe(-.2,.9,q)*1.1:q<1.22?.62*stufe(-.2,.9,.72)*1.1+3.0*(q-.72):.62*stufe(-.2,.9,.72)*1.1+1.5+.22*(1-exp(-(q-1.22)*9));

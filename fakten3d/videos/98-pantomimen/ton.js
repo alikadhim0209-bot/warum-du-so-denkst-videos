@@ -19,7 +19,7 @@ a(.0,.10,'effekt-swish',.40,{tempo:.8}),a(.0,.45,'effekt-hop',.34),
 // ---- 1 Rot, 2 Seitensprung, zweimal
 a(rot,.02,'effekt-ding',.30),a(rot,.20,'alltag-schloss_klick',.20),a(spr,.12,'effekt-hop',.42),a(spr,.30,'effekt-swish',.24),a(spr,.80,'effekt-hop',.36,{tempo:.9}),a(spr,.95,'effekt-swish',.22,{tempo:.85}),
 // ---- 3 zwei Landungen
-a(und,.04,'effekt-splash',.55),a(und,.56,'effekt-splash',.45,{tempo:.92}),a(sch,.10,'effekt-boing',.24,{tempo:.75}),
+a(und,.04,'effekt-splash',.55),a(und,.56,'effekt-splash',.45,{tempo:.92}),a(sch,.54,'effekt-boing',.24,{tempo:.75}),
 // ---- 4 beide erschrecken
 a(ges,.36,'mensch-erschrecken_mann',.55),a(ges,.78,'mensch-erschrecken_mann_2',.46,{tempo:.9}),a(ges,1.02,'effekt-squeak',.18,{tempo:1.3}),
 // ---- 5 Drehung, zweimal schnäuzen
@@ -35,7 +35,7 @@ a(schr,.10,'effekt-squeak',.22,{tempo:.9}),a(schr,.28,'alltag-stoff_jacke',.26,{
 // ---- 11 Hüften, zeigen
 a(nach,.18,'alltag-stoff_jacke',.40),a(nach,.54,'alltag-stoff_jacke',.32),a(ihn,.02,'mensch-schnauben_wut',.50),a(ihn,.36,'mensch-schnauben_wut',.34,{tempo:.85}),a(ihn,.02,'effekt-swish',.30),a(ihn,.36,'effekt-swish',.26),
 // ---- Lucía, dann der ganze Bus
-a(kein,S11+.35,'alltag-tasse_ab',.28),a(kein,S11+.70,'neu-frau_prustet_los',.62),
+a(kein,S11+.10,'alltag-tasse_ab',.28),a(kein,S11+.34,'neu-frau_prustet_los',.62),
 ...[.02,.20,.42,.62,.86,1.05].map((d,i)=>a(kein,S12+d,'neu-klaps_stoff',.34,{tempo:1+.07*(i%3)})),a(kein,S12+.30,'effekt-squeak',.16,{tempo:.8}),a(kein,S12+.95,'effekt-squeak',.14,{tempo:.7}),a(kein,S12+.45,'mensch-brueder_lachen',.44),a(kein,S12+1.05,'neu-mann_lacht_tief',.38),a(kein,S12+1.25,'neu-frau_prustet_los',.32,{tempo:1.1}),a(kein,S12+.75,'effekt-creak',.24),a(kein,S12+1.35,'effekt-creak',.22,{tempo:.9}),a(kein,S12+2.10,'effekt-boing',.26,{tempo:.7}),
 // ---- 13 Bogotá, Wachwechsel
 a(bog,.0,'effekt-trommel',.34),a(ver,.38,'alltag-schritte_stein',.36),a(dur,.10,'effekt-hop',.40),a(dur,.50,'effekt-thud',.40),a(dur,.72,'effekt-swish',.30),a(pan,.03,'effekt-tada',.32),a(pan,.13,'effekt-plopp',.28),a(pan,.27,'effekt-plopp',.28,{tempo:1.15}),
@@ -54,6 +54,6 @@ a(bue,.05,'effekt-creak',.30),a(aus,-.10,'alltag-stoff_jacke',.26),a(sta,-.12,'e
 a(ste,.10,'neu-klaps_stoff',.50),a(ste,.30,'neu-klaps_stoff',.50,{tempo:1.05}),a(ste,.66,'effekt-swish',.28),...[.35,.70,1.05,1.40,1.75].map((d,i)=>a(unt,d,'alltag-stoff_jacke',.26,{tempo:1.5})),{klang:'horror-spannung_steigt',ab:pol,versatz:-2.40,von:2.0,bis:pol,vol:.26,rein:.4,raus:.02},a(pol,-.02,'neu-trommelwirbel_stopp',.34),
 a(pol,.0,'effekt-einschlag',.42),a(pol,.08,'effekt-tada',.38),
 // ---- 23 Zettel, Lachen
-a(den,.02,'alltag-papier_leicht',.40),a(den,.85,'effekt-swish',.18),a(ausg,-.10,'mensch-erschrecken_mann_2',.30),a(ausg,.48,'mensch-brueder_lachen',.52),a(ausg,.95,'neu-mann_lacht_tief',.42),
+a(den,.02,'alltag-papier_leicht',.40),a(den,.85,'effekt-swish',.18),a(den,.10,'mensch-erschrecken_mann_2',.34),a(ausg,.48,'mensch-brueder_lachen',.52),a(ausg,.95,'neu-mann_lacht_tief',.42),
 // ---- 24 Anlauf, Absprung, der nächste Schatten
 a(end,.35,'effekt-squeak',.12,{tempo:1.2}),a(spi,-.05,'neu-schritte_nass',.34),{klang:'alltag-schritte_stein',ab:spi,versatz:-.10,dauer:.85,vol:.30,tempo:1.4,raus:.05},a(sel,.08,'effekt-hop',.46),a(sel,.24,'effekt-swish',.40,{tempo:.8}),a(sel,.42,'effekt-hop',.36,{tempo:.9})];
