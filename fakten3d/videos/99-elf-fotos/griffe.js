@@ -2,7 +2,9 @@
 import {T,V,kf,lerp,clamp,stufe} from 'fakten3d';
 export const PI=Math.PI,sin=Math.sin,cos=Math.cos,abs=Math.abs,exp=Math.exp,s1=(t,a,b)=>stufe(a,b,t);
 // ---------- Kamera: [Zeit,Ort,Ziel,Winkel,Roll]; zwei Einträge im Abstand .0001 = harter Schnitt
-export const kamBahn=(b,t,K,o={})=>{const Q=K.map(([z,p,q,f,r=0])=>[z,[...p,...q,f,r]]),k=kf(t,Q);b.kamera(k.slice(0,3),k.slice(3,6),k[6],{t,roll:k[7],wackeln:.003,...o});b.cam.updateMatrixWorld(true);return V(...k.slice(0,3))};
+export const kamBahn=(b,t,K,o={})=>{const Q=K.map(([z,p,q,f,r=0])=>[z,[...p,...q,f,r]]),k=kf(t,Q);b.kamera(k.slice(0,3),k.slice(3,6),k[6],{t,roll:k[7],wackeln:.003,...o});b.cam.updateMatrixWorld(true);vorn(b,V(...k.slice(3,6)));return V(...k.slice(0,3))};
+// weiches Licht von vorn: wandert mit der Kamera, am Ziel immer gleich hell
+export const vorn=(b,Z)=>{const l=b._kl;if(!l)return;const c=b.cam.position,d=c.distanceTo(Z);l.position.copy(c).add(V(0,.22*d,0)).add(V(-.16*d,0,0).applyQuaternion(b.cam.quaternion));l.intensity=(b._klk??1)*d**1.6};
 export const wisch=(b,t,lage)=>{const c=b.cam,v=lage(t-1/50),d=b._camV??=new T.PerspectiveCamera();d.aspect=c.aspect;d.near=c.near;d.far=c.far;d.fov=v[2]||c.fov;d.position.set(...v[0]);d.lookAt(...v[1]);d.updateProjectionMatrix();d.updateMatrixWorld();c.updateMatrixWorld(true);b._wisch=new T.Matrix4().multiplyMatrices(d.projectionMatrix,d.matrixWorldInverse).multiply(new T.Matrix4().multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse).invert())};
 // ---------- Greifen
 // Zylinder umfassen: P = Punkt auf der Achse (Welt), achse = oben, flaeche = von der Hand zur Achse. r = Radius (Welt)
