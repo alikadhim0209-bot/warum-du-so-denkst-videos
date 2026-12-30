@@ -13,12 +13,13 @@ export function halte(m,n,h,P,vor,auf,ell){legH(h,P,vor,auf);const s=n==='l'?1:-
 // Zeigefinger der anderen Hand auf eine Taste. auf 0 = berührt, 1 = 3 cm davor
 export function tippe(m,n,h,K,ab=0,seit=0){const s=n==='l'?1:-1,A=V(0,0,1).applyQuaternion(h.quaternion),O=V(0,1,0).applyQuaternion(h.quaternion),R=V(1,0,0).applyQuaternion(h.quaternion),Z=h.localToWorld(V(K[0]+seit,K[1],K[2]+.0012)).addScaledVector(A,.034*ab);const fi=O.clone().multiplyScalar(.62).addScaledVector(A,-.72).addScaledVector(R,-s*.22).normalize();return kuppe(m,n,Z,{finger:fi,flaeche:O.clone().multiplyScalar(-.55).addScaledVector(A,-.62).addScaledVector(R,-s*.45),ellbogen:m._r_(s*.8,-.75,-.1)},{zei:.10,dau:.45})}
 // ---------- Sitzen auf Stufe i (1..6); fs = Stufe der Füße
-export function setz(m,i,x,t,{fs=i-2,yaw=0,vor=.02,weit=.12,op={},fuesse=true,z=0}={}){const y0=SH*Math.max(0,fs),z0=stufeOben(i).z+vor+z;m.position.set(x,y0,z0);m.rotation.set(0,yaw,0);m.updateMatrixWorld(true);m.sitzen(t,SH*(i-Math.max(0,fs)),{beugen:.10,...op});if(fuesse)for(const [n,s] of [['l',1],['r',-1]])m.fuss(n,m._p(s*weit,0,(stufeOben(Math.max(1,fs+0)).z+(fs<1?.42:.0)-z0)*1+(fs<1?0:.02)),{drehung:.10});m.updateMatrixWorld(true)}
+export const sitzAuf=i=>({y:SH*i});// Höhe der Sitzfläche für den Bademantel
+export function setz(m,i,x,t,{fs=i-2,yaw=0,vor=.02,weit=.12,op={},fuesse=true,z=0}={}){const y0=SH*Math.max(0,fs),z0=stufeOben(i).z+vor+z;m.sitz=sitzAuf(i);m.position.set(x,y0,z0);m.rotation.set(0,yaw,0);m.updateMatrixWorld(true);m.sitzen(t,SH*(i-Math.max(0,fs)),{beugen:.10,...op});if(fuesse)for(const [n,s] of [['l',1],['r',-1]])m.fuss(n,m._p(s*weit,0,(stufeOben(Math.max(1,fs+0)).z+(fs<1?.42:.0)-z0)*1+(fs<1?0:.02)),{drehung:.10});m.updateMatrixWorld(true)}
 // Handy in Betrachterhaltung (Schirm zum Gesicht) für Sitzende
 export const VOR=V(0,.80,-.60),AUF=V(0,.60,.80);
 export const schoss=(m,n,o=[.13,.64,.40])=>{};
 // Hand auf den eigenen Oberschenkel / das Knie legen (Welt aus Knochen)
-export const knie=(m,n,u=.72)=>{const a=m.k['os_'+n].getWorldPosition(V()),c=m.k['us_'+n].getWorldPosition(V());const s=n==='l'?1:-1;flach(m,n,a.lerp(c,u).add(V(0,.082*m.scale.y,.0)),{finger:m._r_(-s*.25,-.22,1),flaeche:V(0,-1,.05),ellbogen:m._r_(s*.8,-.4,-.3)},.18,{dau:.2})};
+export const knie=(m,n,u=.72)=>{const a=m.k['os_'+n].getWorldPosition(V()),c=m.k['us_'+n].getWorldPosition(V());const s=n==='l'?1:-1;const st=(c.y-a.y)/c.distanceTo(a),fy=m.name==='theo'?Math.max(-.22,Math.min(.05,st-.12)):-.22;const auf=m.name==='theo'?(.082*m.scale.y+.044)/Math.sqrt(1-st*st)-.003:.082*m.scale.y;/* Theo: Hand liegt auf dem Bademantel */flach(m,n,a.lerp(c,u).add(V(0,auf,.0)),{finger:m._r_(-s*.25,fy,1),flaeche:V(0,-1,.05),ellbogen:m._r_(s*.8,-.4,-.3)},.18,{dau:.2})};
 
 // Blick aus Theos Augen: eigene Brille, Haare und Brauen ausblenden
 export const ich=(m,an)=>{for(const [n,o] of Object.entries(m.teile))if(/haar|brau|wimper|bart/.test(n)&&o?.isObject3D){o._v0??=o.visible;o.visible=an?false:o._v0}for(const o of Object.values(m.zubehoer))if(o?.isObject3D)o.visible=!an};
