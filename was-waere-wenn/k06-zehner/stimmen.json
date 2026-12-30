@@ -1,0 +1,22 @@
+{
+ "DIETER": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ "EISMANN": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ "KIND": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ "N": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ }
+}

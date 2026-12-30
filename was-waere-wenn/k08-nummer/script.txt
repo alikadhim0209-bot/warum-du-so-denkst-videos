@@ -1,0 +1,21 @@
+# Nummer 48 wartet seit 11 TAGEN
+
+## 01 nummer
+N: Seit elf Tagen wartet Herr Brandt auf die Achtundvierzig. [p0.3]
+N: Tag eins. Er hat einen Zettel gezogen und sucht einen Stuhl. Eine Tür steht offen. An der Tür steht siebenundvierzig. [p0.2]
+BRANDT: Oh. Gleich dran. [p0.4]
+N: Am Abend sitzen da sechs Leute. Wo einer wartet, warten bald alle. [p0.3]
+N: Tag vier. Zwanzig Leute. Streit um den Fensterplatz. Eine Frau bringt Suppe. [p0.2]
+BRANDT: Toller Service hier. [p0.4]
+N: Tag sechs. Jemand beschwert sich über die alten Zeitschriften. Am nächsten Morgen liegen neue da. [p0.4]
+N: Tag neun. Frau Möller wird sechzig. Alle singen. Ganz hinten singt ein Mann im Schlafanzug. [p0.5]
+N: Tag elf, zweiundzwanzig Uhr. Herrn Brandt reicht es. Er klopft an die letzte Tür. [p0.8]
+N: Dahinter stehen vier Leute im Schlafanzug. Vier Zahnbürsten. [p0.5]
+BRANDT: Wann ist denn die Achtundvierzig dran?
+VATER: Die Achtundvierzig wohnt gegenüber. [p1.0]
+BRANDT: Und warum sagen Sie nichts?
+VATER: Ich dachte, Sie gehören zu meiner Frau.
+MUTTER: Ich dachte, zu dir. [p0.6]
+N: Herr Brandt guckt auf seinen Zettel. Da ist Senf dran. [p0.5]
+N: Draußen, am Wurststand, ruft jemand. Ganz heiser. [p0.2]
+WURSTMANN: Achtundvierzig!

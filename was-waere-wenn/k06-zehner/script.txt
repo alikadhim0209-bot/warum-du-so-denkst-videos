@@ -1,0 +1,23 @@
+# Er steht seit 6 STUNDEN auf dem Zehner
+
+## 01 zehner
+N: Um vierzehn Uhr steht ein Mann auf dem Zehner. [p0.2]
+KIND: Spring!
+DIETER: Ich will gar nicht springen!
+KIND: Das sagen alle! [p0.4]
+N: Um fünfzehn Uhr ruft das ganze Bad seinen Namen. Keiner weiß, wie er heißt. Sie nehmen Günter. [p0.4]
+N: Der Bademeister sagt durch: Bitte macht dem Mann keinen Druck. Dann zählen alle zusammen von zehn rückwärts. Viermal. [p0.4]
+N: Um sechzehn Uhr klettert der Eismann hoch und hält seine Hände fest. Beide. [p0.2]
+DIETER: Ich muss doch nur kurz ...
+EISMANN: Atmen, Günter. [p0.4]
+N: Um siebzehn Uhr macht Frau Krause es ihm vor. Sie ist neunundsiebzig. Mit Salto. [p0.5]
+N: Um achtzehn Uhr kommt die Blaskapelle. Am Kiosk gibt es jetzt Günter-Pommes. [p0.3]
+N: Um neunzehn Uhr schläft der Eismann ein. Er lässt nicht los. [p0.5]
+N: Um zwanzig Uhr ist es dunkel. So dunkel, dass keiner mehr Günter sieht. [p0.5]
+KIND: Warum geht das Licht nicht an?
+DIETER: Das versuche ich seit vierzehn Uhr! [p0.8]
+N: Klick. [p0.8]
+N: Er heißt Dieter. Er ist der Elektriker. [p0.6]
+N: Das ganze Bad jubelt. Dieter nimmt seinen Werkzeugkasten und will zur Leiter. [p0.3]
+N: Da steht Frau Krause. [p0.4]
+KIND: Und jetzt spring!

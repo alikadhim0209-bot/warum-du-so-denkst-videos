@@ -1,0 +1,19 @@
+# Dieser Bademeister hat in 30 Jahren NIEMANDEN gerettet
+
+## 01 strand
+N: Dreißig Jahre Bademeister. Gerettet: null. So steht es auf der Tafel am Strand. [p0.3]
+CHEFIN: Herr Olsen, wofür bezahlen wir Sie eigentlich? [p0.4]
+N: Am Montag kommt Rico. Rico hat Muskeln und eine Pfeife. [p0.3]
+N: Zehn Uhr. Eine Luftmatratze treibt ab. Darauf schläft Herr Schmitz. Rico rettet ihn. [p0.3]
+N: Halb elf. Rico rettet eine Gummiente. [p0.3]
+N: Elf Uhr. Rico rettet drei Damen. Sie können stehen. [p0.4]
+N: Zwölf Uhr. Elf Rettungen. Alle klatschen. Rico ist ein Held. Rico kann nicht mehr. [p0.4]
+RICO: Warum treibt hier alles weg? [p0.5]
+N: Dienstag, sechs Uhr früh. Der Strand ist leer. Nur Herr Olsen steht im Wasser. Er wirft einen Apfel hinein und guckt, wohin er schwimmt. [p0.4]
+N: Dann zieht er die Bojen vier Meter nach links. [p0.6]
+N: Das Meer zieht jeden Tag woanders. Und jeden Morgen war er vor allen da. [p0.5]
+RICO: Dreißig Jahre? Warum haben Sie nie was gesagt?
+OLSEN: War ja nie was. [p0.8]
+N: Zehn Uhr. Die Luftmatratze treibt ab. Und stupst an eine Boje. Herr Schmitz schläft weiter. [p0.5]
+N: Am Abend wischt Rico die Elf von der Tafel. Er schreibt eine Null. [p0.3]
+N: Und malt einen Stern dahinter.

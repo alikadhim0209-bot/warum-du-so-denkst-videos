@@ -1,0 +1,22 @@
+# Dieser Junge ist auf 7 Klassenfotos. Er wird nie ÄLTER.
+
+## 01 foto
+N: Auf sieben Klassenfotos steht derselbe Junge. [p0.3]
+N: Frau Lindner ist neu. Sie hängt die vierten Klassen auf. Jedes Jahr ein Foto, jedes Jahr andere Kinder. [p0.3]
+N: Vor sieben Jahren. Zweite Reihe, ganz links. Roter Pullover, Loch am Ellbogen. [p0.3]
+N: Vor sechs Jahren. Zweite Reihe, ganz links. Dasselbe Loch. [p0.3]
+N: Vor fünf. Vor vier. Vor drei. Er ist immer zehn. [p0.6]
+LINDNER: Wer ist das?
+HAUSMEISTER: Der? Der kommt jedes Jahr. [p0.5]
+N: Sie schlägt die alten Klassenbücher auf. Sieben Fotos. Sieben verschiedene Namen. [p0.6]
+N: Heute um zehn ist wieder Fototag. Alle stehen schon. Frau Lindner zählt nach. Zweite Reihe, ganz links: Der Platz ist leer. [p0.5]
+N: Es klopft. [p0.8]
+N: Vor der Tür steht der Junge. Und noch einer. Und noch einer. [p0.5]
+N: Sieben Brüder. Der Kleinste ist elf, der Größte siebzehn. Keiner trägt den Pullover. [p0.5]
+LINDNER: Und wo ist er?
+N: Die Brüder gehen zur Seite. [p0.6]
+MINA: Hier. Ich bin Nummer acht. [p0.4]
+N: Er geht ihr bis zu den Knien. [p0.3]
+N: Klick. Zweite Reihe, ganz links. [p0.5]
+LINDNER: Dann hat der Pullover jetzt endlich frei?
+MINA: Nee. Mama ist im achten Monat.

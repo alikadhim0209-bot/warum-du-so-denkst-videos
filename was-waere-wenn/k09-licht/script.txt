@@ -1,0 +1,22 @@
+# Sie wohnt ALLEIN. Um 2:14 Uhr brennt unten Licht.
+
+## 01 licht
+N: Um zwei Uhr vierzehn geht unten das Licht an. Jede Nacht. [p0.3]
+N: Ines wohnt allein. [p0.6]
+N: Montag. Die Haustür steht offen. Der Käse ist weg. [p0.3]
+N: Dienstag schließt sie ab. Um zwei Uhr vierzehn geht das Licht an. Der Schlüssel steckt. Von innen. [p0.6]
+N: Sie fragt den Nachbarn. [p0.1]
+NACHBAR: Bei mir ist nachts alles ruhig. Nur der Hund ist morgens immer so müde. [p0.4]
+N: Mittwoch streut sie Mehl auf den Boden und nimmt die Bratpfanne mit ins Bett. [p0.3]
+N: Um eins fallen ihr die Augen zu. [p0.5]
+N: Zwei Uhr vierzehn. Licht. Die Treppe knarrt. Neben dem Bett atmet etwas. [p1.0]
+N: Am Morgen ist im Mehl ein Fuß. Groß. Nackt. Ines stellt ihren daneben. [p0.6]
+N: Er passt. [p0.8]
+INES: Das bin ja ich. [p0.4]
+N: Die Spur geht zur Haustür hinaus. Bis mitten auf die Straße. [p0.5]
+N: Da kommt eine zweite dazu. Vier Pfoten. [p0.4]
+N: Zurück laufen sie nebeneinander. Bis an ihr Bett. [p0.6]
+N: Bruno, der Hund von nebenan. Er bringt sie jede Nacht heim. Der Käse ist sein Lohn. [p0.6]
+N: Donnerstag, zwei Uhr vierzehn. Auf dem Tisch steht ein Teller mit seinem Namen. [p0.3]
+INES: Nabend, Bruno. [p0.5]
+N: Er frisst auf, bringt sie ins Bett und macht das Licht aus.
