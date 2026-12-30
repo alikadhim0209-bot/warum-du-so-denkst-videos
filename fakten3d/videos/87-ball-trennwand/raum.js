@@ -1,7 +1,7 @@
 // Das Wartezimmer. Aruns Platz an der Rückwand zwischen zwei Trennwänden, die Frau gegenüber
 import {T,V,clamp,lerp,zufall,stufe} from 'fakten3d';import * as W from 'welt';import {marke} from '../../engine/marke.js';
 const {PI,sin,cos,abs}=Math;
-export const KAN='die-psyche',WX=.85,WZ=.15,WA=1.95,WH=2.05,ZH=-1.9,ZV=4.4,RB2=2.9,ST=[0,0,-.75],SH=.46,FR=[.30,0,2.35],TI=[.93,.50,2.34],PLAKAT=[.405,1.53,.40],STAENDER=[.60,0,-.22];
+export const KAN='die-psyche',WX=.85,WZ=.15,WA=1.95,WH=2.05,ZH=-1.9,ZV=4.4,RB2=2.9,ST=[0,0,-.75],SH=.46,FR=[.30,0,2.35],TI=[.93,.50,2.34],PLAKAT=[.45,1.53,.52],STAENDER=[.60,0,-.22];
 const gr=(b,e)=>{const g=new T.Group();(e||b.s).add(g);return g};
 export const bau=(b,e,fn,saat=5)=>{const B=new W.Bauer(b,saat);fn(B);const g=B.ende();(e||b.s).add(g);g.tick=t=>B.ticks?.forEach(f=>f(t));g.tick(0);return g};
 // eine Trennwand: s=-1 links, +1 rechts. Seitenteil und Vorderflügel, grauer Filz in heller Leiste, bis zum Boden
@@ -22,7 +22,7 @@ export function raum(b,o={}){const g=gr(b),R={g};b.umgebung('wohnung',{staerke:.
     B.in([-1.05,0,ZV-.02],[0,PI,0],1,()=>W.zimmertuer(B,{w:.92,h:2.06,farbe:'seide:#eee8da'}));B.stab([-.30,1.66,ZV-.05],[.40,1.66,ZV-.05],.012,'holz:#b98b57');for(let i=0;i<4;i++)B.stab([-.22+i*.18,1.66,ZV-.06],[-.22+i*.18,1.69,ZV-.13],.008,'metall:#aab0b4');B.polster(.30,.74,.11,'stoff:#6c8a72',[-.04,.90,ZV-.14],null,{r:.05,bauch:.25});B.polster(.26,.58,.10,'stoff:#c98a4a',[.32,1.06,ZV-.14],null,{r:.05,bauch:.25});W.topfpflanze(B,{pos:[2.35,0,ZV-.5],s:1.25});W.heizkoerper(B,{pos:[1.35,0,ZV-.02],rot:[0,PI,0],w:1.3,h:.5})}
   },23);
   R.wl=wand(b,-1);R.wr=wand(b,1);if(o.stuhl!==false)R.stuhl=stuhl(b,ST[0],ST[2],0);
-  R.plakat=marke(KAN,{breite:PLAKAT[2],stil:'plakat',farbe:'#fdf6df',grund:'#2f6f78',pos:[PLAKAT[0],PLAKAT[1],ZH+.008],eltern:g});if(o.staender!==false)R.staender=staender(b);
+  bau(b,g,B=>B.q(.58,.42,.006,'matt:#2f6f78',[PLAKAT[0],PLAKAT[1]-.21,ZH+.004],null,{r:.002}));R.plakat=marke(KAN,{breite:PLAKAT[2],stil:'gemalt',farbe:'#fdf6df',pos:[PLAKAT[0],PLAKAT[1],ZH+.0085],eltern:g});if(o.staender!==false)R.staender=staender(b);
   if(o.gegen!==false){R.fstuhl=stuhl(b,FR[0],FR[2],PI,'#b98a5a');bau(b,g,B=>{B.kontakt(.7,.5,[TI[0],0,TI[2]]);B.q(.58,.028,.42,'holz:#c69a66',[TI[0],TI[1]-.028,TI[2]],null,{r:.008});for(const x of [-1,1])for(const z of [-1,1])B.stab([TI[0]+x*.24,TI[1]-.03,TI[2]+z*.16],[TI[0]+x*.26,0,TI[2]+z*.18],.014,'holz:#b98b57',{seg:12})});if(o.vorn)stuhl(b,-.35,2.45,PI,'#5b7a86')}
   // Licht: Tag durch das Fenster vorn rechts oben, weich
   b.licht({sonne:[2.6,4.6,4.2],farbe:'#ffe9c8',staerke:o.sonne??2.9,umgebung:.62,weite:o.weite??3.0,ziel:o.ziel||[0,.9,-.4],weich:6});b.aufheller(.45);return R}

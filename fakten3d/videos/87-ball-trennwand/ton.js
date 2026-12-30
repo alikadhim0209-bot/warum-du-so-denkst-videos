@@ -12,13 +12,13 @@ export default [{ende:.015,ab:0},
 // ---- Musik
 {klang:'musik-froehlich_ukulele',ab:0,bis:der,schleife:true,vol:.10,raus:.5},fl('musik-verspielt_1',win,0,A(8,'Jetzt'),.09,{rein:.3,raus:.8}),fl('musik-spannung_1',ken,.3,re,.09,{rein:.6,raus:.6}),fl('musik-verspielt_1',also,-.1,oder,.09,{rein:.3,raus:.4}),fl('musik-warm_1',oder,.9,kein,.09,{rein:.8,raus:.3}),fl('musik-froehlich_ukulele',kein,0,null,.11,{rein:.2,raus:.02}),
 // 0 Fang im Flug, Landung auf dem Stuhl, Wurf
-a(0,.03,'neu-klaps_stoff',.30),a(0,.27,'alltag-stuhl_knarrt',.20,{von:.5}),a(kei,-1.02,'effekt-swish',.26),
+a(0,.03,'neu-klaps_stoff',.30),a(0,.27,'alltag-stuhl_knarrt',.20,{von:.5}),a(0,.94,'effekt-swish',.26),a(kei,-.36,'effekt-swish',.15),
 // 1 Kopfball
-...wurf(kei,.74),a(kei,1.77,'effekt-boing',.30),a(kei,1.92,'effekt-swish',.16),a(kei,2.25,'mensch-lachen_leise_mann',.15),
+...wurf(kei,.83),a(kei,1.80,'effekt-boing',.30),a(kei,1.95,'effekt-swish',.16),a(kei,2.25,'mensch-lachen_leise_mann',.15),
 // 2 Klack, vorbei, Hände klatschen leer
-a(A(1),.03,'alltag-knopf_gross',.42),a(A(1),.03,'effekt-holz_treffer',.18),a(der,.18,'effekt-swish',.24),a(der,.76,'neu-klaps_stoff',.28),land(der,1.33,.8),
+a(A(1),.03,'alltag-knopf_gross',.42),a(A(1),.03,'effekt-holz_treffer',.18),a(der,.18,'effekt-swish',.24),a(der,.70,'neu-klaps_stoff',.28),land(der,1.21,.8),
 // 3 Lächeln fällt
-a(wer,-2.05,'effekt-swish',.18),land(wer,-.98,.7),a(wer,-1.05,'effekt-sturzpfeifen',.11,{tempo:.8}),
+a(wer,-2.05,'effekt-swish',.18),land(wer,-1.09,.7),a(wer,-1.05,'effekt-sturzpfeifen',.11,{tempo:.8}),
 // 4 Ohr an der Wand
 a(hin,.35,'neu-klaps_stoff',.14),...wurf(win,-1.68),
 // 5 Winken, Räuspern, Stille mit Uhr
@@ -32,7 +32,7 @@ a(brot,.05,'alltag-klick_trocken',.26),a(brot,1.30,'neu-knurren_hell',.16),a(bro
 // 9 Hinüber
 a(sch,-3.78,'neu-trommelwirbel_stopp',.17,{von:1.3}),a(sch,-3.74,'effekt-plopp',.30),a(sch,-3.60,'effekt-swish',.12),a(sch,-3.02,'alltag-stuhl_knarrt',.18),a(sch,-2.92,'effekt-glitzer',.17),
 // 10 Wieder vorbei
-...wurf(sch,-2.26),land(sch,-.95,.8),{klang:'effekt-squeak',ab:sch,versatz:-1.0,vol:.09,tempo:.6},a(sch,-.80,'neu-husten_kurz',.09,{tempo:1.3}),
+...wurf(sch,-2.26),land(sch,-1.06,.8),{klang:'effekt-squeak',ab:sch,versatz:-1.0,vol:.09,tempo:.6},a(sch,-.80,'neu-husten_kurz',.09,{tempo:1.3}),
 // 11 Schmollen
 a(sch,.12,'mensch-schnauben_wut',.24),a(war,-1.78,'alltag-knopf_gross',.18),a(war,-1.60,'effekt-swish',.17),
 // 12 Zeitung sinkt
@@ -50,7 +50,7 @@ a(also,-2.45,'neu-klaps_stoff',.24),a(also,-1.32,'effekt-crack',.34),a(also,-.98
 // 18 Alles gut
 a(also,.19,'alltag-stuhl_knarrt',.24),a(also,.60,'mensch-aufatmen_mann',.24),
 // 19 Oder?
-a(oder,.08,'effekt-swish',.14),land(oder,1.25,.6),a(oder,1.70,'mensch-mann_schluchzer',.17),a(oder,2.30,'alltag-holzklotz',.11),
+a(oder,.08,'effekt-swish',.14),land(oder,1.13,.6),a(oder,1.70,'mensch-mann_schluchzer',.17),a(oder,2.30,'alltag-holzklotz',.11),
 // 20 Versuch
 a(bei,.78,'effekt-plopp',.12),a(bei,.94,'alltag-taste_klick',.26),a(bei,1.48,'effekt-plopp',.10),a(bei,2.12,'effekt-plopp',.08),
 // 21 Zwei Rechner
@@ -62,5 +62,5 @@ a(plo,.03,'effekt-plopp',.50),a(plo,.05,'neu-klaps_stoff',.22),a(plo,.16,'mensch
 // 24 Dieselben Hände
 a(und,.02,'neu-klaps_stoff',.12),
 // 25 Der erste Wurf
-...wurf(kein,.33,.8),a(kein,1.62,'mensch-lachen_leise_mann_2',.20),a(kein,1.94,'effekt-swish',.32)
+...wurf(kein,.33,.8),a(kein,1.62,'mensch-lachen_leise_mann_2',.20),a(kein,1.80,'effekt-swish',.32)
 ];
