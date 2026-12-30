@@ -73,6 +73,7 @@ egal:[{eyeWide:.12,browInnerUp:.10,browOuterUp:.42,mouthPress:.22,mouthPucker:.1
 milagrinst:[{mouthSmile:.86,jawOpen:.26,mouthLowerDown:.35,mouthUpperUp:.42,cheekSquint:.40,browOuterUp:.55,browInnerUp:.40,eyeWide:.30},{blinz:.1,rot:.3}],
 milalacht:[{mouthSmile:.90,jawOpen:.44,mouthLowerDown:.40,mouthUpperUp:.40,cheekSquint:.55,browOuterUp:.50,browInnerUp:.45,eyeSquint:.16},{blinz:.1,rot:.4,leben:t=>({r:{jawOpen:.10*abs(sin(t*13))},kopf:[.03*abs(sin(t*13)),0,.03*sin(t*4)]})}],
 eifrig:[{eyeWide:.45,browInnerUp:.35,browOuterUp:.40,mouthSmile:.35,jawOpen:.12,tongueOut:.34,mouthLowerDown:.2},{blinz:.1,rot:.2}],
+papawarm:[{mouthSmile:.72,mouthPress:.04,cheekSquint:.38,eyeSquint:.20,browOuterUp:.22,browInnerUp:.28},{blinz:.4,rot:.10}],
 neutral:[{mouthSmile:.26,browInnerUp:.12,browOuterUp:.16},{blinz:.7}]};
 for(const n in RR){const [r,o]=RR[n];registriereAusdruck(n+'93',{r,rot:.08,blinz:.6,unruhe:.2,...o})}
 export const mf=(m,t,l,o={kopf:false},v=3.45)=>m.mimikFolge(t+v,l.map(([a,n,...r],i)=>[i?a+v:0,n+'93',...r]),o);
