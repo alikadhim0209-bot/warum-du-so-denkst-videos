@@ -32,13 +32,13 @@ a(dir,-1.20,'neu-zitrone_rollt',.24),a(dir,-.45,'neu-zitrone_rollt',.30),a(dir,.
 // 10 Zeichnung
 a(dir,.02,'alltag-papier_schwer',.26,{von:.4}),a(hoch,.02,'effekt-ding',.18),
 // 11 Tagtraum
-a(was,-3.25,'effekt-whoosh_sanft',.13),a(was,-2.30,'alltag-stoff_jacke',.18),a(was,-1.62,'neu-mehlsack_plumps',.32),a(was,-1.45,'neu-korb_knarzen',.20),a(was,-.02,'effekt-whoosh_sanft',.12),
+a(was,-3.25,'effekt-whoosh_sanft',.13),a(was,-2.42,'alltag-stoff_jacke',.18),a(was,-1.46,'neu-mehlsack_plumps',.32),a(was,-1.30,'neu-korb_knarzen',.20),a(was,-.02,'effekt-whoosh_sanft',.12),
 // 12 Maßband, Uhr
 a(was,.42,'alltag-klebeband',.20),{klang:'alltag-uhr_tickt',ab:was,versatz:.9,bis:ver,schleife:true,vol:.16,rein:.4,raus:.1},
 // 13 Versuch
 a(ver,.0,'effekt-whoosh_sanft',.14),a(ver,.12,'neu-messbrett_klack',.18),a(ver2,.30,'effekt-whoosh_sanft',.10),
 // 14 Finger tippen, dann das Schlucken
-...[.18,.66,1.14].map(d=>a(fal,d,'alltag-klick_trocken',.28)),a(mach,1.02,'alltag-klick_trocken',.18),a(mach,1.20,'mensch-schluck_tasse',.22),
+...[.18,.66,1.14].map(d=>a(fal,d,'alltag-klick_trocken',.28)),a(mach,1.12,'alltag-klick_trocken',.18),a(mach,1.30,'mensch-schluck_tasse',.22),
 // 15 Strich an der Wand
 a(emre,.06,'effekt-wisch_schnell',.22),{klang:'alltag-stift_schreibt',ab:emre,versatz:.12,bis:A(9),vol:.26,rein:.05,raus:.12},{klang:'alltag-uhr_tickt',ab:emre,versatz:.2,bis:kl,schleife:true,vol:.22,rein:.2,raus:.05},
 // 16 Klingel, Tür, Kälte, Brille beschlägt

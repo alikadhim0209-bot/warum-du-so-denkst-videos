@@ -28,6 +28,10 @@ export const trage=(m,br,{y=TRAG.y,z=TRAG.z,x=TRAG.x,roll=0,kipp=-.10,ab=.21,hae
 export const leg=(br,P,rx=0,ry=0,rz=0)=>{br.position.copy(P);br.rotation.set(rx,ry,rz);br.updateMatrixWorld(true)};
 // Vase unter dem Arm: Achse schräg nach vorn, Hand umfasst den Bauch von vorn
 export const klemme=(m,v,n='l',o={})=>{const s=n==='l'?1:-1,A=m._r_(s*.18,1,.30).normalize();m.updateMatrixWorld(true);const P=m._p(s*(o.x??.255),o.y??1.02,o.z??.085);v.position.copy(P);v.quaternion.setFromUnitVectors(V(0,1,0),A);v.updateMatrixWorld(true);const C=v.localToWorld(V(0,.075,0));umfass(m,n,C,{achse:A,flaeche:m._r_(-s*.80,0,-.62),ellbogen:m._r_(s*.75,-.35,-1)},{r:.060,f:.42,dau:.35})};
+// Orange am hohen Ende halten: Hand von links, die Orange bleibt von vorn sichtbar
+export const halteO=(o,P=auf(.08,OR))=>umfass(o,'l',P,{achse:V(-.15,1,.10).normalize(),flaeche:V(1,-.10,-.10).normalize(),ellbogen:o._r_(.5,-1,-.1)},{r:OR,f:.40,dau:.35});
+// Hände locker vor dem Bauch ineinander
+export const gefaltet=(m,y=1.0,z=.25)=>{for(const [n,s] of [['l',1],['r',-1]]){m.hand(n,m._p(s*.075,y+.012*s,z+.014*s),{finger:m._r_(-s*.95,-.12,.25),flaeche:m._r_(-s*.15,-.05,-1),ellbogen:m._r_(s*.8,-.9,-.3)});m.finger(n,.34,{dau:.3})}};
 // Fingerspitze auf Ziel strecken: Zeigefinger lang
 export const zeig=(m,n,Z,o={})=>strecken(m,n,Z,{st:o.st??.97,f:.9,je:{zei:.02,mit:.9,rin:.95,kle:.95,dau:.7},u:o.u??1,fl:o.fl||V(0,-1,0),ell:o.ell});
 // Ausgangsbild: Opa greift der rollenden Orange nach. x = Sekunden nach dem Filmanfang (im Schluss negativ)
