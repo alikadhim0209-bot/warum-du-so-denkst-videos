@@ -59,8 +59,8 @@ export class Fuchs extends Tier{
   // Punkt zwischen den Kiefern (Welt)
   mund(z=.088){return this.ko.localToWorld(V(0,-.0245,z))}
   achsen(){const q=this.ko.getWorldQuaternion(new T.Quaternion());return{x:V(1,0,0).applyQuaternion(q),y:V(0,1,0).applyQuaternion(q),z:V(0,0,1).applyQuaternion(q)}}
-  // zwei Badelatschen an den Bändern im Maul: Sohlen hängen wie ein Dach nach vorn und hinten
-  traegtLatschen(l,r,legS,w=0){const A=this.achsen(),P=this.mund(.076);legS(l,P.clone().addScaledVector(A.x,.012),A.x,A.y.clone().multiplyScalar(.86).addScaledVector(A.z,-.50+w),[0,.068,.085]);legS(r,P.clone().addScaledVector(A.x,-.012),A.x.clone().negate(),A.y.clone().multiplyScalar(.80).addScaledVector(A.z,.60+w),[0,.068,.085])}
-  // Laufschuh an der Lasche: hängt mit der Spitze nach unten zur Seite
-  traegtSchuh(s,legS,{seit=1,w=0}={}){const A=this.achsen(),P=this.mund(.084);legS(s,P,A.x.clone().multiplyScalar(seit*.80).addScaledVector(A.y,-.60).addScaledVector(A.z,.12+w),A.y.clone().multiplyScalar(.80).addScaledVector(A.x,seit*.60),[0,.112,.052])}
+  // zwei Badelatschen an den Fersenkanten im Maul: hängen links und rechts schräg herab, Gesicht und Brust bleiben frei
+  traegtLatschen(l,r,legS,w=0){const A=this.achsen(),P=this.mund(.082);for(const [g,s] of [[l,1],[r,-1]])legS(g,P.clone().addScaledVector(A.x,s*.004),A.x.clone().multiplyScalar(s*.80).addScaledVector(A.y,-.58+s*w).addScaledVector(A.z,.10),A.y.clone().multiplyScalar(.72).addScaledVector(A.x,s*.50).addScaledVector(A.z,.48),[0,.016,-.080])}
+  // Laufschuh am Fersenrand: hängt mit der Spitze nach unten zur Seite, ganz unter dem Maul
+  traegtSchuh(s,legS,{seit=1,w=0}={}){const A=this.achsen(),P=this.mund(.084);legS(s,P,A.x.clone().multiplyScalar(seit*(.62+w)).addScaledVector(A.y,-.78).addScaledVector(A.z,.10),A.y.clone().multiplyScalar(.62).addScaledVector(A.x,seit*.78),[0,.080,-.078])}
 }

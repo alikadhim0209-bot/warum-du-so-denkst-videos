@@ -39,7 +39,7 @@ a(A(7,'finden!'),1.10,'alltag-stoff_wolle',.14,{tempo:1.2}),...[1.4,2.2,2.95].ma
 // 14 Latschen laufen
 {klang:'neu-trippeln_matte',ab:A(8,'Am'),versatz:.0,vol:.30,dauer:1.3,raus:.15},{klang:'neu-trippeln_matte',ab:A(8,'Badelatschen'),versatz:.78,vol:.30,dauer:2.0,raus:.2},a(A(8,'Badelatschen'),.95,'effekt-squeak',.18),a(A(8,'Gras!'),.72,'effekt-plopp',.22),a(A(9,'Fuchs!'),-.36,'effekt-aufladen',.30,{raus:.05}),
 // 15 Fuchs
-a(A(9,'Fuchs!'),-.16,'neu-laub_rascheln',.36),a(A(9,'Fuchs!'),.02,'effekt-tada',.34),a(A(9,'Fuchs!'),.95,'neu-hund_schnuppert',.24,{von:.6,dauer:.8,raus:.2}),
+a(A(9,'Fuchs!'),-.02,'neu-laub_rascheln',.36),a(A(9,'Fuchs!'),.02,'effekt-tada',.34),a(A(9,'Fuchs!'),.95,'neu-hund_schnuppert',.24,{von:.6,dauer:.8,raus:.2}),
 // 16 hinterher
 a(A(10),.10,'neu-laub_rascheln',.34),{klang:'effekt-sprint_erde',ab:A(10),versatz:-.05,von:1.7,dauer:1.0,raus:.2,vol:.22},a(A(10),.78,'alltag-stoff_jacke',.20),a(A(10),1.05,'effekt-squeak',.16),a(A(11,'Über'),-1.08,'effekt-boing',.44),a(A(11,'Über'),-.98,'mensch-erschrecken_mann',.32),a(A(11,'Über'),-.56,'neu-laub_rascheln',.46),a(A(11,'Über'),-.14,'effekt-landung',.40),
 // 17 der Berg
@@ -57,7 +57,7 @@ a(A(16,'Nein,'),-.04,'effekt-plopp',.46),a(A(16,'Nein,'),.20,'effekt-landung',.3
 // 23 leer
 a(A(17,'Seiner'),.30,'alltag-schritte_gras',.22,{von:2.5,dauer:.5,raus:.2}),a(A(17,'dabei.'),.45,'alltag-seufzer_mann',.40),
 // 24 Klau
-a(A(17,'dabei.'),1.42,'neu-laub_rascheln',.26),a(A(17,'dabei.'),1.95,'neu-hund_schnuppert',.36,{von:.4,dauer:.95,raus:.2}),a(A(17,'dabei.'),2.42,'neu-laub_rascheln',.30),...[2.94,3.12].map(d=>a(A(17,'dabei.'),d,'neu-klaps_stoff',.26)),a(A(17,'dabei.'),3.10,'effekt-einschlag',.24,{raus:.3,dauer:.9}),
+a(A(17,'dabei.'),1.42,'neu-laub_rascheln',.26),a(A(17,'dabei.'),1.95,'neu-hund_schnuppert',.36,{von:.4,dauer:.95,raus:.2}),a(A(17,'dabei.'),2.66,'neu-laub_rascheln',.30),...[3.12,3.30].map(d=>a(A(17,'dabei.'),d,'neu-klaps_stoff',.26)),a(A(17,'dabei.'),3.28,'effekt-einschlag',.24,{raus:.3,dauer:.9}),
 // 25 Schluss, über die Schleife
 a(A(18,'„Jetzt'),-.06,'effekt-ding',.18),a(A(18,'einer'),-.10,'mensch-lachen_leise_frau_2',.12),a(A(18,'Paar!“'),.42,'effekt-swish',.26),
 ];
