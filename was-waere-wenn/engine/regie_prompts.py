@@ -5,7 +5,7 @@
 regie.txt: je Zeile '<kapitel>.<nr> anweisung' (Erzaehler nur, wenn die Stimmung wechselt).
 --ohne-pause: kein [pause] zwischen den Zeilen (Pausen entstehen im Schnitt)."""
 import sys,re,json,os
-EP,M=sys.argv[1:3]; TR='\n' if '--ohne-pause' in sys.argv else ' [pause]\n'; Z=[]; ch,n=None,0
+EP,M=sys.argv[1:3]; TR='\n' if {'--ohne-pause', 'ohne-pausen'} & set(sys.argv) else ' [pause]\n'; Z=[]; ch,n=None,0
 for l in open(f'{EP}/script.txt',encoding='utf8'):
     l=l.strip()
     if l.startswith('## '): ch,n=l.split()[-1],0

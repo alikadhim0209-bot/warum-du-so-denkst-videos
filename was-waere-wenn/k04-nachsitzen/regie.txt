@@ -1,0 +1,15 @@
+milo.1 dry
+milo.3 stern
+milo.5 stern
+milo.7 formal
+milo.9 suspenseful
+milo.10 caught
+milo.11 deadpan
+milo.13 slower
+milo.14 quiet
+milo.15 stern
+milo.17 stern
+milo.18 deadpan
+milo.19 warm
+milo.20 solemn
+milo.21 softer

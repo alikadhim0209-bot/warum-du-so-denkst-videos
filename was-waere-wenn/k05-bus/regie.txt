@@ -1,0 +1,10 @@
+bus.1 dry
+bus.4 warm
+bus.6 outraged
+bus.7 smug
+bus.8 curious
+bus.9 old, friendly
+bus.10 quiet
+bus.11 calm
+bus.13 moved
+bus.15 dry

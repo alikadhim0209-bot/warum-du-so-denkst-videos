@@ -147,13 +147,19 @@ function bartschatten(c, g, sp, w) { // untere Gesichtshaelfte von Koteletten zu
     P.push(...rand(1), ...rand(-1).reverse()); c.beginPath(); P.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.closePath(); c.fillStyle = col(`rgba(${C[0]},${C[1]},${C[2]},${(C[3] * .4).toFixed(3)})`); c.fill(); innen = P;
   }
   c.save(); c.beginPath(); innen.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.closePath(); c.clip(); g.fillStyle = col('rgba(40,20,60,.42)'); for (let i = 0; i < 70; i++) { const a = (i * 61) % 280 - 140, b = 44 + (i * 37) % 100; if (a * a + b * b < 140 * 140) g.fillRect(a, b, 4, 4); } c.restore(); }
-function bart(c, f, w) { // Vollbart: sichtbares Kugelstueck von Ohr zu Ohr, am Kinn ueber den Kopf hinaus
+function bart(c, f, w, art) { // Vollbart: sichtbares Kugelstueck von Ohr zu Ohr, am Kinn ueber den Kopf hinaus
   const R = 151, G = 84, la = Math.max(-G, -90 - w, -90 - w + (w > 180 ? 360 : 0)), lb = Math.min(G, 90 - w); if (lb - la < 8) return;
   const z = Math.cos(w * D), yo = l => { const a = Math.abs(l); return a < 20 ? 22 + 12 * st01(a, 0, 20) : 34 - 20 * st01(a, 40, G); }, pt = (l, y) => { const q = Math.sqrt(Math.max(0, R * R - y * y)); return [Math.sin((l + w) * D) * q, y]; };
   const n = 26, P = []; for (let i = 0; i <= n; i++) { const l = lerp(la, lb, i / n); P.push(pt(l, yo(l))); }
   const ende = l => { const o = []; if (90 - Math.abs(l + w) < 1.5) return [pt(l, yo(l))]; for (let i = 1; i <= 10; i++) o.push(pt(l * (1 - .12 * Math.sin(i / 10 * Math.PI)), lerp(yo(l), 112, i / 10))); return o; }, r = ende(lb), li = ende(la);
   const A = r[r.length - 1], B = li[li.length - 1], a0 = Math.atan2(A[1], A[0]) / D, a1 = Math.atan2(B[1], B[0]) / D, ra = Math.hypot(...A), rb = Math.hypot(...B), kinn = 90 - 48 * Math.sin(w * D), v = 40 * st01(z, -.9, -.1), U = [];
   for (let i = 0; i <= 30; i++) { const u = i / 30, a = lerp(a0, a1, u), k = Math.exp(-(((a - kinn) / 52) ** 2)) * Math.pow(Math.sin(Math.PI * u), .5), q = lerp(lerp(ra, rb, u), R, Math.sin(Math.PI * u) ** .4) + v * k; U.push([Math.cos(a * D) * q, Math.sin(a * D) * q]); }
+  if (art === 'straehnen') { // Folge k02: Haar statt Maske: gezackte Raender, Straehnen, kein Strich vor dem Ohr (nur auf Wunsch, cast.bartart)
+    const zz = (Q, a) => Q.map(([x, y], i) => { const s2 = i % 2 ? 1 : -.55, l2 = Math.hypot(x, y) || 1, m = a * s2 * (.6 + .4 * Math.sin(i * 2.7)); return [x + x / l2 * m, y + y / l2 * m]; }), PZ = P.flatMap((q, i) => i ? [[(P[i - 1][0] + q[0]) / 2, (P[i - 1][1] + q[1]) / 2 + 3], [q[0], q[1] - (i % 2 ? 9 : 4)]] : [q]), EZ = (Q, d) => Q.map(([x, y], i) => [x + d * (i % 2 ? 9 : -5) * z, y]), UZ = zz(U, 8), li2 = [...li];
+    shape(c, poly([...PZ, ...EZ(r, -1), ...UZ, ...EZ(li2, 1)]), f, { lw: .01, sh: false }); line(c, UZ, 8);
+    for (let i = 0; i < 24; i++) { const l = lerp(la + 5, lb - 5, (i + .5) / 24), y0 = yo(l) + 14 + (i * 37) % 26, h = 26 + (i * 23) % 34, m = Math.max(0, 1 - Math.abs(l) / 34), p0 = pt(l, y0 + 46 * m), p1 = pt(l * .97 + 2, Math.min(146, y0 + 46 * m + h * .5)), p2 = pt(l * .9, Math.min(149, y0 + 46 * m + h)); line(c, [p0, p1, p2], 4.5, i % 3 ? 'rgba(20,8,24,.34)' : 'rgba(255,214,170,.26)'); }
+    return;
+  }
   shape(c, poly([...P, ...r, ...U, ...li.reverse()]), f, { shW: 30 });
 }
 function gesicht2(c, sp, st, t, w, wm) {
@@ -274,7 +280,7 @@ function kopf2(c, sp, st, t, W) {
   const BC = sp.stacheC || sp.hairC, sx = Math.sin(w * D);
   shape(c, ell(0, 0, 150), skin, { shW: 54, shC: 'rgba(130,40,80,.17)', hi: false });
   const rand = () => { c.beginPath(); c.arc(0, 0, 150, 0, 7); c.strokeStyle = col(INK); c.lineWidth = LW * R1.Look.strich; c.stroke(); };
-  if (sp.beard) { rand(); bart(c, BC, w); }
+  if (sp.beard) { rand(); bart(c, BC, w, sp.bartart); }
   c.save(); c.beginPath(); c.arc(0, 0, 150, 0, 7); c.clip(); if (Math.abs(w) < 128) gesicht2(c, sp, st, t, w, wm); c.restore(); if (!sp.beard) rand();
   if (sp.stache && Math.abs(w) < 112) { const k = new Wickel(c, kugel(wm * 1.04, 158)); stache(k, sp, 0, ey + 74 + st.pitch * 6 - 20); }
   c.save(); c.translate(0, dn * .4);

@@ -1,0 +1,17 @@
+{
+ "ALMA": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ "CHEF": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ "N": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ }
+}

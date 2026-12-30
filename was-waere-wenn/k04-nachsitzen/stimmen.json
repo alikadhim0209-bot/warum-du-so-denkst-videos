@@ -1,0 +1,27 @@
+{
+ "DIREKTORIN": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ "JONAS": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ "MILO": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ "N": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ "VOSS": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ }
+}

@@ -1,0 +1,10 @@
+wecker.1 dry
+wecker.4 deadpan
+wecker.6 serious
+wecker.9 warm
+wecker.10 tense
+wecker.11 alarmed
+wecker.13 relieved
+wecker.14 calm
+wecker.15 embarrassed
+wecker.17 warm

@@ -230,3 +230,9 @@ k.tuer({ welt: [0, 0, -.45], wasser: .45, farbe: 'gruen', nass: 1, klinke: 1, au
 k.tuer({ welt: [0, 0, 0], freistehend: false, farbe: 'wohnung', schild: 'ANKLOPFEN', klinke: 1, spalt: 1, auf: [[2, 0], [3, .12]], keil: k.t > 3, hinter: 'flur_cs1', schein: '#ffd27a' });
 ```
 **Grenzen:** Die Fahrt des anderen Orts muss in `build/fahrten` liegen (nur ihr `fahrt.json` und das `k*.png`); sonst ein Standbild mit `{ bild }` nehmen. Drüben ist es ein gebogenes Bild, keine echte Kulisse: gut für 3 bis 6 m Tiefe, für die Einstellung *nach* dem Durchgehen auf die richtige Kulisse schneiden. Von hinten sieht man durch den leeren Rahmen. Keine Figur in den Schwenkbereich des Blatts stellen (0,86 m).
+
+## Hochkant rechnen (Kurzgeschichten `kNN-…`)
+- `engine/format.js` und `format.py`: Ordner `kNN-…` rechnen echt 1080x1920, alles andere bleibt 1920x1080 (28 + 1 alte Bilder verglichen, bitgleich). Zum Probieren `FORMAT=hoch|quer` davor.
+- **Fahrten fuer Hochkant heissen `k…`** (`k2_bett`): `fahrt()` rechnet sie dann selbst hochkant. Querformat-Fahrten passen nicht und werden mit klarer Meldung abgelehnt.
+- Gleiche Linse = gleich grosse Figuren wie im Querformat; seitlich sieht man 44 % weniger, oben und unten 78 % mehr. Also naeher am Motiv, Boden und Decke fertig bauen, Dinge in der Tiefe staffeln statt nebeneinander.
+- Bildschirmkoordinaten in Shots: `k.W`, `k.H`, Mitte 540/960. Wichtiges zwischen y 290 und 1340.

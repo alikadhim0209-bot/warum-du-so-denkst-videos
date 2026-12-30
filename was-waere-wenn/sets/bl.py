@@ -2,7 +2,7 @@
 Aufruf eines Sets:  python3 sets/<name>.py [--view a] [--final]
 Ohne --final: schnelle Vorschau (768x432). Ergebnis: build/plates/<set>_<view>.jpg + .json (Anker).
 """
-import bpy, bmesh, math, random, sys, os, json, fcntl, time
+import bpy, bmesh, math, random, sys, os, json, fcntl, time, re
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 
@@ -696,6 +696,8 @@ def _stuetzbild(k, pfad, mass, bw, bh):
     s = bpy.context.scene
     r = s.render
     o = camera(k['pos'], k['ziel'], k['linse'] * 1920 * mass / bw)
+    if bh > bw:
+        o.data.sensor_fit = 'HORIZONTAL'      # hochkant: Linse gilt wie im Querformat (gleiche Groesse der Figuren)
     with open(os.path.join(ROOT, 'build', 'render.lock'), 'w') as lk:
         fcntl.flock(lk, fcntl.LOCK_EX)
         t = time.time()
@@ -733,13 +735,16 @@ def fahrt(name, id, stuetzen, reserve=(), samples=None, exposure=None, sonne=Non
     if want not in ('alle', id) and id not in want.split(','):
         return
     final = '--final' in sys.argv
+    hoch = os.environ.get('FORMAT') == 'hoch' or bool(re.match(r'k\d', id))      # Fahrten von Kurzgeschichten heissen k2_..., k3_... und sind 1080x1920
+    os.environ['FORMAT'] = 'hoch' if hoch else 'quer'                          # gilt auch fuer fahrt.py --luecken
+    BB, BH = (1080, 1920) if hoch else (1920, 1080)
     s = bpy.context.scene
     d = os.path.join(FAHRTEN, '%s_%s' % (name, id))
     os.environ.get('NUR_KAMERA') or os.makedirs(d, exist_ok=True)
     mass = float(os.environ.get('FAHRT_MASS', 1.0 if final else .5))
     if exposure is not None:
         s.view_settings.exposure = exposure
-    bw, bh = int(round(1920 * mass * rand / 2)) * 2, int(round(1080 * mass * rand / 2)) * 2
+    bw, bh = int(round(BB * mass * rand / 2)) * 2, int(round(BH * mass * rand / 2)) * 2
     K = [dict(k) for k in stuetzen]
     for i, k in enumerate(K):
         k.setdefault('u', i / max(1, len(K) - 1))
@@ -749,7 +754,7 @@ def fahrt(name, id, stuetzen, reserve=(), samples=None, exposure=None, sonne=Non
         k['pos'], k['ziel'] = [float(v) for v in k['pos']], [float(v) for v in k['ziel']]
     if os.environ.get('NUR_KAMERA'):                                          # nur Kamera und Anker sichern (Ordner in NUR_KAMERA), nichts rechnen: fuer engine/fokus.js
         z = os.path.join(os.environ['NUR_KAMERA'], '%s_%s' % (name, id)); os.makedirs(z, exist_ok=True)
-        json.dump({'set': name, 'ansicht': ANSICHT, 'mass': mass, 'stuetzen': K, 'sonne': None, 'anker': {a: [round(float(v), 4) for v in p] for a, p in ANKER.items()}, 'sekunden': [], 'stand': 'kamera'}, open(os.path.join(z, 'fahrt.json'), 'w'))
+        json.dump({'set': name, 'ansicht': ANSICHT, 'mass': mass, 'stuetzen': K, 'sonne': None, 'anker': {a: [round(float(v), 4) for v in p] for a, p in ANKER.items()}, 'sekunden': [], **({'hoch': True} if hoch else {}), 'stand': 'kamera'}, open(os.path.join(z, 'fahrt.json'), 'w'))
         return
     s.render.resolution_x, s.render.resolution_y = bw, bh
     s.render.film_transparent = False
@@ -784,7 +789,7 @@ def fahrt(name, id, stuetzen, reserve=(), samples=None, exposure=None, sonne=Non
             sonne = [round(v, 5) for v in (o.matrix_world.to_3x3() @ Vector((0, 0, -1)))]
     for i in range(fertig, len(K)):
         os.replace(os.path.join(d, 'neu%d.png' % i), os.path.join(d, 'k%d.png' % i))
-    F = {'set': name, 'ansicht': ANSICHT, 'geo': 'geo_%s.npy' % h, 'mass': mass, 'stuetzen': K, 'sonne': list(sonne) if sonne else None, 'dreiecke': len(T), 'anker': {a: [round(float(v), 4) for v in p] for a, p in ANKER.items()}, 'sekunden': zeiten, 'stand': hashlib.md5((h + str(K) + str(time.time())).encode()).hexdigest()[:8]}
+    F = {'set': name, 'ansicht': ANSICHT, 'geo': 'geo_%s.npy' % h, 'mass': mass, 'stuetzen': K, 'sonne': list(sonne) if sonne else None, 'dreiecke': len(T), 'anker': {a: [round(float(v), 4) for v in p] for a, p in ANKER.items()}, 'sekunden': zeiten, **({'hoch': True} if hoch else {}), 'stand': hashlib.md5((h + str(K) + str(time.time())).encode()).hexdigest()[:8]}
 
     def sichern():
         F['stand'] = hashlib.md5((h + str(K) + str(time.time())).encode()).hexdigest()[:8]

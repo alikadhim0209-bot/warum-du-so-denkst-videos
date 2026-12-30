@@ -1,0 +1,116 @@
+[
+{
+"id": "brot.1",
+"sp": "N",
+"text": "Jeden Morgen um vier verbrennt dieser Bäcker ein Brot. Mit Absicht.",
+"tag": "[dry]"
+},
+{
+"id": "brot.2",
+"sp": "NELE",
+"text": "Chef! Es raucht!",
+"tag": "[alarmed]"
+},
+{
+"id": "brot.3",
+"sp": "BAECKER",
+"text": "Noch nicht genug.",
+"tag": "[calm]"
+},
+{
+"id": "brot.4",
+"sp": "N",
+"text": "Er trägt es vor die Tür und wedelt den Rauch die Straße runter. Nele lernt hier seit neun Tagen. Sie hat nachgerechnet. Dreihundertfünfundsechzig Brote im Jahr. Für die Tonne.",
+"tag": ""
+},
+{
+"id": "brot.5",
+"sp": "N",
+"text": "Am zehnten Tag ist der Chef krank. Nele macht alles richtig. Kein einziges Brot verbrennt.",
+"tag": ""
+},
+{
+"id": "brot.6",
+"sp": "N",
+"text": "Um fünf klopft es. Vor der Bäckerei steht das halbe Dorf. Keiner will Brötchen. Alle gucken zum Hafen.",
+"tag": "[uneasy]"
+},
+{
+"id": "brot.7",
+"sp": "FRAU",
+"text": "Warum riecht es heute nicht?",
+"tag": "[worried]"
+},
+{
+"id": "brot.8",
+"sp": "N",
+"text": "Nele guckt auch. Da ist kein Hafen. Da ist nur Nebel. Sieben Boote sind draußen. Und der Leuchtturm ist seit zwanzig Jahren kaputt.",
+"tag": ""
+},
+{
+"id": "brot.9",
+"sp": "N",
+"text": "Nele schiebt ein Brot in den Ofen. Dann noch eins. Dann alle.",
+"tag": "[urgent]"
+},
+{
+"id": "brot.10",
+"sp": "N",
+"text": "Es raucht aus der Tür, aus den Fenstern, aus dem Briefschlitz. Das ganze Dorf wedelt mit Handtüchern.",
+"tag": ""
+},
+{
+"id": "brot.11",
+"sp": "N",
+"text": "Ein Motor.",
+"tag": "[hushed]"
+},
+{
+"id": "brot.12",
+"sp": "N",
+"text": "Ein Boot. Drei. Fünf. Sechs.",
+"tag": ""
+},
+{
+"id": "brot.13",
+"sp": "N",
+"text": "Sechs.",
+"tag": "[flat]"
+},
+{
+"id": "brot.14",
+"sp": "N",
+"text": "Nele nimmt ihr eigenes Pausenbrot. Und legt es in die Glut.",
+"tag": "[tender]"
+},
+{
+"id": "brot.15",
+"sp": "N",
+"text": "Sieben.",
+"tag": "[relieved]"
+},
+{
+"id": "brot.16",
+"sp": "FISCHER",
+"text": "Puh. Heute habt ihr's aber übertrieben.",
+"tag": "[exhausted]"
+},
+{
+"id": "brot.17",
+"sp": "N",
+"text": "Am nächsten Morgen um vier ist der Chef wieder da.",
+"tag": ""
+},
+{
+"id": "brot.18",
+"sp": "BAECKER",
+"text": "Nele. Es raucht.",
+"tag": "[worried]"
+},
+{
+"id": "brot.19",
+"sp": "NELE",
+"text": "Noch nicht genug.",
+"tag": "[calm]"
+}
+]

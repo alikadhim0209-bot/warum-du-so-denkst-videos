@@ -1,0 +1,140 @@
+[
+{
+"id": "milo.1",
+"sp": "N",
+"text": "Milo hat in einem Halbjahr dreiundvierzig Mal nachgesessen.",
+"tag": "[dry]"
+},
+{
+"id": "milo.2",
+"sp": "N",
+"text": "Am Zwanzigsten, weil er lacht.",
+"tag": ""
+},
+{
+"id": "milo.3",
+"sp": "VOSS",
+"text": "Nachsitzen.",
+"tag": "[stern]"
+},
+{
+"id": "milo.4",
+"sp": "N",
+"text": "Am Einundzwanzigsten, weil er nicht lacht.",
+"tag": ""
+},
+{
+"id": "milo.5",
+"sp": "VOSS",
+"text": "Nachsitzen.",
+"tag": "[stern]"
+},
+{
+"id": "milo.6",
+"sp": "N",
+"text": "Am Zweiundzwanzigsten hat er Geburtstag.",
+"tag": ""
+},
+{
+"id": "milo.7",
+"sp": "VOSS",
+"text": "Alles Gute, Milo. Nachsitzen.",
+"tag": "[formal]"
+},
+{
+"id": "milo.8",
+"sp": "N",
+"text": "Die Klasse sammelt Unterschriften gegen Herrn Voss. Sechsundzwanzig Stück. Jonas unterschreibt zweimal.",
+"tag": ""
+},
+{
+"id": "milo.9",
+"sp": "N",
+"text": "Um vierzehn Uhr zehn steht die Direktorin vor der Tür. Drinnen zischt es. Es riecht verbrannt. Sie reißt die Tür auf.",
+"tag": "[suspenseful]"
+},
+{
+"id": "milo.10",
+"sp": "VOSS",
+"text": "Es ist nicht, wonach es aussieht.",
+"tag": "[caught]"
+},
+{
+"id": "milo.11",
+"sp": "MILO",
+"text": "Doch. Es ist angebrannt.",
+"tag": "[deadpan]"
+},
+{
+"id": "milo.12",
+"sp": "N",
+"text": "Ein Campingkocher. Zwei Teller. Herr Voss trägt eine Schürze mit Enten.",
+"tag": ""
+},
+{
+"id": "milo.13",
+"sp": "N",
+"text": "Sie schlägt das Klassenbuch auf. Nachsitzen am Zwanzigsten. Am Fünfundzwanzigsten. Am Dreißigsten. Am Ersten nie.",
+"tag": "[slower]"
+},
+{
+"id": "milo.14",
+"sp": "N",
+"text": "Am Ersten kriegt Milos Mama ihr Geld.",
+"tag": "[quiet]"
+},
+{
+"id": "milo.15",
+"sp": "DIREKTORIN",
+"text": "Herr Voss. Das hat Folgen.",
+"tag": "[stern]"
+},
+{
+"id": "milo.16",
+"sp": "N",
+"text": "Sie holt sich einen Stuhl.",
+"tag": ""
+},
+{
+"id": "milo.17",
+"sp": "DIREKTORIN",
+"text": "Da fehlt Salz.",
+"tag": "[stern]"
+},
+{
+"id": "milo.18",
+"sp": "MILO",
+"text": "Sag ich ihm seit Oktober.",
+"tag": "[deadpan]"
+},
+{
+"id": "milo.19",
+"sp": "N",
+"text": "Jonas hat durchs Schlüsselloch geguckt. Am nächsten Morgen meldet er sich.",
+"tag": "[warm]"
+},
+{
+"id": "milo.20",
+"sp": "JONAS",
+"text": "Ich hab auch gelacht.",
+"tag": "[solemn]"
+},
+{
+"id": "milo.21",
+"sp": "VOSS",
+"text": "Nachsitzen.",
+"tag": "[softer]"
+},
+{
+"id": "milo.22",
+"sp": "N",
+"text": "Dann meldet sich Lea. Dann die ganze Reihe.",
+"tag": ""
+},
+{
+"id": "milo.23",
+"sp": "N",
+"text": "Herr Voss braucht jetzt einen größeren Topf.",
+"tag": ""
+}
+]

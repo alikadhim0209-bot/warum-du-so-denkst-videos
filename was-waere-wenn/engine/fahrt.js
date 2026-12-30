@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), crypto = require('crypto'), { spawnSync } = require('child_process');
 const { createCanvas, ImageData, loadImage } = require('@napi-rs/canvas');
 const ROOT = path.join(__dirname, '..'), DIR = process.env.FAHRTEN || path.join(ROOT, 'build/fahrten');
-const W = 1920, H = 1080, FPS = require('./bildrate'), GOP = 15, D = Math.PI / 180;
+const { W, H, LB } = require('./format'), FPS = require('./bildrate'), GOP = 15, D = Math.PI / 180;
 const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const isKf = v => Array.isArray(v) && Array.isArray(v[0]) && typeof v[0][0] === 'number';
 
@@ -16,11 +16,11 @@ function laden(name) {
     const e = fs.readdirSync(DIR).find(n => n !== name && fs.existsSync(path.join(DIR, n, 'fahrt.json'))); if (e) { const F = { ...laden(e) }; fahrten.set(name, F); return F; }
   }
   if (!fs.existsSync(f)) throw new Error(`Fahrt fehlt: ${name} (python3 sets/${name.replace(/_[^_]+$/, '')}.py --fahrt ${name.replace(/^.*_/, '')} --final)`);
-  const F = JSON.parse(fs.readFileSync(f)); F.name = name; F.dir = path.join(DIR, name); fahrten.set(name, F); return F;
+  const F = JSON.parse(fs.readFileSync(f)); if (!!F.hoch !== (H > W) && !process.env.FORMAT_EGAL) throw new Error(`Fahrt ${name} ist ${F.hoch ? 'hochkant' : 'quer'}, die Folge nicht`); F.name = name; F.dir = path.join(DIR, name); fahrten.set(name, F); return F;
 }
 const kreuz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], norm = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); };
 function kamAus(k) { // Stuetzpunkt -> [Ort 3, Achsen rechts/unten/vorn 9, Brennweite px]
-  const v = norm(k.ziel.map((z, i) => z - k.pos[i])), r = norm(kreuz(v, [0, 0, 1])), u = kreuz(v, r); return [...k.pos, ...r, ...u, ...v, k.linse / 36 * W];
+  const v = norm(k.ziel.map((z, i) => z - k.pos[i])), r = norm(kreuz(v, [0, 0, 1])), u = kreuz(v, r); return [...k.pos, ...r, ...u, ...v, k.linse / 36 * LB];
 }
 // Weltpunkt -> Bild: x, y (1920x1080), z = Abstand in m, ppm = Pixel je Meter dort
 function projekt(K, p) {
@@ -90,7 +90,7 @@ async function grobLaden(E, shots) { for (const s of shots) if (s.opt.fahrt) { l
 let letzte = [];
 function rahmen(s, T, C) {
   const P = plan(s, C), i = bildNr(P, T), key = s.id + '|' + P.clip + '|' + i; let q = letzte.find(q => q.key === key); if (q) return q;
-  if (vorschau.has(P.F.name)) { let n0 = 0; P.F.stuetzen.forEach((q, j) => { if (!q.nur_bild && Math.abs(q.u - P.u[i]) < Math.abs(P.F.stuetzen[n0].u - P.u[i])) n0 = j; }); const im = vorschau.get(P.F.name)[n0], c = createCanvas(W, H), k = W * P.F.mass; c.getContext('2d').drawImage(im, (im.width - k) / 2, (im.height - k * 9 / 16) / 2, k, k * 9 / 16, 0, 0, W, H); q = { key, kam: kamAus(P.F.stuetzen[n0]), bild: c, F: P.F }; }
+  if (vorschau.has(P.F.name)) { let n0 = 0; P.F.stuetzen.forEach((q, j) => { if (!q.nur_bild && Math.abs(q.u - P.u[i]) < Math.abs(P.F.stuetzen[n0].u - P.u[i])) n0 = j; }); const im = vorschau.get(P.F.name)[n0], c = createCanvas(W, H), k = W * P.F.mass; c.getContext('2d').drawImage(im, (im.width - k) / 2, (im.height - k * H / W) / 2, k, k * H / W, 0, 0, W, H); q = { key, kam: kamAus(P.F.stuetzen[n0]), bild: c, F: P.F }; }
   else {
     let clip = P.clip, nr = i, n = P.u.length; if (!da(P.F, clip)) { clip = einzel(P, i); nr = 0; n = 1; if (!da(P.F, clip)) backen([{ fahrt: P.F.name, clip, u: [P.u[i]], schaerfe: P.schaerfe }]); }
     const m = meta(P.F, clip), c = createCanvas(W, H), roh = rohbild(P.F, clip, nr, n); c.getContext('2d').putImageData(new ImageData(roh, W, H), 0, 0);
@@ -105,7 +105,7 @@ function hintergrund(q, frozen, tint) {
   return q[k] = c;
 }
 function kamera2d(C, rec, t, d) { // zusaetzlicher 2D-Ausschnitt (k.cam) und Wackeln ueber der echten Fahrt
-  let [cx, cy, z] = rec.cam ? (rec.cam.length === 1 ? rec.cam[0].slice(1) : C.kf(rec.cam, t)) : [960, 540, 1];
+  let [cx, cy, z] = rec.cam ? (rec.cam.length === 1 ? rec.cam[0].slice(1) : C.kf(rec.cam, t)) : [W / 2, H / 2, 1];
   for (const [t0, dur, amp] of rec.shakes) if (t >= t0 && t < t0 + dur) { const q = 1 - (t - t0) / dur; z *= 1 + 2.1 * amp * q / H; cx += Math.sin(t * 71) * amp * q; cy += Math.cos(t * 83) * amp * q; }
   if (rec.hand) { const [a, v] = rec.hand, s = t * v + (d * 7.3) % 9; z *= 1 + 2.6 * a / H; cx += a * (Math.sin(s * 1.31) * .6 + Math.sin(s * 2.17 + 1.3) * .4); cy += a * (Math.sin(s * 1.07 + 2) * .6 + Math.sin(s * 2.63) * .3); }
   z = Math.max(1, z); const hw = W / 2 / z, hh = H / 2 / z; return [cl(cx, hw, W - hw), cl(cy, hh, H - hh), z];

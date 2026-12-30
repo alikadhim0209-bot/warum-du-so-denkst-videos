@@ -30,6 +30,8 @@ def parse():
 
 
 async def synth(L):
+    if not L:
+        return      # alles liegt als eigene Aufnahme vor
     if os.path.exists(CA):
         import certifi; certifi.where = lambda: CA
     import edge_tts

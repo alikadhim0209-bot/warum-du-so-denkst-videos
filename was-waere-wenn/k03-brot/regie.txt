@@ -1,0 +1,13 @@
+brot.1 dry
+brot.2 alarmed
+brot.3 calm
+brot.6 uneasy
+brot.7 worried
+brot.9 urgent
+brot.11 hushed
+brot.13 flat
+brot.14 tender
+brot.15 relieved
+brot.16 exhausted
+brot.18 worried
+brot.19 calm

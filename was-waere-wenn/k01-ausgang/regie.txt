@@ -1,0 +1,12 @@
+ausgang.1 dry
+ausgang.3 stern
+ausgang.7 timid
+ausgang.8 excited
+ausgang.10 deadpan
+ausgang.12 beaming
+ausgang.13 shouting
+ausgang.16 curious
+ausgang.17 whispers
+ausgang.18 dry
+ausgang.20 excited
+ausgang.21 flat

@@ -1,0 +1,92 @@
+[
+{
+"id": "bus.1",
+"sp": "N",
+"text": "Zweihundertvierzehn Beschwerden. Alle über denselben Bus. Linie sieben kommt jeden Tag zwei Minuten zu spät.",
+"tag": "[dry]"
+},
+{
+"id": "bus.2",
+"sp": "N",
+"text": "Der Chef fährt heimlich mit. Mit Stoppuhr und falschem Schnurrbart.",
+"tag": ""
+},
+{
+"id": "bus.3",
+"sp": "N",
+"text": "In der Ahornstraße hält der Bus. Mitten auf der Straße. Keiner steigt ein. Keiner steigt aus. Der Fahrer guckt hoch zu einem Fenster.",
+"tag": ""
+},
+{
+"id": "bus.4",
+"sp": "N",
+"text": "Er winkt.",
+"tag": "[warm]"
+},
+{
+"id": "bus.5",
+"sp": "N",
+"text": "Eine Minute. Zwei Minuten. Dann winkt es zurück. Der Bus fährt weiter.",
+"tag": ""
+},
+{
+"id": "bus.6",
+"sp": "CHEF",
+"text": "Zwei Minuten! Fürs Winken!",
+"tag": "[outraged]"
+},
+{
+"id": "bus.7",
+"sp": "N",
+"text": "Am Montag fährt eine Neue. Linie sieben ist pünktlich. Zum ersten Mal seit sechs Jahren. Beschwerden: null.",
+"tag": "[smug]"
+},
+{
+"id": "bus.8",
+"sp": "N",
+"text": "Am Donnerstag kommt doch eine. Mit der Hand geschrieben. Ganz krumm.",
+"tag": "[curious]"
+},
+{
+"id": "bus.9",
+"sp": "ALMA",
+"text": "Ihr Bus fährt jetzt so schnell vorbei. Ich bin fünfundneunzig. Ich brauche zwei Minuten bis zum Fenster.",
+"tag": "[old, friendly]"
+},
+{
+"id": "bus.10",
+"sp": "ALMA",
+"text": "Ich stehe sonst für niemanden mehr auf.",
+"tag": "[quiet]"
+},
+{
+"id": "bus.11",
+"sp": "N",
+"text": "Am Freitag sitzt der Chef selber am Steuer. Er hält in der Ahornstraße. Er guckt hoch. Er wartet.",
+"tag": "[calm]"
+},
+{
+"id": "bus.12",
+"sp": "N",
+"text": "Eine Minute. Zwei Minuten.",
+"tag": ""
+},
+{
+"id": "bus.13",
+"sp": "N",
+"text": "Hinter ihm winken vierzig Leute.",
+"tag": "[moved]"
+},
+{
+"id": "bus.14",
+"sp": "N",
+"text": "Im neuen Fahrplan steht es jetzt drin. Ahornstraße, acht Uhr vier bis acht Uhr sechs.",
+"tag": ""
+},
+{
+"id": "bus.15",
+"sp": "N",
+"text": "Kein Einstieg. Nur winken.",
+"tag": "[dry]"
+}
+]

@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path');
 const { createCanvas, loadImage, GlobalFonts } = require('@napi-rs/canvas');
 const R = require('./rig'), PROPS = require('./props'), FX = require('./fx'), F3 = require('./fahrt'), MUND = require('./mund'), V4 = require('./version4'); // F3: Version 2, echte Kamera
 const ROOT = path.join(__dirname, '..');
-const W = 1920, H = 1080, PW = 2112, PH = 1188, OX = (PW - W) / 2, OY = (PH - H) / 2, FPS = require('./bildrate'), LEBEN = process.env.LEBEN ? process.env.LEBEN === '1' : FPS === 60;
+const { W, H } = require('./format'), PW = Math.round(W * 1.1), PH = Math.round(H * 1.1), OX = (PW - W) / 2, OY = (PH - H) / 2, FPS = require('./bildrate'), LEBEN = process.env.LEBEN ? process.env.LEBEN === '1' : FPS === 60;
 GlobalFonts.registerFromPath(path.join(ROOT, 'fonts/LilitaOne.ttf'), 'Lilita');
 GlobalFonts.registerFromPath(path.join(ROOT, 'fonts/Baloo2-ExtraBold.ttf'), 'Baloo');
 
@@ -93,7 +93,7 @@ function loadEpisode(ep) {
       };
       require(path.join(dir, f))(S, { ...R, P: PROPS, rnd, clamp, EASE, kf });
     }
-    if (!add.length) add.push({ ch: c, line: 1, set: 'wohnzimmer_a', opt: {}, fn: k => k.text('(' + c.id + ')', { at: [960, 500], size: 90 }), id: c.id + '#0' });
+    if (!add.length) add.push({ ch: c, line: 1, set: 'wohnzimmer_a', opt: {}, fn: k => k.text('(' + c.id + ')', { at: [W / 2, 500], size: 90 }), id: c.id + '#0' });
     add[0].t0 = start;
     for (let i = 1; i < add.length; i++) if (add[i].t0 <= add[i - 1].t0 + .2) throw new Error(`${add[i].id}: Shot beginnt vor/zu dicht nach dem vorigen (${add[i].t0.toFixed(2)} / ${add[i - 1].t0.toFixed(2)})`);
     shots.push(...add);
@@ -240,7 +240,7 @@ function recOf(E, s) {
 function wtOf(rec, t) { let w = t; for (const [a, b] of rec.freeze) { const A = Math.max(0, a); if (t > A) w -= Math.min(t, b) - A; } return Math.max(0, w); }
 const WIPE = .42, UNWIPE = .2;
 function camAt(rec, t, d) {
-  let [cx, cy, z] = rec.cam ? (rec.cam.length === 1 ? [rec.cam[0][1], rec.cam[0][2], rec.cam[0][3] * (1 + .025 * clamp(t / Math.max(d, 1)))] : kf(rec.cam, t)) : [960, 540, 1.015 + .035 * clamp(t / Math.max(d, 1))];
+  let [cx, cy, z] = rec.cam ? (rec.cam.length === 1 ? [rec.cam[0][1], rec.cam[0][2], rec.cam[0][3] * (1 + .025 * clamp(t / Math.max(d, 1)))] : kf(rec.cam, t)) : [W / 2, H / 2, 1.015 + .035 * clamp(t / Math.max(d, 1))];
   z = Math.max(z, W / PW + .001);
   for (const [t0, dur, amp] of rec.shakes) if (t >= t0 && t < t0 + dur) { const q = 1 - (t - t0) / dur; cx += Math.sin(t * 71) * amp * q; cy += Math.cos(t * 83) * amp * q; }
   const hw = W / 2 / z, hh = H / 2 / z;
@@ -286,7 +286,7 @@ function frame(E, ctx, T) {
     const u = t / tr[1];
     if (tr[0] === 'fade') { ctx.save(); ctx.globalAlpha = 1 - u; ctx.fillStyle = '#0d0a24'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
     else if (tr[0] === 'white') { ctx.save(); ctx.globalAlpha = 1 - u; ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
-    else if (tr[0] === 'iris') { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); const ir = EASE.out(u) * 1130 + 1; ctx.moveTo(960 + ir, 540); ctx.arc(960, 540, ir, 0, Math.PI * 2, true); ctx.closePath(); ctx.fillStyle = '#1d1050'; ctx.fill('evenodd'); ctx.restore(); }
+    else if (tr[0] === 'iris') { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); const ir = EASE.out(u) * 1130 + 1; ctx.moveTo(W / 2 + ir, H / 2); ctx.arc(W / 2, H / 2, ir, 0, Math.PI * 2, true); ctx.closePath(); ctx.fillStyle = '#1d1050'; ctx.fill('evenodd'); ctx.restore(); }
     else { // whip | up | dissolve: letztes Bild des vorigen Shots
       if (!tmp) tmp = createCanvas(W, H); const x = tmp.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); drawShot(E, E.shots[i - 1], x, E.shots[i - 1].d + (LEBEN ? t : -.01)); // ab Folge 11 laeuft das alte Bild im Uebergang weiter
       if (tr[0] === 'reiss') { // Reissschwenk: beide Bilder nebeneinander, Kamera reisst nach rechts, Bewegungsunschaerfe aus der echten Geschwindigkeit

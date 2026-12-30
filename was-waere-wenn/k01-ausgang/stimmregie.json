@@ -1,0 +1,128 @@
+[
+{
+"id": "ausgang.1",
+"sp": "N",
+"text": "Herr Kruse will nur raus. Um neun hat er im Rathaus seinen Ausweis abgeholt. Seitdem sucht er die Tür.",
+"tag": "[dry]"
+},
+{
+"id": "ausgang.2",
+"sp": "N",
+"text": "Tür eins. Zwanzig Leute am langen Tisch. Alle gucken ihn an.",
+"tag": ""
+},
+{
+"id": "ausgang.3",
+"sp": "RAETIN",
+"text": "Wer ist noch dafür?",
+"tag": "[stern]"
+},
+{
+"id": "ausgang.4",
+"sp": "N",
+"text": "Herr Kruse hebt die Hand. Er wollte nur kurz fragen.",
+"tag": ""
+},
+{
+"id": "ausgang.5",
+"sp": "N",
+"text": "Die Stadt bekommt eine Achterbahn.",
+"tag": ""
+},
+{
+"id": "ausgang.6",
+"sp": "N",
+"text": "Tür zwei. Ein Vorhang. Dahinter dreihundert Leute.",
+"tag": ""
+},
+{
+"id": "ausgang.7",
+"sp": "KRUSE",
+"text": "Geht's hier raus?",
+"tag": "[timid]"
+},
+{
+"id": "ausgang.8",
+"sp": "N",
+"text": "Riesenapplaus. Er flüchtet nach links und kommt rechts wieder raus. Noch mehr Applaus.",
+"tag": "[excited]"
+},
+{
+"id": "ausgang.9",
+"sp": "N",
+"text": "Tür drei. Erste-Hilfe-Kurs. Es fehlt noch der Verletzte.",
+"tag": ""
+},
+{
+"id": "ausgang.10",
+"sp": "N",
+"text": "Nach vierzig Minuten sieht Herr Kruse nichts mehr. Und läuft durch Tür vier.",
+"tag": "[deadpan]"
+},
+{
+"id": "ausgang.11",
+"sp": "N",
+"text": "Musik. Blumen. Alle stehen auf.",
+"tag": ""
+},
+{
+"id": "ausgang.12",
+"sp": "BEAMTER",
+"text": "Da sind Sie ja! Wollen Sie?",
+"tag": "[beaming]"
+},
+{
+"id": "ausgang.13",
+"sp": "KRUSE",
+"text": "Ja! Raus!",
+"tag": "[shouting]"
+},
+{
+"id": "ausgang.14",
+"sp": "N",
+"text": "Aufgeschrieben wird nur das Ja.",
+"tag": ""
+},
+{
+"id": "ausgang.15",
+"sp": "N",
+"text": "Zwölf Uhr. Herr Kruse ist verheiratet.",
+"tag": ""
+},
+{
+"id": "ausgang.16",
+"sp": "N",
+"text": "Neben ihm steht eine Frau mit Schleier. Sie beugt sich ganz nah zu ihm.",
+"tag": "[curious]"
+},
+{
+"id": "ausgang.17",
+"sp": "FRAU",
+"text": "Entschuldigung. Wissen Sie, wo hier der Ausgang ist?",
+"tag": "[whispers]"
+},
+{
+"id": "ausgang.18",
+"sp": "N",
+"text": "Das ist jetzt elf Jahre her. Sie haben zwei Kinder, einen Hund und ein Sofa im dritten Stock. Neben dem Fundbüro.",
+"tag": "[dry]"
+},
+{
+"id": "ausgang.19",
+"sp": "N",
+"text": "Dann macht die Kleine eine Tür auf. Sonne. Vögel. Eine Achterbahn.",
+"tag": ""
+},
+{
+"id": "ausgang.20",
+"sp": "KIND",
+"text": "Papa! Hier geht's raus!",
+"tag": "[excited]"
+},
+{
+"id": "ausgang.21",
+"sp": "KRUSE",
+"text": "Tür zu. Es zieht.",
+"tag": "[flat]"
+}
+]
