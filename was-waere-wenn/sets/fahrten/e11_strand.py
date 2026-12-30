@@ -67,3 +67,8 @@ fahrten('e11_strand', {
     # c_trag: gruene Tuer im Wasser, Blick vom Strand hinaus; gleicher Bildaufbau wie e11_wueste_t_c_trag
     't_c_trag': ([((TX + .28, TY + 4.3, TZ + 1.32), (TX + .18, TY, TZ + 1.14), 28), ((TX - .02, TY + 4.1, TZ + 1.32), (TX - .02, TY, TZ + 1.14), 28)], [_G]),
 })
+# ---- Kurzgeschichte Bademeister (k10, hochkant)
+for _i, (_a, _za, _b, _zb, _li) in {'k10_stuhl': ((-2.6, -9.2, 1.5), (-4.0, -3.2, 1.75), (-2.9, -8.4, 1.5), (-4.0, -3.2, 1.8), 27),
+        'k10_meer': ((-.6, -2.2, 2.0), (.8, -14, .2), (-.3, -3.4, 1.9), (.8, -14, .2), 26),
+        'k10_flach': ((2.2, -7.2, 1.35), (.8, -13, .3), (2.0, -7.9, 1.3), (.8, -13, .3), 28)}.items():
+    fahrt('e11_strand', _i, [{'pos': _a, 'ziel': _za, 'linse': _li}, {'pos': _b, 'ziel': _zb, 'linse': _li}], flicken=0 if '--final' not in sys.argv else 4)

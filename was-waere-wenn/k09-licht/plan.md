@@ -9,6 +9,7 @@ Ines, Schlafanzug, Pantoffeln am Bett · Nachbar mit Kaffeetasse · Bruno, groß
 
 ## Orte
 Haus und Küche nachts aus vorhandenen Kulissen (`e16_haus`, `e14_kueche`), Straße davor aus vorhandener Straße.
+**Hochkant geprüft:** Küche nachts und morgens passt (`k9_kue`, `k9_boden`), viel freier Boden für das Mehl. Haus `e14_haus` passt, hat aber eine Bushaltestelle davor: Mast und Schrift ausblenden. Noch offen: Treppe und Schlafzimmer.
 
 ## Einstellungen (Probestimmen 68 s, mit echten Stimmen erwartet rund 78 s)
 | Nr | Sek. | Bild | Text |

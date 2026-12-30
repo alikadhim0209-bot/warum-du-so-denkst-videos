@@ -9,6 +9,7 @@ Dieter (Latzhose, Schnauzer) · Kind mit Schwimmring · Bademeister mit Megafon 
 
 ## Orte
 Freibad (`e17_freibad`). **Neu:** Zehnmeterturm mit Plattform und Flutlicht, dazu Abend- und Nachtlicht. Das ist die eine neue Kulisse.
+**Hochkant geprüft:** Turm steht als Entwurf (`k6_`, `k6d_`, `k6n_` in `sets/fahrten/e17_freibad.py`), Tag und Nacht funktionieren. Noch offen: Wolken nachts dunkler, Plattform weniger hell, Blick über die Kante auf das Becken.
 
 ## Einstellungen (Probestimmen 63 s, mit echten Stimmen erwartet rund 72 s)
 | Nr | Sek. | Bild | Text |

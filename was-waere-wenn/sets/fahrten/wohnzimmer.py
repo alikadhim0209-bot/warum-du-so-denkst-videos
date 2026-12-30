@@ -169,3 +169,8 @@ if ANSICHT == 'a' and any(_w.startswith('e2') for _w in sys.argv[sys.argv.index(
         fahrt('wohnzimmer', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S], **{'flicken': 2 if _FIN2 else 0, 'samples': 6 if _FIN2 else 3, **k})
     Z('e2w1', ((.35, -1.35, 1.2), (-1.35, 1.6, .68), 29), ((-.05, -1.45, 1.15), (-1.35, 1.6, .68), 29))   # Sofa
     Z('e2w2', ((-.45, -.75, 1.12), (-1.35, 1.6, .86), 33))
+# ---- Kurzgeschichte Nummer 48 (k08, hochkant)
+if ANSICHT == 'a':
+    for _i, (_a, _za, _b, _zb, _li) in {'k8_tot': ((.3, -4.1, 1.6), (0, 1.6, 1.1), (.2, -3.5, 1.55), (0, 1.6, 1.15), 23),
+            'k8_tuer': ((-.4, 1.9, 1.6), (.2, -4.3, 1.2), (-.3, 1.4, 1.55), (.2, -4.3, 1.2), 25)}.items():
+        fahrt('wohnzimmer', _i, [{'pos': _a, 'ziel': _za, 'linse': _li}, {'pos': _b, 'ziel': _zb, 'linse': _li}], flicken=0 if '--final' not in sys.argv else 4)

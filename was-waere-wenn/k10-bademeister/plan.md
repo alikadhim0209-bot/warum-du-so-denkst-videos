@@ -9,6 +9,7 @@ Herr Olsen, alt, Strohhut · Rico, jung, Muskeln, Pfeife · Chefin mit Klemmbret
 
 ## Orte
 Strand (`e11_strand`, mit Bademeisterstuhl), Bojen und Tafel als Requisiten. Morgenlicht um sechs.
+**Hochkant geprüft:** `k10_stuhl`, `k10_meer`, `k10_flach` passen, eine Bojenkette ist schon im Meer. Sie muss beweglich werden (als Requisite). Noch offen: Morgenlicht.
 
 ## Einstellungen (Probestimmen 66 s, mit echten Stimmen erwartet rund 75 s)
 | Nr | Sek. | Bild | Text |

@@ -182,3 +182,8 @@ if ANSICHT == 's':
     if _w == 'alle' or 's_e17_papa' in _w.split(','): fahrt('e14_haus', 's_e17_papa', [{'pos': (.9, 1.7, 1.45), 'ziel': (-.55, 5.0, 1.55), 'linse': 30}, {'pos': (.65, 2.2, 1.45), 'ziel': (-.55, 5.0, 1.58), 'linse': 30}])
     if _w == 'alle' or 's_e17_enten' in _w.split(','): fahrt('e14_haus', 's_e17_enten', [{'pos': (.4, -2.35, .5), 'ziel': (1.3, 3.2, .62), 'linse': 27}, {'pos': (1.3, -2.1, .46), 'ziel': (2.0, 3.2, .62), 'linse': 27}])
     if _w == 'alle' or 's_e17_tief' in _w.split(','): fahrt('e14_haus', 's_e17_tief', [{'pos': (-.35, 1.35, .32), 'ziel': (-.05, 5.0, 1.75), 'linse': 23}, {'pos': (-.2, 1.75, .3), 'ziel': (-.05, 5.0, 1.85), 'linse': 23}])
+# ---- Kurzgeschichte Licht (k09, hochkant): Haus bei Nacht (n) und am Morgen (f)
+if ANSICHT in 'nf':
+    for _i, (_a, _za, _b, _zb, _li) in {'k9_tot': ((-.6, -3.6, 1.7), (-.3, 9, 3.3), (-.4, -2.2, 1.7), (-.3, 9, 3.4), 23),
+            'k9_strasse': ((.4, 9.3, 3.9), (.2, 1.2, 0), (.4, 8.9, 3.6), (.2, .6, 0), 25)}.items():
+        fahrt('e14_haus', _i + ANSICHT, [{'pos': _a, 'ziel': _za, 'linse': _li}, {'pos': _b, 'ziel': _zb, 'linse': _li}], flicken=0 if '--final' not in sys.argv else 4)

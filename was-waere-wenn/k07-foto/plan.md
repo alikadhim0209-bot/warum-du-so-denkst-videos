@@ -8,7 +8,7 @@
 Frau Lindner, neue Lehrerin · Hausmeister mit Leiter · sieben Brüder (eine Figur in sieben Größen) · Mina, zehn · die Klasse · Fotograf nur als Kamera
 
 ## Orte
-Klassenzimmer und Schulflur (`k4_schule`), Fotowand im Flur als Requisite. Keine neue Kulisse.
+Klassenzimmer und Schulflur (`k4_schule`), Fotowand im Flur als Requisite. Keine neue Kulisse. Hochkant aus „Nachsitzen“ bewährt.
 
 ## Einstellungen (Probestimmen 66 s, mit echten Stimmen erwartet rund 76 s)
 | Nr | Sek. | Bild | Text |

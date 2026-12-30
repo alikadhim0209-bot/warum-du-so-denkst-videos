@@ -80,3 +80,8 @@ if ANSICHT == 'l':
         _F('c11_du', *zug((2.15, 1.75, 1.32), (1.60, -.14, 1.22), (2.02, 1.55, 1.30), (1.60, -.14, 1.22), 30, 2), puppen=_c11p, ohne=_hin)
         _F('c11_papa', *zug((1.55, 1.90, 1.42), (2.28, -.14, 1.18), (1.66, 1.68, 1.38), (2.26, -.14, 1.17), 29, 2), puppen=_c11p, ohne=_hin)
         _F('c11_gurke', *zug((1.40, .98, .93), (1.72, .24, .795), (1.50, .82, .90), (1.71, .24, .795), 33, 2), puppen=[], ohne=_hin)
+# ---- Kurzgeschichte Licht (k09, hochkant): Kueche nachts (k) und morgens (m)
+if ANSICHT in 'km':
+    for _i, (_a, _za, _b, _zb, _li) in {'k9_kue': ((-.3, -2.7, 1.6), (.7, 1.8, 1.05), (-.1, -2.2, 1.55), (.8, 1.8, 1.05), 25),
+            'k9_boden': ((.3, -1.6, 1.9), (.4, .6, 0), (.35, -1.2, 1.8), (.45, .9, 0), 27)}.items():
+        fahrt('e14_kueche', _i + ANSICHT, [{'pos': _a, 'ziel': _za, 'linse': _li}, {'pos': _b, 'ziel': _zb, 'linse': _li}], flicken=0 if '--final' not in sys.argv else 4)
