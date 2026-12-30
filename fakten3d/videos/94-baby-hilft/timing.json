@@ -1,0 +1,698 @@
+{
+ "vorlaeufig": true,
+ "dauer": 71.886,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Neun Uhr vier!",
+   "start": 0.12,
+   "ende": 1.032,
+   "woerter": [
+    {
+     "w": "Neun",
+     "start": 0.12,
+     "ende": 0.418
+    },
+    {
+     "w": "Uhr",
+     "start": 0.448,
+     "ende": 0.704
+    },
+    {
+     "w": "vier!",
+     "start": 0.734,
+     "ende": 1.032
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Luis baumelt kopfüber aus der Hängematte!",
+   "start": 1.282,
+   "ende": 3.682,
+   "woerter": [
+    {
+     "w": "Luis",
+     "start": 1.282,
+     "ende": 1.58
+    },
+    {
+     "w": "baumelt",
+     "start": 1.61,
+     "ende": 2.034
+    },
+    {
+     "w": "kopfüber",
+     "start": 2.064,
+     "ende": 2.53
+    },
+    {
+     "w": "aus",
+     "start": 2.56,
+     "ende": 2.816
+    },
+    {
+     "w": "der",
+     "start": 2.846,
+     "ende": 3.102
+    },
+    {
+     "w": "Hängematte!",
+     "start": 3.132,
+     "ende": 3.682
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Er kommt nicht an seine Kappe!",
+   "start": 4.132,
+   "ende": 6.07,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 4.132,
+     "ende": 4.346
+    },
+    {
+     "w": "kommt",
+     "start": 4.376,
+     "ende": 4.716
+    },
+    {
+     "w": "nicht",
+     "start": 4.746,
+     "ende": 5.086
+    },
+    {
+     "w": "an",
+     "start": 5.116,
+     "ende": 5.33
+    },
+    {
+     "w": "seine",
+     "start": 5.36,
+     "ende": 5.7
+    },
+    {
+     "w": "Kappe!",
+     "start": 5.73,
+     "ende": 6.07
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Da stapft Mila los, anderthalb Jahre alt.",
+   "start": 6.92,
+   "ende": 9.396,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 6.92,
+     "ende": 7.134
+    },
+    {
+     "w": "stapft",
+     "start": 7.164,
+     "ende": 7.546
+    },
+    {
+     "w": "Mila",
+     "start": 7.576,
+     "ende": 7.874
+    },
+    {
+     "w": "los,",
+     "start": 7.904,
+     "ende": 8.16
+    },
+    {
+     "w": "anderthalb",
+     "start": 8.19,
+     "ende": 8.74
+    },
+    {
+     "w": "Jahre",
+     "start": 8.77,
+     "ende": 9.11
+    },
+    {
+     "w": "alt.",
+     "start": 9.14,
+     "ende": 9.396
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Und bringt sie ihm!",
+   "start": 10.446,
+   "ende": 11.686,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 10.446,
+     "ende": 10.702
+    },
+    {
+     "w": "bringt",
+     "start": 10.732,
+     "ende": 11.114
+    },
+    {
+     "w": "sie",
+     "start": 11.144,
+     "ende": 11.4
+    },
+    {
+     "w": "ihm!",
+     "start": 11.43,
+     "ende": 11.686
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "„Praktisch!“ Also fliegt seine Socke!",
+   "start": 15.136,
+   "ende": 18.144,
+   "woerter": [
+    {
+     "w": "„Praktisch!“",
+     "start": 15.136,
+     "ende": 15.644
+    },
+    {
+     "w": "Also",
+     "start": 16.694,
+     "ende": 16.992
+    },
+    {
+     "w": "fliegt",
+     "start": 17.022,
+     "ende": 17.404
+    },
+    {
+     "w": "seine",
+     "start": 17.434,
+     "ende": 17.774
+    },
+    {
+     "w": "Socke!",
+     "start": 17.804,
+     "ende": 18.144
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Mila setzt sich hin.",
+   "start": 19.794,
+   "ende": 21.076,
+   "woerter": [
+    {
+     "w": "Mila",
+     "start": 19.794,
+     "ende": 20.092
+    },
+    {
+     "w": "setzt",
+     "start": 20.122,
+     "ende": 20.462
+    },
+    {
+     "w": "sich",
+     "start": 20.492,
+     "ende": 20.79
+    },
+    {
+     "w": "hin.",
+     "start": 20.82,
+     "ende": 21.076
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Ein Kissen!",
+   "start": 22.926,
+   "ende": 23.594,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 22.926,
+     "ende": 23.182
+    },
+    {
+     "w": "Kissen!",
+     "start": 23.212,
+     "ende": 23.594
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Ist sie müde?",
+   "start": 27.644,
+   "ende": 28.514,
+   "woerter": [
+    {
+     "w": "Ist",
+     "start": 27.644,
+     "ende": 27.9
+    },
+    {
+     "w": "sie",
+     "start": 27.93,
+     "ende": 28.186
+    },
+    {
+     "w": "müde?",
+     "start": 28.216,
+     "ende": 28.514
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Papa rutscht ein Handtuch runter.",
+   "start": 29.564,
+   "ende": 31.51,
+   "woerter": [
+    {
+     "w": "Papa",
+     "start": 29.564,
+     "ende": 29.862
+    },
+    {
+     "w": "rutscht",
+     "start": 29.892,
+     "ende": 30.316
+    },
+    {
+     "w": "ein",
+     "start": 30.346,
+     "ende": 30.602
+    },
+    {
+     "w": "Handtuch",
+     "start": 30.632,
+     "ende": 31.098
+    },
+    {
+     "w": "runter.",
+     "start": 31.128,
+     "ende": 31.51
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Zack, Mila rennt!",
+   "start": 32.96,
+   "ende": 33.956,
+   "woerter": [
+    {
+     "w": "Zack,",
+     "start": 32.96,
+     "ende": 33.258
+    },
+    {
+     "w": "Mila",
+     "start": 33.288,
+     "ende": 33.586
+    },
+    {
+     "w": "rennt!",
+     "start": 33.616,
+     "ende": 33.956
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Nur für Luis nicht mehr!",
+   "start": 35.806,
+   "ende": 37.374,
+   "woerter": [
+    {
+     "w": "Nur",
+     "start": 35.806,
+     "ende": 36.062
+    },
+    {
+     "w": "für",
+     "start": 36.092,
+     "ende": 36.348
+    },
+    {
+     "w": "Luis",
+     "start": 36.378,
+     "ende": 36.676
+    },
+    {
+     "w": "nicht",
+     "start": 36.706,
+     "ende": 37.046
+    },
+    {
+     "w": "mehr!",
+     "start": 37.076,
+     "ende": 37.374
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Warum?",
+   "start": 37.624,
+   "ende": 37.964,
+   "woerter": [
+    {
+     "w": "Warum?",
+     "start": 37.624,
+     "ende": 37.964
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "In einem kleinen Versuch halfen Kinder bei einer Sache deutlich seltener.",
+   "start": 39.014,
+   "ende": 43.348,
+   "woerter": [
+    {
+     "w": "In",
+     "start": 39.014,
+     "ende": 39.228
+    },
+    {
+     "w": "einem",
+     "start": 39.258,
+     "ende": 39.598
+    },
+    {
+     "w": "kleinen",
+     "start": 39.628,
+     "ende": 40.052
+    },
+    {
+     "w": "Versuch",
+     "start": 40.082,
+     "ende": 40.506
+    },
+    {
+     "w": "halfen",
+     "start": 40.536,
+     "ende": 40.918
+    },
+    {
+     "w": "Kinder",
+     "start": 40.948,
+     "ende": 41.33
+    },
+    {
+     "w": "bei",
+     "start": 41.36,
+     "ende": 41.616
+    },
+    {
+     "w": "einer",
+     "start": 41.646,
+     "ende": 41.986
+    },
+    {
+     "w": "Sache",
+     "start": 42.016,
+     "ende": 42.356
+    },
+    {
+     "w": "deutlich",
+     "start": 42.386,
+     "ende": 42.852
+    },
+    {
+     "w": "seltener.",
+     "start": 42.882,
+     "ende": 43.348
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Klack!",
+   "start": 44.198,
+   "ende": 44.538,
+   "woerter": [
+    {
+     "w": "Klack!",
+     "start": 44.198,
+     "ende": 44.538
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Der Rasensprenger!",
+   "start": 44.788,
+   "ende": 45.75,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 44.788,
+     "ende": 45.044
+    },
+    {
+     "w": "Rasensprenger!",
+     "start": 45.074,
+     "ende": 45.75
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Luis rutscht das Handy weg!",
+   "start": 47.6,
+   "ende": 49.294,
+   "woerter": [
+    {
+     "w": "Luis",
+     "start": 47.6,
+     "ende": 47.898
+    },
+    {
+     "w": "rutscht",
+     "start": 47.928,
+     "ende": 48.352
+    },
+    {
+     "w": "das",
+     "start": 48.382,
+     "ende": 48.638
+    },
+    {
+     "w": "Handy",
+     "start": 48.668,
+     "ende": 49.008
+    },
+    {
+     "w": "weg!",
+     "start": 49.038,
+     "ende": 49.294
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Mila steht auf.",
+   "start": 53.144,
+   "ende": 54.098,
+   "woerter": [
+    {
+     "w": "Mila",
+     "start": 53.144,
+     "ende": 53.442
+    },
+    {
+     "w": "steht",
+     "start": 53.472,
+     "ende": 53.812
+    },
+    {
+     "w": "auf.",
+     "start": 53.842,
+     "ende": 54.098
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Holt sie es?",
+   "start": 54.348,
+   "ende": 55.176,
+   "woerter": [
+    {
+     "w": "Holt",
+     "start": 54.348,
+     "ende": 54.646
+    },
+    {
+     "w": "sie",
+     "start": 54.676,
+     "ende": 54.932
+    },
+    {
+     "w": "es?",
+     "start": 54.962,
+     "ende": 55.176
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Das Handy fiel aus Versehen.",
+   "start": 61.626,
+   "ende": 63.362,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 61.626,
+     "ende": 61.882
+    },
+    {
+     "w": "Handy",
+     "start": 61.912,
+     "ende": 62.252
+    },
+    {
+     "w": "fiel",
+     "start": 62.282,
+     "ende": 62.58
+    },
+    {
+     "w": "aus",
+     "start": 62.61,
+     "ende": 62.866
+    },
+    {
+     "w": "Versehen.",
+     "start": 62.896,
+     "ende": 63.362
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Den Rest warf er absichtlich!",
+   "start": 63.612,
+   "ende": 65.39,
+   "woerter": [
+    {
+     "w": "Den",
+     "start": 63.612,
+     "ende": 63.868
+    },
+    {
+     "w": "Rest",
+     "start": 63.898,
+     "ende": 64.196
+    },
+    {
+     "w": "warf",
+     "start": 64.226,
+     "ende": 64.524
+    },
+    {
+     "w": "er",
+     "start": 64.554,
+     "ende": 64.768
+    },
+    {
+     "w": "absichtlich!",
+     "start": 64.798,
+     "ende": 65.39
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "Da wirft Mila ihren Hasen.",
+   "start": 66.54,
+   "ende": 68.192,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 66.54,
+     "ende": 66.754
+    },
+    {
+     "w": "wirft",
+     "start": 66.784,
+     "ende": 67.124
+    },
+    {
+     "w": "Mila",
+     "start": 67.154,
+     "ende": 67.452
+    },
+    {
+     "w": "ihren",
+     "start": 67.482,
+     "ende": 67.822
+    },
+    {
+     "w": "Hasen.",
+     "start": 67.852,
+     "ende": 68.192
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "Auch absichtlich!",
+   "start": 68.442,
+   "ende": 69.362,
+   "woerter": [
+    {
+     "w": "Auch",
+     "start": 68.442,
+     "ende": 68.74
+    },
+    {
+     "w": "absichtlich!",
+     "start": 68.77,
+     "ende": 69.362
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "text": "Wer fällt drauf rein?",
+   "start": 70.012,
+   "ende": 71.336,
+   "woerter": [
+    {
+     "w": "Wer",
+     "start": 70.012,
+     "ende": 70.268
+    },
+    {
+     "w": "fällt",
+     "start": 70.298,
+     "ende": 70.638
+    },
+    {
+     "w": "drauf",
+     "start": 70.668,
+     "ende": 71.008
+    },
+    {
+     "w": "rein?",
+     "start": 71.038,
+     "ende": 71.336
+    }
+   ]
+  }
+ ]
+}

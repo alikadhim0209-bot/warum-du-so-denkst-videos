@@ -1,0 +1,679 @@
+{
+ "vorlaeufig": true,
+ "dauer": 67.588,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Vierter Stock, kein Aufzug!",
+   "start": 0.12,
+   "ende": 1.654,
+   "woerter": [
+    {
+     "w": "Vierter",
+     "start": 0.12,
+     "ende": 0.544
+    },
+    {
+     "w": "Stock,",
+     "start": 0.574,
+     "ende": 0.914
+    },
+    {
+     "w": "kein",
+     "start": 0.944,
+     "ende": 1.242
+    },
+    {
+     "w": "Aufzug!",
+     "start": 1.272,
+     "ende": 1.654
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "„Der kleine Karton ist meiner!“ Oma kriegt den Riesen!",
+   "start": 2.104,
+   "ende": 5.898,
+   "woerter": [
+    {
+     "w": "„Der",
+     "start": 2.104,
+     "ende": 2.36
+    },
+    {
+     "w": "kleine",
+     "start": 2.39,
+     "ende": 2.772
+    },
+    {
+     "w": "Karton",
+     "start": 2.802,
+     "ende": 3.184
+    },
+    {
+     "w": "ist",
+     "start": 3.214,
+     "ende": 3.47
+    },
+    {
+     "w": "meiner!“",
+     "start": 3.5,
+     "ende": 3.882
+    },
+    {
+     "w": "Oma",
+     "start": 4.532,
+     "ende": 4.788
+    },
+    {
+     "w": "kriegt",
+     "start": 4.818,
+     "ende": 5.2
+    },
+    {
+     "w": "den",
+     "start": 5.23,
+     "ende": 5.486
+    },
+    {
+     "w": "Riesen!",
+     "start": 5.516,
+     "ende": 5.898
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Ihr Enkel hebt an.",
+   "start": 6.648,
+   "ende": 7.846,
+   "woerter": [
+    {
+     "w": "Ihr",
+     "start": 6.648,
+     "ende": 6.904
+    },
+    {
+     "w": "Enkel",
+     "start": 6.934,
+     "ende": 7.274
+    },
+    {
+     "w": "hebt",
+     "start": 7.304,
+     "ende": 7.602
+    },
+    {
+     "w": "an.",
+     "start": 7.632,
+     "ende": 7.846
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Uff!",
+   "start": 8.096,
+   "ende": 8.352,
+   "woerter": [
+    {
+     "w": "Uff!",
+     "start": 8.096,
+     "ende": 8.352
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Und Oma?",
+   "start": 10.202,
+   "ende": 10.744,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 10.202,
+     "ende": 10.458
+    },
+    {
+     "w": "Oma?",
+     "start": 10.488,
+     "ende": 10.744
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Spaziert vorbei!",
+   "start": 10.994,
+   "ende": 11.872,
+   "woerter": [
+    {
+     "w": "Spaziert",
+     "start": 10.994,
+     "ende": 11.46
+    },
+    {
+     "w": "vorbei!",
+     "start": 11.49,
+     "ende": 11.872
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "„Oma!",
+   "start": 17.922,
+   "ende": 18.178,
+   "woerter": [
+    {
+     "w": "„Oma!",
+     "start": 17.922,
+     "ende": 18.178
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Was ist da drin?“ „Tauschen!“ Der Riese fühlt sich leicht an!",
+   "start": 18.428,
+   "ende": 23.988,
+   "woerter": [
+    {
+     "w": "Was",
+     "start": 18.428,
+     "ende": 18.684
+    },
+    {
+     "w": "ist",
+     "start": 18.714,
+     "ende": 18.97
+    },
+    {
+     "w": "da",
+     "start": 19.0,
+     "ende": 19.214
+    },
+    {
+     "w": "drin?“",
+     "start": 19.244,
+     "ende": 19.542
+    },
+    {
+     "w": "„Tauschen!“",
+     "start": 20.392,
+     "ende": 20.858
+    },
+    {
+     "w": "Der",
+     "start": 22.008,
+     "ende": 22.264
+    },
+    {
+     "w": "Riese",
+     "start": 22.294,
+     "ende": 22.634
+    },
+    {
+     "w": "fühlt",
+     "start": 22.664,
+     "ende": 23.004
+    },
+    {
+     "w": "sich",
+     "start": 23.034,
+     "ende": 23.332
+    },
+    {
+     "w": "leicht",
+     "start": 23.362,
+     "ende": 23.744
+    },
+    {
+     "w": "an!",
+     "start": 23.774,
+     "ende": 23.988
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Und jetzt ächzt Oma!",
+   "start": 26.038,
+   "ende": 27.32,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 26.038,
+     "ende": 26.294
+    },
+    {
+     "w": "jetzt",
+     "start": 26.324,
+     "ende": 26.664
+    },
+    {
+     "w": "ächzt",
+     "start": 26.694,
+     "ende": 27.034
+    },
+    {
+     "w": "Oma!",
+     "start": 27.064,
+     "ende": 27.32
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Steine?",
+   "start": 31.17,
+   "ende": 31.552,
+   "woerter": [
+    {
+     "w": "Steine?",
+     "start": 31.17,
+     "ende": 31.552
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Hanteln?",
+   "start": 31.802,
+   "ende": 32.226,
+   "woerter": [
+    {
+     "w": "Hanteln?",
+     "start": 31.802,
+     "ende": 32.226
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Bücher!",
+   "start": 33.276,
+   "ende": 33.658,
+   "woerter": [
+    {
+     "w": "Bücher!",
+     "start": 33.276,
+     "ende": 33.658
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Und im Riesen?",
+   "start": 34.708,
+   "ende": 35.62,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 34.708,
+     "ende": 34.964
+    },
+    {
+     "w": "im",
+     "start": 34.994,
+     "ende": 35.208
+    },
+    {
+     "w": "Riesen?",
+     "start": 35.238,
+     "ende": 35.62
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Kissen!",
+   "start": 35.87,
+   "ende": 36.252,
+   "woerter": [
+    {
+     "w": "Kissen!",
+     "start": 35.87,
+     "ende": 36.252
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "„Rätsel gelöst!",
+   "start": 38.202,
+   "ende": 38.996,
+   "woerter": [
+    {
+     "w": "„Rätsel",
+     "start": 38.202,
+     "ende": 38.584
+    },
+    {
+     "w": "gelöst!",
+     "start": 38.614,
+     "ende": 38.996
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Ich hab mehr geschleppt!“ Das will er beweisen!",
+   "start": 39.246,
+   "ende": 43.07,
+   "woerter": [
+    {
+     "w": "Ich",
+     "start": 39.246,
+     "ende": 39.502
+    },
+    {
+     "w": "hab",
+     "start": 39.532,
+     "ende": 39.788
+    },
+    {
+     "w": "mehr",
+     "start": 39.818,
+     "ende": 40.116
+    },
+    {
+     "w": "geschleppt!“",
+     "start": 40.146,
+     "ende": 40.696
+    },
+    {
+     "w": "Das",
+     "start": 41.746,
+     "ende": 42.002
+    },
+    {
+     "w": "will",
+     "start": 42.032,
+     "ende": 42.33
+    },
+    {
+     "w": "er",
+     "start": 42.36,
+     "ende": 42.574
+    },
+    {
+     "w": "beweisen!",
+     "start": 42.604,
+     "ende": 43.07
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Auf die Waage!",
+   "start": 43.92,
+   "ende": 44.832,
+   "woerter": [
+    {
+     "w": "Auf",
+     "start": 43.92,
+     "ende": 44.176
+    },
+    {
+     "w": "die",
+     "start": 44.206,
+     "ende": 44.462
+    },
+    {
+     "w": "Waage!",
+     "start": 44.492,
+     "ende": 44.832
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Der Kleine:",
+   "start": 46.082,
+   "ende": 46.75,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 46.082,
+     "ende": 46.338
+    },
+    {
+     "w": "Kleine:",
+     "start": 46.368,
+     "ende": 46.75
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "acht Kilo.",
+   "start": 47.0,
+   "ende": 47.626,
+   "woerter": [
+    {
+     "w": "acht",
+     "start": 47.0,
+     "ende": 47.298
+    },
+    {
+     "w": "Kilo.",
+     "start": 47.328,
+     "ende": 47.626
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Und der Riese?",
+   "start": 48.776,
+   "ende": 49.688,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 48.776,
+     "ende": 49.032
+    },
+    {
+     "w": "der",
+     "start": 49.062,
+     "ende": 49.318
+    },
+    {
+     "w": "Riese?",
+     "start": 49.348,
+     "ende": 49.688
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Auch acht!",
+   "start": 52.138,
+   "ende": 52.764,
+   "woerter": [
+    {
+     "w": "Auch",
+     "start": 52.138,
+     "ende": 52.436
+    },
+    {
+     "w": "acht!",
+     "start": 52.466,
+     "ende": 52.764
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "Jetzt weiß er es.",
+   "start": 54.314,
+   "ende": 55.47,
+   "woerter": [
+    {
+     "w": "Jetzt",
+     "start": 54.314,
+     "ende": 54.654
+    },
+    {
+     "w": "weiß",
+     "start": 54.684,
+     "ende": 54.982
+    },
+    {
+     "w": "er",
+     "start": 55.012,
+     "ende": 55.226
+    },
+    {
+     "w": "es.",
+     "start": 55.256,
+     "ende": 55.47
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "Fühlen sich jetzt beide gleich an?",
+   "start": 56.22,
+   "ende": 58.326,
+   "woerter": [
+    {
+     "w": "Fühlen",
+     "start": 56.22,
+     "ende": 56.602
+    },
+    {
+     "w": "sich",
+     "start": 56.632,
+     "ende": 56.93
+    },
+    {
+     "w": "jetzt",
+     "start": 56.96,
+     "ende": 57.3
+    },
+    {
+     "w": "beide",
+     "start": 57.33,
+     "ende": 57.67
+    },
+    {
+     "w": "gleich",
+     "start": 57.7,
+     "ende": 58.082
+    },
+    {
+     "w": "an?",
+     "start": 58.112,
+     "ende": 58.326
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "text": "Der Kleine fühlt sich trotzdem schwerer an!",
+   "start": 59.776,
+   "ende": 62.378,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 59.776,
+     "ende": 60.032
+    },
+    {
+     "w": "Kleine",
+     "start": 60.062,
+     "ende": 60.444
+    },
+    {
+     "w": "fühlt",
+     "start": 60.474,
+     "ende": 60.814
+    },
+    {
+     "w": "sich",
+     "start": 60.844,
+     "ende": 61.142
+    },
+    {
+     "w": "trotzdem",
+     "start": 61.172,
+     "ende": 61.638
+    },
+    {
+     "w": "schwerer",
+     "start": 61.668,
+     "ende": 62.134
+    },
+    {
+     "w": "an!",
+     "start": 62.164,
+     "ende": 62.378
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "text": "Wie in einem echten Versuch!",
+   "start": 63.428,
+   "ende": 65.164,
+   "woerter": [
+    {
+     "w": "Wie",
+     "start": 63.428,
+     "ende": 63.684
+    },
+    {
+     "w": "in",
+     "start": 63.714,
+     "ende": 63.928
+    },
+    {
+     "w": "einem",
+     "start": 63.958,
+     "ende": 64.298
+    },
+    {
+     "w": "echten",
+     "start": 64.328,
+     "ende": 64.71
+    },
+    {
+     "w": "Versuch!",
+     "start": 64.74,
+     "ende": 65.164
+    }
+   ]
+  },
+  {
+   "nr": 25,
+   "text": "„Der Riese ist meiner!“",
+   "start": 65.714,
+   "ende": 67.038,
+   "woerter": [
+    {
+     "w": "„Der",
+     "start": 65.714,
+     "ende": 65.97
+    },
+    {
+     "w": "Riese",
+     "start": 66.0,
+     "ende": 66.34
+    },
+    {
+     "w": "ist",
+     "start": 66.37,
+     "ende": 66.626
+    },
+    {
+     "w": "meiner!“",
+     "start": 66.656,
+     "ende": 67.038
+    }
+   ]
+  }
+ ]
+}

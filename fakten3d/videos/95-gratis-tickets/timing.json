@@ -1,0 +1,677 @@
+{
+ "vorlaeufig": true,
+ "dauer": 75.13,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "„Hände hoch, wer zwei Gratis-Tickets will!“ „Ich!“, ruft Ronny.",
+   "start": 0.12,
+   "ende": 3.682,
+   "woerter": [
+    {
+     "w": "„Hände",
+     "start": 0.12,
+     "ende": 0.46
+    },
+    {
+     "w": "hoch,",
+     "start": 0.49,
+     "ende": 0.788
+    },
+    {
+     "w": "wer",
+     "start": 0.818,
+     "ende": 1.074
+    },
+    {
+     "w": "zwei",
+     "start": 1.104,
+     "ende": 1.402
+    },
+    {
+     "w": "Gratis-Tickets",
+     "start": 1.432,
+     "ende": 2.15
+    },
+    {
+     "w": "will!“",
+     "start": 2.18,
+     "ende": 2.478
+    },
+    {
+     "w": "„Ich!“,",
+     "start": 2.728,
+     "ende": 2.984
+    },
+    {
+     "w": "ruft",
+     "start": 3.014,
+     "ende": 3.312
+    },
+    {
+     "w": "Ronny.",
+     "start": 3.342,
+     "ende": 3.682
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Fürs große Spiel!",
+   "start": 4.632,
+   "ende": 5.67,
+   "woerter": [
+    {
+     "w": "Fürs",
+     "start": 4.632,
+     "ende": 4.93
+    },
+    {
+     "w": "große",
+     "start": 4.96,
+     "ende": 5.3
+    },
+    {
+     "w": "Spiel!",
+     "start": 5.33,
+     "ende": 5.67
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Mit Kuchen!",
+   "start": 5.92,
+   "ende": 6.588,
+   "woerter": [
+    {
+     "w": "Mit",
+     "start": 5.92,
+     "ende": 6.176
+    },
+    {
+     "w": "Kuchen!",
+     "start": 6.206,
+     "ende": 6.588
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Komisch.",
+   "start": 7.438,
+   "ende": 7.862,
+   "woerter": [
+    {
+     "w": "Komisch.",
+     "start": 7.438,
+     "ende": 7.862
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Ronny hat nirgends mitgespielt.",
+   "start": 8.112,
+   "ende": 9.856,
+   "woerter": [
+    {
+     "w": "Ronny",
+     "start": 8.112,
+     "ende": 8.452
+    },
+    {
+     "w": "hat",
+     "start": 8.482,
+     "ende": 8.738
+    },
+    {
+     "w": "nirgends",
+     "start": 8.768,
+     "ende": 9.234
+    },
+    {
+     "w": "mitgespielt.",
+     "start": 9.264,
+     "ende": 9.856
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "„Egal!",
+   "start": 10.906,
+   "ende": 11.204,
+   "woerter": [
+    {
+     "w": "„Egal!",
+     "start": 10.906,
+     "ende": 11.204
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Ist ja umsonst!“ „Huch, ist die nett!“ „Die ersten Gewinner, bitte!“ Keiner kommt zurück.",
+   "start": 11.454,
+   "ende": 24.054,
+   "woerter": [
+    {
+     "w": "Ist",
+     "start": 11.454,
+     "ende": 11.71
+    },
+    {
+     "w": "ja",
+     "start": 11.74,
+     "ende": 11.954
+    },
+    {
+     "w": "umsonst!“",
+     "start": 11.984,
+     "ende": 12.408
+    },
+    {
+     "w": "„Huch,",
+     "start": 14.258,
+     "ende": 14.556
+    },
+    {
+     "w": "ist",
+     "start": 14.586,
+     "ende": 14.842
+    },
+    {
+     "w": "die",
+     "start": 14.872,
+     "ende": 15.128
+    },
+    {
+     "w": "nett!“",
+     "start": 15.158,
+     "ende": 15.456
+    },
+    {
+     "w": "„Die",
+     "start": 19.306,
+     "ende": 19.562
+    },
+    {
+     "w": "ersten",
+     "start": 19.592,
+     "ende": 19.974
+    },
+    {
+     "w": "Gewinner,",
+     "start": 20.004,
+     "ende": 20.47
+    },
+    {
+     "w": "bitte!“",
+     "start": 20.5,
+     "ende": 20.84
+    },
+    {
+     "w": "Keiner",
+     "start": 22.89,
+     "ende": 23.272
+    },
+    {
+     "w": "kommt",
+     "start": 23.302,
+     "ende": 23.642
+    },
+    {
+     "w": "zurück.",
+     "start": 23.672,
+     "ende": 24.054
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Dieses Fest gab es wirklich.",
+   "start": 26.104,
+   "ende": 27.84,
+   "woerter": [
+    {
+     "w": "Dieses",
+     "start": 26.104,
+     "ende": 26.486
+    },
+    {
+     "w": "Fest",
+     "start": 26.516,
+     "ende": 26.814
+    },
+    {
+     "w": "gab",
+     "start": 26.844,
+     "ende": 27.1
+    },
+    {
+     "w": "es",
+     "start": 27.13,
+     "ende": 27.344
+    },
+    {
+     "w": "wirklich.",
+     "start": 27.374,
+     "ende": 27.84
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Nur:",
+   "start": 28.69,
+   "ende": 28.946,
+   "woerter": [
+    {
+     "w": "Nur:",
+     "start": 28.69,
+     "ende": 28.946
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Was ist hinter der Tür?",
+   "start": 29.196,
+   "ende": 30.722,
+   "woerter": [
+    {
+     "w": "Was",
+     "start": 29.196,
+     "ende": 29.452
+    },
+    {
+     "w": "ist",
+     "start": 29.482,
+     "ende": 29.738
+    },
+    {
+     "w": "hinter",
+     "start": 29.768,
+     "ende": 30.15
+    },
+    {
+     "w": "der",
+     "start": 30.18,
+     "ende": 30.436
+    },
+    {
+     "w": "Tür?",
+     "start": 30.466,
+     "ende": 30.722
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Ronny will als Nächster rein!",
+   "start": 32.472,
+   "ende": 34.25,
+   "woerter": [
+    {
+     "w": "Ronny",
+     "start": 32.472,
+     "ende": 32.812
+    },
+    {
+     "w": "will",
+     "start": 32.842,
+     "ende": 33.14
+    },
+    {
+     "w": "als",
+     "start": 33.17,
+     "ende": 33.426
+    },
+    {
+     "w": "Nächster",
+     "start": 33.456,
+     "ende": 33.922
+    },
+    {
+     "w": "rein!",
+     "start": 33.952,
+     "ende": 34.25
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "„Zuerst die Doppelgewinner!“ „Doppelt?",
+   "start": 36.3,
+   "ende": 39.39,
+   "woerter": [
+    {
+     "w": "„Zuerst",
+     "start": 36.3,
+     "ende": 36.682
+    },
+    {
+     "w": "die",
+     "start": 36.712,
+     "ende": 36.968
+    },
+    {
+     "w": "Doppelgewinner!“",
+     "start": 36.998,
+     "ende": 37.716
+    },
+    {
+     "w": "„Doppelt?",
+     "start": 38.966,
+     "ende": 39.39
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Will ich auch!“ Heimlich tauscht er die Schilder.",
+   "start": 39.64,
+   "ende": 43.548,
+   "woerter": [
+    {
+     "w": "Will",
+     "start": 39.64,
+     "ende": 39.938
+    },
+    {
+     "w": "ich",
+     "start": 39.968,
+     "ende": 40.224
+    },
+    {
+     "w": "auch!“",
+     "start": 40.254,
+     "ende": 40.552
+    },
+    {
+     "w": "Heimlich",
+     "start": 41.602,
+     "ende": 42.068
+    },
+    {
+     "w": "tauscht",
+     "start": 42.098,
+     "ende": 42.522
+    },
+    {
+     "w": "er",
+     "start": 42.552,
+     "ende": 42.766
+    },
+    {
+     "w": "die",
+     "start": 42.796,
+     "ende": 43.052
+    },
+    {
+     "w": "Schilder.",
+     "start": 43.082,
+     "ende": 43.548
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "„Hier!",
+   "start": 46.098,
+   "ende": 46.396,
+   "woerter": [
+    {
+     "w": "„Hier!",
+     "start": 46.098,
+     "ende": 46.396
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Doppelgewinner!“ Plötzlich lächelt keiner mehr.",
+   "start": 46.646,
+   "ende": 50.516,
+   "woerter": [
+    {
+     "w": "Doppelgewinner!“",
+     "start": 46.646,
+     "ende": 47.364
+    },
+    {
+     "w": "Plötzlich",
+     "start": 48.814,
+     "ende": 49.322
+    },
+    {
+     "w": "lächelt",
+     "start": 49.352,
+     "ende": 49.776
+    },
+    {
+     "w": "keiner",
+     "start": 49.806,
+     "ende": 50.188
+    },
+    {
+     "w": "mehr.",
+     "start": 50.218,
+     "ende": 50.516
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "„Und jetzt … die Überraschung!“ Polizei!",
+   "start": 55.166,
+   "ende": 58.818,
+   "woerter": [
+    {
+     "w": "„Und",
+     "start": 55.166,
+     "ende": 55.422
+    },
+    {
+     "w": "jetzt",
+     "start": 55.452,
+     "ende": 55.792
+    },
+    {
+     "w": "…",
+     "start": 55.822,
+     "ende": 55.994
+    },
+    {
+     "w": "die",
+     "start": 56.024,
+     "ende": 56.28
+    },
+    {
+     "w": "Überraschung!“",
+     "start": 56.31,
+     "ende": 56.944
+    },
+    {
+     "w": "Polizei!",
+     "start": 58.394,
+     "ende": 58.818
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Sogar das Huhn!",
+   "start": 60.268,
+   "ende": 61.222,
+   "woerter": [
+    {
+     "w": "Sogar",
+     "start": 60.268,
+     "ende": 60.608
+    },
+    {
+     "w": "das",
+     "start": 60.638,
+     "ende": 60.894
+    },
+    {
+     "w": "Huhn!",
+     "start": 60.924,
+     "ende": 61.222
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "In echt kamen rund hundert Gesuchte freiwillig!",
+   "start": 62.672,
+   "ende": 65.442,
+   "woerter": [
+    {
+     "w": "In",
+     "start": 62.672,
+     "ende": 62.886
+    },
+    {
+     "w": "echt",
+     "start": 62.916,
+     "ende": 63.214
+    },
+    {
+     "w": "kamen",
+     "start": 63.244,
+     "ende": 63.584
+    },
+    {
+     "w": "rund",
+     "start": 63.614,
+     "ende": 63.912
+    },
+    {
+     "w": "hundert",
+     "start": 63.942,
+     "ende": 64.366
+    },
+    {
+     "w": "Gesuchte",
+     "start": 64.396,
+     "ende": 64.862
+    },
+    {
+     "w": "freiwillig!",
+     "start": 64.892,
+     "ende": 65.442
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Und Doppelgewinner?",
+   "start": 66.092,
+   "ende": 67.096,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 66.092,
+     "ende": 66.348
+    },
+    {
+     "w": "Doppelgewinner?",
+     "start": 66.378,
+     "ende": 67.096
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Angeblich das Codewort für:",
+   "start": 67.346,
+   "ende": 68.922,
+   "woerter": [
+    {
+     "w": "Angeblich",
+     "start": 67.346,
+     "ende": 67.854
+    },
+    {
+     "w": "das",
+     "start": 67.884,
+     "ende": 68.14
+    },
+    {
+     "w": "Codewort",
+     "start": 68.17,
+     "ende": 68.636
+    },
+    {
+     "w": "für:",
+     "start": 68.666,
+     "ende": 68.922
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "besonders gefährlich!",
+   "start": 69.172,
+   "ende": 70.26,
+   "woerter": [
+    {
+     "w": "besonders",
+     "start": 69.172,
+     "ende": 69.68
+    },
+    {
+     "w": "gefährlich!",
+     "start": 69.71,
+     "ende": 70.26
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "„Ich klaue doch nur Löffel!“ „Hände hoch!“",
+   "start": 71.31,
+   "ende": 74.58,
+   "woerter": [
+    {
+     "w": "„Ich",
+     "start": 71.31,
+     "ende": 71.566
+    },
+    {
+     "w": "klaue",
+     "start": 71.596,
+     "ende": 71.936
+    },
+    {
+     "w": "doch",
+     "start": 71.966,
+     "ende": 72.264
+    },
+    {
+     "w": "nur",
+     "start": 72.294,
+     "ende": 72.55
+    },
+    {
+     "w": "Löffel!“",
+     "start": 72.58,
+     "ende": 72.962
+    },
+    {
+     "w": "„Hände",
+     "start": 73.912,
+     "ende": 74.252
+    },
+    {
+     "w": "hoch!“",
+     "start": 74.282,
+     "ende": 74.58
+    }
+   ]
+  }
+ ]
+}

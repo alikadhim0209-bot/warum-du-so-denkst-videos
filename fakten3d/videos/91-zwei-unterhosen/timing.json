@@ -1,0 +1,697 @@
+{
+ "vorlaeufig": true,
+ "dauer": 71.194,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Zwei nagelneue Unterhosen!",
+   "start": 0.12,
+   "ende": 1.536,
+   "woerter": [
+    {
+     "w": "Zwei",
+     "start": 0.12,
+     "ende": 0.418
+    },
+    {
+     "w": "nagelneue",
+     "start": 0.448,
+     "ende": 0.956
+    },
+    {
+     "w": "Unterhosen!",
+     "start": 0.986,
+     "ende": 1.536
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Und beide kommen unter die Erde!",
+   "start": 2.086,
+   "ende": 4.108,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 2.086,
+     "ende": 2.342
+    },
+    {
+     "w": "beide",
+     "start": 2.372,
+     "ende": 2.712
+    },
+    {
+     "w": "kommen",
+     "start": 2.742,
+     "ende": 3.124
+    },
+    {
+     "w": "unter",
+     "start": 3.154,
+     "ende": 3.494
+    },
+    {
+     "w": "die",
+     "start": 3.524,
+     "ende": 3.78
+    },
+    {
+     "w": "Erde!",
+     "start": 3.81,
+     "ende": 4.108
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "„Die schönere gewinnt!“, ruft Udo.",
+   "start": 4.958,
+   "ende": 6.778,
+   "woerter": [
+    {
+     "w": "„Die",
+     "start": 4.958,
+     "ende": 5.214
+    },
+    {
+     "w": "schönere",
+     "start": 5.244,
+     "ende": 5.71
+    },
+    {
+     "w": "gewinnt!“,",
+     "start": 5.74,
+     "ende": 6.164
+    },
+    {
+     "w": "ruft",
+     "start": 6.194,
+     "ende": 6.492
+    },
+    {
+     "w": "Udo.",
+     "start": 6.522,
+     "ende": 6.778
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Wer verliert, trägt seine auf dem Kopf.",
+   "start": 7.828,
+   "ende": 10.22,
+   "woerter": [
+    {
+     "w": "Wer",
+     "start": 7.828,
+     "ende": 8.084
+    },
+    {
+     "w": "verliert,",
+     "start": 8.114,
+     "ende": 8.58
+    },
+    {
+     "w": "trägt",
+     "start": 8.61,
+     "ende": 8.95
+    },
+    {
+     "w": "seine",
+     "start": 8.98,
+     "ende": 9.32
+    },
+    {
+     "w": "auf",
+     "start": 9.35,
+     "ende": 9.606
+    },
+    {
+     "w": "dem",
+     "start": 9.636,
+     "ende": 9.892
+    },
+    {
+     "w": "Kopf.",
+     "start": 9.922,
+     "ende": 10.22
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Sechzig Tage!",
+   "start": 11.67,
+   "ende": 12.422,
+   "woerter": [
+    {
+     "w": "Sechzig",
+     "start": 11.67,
+     "ende": 12.094
+    },
+    {
+     "w": "Tage!",
+     "start": 12.124,
+     "ende": 12.422
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Halbzeit.",
+   "start": 17.272,
+   "ende": 17.738,
+   "woerter": [
+    {
+     "w": "Halbzeit.",
+     "start": 17.272,
+     "ende": 17.738
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Unter Martas Fähnchen zuckt etwas!",
+   "start": 17.988,
+   "ende": 19.976,
+   "woerter": [
+    {
+     "w": "Unter",
+     "start": 17.988,
+     "ende": 18.328
+    },
+    {
+     "w": "Martas",
+     "start": 18.358,
+     "ende": 18.74
+    },
+    {
+     "w": "Fähnchen",
+     "start": 18.77,
+     "ende": 19.236
+    },
+    {
+     "w": "zuckt",
+     "start": 19.266,
+     "ende": 19.606
+    },
+    {
+     "w": "etwas!",
+     "start": 19.636,
+     "ende": 19.976
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Löcher!",
+   "start": 23.826,
+   "ende": 24.208,
+   "woerter": [
+    {
+     "w": "Löcher!",
+     "start": 23.826,
+     "ende": 24.208
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Wer frisst da?",
+   "start": 24.458,
+   "ende": 25.37,
+   "woerter": [
+    {
+     "w": "Wer",
+     "start": 24.458,
+     "ende": 24.714
+    },
+    {
+     "w": "frisst",
+     "start": 24.744,
+     "ende": 25.126
+    },
+    {
+     "w": "da?",
+     "start": 25.156,
+     "ende": 25.37
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Udo?",
+   "start": 26.82,
+   "ende": 27.076,
+   "woerter": [
+    {
+     "w": "Udo?",
+     "start": 26.82,
+     "ende": 27.076
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Der schnarcht.",
+   "start": 27.326,
+   "ende": 28.12,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 27.326,
+     "ende": 27.582
+    },
+    {
+     "w": "schnarcht.",
+     "start": 27.612,
+     "ende": 28.12
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Diesen Test gibt es wirklich!",
+   "start": 32.57,
+   "ende": 34.348,
+   "woerter": [
+    {
+     "w": "Diesen",
+     "start": 32.57,
+     "ende": 32.952
+    },
+    {
+     "w": "Test",
+     "start": 32.982,
+     "ende": 33.28
+    },
+    {
+     "w": "gibt",
+     "start": 33.31,
+     "ende": 33.608
+    },
+    {
+     "w": "es",
+     "start": 33.638,
+     "ende": 33.852
+    },
+    {
+     "w": "wirklich!",
+     "start": 33.882,
+     "ende": 34.348
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "In der Schweiz machten Hunderte mit.",
+   "start": 35.198,
+   "ende": 37.388,
+   "woerter": [
+    {
+     "w": "In",
+     "start": 35.198,
+     "ende": 35.412
+    },
+    {
+     "w": "der",
+     "start": 35.442,
+     "ende": 35.698
+    },
+    {
+     "w": "Schweiz",
+     "start": 35.728,
+     "ende": 36.152
+    },
+    {
+     "w": "machten",
+     "start": 36.182,
+     "ende": 36.606
+    },
+    {
+     "w": "Hunderte",
+     "start": 36.636,
+     "ende": 37.102
+    },
+    {
+     "w": "mit.",
+     "start": 37.132,
+     "ende": 37.388
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Nur wozu?",
+   "start": 38.438,
+   "ende": 39.022,
+   "woerter": [
+    {
+     "w": "Nur",
+     "start": 38.438,
+     "ende": 38.694
+    },
+    {
+     "w": "wozu?",
+     "start": 38.724,
+     "ende": 39.022
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Letzter Tag!",
+   "start": 40.672,
+   "ende": 41.382,
+   "woerter": [
+    {
+     "w": "Letzter",
+     "start": 40.672,
+     "ende": 41.096
+    },
+    {
+     "w": "Tag!",
+     "start": 41.126,
+     "ende": 41.382
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Das ganze Dorf schaut zu.",
+   "start": 41.632,
+   "ende": 43.242,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 41.632,
+     "ende": 41.888
+    },
+    {
+     "w": "ganze",
+     "start": 41.918,
+     "ende": 42.258
+    },
+    {
+     "w": "Dorf",
+     "start": 42.288,
+     "ende": 42.586
+    },
+    {
+     "w": "schaut",
+     "start": 42.616,
+     "ende": 42.998
+    },
+    {
+     "w": "zu.",
+     "start": 43.028,
+     "ende": 43.242
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Udos Hose:",
+   "start": 44.492,
+   "ende": 45.118,
+   "woerter": [
+    {
+     "w": "Udos",
+     "start": 44.492,
+     "ende": 44.79
+    },
+    {
+     "w": "Hose:",
+     "start": 44.82,
+     "ende": 45.118
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "wie neu!",
+   "start": 45.368,
+   "ende": 45.91,
+   "woerter": [
+    {
+     "w": "wie",
+     "start": 45.368,
+     "ende": 45.624
+    },
+    {
+     "w": "neu!",
+     "start": 45.654,
+     "ende": 45.91
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Und Martas?",
+   "start": 47.76,
+   "ende": 48.428,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 47.76,
+     "ende": 48.016
+    },
+    {
+     "w": "Martas?",
+     "start": 48.046,
+     "ende": 48.428
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Nur noch Gummi!",
+   "start": 51.078,
+   "ende": 52.032,
+   "woerter": [
+    {
+     "w": "Nur",
+     "start": 51.078,
+     "ende": 51.334
+    },
+    {
+     "w": "noch",
+     "start": 51.364,
+     "ende": 51.662
+    },
+    {
+     "w": "Gummi!",
+     "start": 51.692,
+     "ende": 52.032
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "„Moment.",
+   "start": 55.882,
+   "ende": 56.264,
+   "woerter": [
+    {
+     "w": "„Moment.",
+     "start": 55.882,
+     "ende": 56.264
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "Hinten steht, wer gewinnt!“ „Gewonnen hat die zerfressene!",
+   "start": 56.514,
+   "ende": 60.916,
+   "woerter": [
+    {
+     "w": "Hinten",
+     "start": 56.514,
+     "ende": 56.896
+    },
+    {
+     "w": "steht,",
+     "start": 56.926,
+     "ende": 57.266
+    },
+    {
+     "w": "wer",
+     "start": 57.296,
+     "ende": 57.552
+    },
+    {
+     "w": "gewinnt!“",
+     "start": 57.582,
+     "ende": 58.006
+    },
+    {
+     "w": "„Gewonnen",
+     "start": 59.256,
+     "ende": 59.722
+    },
+    {
+     "w": "hat",
+     "start": 59.752,
+     "ende": 60.008
+    },
+    {
+     "w": "die",
+     "start": 60.038,
+     "ende": 60.294
+    },
+    {
+     "w": "zerfressene!",
+     "start": 60.324,
+     "ende": 60.916
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "Denn dort lebt der Boden!“ Martas Erde wimmelt vor kleinen Fressern!",
+   "start": 61.166,
+   "ende": 65.826,
+   "woerter": [
+    {
+     "w": "Denn",
+     "start": 61.166,
+     "ende": 61.464
+    },
+    {
+     "w": "dort",
+     "start": 61.494,
+     "ende": 61.792
+    },
+    {
+     "w": "lebt",
+     "start": 61.822,
+     "ende": 62.12
+    },
+    {
+     "w": "der",
+     "start": 62.15,
+     "ende": 62.406
+    },
+    {
+     "w": "Boden!“",
+     "start": 62.436,
+     "ende": 62.776
+    },
+    {
+     "w": "Martas",
+     "start": 63.426,
+     "ende": 63.808
+    },
+    {
+     "w": "Erde",
+     "start": 63.838,
+     "ende": 64.136
+    },
+    {
+     "w": "wimmelt",
+     "start": 64.166,
+     "ende": 64.59
+    },
+    {
+     "w": "vor",
+     "start": 64.62,
+     "ende": 64.876
+    },
+    {
+     "w": "kleinen",
+     "start": 64.906,
+     "ende": 65.33
+    },
+    {
+     "w": "Fressern!",
+     "start": 65.36,
+     "ende": 65.826
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "text": "Und Udos?",
+   "start": 66.376,
+   "ende": 66.96,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 66.376,
+     "ende": 66.632
+    },
+    {
+     "w": "Udos?",
+     "start": 66.662,
+     "ende": 66.96
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "text": "Fast leer!",
+   "start": 67.21,
+   "ende": 67.836,
+   "woerter": [
+    {
+     "w": "Fast",
+     "start": 67.21,
+     "ende": 67.508
+    },
+    {
+     "w": "leer!",
+     "start": 67.538,
+     "ende": 67.836
+    }
+   ]
+  },
+  {
+   "nr": 25,
+   "text": "„Noch mal!",
+   "start": 68.486,
+   "ende": 69.07,
+   "woerter": [
+    {
+     "w": "„Noch",
+     "start": 68.486,
+     "ende": 68.784
+    },
+    {
+     "w": "mal!",
+     "start": 68.814,
+     "ende": 69.07
+    }
+   ]
+  },
+  {
+   "nr": 26,
+   "text": "Jetzt in deinem Feld!“",
+   "start": 69.32,
+   "ende": 70.644,
+   "woerter": [
+    {
+     "w": "Jetzt",
+     "start": 69.32,
+     "ende": 69.66
+    },
+    {
+     "w": "in",
+     "start": 69.69,
+     "ende": 69.904
+    },
+    {
+     "w": "deinem",
+     "start": 69.934,
+     "ende": 70.316
+    },
+    {
+     "w": "Feld!“",
+     "start": 70.346,
+     "ende": 70.644
+    }
+   ]
+  }
+ ]
+}

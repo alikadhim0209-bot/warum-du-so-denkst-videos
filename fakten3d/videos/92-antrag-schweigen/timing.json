@@ -1,0 +1,682 @@
+{
+ "vorlaeufig": true,
+ "dauer": 69.256,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Zwanzig Uhr fünfzehn:",
+   "start": 0.12,
+   "ende": 1.326,
+   "woerter": [
+    {
+     "w": "Zwanzig",
+     "start": 0.12,
+     "ende": 0.544
+    },
+    {
+     "w": "Uhr",
+     "start": 0.574,
+     "ende": 0.83
+    },
+    {
+     "w": "fünfzehn:",
+     "start": 0.86,
+     "ende": 1.326
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Er macht ihr einen Antrag!",
+   "start": 1.576,
+   "ende": 3.228,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 1.576,
+     "ende": 1.79
+    },
+    {
+     "w": "macht",
+     "start": 1.82,
+     "ende": 2.16
+    },
+    {
+     "w": "ihr",
+     "start": 2.19,
+     "ende": 2.446
+    },
+    {
+     "w": "einen",
+     "start": 2.476,
+     "ende": 2.816
+    },
+    {
+     "w": "Antrag!",
+     "start": 2.846,
+     "ende": 3.228
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Und sie sagt nichts.",
+   "start": 3.678,
+   "ende": 4.96,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 3.678,
+     "ende": 3.934
+    },
+    {
+     "w": "sie",
+     "start": 3.964,
+     "ende": 4.22
+    },
+    {
+     "w": "sagt",
+     "start": 4.25,
+     "ende": 4.548
+    },
+    {
+     "w": "nichts.",
+     "start": 4.578,
+     "ende": 4.96
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Das Banner hängt schon!",
+   "start": 5.91,
+   "ende": 7.318,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 5.91,
+     "ende": 6.166
+    },
+    {
+     "w": "Banner",
+     "start": 6.196,
+     "ende": 6.578
+    },
+    {
+     "w": "hängt",
+     "start": 6.608,
+     "ende": 6.948
+    },
+    {
+     "w": "schon!",
+     "start": 6.978,
+     "ende": 7.318
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Überlegt sie?",
+   "start": 9.068,
+   "ende": 9.82,
+   "woerter": [
+    {
+     "w": "Überlegt",
+     "start": 9.068,
+     "ende": 9.534
+    },
+    {
+     "w": "sie?",
+     "start": 9.564,
+     "ende": 9.82
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Oder heißt das Nein?",
+   "start": 11.47,
+   "ende": 12.752,
+   "woerter": [
+    {
+     "w": "Oder",
+     "start": 11.47,
+     "ende": 11.768
+    },
+    {
+     "w": "heißt",
+     "start": 11.798,
+     "ende": 12.138
+    },
+    {
+     "w": "das",
+     "start": 12.168,
+     "ende": 12.424
+    },
+    {
+     "w": "Nein?",
+     "start": 12.454,
+     "ende": 12.752
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Forscher haben das getestet:",
+   "start": 16.802,
+   "ende": 18.42,
+   "woerter": [
+    {
+     "w": "Forscher",
+     "start": 16.802,
+     "ende": 17.268
+    },
+    {
+     "w": "haben",
+     "start": 17.298,
+     "ende": 17.638
+    },
+    {
+     "w": "das",
+     "start": 17.668,
+     "ende": 17.924
+    },
+    {
+     "w": "getestet:",
+     "start": 17.954,
+     "ende": 18.42
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Auf jede Bitte kam ein Ja.",
+   "start": 18.67,
+   "ende": 20.44,
+   "woerter": [
+    {
+     "w": "Auf",
+     "start": 18.67,
+     "ende": 18.926
+    },
+    {
+     "w": "jede",
+     "start": 18.956,
+     "ende": 19.254
+    },
+    {
+     "w": "Bitte",
+     "start": 19.284,
+     "ende": 19.624
+    },
+    {
+     "w": "kam",
+     "start": 19.654,
+     "ende": 19.91
+    },
+    {
+     "w": "ein",
+     "start": 19.94,
+     "ende": 20.196
+    },
+    {
+     "w": "Ja.",
+     "start": 20.226,
+     "ende": 20.44
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Kam es erst nach gut einer halben Sekunde, klang es schnell nach:",
+   "start": 21.19,
+   "ende": 26.164,
+   "woerter": [
+    {
+     "w": "Kam",
+     "start": 21.19,
+     "ende": 21.446
+    },
+    {
+     "w": "es",
+     "start": 21.476,
+     "ende": 21.69
+    },
+    {
+     "w": "erst",
+     "start": 21.72,
+     "ende": 22.018
+    },
+    {
+     "w": "nach",
+     "start": 22.048,
+     "ende": 22.346
+    },
+    {
+     "w": "gut",
+     "start": 22.376,
+     "ende": 22.632
+    },
+    {
+     "w": "einer",
+     "start": 22.662,
+     "ende": 23.002
+    },
+    {
+     "w": "halben",
+     "start": 23.032,
+     "ende": 23.414
+    },
+    {
+     "w": "Sekunde,",
+     "start": 23.444,
+     "ende": 23.868
+    },
+    {
+     "w": "klang",
+     "start": 24.798,
+     "ende": 25.138
+    },
+    {
+     "w": "es",
+     "start": 25.168,
+     "ende": 25.382
+    },
+    {
+     "w": "schnell",
+     "start": 25.412,
+     "ende": 25.836
+    },
+    {
+     "w": "nach:",
+     "start": 25.866,
+     "ende": 26.164
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Keine Lust!",
+   "start": 26.414,
+   "ende": 27.082,
+   "woerter": [
+    {
+     "w": "Keine",
+     "start": 26.414,
+     "ende": 26.754
+    },
+    {
+     "w": "Lust!",
+     "start": 26.784,
+     "ende": 27.082
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Und sie?",
+   "start": 28.532,
+   "ende": 29.074,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 28.532,
+     "ende": 28.788
+    },
+    {
+     "w": "sie?",
+     "start": 28.818,
+     "ende": 29.074
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Die Torte dreht um!",
+   "start": 30.724,
+   "ende": 31.964,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 30.724,
+     "ende": 30.98
+    },
+    {
+     "w": "Torte",
+     "start": 31.01,
+     "ende": 31.35
+    },
+    {
+     "w": "dreht",
+     "start": 31.38,
+     "ende": 31.72
+    },
+    {
+     "w": "um!",
+     "start": 31.75,
+     "ende": 31.964
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Er geht.",
+   "start": 37.214,
+   "ende": 37.756,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 37.214,
+     "ende": 37.428
+    },
+    {
+     "w": "geht.",
+     "start": 37.458,
+     "ende": 37.756
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Sie hält ihn fest.",
+   "start": 40.206,
+   "ende": 41.404,
+   "woerter": [
+    {
+     "w": "Sie",
+     "start": 40.206,
+     "ende": 40.462
+    },
+    {
+     "w": "hält",
+     "start": 40.492,
+     "ende": 40.79
+    },
+    {
+     "w": "ihn",
+     "start": 40.82,
+     "ende": 41.076
+    },
+    {
+     "w": "fest.",
+     "start": 41.106,
+     "ende": 41.404
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Und schüttelt den Kopf!",
+   "start": 42.954,
+   "ende": 44.362,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 42.954,
+     "ende": 43.21
+    },
+    {
+     "w": "schüttelt",
+     "start": 43.24,
+     "ende": 43.748
+    },
+    {
+     "w": "den",
+     "start": 43.778,
+     "ende": 44.034
+    },
+    {
+     "w": "Kopf!",
+     "start": 44.064,
+     "ende": 44.362
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Also doch Nein?",
+   "start": 45.912,
+   "ende": 46.866,
+   "woerter": [
+    {
+     "w": "Also",
+     "start": 45.912,
+     "ende": 46.21
+    },
+    {
+     "w": "doch",
+     "start": 46.24,
+     "ende": 46.538
+    },
+    {
+     "w": "Nein?",
+     "start": 46.568,
+     "ende": 46.866
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "„Jaaa!",
+   "start": 51.116,
+   "ende": 51.414,
+   "woerter": [
+    {
+     "w": "„Jaaa!",
+     "start": 51.116,
+     "ende": 51.414
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Bleib hier!“ Genickt hatte sie längst, hinter dem Banner!",
+   "start": 51.664,
+   "ende": 55.984,
+   "woerter": [
+    {
+     "w": "Bleib",
+     "start": 51.664,
+     "ende": 52.004
+    },
+    {
+     "w": "hier!“",
+     "start": 52.034,
+     "ende": 52.332
+    },
+    {
+     "w": "Genickt",
+     "start": 53.382,
+     "ende": 53.806
+    },
+    {
+     "w": "hatte",
+     "start": 53.836,
+     "ende": 54.176
+    },
+    {
+     "w": "sie",
+     "start": 54.206,
+     "ende": 54.462
+    },
+    {
+     "w": "längst,",
+     "start": 54.492,
+     "ende": 54.874
+    },
+    {
+     "w": "hinter",
+     "start": 54.904,
+     "ende": 55.286
+    },
+    {
+     "w": "dem",
+     "start": 55.316,
+     "ende": 55.572
+    },
+    {
+     "w": "Banner!",
+     "start": 55.602,
+     "ende": 55.984
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Wer hat ihr den Mund zugeklebt?",
+   "start": 57.234,
+   "ende": 59.214,
+   "woerter": [
+    {
+     "w": "Wer",
+     "start": 57.234,
+     "ende": 57.49
+    },
+    {
+     "w": "hat",
+     "start": 57.52,
+     "ende": 57.776
+    },
+    {
+     "w": "ihr",
+     "start": 57.806,
+     "ende": 58.062
+    },
+    {
+     "w": "den",
+     "start": 58.092,
+     "ende": 58.348
+    },
+    {
+     "w": "Mund",
+     "start": 58.378,
+     "ende": 58.676
+    },
+    {
+     "w": "zugeklebt?",
+     "start": 58.706,
+     "ende": 59.214
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Er selbst!",
+   "start": 59.764,
+   "ende": 60.39,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 59.764,
+     "ende": 59.978
+    },
+    {
+     "w": "selbst!",
+     "start": 60.008,
+     "ende": 60.39
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Mit seinem Karamellbonbon gegen die Aufregung!",
+   "start": 60.64,
+   "ende": 63.25,
+   "woerter": [
+    {
+     "w": "Mit",
+     "start": 60.64,
+     "ende": 60.896
+    },
+    {
+     "w": "seinem",
+     "start": 60.926,
+     "ende": 61.308
+    },
+    {
+     "w": "Karamellbonbon",
+     "start": 61.338,
+     "ende": 62.056
+    },
+    {
+     "w": "gegen",
+     "start": 62.086,
+     "ende": 62.426
+    },
+    {
+     "w": "die",
+     "start": 62.456,
+     "ende": 62.712
+    },
+    {
+     "w": "Aufregung!",
+     "start": 62.742,
+     "ende": 63.25
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "„Aber den Müll bringst du raus, oder?“ Und er sagt nichts.",
+   "start": 64.3,
+   "ende": 68.356,
+   "woerter": [
+    {
+     "w": "„Aber",
+     "start": 64.3,
+     "ende": 64.598
+    },
+    {
+     "w": "den",
+     "start": 64.628,
+     "ende": 64.884
+    },
+    {
+     "w": "Müll",
+     "start": 64.914,
+     "ende": 65.212
+    },
+    {
+     "w": "bringst",
+     "start": 65.242,
+     "ende": 65.666
+    },
+    {
+     "w": "du",
+     "start": 65.696,
+     "ende": 65.91
+    },
+    {
+     "w": "raus,",
+     "start": 65.94,
+     "ende": 66.238
+    },
+    {
+     "w": "oder?“",
+     "start": 66.268,
+     "ende": 66.566
+    },
+    {
+     "w": "Und",
+     "start": 67.116,
+     "ende": 67.372
+    },
+    {
+     "w": "er",
+     "start": 67.402,
+     "ende": 67.616
+    },
+    {
+     "w": "sagt",
+     "start": 67.646,
+     "ende": 67.944
+    },
+    {
+     "w": "nichts.",
+     "start": 67.974,
+     "ende": 68.356
+    }
+   ]
+  }
+ ]
+}
