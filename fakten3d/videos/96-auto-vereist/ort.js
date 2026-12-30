@@ -1,5 +1,5 @@
 // Der eine Ort: Parkbuchten quer zur Straße (Nase +z), Tanne nur über ihrem Platz, Laterne dazwischen, Gehweg, Häuserzeilen vorn und hinten
-import {T,V,lerp,clamp,stufe,zufall as zf} from 'fakten3d';import * as W from 'welt';import {wagen} from './auto.js';import {gr,bau,netz,ph,tonne,ente} from './dinge.js';
+import {T,V,lerp,clamp,stufe,zufall as zf} from 'fakten3d';import * as W from 'welt';import {wagen} from './auto.js';import {gr,bau,netz,ph,tonne,ente,schild} from './dinge.js';
 const {sin,cos,abs,PI}=Math;
 export const HP=0,NP=-3.0,LAT=[-1.60,.14],BAUM=[-5.15,-.55],TON=[-1.72,-3.75],STU=[1.75,3.05];
 export const GRUEN='#1d5236',BLAU='#8fc3e8';
@@ -27,7 +27,7 @@ export function strasse(b,zeit='morgen',{baum=true,hell=0,gegen=true,hinten=true
   O.lat=V(LAT[0],3.35,LAT[1]);return O}
 // geschlossene Häuserreihe an beliebiger Stelle, Front nach +z
 export function zeile(b,x0,z){const FA=['#d9b98a','#c98a6a','#b9c2b0','#d8c9a8','#a9b7c8'];bau(b,null,B=>{for(let i=0;i<5;i++)W.haus(B,{b:7,stock:2,eg:3.1,hs:2.9,art:i%2?'backstein':'altbau',farbe:FA[i],nacht:true,schilder:false,detail:i>0&&i<4?1:0,nr:' ',pos:[x0+(i-2)*7.02,0,z]});B.q(35,8.6,.12,'matt:#2b2d31',[x0,0,z-.52]);B.q(36,.10,2.4,'pflaster:#8f8a84',[x0,0,z+1.2],null,{r:.01});W.laterne(B,{pos:[x0-1.6,0,z+2.8],an:true,h:3.7});W.laterne(B,{pos:[x0+3.4,0,z+2.8],an:true,h:3.7})},33)}
-export const autoH=(b,o={})=>{const G=wagen(b,{art:'modern',farbe:GRUEN,innen:'#4b4f55',...o});G.ente=ente(b,G.innen);G.position.set(o.x??HP,0,o.z??0);G.rotation.y=o.ry||0;G.updateMatrixWorld(true);return G};
+export const autoH=(b,o={})=>{const G=wagen(b,{art:'modern',farbe:GRUEN,innen:'#4b4f55',...o});G.ente=ente(b,G.innen);G.schild=schild(b,G.innen);G.position.set(o.x??HP,0,o.z??0);G.rotation.y=o.ry||0;G.updateMatrixWorld(true);return G};
 export const autoN=(b,o={})=>{const G=wagen(b,{art:'modern',farbe:BLAU,innen:'#6a6058',saat:3,...o});G.position.set(o.x??NP,0,o.z??0);G.rotation.y=o.ry||0;G.updateMatrixWorld(true);return G};
 // zwei fremde Autos gegenüber, vereist
 export const drueben=(b,{frost=1}={})=>[[-3.2,'#8a2f2a',PI/2],[2.6,'#6d6f76',-PI/2]].map(([x,f,r],i)=>{const G=wagen(b,{art:i?'kasten':'modern',farbe:f,tuer:false,innenraum:false,licht:false});G.position.set(x,0,10.5);G.rotation.y=r;G.updateMatrixWorld(true);G.frost(frost);return G});

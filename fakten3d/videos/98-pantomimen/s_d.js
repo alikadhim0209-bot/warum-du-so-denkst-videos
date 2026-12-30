@@ -1,5 +1,5 @@
 // Szenen 19 bis 24
-import {S,L,D,OR,V,T,W,steh,wo,kamBahn,mf,misch,armMisch,frei,umfass,flach,kuppe,kneif,leg,setz,lerp,clamp,stufe,s1,sin,cos,abs,exp,PI,mess,schultern,luecke,haut,mund,achsen,mix,kf,feder,kfade,wurf,nick,verschraenkt,strecken,wind,klemm,nach} from './platz.js';
+import {S,L,D,OR,V,T,W,steh,wo,kamBahn,mf,misch,armMisch,frei,umfass,flach,kuppe,kneif,leg,setz,lerp,clamp,stufe,s1,sin,cos,abs,exp,PI,mess,schultern,luecke,haut,mund,achsen,mix,kf,feder,kfade,wurf,nick,verschraenkt,strecken,wind,klemm,nach} from './platz.js';import {patch} from './patch.js';
 import {kofferAn,traegt,traegtNichts,trippel,GH,TAU0,LANG,KAMZ,KN,HS,HK,SPR,rotHinten,wehk} from './s_a.js';import {sprung,sprungOrt,TF,VW,SP,SP2} from './bewegung.js';
 const KX=3.86; // steht am rechten Bordstein
 const zeiger=(m,n,P,el)=>{m.hand(n,P,{finger:V(0,1,0),flaeche:V(-.5,0,.85),ellbogen:el});m.finger(n,.9,{zei:.02,mit:.92,rin:.95,kle:.95,dau:.65})};
@@ -63,14 +63,15 @@ const s23b=b=>{const O=OR.kreuzung(b,{tag:2,ziel:[RX-.3,1.5,-.2],weite:2,mitBus:
     m.schau(mix(z.position,haut(r,0,7,0),stufe(.18,.42,t)),.6*(1-stufe(.35,.7,q)));r.schau(mix(b.cam.position,haut(m,0,7,0),stufe(.7,1.0,t)),.45*(1-la));
     mf(m,t,[[0,'schreck'],[.10,'entsetzt',1,.12],[Tl+.42,'lacht',1,.2]]);mf(r,t,[[0,'schalkw'],[Tl,'lacht',1,.15]]);m.gl();r.gl();m.krawatte.neu()}};
 // ---------- 24: jetzt springt er selbst. Letztes Bild = erstes Bild mit vertauschten Rollen
-const s24=b=>{const O=OR.kreuzung(b,{ziel:[-1.4,1,.0],weite:3.4,ampRy:.30,uhrRy:.30,versteckt:[]});rotHinten(b,O);const m=L.mateo(b),r=L.ramon(b,{hut:false}),k=D.tasche(b),mu=D.muetze(b),d=b.dauer,T0=b.zeit(24,'springt')-.10,T1=b.zeit(24,'selbst')-.02;r.sauber.value=1;const N=KN,oben=V(.34,1,.05).normalize();
+const s24=b=>{const O=OR.kreuzung(b,{ziel:[-1.4,1,.0],weite:3.4,ampRy:.30,uhrRy:.30,versteckt:[]});rotHinten(b,O);const m=L.mateo(b),r=L.ramon(b,{hut:false}),k=D.tasche(b),mu=D.muetze(b),d=b.dauer,T0=b.zeit(24,'springt')-.10,T1=b.zeit(24,'selbst')-.02;r.sauber.value=1;const N=KN,oben=V(.34,1,.05).normalize();const LS=.09; // Zeitlupe: ab hier steht die Tasche schon hoch, letztes Bild bleibt TAU0
+  r.teile.pullover.traverse(q=>{if(q.isMesh)patch(q,'zipfel98',`if(vTa.y<${(r._r('os_l').y+.075).toFixed(4)})discard;`)});
   const XT=kf0=>kf0;return t=>{// x läuft: stehen, Anlauf, Absprung bei "selbst", dann Zeitlupe bis genau TAU0
-    const XA=-.86;const Tl=T1+.24;const x=t<T0?XA:t<Tl?XA+(TAU0-LANG*(d-Tl)-XA)*((u=>u*u*(1.6-.6*u))(clamp((t-T0)/(Tl-T0)))):TAU0-LANG*(d-t);
+    const XA=-.86;const Tl=T1+.40;const x=t<T0?XA:t<Tl?XA+(TAU0-LS*(d-Tl)-XA)*((u=>u*u*(1.6-.6*u))(clamp((t-T0)/(Tl-T0)))):TAU0-LS*(d-t);
     const geh=stufe(T0-.02,T0+.16,t);
     const stand=(q,P,tt)=>{const o=sprungOrt(XA,P);steh(q,o.x,o.z,P.yaw,tt,{beugen:.05+.12*stufe(T0-.35,T0,tt),tief:.02+.06*stufe(T0-.35,T0,tt),kopf:[0,.55*sin(clamp((tt-.10)/.75)*2*PI)*(tt<.9?1:0),0]});q._haengen('l',{ab:.17});q._haengen('r')};
-    const beide=(q,xx,P,o)=>{misch(q,()=>stand(q,P,Math.max(0,t-o)),()=>sprung(q,xx,{P,kh:P===SPR?1:lerp(.50,1.5,stufe(d-.40,d-.08,t)),hk:P===SPR?HK:1}),geh)};beide(r,x,SP,0);beide(m,x-HS,SPR,.18);
+    const beide=(q,xx,P,o)=>{misch(q,()=>stand(q,P,Math.max(0,t-o)),()=>sprung(q,xx,{P,kh:P===SPR?1:lerp(.50,1.5,stufe(T1+.02,T1+.50,t)),hk:P===SPR?HK:1}),geh)};beide(r,x,SP,0);beide(m,x-HS,SPR,.18);
     const kk=stufe(-.35,.02,x);kofferAn(r,k,r._r_(1,0,0).lerp(N,kk).normalize(),V(0,1,0).lerp(oben,kk).normalize());D.muetzeAuf(r,mu,{});
     m.krawatte.zt=t;wehk(m,x-HS);wind(m,[0,.0,0],t);
-    const ly=clamp(r.position.y/(4.905*TAU0*(TF-TAU0))),Zk=KAMZ(0),P0=sprungOrt(TAU0,SP),e=stufe(T0,Tl+.05,t),w=lerp(1.75,1,e),jx=r.position.x-P0.x,jz=r.position.z-P0.z;b.kamera([P0.x+jx+(Zk[0][0]-P0.x)*w,lerp(1.25,Zk[0][1],ly),P0.z+jz+(Zk[0][2]-P0.z)*w],[Zk[1][0]+jx,lerp(1.22,Zk[1][1],ly),Zk[1][2]+jz],lerp(52,Zk[2],e),{t:0,roll:.035*e,wackeln:0});b.cam.updateMatrixWorld(true);
+    const ly=clamp(r.position.y/(4.905*TAU0*(TF-TAU0))),Zk=KAMZ(0),P0=sprungOrt(TAU0,SP),e=stufe(T0,Tl+.05,t),w=lerp(1.75,1,e),tie=.20*stufe(T1+.20,T1+.62,t)*(1-stufe(d-.27,d,t)),jx=r.position.x-P0.x,jz=r.position.z-P0.z;b.kamera([P0.x+jx+(Zk[0][0]-P0.x)*w,lerp(1.25,Zk[0][1],ly)-tie,P0.z+jz+(Zk[0][2]-P0.z)*w],[Zk[1][0]+jx,lerp(1.22,Zk[1][1],ly)-tie,Zk[1][2]+jz],lerp(52,Zk[2],e),{t:0,roll:.035*e,wackeln:0});b.cam.updateMatrixWorld(true);
     const vo=V(-3.9,1.7,2.0);const zl=stufe(T1-.15,T1+.35,t);if(t>T0)for(const q of [m,r])q.schau(mix(vo,b.cam.position,zl),lerp(.3,.55,zl));mf(r,t,[[0,'lauert'],[.85,'schalk',1,.25],[T1-.12,'sprung',1,.2]]);mf(m,t,[[0,'lauert'],[1.05,'schalk',1.1,.25],[T1-.02,'sprung',1.05,.2]]);m.gl();r.gl();m.krawatte.neu();mess(b,k.zeichen,t,'tasche')}};
 export const TD=[S('Naechster Morgen',18,null,0,0,s19),S('keiner da',20,null,0,0,s19b),S('Schuh ueber der Strasse',21,null,0,0,s20),S('Handschuh nein',22,null,0,luecke([21,'er'],[22,'Wer'],.46),s21),S('tippt',22,null,0,0,s22),S('Augen gross',22,'unter',0,-.22,s22b),S('Der Polizist',23,null,0,0,s23),S('Kringel',23,'Mateo',0,-.02,s23b),S('springt selbst',24,null,0,0,s24)];

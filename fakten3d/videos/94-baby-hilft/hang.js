@@ -21,4 +21,4 @@ export function bild0(b,{luis,H,kappe,blick}){return t=>{const fall=stufe(-.95,-
 export const kappeAuf=(k,m,{tief=0,kipp=0,seit=0,u=1}={})=>{m.mitKappe=true;m.updateMatrixWorld(true);k.position.copy(m.k.kopf.localToWorld(V(0,.081-tief,.004)));k.quaternion.copy(m.k.kopf.getWorldQuaternion(new T.Quaternion())).multiply(new T.Quaternion().setFromEuler(new T.Euler(-.10+kipp,seit,0)));k.scale.set(lerp(1,1.20,u),lerp(1,1.33,u),lerp(1,1.17,u));k.visible=true;k.updateMatrixWorld(true)};
 
 // Kistenzeichen in der Hängeansicht etwas kleiner und weiter rechts, damit der Arm es nicht verdeckt
-export const kleinesZeichen=R=>{R.kiste.zeichen.scale.setScalar(.80);R.kiste.zeichen.position.x+=.040};
+export const kleinesZeichen=R=>{R.kiste.zeichen.scale.setScalar(.69);R.kiste.zeichen.position.x+=.063};
