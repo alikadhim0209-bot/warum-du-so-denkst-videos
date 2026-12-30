@@ -1,6 +1,6 @@
 // DIE Bühne des Films: ein Park, feste Orte für Baum, Ast, Busch, Leine, Glocke, Schild und Päckchen. Jede Szene stellt nur den Zustand ein.
 import {T,V,lerp,clamp,stufe,zufall as zf,rausch} from 'fakten3d';import * as W from 'welt';import {marke} from '../../engine/marke.js';import {Mensch} from 'mensch';
-import * as D from './dinge.js';const {PI,sin,cos,abs,exp,hypot}=Math;const {netz}=D;
+import * as D from './dinge.js';import {patch} from './patch.js';import {gartenhandschuh,HGRUEN} from './leute.js';const {PI,sin,cos,abs,exp,hypot}=Math;const {netz}=D;
 export const STAMM=V(-1.45,0,-1.0),RS=.205;
 export const HAENGT=[V(-.145,1.755,.19),V(.015,1.725,.27),V(.180,1.765,.20)];// Oberkante der drei Scheine
 export const PAK=V(.70,2.09,-1.60),BUSCH=V(.95,0,-1.75),SITZ=V(.95,0,-1.82);
@@ -61,15 +61,13 @@ export function geldleine(b,{n=LS,glocke=true}={}){const G={},N=48,P=new Float32
   G.sch=Array.from({length:n},(_,i)=>({s:D.schein(b),k:D.klammer(b,{farbe:i%2?'#6ec1e4':'#e2a65a'})}));if(glocke)G.gl=D.glocke(b);
   G.uZiel=i=>{const k=i<n/2?i:i+1;return 1-(k+.55)/(n+1.15)};G.uGl=1-(n/2+.55)/(n+1.15);
   // zug 0..1: Anteil, den die Reihe schon aus dem Busch ist; wind; hoch: Versatz der Leine; gb = Glockenausschlag
-  G.tick=(t,{zug=1,wind=.35,sw=0,ruck=0,gb=0,heb=()=>0,nur=99}={})=>{const f=u=>{const p=leine(u);p.y+=heb(u)+ruck*.035*sin(u*PI)*sin(t*40);return p};G.f=f;G.linie(f);G.sch.forEach((q,i)=>{const u=G.uZiel(i)-(1-zug)*1.02,da=u>.02&&i<nur;q.s.visible=q.k.visible=da;if(!da)return;const p=f(u);q.s.position.copy(p).add(V(0,-.002,0));q.s.rotation.set(0,LQ+.05*sin(i*3+t),0);q.s.haengt(t,{sw:sw+.12*sin(t*2+i*.8)*wind*2,k:wind,s:i*1.7+4});q.k.position.copy(p).add(V(0,-.006,0));q.k.rotation.set(0,LQ,0)});
+  G.tick=(t,{zug=1,wind=.35,sw=0,ruck=0,gb=0,heb=()=>0,nur=99}={})=>{const f=u=>{const p=leine(u);const h=heb(u);if(h.isVector3)p.add(h);else p.y+=h;p.y+=ruck*.035*sin(u*PI)*sin(t*40);return p};G.f=f;G.linie(f);G.sch.forEach((q,i)=>{const u=G.uZiel(i)-(1-zug)*1.02,da=u>.02&&i<nur;q.s.visible=q.k.visible=da;if(!da)return;const p=f(u);q.s.position.copy(p).add(V(0,-.002,0));q.s.rotation.set(0,LQ+.05*sin(i*3+t),0);q.s.haengt(t,{sw:sw+.12*sin(t*2+i*.8)*wind*2,k:wind,s:i*1.7+4});q.k.position.copy(p).add(V(0,-.006,0));q.k.rotation.set(0,LQ,0)});
     if(G.gl){const u=G.uGl-(1-zug)*1.02,da=u>.02;G.gl.visible=da;if(da){G.gl.position.copy(f(u)).add(V(0,-.024,0));G.gl.k.rotation.set(gb,LQ,gb*.4);G.gl.kl.rotation.x=-gb*1.6}}};
   G.weg=()=>{se.visible=false;G.sch.forEach(q=>q.s.visible=q.k.visible=false);if(G.gl)G.gl.visible=false};G.tick(0);return G}
-// ---------- Grüner Handschuh mit langem Schaft: eine unsichtbare Figur, nur Hand sichtbar, Schaft folgt dem Arm bis in die Blätter
-export function handschuh(b){const m=new Mensch({bart:null,stoppel:0,frau:true,alter:32,groesse:1.63,gewicht:.28,muskel:.5,haar:'glatze',haut:'#ecb483',teile:[{schnitt:'handschuhe',farbe:'#3fa33f',gewebe:'gummi'}]});b.add(m);m.traverse(o=>{if(o.isMesh&&!/handschuh/.test(o.name))o.visible=false});
-  const mt=new T.MeshStandardMaterial({color:'#3fa33f',roughness:.62}),rd=new T.MeshStandardMaterial({color:'#2f7f33',roughness:.7}),pr=(r0,r1)=>{const P=[];for(let i=0;i<=22;i++){const u=i/22;P.push(new T.Vector2(lerp(r0,r1,u)+.0016*sin(u*60),u))}return P};
-  m.sch={};for(const n of ['l','r']){const a=netz(b,new T.LatheGeometry(pr(.0375,.056),30),mt),c=netz(b,new T.LatheGeometry(pr(.056,.060),24),mt),k=netz(b,new T.SphereGeometry(.057,24,16),mt),w=netz(b,new T.TorusGeometry(.0385,.0042,10,30),rd);const o=netz(b,new T.SphereGeometry(.060,20,14),mt);m.sch[n]={a,c,k,w,o}}
-  const zw=(o,A,B2,x=0)=>{const d=B2.clone().sub(A),l=d.length();o.position.copy(A);o.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());o.scale.set(1,l+x,1)};
-  m.nur=n=>{m.nurN=n;return m};m.schaft=(an=true)=>{if(m.nurN)m.k['ha_'+(m.nurN==='l'?'r':'l')].scale.setScalar(.001);m.updateMatrixWorld(true);m.visible=an;for(const n of ['l','r']){const s=m.sch[n],da=an&&(!m.nurN||m.nurN===n);for(const o of Object.values(s))o.visible=da;if(!da)continue;const H=m.k['ha_'+n].getWorldPosition(V()),E=m.k['ua_'+n].getWorldPosition(V()),S=m.k['oa_'+n].getWorldPosition(V());const d=E.clone().sub(H).normalize();zw(s.a,H.clone().addScaledVector(d,-.012),E);zw(s.c,E,S,E.y>S.y+.02?.35:0);s.k.position.copy(E);s.o.position.copy(S);s.w.position.copy(H).addScaledVector(d,-.010);s.w.quaternion.setFromUnitVectors(V(0,0,1),d)}};
+// ---------- Arm aus dem Busch: unsichtbare Figur, sichtbar nur Gartenhandschuh und der linke rote Strickärmel (echter Arm, echter Ellbogen)
+export function handschuh(b){const m=new Mensch({bart:null,stoppel:0,frau:true,alter:32,groesse:1.63,gewicht:.28,muskel:.5,haar:'glatze',haut:'#ecb483',teile:[{schnitt:'handschuhe',farbe:HGRUEN,gewebe:'gummi'},{schnitt:'pullover',farbe:'#ef5a48',gewebe:'strick'}]});b.add(m);const S=m._r('oa_l');m.traverse(o=>{if(!o.isMesh)return;if(/^pullover/.test(o.name)&&!Array.isArray(o.material))patch(o,'aermel102',`if(vTa.x<${(S.x+.012).toFixed(4)}||(vTa.x<${(S.x+.14).toFixed(4)}&&vTa.y<${(S.y-.26).toFixed(4)}))discard;`);else if(!/handschuh/.test(o.name))o.visible=false});
+  gartenhandschuh(m,['l']);
+  m.nur=n=>{m.nurN=n;return m};m.schaft=(an=true)=>{if(m.nurN)m.k['ha_'+(m.nurN==='l'?'r':'l')].scale.setScalar(.001);m.updateMatrixWorld(true);m.visible=an};
   // Schulter an Punkt S stellen, Blick yaw
   m.an=(S,yaw,n='l')=>{m.position.set(0,0,0);m.rotation.set(0,yaw,0);m.pose({});m.updateMatrixWorld(true);const o=m.k['oa_'+n].getWorldPosition(V());m.position.set(S.x-o.x,S.y-o.y,S.z-o.z);m.updateMatrixWorld(true);const x=n==='l'?'r':'l';return m};
   return m}

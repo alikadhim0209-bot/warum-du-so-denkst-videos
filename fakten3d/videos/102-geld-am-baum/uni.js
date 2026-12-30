@@ -25,11 +25,11 @@ const s10=b=>{const R=uni(b),d=b.dauer,f=L.forscher(b),st=[0,1,2].map(i=>L.stude
     steh(f,-.97,-.10,1.15,t,{beugen:.02-.02*z,kopf:[-.10*z,0,0]});const H=Zv.clone().lerp(Z,z);armMisch(f,'r',()=>f._haengen('r'),()=>kneif(f,'r',H,{finger:V(.70,.62,.30),flaeche:V(.35,-.2,-.9),ellbogen:V(-.2,-1,.3)},{zei:.38,mit:.45,rin:.6,kle:.65}),1-los);
     R.geld(t,[{p:fest?undefined:H.clone().add(V(0,-.032,0)).sub(UN[0]),sw:fest?feder(t,A,.5,10,2):.1*sin(t*6)},{},{}]);
     st.forEach((m,i)=>{const w=[1.0,.9,1.1][i]*t,x=[-.55,.75,.2][i],z0=[-7.2,-4.2,-9.5][i],di=i===1?-1:1;geht(m,x,z0+di*w,di>0?0:PI,w);m.schau(m._p(.2*sin(t+i),1.4,4),.3);m.gl?.()});
-    const fs=1.15*t;geht(fw,.10,-7.8+fs,0,fs);amOhr(fw,hy);fw.schau(V(.3,1.6,3),.3);f.schau(t<A+.3?UN[0]:V(.4,1.4,1.6),.5);f.mimik('zufrieden',.7,{t});mf(fw,t,[[0,'redet',.8]]);
-    kamBahn(b,t,[[0,[-.10,1.62,1.30],[-.56,1.72,.0],46],[A,[-.06,1.62,1.40],[-.48,1.72,.0],47],[UE,[-.30,1.72,2.3],[.05,1.62,-1],50],[d,[-.70,1.60,3.0],[.62,1.50,-1.0],51]]);b.fokus(null,{blende:0});mess(b,R.email,t,'emaille')}};
+    const fs=1.15*t;geht(fw,.10,-7.8+fs,0,fs);amOhr(fw,hy);fw.schau(V(.3,1.6,3),.3);f.schau(t<A+.3?UN[0]:V(.4,1.4,1.6),.5);f.mimik('zufrieden',.7,{t});f.visible=t<UE-.12;mf(fw,t,[[0,'jammert',1.0]]);
+    kamBahn(b,t,[[0,[.12,1.62,1.16],[-.40,1.715,.0],41],[A,[.14,1.62,1.20],[-.38,1.715,.0],41],[UE-.12,[.14,1.62,1.26],[-.34,1.71,.0],42],[UE-.1199,[-.62,1.64,2.55],[.62,1.52,-1.0],51],[d,[-.70,1.60,3.0],[.62,1.50,-1.0],51]]);b.fokus(null,{blende:0});mess(b,R.email,t,'emaille')}};
 // ---------- 11: alle weichen aus, keiner schaut
 const s11=b=>{const R=uni(b,{schild:false}),d=b.dauer,f=L.frauU(b),m=L.mannU(b),hy=D.handy(b),st=[0,2].map(i=>L.student(b,i)),v=1.62,T1=.66*d;const bahn=s=>{const u=(s-3.25),k=exp(-u*u*1.35);return{x:-.05+.72*k,dx:-.72*k*2*1.35*u,lean:-.16*k}};
-  const T2=T1+.86;return t=>{const g=(q,T0,x0)=>{const s=3.25+(t-T0)*v,p=bahn(s);geht(q,p.x+x0,-3.3+s,Math.atan2(p.dx*.55,1),s,{lean:p.lean,l:1.35});return p};g(f,T1,0);g(m,T2,.03);amOhr(f,hy);f.schau(V(f.position.x*.5+.1,1.62,4.5),.5);m.schau(V(m.position.x*.5+.1,1.5,4.5),.5);mf(f,t,[[0,'redet',.9]]);mf(m,t,[[0,'liest',.8]]);
+  const T2=T1+.86;return t=>{const g=(q,T0,x0)=>{const s=3.25+(t-T0)*v,p=bahn(s);geht(q,p.x+x0,-3.3+s,Math.atan2(p.dx*.55,1),s,{lean:p.lean,l:1.35});return p};g(f,T1,0);g(m,T2,.03);amOhr(f,hy);f.schau(V(f.position.x*.5+.1,1.62,4.5),.5);m.schau(V(m.position.x*.5+.1,1.5,4.5),.5);mf(f,t,[[0,'jammert',1.0]]);mf(m,t,[[0,'genervt2',1.0]]);
     st.forEach((q,i)=>{const w=.9*t;geht(q,i?.6:-.7,(i?-7.5:-5.6)-w*(i?-1:1),i?0:PI,w)});R.geld(t,[0,1,2].map(i=>({sw:.55*(feder(t,T1+.03*i,1,9,1.8)+feder(t,T2+.03*i,.9,9,1.8))})));
     kamBahn(b,t,[[0,[-.42,1.88,1.38],[.12,1.52,-1.2],50],[T1,[-.50,1.80,1.42],[.18,1.52,-.9],50],[d,[-.62,1.74,1.50],[.25,1.52,-.7],50]]);b.fokus(null,{blende:0})}};
 // ---------- Zählbild

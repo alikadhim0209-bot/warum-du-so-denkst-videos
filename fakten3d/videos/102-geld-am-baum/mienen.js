@@ -1,6 +1,10 @@
 // Mienen des Films 102: sauer und strahlt sind die zwei Hauptgesichter
 import {registriereAusdruck} from 'mimik';const {sin,cos,abs,PI}=Math;
 const RR={
+jammert:[{jawOpen:.40,browInnerUp:1.7,browOuterUp:-.05,eyeWide:.40,mouthFrown:.70,mouthStretch:.45,mouthLowerDown:.45,mouthUpperUp:.15,cheekSquint:.15},{blinz:0,unruhe:0,rot:.25,leben:t=>({r:{jawOpen:.24*abs(sin(t*8.5)),mouthFunnel:.14*sin(t*13)},kopf:[.03*sin(t*8),0,.03*sin(t*4.5)]})}],
+genervt2:[{browDown:1.15,browInnerUp:.10,eyeSquint:.42,mouthFrown:.85,mouthPress:.30,noseSneer:.65,mouthShrugLower:.45,mouthLeft:.25},{blinz:0,unruhe:0,rot:.2}],
+schief:[{mouthSmileLeft:1.05,mouthSmileRight:.30,mouthLeft:.28,mouthUpperUpLeft:.45,mouthUpperUpRight:.15,mouthLowerDown:.18,jawOpen:.06,browInnerUp:1.0,browOuterUpLeft:1.0,browOuterUpRight:-.05,cheekSquintLeft:.55,cheekSquintRight:.15,mouthDimpleLeft:.6,eyeWide:.12},{blinz:.1,unruhe:0}],
+lachtS:[{mouthSmile:.95,jawOpen:.50,cheekSquint:.34,eyeSquint:.04,browOuterUp:.55,browInnerUp:.42,mouthUpperUp:.30,mouthLowerDown:.10,mouthDimple:.7},{rot:.25,blinz:0,unruhe:0,leben:t=>({r:{jawOpen:.20*abs(sin(t*13)),eyeSquint:.10*abs(sin(t*6.5))},kopf:[-.03+.04*abs(sin(t*13)),0,.03*sin(t*3)]})}],
 fleht:[{jawOpen:.62,browInnerUp:1.35,browOuterUp:.10,eyeWide:.42,mouthFrown:.30,mouthStretch:.30,mouthLowerDown:.32,mouthUpperUp:.22,cheekSquint:.10},{blinz:0,unruhe:0,rot:.25,leben:t=>({r:{jawOpen:.16*sin(t*13)+.10*sin(t*21),mouthFunnel:.16*Math.max(0,sin(t*9))}})}],
 heult:[{jawOpen:.30,browInnerUp:1.4,browOuterUp:-.05,eyeBlink:.22,mouthFrown:.62,mouthStretch:.42,mouthLowerDown:.40,mouthShrugLower:.30,cheekSquint:.30},{blinz:0,unruhe:0,rot:.45,leben:t=>({r:{jawOpen:.08*sin(t*12)}})}],
 redet:[{jawOpen:.30,browInnerUp:1.0,browOuterUp:.35,eyeWide:.25,mouthLowerDown:.18,mouthFrown:.12},{blinz:.1,unruhe:0,rot:.15,leben:t=>({r:{jawOpen:.22*sin(t*14),mouthFunnel:.25*Math.max(0,sin(t*9.5)),mouthStretch:.18*Math.max(0,-sin(t*9.5))}})}],
