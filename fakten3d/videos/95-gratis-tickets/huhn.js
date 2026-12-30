@@ -19,7 +19,7 @@ const kr=(()=>{const L=weich(KP,120);return y=>{let b=L[0];for(let i=1;i<L.lengt
 const rund=(r,y,a)=>{const bauch=.045*stufe(.60,.86,y)*stufe(1.25,.95,y)*max(0,cos(a));return[r*sin(a),y,r*.94*cos(a)+bauch]};
 export const HALS=1.565,SCH=[.325,1.31,0],FLL=.80;// Halsansatz, Schulter, Flügellänge
 const lappen=(l,b,d,n=14)=>{const L=[];for(let i=0;i<=n;i++){const u=i/n;L.push([sqrt(max(0,1-(2*u-1)**2))**.9*(.55+.45*u),u])}return flaeche(L,14,(r,y,a)=>[r*b*sin(a),y*l,r*d*cos(a)])};
-export function huhn(b,{zeichen=true,muetze=false}={}){const g=new T.Group();b.s.add(g);const h={g,position:g.position,rotation:g.rotation};const ru=new T.Group();ru.position.y=.62;g.add(ru);const K=new T.Group();K.position.y=-.62;ru.add(K);/* K = Rumpf in Standkoordinaten */
+export function huhn(b,{muetze=false}={}){const zeichen=true;/* Aufdruck in jeder Einstellung gleich */const g=new T.Group();b.s.add(g);const h={g,position:g.position,rotation:g.rotation};const ru=new T.Group();ru.position.y=.62;g.add(ru);const K=new T.Group();K.position.y=-.62;ru.add(K);/* K = Rumpf in Standkoordinaten */
   const fm=federMat(13,7),fmk=federMat(9,5,GELB,4),lm=pl('#ffcb1c'),rot=pl(ROT),or=pl(ORANGE,{roughness:.55,clearcoat:.25}),bl=pl('#7fc4ee',{sheen:.2}),ws=pl('#fdfbf4');
   // Körper
   netz(K,flaeche(weich(KP,44),64,(r,y,a)=>rund(r,y,a)),fm);
@@ -62,7 +62,7 @@ export function huhn(b,{zeichen=true,muetze=false}={}){const g=new T.Group();b.s
   const teile=[fl.l.q,fl.r.q,...fl.l.F,...fl.r.F,bei.l.q,bei.r.q,bei.l.st,bei.r.st];h.zeig=v=>{g.visible=v;teile.forEach(o=>o.visible=v)};
   h.p=(x,y,z)=>g.localToWorld(V(x,y,z));h.d=(x,y,z)=>V(x,y,z).applyQuaternion(g.quaternion);h.kpkt=(x,y,z)=>K.localToWorld(V(x,y,z));h.kd=(x,y,z)=>{const q=K.getWorldQuaternion(new T.Quaternion());return V(x,y,z).applyQuaternion(q)};h.kopfp=()=>kk.localToWorld(V(0,MY,.1));
   // Stand: x,z,yaw, y = Sprunghöhe, tief = Hocke, neig = vor(+), kipp = seitlich, dreh
-  h.steh=(x,z,yaw,{y=0,tief=0,neig=0,kipp=0,dreh=0,quetsch=0}={})=>{g.position.set(x,y,z);g.rotation.set(0,yaw,0);ru.position.set(0,.62-tief,0);ru.rotation.set(neig,dreh,kipp,'YXZ');ru.scale.set(1+quetsch*.5,1-quetsch,1+quetsch*.5);g.updateMatrixWorld(true);return h};
+  h.steh=(x,z,yaw,{y=0,tief=0,neig=0,kipp=0,dreh=0,quetsch=0,druck=0}={})=>{g.position.set(x,y,z);g.rotation.set(0,yaw,0);ru.position.set(0,.62-tief,0);ru.rotation.set(neig,dreh,kipp,'YXZ');ru.scale.set(1+quetsch*.5+druck*.35,1-quetsch+druck*.10,1+quetsch*.5-druck);/* Kopf bleibt formtreu */kp.scale.set(1/(1+druck*.35),1/(1+druck*.10),1/(1-druck));g.updateMatrixWorld(true);return h};
   // Kopf: nick (+ = runter), dreh (+ = zu seiner Linken), roll; schnabel 0..1; blick [x,y]; lid = 0 offen..1 zu, zorn, braue
   h.miene=({nick=0,dreh=0,roll=0,schnabel=0,blick=[0,0],lid=0,lidl=lid,lidr=lid,unten=0,zorn=0,braue=0,hebe=0}={})=>{kp.position.set(0,HALS+hebe,0);kk.rotation.set(nick,dreh,roll,'YXZ');us.rotation.x=.62*schnabel;kg.rotation.z=-roll*.4;h.aug.forEach((a,i)=>{const l=i?lidr:lidl;a.pu.rotation.set(-blick[1]*.55,blick[0]*.6,0);a.ld.rotation.set(lerp(-1.15,.10,l),0,a.s*zorn*.35);a.lu.rotation.x=lerp(1.0,.0,max(unten,l));a.br.rotation.set(.1,a.s*.62,0,'YXZ');a.br.position.set(a.s*(.036),MY+.176+.014*braue-.018*zorn,.186);a.br.rotation.z=-a.s*(PI/2-.22+.5*zorn)});g.updateMatrixWorld(true);return h};
   // Blick auf ein Weltziel: Kopf dreht mit

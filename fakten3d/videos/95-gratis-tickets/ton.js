@@ -19,7 +19,7 @@ f('raum-party','sprung',0,'gewinner',2.33,.11,{rein:.02,raus:.05});f('raum-party
 // ---- Musik: Ukulele, dünner beim Zettel, hört am Türknall auf; verspielt ab dem Kran; lauter beim Tanz; bricht mitten im Takt ab; Ukulele führt ohne Loch in Bild 0
 f('musik-froehlich_ukulele','sprung',0,'schild',0,.085,{rein:.02,raus:.2});f('musik-froehlich_ukulele','schild',-.1,'loeffel',0,.045,{raus:.2});f('musik-froehlich_ukulele','loeffel',-.1,'gewinner',2.33,.08,{raus:.03});f('musik-verspielt_1','kran',0,'tausch',0,.07,{rein:.3,raus:.1});f('musik-verspielt_1','tausch',-.05,'stuhl',E('stuhl')-.60,.10,{rein:.05,raus:.01});f('musik-verspielt_1','huhnkopf',.2,'nurloeffel',0,.05,{rein:.6,raus:.15});f('musik-froehlich_ukulele','nurloeffel',-.05,null,0,.08,{rein:.15,raus:.01});
 // 0 Sprung, Tröte auf dem ersten Bild, zweite Landung
-k('sprung',.02,'alltag-partytroete',.24);k('sprung',.12,'eigene-crew-jubel',.18);k('sprung',.41,'neu-klaps_stoff',.16);k('sprung',1.12,'neu-huhn',.14);k('sprung',1.40,'neu-klaps_stoff',.14);
+k('sprung',.02,'alltag-partytroete',.24);k('sprung',.12,'eigene-crew-jubel',.18);k('sprung',.41,'neu-klaps_stoff',.16);k('sprung',1.12,'neu-huhn',.14);k('sprung',1.32,'neu-klaps_stoff',.14);k('sprung',2.25,'neu-klaps_stoff',.12);
 // 1 landet, klatscht ab, dreht sich
 k('ich',.14,'neu-klaps_stoff',.18);k('ich',.40,'neu-klaps_stoff',.36);k('ich',.55,'effekt-flap',.14,{von:.7,dauer:1.0});k('ich',.62,'neu-huhn',.20);k('ich',1.02,'effekt-skid',.12,{dauer:.9});
 // 2 Bremsen, Haube, Löffel
@@ -27,7 +27,7 @@ k('ich',.14,'neu-klaps_stoff',.18);k('ich',.40,'neu-klaps_stoff',.36);k('ich',.5
 // 3 Schild, Brief umdrehen, Achselzucken
 {const n=z('schild',4,'nirgends'),m=z('schild',4,'mitgespielt');k('schild',.42,'alltag-klick_trocken',.34);k('schild',n-.42,'alltag-papier_leicht',.28);k('schild',m+.16,'alltag-stoff_jacke',.16)}
 // 4 Brief fliegt, drei Griffe, Pfeifen
-{const e=E('loeffel'),A=z('loeffel',6)+.10,w=e-.78,d=(w-A)/3;k('loeffel',.22,'effekt-whoosh2',.12);k('loeffel',.82,'neu-klaps_stoff',.14);[0,1,2].forEach(i=>{k('loeffel',A+d*i+d*.36,'alltag-loeffel_ab',.22+.05*i);k('loeffel',A+d*i+d*.86,'neu-klaps_stoff',.10)});k('loeffel',w+.18,'neu-mann_pfeift_unschuldig',.24)}
+{const e=E('loeffel'),A=.42,w=e-.62,d=(w-A)/3;k('loeffel',.22,'effekt-whoosh2',.12);k('loeffel',.82,'neu-klaps_stoff',.14);[0,1,2].forEach(i=>{k('loeffel',A+d*i+d*.36,'alltag-loeffel_ab',.22+.05*i);k('loeffel',A+d*i+d*.86,'neu-klaps_stoff',.10)});k('loeffel',w+.18,'neu-mann_pfeift_unschuldig',.24)}
 // 5 Umarmung, Klopfen im Takt, Klirren
 {const e=E('umarmung'),q=e*.56;k('umarmung',.26,'alltag-stoff_jacke',.24);[0,1,2,3].forEach(i=>k('umarmung',.48+(q-.48)*i/4,'neu-klaps_stoff',.22));k('umarmung',q,'neu-klaps_stoff',.24);k('umarmung',q+.02,'neu-schneebesen_klirrt',.42);k('umarmung',q+.72,'alltag-stoff_jacke',.12)}
 // 6 Tür
@@ -41,7 +41,7 @@ k('kran',1.05,'horror-geschirr_tablett_1',.12,{von:12.0,dauer:2.2,raus:.4});
 // 10 Spalt, Wischer, Tür zu
 {const w=max(z('spalt',9,'Tür')+.42,2);k('spalt',.12,'effekt-creak',.22);k('spalt',w-.60,'effekt-wisch_schnell',.10);k('spalt',w-.22,'horror-tuer_zu',.34);k('spalt',w+.12,'effekt-wisch_schnell',.26);k('spalt',w+.75,'effekt-muenze_hell',.10)}
 // 11 Teller hüpfen der Reihe nach, Lauf, Bauch, Po
-{const e=E('tisch'),b=e*.42,c=e*.66;[-1.15,-1.6,-2.05,-2.5,-2.95,-3.4].forEach((p,i)=>{const t=.12+(b-.12)*(.05-p)/3.95;k('tisch',t,'alltag-tasse_laut',.14+.02*(i%2))});k('tisch',b+.05,'effekt-hop',.16);k('tisch',c+.02,'effekt-boing',.34);k('tisch',c+.42,'neu-klaps_stoff',.34);k('tisch',c+.62,'neu-huhn',.14)}
+{const e=E('tisch'),a=e*.27,c=e*.58;k('tisch',a*.55,'alltag-stoff_jacke',.14);k('tisch',a+.05,'effekt-hop',.14);[.22,.48,.70,.88].forEach((u,i)=>k('tisch',a+(c-a)*u,'horror-schritt_absatz_3',.16+.03*i));k('tisch',c+.03,'effekt-boing',.36);k('tisch',c+.60,'neu-klaps_stoff',.36);k('tisch',c+.80,'neu-huhn',.14)}
 // 12 Goldschild blitzt
 {const d=z('zuerst',11,'Doppel');k('zuerst',.12,'neu-huhn',.20);k('zuerst',d+.30,'effekt-ding',.24);k('zuerst',d-.02,'effekt-flap',.10,{von:.8,dauer:.6})}
 // 13 Goldglanz
@@ -57,7 +57,7 @@ k('stuhl',.38,'horror-stuhl_1',.26,{dauer:1.1});k('stuhl',.40,'neu-klaps_stoff',
 // 18 Spannung steigt bis zum Zug an der Schnur (Szenenende)
 {const e=E('ansage');k('ansage',.42,'alltag-stoff_jacke',.12);k('ansage',e-.02,'horror-spannung_steigt',.26,{von:max(0,4.4-e+.10),rein:.3,raus:.03,dauer:min(4.4,e-.10)+.02})}
 // 19 Vorhang, Einschlag auf dem ersten Blick
-k('polizei',.10,'horror-vorhang_1',.30,{von:.3});k('polizei',.30,'effekt-einschlag',.36);k('polizei',E('polizei')*.60+.10,'mensch-klasse_erschrickt',.24);
+k('polizei',.10,'horror-vorhang_1',.30,{von:.3});k('polizei',.30,'effekt-einschlag',.36);k('polizei',E('polizei')*.46+.10,'mensch-klasse_erschrickt',.24);
 // 20 Kopf ab, Mütze
 {const u=E('huhnkopf')/2.4;k('huhnkopf',.34*u,'neu-klaps_stoff',.24);k('huhnkopf',.62*u+.05,'effekt-plopp',.40);k('huhnkopf',1.10*u,'horror-stoff',.16,{von:1.5,dauer:1.0,raus:.3});k('huhnkopf',1.48*u,'neu-klaps_stoff',.14);k('huhnkopf',1.66*u,'mensch-erschrecken_mann_2',.24)}
 // 21 je Mütze ein Klick
