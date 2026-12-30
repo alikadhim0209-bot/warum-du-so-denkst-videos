@@ -194,7 +194,7 @@ def main():
     if sys.argv[1]=='--liste':print(' '.join(sorted(os.path.splitext(f)[0] for f in os.listdir(ordner()) if f.endswith(('.mp3','.ogg','.wav')))) if '--alt' not in sys.argv else ' '.join(sorted(G)));return
     i,tj,aus=sys.argv[1:4];W=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');p=json.load(open(tj));d=p['dauer'];n=int(d*SR)
     raw=subprocess.run(['ffmpeg','-v','error','-i',f'{W}/videos/{i}/stimme.mp3','-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout;v=np.frombuffer(raw,'<f4').astype(float);v=np.pad(v,(0,max(0,n-len(v))))[:n]
-    if int(i[:2])>40:x=neu(p,i,v,n);return schreibe(x,aus,endblende(p))
+    if int(i.split('-')[0])>40:x=neu(p,i,v,n);return schreibe(x,aus,endblende(p))
     fx=np.zeros(n+SR*4)
     for e in p['ton']:
         if e['sfx'] not in G:raise SystemExit(f"Geräusch '{e['sfx']}' gibt es nicht. Vorhanden: {' '.join(sorted(G))}")
