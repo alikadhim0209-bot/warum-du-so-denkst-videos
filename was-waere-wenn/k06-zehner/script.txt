@@ -15,7 +15,7 @@ N: Um achtzehn Uhr kommt die Blaskapelle. Am Kiosk gibt es jetzt Günter-Pommes.
 N: Um neunzehn Uhr schläft der Eismann ein. Er lässt nicht los. [p0.5]
 N: Um zwanzig Uhr ist es dunkel. So dunkel, dass keiner mehr Günter sieht. [p0.5]
 KIND: Warum geht das Licht nicht an?
-DIETER: Das versuche ich seit vierzehn Uhr! [p0.8]
+DIETER: Das versuche ich seit vierzehn Uhr! [p1.7]
 N: Klick. [p0.8]
 N: Er heißt Dieter. Er ist der Elektriker. [p0.6]
 N: Das ganze Bad jubelt. Dieter nimmt seinen Werkzeugkasten und will zur Leiter. [p0.3]
