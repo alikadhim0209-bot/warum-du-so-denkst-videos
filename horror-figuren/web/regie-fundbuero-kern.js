@@ -3,7 +3,7 @@
 import * as M from '/maschine.js'; import { Spieler, woerter, v, ns, cl, zug, spur, gang, umStab, HALT } from '/bewegung.js';
 import { Ort } from '/bau-nachtwache.js';
 const { THREE } = M, welt = new Ort(), PI = Math.PI, G = PI / 180;
-export const plan = await fetch('/plan.json').then((r) => (r.ok ? r.json() : null)).catch(() => null) || { fps: 30, dauer: 1, zeilen: {}, unter: [] }, Z = plan.zeilen;
+export const plan = await fetch('/plan.json').then((r) => (r.ok ? r.json() : null)).catch(() => null) || await fetch('/plan-fundbuero.json').then((r) => (r.ok ? r.json() : null)).catch(() => null) || { fps: 30, dauer: 1, zeilen: {}, unter: [] }, Z = plan.zeilen;
 export const zt = (s) => { if (typeof s === 'number') return s; if (!isNaN(+s)) return +s; const m = /^([A-Z]+\d*)(e?)(?:#(\d+))?((?:[+-][\d.]+)?)$/.exec(s), q = m && Z[m[1]]; if (!q) throw new Error('Zeit? ' + s); return (m[3] ? q.w[+m[3]].a : m[2] ? q.b : q.a) + (+m[4] || 0); };
 export const weich = (x) => { x = cl(x); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t, V = (a, b, t) => a.map((x, i) => mix(x, b[i], t)), zw = (t, a, b) => weich((t - zt(a)) / (zt(b) - zt(a)));
 // an(t, 'A-B; C-D', dauer): 1 waehrend der Zeitraeume, mit kurzen Flanken
