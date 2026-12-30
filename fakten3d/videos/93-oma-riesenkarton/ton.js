@@ -11,11 +11,11 @@ export default [{ende:.015,ab:0},
 // ---- Musik: verspielt im Hof, Pause beim Durchsacken, Ukulele beim Riesen, Spannung vor dem Auspacken und vor der Waage
 {klang:'musik-verspielt_1',ab:0,bis:uff,schleife:true,vol:.09,raus:.12},fl('musik-verspielt_1',und4,-.05,oma,.09,{rein:.2,raus:.1}),fl('musik-froehlich_ukulele',lei,.06,ae,.10,{rein:.05,raus:.06}),fl('musik-spannung_1',st,-2.6,bu,.09,{rein:.3,raus:.08}),fl('musik-verspielt_2',ki,.1,auf,.08,{rein:.1,raus:.3}),fl('musik-spannung_2',auf,.1,und19,.09,{rein:.4,raus:.4}),fl('musik-verspielt_2',jw,-.05,sch,.09,{rein:.15,raus:.06}),fl('musik-verspielt_1',der25,-.06,null,.09,{rein:.08,raus:.02}),
 // 0 Hechtsprung, Landung, Griff
-a(0,.20,'effekt-whoosh2',.24,{von:.36}),a(0,.46,'neu-mehlsack_plumps',.34),a(0,.62,'neu-klaps_stoff',.20),a(0,1.30,'mensch-lachen_leise_oma',.14),
+a(0,.20,'effekt-whoosh2',.24,{von:.36}),a(0,.50,'neu-mehlsack_plumps',.34),a(0,.66,'neu-klaps_stoff',.20),a(0,1.30,'mensch-lachen_leise_oma',.14),
 // 1 Umarmung
-a(der1,.12,'neu-klaps_stoff',.12),a(mei,.62,'mensch-lachen_leise_mann',.20),
+a(mei,.30,'neu-holz_klopf',.12),a(mei,.56,'neu-holz_klopf',.12),a(mei,.82,'neu-holz_klopf',.12),a(mei,.62,'mensch-lachen_leise_mann',.20),
 // 2 Hüftschwung
-a(kr,-.02,'horror-klassentreffen_schrank_schrammt',.07,{von:2.4,dauer:.5,raus:.15}),a(kr,-.08,'effekt-boing',.20),a(kr,.32,'neu-holz_klopf',.18),a(kr,.95,'mensch-lachen_leise_oma_2',.14),
+a(kr,-.02,'horror-klassentreffen_schrank_schrammt',.07,{von:2.4,dauer:.5,raus:.15}),a(kr,.02,'effekt-boing',.20),a(kr,.40,'neu-holz_klopf',.18),a(kr,.95,'mensch-lachen_leise_oma_2',.14),
 // 3 Uff
 a(heb,-.10,'alltag-stoff_jacke',.12),a(uff,.40,'effekt-thud',.32),a(uff,1.15,'mensch-held_kraft',.18),
 // 4 Karton auf Beinen
@@ -61,4 +61,4 @@ a(sch,.40,'effekt-thud',.32),a(sch,.75,'mensch-lachen_leise_oma',.24),a(wie,-.62
 // 24 Versuch
 a(wie,.67,'alltag-ablegen_leicht',.30),a(wie,.98,'neu-frau_hm',.22),a(der25,-.12,'effekt-whoosh2',.22),
 // 25 Anlauf und Absprung, geht nahtlos in Bild 0 über
-a(der25,.95,'alltag-schritte_stein',.16,{dauer:1.75,raus:.05}),a(mei25,.55,'mensch-lachen_leise_oma_2',.16),a(mei25,.80,'effekt-hop',.18)];
+a(der25,.80,'alltag-schritte_stein',.18,{dauer:1.6,raus:.05}),a(mei25,.55,'mensch-lachen_leise_oma_2',.16),a(mei25,.72,'effekt-hop',.18)];
