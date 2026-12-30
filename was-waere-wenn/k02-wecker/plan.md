@@ -10,53 +10,45 @@ Opa (Schlafanzug, draußen orange Jacke darüber) · Lokführer (blaue Mütze, V
 ## Orte
 Opas Schlafzimmer (Umbau `opazimmer`) · Bahnübergang bei Nacht (**neu**, `k2_gleis`, einmal mit Strom, einmal ohne) · Haustür (`e14_haus`, Nacht). Zug, Bus, Schranke und Führerstand sind bewegliche 3D-Körper (`kurz/`), der Bus dient später auch „214 Beschwerden über EINEN Bus“.
 
-## Einstellungen (Probestimmen, 1:16)
+## Einstellungen (echte Stimmen, 1:25)
 | Nr | Sek. | Bild | Klang |
 |---|---|---|---|
 | 1 | 0,0 | Wecker 3:12 klingelt vorn, Opas Auge geht auf; langsam heran | alarmglocke 0,1 |
-| 2 | 2,0 | Opa sitzt senkrecht im Bett und schlägt den Wecker aus. Seit zwanzig Jahren: dieselbe Bewegung, Haare braun, grau, weiß | klack 2,6, stoff 2,1, klack 3,1, klack 3,6 |
-| 3 | 4,6 | Jacke über den Schlafanzug, greift hinter sich nach der Laterne am Haken | stoff 4,7, stoff 5,5 |
-| 4 | 6,8 | Die Laterne geht an, warmes Licht im Gesicht | zisch 7,4, klack 6,9 |
-| 5 | 7,9 | Totale: die Schranken gehen zu, Opa winzig mit Licht daneben | ding 8,7, ding 9,3, ding 9,8, ding 10,4 |
-| 6 | 10,4 | Ueber Opas Schulter: das Licht des Zuges wächst | gueterzug_innen 10,4 |
-| 7 | 11,6 | DIE Einstellung: aus dem Führerstand sieht man Opas Laterne | – |
-| 8 | 12,9 | Der Zug donnert hinter Opa vorbei, Jacke und Laterne wehen | gueterzug_vorbei 12,9, rad_quietscht 13,3 |
-| 9 | 14,1 | Wieder im Bett: gleiche Einstellung wie am Anfang, Decke hoch, Augen zu | stoff 14,3, schnarchen 15,1 |
-| 10 | 16,1 | (wie davor) | papier 16,2, stempel 18,8, hammer 20,0, hammer 20,2 |
-| 11 | 20,9 | Opa trocken: Weiss die Schranke das auch?; ganz nah, Schranke unscharf dahinter | – |
-| 12 | 23,6 | Sankt Martin: Opa zieht mit der Laterne vorbei, zwei Kinder mit Laternen und eine Gans hinterher | schritte_gras 23,6, ente 24,8 |
-| 13 | 26,0 | Das Tal von oben, alle Fenster warm | riser 26,3 |
-| 14 | 27,8 | Zack: alles dunkel. Dieselbe Einstellung | hall_schlag 27,8, lichtschalter 27,8 |
-| 15 | 30,0 | Die Schranke steht offen, Blinklicht tot, der Bus kommt heran | r_bus 30,0, klack 33,1, motor_aus 33,6 |
-| 16 | 34,4 | Zwölf Leute: Fahrt an den Fenstern entlang | klasse_murmelt 34,6 |
-| 17 | 36,2 | (wie davor) | – |
-| 18 | 39,6 | Opa schläft. Ganz ruhig, warm | schnarchen 39,7 |
-| 19 | 41,3 | Der Güterzug rast durch die Nacht auf uns zu | gueterzug_innen 41,3 |
-| 20 | 42,6 | Der Lokführer im Führerstand, entspannt, Tasse | – |
-| 21 | 44,2 | DIE Einstellung noch einmal, ohne Laterne: nichts | – |
-| 22 | 47,8 | (wie davor) | herz 48,0 |
-| 23 | 53,2 | Und er bremst: Funken an den Rädern, die Lok schiebt auf uns zu | luftbremse 53,2, rad_quietscht 53,3, schweissen 53,3 |
-| 24 | 54,9 | Zwei Meter: Bus, Lücke, Lok. Nichts bewegt sich ausser Dampf | luftbremse 55,0 |
-| 25 | 56,3 | Das Tal von oben, Bus und Lok stehen still: ein Flackern, dann gehen im ganzen Dorf die Lichter wieder an | lichtschalter 56,8 |
-| 26 | 57,8 | Um vier klopft es: Faust an Opas Tür | klopfen 58,6, klopfen 58,8, klopfen 59,1 |
-| 27 | 59,5 | Die Tür geht auf: Opa im Schlafanzug. Sie sehen sich an | tuer_knarrt 59,5 |
-| 28 | 62,0 | Zwanzig Jahre lang, jede Nacht eine Sekunde: Opa vom Zug aus, die Hand am Fenster | gueterzug_vorbei 62,0 |
-| 29 | 63,9 | Der Lokführer an der Tür: Ich hab mir Sorgen gemacht | – |
-| 30 | 65,9 | Opas Gesicht: Augen feucht, sagt nichts | – |
-| 31 | 68,1 | Der neue Wecker: zum Aufziehen, Schlüssel dreht | kurbel 68,4 |
-| 32 | 70,3 | 3:19: Opa hebt die Laterne, der Zug ist da | gueterzug_innen 70,5 |
-| 33 | 72,9 | Der Zug hupt, ganz leise. Opa lächelt | gueterzug_innen 72,9, zug_hupe_leise 73,6 |
-| 34 | 74,8 | Letztes Bild = erstes Bild: Opa schläft, vorn der neue Wecker, gleich ist es 3:12 | – |
+| 2 | 2,2 | Opa sitzt senkrecht im Bett und schlägt den Wecker aus. Seit zwanzig Jahren: dieselbe Bewegung, Haare braun, grau, weiß | klack 2,9, stoff 2,3, klack 3,8, klack 4,4 |
+| 3 | 5,5 | Jacke über den Schlafanzug, greift hinter sich nach der Laterne am Haken | stoff 5,6, stoff 6,4 |
+| 4 | 7,7 | Die Laterne geht an, warmes Licht im Gesicht | zisch 8,2, klack 7,8 |
+| 5 | 8,9 | Totale: die Schranken gehen zu, Opa winzig mit Licht daneben | schranke_glocke 9,9 |
+| 6 | 11,8 | Ueber Opas Schulter: das Licht des Zuges wächst | gueterzug_innen 11,8 |
+| 7 | 13,2 | DIE Einstellung: aus dem Führerstand sieht man Opas Laterne | – |
+| 8 | 14,9 | Der Zug donnert hinter Opa vorbei, Jacke und Laterne wehen | gueterzug_vorbei 14,9, rad_quietscht 15,3 |
+| 9 | 16,2 | Wieder im Bett: gleiche Einstellung wie am Anfang, Decke hoch, Augen zu | stoff 16,3, schnarchen 17,2 |
+| 10 | 18,0 | (wie davor) | papier 18,1, stempel 20,7, hammer 22,3, hammer 22,5 |
+| 11 | 23,3 | Opa trocken: Weiss die Schranke das auch?; ganz nah, Schranke unscharf dahinter | – |
+| 12 | 26,6 | Sankt Martin: Opa zieht mit der Laterne vorbei, zwei Kinder mit Laternen und eine Gans hinterher | schritte_gras 26,7, ente 27,8 |
+| 13 | 29,3 | Das Tal von oben, alle Fenster warm | riser 29,6 |
+| 14 | 31,0 | Zack: alles dunkel. Dieselbe Einstellung | hall_schlag 31,0, lichtschalter 31,0 |
+| 15 | 33,8 | Die Schranke steht offen, Blinklicht tot, der Bus kommt heran | r_bus 33,8, klack 37,2, motor_aus 37,8 |
+| 16 | 38,9 | Zwölf Leute: Fahrt an den Fenstern entlang | klasse_murmelt 39,1 |
+| 17 | 40,9 | (wie davor) | – |
+| 18 | 44,6 | Opa schläft. Ganz ruhig, warm | schnarchen 44,7 |
+| 19 | 46,6 | Der Güterzug rast durch die Nacht auf uns zu | gueterzug_innen 46,6 |
+| 20 | 48,2 | Der Lokführer im Führerstand, entspannt, Tasse | – |
+| 21 | 50,2 | DIE Einstellung noch einmal, ohne Laterne: nichts | – |
+| 22 | 54,5 | (wie davor) | herz 54,7 |
+| 23 | 60,2 | Und er bremst: Funken an den Rädern, die Lok schiebt auf uns zu | zug_bremst 60,2 |
+| 24 | 61,9 | Zwei Meter: Bus, Lücke, Lok. Nichts bewegt sich ausser Dampf | luftbremse 62,0 |
+| 25 | 63,5 | Das Tal von oben, Bus und Lok stehen still: ein Flackern, dann gehen im ganzen Dorf die Lichter wieder an | lichtschalter 64,0 |
+| 26 | 65,0 | Um vier klopft es: Faust an Opas Tür | klopfen 65,7, klopfen 66,0, klopfen 66,2 |
+| 27 | 67,0 | Die Tür geht auf: Opa im Schlafanzug. Sie sehen sich an | tuer_knarrt 67,0 |
+| 28 | 70,0 | Zwanzig Jahre lang, jede Nacht eine Sekunde: Opa vom Zug aus, die Hand am Fenster | gueterzug_vorbei 70,0 |
+| 29 | 72,1 | Der Lokführer an der Tür: Ich hab mir Sorgen gemacht | – |
+| 30 | 74,4 | Opas Gesicht: Augen feucht, sagt nichts | – |
+| 31 | 76,4 | Der neue Wecker: zum Aufziehen, Schlüssel dreht | kurbel 76,7 |
+| 32 | 79,0 | 3:19: Opa hebt die Laterne, der Zug ist da | gueterzug_innen 79,2 |
+| 33 | 81,8 | Der Zug hupt, ganz leise. Opa lächelt | gueterzug_innen 81,8, zug_hupe_leise 82,5 |
+| 34 | 84,0 | Letztes Bild = erstes Bild: Opa schläft, vorn der neue Wecker, gleich ist es 3:12 | – |
 
-**Fehlende Klänge (erst nach der Freigabe der Aufnahme, bis dahin laufen Ersatzklänge):**
-
-| Name | Beschreibung | Länge | Ersatz |
-|---|---|---|---|
-| `zug_hupe_leise` | Güterzug hupt einmal kurz und freundlich, weit weg in der Nacht, weich ausklingend | 1,5 s | keiner, bleibt still |
-| `zug_bremst` | schwerer Güterzug macht eine Vollbremsung, Stahl kreischt auf Schienen, wird langsamer, steht | 3 s | luftbremse, rad_quietscht, schweissen |
-| `schranke_glocke` | mechanische Glocke am Bahnübergang, heller gleichmäßiger Schlag, nah | 3 s, Schleife | ding |
-
-
+**Klänge:** alle da, keine Ersatzklänge mehr.
 **Wasserzeichen:** Lok (Bild 8, 27), Brief (10), Bus (15, 16).
 **Titel:** Opas Wecker klingelt JEDE NACHT um 3:12 Uhr
 **Erster Kommentar:** Wer würde merken, wenn du einmal nicht da bist? 🏮
