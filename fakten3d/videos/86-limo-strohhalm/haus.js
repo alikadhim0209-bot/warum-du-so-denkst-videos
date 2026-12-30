@@ -6,12 +6,12 @@ const WAND='putz:#c3cdb4',WAND2='putz:#aebca3',STUCK='putz:#f3eee0',RAHM='seide:
 // Mauerstreifen mit rechteckigen Löchern [x,b,y0,y1], alles in einem Stock
 const mauer=(B,x0,x1,y0,y1,L,mt,d=.30)=>{let x=x0;for(const [m,b,a,c] of [...L].sort((p,q)=>p[0]-q[0])){const l=m-b/2,r=m+b/2;if(l>x)B.q(l-x,y1-y0,d,mt,[(x+l)/2,y0,-d/2],null,{r:.001,streu:.02});if(a>y0)B.q(b,a-y0,d,mt,[m,y0,-d/2],null,{r:.001,streu:.02});if(c<y1)B.q(b,y1-c,d,mt,[m,c,-d/2],null,{r:.001,streu:.02});x=r}if(x<x1)B.q(x1-x,y1-y0,d,mt,[(x+x1)/2,y0,-d/2],null,{r:.001,streu:.02})};
 const fensterAlt=(B,x,y,{w=FB,h=FH,giebel=0,offen=false,nr=0}={})=>{// Stuckrahmen, Sohlbank, Verdachung, Doppelflügel
-  for(const s of [-1,1])B.q(.15,h+.02,.07,STUCK,[x+s*(w/2+.075),y,.030],null,{r:.012});B.q(w+.34,.10,.22,STUCK,[x,y-.10,.07],null,{r:.02});B.q(w+.20,.10,.05,STUCK,[x,y-.21,.02],null,{r:.012});B.q(w+.32,.20,.08,STUCK,[x,y+h,.035],null,{r:.012});
+  for(const s of [-1,1])B.q(.15,h+.02,.07,STUCK,[x+s*(w/2+.075),y,.030],null,{r:.012});B.q(w+.34,.10,offen?.10:.22,STUCK,[x,y-.10,offen?.02:.07],null,{r:.02});B.q(w+.20,.10,.05,STUCK,[x,y-.21,.02],null,{r:.012});B.q(w+.32,.20,.08,STUCK,[x,y+h,.035],null,{r:.012});
   for(const s of [-1,1])B.dreh([[.0,-.07],[.05,-.03],[.058,.02],[.03,.07],[0,.08]],STUCK,[x+s*(w/2+.06),y+h+.08,.085],null,{seg:14});
-  if(giebel)B.form([[-w/2-.26,0],[w/2+.26,0],[0,.36]],.16,STUCK,[x,y+h+.22,-.0],null,{fase:.012});else B.q(w+.50,.09,.20,STUCK,[x,y+h+.20,.08],null,{r:.02});
+  if(offen);else if(giebel)B.form([[-w/2-.26,0],[w/2+.26,0],[0,.36]],.16,STUCK,[x,y+h+.22,-.0],null,{fase:.012});else B.q(w+.50,.09,.20,STUCK,[x,y+h+.20,.08],null,{r:.02});
   if(offen)return;B.scheibe(w-.06,h-.06,[x,y+.03,-.150],null,{nacht:false});const q=(a,c,X,Y,d=.05)=>B.q(a,c,d,RAHM,[X,Y,-.12],null,{r:.008});for(const s of [-1,1])q(.07,h,x+s*(w/2-.035),y);q(w,.07,x,y);q(w,.07,x,y+h-.07);q(.08,h,x,y);q(w,.055,x,y+h*.70)};
 const topfblume=(B,x,y,z,f,s=1)=>B.in([x,y,z],null,s,()=>{W.topf(B,{r:.10,h:.17,stoff:'matt:#c9785a'});W.busch(B,{pos:[0,.13,0],hoehe:.30,breit:.30,dicht:22,karte:'fein',farbe:'#7f9f63',bluete:f,bluetenzahl:12})});
-const feld=(B,L)=>{// Geländerfeld der Länge L entlang x, Mitte 0
+export const feld=(B,L)=>{// Geländerfeld der Länge L entlang x, Mitte 0
         B.q(L,.022,.052,EIS,[0,BY+GH-.022,0],null,{r:.008});B.q(L,.014,.022,EIS,[0,BY+1.335,0],null,{r:.003});B.q(L,.016,.026,EIS,[0,BY+.085,0],null,{r:.003});const n=Math.floor(L/2/.15);for(let i=-n;i<n;i++){const x=.075+i*.15;if(abs(x)>L/2-.02)continue;B.stab([x,BY+.09,0],[x,BY+GH-.02,0],.0068,EIS,{seg:8});if(((i%4)+4)%4===1){B.dreh([[0,-.05],[.010,-.045],[.024,-.01],[.024,.01],[.010,.045],[0,.05]],EIS,[x,BY+.40,0],null,{seg:10})}}
         for(let i=-n;i<=n;i++){const x=i*.15;if(abs(x)>L/2-.06)continue;const q=i%2?1:-1;B.rohr(Array.from({length:18},(_,k)=>{const a=k/17*2.35*PI,r=.056*(1-k/24);return[x+cos(a)*r*q,BY+1.414+sin(a)*r,0]}),.0050,EIS,{seg:22,rund:5})}
         for(let i=-n+1;i<n;i+=4)B.rohr([[-.070,.10,0],[-.03,.19,0],[-.052,.26,0],[0,.33,0],[.052,.26,0],[.03,.19,0],[.070,.10,0]].map(p=>[p[0]+i*.15,BY+p[1],0]),.0045,EIS,{seg:18,rund:5})};

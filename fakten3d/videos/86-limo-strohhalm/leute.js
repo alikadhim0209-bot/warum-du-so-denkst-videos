@@ -4,6 +4,8 @@ import {Mensch,registriereGesicht as G} from 'mensch';import {registriereAusdruc
 import {patch} from './patch.js';import {Hund,FELLE} from './hund.js';
 const {sin,cos,abs,PI}=Math;
 G('Flo86',{'eyes/eye-scale':.05,'head/head-round':.85,'nose/nose-scale-vert':-.12,'nose/nose-volume':.06,'nose/nose-point':.10,'mouth/mouth-scale-horiz':.18,'mouth/mouth-angles':.30,'mouth/mouth-lowerlip-volume':.22,'mouth/mouth-dimples':.5,'cheek/cheek-volume':.42,'cheek/cheek-bones':.10,'chin/chin-width':.10,'chin/chin-height':-.12});
+// nur für das erste und letzte Bild: große Augen, breiter Mund
+G('FloSchelm86',{'eyes/eye-scale':.62,'head/head-round':.85,'nose/nose-scale-vert':-.12,'nose/nose-volume':.06,'nose/nose-point':.10,'mouth/mouth-scale-horiz':.34,'mouth/mouth-angles':.45,'mouth/mouth-lowerlip-volume':.22,'mouth/mouth-dimples':.7,'cheek/cheek-volume':.42,'cheek/cheek-bones':.10,'chin/chin-width':.10,'chin/chin-height':-.12});
 G('Jakob86',{'eyes/eye-scale':.02,'head/head-oval':.60,'head/head-scale-horiz':-.18,'nose/nose-scale-vert':.10,'nose/nose-point':.06,'mouth/mouth-scale-horiz':.10,'mouth/mouth-angles':.16,'mouth/mouth-lowerlip-volume':.14,'cheek/cheek-bones':.72,'cheek/cheek-volume':-.24,'chin/chin-height':.12,'chin/chin-prominent':.12});
 G('Nachbarin86',{'eyes/eye-scale':.08,'head/head-round':.34,'head/head-oval':.30,'nose/nose-scale-horiz':.10,'nose/nose-scale-vert':-.04,'nose/nose-point':-.04,'mouth/mouth-scale-horiz':.32,'mouth/mouth-angles':.20,'mouth/mouth-lowerlip-volume':.46,'mouth/mouth-upperlip-volume':.36,'cheek/cheek-bones':.44,'cheek/cheek-volume':.34,'chin/chin-width':-.12});
 if(!BAERTE.flo86){const Z=BAERTE.schnauz;BAERTE.flo86={...Z,wo:(x,y,z)=>Z.wo(x,y,z)*stufe(.33,.24,abs(x))*stufe(6.86,6.78,y),schnauz:.0085,volS:.0022,n:520}}
@@ -32,6 +34,7 @@ FELLE.limo??={G0:'#c08a56',G1:'#dcb27e',G2:'#4f3020',WE:'#f7f0e4',ohr:[0,0],bles
 export const hund=(b,o={})=>{const h=new Hund(b,{lod:'fein',art:'limo',tuch:'#2f63c4',...o});b.add(h);h.scale.setScalar(.92);const ma=new T.Mesh(new T.CylinderGeometry(.014,.014,.004,24),b.mat('#e2b43c',{metall:.9,rau:.3}));ma.rotation.x=PI/2-.4;h.dran('h1',ma,[0,.420,.236]);h.fleck(0);return h};
 const R=(n,r,o={})=>registriereAusdruck(n+'86',{r,rot:.06,blinz:.6,unruhe:.2,...o});
 const RR={
+schelm:[{browOuterUpLeft:1,browInnerUp:.40,browDownRight:.22,eyeWide:1,mouthSmile:1,mouthStretch:.40,mouthUpperUp:.62,mouthLowerDown:.34,jawOpen:.10,mouthDimpleLeft:.5},{blinz:0,unruhe:.05}],
 frech:[{browOuterUpLeft:.46,browInnerUp:.10,mouthSmile:.44,mouthSmileLeft:.20,mouthPress:.22,cheekSquint:.26,eyeSquint:.08},{blinz:.35}],
 biss:[{browDown:.10,browOuterUpLeft:.34,browInnerUp:.10,cheekSquint:.22,mouthSmile:.20,mouthPress:.30,mouthStretch:.30,eyeSquint:.10,mouthSmileLeft:.26},{blinz:.25}],
 prahlt:[{browOuterUp:.46,mouthSmile:.56,cheekSquint:.26,mouthDimpleLeft:.5},{blinz:.4}],
@@ -47,6 +50,14 @@ pfeift:[{mouthPucker:.92,mouthFunnel:.36,browOuterUp:.60,browInnerUp:.62,cheekPu
 falsch:[{mouthSmile:.92,mouthStretch:.52,mouthUpperUp:.34,mouthLowerDown:.20,browInnerUp:.86,browOuterUp:.34,eyeWide:.24},{blinz:.1,unruhe:.05}],
 stolz:[{mouthSmile:.66,cheekSquint:.34,browOuterUp:.52,mouthDimpleLeft:.5,jawOpen:.04},{blinz:.4}],
 klappt:[{jawOpen:.46,browInnerUp:.60,browOuterUp:.70,eyeWide:.34},{blinz:.1,unruhe:.05}],
+jubelt2:[{mouthSmile:1,jawOpen:.95,mouthUpperUp:.62,mouthLowerDown:.50,cheekSquint:.30,browOuterUp:1,browInnerUp:.60,eyeWide:.60},{blinz:.1}],
+klappt2:[{jawOpen:.85,browInnerUp:1,browOuterUp:1,eyeWide:.95,mouthLowerDown:.20},{blinz:0}],
+nervoes:[{browInnerUp:1,browOuterUp:.20,eyeWide:.90,mouthStretch:.95,mouthLowerDown:.50,mouthFrown:.40,jawOpen:.14},{blinz:.9}],
+gier2:[{browDown:.30,browOuterUp:.90,mouthSmile:1,mouthUpperUp:.55,mouthLowerDown:.30,jawOpen:.18,eyeWide:.60},{blinz:.1}],
+schreck2:[{browInnerUp:1,browOuterUp:1,eyeWide:1,jawOpen:.90,mouthStretch:.45,mouthLowerDown:.40},{blinz:0,unruhe:.05}],
+ratlos2:[{browInnerUp:1,browOuterUp:.55,mouthShrugLower:.75,mouthFrown:.70,mouthPress:.10,eyeWide:.40},{blinz:.3}],
+verdutzt2:[{browInnerUp:1,browOuterUp:.90,eyeWide:.80,jawOpen:.42,mouthPucker:.10},{blinz:.2}],
+verdacht2:[{browDown:1,eyeSquint:.60,mouthPress:.40,mouthFrown:.60,noseSneer:.30},{blinz:.1}],
 jubelt:[{mouthSmile:.95,jawOpen:.50,cheekSquint:.55,eyeSquint:.24,browOuterUp:.52,mouthUpperUp:.34},{rot:.16,blinz:.2}],
 gier:[{browDown:.30,browOuterUp:.44,mouthSmile:.74,mouthRollLower:.24,eyeWide:.16,cheekSquint:.30},{blinz:.2}],
 truebsal:[{browInnerUp:.92,mouthFrown:.44,mouthShrugLower:.34,eyeBlink:.18},{blinz:.7}],

@@ -52,4 +52,4 @@ a(A(22,'zehn'),.05,'alltag-klick_trocken',.36),a(A(22,'zehn'),.05,'effekt-ding',
 // 22 Dusche
 a(mom,-1.75,'alltag-treffer_tief',.38),a(mom,-1.72,'effekt-plopp',.36),a(mom,-1.30,'effekt-sturzpfeifen',.18),a(mom,-1.02,'effekt-splash',.46),a(mom,-.62,'effekt-wasser_platsch',.30),a(mom,-.50,'neu-einatmen_schreck_frau',.22),
 // 23 Treppenhaus
-fl('neu-besen_fegt',mom,-.06,A(23,'wer'),.09),a(A(23,'wohnt'),.02,'effekt-ding',.18),a(A(23,'im'),.02,'neu-mann_mhm',.16),{klang:'neu-haspel_surrt',ab:A(23,'Stock?'),versatz:-.1,dauer:.92,vol:.08,rein:.15,raus:.02}];
+fl('neu-besen_fegt',mom,-.06,A(23,'wer'),.09),a(A(23,'wohnt'),.02,'effekt-ding',.18),a(A(23,'im'),.02,'neu-mann_mhm',.16),a(A(23,'Stock?'),-.24,'neu-klaps_stoff',.16),{klang:'neu-haspel_surrt',ab:A(23,'Stock?'),versatz:-.1,dauer:.92,vol:.08,rein:.15,raus:.02}];
