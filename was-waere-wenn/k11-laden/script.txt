@@ -14,7 +14,7 @@ FRAU: Nichts mehr. [p0.6]
 N: Mit sieben hat sie hier eine Dose geklaut. Die halbe Straße hat hier geklaut. Aber nur sie hat der Dose versprochen, sie zu bezahlen. [p0.4]
 N: Seit zwanzig Jahren bringt sie jeden Freitag eine zurück. Herr Specht rechnet. Das sind über tausend. [p0.3]
 FRAU: Es waren sehr gute Pfirsiche. [p0.6]
-N: Da nimmt der Chef einen Rahmen von der Wand. Er ist neunzig. Er war damals der Lehrling. [p0.4]
+N: Da nimmt der Chef einen Rahmen von der Wand. Er ist neunzig. Er stand schon damals an der Kasse. [p0.4]
 CHEF: Die hab ich noch am selben Abend bezahlt. [p0.7]
 FRAU: Sie haben mich gesehen?
 CHEF: Du hattest den Dosenöffner vergessen. [p0.6]

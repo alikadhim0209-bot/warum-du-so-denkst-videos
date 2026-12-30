@@ -1,0 +1,89 @@
+// Er steht seit 6 STUNDEN auf dem Zehner. Je Einstellung: was man sieht · was neu ist. Die graue Kiste steht ab Bild 1 am Rand, niemand spricht davon.
+module.exports = (S0, T) => {
+  const H = require('../../kurz/h')(T), { A, mix, gl, ruhe } = H, { P, shape, line, rr, ell, poly, smooth, clamp, rnd } = T;
+  // art: '' Tag, 'd' dunkel, 'n' Flutlicht
+  const S = (ab, art, id, fn, o = {}) => S0(ab, 'e17_freibad_v', { vig: .2, fahrt: `e17_freibad_k6${art}_${id}`, ...o }, fn);
+  const Z = 10.04, KANTE = [3, 12.05, Z], D = '#5a66a6', ABEND = '#ffc79a';
+  const GAST = [...Array(20).keys()].map(i => 'bad' + (i + 1)).concat([...Array(8).keys()].map(i => 'bk' + (i + 1)));
+  // Badegaeste am hinteren Beckenrand (Blick zum Turm, im Bild rechts oben)
+  const REIHEN = []; for (let r = 0; r < 4; r++) for (let i = 0; i < 8; i++) REIHEN.push([-5.9 + i * .98 + (r % 2) * .45 + .3 * (rnd(r * 9 + i) - .5), 12.7 + r * .85, 0, (r * 9 + i) * 7]);
+  const POSE = { gucken: { arms: ruhe, emo: 'curious' }, rufen: { arms: { L: [.12, -.5, 'open', 0, 'front'], R: [.12, -.5, 'open', 0, 'front'] }, emo: 'joy' }, jubel: { arms: 'cheer', emo: 'joy' }, arm: { arms: { L: ruhe.L, R: [.5, -1.0, 'fist', 0, 'front'] }, emo: 'happy' }, nicken: { arms: 'crossed', emo: 'smug' }, handy: { arms: { L: ruhe.L, R: [.1, -.35, 'grip', 0, 'front'] }, emo: 'worried' } };
+  const gaeste = (k, name, o = {}) => { const p = [].concat(name); H.menge(k, (o.plaetze || REIHEN).filter(o.ohne || (() => 1)), { name: 'k6' + p.join('') + (o.dreh === undefined ? 34 : o.dreh), leute: GAST, ton: o.ton, phase: i => (i * 5 + Math.floor((k.t + rnd(i) * .6) * (o.takt || 1.2))) % p.length, hoch: i => o.huepf ? .1 * Math.abs(Math.sin(k.t * 7 + i * 1.7)) : .012 * Math.sin(k.t * 2.4 + i), pose: ph => ({ dreh: o.dreh === undefined ? 34 : o.dreh, look: [.4, -.9], pitch: -.4, ...POSE[p[ph]] }) }); };
+  const VORN = []; for (let i = 0; i < 9; i++) VORN.push([-1.6 + i * .86 + .2 * rnd(i), .9 + .5 * (i % 2), 0, i * 5 + 2]);
+  const ruecken = (k, o = {}) => gaeste(k, o.p || 'gucken', { plaetze: VORN, dreh: 180, ...o });
+  // Laub am Rand: Spaetsommer
+  const laub = (k, n = 9) => k.screen(c => { for (let i = 0; i < n; i++) { const u = (k.T * (.09 + .05 * rnd(i)) + rnd(i + 20)) % 1, x = (i % 2 ? 860 + 230 * rnd(i + 3) : -20 + 200 * rnd(i + 3)) + 50 * Math.sin(k.T * 1.3 + i), y = -60 + u * 1500; c.save(); c.translate(x, y); c.rotate(k.T * (1 + rnd(i)) + i); shape(c, smooth([[0, -20], [13, -4], [0, 20], [-13, -4]]), ['#f0b83a', '#e58a2f', '#d9b04a'][i % 3], { lw: 4, sh: false }); c.restore(); } });
+  P.reg('k6_kiste', (c, o) => { const f = '#8b929e'; line(c, [[-34, -84], [-34, -112], [34, -112], [34, -84]], 15); line(c, [[-34, -84], [-34, -112], [34, -112], [34, -84]], 7, '#6d7480'); shape(c, rr(-92, -86, 184, 86, 8), f, { lw: 8, shW: 18 }); line(c, [[-90, -54], [90, -54]], 5, '#6d7480'); for (const x of [-50, 50]) shape(c, rr(x - 10, -62, 20, 18, 3), '#c4c9d2', { lw: 4, sh: false }); if (o.auf) { line(c, [[-60, -86], [-72, -130]], 13); line(c, [[-60, -86], [-72, -130]], 6, '#e2453a'); } });
+  const kiste = (k, o = {}) => k.prop('k6_kiste', { welt: [4.0, 12.75, Z], s: .95, schatten: .5, ...o });
+  const dieter = (k, o = {}) => A(k, 'dieter', o.welt || KANTE, { blick: -90, arms: ruhe, emo: 'worried', ...o });
+  const HALT = d => d > 0 ? { L: [-.5, .26, 'grip', 0, 'front'], R: [.42, .1, 'grip', 0, 'front'] } : { L: [.42, .1, 'grip', 0, 'front'], R: [-.5, .26, 'grip', 0, 'front'] };
+  const paar = (k, od = {}, oe = {}) => { const a = A(k, 'dieter', [2.5, 12.35, Z], { blick: -48, arms: HALT(1), emo: 'worried', ...od }), b = A(k, 'eismann', [3.62, 12.35, Z], { blick: -132, arms: HALT(-1), emo: 'calm', ...oe }); haende(k, a, b, od.ton); return [a, b]; };
+  // die festgehaltenen Haende: zwei Faeuste uebereinander in der Mitte
+  const haende = (k, a, b) => k.draw(c => { const s = a.s; for (const [ha, hb, dy] of [[a.handL, b.handR, 34], [a.handR, b.handL, -22]]) { const x = (a.handR[0] + b.handL[0]) / 2, y = (a.handR[1] + b.handL[1]) / 2 + dy * s; for (const [h, w, f] of [[ha, 1, '#eebd98'], [hb, -1, '#d9976f']]) { line(c, [h, [x - w * 6 * s, y]], 52 * s); line(c, [h, [x - w * 6 * s, y]], 36 * s, f); } shape(c, ell(x, y, 38 * s, 31 * s), '#d9976f', { lw: 7 * s, shW: 8 * s }); for (const i of [-1, 0, 1]) line(c, [[x + i * 14 * s, y - 22 * s], [x + i * 14 * s, y - 3 * s]], 4 * s, '#7a3f2c'); } });
+  const ring = (k, f, dunkel, hinten) => k.draw(c => { const [x, y] = f.hip, s = f.s; if (hinten) c.globalAlpha = 1; c.translate(x, y - 6 * s); c.scale(s, s); for (let i = 0; i < 12; i++) { const a0 = (hinten ? Math.PI : 0) + i * Math.PI / 12, a1 = a0 + Math.PI / 12 + .02; const Q = [0, .5, 1].map(u => [118 * Math.cos(mix(a0, a1, u)), 34 * Math.sin(mix(a0, a1, u))]); if (!i) { const B = Array.from({ length: 25 }, (_, j) => [118 * Math.cos(a0 + j * Math.PI / 24), 34 * Math.sin(a0 + j * Math.PI / 24)]); line(c, B, 62); } line(c, Q, 48, i % 4 < 2 ? (dunkel ? '#7a3f58' : '#ff6a4a') : dunkel ? '#7c84ba' : '#fff6e2'); } });
+  const kind = (k, o = {}) => { const w = [-1.25, 12.45, 0], f0 = { ...o }; let f = A(k, 'kind', w, { blick: -72, emo: 'happy', arms: ruhe, ...f0 }); ring(k, f, !!o.ton); return f; };
+  const TRICHTER = { L: [.02, -.34, 'open', 0, 'front'], R: [.02, -.34, 'open', 0, 'front'] };
+  const flut = (k, a = 1) => { const q = k.p3(3, 13.4, 12.55); H.schein(k, q.x, q.y, Math.max(200, q.ppm * 2.6), '255,232,170', .75 * a); };
+
+  // 1a Winziger Mann auf dem riesigen Turm, vorn Badegaeste
+  S(1, '', 'unten', k => { k.weg([0, .7, 'lin']); k.hand(2); k.mood('m_verspielt'); H.zeit(k, '14:00', k.w('vierzehn'), { y: 330 }); dieter(k); kiste(k); ruecken(k); laub(k); });
+  // 1b Dieter guckt ueber die Kante, die Kiste am Rand
+  S([1, 'steht'], '', 'oben', k => { k.weg([0, .7, 'lin']); k.hand(2.5); kiste(k); dieter(k, { emo: [[0, 'neutral'], [.6, 'worried']], blick: [[0, -80], [.6, -100]], look: [0, .9], pitch: .5, lean: 5 }); });
+  // 2 Spring!
+  S(2, '', 'kind', k => { k.weg([0, .8, 'lin']); k.hand(2); gaeste(k, 'gucken', { ohne: q => q[1] > 13.3 }); kind(k, { arms: TRICHTER, emo: 'joy', pitch: -.5 }); });
+  // 3 Ich will gar nicht springen
+  S(3, '', 'nah', k => { k.weg([0, .6, 'lin']); k.hand(2); kiste(k); const u = Math.sin(k.t * 11) * .1; dieter(k, { emo: 'scared', pitch: .25, arms: { L: [.5 + u, -.2, 'open', 0, 'front'], R: [.5 - u, -.2, 'open', 0, 'front'] } }); });
+  // 4 Das sagen alle! · alle nicken
+  S(4, '', 'kind', k => { k.weg([.5, 1, 'lin']); k.hand(1.6); gaeste(k, 'nicken', { ohne: q => q[1] > 13.3, takt: 0 }); kind(k, { arms: 'crossed', emo: 'smug', pitch: .16 * Math.sin(k.t * 9) }); });
+  // 5a 15:00, das ganze Bad ruft
+  S(5, '', 'leute', k => { k.weg([0, .7, 'lin']); k.cam([[0, 540, 985, 1.42], [k.d, 540, 975, 1.58]]); k.hand(3); H.zeit(k, '15:00', k.w('fünfzehn')); gaeste(k, ['rufen', 'arm'], { huepf: 1 }); });
+  // 5b Das Handtuch: GUENTER
+  S([5, 'Sie'], '', 'leute', k => { k.weg([.5, .9, 'lin']); k.cam([[0, 540, 1010, 1.2], [k.d, 540, 1000, 1.32]]); k.hand(2); gaeste(k, 'arm', { huepf: 1, ohne: q => q[1] > 13 }); const u = gl(k.t / .7), x0 = -3.2, x1 = mix(-3.0, .3, u); for (const [x, n] of [[x0, 'bad3'], [x1, 'bad12']]) A(k, n, [x, 12.75, 0], { blick: -80, emo: 'joy', arms: { L: [.25, -.75, 'grip', 0, 'front'], R: [.25, -.75, 'grip', 0, 'front'] } }); H.flaeche(k, [(x0 + x1) / 2, 12.45, 1.42], [1, 0, 0], [0, 0, -1], c => { const w = (x1 - x0) * 1000 + 300; c.beginPath(); c.rect(-w / 2 - 20, -420, w + 40, 860); c.clip(); shape(c, rr(-w / 2, -400, w, 800, 30), '#fff6e2', { lw: 34, shW: 50 }); for (const y of [-320, 320]) line(c, [[-w / 2, y], [w / 2, y]], 60, '#e2557a'); c.fillStyle = '#2a1a52'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '640px Lilita'; c.fillText('GÜNTER', (x0 + 1.75 - (x0 + x1) / 2) * 1000, 24, 3000); }); });
+  // 6a Der Bademeister mit Megafon
+  const megafon = (k, f) => k.draw(c => { const [x, y] = f.handR, s = f.s; c.translate(x, y); c.scale(s, s); c.rotate(-.5); shape(c, poly([[-26, -20], [-26, 20], [120, 74], [120, -74]]), '#ff8a3a', { lw: 9, shW: 18 }); shape(c, ell(122, 0, 17, 76), '#fff6e2', { lw: 8, sh: false }); });
+  S(6, '', 'stuhl', k => { k.weg([0, .8, 'lin']); k.hand(2); const f = A(k, 'meister', [-5.4, 13.45, 1.62], { legs: 'sit', seat: 0, schatten: 0, blick: -62, emo: 'calm', pitch: -.3, arms: { L: ruhe.L, R: [.28, -.3, 'grip', 0, 'front'] } }); megafon(k, f); });
+  // 6b Alle zaehlen rueckwaerts
+  S([6, 'Dann'], '', 'leute', k => { k.weg([.2, .9, 'lin']); k.cam([[0, 540, 985, 1.42], [k.d, 540, 975, 1.58]]); k.hand(3); gaeste(k, ['arm', 'jubel'], { takt: 3 }); const v = k.w('Viermal'), z = k.w('zehn'); if (k.t > z && k.t < v) { const n = 10 - Math.min(9, Math.floor((k.t - z) / ((v - z) / 10))); k.text(String(n), { at: [540, 420], size: 300, color: '#ffffff', t0: 0, stroke: 40 }); } else if (k.t >= v) H.zeit(k, '4 ×', v, { size: 280, y: 420 }); });
+  // 7a 16:00, der Eismann klettert hinten hoch
+  S(7, '', 'oben', k => { k.weg([0, .6, 'lin']); k.cam([[0, 600, 900, 1.15], [k.d, 610, 880, 1.3]]); k.hand(2.5); H.zeit(k, '16:00', k.w('sechzehn'), { y: 330 }); kiste(k); const u = clamp(k.t / Math.max(1, k.w('hält') - .1)), q = Math.sin(k.t * 9); A(k, 'eismann', [3.0, 15.75, mix(8.2, 10.0, u)], { blick: -100, legs: 'walk', freq: 1.4, schatten: 0, emo: 'determined', arms: { L: [.12, -.7 + .16 * q, 'grip', 0, 'front'], R: [.12, -.7 - .16 * q, 'grip', 0, 'front'] } }); dieter(k, { welt: [3.35, 13.0, Z], blick: [[.8, -90], [1.5, -225]], emo: [[0, 'worried'], [1.4, 'confused']] }); });
+  // 7b Er nimmt seine Haende. Beide.
+  S([7, 'hält'], '', 'nah', k => { k.weg([.1, .7, 'lin']); k.hand(1.8); kiste(k); paar(k, { emo: [[0, 'surprised'], [.7, 'confused']] }, { emo: 'happy' }); });
+  // 8 Ich muss doch nur kurz ... · Blick nach oben zur Lampe
+  S(8, '', 'oben', k => { k.weg([.4, 1, 'lin']); k.hand(1.8); kiste(k); paar(k, { emo: 'worried', look: [[0, 0, 0], [.4, .3, -1]], pitch: [[.3, 0], [.7, -.8]] }, { emo: 'calm' }); });
+  // 9 Atmen, Guenter
+  S(9, '', 'nah', k => { k.weg([.5, 1, 'lin']); k.cam([[0, 580, 940, 1.1], [k.d, 590, 930, 1.2]]); k.hand(1.4); const u = Math.sin(k.t * 2.6); paar(k, { emo: 'deadpan', look: [.9, 0] }, { emo: 'sleep', pitch: -.25 * u, s: 1, talk: true }); });
+  // 10a Frau Krause macht es vor
+  S(10, '', 'nah', k => { k.weg([0, .5, 'lin']); k.cam([[0, 500, 960, 1.08], [k.d, 490, 960, 1.16]]); k.hand(1.8); H.zeit(k, '17:00', k.w('siebzehn'), { y: 330 }); A(k, 'dieter', [3.35, 13.3, Z], { blick: -110, emo: 'surprised', arms: ruhe }); A(k, 'eismann', [4.1, 13.6, Z], { blick: -120, emo: 'happy', arms: 'hips' }); A(k, 'krause', [2.45, 11.95, Z], { blick: -86, emo: [[0, 'smug'], [1.6, 'proud']], arms: [[0, 'hips'], [1.7, { L: [.62, -.8, 'open', 0, 'front'], R: [.62, -.8, 'open', 0, 'front'] }]] }); });
+  // 10b Mit Salto
+  S([10, 'Sie', 2], '', 'sprung', k => { k.weg([0, 1, 'lin']); const m = k.w('Mit') - .1; k.hand(3); dieter(k, { welt: [3, 12.3, Z], emo: 'shocked', look: [0, .9] }); const TT = Math.min(k.d - .45, m + .95), u = clamp((k.t - m + .55) / (TT - m + .55)), z = 10.1 - 10.3 * u * u + 3.2 * u * (1 - u), y = mix(11.75, 7.8, u); if (u <= 0) A(k, 'krause', [3, 11.75, Z], { blick: -80, emo: 'proud', arms: { L: [.62, -.8, 'open', 0, 'front'], R: [.62, -.8, 'open', 0, 'front'] } }); else if (u < 1) A(k, 'krause', [3, y, z], { blick: 180, emo: 'joy', schatten: 0, rot: -720 * u, legs: 'crouch', arms: 'hug' }); else { const q = k.p3(3, 7.8, 0); k.fx('burst', { x: q.x, y: q.y, t0: TT, s: 1.6, n: 40, colors: ['#ffffff', '#bfe8f6', '#7fd0ea'], shape: 'drop' }); } });
+  // 11a Die Blaskapelle
+  S(11, '', 'leute', k => { k.weg([0, .7, 'lin']); k.cam([[0, 540, 985, 1.42], [k.d, 540, 975, 1.58]]); k.hand(2.5); H.zeit(k, '18:00', k.w('achtzehn')); gaeste(k, ['jubel', 'arm'], { huepf: 1, ohne: q => q[1] > 13.6 }); const b = .05 * Math.abs(Math.sin(k.t * 6)); for (const [n, x] of [['akkordeon', -3.0], ['trommel', -1.4], ['tuba', .1]]) A(k, n, [x, 12.75, b], { blick: -78, emo: 'happy' }); const q = k.p3(-1.4, 12.7, 2.4); k.fx('notes', { x: q.x, y: q.y }); }, { tint: '#ffe9cf' });
+  // 11b Guenter-Pommes
+  const POMMES = c => { shape(c, rr(-620, -560, 1240, 1120, 50), '#2f4a42', { lw: 40, shW: 60 }); c.fillStyle = '#fff6e2'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '330px Lilita'; c.fillText('GÜNTER-', 0, -330, 1120); c.fillStyle = '#ffd23e'; c.fillText('POMMES', 0, -20, 1120); c.fillStyle = '#fff6e2'; c.font = '210px Lilita'; c.fillText('3 €', 0, 260); c.font = '92px Lilita'; c.fillStyle = '#9fc0b4'; c.fillText('@alis.clips_22', 0, 440); };
+  S([11, 'Am'], '', 'kiosk', k => { k.weg([0, .8, 'lin']); k.hand(2); H.flaeche(k, [8.35, 17.2, 1.45], [1, 0, 0], [0, 0, -1], POMMES); for (const [n, x, y] of [['bad5', 10.0, 17.9], ['bk3', 9.55, 17.0]]) { const f = A(k, n, [x, y, 0], { blick: -110, emo: 'happy', arms: { L: ruhe.L, R: [.05, .02, 'grip', 0, 'front'] } }); k.draw(c => { c.translate(...f.handR); c.scale(f.s, f.s); for (let i = 0; i < 6; i++) line(c, [[-24 + i * 9, -10], [-30 + i * 12, -70 + 9 * (i % 3)]], 12, '#ffcf4a'); shape(c, poly([[-34, -28], [34, -28], [24, 36], [-24, 36]]), '#e2453a', { lw: 7, shW: 10 }); }); } }, { tint: '#ffe4c4' });
+  // 12a 19:00, der Eismann schlaeft ein
+  S(12, '', 'nah', k => { k.weg([.1, .6, 'lin']); k.hand(1.5); k.mood('m_schleich'); H.zeit(k, '19:00', k.w('neunzehn'), { y: 330 }); kiste(k); const [, b] = paar(k, { emo: 'deadpan', look: [.8, 0] }, { emo: 'sleep', rot: [[0, 0], [1.6, -7]], pitch: .4 }); k.fx('zzz', { x: b.head[0] + 60, y: b.head[1] - 170 }); }, { tint: ABEND });
+  // 12b Er laesst nicht los
+  S([12, 'Er'], '', 'nah', k => { k.weg([.6, .9, 'lin']); k.cam([[0, 560, 1190, 1.9], [k.d, 560, 1180, 2.05]]); k.hand(1.2); const z = .02 * Math.sin(k.t * 14) * (k.t > .4 ? 1 : 0); paar(k, { emo: 'determined', lean: -6 + 200 * z }, { emo: 'sleep', rot: -7, pitch: .4 }); }, { tint: ABEND });
+  // 13a 20:00, es wird dunkel
+  S(13, 'd', 'unten', k => { k.weg([0, .6, 'lin']); k.hand(1.8); k.mood('keine'); H.zeit(k, '20:00', k.w('zwanzig'), { y: 330 }); dieter(k, { ton: D }); ruecken(k, { ton: D }); });
+  // 13b Keiner sieht mehr was, unten Handylichter
+  S([13, 'So'], 'd', 'leute', k => { k.weg([0, .8, 'lin']); k.cam([[0, 540, 985, 1.42], [k.d, 540, 975, 1.58]]); k.hand(1.8); gaeste(k, 'handy', { ton: '#48528c' }); REIHEN.forEach((q, i) => { if (i % 3) return; const a = clamp((k.t - .2 - rnd(i) * 1.2) * 4) * (.8 + .2 * Math.sin(k.t * 5 + i)); if (a > 0) H.lichtpunkt(k, [q[0] + .12, q[1] - .3, 1.3], .34, '225,236,255', a, false); }); });
+  // 14 Warum geht das Licht nicht an?
+  S(14, 'd', 'kind', k => { k.weg([.2, .9, 'lin']); k.hand(1.6); gaeste(k, 'gucken', { ton: '#48528c', ohne: q => q[1] > 13.3 }); kind(k, { ton: '#7c88c4', emo: 'confused', arms: { L: [.5, .05, 'open', 0, 'front'], R: [.5, .05, 'open', 0, 'front'] }, pitch: -.4 }); });
+  // 15 Das versuche ich seit vierzehn Uhr!
+  S(15, 'd', 'nah', k => { k.weg([.1, .8, 'lin']); k.hand(2.2); kiste(k, { ton: D }); paar(k, { emo: 'angry', ton: '#7c88c4', pitch: .2 }, { emo: 'sleep', ton: D, rot: -7, pitch: .4 }); });
+  // 16 Klick: Flutlicht, Dieter mit Schraubendreher unter der Lampe
+  S(16, 'n', 'nah', k => { k.weg([0, .5, 'lin']); k.hand(1.4); k.flash(0); k.prop('k6_kiste', { welt: [3.95, 12.75, Z], s: 1.15, auf: 1, schatten: .5 }); A(k, 'eismann', [2.05, 13.1, Z], { blick: -80, legs: 'sitfloor', emo: 'sleep', arms: ruhe }); const f = A(k, 'dieter', [3.1, 13.0, Z], { blick: -70, emo: [[0, 'determined'], [.7, 'smile']], look: [0, -.9], pitch: -.5, arms: { L: ruhe.L, R: [.5, -.98, 'grip', 0, 'front'] } }); dreher(k, f); flut(k); });
+  const dreher = (k, f) => k.draw(c => { const [x, y] = f.handR, s = f.s; c.translate(x, y); c.scale(s, s); c.rotate(.1); line(c, [[0, -20], [0, -86]], 13); line(c, [[0, -20], [0, -86]], 6, '#c9ced8'); shape(c, rr(-13, -26, 26, 58, 9), '#e2453a', { lw: 6, shW: 8 }); });
+  // 17 Er heisst Dieter. Er ist der Elektriker · Aufnaeher
+  S(17, 'n', 'nah', k => { k.weg([.4, .9, 'lin']); k.cam([[0, 560, 1010, 1.35], [k.d, 560, 1030, 1.62]]); k.hand(1.2); kiste(k, { auf: 1 }); const f = dieter(k, { welt: [3.02, 12.6, Z], emo: [[0, 'deadpan'], [k.w('Elektriker'), 'proud']], arms: { L: [.05, .3, 'point', 0, 'front'], R: ruhe.R } }); k.draw(c => { const x = (f.hip[0] + f.head[0]) / 2, y = mix(f.hip[1], f.head[1], .36), s = f.s; c.translate(x, y); c.scale(s, s); shape(c, rr(-92, -42, 184, 84, 12), '#ffd23e', { lw: 7, shW: 10 }); c.fillStyle = '#2a1a52'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '34px Lilita'; c.fillText('ELEKTRO', 0, -17); c.fillText('DIETER', 0, 20); }); flut(k, .6); });
+  // 18a Das ganze Bad jubelt
+  S(18, 'n', 'leute', k => { k.weg([0, .8, 'lin']); k.cam([[0, 540, 985, 1.42], [k.d, 540, 975, 1.58]]); k.hand(3); k.mood('m_verspielt'); gaeste(k, ['jubel', 'arm'], { huepf: 1 }); });
+  // 18b Er nimmt den Werkzeugkasten
+  S([18, 'Dieter'], 'n', 'oben', k => { k.weg([0, .8, 'lin']); k.hand(2); const g = k.w('will'), f = dieter(k, { welt: [[g, 3.1, 12.7, Z], [k.d + .3, 3.0, 13.9, Z, 'lin']], blick: [[g - .5, -70], [g, 88]], legs: [[0, 'stand'], [g, 'walk']], emo: 'happy', arms: { L: ruhe.L, R: [.16, .85, 'grip', 0, 'front'] } }); k.prop('k6_kiste', { at: [f.handR[0], f.handR[1] + 112 * f.s, 400 * f.s], shadow: false, auf: 0 }); flut(k, .8); });
+  // 19 Da steht Frau Krause
+  S(19, 'n', 'oben', k => { k.weg([.5, 1, 'lin']); k.cam([[0, 580, 900, 1.12], [k.d, 620, 880, 1.28]]); k.hand(1.4); A(k, 'krause', [3.85, 14.3, Z], { blick: -125, emo: 'smug', arms: 'crossed', noblink: 1 }); dieter(k, { welt: [1.98, 12.2, Z], blick: 48, emo: 'worried', arms: ruhe }); flut(k, .5); });
+  // 20 Und jetzt spring! · wie am Anfang
+  S(20, 'n', 'kind', k => { k.weg([0, .8, 'lin']); k.hand(2); gaeste(k, 'arm', { huepf: 1, ohne: q => q[1] > 13.3 }); kind(k, { arms: TRICHTER, emo: 'joy', pitch: -.5 }); });
+};

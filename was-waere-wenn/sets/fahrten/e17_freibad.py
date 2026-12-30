@@ -28,15 +28,16 @@ F = {
 }
 fahrten('e17_freibad', {k: v for k, v in F.items() if k[0] == ANSICHT})
 
-# ---- Kurzgeschichte Zehner (k06, hochkant): Turm hinter dem Becken, Mitte (3, 14), Plattform z 10, Kante y 11.6; k6_ Sommertag, k6n_ Nacht mit Flutlicht, k6d_ Nacht ohne Licht
+# ---- Kurzgeschichte Zehner (k06, hochkant): Turm hinter dem Becken, Mitte x 3, Plattform Oberkante z 10.04, Kante y 11.6, Lampe (3, 13.6, 12.6). k6_ Tag, k6d_ Nacht ohne Licht, k6n_ Nacht mit Flutlicht (je Aufruf nur eine Sorte)
 _w6 = sys.argv[sys.argv.index('--fahrt') + 1].split(',') if '--fahrt' in sys.argv else []
 if ANSICHT == 'v' and any(re.match(r'k6[nd]?_', _q) for _q in _w6):
-    _bet, _weiss, _blau, _gel = mat('#e8dcc6', .9, noise=.05), mat('#f7f3ea', .8), mat('#3f8fc9', .7), mat('#e2557a', .6)
+    _nacht, _an = any(re.match(r'k6[nd]_', _q) for _q in _w6), any(_q.startswith('k6n_') for _q in _w6)
+    _bet, _weiss, _blau, _gel = mat('#d9c8ac', .9, noise=.05), mat('#9fb4bd' if not _nacht else '#8fa3ad', .95, noise=.08, noise_scale=20), mat('#3f8fc9', .7), mat('#e2557a', .6)
     for _x in (2.0, 4.0):
         for _y in (13.4, 15.2):
-            box(_x, _y, 0, .42, .42, 13.2 if _y > 14 else 9.8, _bet, .05)
+            box(_x, _y, 0, .42, .42, 13.4 if _y > 14 else 9.8, _bet, .05)
     for _z, _vorn in ((4.8, 12.0), (9.8, 11.6)):
-        box(3, (_vorn + 15.6) / 2, _z, 2.7, 15.6 - _vorn, .24, _weiss, .05); box(3, _vorn + .03, _z + .03, 2.72, .1, .18, _blau, .03)
+        box(3, (_vorn + 15.6) / 2, _z, 2.7, 15.6 - _vorn, .24, _weiss, .05); box(3, _vorn + .03, _z - .02, 2.74, .12, .27, _blau, .03)
         for _s in (-1, 1):
             for _h in (.5, 1.0):
                 tube([(3 + _s * 1.28, 12.7, _z + .24 + _h), (3 + _s * 1.28, 15.5, _z + .24 + _h)], .035, _gel)
@@ -46,20 +47,33 @@ if ANSICHT == 'v' and any(re.match(r'k6[nd]?_', _q) for _q in _w6):
         tube([(3 + _s * .35, 15.9, .0), (3 + _s * .35, 15.9, 11.2)], .045, _gel)
     for _i in range(34):
         tube([(2.65, 15.9, .3 + _i * .3), (3.35, 15.9, .3 + _i * .3)], .028, _gel)
-    box(3, 15.2, 13.0, 2.4, .3, .22, _bet, .05); box(3, 14.6, 12.86, .2, 1.4, .16, _bet, .04)      # Ausleger
-    box(3, 13.9, 12.42, 1.2, .42, .44, mat('#4f6fa8', .6), .08)                                     # Flutlicht
-    _an = any(_q.startswith('k6n_') for _q in _w6)
-    box(3, 13.9, 12.38, 1.04, .32, .06, mat('#fff3c4', .4, emit=9) if _an else mat('#8a93a6', .4), .02)
-    if any(re.match(r'k6[nd]_', _q) for _q in _w6):
+    box(3, 15.2, 13.2, 2.4, .3, .22, _bet, .05); box(3, 14.4, 13.06, .2, 1.8, .16, _bet, .04)
+    box(3, 13.6, 12.66, 1.2, .42, .44, mat('#4f6fa8', .6), .08)                                     # Flutlicht
+    box(3, 13.6, 12.61, 1.04, .32, .06, mat('#fff3c4', .4, emit=6) if _an else mat('#8a93a6', .4), .02)
+    if _nacht:
         for _o in bpy.context.scene.objects:
             if _o.type == 'LIGHT': _o.data.energy *= .05 if _o.data.type == 'SUN' else .3
-        _world('#1b2550', '#2f3c74', .55)
+        for _m in bpy.data.materials:                                                               # Wolken und Dunst leuchten von selbst: nachts dunkelblau
+            if _m.node_tree and ('wolke' in _m.name.lower() or 'nebel' in _m.name.lower() or 'dunst' in _m.name.lower()):
+                for _n in _m.node_tree.nodes:
+                    if _n.type == 'VALTORGB':
+                        for _e, _c in zip(_n.color_ramp.elements, ((.012, .018, .07, 1), (.045, .06, .17, 1))): _e.color = _c
+                    if _n.type == 'EMISSION' and not _n.inputs[0].links: _n.inputs[0].default_value = (.02, .03, .1, 1)
+        _world('#1b2550', '#2f3c74', .55 if _an else .8)
         if _an:
-            for _p, _e in (((3, 13.4, 12.2), 1500), ((3, 6, 12), 5000)):
-                _l = bpy.data.lights.new('flut', 'AREA'); _l.energy, _l.size, _l.color = _e, 3, (1, .93, .74)
+            for _p, _e, _g in (((3, 12.6, 12.4), 130, 1.2), ((3, 3, 13), 3600, 5)):
+                _l = bpy.data.lights.new('flut', 'AREA'); _l.energy, _l.size, _l.color = _e, _g, (1, .9, .7)
                 _lo = bpy.data.objects.new('flut', _l); _lo.location = _p; bpy.context.scene.collection.objects.link(_lo)
-    for _i, (_a, _za, _b, _zb, _li) in {'unten': ((1.2, -3.2, 1.4), (3, 13, 6.6), (1.5, -2.4, 1.4), (3, 13, 7.0), 24),
-            'oben': ((.4, 8.6, 11.9), (3, 13.2, 11.1), (.8, 8.9, 11.8), (3, 13.2, 11.2), 27),
-            'kante': ((3.5, 15.3, 12.4), (2.6, 4, 2.5), (3.4, 14.9, 12.3), (2.6, 4, 2.0), 24)}.items():
+    _K6 = {'unten': ((1.2, -3.2, 1.4), (3, 13, 6.6), (1.5, -2.4, 1.4), (3, 13, 7.0), 24),
+           'oben': ((.4, 8.6, 11.9), (3, 13.2, 11.1), (.8, 8.9, 11.8), (3, 13.2, 11.2), 27),
+           'nah': ((2.3, 8.9, 11.5), (3.05, 13, 11.25), (2.4, 9.4, 11.5), (3.05, 13, 11.3), 33),
+           'kante': ((3.1, 12.0, 11.75), (2.9, 7.3, 2.0), (3.0, 11.8, 11.75), (2.7, 7.0, 1.0), 24),       # Dieters Blick hinunter
+           'leute': ((-.2, 4.2, 1.2), (-1.5, 13, 1.5), (-.6, 5.0, 1.2), (-1.5, 13, 1.55), 26),          # Badegaeste am hinteren Beckenrand
+           'kind': ((-.7, 9.3, 1.1), (-1.3, 12.6, .95), (-.8, 9.7, 1.1), (-1.3, 12.6, .97), 32),
+           'stuhl': ((-4.0, 9.3, 1.3), (-5.2, 13.6, 2.0), (-4.2, 9.8, 1.35), (-5.2, 13.6, 2.05), 29),
+           'leiter': ((8.2, 11.6, 9.3), (3, 15.6, 9.6), (7.6, 11.9, 9.5), (3, 15.6, 9.9), 28),
+           'sprung': ((9.8, 1.6, 5.4), (2.6, 9.4, 6.0), (9.4, 1.8, 4.6), (2.6, 8.6, 4.4), 24),
+           'kiosk': ((6.6, 13.6, 1.5), (9.3, 19.4, 1.75), (7.1, 14.4, 1.5), (9.3, 19.4, 1.8), 27)}
+    for _i, (_a, _za, _b, _zb, _li) in _K6.items():
         for _v in ('k6_', 'k6n_', 'k6d_'):
-            fahrt('e17_freibad', _v + _i, [{'pos': _a, 'ziel': _za, 'linse': _li}, {'pos': _b, 'ziel': _zb, 'linse': _li}], flicken=0 if '--final' not in sys.argv else 4)
+            fahrt('e17_freibad', _v + _i, [{'pos': _a, 'ziel': _za, 'linse': _li}, {'pos': _b, 'ziel': _zb, 'linse': _li}], flicken=1 if '--final' not in sys.argv else 4)

@@ -37,7 +37,7 @@ Kleiner Lebensmittelladen. Bestand prüfen, sonst die eine neue Kulisse.
 | 22 | 45.0 | Specht rechnet: 20 x 52 = 1.040 | „ |
 | 23 | 47.9 | Die Frau, ganz sachlich | Es waren sehr gute Pfirsiche. |
 | 24 | 50.4 | Der Chef greift nach dem Rahmen | Da nimmt der Chef einen Rahmen von der Wand. Er ist neunzig.… |
-| 25 | 53.0 | Altes Foto: Lehrling mit denselben Ohren | „ |
+| 25 | 53.0 | Altes Foto: junger Mann an derselben Kasse, dieselben Ohren | „ |
 | 26 | 55.8 | Chef nah | Die hab ich noch am selben Abend bezahlt. |
 | 27 | 58.6 | Die Frau nah | Sie haben mich gesehen? |
 | 28 | 60.0 | Rückblick: Hand legt einen Dosenöffner auf eine Türschwelle | Du hattest den Dosenöffner vergessen. |
