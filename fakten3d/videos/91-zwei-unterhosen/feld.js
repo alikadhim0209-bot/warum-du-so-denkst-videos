@@ -1,7 +1,7 @@
 // Der Hauptort: Zaun auf x=0 (läuft in z), links Udos graues Feld (x<0), rechts Martas dunkles, krümeliges Feld (x>0)
 import {T,V,lerp,clamp,stufe,zufall,rausch} from 'fakten3d';import * as W from 'welt';import * as D from './dinge.js';import {steinGeo} from '../../engine/welt/natur.js';
 const {sin,cos,abs,PI,exp}=Math;
-export const HU=[-.95,.20],HM=[.95,.20],FU=[-.57,.10],FM=[.57,.10],PFO=[0,.35],ZET=[0,1.13,.4235],KAL=[0,1.42,-1.52],KI=[0,1.02],SCHI=[-.98,-1.55,-.42],VS=[2.15,-1.25];
+export const HU=[-.95,.20],HM=[.95,.20],FU=[-.57,.10],FM=[.57,.10],PFO=[0,.35],ZET=[0,1.27,.4235],KAL=[0,1.56,-1.52],KI=[0,1.02],SCHI=[-.98,-1.55,-.42],VS=[2.15,-1.25];
 export {wB as HWf} from './hose.js';
 export const TAG={morgen:{art:'morgen',sonne:[-.46,.46,.76],st:3.3,sf:'#ffd9a4',um:.64,oben:'#5f9fd2',mitte:'#b4cfe0',unten:'#ffe3b8',nebel:.008,nebelfarbe:'#f6e2c0',auf:[.36,'#ffe3c4']},
   tag:{art:'tag',sonne:[-.40,.72,.56],st:3.2,sf:'#fff0d4',um:.66,oben:'#3f86d0',mitte:'#9fcbe8',unten:'#e6efe6',nebel:.006,nebelfarbe:'#dfe8e4',auf:[.36,'#fff0dc']},
@@ -43,7 +43,7 @@ export function feld(b,{zeit='morgen',loecher=[],nass=0,ziel=[0,.8,0],weite=5,ka
   // Zaun: Latten und Riegel instanziert
   const La=[];for(let z=PFO[1]-.17;z>zaunBis;z-=.135)La.push(z);const ls=new T.Shape();[[-.040,0],[.040,0],[.040,.82],[0,.89],[-.040,.82]].forEach((q,i)=>i?ls.lineTo(...q):ls.moveTo(...q));const lg=new T.ExtrudeGeometry(ls,{depth:.018,bevelEnabled:true,bevelSize:.003,bevelThickness:.003,bevelSegments:1});lg.rotateY(PI/2);const li=new T.InstancedMesh(lg,hm[0],La.length),o=new T.Object3D(),f=new T.Color();La.forEach((z,i)=>{o.position.set(.022,.05,z);o.rotation.set(.03*(zufall(i,1)-.5),0,.03*(zufall(i,2)-.5));o.scale.set(1,1+.05*(zufall(i,3)-.5),1);o.updateMatrix();li.setMatrixAt(i,o.matrix);li.setColorAt(i,f.set('#ffffff').multiplyScalar(.82+.26*zufall(i,4)))});li.castShadow=li.receiveShadow=true;li.frustumCulled=false;E.add(li);
   const box=(w,h,t,p,m=hm[1])=>{const q=new T.Mesh(new T.BoxGeometry(w,h,t),m);q.position.set(...p);q.castShadow=q.receiveShadow=true;E.add(q);return q};const zl=PFO[1]-zaunBis;for(const y of [.27,.66])box(.032,.075,zl,[-.004,y,PFO[1]-zl/2]);
-  box(.145,1.36,.145,[PFO[0],.68,PFO[1]]);box(.185,.035,.185,[PFO[0],1.377,PFO[1]]);for(let z=KAL[2]-.02;z>zaunBis;z-=2.1){const hoch=z>KAL[2]-.1;box(.11,hoch?1.80:1.02,.11,[0,(hoch?1.80:1.02)/2,z-.045]);}
+  box(.145,1.50,.145,[PFO[0],.75,PFO[1]]);box(.185,.035,.185,[PFO[0],1.517,PFO[1]]);for(let z=KAL[2]-.02;z>zaunBis;z-=2.1){const hoch=z>KAL[2]-.1;box(.11,hoch?1.94:1.02,.11,[0,(hoch?1.94:1.02)/2,z-.045]);}
   R.kalender=D.kalender(b,kalender);R.kalender.position.set(...KAL);R.kalender.position.z=KAL[2]+.045;
   if(kisteDa){R.kiste=D.kiste(b,{zeichen:zeichenKiste});R.kiste.position.set(KI[0],0,KI[1])}
   if(schildDa){R.schild=D.schild(b);R.schild.position.set(SCHI[0],0,SCHI[1]);R.schild.rotation.y=SCHI[2]}

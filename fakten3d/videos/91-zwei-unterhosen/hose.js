@@ -4,18 +4,18 @@ const {sin,cos,abs,PI,exp}=Math;
 export const HW=.235,HH=.36,BV=.115;const NU=40,NV=34;
 // Löcher: [Teil(0 vorn,1 hinten),u,v,Grösse]
 const LOECHER=[[0,-.42,.36,.21],[0,.46,.44,.15],[0,.04,.66,.17],[0,.12,.28,.075],[0,-.12,.50,.06],[0,.72,.24,.07],[0,-.75,.22,.06],[1,-.42,.36,.25],[1,.40,.34,.15],[1,.05,.62,.14],[1,.62,.52,.08],[1,-.62,.25,.07]];
-const tuchTex=z=>malTex('hose91_'+z,2048,1024,(c,w,h)=>{const id=c.createImageData?null:null;c.fillStyle='#fbfaf5';c.fillRect(0,0,w,h);
+const tuchTex=(z,sf)=>malTex('hose91_'+z+(sf||''),2048,1024,(c,w,h)=>{const id=c.createImageData?null:null;c.fillStyle='#fbfaf5';c.fillRect(0,0,w,h);
   // feine Rippe des Baumwolljerseys
   for(let x=0;x<w;x+=5){c.fillStyle=`rgba(96,104,120,${.055+.03*zufall(x,3)})`;c.fillRect(x,h*BV,1.6,h)}for(let i=0;i<900;i++){c.fillStyle=`rgba(${zufall(i,1)>.5?'255,255,255':'120,120,130'},.05)`;c.fillRect(zufall(i,2)*w,zufall(i,4)*h,20+60*zufall(i,5),2)}
   for(const s of [0,1]){const X0=s*w/2,W=w/2,ux=u=>X0+(u*.5+.5)*W;
     // Bund: Gummirippen
     c.fillStyle='#fdfcf8';c.fillRect(X0,0,W,h*BV);for(let i=0;i<13;i++){const y=h*BV*(i+.5)/13;c.fillStyle='rgba(70,80,100,.20)';c.fillRect(X0,y-1.6,W,3.2)}for(let x=0;x<W;x+=9){c.fillStyle='rgba(70,80,100,.07)';c.fillRect(X0+x,0,3,h*BV)}c.fillStyle='rgba(60,70,92,.42)';c.fillRect(X0,h*BV-2,W,5);
-    c.setLineDash([9,6]);c.lineWidth=2.4;c.strokeStyle='rgba(84,94,116,.62)';const L=(f)=>{c.beginPath();f();c.stroke()};L(()=>{c.moveTo(X0,h*BV+13);c.lineTo(X0+W,h*BV+13)});
+    if(sf){c.fillStyle=sf;c.fillRect(X0,h*BV*.36,W,h*BV*.30);c.fillStyle='rgba(20,24,40,.16)';for(let x=0;x<W;x+=9)c.fillRect(X0+x,h*BV*.36,3,h*BV*.30)}c.setLineDash([9,6]);c.lineWidth=2.4;c.strokeStyle='rgba(84,94,116,.62)';const L=(f)=>{c.beginPath();f();c.stroke()};L(()=>{c.moveTo(X0,h*BV+13);c.lineTo(X0+W,h*BV+13)});
     // Beinsäume und Seitennähte
     for(const q of [-1,1])for(const d of [.045,.075]){L(()=>{for(let v=.5;v<=1;v+=.02){const x=ux(q*(1-d*lerp(1,3.4,(v-.5)*2))),y=v*h;v===.5?c.moveTo(x,y):c.lineTo(x,y)}});if(d<.05)L(()=>{c.moveTo(ux(q*.975),h*BV);c.lineTo(ux(q*.955),h*.5)})}
     // Zuschnittnähte
     if(!s)for(const q of [-1,1])L(()=>{c.moveTo(ux(q*.36),h*BV);c.quadraticCurveTo(ux(q*.42),h*.55,ux(q*.62),h)});else L(()=>{c.moveTo(ux(0),h*BV);c.lineTo(ux(0),h)});c.setLineDash([]);
-    c.fillStyle='rgba(60,70,92,.10)';for(const q of [-1,1]){c.beginPath();for(let v=.5;v<=1.001;v+=.02)c.lineTo(ux(q*(1-.095*lerp(1,3.4,(v-.5)*2))),v*h);for(let v=1;v>=.5;v-=.02)c.lineTo(ux(q),v*h);c.fill()}}
+    if(sf){c.strokeStyle=sf;c.lineWidth=2;c.fillStyle=sf;for(const q of [-1,1]){c.beginPath();for(let v=.50;v<=1.001;v+=.02)c.lineTo(ux(q*(1-.085*lerp(1,3.4,(v-.5)*2))),v*h);for(let v=1;v>=.5;v-=.02)c.lineTo(ux(q),v*h);c.fill()}}if(sf&&s){c.fillStyle='rgba(70,84,120,.30)';c.fillRect(X0,h*.5,W,h*.5)}c.fillStyle='rgba(60,70,92,.10)';for(const q of [-1,1]){c.beginPath();for(let v=.5;v<=1.001;v+=.02)c.lineTo(ux(q*(1-.095*lerp(1,3.4,(v-.5)*2))),v*h);for(let v=1;v>=.5;v-=.02)c.lineTo(ux(q),v*h);c.fill()}}
   if(z===1){for(const [s,u,v,r0] of LOECHER){const X=s*w/2+(u*.5+.5)*w/2,Y=v*h,R=r0*h*.62,sd=Math.round(u*90+v*70+s*31),P=[];const n=54;for(let i=0;i<n;i++){const a=i/n*2*PI,q=R*(.78+.20*rausch(cos(a)*1.6+sd,sin(a)*1.6,2)+.13*rausch(cos(a)*5+sd,sin(a)*5,4)+(i%3===0?.07:0)*zufall(i,sd&255));P.push([X+cos(a)*q*.86,Y+sin(a)*q])}
     const zug=()=>{c.beginPath();P.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath()};const gr=c.createRadialGradient(X,Y,R*.6,X,Y,R*1.42);gr.addColorStop(0,'rgba(104,74,44,.75)');gr.addColorStop(.62,'rgba(120,90,58,.40)');gr.addColorStop(1,'rgba(130,100,70,0)');c.fillStyle=gr;c.fillRect(X-R*1.5,Y-R*1.5,R*3,R*3);c.globalCompositeOperation='destination-out';zug();c.fill();c.globalCompositeOperation='source-over';
     c.strokeStyle='#d9d2c2';c.lineWidth=5;zug();c.stroke();for(let i=0;i<n;i+=2){const [x,y]=P[i],a=zufall(i,sd&63)*2-1,l=R*(.12+.26*zufall(i,7));c.lineWidth=3.2;c.strokeStyle='#efe9da';c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+(X-x)*.2+a*8,y+(Y-y)*.2,x+(X-x)/R*l+a*14,y+(Y-y)/R*l);c.stroke()}}
@@ -24,10 +24,10 @@ const tuchTex=z=>malTex('hose91_'+z,2048,1024,(c,w,h)=>{const id=c.createImageDa
 export const wB=v=>v<.5?lerp(HW,HW*1.04,v*2):.050+(HW*1.04-.050)*Math.pow(1-(v-.5)*2,1.55);
 // Grundform: x quer, y nach unten, z Tiefe; D = Öffnung
 export const grund=(P,s,u,v,D=.07)=>{const a=u*PI/2,w=wB(v),pr=v<.62?1:cos((v-.62)/.38*PI/2);const x=w*sin(a),q=Math.sqrt(Math.max(0,1-(x/(HW*1.05))**2));P.set(x,-HH*v,s*(D*q*pr+.0035*(1-abs(u)**6)));const f=v>BV?exp(-(v-BV)*8)*.0045:0;P.z+=s*f*sin(u*46+s);return P};
-export function hose(b,{zustand=0,etikett=false,staub=false}={}){const g=new T.Group(),n=(NU+1)*(NV+1),P=new Float32Array(n*6),U=new Float32Array(n*4),I=[];
+export function hose(b,{zustand=0,etikett=false,staub=false,streif=null}={}){const g=new T.Group(),n=(NU+1)*(NV+1),P=new Float32Array(n*6),U=new Float32Array(n*4),I=[];
   for(let s=0;s<2;s++)for(let j=0;j<=NV;j++)for(let i=0;i<=NU;i++){const k=s*n+j*(NU+1)+i,u=i/NU,v=j/NV;U[k*2]=(s+.004+u*.992)/2;U[k*2+1]=1-v}
   const reihe=j=>{for(let s=0;s<2;s++)for(let i=0;i<NU;i++){const a=s*n+j*(NU+1)+i,d=a+NU+1;s?I.push(a,a+1,d+1,a,d+1,d):I.push(a,d+1,a+1,a,d,d+1)}};for(let j=0;j<NV;j++)reihe(j);
-  const ge=new T.BufferGeometry();ge.setAttribute('position',new T.BufferAttribute(P,3));ge.setAttribute('uv',new T.BufferAttribute(U,2));ge.setIndex(I);const tx=tuchTex(zustand===1?1:staub?3:0);tx.anisotropy=8;
+  const ge=new T.BufferGeometry();ge.setAttribute('position',new T.BufferAttribute(P,3));ge.setAttribute('uv',new T.BufferAttribute(U,2));ge.setIndex(I);const tx=tuchTex(zustand===1?1:staub?3:0,streif);tx.anisotropy=8;
   const mt=new T.MeshPhysicalMaterial({map:tx,bumpMap:tx,bumpScale:.6,roughness:.94,sheen:.35,sheenRoughness:.8,sheenColor:new T.Color('#ffffff'),side:T.DoubleSide,emissive:'#fff6e6',emissiveMap:tx,emissiveIntensity:.13,...(zustand===1?{alphaTest:.5}:{})});
   const M=new T.Mesh(ge,mt);M.castShadow=M.receiveShadow=true;M.frustumCulled=false;g.add(M);if(zustand===2)ge.setDrawRange(0,Math.round(BV*NV)*NU*12);g.netz=M;g.mat=mt;b.s.add(g);
   const p=V();g.form=f=>{for(let s=0;s<2;s++)for(let j=0;j<=NV;j++)for(let i=0;i<=NU;i++){const k=(s*n+j*(NU+1)+i)*3;f(p,s?-1:1,i/NU*2-1,j/NV);P[k]=p.x;P[k+1]=p.y;P[k+2]=p.z}ge.attributes.position.needsUpdate=true;ge.computeVertexNormals();
@@ -41,6 +41,8 @@ export function hose(b,{zustand=0,etikett=false,staub=false}={}){const g=new T.G
 // ---------- Fertige Formen
 // Flug: weiche laufende Falten, offener Bund
 export const fall={
+  // frontal zur Kamera, ruhige Mitte, nur die Säume flattern. Der hintere Teil steht an den Beinen über: man sieht zwei Öffnungen
+  front:(t,{a=1,D=.055,s0=0}={})=>(P,s,u,v)=>{grund(P,s,u,v,D);const bein=stufe(.50,.74,v)*(1-stufe(.90,1,v)),rd=stufe(.35,.8,v)*(1-.7*stufe(.88,1,v))*(.35+.65*abs(u));if(s<0){P.x*=1+.34*bein;P.y-=.012*bein;P.z-=.012*bein}else{P.x*=1-.34*bein;P.z+=.010*bein}P.z+=a*(.016*sin(u*3.2-t*8+v*5+s0)*rd+.012*sin(v*8-t*11+u*2+s0*2)*rd);P.x+=a*.008*sin(v*7-t*9+s0)*rd;P.y+=a*(.007*sin(u*3+t*7+s0)+.012*sin(u*5-t*10+s0)*rd)},
   flug:(t,{a=1,D=.115,s0=0}={})=>(P,s,u,v)=>{grund(P,s,u,v,D);const k=.35+.65*v,w1=sin(u*2.6-t*9+v*4.2+s0),w2=sin(v*7.5-t*12.5+u*1.8+s*.8+s0*2),w3=sin(u*6.2+t*7+v*3+s0);P.z+=a*k*(.030*w1+.022*w2+.010*w3*s);P.x+=a*.018*sin(v*6-t*10+s0)*(.3+v);P.y+=a*(.022*sin(u*3.4+t*8+s0)*(.5+v)+.012*w2)},
   // hängt an zwei Punkten des Bundes (lokal A links = u -1, B rechts = u 1), Koordinaten der Szene
   zwei:(A,B,t,{sack=.03,D=.045,weh=0,vor=V(0,0,1),wind=0}={})=>{const M=A.clone().add(B).multiplyScalar(.5),X=B.clone().sub(A),L=X.length();X.normalize();const k=Math.min(1,L/(2*HW)),Z=vor.clone().addScaledVector(X,-vor.dot(X)).normalize(),q=V();const eng=1-k;return(P,s,u,v)=>{grund(q,s,u,v,D+.05*eng);const qx=q.x*lerp(k,lerp(k,1,.75),stufe(0,.55,v)),n=clamp(q.x/HW,-1,1),sg=(sack+.14*eng)*(1-n*n)*(1-.55*v),fl=weh*(.25+.75*v)*(sin(t*3.1+u*2+v*3)+.4*sin(t*5.3+u*4));const zz=q.z+(.010+.020*eng)*sin(u*(7+9*eng)+1.3)*stufe(0,.35,v)*(1-.4*v)+.03*fl+wind*v*v;P.copy(M).addScaledVector(X,qx+.012*fl).addScaledVector(Z,zz);P.y+=q.y*(1+.06*eng)-sg}},
@@ -48,11 +50,12 @@ export const fall={
   ein:(H,t,{S=V(),vor=V(0,0,1),weit=.75,u0=-.9,D=.05}={})=>{const Z=vor.clone().normalize(),X=V(0,1,0).cross(Z).normalize(),q=V();return(P,s,u,v)=>{grund(q,s,u,v,D);const d=Math.hypot(u-u0,v*1.4),f=stufe(0,1.5,d);const ab=(u-u0)*HW*.80*(1-.35*v)-q.y*.92,quer=(q.x-HW*u0)*lerp(.22,weit*.62,f)-.05*f;P.copy(H).addScaledVector(X,quer+.014*sin(ab*34+u*3)*f).addScaledVector(Z,q.z*(.5+f)+.020*sin(u*8+v*4)*f);P.y-=ab*.98;const h=clamp(ab/.45);P.addScaledVector(S,h*h*.5+h*.12*sin(t*9+u*2+v*4))}},
   // steckt in der Erde, wird am Bund hochgezogen
   // verkehrt herum auf dem Kopf: Bund um die Stirn, Rest nach oben
-  kopf:(K,q,t,{rx=.099,rz=.122,h=.185,schief=0,wack=0}={})=>(P,s,u,v)=>{let a=u*PI/2,wv=wB(v)/HW,o=clamp(v/BV),hh=v<BV?v/BV*.036:.036+(v-BV)/(1-BV)*h,g1=stufe(BV,.45,v);let x=sin(a)*rx*lerp(1,1.22*wv,g1),z=s*cos(a)*rz*(1-stufe(.45,1,v)*.96)*lerp(1,1.03,g1);hh-=.050*g1*stufe(.5,1,v)*(1-abs(u))*0+.02*g1*sin(a)*sin(a)*0;hh=v>BV?.036+h*(1-(1-(v-BV)/(1-BV))**1.7)-.012*sin(u*5+v*6)*g1:hh;z+=s*.006*sin(u*17+v*5)*stufe(BV,.3,v);x+=.014*g1*sin(v*8+s)+wack*g1*v*.06*sin(t*5+v*2);P.set(x+schief*hh,hh-.018,z-.010*g1).applyQuaternion(q).add(K)},
+  // sitzt auf dem Schädel: Bund um die Stirn, Zwickel über den Scheitel, links und rechts je ein Beinloch
+  kopf:(K,q,t,{rx=.099,rz=.122,h=.112,schief=0,wack=0,gier=0}={})=>(P,s,u,v)=>{const a=u*PI/2,vv=clamp((v-BV)/(1-BV));if(v<=BV)P.set(sin(a)*rx,v/BV*.036-.018,s*cos(a)*rz);else{const ph=vv*PI/2,c=Math.max(.02,cos(ph)),R=rx*1.03*c,W=lerp(rx*1.03,.036,stufe(-.05,.36,vv)**.8),xm=Math.min(R,W),x=sin(a)*xm,z=s*rz*1.03*c*Math.sqrt(Math.max(0,1-(x/R)**2)),y=.018+h*sin(ph),bau=.007*sin(PI*vv)*(1-u*u)*(1+.8*sin(u*7+v*9+s));P.set(x*(1+bau*4)+schief*vv*.4+wack*vv*.05*sin(t*5+v*2),y+bau+.004*sin(u*13+v*6)*vv,z+s*bau*1.4)}if(gier){const X=P.x/rx,Z=P.z/rz,c=cos(gier),w=sin(gier);P.x=(X*c+Z*w)*rx;P.z=(Z*c-X*w)*rz}P.applyQuaternion(q).add(K)},
   // Bund als Krone
-  krone:(K,q,{rx=.099,rz=.122}={})=>(P,s,u,v)=>{const a=u*PI/2;P.set(sin(a)*rx,-Math.min(v,BV)/BV*.036+.018,s*cos(a)*rz).applyQuaternion(q).add(K)},
+  krone:(K,q,{rx=.099,rz=.122,br=.052,zack=.030}={})=>(P,s,u,v)=>{const a=u*PI/2,f=1-Math.min(v,BV)/BV,th=Math.atan2(sin(a),s*cos(a)),zz=1-abs((((th/PI*4.5)%1)+1)%1*2-1);P.set(sin(a)*rx*(1+.05*f),-.018+f*(br-zack*.45+zack*zz),s*cos(a)*rz*(1+.05*f)).applyQuaternion(q).add(K)},
   // freier Ring: Mitte, Achsen, Halbmesser
-  ring:(M,X,Y,Z,rx,rz,t=0,wab=0)=>(P,s,u,v)=>{const a=u*PI/2,x=sin(a),z=s*cos(a),w=1+wab*sin(2*Math.atan2(z,x)+t*18);P.copy(M).addScaledVector(X,x*rx*w).addScaledVector(Z,z*rz/w).addScaledVector(Y,-(Math.min(v,BV)/BV-.5)*.040)},
+  ring:(M,X,Y,Z,rx,rz,t=0,wab=0,br=.040)=>(P,s,u,v)=>{const a=u*PI/2,x=sin(a),z=s*cos(a),w=1+wab*sin(2*Math.atan2(z,x)+t*18);P.copy(M).addScaledVector(X,x*rx*w).addScaledVector(Z,z*rz/w).addScaledVector(Y,-(Math.min(v,BV)/BV-.5)*br)},
   // über die Schulter gelegt: Bahn aus Punkten vorn -> hinten
   bahn:(Q,X,{breit=.075,t=0}={})=>{const c=new T.CatmullRomCurve3(Q),q=V(),d=V(),n=V();return(P,s,u,v)=>{c.getPoint(v,q);c.getTangent(v,d);n.copy(d).cross(X).normalize();const w=breit*lerp(1,.62,v)*(.96+.04*sin(v*9));P.copy(q).addScaledVector(X,u*w+.006*sin(v*12)).addScaledVector(n,.007*s*(1-u*u)+.009+.011*sin(u*6.5+v*2)*(1-.3*abs(u)))}}};
 // Zwei lose Fäden am Bund: A(i) = Aufhängung, S = Schwung

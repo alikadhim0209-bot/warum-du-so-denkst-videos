@@ -54,6 +54,7 @@ muede:[{browInnerUp:.62,eyeBlink:.42,mouthFrown:.26,mouthPress:.10,browOuterUp:-
 schlaeft:[{eyeBlink:1.0,browInnerUp:.16,mouthPucker:.05,jawOpen:.10},{blinz:0,unruhe:0}],
 schluckt:[{browInnerUp:.85,browOuterUp:.40,eyeWide:.30,mouthPress:.52,mouthStretch:.42,mouthFrown:.20},{blinz:.3}],
 stemmt:[{browDown:.80,browInnerUp:.30,noseSneer:.62,mouthStretch:.72,mouthUpperUp:.30,mouthLowerDown:.40,jawOpen:.06,cheekSquint:.72,eyeSquint:.40,eyeBlink:.14},{rot:.55,blinz:0,leben:t=>({kopf:[.010*sin(t*43),0,.012*sin(t*37)]})}],
+schaemt:[{mouthSmile:.86,jawOpen:.12,mouthUpperUp:.30,cheekSquint:.44,browInnerUp:.80,browOuterUp:.24,eyeSquint:.08,mouthDimple:.4},{rot:.9,blinz:.4}],
 zittert:[{browInnerUp:1.1,browOuterUp:-.20,mouthFrown:.66,mouthShrugLower:.70,eyeWide:.10,mouthPress:.10},{blinz:.3,rot:.25,leben:t=>({r:{mouthShrugLower:.22*sin(t*31),mouthFrown:.12*sin(t*27)}})}],
 hochmut:[{browOuterUp:.80,browInnerUp:.10,eyeBlink:.34,mouthSmile:.62,mouthPress:.20,mouthSmileRight:.24,cheekSquint:.20},{blinz:.2}],
 neutral:[{mouthSmile:.26,browInnerUp:.12,browOuterUp:.16},{blinz:.7}]};
