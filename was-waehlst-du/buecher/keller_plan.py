@@ -1,0 +1,110 @@
+"""Plan zu "Zwei Gefesselte im Keller". Zählt Zeichen und Zeiten und schreibt die Tabellen in keller.md neu.
+Aufruf: python3 was-waehlst-du/buecher/keller_plan.py
+Satzlängen sind GESCHÄTZT (14,5 Zeichen je Sekunde + 0,25 s). Nach der echten Aufnahme DAUER je Zeile eintragen."""
+import os, re
+TEMPO, LUFT = 14.5, .25
+DAUER = {}  # nach der Aufnahme: {('mann', 0): 1.42, ...}
+# Einstellung: Vorlauf vor dem 1. Satz, Nachlauf, Größe, Zeilen (wer, Text, Regie, Überlappung), Bild, Hände/Körper, Gefühl, Geräusch
+E = [
+ (.4,.1,'halb',[('mann','Hilfe! Hier unten!','ruft, heiser',0)],
+  'Kellertreppe von unten: DU kommt mitten im Schritt herunter, Gesicht ganz im Bild. Der Lichtkegel läuft über die Stufen, darauf schmale nasse Tritte **(H1)**. An der Hüfte die Werkzeugtasche mit Aufdruck, eine schwere Rohrzange ragt heraus.',
+  'Rechts Taschenlampe in der Faust, links am Handlauf. Am Gürtel Schlüssel mit rotem Anhänger.','DU: wachsam, stockt beim Ruf','Holzstufen knarren je Tritt, Wind draußen, Kellerraum'),
+ (.05,.6,'weit',[('mann','Die hat mich entführt!','drängend',0),('frau','Nein! Er hat mich entführt!','verzweifelt',.45)],
+  'Über DUs Schulter in den Keller: Der Lichtkegel trifft links den MANN, dann rechts die FRAU, beide auf Stühlen, dazwischen ein Pfeiler mit altem Kirmesplakat.',
+  'Beide: Hände hinter der Lehne. Er zerrt, der Stuhl ruckt mit. Sie beugt sich vor.','Er wütend und heiser, sie in Tränen','Stuhl ruckt auf Stein, Seil spannt'),
+ (.55,.35,'weit',[('du','Das Haus steht seit vier Monaten leer. Ich soll hier nur das Wasser abstellen.','erschrocken, leise',0)],
+  'Ganzer Raum von hinten durch das Regal: Gewölbe, Rohre, Hauptwasserhahn, Kohlenofen, hinten die Treppe. Die Birne geht an und pendelt leicht.',
+  'DU drückt mit links den Schalter neben der Treppenöffnung (Zeigefinger, Kontakt), schaltet rechts die Lampe aus, steckt sie in die Tasche.','DU: Schrecksekunde, einen halben Schritt zurück','Schalter, Lampenklick, Tropfen'),
+ (.6,.7,'halb',[('frau','Bitte, bind mich los. Ich sitze seit gestern hier. Ich kann kaum noch stehen.','weint, schwach',0)],
+  'FRAU von vorn bis zu den Füßen: gefütterte Stiefel mit Schneeresten im Profil **(H2)**. Unter dem Mantel ein rotes Band **(H7)**. Neben dem Ofen ein sauberes Viereck im Staub, von dort vier frische Striche bis zu ihrem Stuhl **(H3)**.',
+  'Hände hinter der Lehne, Schultern hoch, Knie zusammen.','Trauer, eine Träne läuft und fällt','leises Schluchzen, Stoff'),
+ (.7,.9,'halb',[('mann','Seit gestern? Die war vorhin noch oben!','fassungslos',0)],
+  'MANN von vorn bis zu den Füßen: staubige, trockene Halbschuhe **(H2)**, Tuch lose um den Hals **(H6)**. Neben ihm eine Decke, ein Blechbecher, ein Teller **(H4)**.',
+  'Zerrt einmal, sackt zurück. Füße fest am Boden.','Wut, dann Erschöpfung','Seil spannt, Becher klirrt am Stuhlbein'),
+ (.7,.6,'weit',[('du','Und warum seid ihr dann beide gefesselt?','misstrauisch',0)],
+  'Von der Seite, alle drei im Raum: DU steht in der Mitte, dreht den Kopf von einem zum anderen. Das Plakat genau zwischen den beiden.',
+  'DU: eine Hand an der Tasche, die andere offen vor dem Körper, hält Abstand.','DU: Misstrauen','Schritte auf Stein, Stoff'),
+ (.15,.15,'nah',[('frau','Er hat sich selbst gefesselt! Als er dein Auto gehört hat.','schnell, flehend',0)],
+  'FRAU nah und schräg, dahinter unscharf der Ofen.','Kopf nickt zu ihm hinüber.','Angst, Blick springt zwischen DU und MANN','Atem'),
+ (.1,.4,'halb',[('mann','Lüge! Das war sie! Eben gerade!','laut',0)],
+  'MANN halb, vorn angeschnitten DUs Jacke. Hinter ihm die Birne, sein Schatten springt an der Wand.','Ruckt nach vorn, der Stuhl kippelt und fällt zurück auf alle vier Beine.','Wut','Stuhl schlägt auf Stein'),
+ (1.0,.9,'halb',[('du','Kein Netz. Ich hole oben Hilfe.','entschlossen',0)],
+  'DU halb: Handy hoch, das Display beleuchtet ihr Gesicht, man liest „Kein Netz“. Sie dreht sich zur Treppe.',
+  'Links Handy mit dem Bildschirm zu ihr, Daumen am Rand. Steckt es in die Jacke, geht zwei Schritte.','DU: Anspannung','Stoff, zwei Schritte'),
+ (2.9,.1,'weit',[],
+  '**Weltbild:** Haus von außen im Schnee, Kellerfenster glimmt. DUs Wagen, dahinter hält ein zweites Auto. Zwei alte Spuren zur Tür: DUs Stiefel und eine schmale, halb zugeschneit **(H9)**. Ein Mann mit Schirmmütze steht an der Tür.',
+  'Er dreht den Schlüssel, die Hand bleibt daran.','ruhig, ohne Eile','Motor geht aus, Schnee knirscht, Schlüssel dreht'),
+ (1.5,.6,'halb',[('du','Ich hab doch abgeschlossen.','flüstert',0)],
+  'Wieder im Keller, von der Treppe aus: Alle drei erstarren. Der MANN reißt den Kopf nach oben. Die FRAU sieht zuerst DU an, ihre Schultern sinken **(H8)**.',
+  'DU: Hand an ihrem Schlüssel am Gürtel, ein Fuß schon auf der ersten Stufe, zieht ihn zurück.','Angst bei DU und MANN','Haustür knarrt oben, dumpf. **Ab hier Herzrasen**'),
+ (1.5,.8,'weit',[('fremder','Wem gehört das Auto da draußen?','freundlich, von oben, gedämpft',0)],
+  '**Weltbild, Haus aufgeschnitten:** oben im Flur gehen Schneestiefel über Dielen, unten im Keller schauen drei Gesichter hoch. Staub rieselt aus der Decke.',
+  'Oben stellt er einen Kanister ab. Unten steht DU still, Schultern hoch.','oben ruhig, unten Angst','Dielen dumpf von oben, Putz rieselt'),
+ (.2,.15,'nah',[('mann','Das ist ihr Mann.','flüstert',0)],
+  'MANN nah: Gesicht im Halbschatten, Schweiß auf der Stirn, Kratzer an der Wange.','Kinn zeigt zu ihr.','nackte Angst','Atem zittert, Herz'),
+ (.15,.3,'halb',[('frau','Nein. Das ist sein Bruder.','flüstert',0)],
+  'FRAU halb, unter ihren Stiefeln jetzt kleine Pfützen **(H2)**.','Schüttelt den Kopf, Hände bleiben hinten.','flehend, Augen ohne neue Tränen','ein Tropfen, Herz'),
+ (.4,.8,'weit',[('mann','Die Kohlenluke! Allein kommst du nicht hoch. Ich hebe dich.','drängend, leise',0)],
+  'Weit von unten: hinten der glatte Schacht, oben die schwere Eisenluke, durch den Spalt fällt Schnee. DU rennt hin, reckt sich, es fehlt ein Meter.',
+  'DU: beide Handflächen flach auf dem Schachtrand, auf Zehenspitzen, sinkt zurück.','Hoffnung, dann Schreck','Schritte schnell, Hände auf Stein, Wind durch den Spalt'),
+ (.1,.15,'nah',[('frau','Woher weiß er das? Weil das sein Keller ist!','zischt',0)],
+  'FRAU nah, im Hintergrund DU am Schacht.','Beugt sich vor.','Angst mit Schärfe','Stuhl knarrt'),
+ (.1,.3,'halb',[('mann','Weil ich seit gestern draufstarre!','gepresst',0)],
+  'MANN halb von der Seite, sein Blick geht genau zum Schacht. DU läuft zu ihm, hinter seinen Stuhl.','DU geht um den Stuhl herum, nicht hindurch.','Verzweiflung','Schritte, oben weiter Dielen'),
+ (2.0,.5,'halb',[('du','Was hast du da in der Hand?','erschrocken',0)],
+  'Hinter den Stühlen: vorn **seine Hände**, viele feste Windungen um Gelenk und Lehne, gerötete Haut **(H6)**, in der Faust blitzt eine Scherbe. Hinten im selben Bild, im Halbdunkel, **ihre Hände**: ein Seil liegt lose darum, das Ende verschwindet in ihrer Faust **(H5)**.',
+  'DU hockt, streckt die Hand aus, zieht sie weg. Ihr Blick bleibt auf der Scherbe, nach hinten sieht sie nicht.','DU: Misstrauen, erschrickt','Scherbe schabt am Seil, hört auf'),
+ (.2,.1,'halb',[('mann','Eine Scherbe. Für das Seil.','leise',0),('frau','Für mich!','schreit geflüstert',.1)],
+  'Von vorn: beide Gesichter, dazwischen DU, die langsam aufsteht und zurückweicht.','DU: Hände vor der Brust, frei vom Körper.','MANN ertappt, FRAU voller Angst','Stoff, Herz schneller'),
+ (3.1,.2,'weit',[],
+  'Kellertreppe von der Seite: Stiefel kommen herunter, Stufe für Stufe, die Hand am Handlauf. Vorn unscharf DU, die sich an den Pfeiler drückt.',
+  'Jeder Fuß setzt ganz auf.','ruhig, das macht Angst','schwere Schritte, jede Stufe knarrt anders'),
+ (.9,.8,'weit',[('fremder','Drei Schatten? Da unten sollten nur zwei sein.','freundlich, nah hinter der Wand',0)],
+  'Blick von der Treppe: gegenüber der Öffnung liegen drei lange Schatten an der Ziegelwand, zwei sitzen, einer steht. Der stehende duckt sich.',
+  'Man sieht nur seine Schulter und die Hand am Handlauf.','fast vergnügt','Schritte halten an, Musik reißt ab'),
+ (.35,.3,'nah',[('du','Einer von euch gehört zu ihm.','flüstert',0)],
+  'DU nah, Rücken am Pfeiler, Augen springen nach links, dann rechts.','Holt mit rechts die Taschenlampe aus der Tasche, Finger ganz herum.','Begreifen, Angst','Atem, Herz sehr laut'),
+ (.15,.1,'halb',[('mann','Bind mich los!','flüstert',0),('frau','Nein, mich!','flüstert',.15)],
+  'Beide halb, von DU aus gesehen, beide beugen sich ihr entgegen. Kamera schwenkt weich von ihm zu ihr.','Seile bleiben, wie sie waren.','beide flehen','Seile spannen, Stühle knarren'),
+ (.2,.25,'halb',[('du','Sie ist zu schwach für die Luke. Und er hat eine Scherbe.','flüstert, hastig',0)],
+  'DU halb zwischen den beiden, Blick zum Schacht, dann zur Scherbe. Hinten auf der Treppe rückt der Schatten eine Stufe tiefer.','Lampe in der rechten Hand, noch aus, links am Pfeiler.','Panik, die sie unterdrückt','eine Stufe knarrt'),
+ (.3,1.6,'weit',[('du','Für beide reicht die Zeit nicht. A, die Frau losbinden? Oder B, den Mann? Schreib es, schnell!','flüstert, drängend',0)],
+  '**Die Wahl.** Weit von vorn: links MANN, rechts FRAU, Mitte DU und das Plakat, hinten die Treppenöffnung. Kleine Schrift „A die Frau“ über ihrer Seite, „B den Mann“ über seiner. Hände, Füße und Gesichter bleiben frei.',
+  'DU: ein Schritt nach rechts, ein Schritt nach links, bleibt stehen.','Zerrissen','Herz rast, Geigen steigen'),
+ (1.7,.1,'halb',[],
+  'Neben der Treppenöffnung schiebt sich eine Hand um die Ecke und tastet zum Schalter. Am kleinen Finger hängt ein Schlüssel mit rotem Anhänger, gleiches Haus-Zeichen wie bei DU **(H7)**.',
+  'Handfläche liegt an der Wand, Zeigefinger drückt.','–','Finger tasten über Putz, Schalter klickt. **Alles bricht ab**'),
+ (1.8,0,'halb',[],
+  'Fast dunkel, nur Schneelicht aus dem Lukenspalt: Umrisse von DU und dem Pfeiler. Sie hebt die Lampe.','Daumen sucht den Knopf.','Atem stockt','1,8 s fast still: nur ihr Atem und eine Stufe'),
+ (1.5,.15,'nah',[],
+  '**Stärkster Schreck.** Lampe an: Der Lichtkegel streift das Plakat und trifft den FREMDEN, eine Armlänge vor ihr, gepflegt, Lächeln nur mit dem Mund, Schnee auf der Mütze. Er legt den Kopf schief.',
+  'DUs Lampenhand zittert, der Kegel zittert mit.','DU schreit kurz auf','Schreckschlag, Geigen, verzerrter Schrei übereinander'),
+ (.35,.9,'nah',[('fremder','Na? Für wen hast du dich entschieden?','sehr leise, freundlich, ganz nah',0)],
+  'Gleiche Einstellung läuft weiter, Kamera fährt langsam heran. Hinter ihm im Dunkeln knarrt ein Stuhl, man sieht nicht, wessen. Unter dem Kinn „A oder B?“. Schluss im Bild, kein Schwarz.',
+  'Er blinzelt nicht. Am Finger pendelt der rote Anhänger.','freundlich, falsch','sein Satz, ein Stuhl knarrt, Seil fällt auf Stein'),
+]
+NAMEN = {'du':'DU','frau':'FRAU','mann':'MANN','fremder':'FREMDER'}
+def laenge(w,i,t): return DAUER.get((w,i), len(t)/TEMPO+LUFT)
+def zeit(s): return f"{int(s//60)}:{s%60:04.1f}".replace('.',',')
+def main():
+    t=0; n={}; gr={}; voll={}; T=[]; H={}; D=[]; text=[]
+    for k,(vor,nach,g,Z,bild,hand,gef,ton) in enumerate(E,1):
+        a=t; t+=vor; sp=[]
+        for w,s,regie,ueb in Z:
+            i=n.get(w,0); n[w]=i+1; voll.setdefault(w,[]).append((s,regie))
+            t-=ueb; b=t; t+=laenge(w,i,s); sp.append(f"**{NAMEN[w]}** ({regie}): {s}")
+            D.append(f"- {zeit(b)} **{NAMEN[w]}** ({regie}): {s}")
+        t+=nach; gr[g]=gr.get(g,0)+t-a
+        for h in re.findall(r'\(H(\d)\)',bild): H.setdefault(int(h),[]).append(f"{zeit(a)} (E{k})")
+        T.append(f"| {k} | {zeit(a)}–{zeit(t)} | {g} | {bild} | {hand} | {gef} | {ton} | {'<br>'.join(sp) or '–'} |")
+    tab=["| Nr. | Zeit | Größe | Bild | Hände, Körper | Gefühl | Geräusch | Text |","|---|---|---|---|---|---|---|---|"]+T
+    ges=sum(len(s) for L in voll.values() for s,_ in L)
+    z=["| Rolle | Sätze (Einstellungen mit Text) | Zeichen |","|---|---|---|"]+[f"| {NAMEN[w]} | {len(L)} | {sum(len(s) for s,_ in L)} |" for w,L in voll.items()]+[f"| **zusammen** | {sum(map(len,voll.values()))} | **{ges}** |"]
+    z+=["",f"Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regie-Wörter. Dazu kommen beim Aufnehmen kurze Regie-Angaben und Pausen."]
+    l=[f"Länge geschätzt: **{zeit(t)}**. Davon weit {gr['weit']/t:.0%}, halb {gr['halb']/t:.0%}, nah {gr['nah']/t:.0%}. Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst."]
+    p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'keller.md'); m=open(p,encoding='utf8').read()
+    for name,inh in dict(TABELLE=tab,ZEICHEN=z,LAENGE=l,DIALOG=D).items():
+        m=re.sub(rf'(<!--{name}-->).*?(<!--/{name}-->)',lambda x:x[1]+'\n'+'\n'.join(inh)+'\n'+x[2],m,flags=re.S)
+    for h,L in H.items(): m=re.sub(rf'(<!--H{h}-->).*?(<!--/H{h}-->)',lambda x:x[1]+', '.join(L)+x[2],m)
+    open(p,'w',encoding='utf8').write(m); print(l[0]); print('\n'.join(z)); print(H)
+if __name__=='__main__': main()
