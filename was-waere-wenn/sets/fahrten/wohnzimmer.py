@@ -171,6 +171,9 @@ if ANSICHT == 'a' and any(_w.startswith('e2') for _w in sys.argv[sys.argv.index(
     Z('e2w2', ((-.45, -.75, 1.12), (-1.35, 1.6, .86), 33))
 # ---- Kurzgeschichte Nummer 48 (k08, hochkant)
 if ANSICHT == 'a':
-    for _i, (_a, _za, _b, _zb, _li) in {'k8_tot': ((.3, -4.1, 1.6), (0, 1.6, 1.1), (.2, -3.5, 1.55), (0, 1.6, 1.15), 23),
-            'k8_tuer': ((-.4, 1.9, 1.6), (.2, -4.3, 1.2), (-.3, 1.4, 1.55), (.2, -4.3, 1.2), 25)}.items():
-        fahrt('wohnzimmer', _i, [{'pos': _a, 'ziel': _za, 'linse': _li}, {'pos': _b, 'ziel': _zb, 'linse': _li}], flicken=0 if '--final' not in sys.argv else 4)
+    for _i, (_a, _za, _b, _zb, _li) in {'tot': ((.25, -4.25, 2.5), (0, .5, .95), (.15, -3.9, 2.4), (0, .5, .98), 19),
+            'pohl': ((.35, -3.3, 1.3), (0, -.9, .98), (.25, -2.95, 1.28), (0, -.9, 1.0), 31),
+            'fenster': ((.5, -2.0, 1.5), (1.9, 1.7, 1.2), (.75, -1.7, 1.5), (1.95, 1.7, 1.2), 27),
+            'klopf': ((-1.0, -1.7, 1.5), (.2, 2.4, 1.3), (-.75, -1.2, 1.48), (.2, 2.4, 1.32), 27),
+            'haustuer': ((.55, -1.2, 1.5), (1.65, -4.4, 1.25), (.75, -1.7, 1.48), (1.7, -4.4, 1.28), 27)}.items():
+        fahrt('wohnzimmer', 'k8_' + _i, [{'pos': _a, 'ziel': _za, 'linse': _li}, {'pos': _b, 'ziel': _zb, 'linse': _li}], flicken=1 if '--final' not in sys.argv else 4)

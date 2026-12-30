@@ -10,6 +10,8 @@ Herr Pohl · zwanzig Wartende · Frau Möller, 60 · Vater, Mutter und zwei Kind
 ## Orte
 Wohnzimmer der Familie Kessler mit Haustür: vorhandenes Wohnzimmer als Grundlage, Stühle dazu. **Hochkant geprüft:** `wohnzimmer` passt (`k8_tot`, `k8_tuer`), Fotos an der Wand sind schon da. Noch offen: Stühle, blaue 47 an der Haustür. Straße mit Nummer 48 gegenüber und dem Wurststand aus vorhandener Straße.
 
+**Entwurf:** steht mit 28 Einstellungen (Fahrten `k8_` in `wohnzimmer` und `e18_strasse`).
+
 ## Einstellungen (Probestimmen 65 s, mit echten Stimmen erwartet rund 74 s)
 | Nr | Sek. | Bild | Text |
 |---|---|---|---|

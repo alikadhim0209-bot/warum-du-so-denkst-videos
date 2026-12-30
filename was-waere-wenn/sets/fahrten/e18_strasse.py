@@ -61,3 +61,9 @@ if V == 'd':
     _F('papa', *zug((.95, -2.2, 1.5), (.05, -.1, 1.38), (.75, -1.85, 1.5), (.05, -.1, 1.4), 33, 2), puppen=[P(PAPA, .02, -.12)], z=dict(haupt=AUF))      # 09: Papa nah in der offenen Tuer
 if V == 'd':                                                                          # wie weit, von der anderen Seite: Mira vor DUs Tuer (08 Z13)
     _F('weits', *zug((-6.4, -9.2, 1.75), (.3, 0, 1.6), (-5.7, -8.3, 1.65), (.35, 0, 1.5), 31, 2), puppen=_du)
+# ---- Kurzgeschichte Nummer 48 (k08, hochkant): Haustuer 47 = (0, 0), gegenueber die 48 = Tuer x -1.6, y -11. t: Haustuer steht offen; a: Abend, alle offen
+if VIEW in 'ta' and any(_q.startswith('k8') for _q in (sys.argv[sys.argv.index('--fahrt') + 1].split(',') if '--fahrt' in sys.argv else [])):
+    zustand(haupt=AUF, lindner=0, **({'nachbar': {k: 0 for k in TUER if k not in ((0, 1), (-1.6, -1))}} if VIEW == 'a' else {}))
+    for _i, (_a, _za, _b, _zb, _li) in {'gasse': ((3.4, -5.6, 1.6), (-.6, 0, 1.55), (2.7, -4.9, 1.55), (-.3, 0, 1.5), 24), 'schild': ((-.55, -1.3, 1.62), (-.72, 0, 1.6), (-.62, -.95, 1.62), (-.72, 0, 1.6), 34),
+            'gegen': ((.4, -1.6, 1.6), (-1.2, -11, 1.9), (.2, -2.4, 1.6), (-1.3, -11, 1.9), 30), 'wurst': ((.6, -4.6, 1.5), (-3.4, -10.2, 1.4), (.2, -5.2, 1.5), (-3.4, -10.2, 1.42), 29)}.items():
+        fahrt('e18_strasse', 'k8%s_%s' % (VIEW, _i), [{'pos': _a, 'ziel': _za, 'linse': _li}, {'pos': _b, 'ziel': _zb, 'linse': _li}], flicken=1 if '--final' not in sys.argv else 4)
