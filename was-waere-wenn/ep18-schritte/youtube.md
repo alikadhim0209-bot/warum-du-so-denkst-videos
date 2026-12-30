@@ -49,9 +49,9 @@ was wäre wenn,was wäre wenn du,tausend schritte,1000 schritte am tag,schritte 
 ## Hochkant (`teile.json`, drei Teile, lückenlos)
 1. Anfang bis „… es reicht rüber und wieder heim.“ (2:54)
 2. „Ihr esst seit sechs Wochen Spinat.“ bis „Vierundvierzig. Aber wenn mal …“ (2:58)
-3. „Da sieht er dich.“ bis zum Ende (2:53)
+3. „Da sieht er dich.“ bis zum Ende (2:55)
 
 ## Thumbnails (nur, was im Film vorkommt; das Ende bleibt geheim)
-1. `thumbnail_1.jpg` – „NUR EINER!“ DU streckt sich zur Klingel, Zähler rot auf 0 (Favorit)
+1. `thumbnail_1.jpg` – „NUR EINER!“ DU streckt sich zur Klingel, Zähler rot auf 0
 2. `thumbnail_2.jpg` – „BLEIB NICHT STEHEN“ Supermarkt, alle auf null, nur DU rennt mit der 3
-3. `thumbnail_3.jpg` – „SO NAH!“ Zwei Kinder am Bach, die Finger berühren sich fast
+3. `thumbnail_3.jpg` – „SO NAH!“ Zwei Kinder am Bach, die Finger berühren sich fast (gewählt)
