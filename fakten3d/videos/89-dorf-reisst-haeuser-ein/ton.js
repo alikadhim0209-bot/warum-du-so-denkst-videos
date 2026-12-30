@@ -15,6 +15,7 @@ F('raum-menge_murmelt',7,0,nur,.07,{rein:.3,raus:.3}),
 // ---- Musik
 {klang:'musik-verspielt_1',ab:0,bis:rums,schleife:true,vol:.09,raus:.10},fl('musik-verspielt_1',neb,.5,befehl,.09,{rein:.3,raus:.3}),fl('musik-spannung_1',befehl,.0,zieh,.09,{rein:.3,raus:.3}),fl('musik-verspielt_2',zieh,.5,da,.09,{rein:.4,raus:.12}),fl('musik-spannung_1',da,.0,dann,.10,{rein:.2,raus:.15}),fl('musik-spannung_2',es,.6,lehnt,.09,{rein:.5,raus:.05}),F('musik-warm_1',19,2.2,graf,.09,{rein:.5,raus:.5}),fl('musik-verspielt_1',graf,.0,null,.09,{rein:.4,raus:.02}),
 // 0 Seil, Knarren, erstes Bröckeln, Lachen
+...[.24,.86,1.48,2.10].flatMap(x=>[a(0,x,'neu-korb_knarzen',.12),a(0,x+.14,'alltag-holzklotz',.10)]),
 a(0,.10,'neu-seil_ziehen',.34,{von:.9}),a(0,.55,'mensch-lachen_leise_frau',.22),a(reisst,.1,'neu-seil_ziehen',.32),a(dach,.05,'neu-korb_knarzen',.26),a(dach,.35,'alltag-holzklotz',.24),
 // 1 Dach fällt nach innen, Staub, Jubel
 S(1,.30,'effekt-boing',.12),S(1,.72,'effekt-crash',.40,krach),S(1,.80,'effekt-rumble',.30,grollen),S(1,.95,'effekt-thud',.26),S(1,1.45,'mensch-lachen_leise_frau',.20),S(1,1.85,'alltag-stoff_jacke',.12),

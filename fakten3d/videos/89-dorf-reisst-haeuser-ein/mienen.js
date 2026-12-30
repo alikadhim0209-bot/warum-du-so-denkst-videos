@@ -56,6 +56,11 @@ scheu:[{mouthSmile:.72,browInnerUp:.62,browOuterUp:.24,cheekSquint:.32,mouthDimp
 spielt:[{mouthSmile:.66,cheekSquint:.28,browOuterUp:.24,mouthDimple:.4,jawOpen:.04},{blinz:.5}],
 belustigt:[{mouthSmile:.50,mouthSmileLeft:.24,browOuterUpLeft:.52,browOuterUpRight:.24,mouthShrugLower:.20,cheekSquint:.20},{blinz:.4}],
 zieht:[{mouthSmile:1,jawOpen:.40,cheekSquint:.55,eyeSquint:.12,browOuterUp:.40,browInnerUp:.24,mouthUpperUp:.42,mouthLowerDown:.12,noseSneer:.08},{rot:.18,blinz:.1}],
+lautlach:[{mouthSmile:1.05,jawOpen:.62,cheekSquint:.62,eyeSquint:.18,browOuterUp:.55,browInnerUp:.35,mouthUpperUp:.45,mouthLowerDown:.12},{rot:.2,blinz:.05,leben:t=>({r:{jawOpen:.16*sin(t*27)},kopf:[0,0,0]})}],
+gemuet:[{mouthSmile:1.0,cheekSquint:.55,eyeBlink:.34,browOuterUp:.62,browInnerUp:.30,mouthDimple:.5,jawOpen:.07,mouthUpperUp:.14},{blinz:.3}],
+stutzt:[{browInnerUp:.95,browOuterUp:1.15,eyeWide:.90,jawOpen:.34,mouthFunnel:.55,mouthPucker:.20},{blinz:.1}],
+staun2:[{browInnerUp:1.0,browOuterUp:1.15,eyeWide:.95,jawOpen:.78,mouthFunnel:.16,mouthSmile:.10},{blinz:0,unruhe:.03}],
+schmunz:[{mouthSmile:.80,mouthSmileLeft:.45,browOuterUpLeft:1.1,browDownRight:.62,cheekSquint:.55,eyeSquint:.30,mouthPress:.16,mouthDimple:.5},{blinz:.2}],
 jauchzt:[{mouthSmile:1.05,jawOpen:.72,cheekSquint:.50,browOuterUp:.80,browInnerUp:.55,mouthUpperUp:.42,eyeWide:.10},{rot:.18,blinz:.05}],
 offen:[{jawOpen:.50,browInnerUp:.75,browOuterUp:.85,eyeWide:.58,mouthFunnel:.20},{blinz:0,unruhe:.03}],
 keuch:[{browDown:.60,eyeSquint:.42,mouthStretch:.70,jawOpen:.16,mouthUpperUp:.35,mouthLowerDown:.45,noseSneer:.35,cheekSquint:.40},{rot:.40,blinz:0,unruhe:.06}],
@@ -69,5 +74,7 @@ grinszu:[{mouthSmile:1.05,mouthStretch:.42,jawOpen:.05,mouthUpperUp:.42,mouthLow
 streng:[{browDown:.72,mouthPress:.42,mouthFrown:.40,eyeSquint:.18},{blinz:.2}],
 hungrig:[{browInnerUp:.80,mouthPress:.30,mouthPucker:.20,mouthShrugLower:.40,eyeWide:.10},{blinz:.5}],
 neutral:[{mouthSmile:.14,browInnerUp:.10},{blinz:.7}]};
-for(const n in RR){const [r,o]=RR[n];registriereAusdruck(n+'89',{r,rot:.06,blinz:.6,unruhe:.2,...o})}
-export const mf=(m,t,l,o={kopf:false},v=3.45)=>m.mimikFolge(t+v,l.map(([a,n,...r],i)=>[i?a+v:0,n+'89',...r]),o);
+// '89x' = dieselbe Miene rund doppelt so stark, fuer kleine Gesichter in der Halbtotalen (m.stark = true)
+const DECKEL={jawOpen:.80,mouthPress:.45,mouthStretch:.8,cheekSquint:.8,eyeSquint:.5,mouthLowerDown:.6,mouthUpperUp:.6};
+for(const n in RR){const [r,o]=RR[n],x={};registriereAusdruck(n+'89',{r,rot:.06,blinz:.6,unruhe:.2,...o});for(const k in r){const v=r[k],d=DECKEL[k]??1.2;x[k]=k==='eyeBlink'?v:Math.sign(v)*Math.max(abs(v),Math.min(d,abs(v)*1.9))}registriereAusdruck(n+'89x',{r:x,rot:.06,blinz:.6,unruhe:.2,...o})}
+export const mf=(m,t,l,o={kopf:false},v=3.45)=>m.mimikFolge(t+v,l.map(([a,n,...r],i)=>[i?a+v:0,n+(m.stark?'89x':'89'),...r]),o);

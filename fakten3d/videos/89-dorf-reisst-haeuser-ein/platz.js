@@ -26,13 +26,18 @@ export function ort(b,art,{ziel=[0,.9,0],weite=5,haus,nino=true,mantel=false,z={
 // Schulterpunkt (oben auf der Schulter) und Achse des Rumpfs
 export const schulter=(m,n,u=.55,h=.085)=>{const a=m.k.hals.getWorldPosition(V()),c=m.k['oa_'+n].getWorldPosition(V()),q=m.k.brust.getWorldQuaternion(new T.Quaternion());return a.lerp(c,u).add(V(0,h*m.scale.x,.0).applyQuaternion(q))};
 export const imRumpf=(m,x,y,z)=>{const q=m.k.brust.getWorldQuaternion(new T.Quaternion());return V(x,y,z).applyQuaternion(q)};
-// ---------- Lucia im Seil (Bild 0, 1 Anfang, 23 Ende). u = 0 steht noch, 1 haengt ganz im Seil; y = Zug-Rhythmus
-export const LP=[.44,.55,.12];
-export function seilzug(m,s,TIP,t,u=1,kz=0){const p=.5+.5*sin(t*3.3),q=u*(.86+.14*p);wo(m,LP[0],LP[1]+.10*u*0+kz,LP[2]);m.pose({beugen:.06+.66*q,tief:.03+.13*q,versatz:[0,0,.16*q],drehen:.10+.06*p*u,kopf:[-.55*q,-.04+.06*sin(t*1.7),.06*sin(t*2.1)],atem:sin(t*4)});m.fuss('l',m._p(.13,0,.34*u+.02));m.fuss('r',m._p(-.14,.0,-.52*u),{spitze:.55*u});m.updateMatrixWorld(true);
-  const S0=schulter(m,'r',.66,.092),vo=S0.clone().add(imRumpf(m,.055,-.10,.150)),un=S0.clone().add(imRumpf(m,.150,-.33,.190)),d=un.clone().sub(vo).normalize();
-  seilhand(m,'r',vo.clone().lerp(un,.35),d,{fl:imRumpf(m,.55,-.1,-1),ell:imRumpf(m,-1,-.55,.1)});seilhand(m,'l',vo.clone().lerp(un,.98),d,{fl:imRumpf(m,-.75,0,-1),ell:imRumpf(m,1,-.6,.1)});
-  const hi=S0.clone().add(imRumpf(m,-.012,-.035,-.135)),e=un.clone().add(imRumpf(m,.05,-.14,.01)),TI=TIP.clone(),mi=TI.clone().lerp(hi,.55).add(V(0,-.10-.35*(1-u),0));
-  s.setze([TI,mi,hi,S0,vo,un,e,V(e.x+.05,Math.max(.03,e.y-.55),e.z+.02),V(e.x+.02,.03,e.z-.28)])}
+// ---------- Lucia zieht am Seil (Bild 0, 1 Anfang, 23 Ende). Sie steht NEBEN der Seillinie, Seil nur in den Haenden, nie am Hals.
+// u = 0 steht und haelt es locker, 1 haengt mit ganzem Gewicht zurueck. ruck = Zug-Rhythmus 0..1, auch fuer negative t (Schleife)
+export const LP=[.26,.30,.12],RP=.62;
+export const ruck=t=>{const x=(((t/RP+.92)%1)+1)%1;return x<.30?stufe(0,.30,x):1-stufe(.30,1,x)};
+export const RT=n=>(n+.38)*RP; // Hoehepunkt des n-ten Rucks
+export function seilzug(m,s,TIP,t,u=1,ex=0){const k=ruck(t),q=u*u*(3-2*u),yaw=lerp(-1.05,-1.50,q),hoch=sin(PI*clamp(u)),le=.04+.36*q+(.15*k+.12*ex)*q;
+  wo(m,LP[0],LP[1],yaw);const F=[m._p(.13,.05*hoch,lerp(.02,-.10,q)),m._p(-.13,.0,lerp(.05,.24,q))];m.rotation.set(-le,yaw,0,'YXZ');m.updateMatrixWorld(true);
+  m.pose({beugen:.06+.10*q+.06*k*q,tief:.03+.08*q+.03*k*q,versatz:[0,0,-.02*q],drehen:-.10*q,kopf:[.16*q,0,.05*sin(t*2.1)],atem:sin(t*4)});m.fuss('l',F[0],{spitze:le*.75});m.fuss('r',F[1],{spitze:le*.35});m.updateMatrixWorld(true);
+  const H0=m._p(-.05,lerp(1.02,1.09,q),lerp(.33,.40,q)),d=TIP.clone().sub(H0).normalize();
+  for(const [n,v] of [['r',1],['l',-1]])umfass(m,n,H0.clone().addScaledVector(d,v*.085),{achse:d.clone().multiplyScalar(-v),flaeche:m._r_(0,-1,.30),ellbogen:m._r_(-v*.7,-1,-.2)},{r:.020,f:.80,dau:.65});
+  const mi=TIP.clone().lerp(H0,.5).add(V(0,-.05-.45*(1-q)+.03*k*q,0)),h1=H0.clone().addScaledVector(d,.30),e=H0.clone().addScaledVector(d,-.20),gz=LP[1]+.62;
+  s.setze([TIP.clone(),mi,h1,H0,e,V(e.x-.03+.12*(1-q),e.y-.26,e.z+.09+.04*(1-q)),V(e.x-.05+.17*(1-q),.26,e.z+.12+.08*(1-q)),V(e.x-.02+.14*(1-q),.03,e.z+.20),V(e.x+.16,.03,e.z+.36),V(e.x+.30,.03,e.z+.18)])}
 // Schuessel in der linken Hand, Loeffel in der rechten; L = Laffe-Ziel, kipp = Loeffel kippt
 export function essen(m,sc,lo,LZ,{x=.13,y=1.15,z=.30,kipp=0,nk=0}={}){m.updateMatrixWorld(true);const P=m._p(x,y,z);sc.position.copy(P);sc.quaternion.copy(m.quaternion).multiply(new T.Quaternion().setFromEuler(new T.Euler(nk,0,-.06)));sc.updateMatrixWorld(true);flach(m,'l',P.clone().add(m._r_(0,-.004,0)),{finger:m._r_(-.35,.05,1),flaeche:m._r_(0,1,0),ellbogen:m._r_(.6,-1,-.3)},.38,{dau:.2,spreiz:.3},.062,.020);
   const R=m._r_(.62,.66,-.42).normalize(),o=m._r_(kipp-.55,1,.30).normalize();const q=new T.Matrix4().makeBasis(o.clone().cross(R).negate().normalize(),R,o);lo.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(R.clone().cross(o).normalize(),R,o));lo.position.copy(LZ).sub(D.LAFFE.clone().applyQuaternion(lo.quaternion));lo.updateMatrixWorld(true);kneif(m,'r',lo.localToWorld(V(0,-.052,0)),{finger:m._r_(.50,.62,.35),flaeche:m._r_(.45,.0,-.9),ellbogen:m._r_(-1,-.7,.05)})}
