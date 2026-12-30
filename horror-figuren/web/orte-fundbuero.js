@@ -22,7 +22,7 @@ function fuellen(r, b, h, L, wo) { let x = -b / 2 + .03; let n = 0; while (x < b
 
 export function schalter() {
   const w = new Ort(), W = { hinten: w.gruppe(), fern: w.gruppe(), nah: w.gruppe(), decke: w.gruppe(), halle: w.gruppe(), hnah: w.gruppe() }, O = { w, waende: W }, H = 2.75, Z = 1.95; for (const k in W) W[k].userData.teil = true;
-  w.grund('#d3c9b6', '#2f2a2a', .85); leuchten(w);
+  w.grund('#d3c9b6', '#6b4d3e', .85); leuchten(w);
   const wm = wandM('#b9ab86'), so = stoff('#3f6a68', { tx: 'lack', sk: 1.4, bump: .3, gl: 30, sp: .07, k: .6 }), ho = stoff('#7b4a28', { tx: 'holz', sk: .8, bump: .4, gl: 34, sp: .07, k: .8 }), hd = stoff('#4e2d18', { tx: 'holz', sk: .8, bump: .4, gl: 30, sp: .05, k: .8 }), ms = stoff('#d9ae4c', { tx: 'lack', sk: .4, gl: 110, sp: .8, env: .30, k: .8 });
   // Boden, Waende
   mitUV(w, 3.35, 2 * Z, RUECK / 2 + .175, 0, 0, fliesT('#8d5a3c', '#3b2a20', 6, 4), 1.5, { gl: 40, sp: .10 });
@@ -95,7 +95,7 @@ export function schalter() {
 // ================================================================ Lager
 export const NI = -9.0, GB = .92, LANG = 32;   // Telefonnische, halbe Gangbreite, Laenge
 export function lager() {
-  const w = new Ort(), W = { fern: w.gruppe(), nah: w.gruppe(), decke: w.gruppe(), stirn: w.gruppe() }, O = { w, waende: W }, H = 2.9, T = .55; for (const k in W) W[k].userData.teil = true; w.grund('#aeb6b4', '#201f24', .55); leuchten(w, '#eef4ff');
+  const w = new Ort(), W = { fern: w.gruppe(), nah: w.gruppe(), decke: w.gruppe(), stirn: w.gruppe() }, O = { w, waende: W }, H = 2.9, T = .55; for (const k in W) W[k].userData.teil = true; w.grund('#aeb6b4', '#4a4048', .60); leuchten(w, '#eef4ff');
   const be = stoff('#77787a', { tx: 'beton', sk: 1.6, bump: .6, gl: 26, sp: .06, k: .4 }), rb = regalBrett(), pf = stoff('#4b5f68', { tx: 'lack', sk: .7, bump: .4, gl: 40, sp: .14, k: .8 }); w.ebene(LANG + 3, 2 * (GB + T + .3), -LANG / 2 + .5, 0, 0, be); w.ebene(LANG + 3, 2 * (GB + T + .3), -LANG / 2 + .5, H, 0, wandM('#5b5d60', 2), { rx: PI / 2, in: W.decke });
   for (const s of [-1, 1]) w.dazu(new THREE.PlaneGeometry(LANG + 3, H), -LANG / 2 + .5, H / 2, s * (GB + T + .05), wandM('#6a6c6e'), { ry: s > 0 ? PI : 0, in: s < 0 ? W.fern : W.nah, schatten: false });
   // Regale in Feldern von 1.25 m; Luecke fuer die Nische auf der fernen Seite

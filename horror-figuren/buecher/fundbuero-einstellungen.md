@@ -205,7 +205,7 @@ Vor dem Rechnen je Ort ein Testbild, dazu Probebilder: Neles Gesicht und Hand wa
 | 103 | 7:19 | 4.0 | halbweit | Nele dreht sich um und schreit. Der Mund ist weit offen, der Hals gespannt, aber es kommt nichts. | Nele allein und groß in der Mitte. Erst in der letzten Sekunde weicht die Kamera zurück und zeigt ihn. | Mund weit offen, Zähne fest am Schädel, Hand liegt außen am Hals | 4, 12 | 16, 21, 52, 99 |
 | 104 | 7:23 | 5.5 | halbweit | Hinter Nele hängt das Plakat mit dem Wasserzeichen, gut lesbar. Der Fremde rückt den Kragen zurecht. | Halbnah, langsam auf ihn zu, Nele stumm am Bildrand. | Lippen genau auf dem Ton; Nele schreit lautlos weiter und wird schwächer | 4, 5, 12 | 14, 22, 45, 83 |
 | 105 | 7:28 | 5.0 | ab Hüfte | Er lächelt. Hinter ihm schwingen alle leeren Anhänger im Regal zugleich zur Seite. | Weiter auf ihn zu, ohne Halt. | Arme locker, Atmen, Blinzeln | 4, 5, 6, 12 | 41, 85 |
-| 106 | 7:33 | 3.6 | nah | SCHRECK 8: Sein Mund klappt auf, weiter als ein Mund aufgeht, bis unter den Kragen. | Nah, er kommt auf die Kamera zu, das Bild bewegt sich bis zum letzten Bild. | Zunge und Zettel aus einem Guss, keine Wunde, kein Blut, nichts Anstößiges in der Form | 3, 4, 5, 12 | 24, 39, 41, 46, 56, 77 |
+| 106 | 7:33 | 3.6 | nah | SCHRECK 8: Sein Mund klappt auf, weiter als ein Mund aufgeht, bis unter den Kragen. | Nah, er kommt auf die Kamera zu, das Bild bewegt sich bis zum letzten Bild. | Zettel und Zahnreihen aus einem Guss, keine Zunge, keine Wunde, kein Blut, nichts Anstößiges in der Form | 3, 4, 5, 12 | 24, 39, 41, 46, 56, 77 |
 
 ## Geräusche
 Geprüft gegen beide Listen im privaten Repo (`klaenge/` auf `claude/affectionate-gates-2uiy6z`, `zentrale/sounds` auf `claude/bold-cerf-z1u105`). Nur nach Namen geprüft, noch nicht angehört. Alles dort stammt laut Liste von ElevenLabs.
@@ -251,7 +251,23 @@ Geprüft gegen beide Listen im privaten Repo (`klaenge/` auf `claude/affectionat
 | Kleiner Ring tanzt, rollt und trudelt auf Stein aus | Bild 101 | keiner, der Moment lebt nur davon |
 | Hunderte trockene Papieranhänger rascheln wie ein Schwarm, auch leise als sein Atem | ganzer Film | Buchseite und Laub, klingt zu harmlos |
 
+#### Fertige Texte zum Erzeugen (noch nichts erzeugt, erst nach dem Ja)
+Eingabe auf Englisch, das versteht der Generator am besten. Je Geräusch zwei Fassungen machen und die bessere nehmen.
+1. **Fallblattuhr, einzeln** (0,8 s): `Single split-flap station clock digit flipping over once, dry plastic flap clack with a tiny metal hinge click, very close, dry room, no music, no voices`
+2. **Fallblattuhr, ratternd** (2 s): `Old railway split-flap display changing four digits one after the other, fast rattling plastic flaps, last flap lands with a clear clack, close, slight tiled hall echo, no music, no voices`
+3. **Kleiner Ring** (3,5 s): `Small thin silver ring dropped on a stone tile floor from waist height, one bright ping, three quick smaller bounces, then rolls away on its edge with a fine thin ringing and tips over against leather with a soft tick, extremely quiet room, very close, no music, no voices`
+4. **Zettelschwarm, laut** (4 s): `Hundreds of small dry stiff paper tags rustling at once like a swarm of insects, starting suddenly, moving around the listener, brittle and sharp, no wind, no music, no voices`
+5. **Zettelschwarm, leise als Atem** (6 s, als Schleife): `Very quiet slow breathing made only of dry paper tags rustling, in and out, inside a heavy coat, very close, no voice, no wind, no music`
+
 Neles Schrei am Ende ist kein Geräusch, sondern eine Aufnahme mit ihrer Stimme. Er wird zusammen mit den Sprechzeilen gebraucht. **Nichts davon ist aufgenommen oder erzeugt.**
+
+## Beim Bauen geändert
+- Schild und Uhr haben die Plätze getauscht, damit die Uhr im Seitenbild nicht mehr mitten im Bild hängt. Das Schild ist in Bild 7 mindestens 3 s ganz lesbar.
+- Bild 91: Kamera steht hinter Nele und schaut zur Halle, Schild, Messingleiste und Mantel sind zusammen im Bild.
+- Bild 92: Nele wirft den Hut mit einem kleinen Schwung auf das Hutfach, sie reicht nicht ganz hinauf.
+- Bild 96: Der leere Ärmel hebt sich zum Fach und holt sich die Hand. Der Hut kommt ganz zuletzt.
+- Bild 106: keine Zunge. Der Schlund besteht aus nassen Zetteln und kleinen fremden Zahnreihen.
+- Zeiten kommen aus `film/fundbuero.py`. Sobald die echten Stimmen da sind, richtet sich jede Einstellung nach den echten Wortzeiten.
 
 ## Schwierigste Stellen, zuerst als Probe bauen
 1. Bild 75 und 76: Handschlag und Lösen ohne Schnitt.

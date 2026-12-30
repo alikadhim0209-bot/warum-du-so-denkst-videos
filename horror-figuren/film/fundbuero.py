@@ -19,6 +19,7 @@ def unter(w, wer):   # Untertitel: kurze Stuecke, an Satzzeichen getrennt
         if c and (len(' '.join(x['t'] for x in c) + ' ' + q['t']) > 34 or (c[-1]['t'][-1] in '.!?…:' ) or (c[-1]['t'][-1] == ',' and len(' '.join(x['t'] for x in c)) > 16)): L.append(c); c = []
         c.append(q)
     if c: L.append(c)
+    if len(L) > 1 and L[0][-1]['t'] == '…': L[1] = L[0] + L[1]; L = L[1:]
     return [dict(a=c[0]['a'], b=round(max(c[-1]['b'] + .12, c[0]['a'] + .5), 3), t=' '.join(x['t'] for x in c), wer=wer) for c in L]
 t = 0.; n = 0; z = 0; teil = 0; B = []; Z = {}; U = []; TE = []
 for s in S:
