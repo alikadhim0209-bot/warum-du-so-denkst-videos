@@ -1,0 +1,57 @@
+import {T,V,W,kf,lerp,clamp,stufe,zufall,rausch,umfass,flach,frei,kuppe,kneif,misch,armMisch,kamBahn,PI,sin,cos,abs,exp,s1,haut,achsen,mix,L,SH,D,K,S,haeng,wo,steh,geh,mess,nick,pulse,nach,kopfP,hz,mf,zehen,legS,marke} from './platz.js';
+import {versteck,hoeheV} from './versteck.js';import {Fuchs} from './fuchs.js';import {SHU,osk,nett} from './s_d.js';import {garten,DH,BANK} from './garten.js';import {KA,OX,OZ,kippelt} from './s_a.js';
+const NB={tag:2,schuhe:{l:['clog',SH.F1.gruen],r:['clog',SH.F1.gruen]}};
+const linker=(b)=>{const s=SH.schuh(b,'lauf',SH.F1.orange,{k:1.04});s.position.set(SHU[0],hoeheV(...SHU)+.004,SHU[1]);s.rotation.set(0,.5,0);s.updateMatrixWorld(true);return s};
+// Kinderschuh: 11,5 cm lang gegen 26 cm Fuß
+const klein=b=>SH.schuh(b,'lauf',SH.F1.klein,{k:.38});
+const hinter=(n,a,t,v=0,W=[[-.46,-1.60,.28],[.50,-1.66,-.30]])=>{for(const [p,x,z,y,o] of [[n,...W[0],0],[a,...W[1],1.3]]){K.kniet(p,x,z,y,t+o,{y:hoeheV(x,z),beugen:.26+.14*v,sitz:.1,kopf:[-.12,0,0]});for(const q of ['l','r'])frei(p,q,[.28,.42,.12],[-.05,-1,.25],[-1,0,-.1],[.6,.1,-.9],.3)}};
+export default [
+// 18 „Orange!“
+S('orange',15,'Orange!',0,-.06,b=>{const O=versteck(b,{weite:3,u:.80,ziel:[0,.5,-.4]}),m=osk(b),n=L.nachbarin(b,NB),a=L.alter(b),k=klein(b),p1=SH.schuh(b,'filz',['#c79ab8','#fff4f0']),p2=SH.schuh(b,'filz',['#4f6a8c','#d9d0bc'],{seite:'r'}),so=linker(b),li=b.punkt([.2,1.4,.9],'#ffe6c4',2.0,3.2),X=0,Z=-.98,P0=V(.02,.40,-.46);
+  const um=[[-.20,.27,-.42,1.4,.1],[.24,.26,-.40,-.9,.2],[-.02,.20,-.26,.3,0],[-.38,.19,-.30,2.2,1.2],[.42,.18,-.24,2.6,-1.2],[.12,.13,-.10,1.0,0],[-.18,.13,-.08,-.6,0]].map(([x,y,z,r,q],i)=>{const q0=O.berg.L[(i*5+2)%O.berg.L.length],g=SH.schuh(b,q0[0],q0[1]);g.position.set(x,y,z);g.rotation.set(.1,r,q,'YXZ');return g});
+  return t=>{O.licht(t+11);const T1=.75,e=b.dauer,z=s1(t,T1,T1+.25),zi=z*sin(t*24)*.006,ho=.035*z+.05*stufe(T1+.3,e,t);kamBahn(b,t,[[0,[.10,.92,1.02],[.02,.47,-.60],49],[.55,[.10,.92,1.00],[.02,.49,-.62],49],[1.15,[.14,.95,1.55],[.02,.50,-.75],43],[e,[.10,.94,1.42],[.02,.50,-.75],43]]);
+    K.kniet(m,X,Z,0,t,{beugen:lerp(.56,.34,z)-.10*stufe(T1+.3,e,t),sitz:.25*z,kopf:[lerp(-.40,-.30,z),0,.05*z*sin(t*24)]});
+    k.position.copy(P0).add(V(zi,ho,-.02*z));k.rotation.set(-1.15,.30,.0,'YXZ');k.updateMatrixWorld(true);p1.position.set(-.085-.015*z,.345,-.47);p1.rotation.set(.12,.55,1.25,'YXZ');p2.position.set(.115+.015*z,.345,-.45);p2.rotation.set(.10,-.45,-1.25,'YXZ');
+    const g=s1(t,.32,.62);for(const [q,w] of [['l',1],['r',-1]]){const G=k.localToWorld(V(0,.05,-.01)).add(V(w*.030,.02,-.01));armMisch(m,q,()=>frei(m,q,[.24,.58,.36],[-.3,-.6,.9],[-.6,-.6,.1],[.8,-.4,-.4],.25,{spreiz:.35}),()=>flach(m,q,G,{finger:m._r_(-w*.35,-.75,.55),flaeche:m._r_(-w,-.2,.1),ellbogen:m._r_(w*.9,-.1,-.3)},.5,{dau:.5}),g)}
+    hinter(n,a,t,s1(t,.7,1.2));n.schau(k.position,.85);a.schau(k.position,.85);mf(n,t,[[0,'staunt',.7],[.9,'gespannt',1.1,.2]]);mf(a,t,[[0,'staunt',.8],[1.0,'gespannt',1.2,.2]]);
+    m.schau(k.position,.55);mf(m,t,[[0,'staunt',1],[.16,'strahlt',1.15,.2],[T1,'eifrig',1.4,.15]]);b.fokus(t<.45?k:m.k.kopf,{blende:.3})}}),
+// 19 „Nein, zu klein.“
+S('klein',16,'Nein,',0,-.06,b=>{const O=versteck(b,{weite:3,u:.80,ziel:[0,.4,-.6]}),m=osk(b,{zeichen:false}),n=L.nachbarin(b,NB),a=L.alter(b),k=klein(b),so=linker(b),li=b.punkt([.3,1.2,.7],'#ffe6c4',2.0,3.2),T1=b.zeit(16,'klein.'),X=-.05,Z=-1.02;
+  return t=>{O.licht(t+13);const e=b.dauer;kamBahn(b,t,[[0,[.40,.72,1.55],[.10,.30,-.95],43],[.42,[.40,.70,1.50],[.12,.21,-.95],43],[T1-.12,[.40,.62,1.30],[.13,.22,-.92],45],[e,[.38,.60,1.16],[.12,.22,-.92],45]]);
+    const na=K.plumps(m,t,-.12,()=>{});{const sc=t+.12;m.position.set(X,0,Z);m.rotation.set(0,.84,0);m.updateMatrixWorld(true);K.plumps(m,t,-.12,()=>{});const se=s1(t,.45,.85);if(se>0){m.fuss('r',m._p(-.20,.03+.07*se+.015*sin(t*5),lerp(.48,.66,se)),{knie:m._p(-.30,1.0,.5),spitze:-.10});m.updateMatrixWorld(true);zehen(m,'r',.30*sin(t*12)*se)}}
+    // flache Hand neben der Socke, Schuh darauf, gleich ausgerichtet
+    const F=m.k.fu_r.getWorldPosition(V()),h=s1(t,.25,.80);const H1=m._p(.12,.66,.40),H2=F.clone().add(m._r_(-.15,.03,.0)),H=mix(H1,H2,h);flach(m,'r',H,{finger:m._r_(-.10,.05,1),flaeche:V(0,1,0),ellbogen:m._r_(-.9,-.5,-.1)},.06,{dau:.25});frei(m,'l',[.34,.42,-.18],[.5,-.3,-.4],[0,-1,0],[.9,.1,-.4],.12,{spreiz:.3});
+    const hp=m.handpunkt('r',.085,.020);k.position.copy(hp).add(V(0,.004,-.035));k.rotation.set(0,m.rotation.y+.0,0);k.updateMatrixWorld(true);
+    hinter(n,a,t,1,[[.16,-2.10,.0],[.80,-2.16,-.42]]);n.schau(k.position,.8);a.schau(k.position,.8);mf(n,t,[[0,'gespannt'],[T1-.2,'prustet',1.3,.2]]);mf(a,t,[[0,'gespannt'],[T1-.1,'zagt',1,.2]]);
+    m.schauFolge(t,[[0,k.position.clone(),.85],[T1+.55,V(.1,.7,1.2),.8,.2],[T1+1.35,k.position.clone(),.85,.2]]);mf(m,t,[[0,'schreck',.9],[.40,'verdutzt',1,.15],[T1+.1,'ohweh',.9,.25],[T1+.75,'trocken',1.2,.25]]);b.fokus(t<T1-.1?m.k.kopf:t<T1+.75?k:m.k.kopf,{blende:.22})}}),
+// 20 „Seiner ist nicht dabei.“ letzter Schuh weg, Erde, Käfer; dann sein Gesicht
+S('leer',17,'Seiner',0,-.06,b=>{const O=versteck(b,{weite:3,u:1,bergN:320,ziel:[0,.3,-.6]}),m=osk(b),s=SH.schuh(b,'sandale',['#b8302f']),kf_=D.kaefer(b),so=linker(b),li=b.punkt([.3,1.4,.5],'#ffe6c4',1.8,3.2),TS=b.zeit(17,'dabei.')-.14,n=L.nachbarin(b,NB),a=L.alter(b);O.berg.G.visible=false;
+  const rest=[[-.62,-.10,2.0],[.66,-.05,.5],[-.72,.32,1.1],[.60,.42,2.8]].map(([x,z,r],i)=>{const q=O.berg.L[(i*7+3)%O.berg.L.length],g=SH.schuh(b,q[0],q[1]);g.position.set(x,hoeheV(x,z)+.004,z);g.rotation.y=r;return g});
+  return t=>{O.licht(t+15);const e=b.dauer;kamBahn(b,t,[[0,[.0,2.05,.42],[.0,.02,-.26],33],[TS-.0001,[.0,1.92,.38],[.0,.02,-.24],33],[TS,[.10,.86,1.05],[.02,.80,-.9],33],[e,[.08,.84,1.35],[.03,.72,-.9],34]]);
+    const u=s1(t,.12,.62),si=s1(t,TS+.05,TS+.75);K.kniet(m,0,-.92,0,t,{beugen:t<TS?.98:lerp(.22,.36,si),sitz:t<TS?0:.35,kopf:[t<TS?.22:lerp(-.02,.20,si),0,0]});
+    const Q=mix(V(.09,.008,-.42),V(.32,.42,-.56),u).add(V(0,.10*sin(PI*u),0));s.position.copy(Q);s.rotation.set(-.35*u,1.2+.6*u,.3*u,'YXZ');s.updateMatrixWorld(true);s.visible=t<TS;
+    if(t<TS){umfass(m,'l',s.localToWorld(V(0,.050,-.050)),{achse:V(0,0,1).applyQuaternion(s.quaternion),flaeche:V(0,-1,.05),ellbogen:m._r_(.9,.2,-.2)},{r:.030,f:.6});flach(m,'r',V(-.20,.012,-.58),{finger:V(.25,-.1,1),flaeche:V(0,-1,0),ellbogen:m._r_(-.9,.2,-.4)},.15,{spreiz:.25})}
+    else for(const q of ['l','r'])frei(m,q,[.30,.44,.10],[-.05,-1,.25],[-1,0,-.1],[.6,.1,-.9],.3);
+    for(const [q,w] of [['l',1],['r',-1]])m.k['oa_'+q].position.y-=.022*si;m.updateMatrixWorld(true);
+    const x=Math.max(0,t-.45),ks=x*.17;kf_.scale.setScalar(1.7);const w=.9+.35*sin(x*2.2);kf_.position.set(-.06+ks*.75,.006+hoeheV(0,-.1),-.34+ks*.55+.010*sin(x*4));kf_.rotation.y=w;kf_.lauf(x*26);
+    nett(n,-.92,-1.10,.75,t,{beugen:.16});nett(a,.95,-1.08,-.8,t,{beugen:.18});n.schau(V(0,0,-.1),.7);a.schau(V(0,0,-.1),.7);mf(n,t,[[0,'klein']]);mf(a,t,[[0,'klein']]);
+    m.schau(t<TS?V(0,0,-.1):mix(V(0,.1,.1),V(.1,.6,1.3),s1(t,TS+.75,TS+1.1)),.8);mf(m,t,[[0,'eifrig'],[TS-.1,'traurig',1.2,.2]]);b.fokus(t<TS?V(0,.02,-.24):m.k.kopf,{blende:.25});if(t>TS)mess(b,b._marken[0],t,'Shirt')}}),
+// 21 der Fuchs holt sich den linken Schuh
+S('klau',17,'dabei.',0,1.22,b=>{const O=versteck(b,{weite:3,u:1,bergN:0,ziel:[.2,.4,-1.4]}),m=osk(b),so=linker(b),f=new Fuchs(b),li=b.punkt([.5,1.2,-.2],'#ffe6c4',1.9,3.4),e=b.dauer;b.s.add(f);const FY=hoeheV(SHU[0]+.12,-2.6),bu=[];for(const [x,z,h] of [[SHU[0]+.62,-2.72,1.0],[SHU[0]-.32,-2.95,1.15]]){const g=new T.Group();g.position.set(x,FY-.03,z);b.s.add(g);W.busch(b,{pos:[0,0,0],hoehe:h,breit:.95,dicht:46,farbe:'#5f8538',eltern:g});bu.push(g)}
+  const Tn=.88,Tw=1.12,Th=1.22,Tg=1.72;
+  return t=>{O.licht(t+18);kamBahn(b,t,[[0,[.24,.80,1.05],[.17,.42,-1.5],47],[Th,[.24,.79,.95],[.17,.43,-1.5],47],[Th+.45,[.16,.82,.95],[.10,.52,-1.2],45],[e,[.14,.82,.85],[.08,.54,-1.2],44]]);
+    const vor=s1(t,.02,.52),zu=s1(t,Tw,Tw+.55),z=lerp(lerp(-3.02,-2.40,vor),-3.25,zu);f.position.set(SHU[0]+.10,FY,z);f.rotation.y=-.10;const sn=s1(t,.40,.62)*(1-s1(t,Tn+.02,Tw+.05)),be=s1(t,.36,Tn-.10)*(1-s1(t,Tn+.05,Tw+.10));f.visible=z>-3.2;f.stell({t:t+2,hals:.62*be+.06*zu,nick:.18*be+.05*sin(t*26)*sn,maul:.42*s1(t,Tn-.22,Tn-.06),ohr:[1,lerp(1,.5,pulse(t,[1.05],.1,.2))],lid:.78,geh:.7*sin(t*11)*(vor>0&&vor<1||zu>0&&zu<1?1:0)});f.updateMatrixWorld(true);
+    const S0=V(SHU[0],hoeheV(...SHU)+.004,SHU[1]);const g=s1(t,Tn-.04,Tn+.14);if(g>0){f.traegtSchuh(so,legS,{seit:-1,w:.04*sin(t*12)});const p=so.position.clone(),q=so.quaternion.clone();so.position.copy(S0).lerp(p,g);so.quaternion.setFromEuler(new T.Euler(0,.5,0)).slerp(q,g);so.updateMatrixWorld(true);so.visible=f.visible}else{so.position.copy(S0);so.rotation.set(0,.5,0);so.visible=true}
+    bu.forEach((q,i)=>{q.rotation.z=(i?1:-1)*.05*(sin(t*17)*(vor>0&&vor<1?1:0)+exp(-Math.max(0,t-Tw-.2)*4)*sin(t*24)*(t>Tw?1:0))});
+    const hoe=s1(t,Th,Th+.16),gr=s1(t,Tg-.36,Tg-.06),ta=pulse(t,[Tg,Tg+.18],.07,.08);K.kniet(m,-.10,-1.02,.10,t,{beugen:lerp(.36,.16,hoe)-.02*gr,sitz:.35,drehen:.42*gr,neigen:-.30*gr,kopf:[lerp(.24,.0,hoe),.28*hoe-.30*s1(t,Tg+.10,Tg+.28),0]});
+    const kn=q=>frei(m,q,[.30,.44,.10],[-.05,-1,.25],[-1,0,-.1],[.6,.1,-.9],.3);kn('r',-1);armMisch(m,'l',()=>kn('l',1),()=>flach(m,'l',V(.20,hoeheV(.20,-1.20)+.025+.05*(1-ta),-1.20),{finger:V(.75,-.15,-.55),flaeche:V(0,-1,0),ellbogen:V(.3,.6,.6)},.12,{spreiz:.35}),gr);
+    m.schauFolge(t,[[0,V(0,.05,-.2),.8],[Th+.02,V(1.2,.7,.4),.6,.10],[Tg-.34,V(.7,.1,-1.3),.6,.12],[Tg+.12,V(.05,.85,1.2),.9,.12]]);mf(m,t,[[0,'traurig',1.1],[Th,'verdutzt',1,.10],[Tg+.12,'schreck',1.2,.10]]);b.fokus(t<Th+.02?f.ko:m.k.kopf,{blende:.30})}}),
+// 22 „Jetzt hat wenigstens einer das ganze Paar!“ — endet genau in Bild 0
+S('paar',18,'„Jetzt',0,-.06,b=>{const O=garten(b,{}),m=L.oskar(b),f=new Fuchs(b),l=SH.schuh(b,'lauf',SH.F1.orange,{k:1.04}),r=SH.schuh(b,'lauf',SH.F1.orange,{seite:'r',k:1.04}),e=b.dauer,T1=b.zeit(18,'Paar!“'),TZ=b.zeit(18,'wenigstens')-.05,TK=T1+.34;b.s.add(f);
+  return t=>{const k=s1(t,TK,e+.02);kamBahn(b,t,[[0,[1.05,.70,2.95],[-.44,.78,-.60],50,0],[T1,[1.02,.70,2.80],[-.42,.80,-.60],49,0],[e,...KA]]);
+    if(k<=0){wo(m,OX,OZ,.42,DH);steh(m,OX,OZ,.36,t,{y:DH,beugen:.02,neigen:.02,kopf:[0,0,.03]});m.fuss('l',m._p(.12,0,.05),{drehung:.15});m.fuss('r',m._p(-.12,0,.10),{drehung:.15});m.updateMatrixWorld(true);zehen(m,'r',.25*Math.max(0,sin(t*9)))}
+    else misch(m,()=>{steh(m,OX,OZ,.36,t,{y:DH,beugen:.02,neigen:.02,kopf:[0,0,.03]});m.fuss('l',m._p(.12,0,.05),{drehung:.15});m.fuss('r',m._p(-.12,0,.10),{drehung:.15});m.updateMatrixWorld(true)},()=>kippelt(m,t-e,{k:1}),k);
+    m.schuhAn('l',k>.97);{const z=s1(t,TZ,TZ+.35)*(1-s1(t,T1+.10,T1+.38));if(z>0)armMisch(m,'r',()=>haeng(m,'r'),()=>frei(m,'r',[.40,1.10+.015*sin(t*7),.20],[.75,.25,-.35],[0,.8,.6],[.3,-.95,-.2],.12,{spreiz:.25}),z)}
+    f.position.set(BANK[0]-.06,BANK[3],BANK[1]-.10);f.rotation.y=BANK[2];f.stell({t,neig:.16*s1(t,.9,1.3),ohr:[1,1-.5*pulse(t,[1.5],.08,.2)],maul:.40,lid:.82});f.updateMatrixWorld(true);f.traegtSchuh(l,legS,{seit:-1,w:.03*sin(t*2)});r.position.set(BANK[0]+.30,BANK[3]+.002,BANK[1]+.36);r.rotation.set(0,1.75,0);
+    m.schauFolge(t,[[0,V(.9,1.7,2.6),.85],[T1+.20,V(.2,DH,.3),.8,.15],[TK+.10,b.cam.position.clone(),.7,.2]]);mf(m,t,[[0,'trocken',1.2],[T1+.12,'lakonisch',1.1,.2],[TK,'schreck',1.1,.12],[e-.12,'schrei',1,.12]]);m.reden(t,{worte:b.worte(18)});b.fokus(m.k.kopf,{blende:.10});mess(b,b._marken[0],t,'Shirt')}}),
+];
