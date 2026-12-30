@@ -178,6 +178,10 @@ const BODEN = Object.assign({
   e17_freibad: { rgb: [44, 26, 58], schlag: .54, kontakt: .74 }, e17_freibad_n: { rgb: [44, 26, 58], schlag: .36, kontakt: .74 }, e17_zimmer: { rgb: [30, 20, 52], schlag: .44, kontakt: .74 }, e17_kueche: { rgb: [58, 24, 34], schlag: .5, kontakt: .74 },
   // Folge 14: Haus mit Vorgarten (Schluessel mit Ansicht geht vor)
   e14_haus: { rgb: [30, 26, 50], schlag: .54, kontakt: .76, gras: .06 }, e14_haus_d: { rgb: [22, 22, 58], schlag: .4, kontakt: .74, gras: .06 }, e14_haus_z: { rgb: [22, 22, 58], schlag: .4, kontakt: .74, gras: .06 }, e14_haus_n: { rgb: [12, 14, 48], schlag: .44, kontakt: .74, gras: .06 }, e14_haus_a: { rgb: [44, 24, 58], schlag: .5, kontakt: .74, gras: .06 },
+  // Folge 18 (Schluessel mit Ansicht geht vor)
+  e18_bach: { rgb: [10, 26, 40], schlag: .56, kontakt: .8, gras: .1 }, e18_bach_n: { rgb: [10, 14, 46], schlag: .46, kontakt: .76, gras: .08 }, e18_bach_m: { rgb: [10, 14, 46], schlag: .46, kontakt: .76, gras: .08 },
+  e18_strasse: { rgb: [22, 20, 60], schlag: .46, kontakt: .74 }, e18_strasse_t: { rgb: [34, 24, 58], schlag: .54, kontakt: .74 },
+  e18_klein: { rgb: [58, 24, 34], schlag: .5, kontakt: .72 }, e18_klein_fn: { rgb: [16, 14, 50], schlag: .44, kontakt: .74 }, e18_klein_s: { rgb: [44, 40, 66], schlag: .44, kontakt: .72 }, e18_klein_g: { rgb: [10, 16, 44], schlag: .5, kontakt: .8, gras: .1 }, e18_klein_a: { rgb: [18, 18, 58], schlag: .44, kontakt: .74 }, e18_klein_l: { rgb: [18, 20, 50], schlag: .44, kontakt: .74 },
   // Folge 8, Kulissen Gruppe 2 (Schluessel mit Ansicht geht vor)
   e8_gondel: { rgb: [58, 22, 34], schlag: .5, kontakt: .74 }, e8_gondel_s: { rgb: [44, 18, 60], schlag: .44, kontakt: .74 }, e8_gondel_b: { rgb: [18, 16, 54], schlag: .42, kontakt: .74 },
   e8_strasse: { rgb: [40, 24, 58], schlag: .52, kontakt: .74 }, e8_strasse_h: { rgb: [26, 20, 62], schlag: .44, kontakt: .74 },
