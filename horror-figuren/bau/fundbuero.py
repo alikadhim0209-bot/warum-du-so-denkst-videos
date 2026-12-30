@@ -94,7 +94,7 @@ def ruth():
     f.striche_gesicht(falten=2).augen().mund(); ny, hy = f.g('Neck')[1], f.g('Hips')[1]
     f.haar(dict(stirn=44, pony=34, seite=-6, hinten=-38, dicke=.24, farbe='#8a6f5a', breite=13, wild=2.0, reihen=4, bausch=1.0)); brille(f, '#b3262c')
     hose(f, '#3c4250', .12); f.kleid('shoes03', ['#2a2024'])
-    t = fuell(f, lambda V: rumpfmaske(f, V, .9) & (V[:, 1] < ny + .05) | armteil(f, V, .95), .20, '#7a4a94', glatt=6, falten=.03); glatt_n(t); saum(f, t, '#5c3570', .055); kragen(f, '#8a58a4', .20, .46); return f
+    t = fuell(f, lambda V: rumpfmaske(f, V, .9) & (V[:, 1] < ny + .05) | armteil(f, V, .95), .20, '#7a4a94', glatt=6, falten=.03); glatt_n(t); saum(f, t, '#5c3570', .055); return f
 
 @fb
 def reisender():
