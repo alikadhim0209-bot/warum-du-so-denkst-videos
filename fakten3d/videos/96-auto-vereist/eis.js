@@ -1,0 +1,35 @@
+// Eis und Kleckse: Texturen (einmal gezeichnet) und Shaderteil für die Schalen über dem Auto
+import {T,malTex,zufall as zf} from 'fakten3d';const {sin,cos,PI,abs,hypot}=Math;
+// r = Farnkristalle, g = feine Nadeln/Korn, b = weiches Rauschen (Reihenfolge des Wachsens)
+let FT=null;export function frostTex(){if(FT)return FT;const N=1024,mach=()=>{const c=document.createElement('canvas');c.width=c.height=N;return[c,c.getContext('2d',{willReadFrequently:true})]};
+  const [ca,a]=mach(),[cb,g2]=mach(),[cc,g3]=mach();a.fillStyle=g2.fillStyle='#000';a.fillRect(0,0,N,N);g2.fillRect(0,0,N,N);a.lineCap='round';let z=0;const Z=()=>zf(z++,77);
+  const wdh=(x,y,r,fn)=>{for(const dx of [-N,0,N])for(const dy of [-N,0,N])if(x+dx>-r&&x+dx<N+r&&y+dy>-r&&y+dy<N+r)fn(dx,dy)};
+  const farn=(g,x,y,w,l,hell,tief)=>{const kr=(Z()-.5)*.9,n=Math.max(5,Math.round(l/7)),P=[[x,y]];let ww=w;for(let i=0;i<n;i++){ww+=kr/n;const p=P[P.length-1];P.push([p[0]+cos(ww)*l/n,p[1]+sin(ww)*l/n])}
+    g.strokeStyle=`rgba(255,255,255,${hell})`;for(let i=0;i<n;i++){g.lineWidth=(tief?1.6:3.2)*(1-i/n)+.7;g.beginPath();g.moveTo(...P[i]);g.lineTo(...P[i+1]);g.stroke()}
+    for(let i=1;i<n;i++){const f=1-i/n,L=l*(tief?.30:.42)*f**.8*(.7+.5*Z())+2,wi=w+kr*i/n;for(const s of [-1,1]){const q=wi+s*(.95+.15*Z());if(!tief&&L>16)farn(g,P[i][0],P[i][1],q,L,hell*.86,1);else{g.lineWidth=1.1;g.beginPath();g.moveTo(...P[i]);g.lineTo(P[i][0]+cos(q)*L,P[i][1]+sin(q)*L);g.stroke()}}}};
+  for(let k=0;k<62;k++){const x=Z()*N,y=Z()*N,w=Z()*PI*2,l=120+190*Z(),z0=z;wdh(x,y,l*1.1,(dx,dy)=>{z=z0;a.save();a.translate(dx,dy);farn(a,x,y,w,l,.62+.3*zf(k,5),0);a.restore()})}
+  for(let i=0;i<15000;i++){const x=zf(i,1)*N,y=zf(i,2)*N,w=zf(i,3)*PI,l=3+9*zf(i,4);g2.strokeStyle=`rgba(255,255,255,${.10+.38*zf(i,5)})`;g2.lineWidth=.8+zf(i,6);g2.beginPath();g2.moveTo(x,y);g2.lineTo(x+cos(w)*l,y+sin(w)*l);g2.stroke()}
+  const im=g3.createImageData(N,N),v=(x,y,n,s)=>{const X=Math.floor(x),Y=Math.floor(y);let u=x-X,w=y-Y;u=u*u*(3-2*u);w=w*w*(3-2*w);const h=(i,j)=>zf(((i%n+n)%n)+n*((j%n+n)%n),s);return (h(X,Y)*(1-u)+h(X+1,Y)*u)*(1-w)+(h(X,Y+1)*(1-u)+h(X+1,Y+1)*u)*w};
+  const A=a.getImageData(0,0,N,N).data,B=g2.getImageData(0,0,N,N).data;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=(y*N+x)*4,q=.55*v(x/128,y/128,8,31)+.30*v(x/48.76,y/48.76,21,32)+.15*v(x/16,y/16,64,33);im.data[i]=A[i];im.data[i+1]=B[i];im.data[i+2]=q*255;im.data[i+3]=255}
+  g3.putImageData(im,0,0);const t=new T.CanvasTexture(cc);t.colorSpace=T.NoColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;FT=t;return t}
+// Taubenkleckse: matt, cremeweiß, graugrüner Kern, Spritzer. Deckkraft im Alphakanal. 1 Kachel = 1,5 m
+let KT=null;export function klecksTex(){if(KT)return KT;const N=2048,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');g.fillStyle='rgba(244,238,220,0)';g.clearRect(0,0,N,N);
+  const form=(x,y,r,s,k=1)=>{g.beginPath();const n=72;for(let i=0;i<=n;i++){const w=i/n*2*PI,f=1+.17*sin(w*2+s)+.10*sin(w*3+s*2.3)+.02*sin(w*7+s*3.7)+.012*sin(w*11+s*1.3);const q=r*k*f;g.lineTo(x+cos(w)*q,y+sin(w)*q)}g.closePath()};
+  const kl=(x,y,r,s)=>{const m=Math.floor(zf(s,4)*2.6);g.fillStyle='#f3edda';for(let i=0;i<m;i++){const w=zf(s*17+i,5)*2*PI,l=r*(1.22+.45*zf(s*17+i,6)),q=r*(.05+.09*zf(s*17+i,7));g.beginPath();g.ellipse(x+cos(w)*l,y+sin(w)*l,q*(1.1+.9*zf(s+i,8)),q,w,0,7);g.fill()}
+    g.strokeStyle='#f3edda';g.lineCap='round';if(zf(s*5,10)<.65){const dx=(zf(s*5,11)-.5)*r*.7,le=r*(1.1+.75*zf(s*5,12)),b0=r*.42,b1=r*.13;g.beginPath();g.moveTo(x+dx-b0,y+r*.4);g.quadraticCurveTo(x+dx-b1,y+r*.95,x+dx-b1,y+le);g.arc(x+dx,y+le,b1,PI,0,true);g.quadraticCurveTo(x+dx+b1,y+r*.95,x+dx+b0,y+r*.4);g.fill()}
+    g.fillStyle='#c9c2aa';form(x+r*.03,y+r*.05,r*1.02,s);g.fill();g.fillStyle='#f6f1e2';form(x,y,r,s);g.fill();const cx=x+r*(zf(s,8)-.5)*.75,cy=y+r*(zf(s,9)-.5)*.75;g.save();g.translate(cx,cy);g.rotate(zf(s,14)*3);g.scale(1.9,.62);g.fillStyle='#8f9775';form(0,0,r*.20,s+4);g.fill();form(r*.27,r*.24,r*.10,s+5);g.fill();form(-r*.20,-r*.34,r*.075,s+6);g.fill();g.restore();g.fillStyle='rgba(255,254,248,.9)';form(x-r*.42,y-r*.42,r*.13,s+6);g.fill()};
+  const P=[];for(let i=0;P.length<20&&i<4000;i++){const x=zf(i,21)*N,y=zf(i,22)*N,r=74+170*zf(i,23)**1.8;let ok=x>r*1.75&&x<N-r*1.75&&y>r*1.75&&y<N-r*1.75;for(const p of P)if(hypot(p[0]-x,p[1]-y)<(p[2]+r)*.92){ok=false;break}if(ok)P.push([x,y,r])}P.forEach((p,i)=>kl(...p,i+1));
+  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;KT=t;return t}
+export const EISGL=`uniform sampler2D uFx,uKl;uniform float uE,uArt,uSicht,uGlow,uZeit,uDicht;uniform vec4 uLoch,uLoch2;uniform vec3 uFarbe;float eGlitz=0.;
+float lochM(vec4 L,vec2 p,vec3 t){vec2 d=(p-L.xy)/max(L.zw,vec2(1e-4));float l=pow(pow(abs(d.x),2.6)+pow(abs(d.y),2.6),1./2.6);l+=(t.b-.5)*.30+(t.g-.3)*.16+.05*sin(p.y*260.+t.b*9.);return l;}
+vec4 dicht(vec4 k,vec3 t,vec3 t2){if(uDicht<.01)return k;float c=smoothstep(.02,.30,uDicht*1.25-.55*t.b-.25*t2.b);vec3 u=vec3(.93,.915,.86)*(.86+.22*t2.g);float g=smoothstep(.0,.20,k.g-k.b*.0-.60);vec3 kk=mix(mix(vec3(.80,.80,.70),k.rgb,g),vec3(.97,.955,.90),.35);vec3 z=mix(u,kk,k.a*.8);return vec4(z,max(k.a,c));}
+void eisGlas(inout vec4 c,vec3 p,float f,float zv,float ym,float hy){bool v=(p.z>zv&&abs(p.x)<.70)||p.z<-1.45;vec2 q=v?p.xy*vec2(1.,1.5):p.zy*vec2(1.,1.2);
+ vec3 t=texture2D(uFx,q*.95+.13).rgb,t2=texture2D(uFx,q*2.3+.41).rgb;
+ if(uArt>1.5){vec4 k=texture2D(uKl,(v?p.xy*vec2(1.,1.35):p.zy)/1.35+vec2(.5,.12));k.rgb/=max(k.a,.001);k=dicht(k,t,t2);float a=k.a;if(p.z>zv){float l=min(lochM(uLoch,p.xy,t),lochM(uLoch2,p.xy,t2));a*=smoothstep(.94,1.02,l);}else if(!v)a*=.0;c=vec4(k.rgb,a*uE);return;}
+ vec2 e=abs(vec2(p.x/.64,(p.y-ym)/hy));float ecke=v?.42*max(e.x,e.y)+.40*min(1.,e.x*e.y)+.18*min(e.x,e.y):0.;float rand=1.-clamp(-f/.17,0.,1.);float w=v?mix(ecke,rand,.30):rand;
+ float d=uE*1.62-(1.-w)-(t.b-.5)*.42;float fue=smoothstep(.02,.34,d),far=smoothstep(-.20,.02,d)*smoothstep(.16,.62,t.r),fe=smoothstep(-.10,.10,d)*smoothstep(.2,.7,t2.r)*.7;
+ float a;vec3 co=uFarbe;if(uArt<.5){a=max(fue*(.95+.05*t.r),max(far,fe));co*=.56+.50*smoothstep(.15,.75,t.r)+.24*smoothstep(.2,.8,t2.r)+.10*t2.g;}else{a=max(fue*(.80+.14*t2.g),max(far*.96,fe*.8));co*=.80+.34*t.r+.12*t2.r;}
+ if(uArt>.5||uE>.0){vec2 g=floor(q*210.);float h=fract(sin(dot(g,vec2(127.1,311.7)))*43758.5453);vec2 r=fract(q*210.)-.5;float s=smoothstep(.985,1.,h)*smoothstep(.42,.0,length(r));float bl=.5+.5*sin(uZeit*3.+h*900.);eGlitz=s*bl*a*(uArt>.5?2.6:.35);}
+ if(p.z>zv&&abs(p.x)<.70){float l=min(lochM(uLoch,p.xy,t),lochM(uLoch2,p.xy,t2));float k=smoothstep(.90,1.06,l);a*=k;co*=1.+.22*smoothstep(1.35,1.03,l)*k;float st=smoothstep(.55,.95,t2.g+.4*sin(p.y*420.+p.x*9.))*smoothstep(.55,.98,l)*(1.-k);a=max(a,st*.35);}
+ c=vec4(co,a);}
+void eisBlech(inout vec4 c,vec3 p,vec3 n){if(uArt<1.5||abs(n.y)<.34||p.y<.62){c.a=0.;return;}vec4 k=texture2D(uKl,vec2(p.x,-p.z)/1.5+vec2(.37,.21));k.rgb/=max(k.a,.001);k=dicht(k,texture2D(uFx,p.xz*.9).rgb,texture2D(uFx,p.xz*2.1+.3).rgb);c=vec4(k.rgb,k.a*uE);}`;
