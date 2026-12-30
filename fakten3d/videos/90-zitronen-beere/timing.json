@@ -1,0 +1,720 @@
+{
+ "vorlaeufig": true,
+ "dauer": 71.382,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Zitronenspalte Nummer fünf, und sie lächelt immer noch!",
+   "start": 0.12,
+   "ende": 3.302,
+   "woerter": [
+    {
+     "w": "Zitronenspalte",
+     "start": 0.12,
+     "ende": 0.838
+    },
+    {
+     "w": "Nummer",
+     "start": 0.868,
+     "ende": 1.25
+    },
+    {
+     "w": "fünf,",
+     "start": 1.28,
+     "ende": 1.578
+    },
+    {
+     "w": "und",
+     "start": 1.608,
+     "ende": 1.864
+    },
+    {
+     "w": "sie",
+     "start": 1.894,
+     "ende": 2.15
+    },
+    {
+     "w": "lächelt",
+     "start": 2.18,
+     "ende": 2.604
+    },
+    {
+     "w": "immer",
+     "start": 2.634,
+     "ende": 2.974
+    },
+    {
+     "w": "noch!",
+     "start": 3.004,
+     "ende": 3.302
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Und Gurken-Bernd?",
+   "start": 4.052,
+   "ende": 4.972,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 4.052,
+     "ende": 4.308
+    },
+    {
+     "w": "Gurken-Bernd?",
+     "start": 4.338,
+     "ende": 4.972
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Verzieht das Gesicht.",
+   "start": 5.222,
+   "ende": 6.428,
+   "woerter": [
+    {
+     "w": "Verzieht",
+     "start": 5.222,
+     "ende": 5.688
+    },
+    {
+     "w": "das",
+     "start": 5.718,
+     "ende": 5.974
+    },
+    {
+     "w": "Gesicht.",
+     "start": 6.004,
+     "ende": 6.428
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Raus!",
+   "start": 6.678,
+   "ende": 6.976,
+   "woerter": [
+    {
+     "w": "Raus!",
+     "start": 6.678,
+     "ende": 6.976
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Was lutscht sie da?",
+   "start": 8.026,
+   "ende": 9.266,
+   "woerter": [
+    {
+     "w": "Was",
+     "start": 8.026,
+     "ende": 8.282
+    },
+    {
+     "w": "lutscht",
+     "start": 8.312,
+     "ende": 8.736
+    },
+    {
+     "w": "sie",
+     "start": 8.766,
+     "ende": 9.022
+    },
+    {
+     "w": "da?",
+     "start": 9.052,
+     "ende": 9.266
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Etwas Rotes!",
+   "start": 10.316,
+   "ende": 11.026,
+   "woerter": [
+    {
+     "w": "Etwas",
+     "start": 10.316,
+     "ende": 10.656
+    },
+    {
+     "w": "Rotes!",
+     "start": 10.686,
+     "ende": 11.026
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Bernd klaut sich auch eins.",
+   "start": 14.276,
+   "ende": 15.97,
+   "woerter": [
+    {
+     "w": "Bernd",
+     "start": 14.276,
+     "ende": 14.616
+    },
+    {
+     "w": "klaut",
+     "start": 14.646,
+     "ende": 14.986
+    },
+    {
+     "w": "sich",
+     "start": 15.016,
+     "ende": 15.314
+    },
+    {
+     "w": "auch",
+     "start": 15.344,
+     "ende": 15.642
+    },
+    {
+     "w": "eins.",
+     "start": 15.672,
+     "ende": 15.97
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Revanche!",
+   "start": 18.22,
+   "ende": 18.686,
+   "woerter": [
+    {
+     "w": "Revanche!",
+     "start": 18.22,
+     "ende": 18.686
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Er beißt in die Zitrone und strahlt!",
+   "start": 18.936,
+   "ende": 22.344,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 18.936,
+     "ende": 19.15
+    },
+    {
+     "w": "beißt",
+     "start": 19.18,
+     "ende": 19.52
+    },
+    {
+     "w": "in",
+     "start": 19.55,
+     "ende": 19.764
+    },
+    {
+     "w": "die",
+     "start": 19.794,
+     "ende": 20.05
+    },
+    {
+     "w": "Zitrone",
+     "start": 20.08,
+     "ende": 20.504
+    },
+    {
+     "w": "und",
+     "start": 21.634,
+     "ende": 21.89
+    },
+    {
+     "w": "strahlt!",
+     "start": 21.92,
+     "ende": 22.344
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Gewonnen!",
+   "start": 22.594,
+   "ende": 23.06,
+   "woerter": [
+    {
+     "w": "Gewonnen!",
+     "start": 22.594,
+     "ende": 23.06
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Jetzt eine eigene saure Gurke!",
+   "start": 24.91,
+   "ende": 26.73,
+   "woerter": [
+    {
+     "w": "Jetzt",
+     "start": 24.91,
+     "ende": 25.25
+    },
+    {
+     "w": "eine",
+     "start": 25.28,
+     "ende": 25.578
+    },
+    {
+     "w": "eigene",
+     "start": 25.608,
+     "ende": 25.99
+    },
+    {
+     "w": "saure",
+     "start": 26.02,
+     "ende": 26.36
+    },
+    {
+     "w": "Gurke!",
+     "start": 26.39,
+     "ende": 26.73
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Süß?!",
+   "start": 28.98,
+   "ende": 29.236,
+   "woerter": [
+    {
+     "w": "Süß?!",
+     "start": 28.98,
+     "ende": 29.236
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Nächstes Fass:",
+   "start": 29.986,
+   "ende": 30.78,
+   "woerter": [
+    {
+     "w": "Nächstes",
+     "start": 29.986,
+     "ende": 30.452
+    },
+    {
+     "w": "Fass:",
+     "start": 30.482,
+     "ende": 30.78
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "auch süß!",
+   "start": 31.03,
+   "ende": 31.614,
+   "woerter": [
+    {
+     "w": "auch",
+     "start": 31.03,
+     "ende": 31.328
+    },
+    {
+     "w": "süß!",
+     "start": 31.358,
+     "ende": 31.614
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "„Hast du Zucker reingekippt?“ Sie kostet.",
+   "start": 33.364,
+   "ende": 36.658,
+   "woerter": [
+    {
+     "w": "„Hast",
+     "start": 33.364,
+     "ende": 33.662
+    },
+    {
+     "w": "du",
+     "start": 33.692,
+     "ende": 33.906
+    },
+    {
+     "w": "Zucker",
+     "start": 33.936,
+     "ende": 34.318
+    },
+    {
+     "w": "reingekippt?“",
+     "start": 34.348,
+     "ende": 34.94
+    },
+    {
+     "w": "Sie",
+     "start": 35.99,
+     "ende": 36.246
+    },
+    {
+     "w": "kostet.",
+     "start": 36.276,
+     "ende": 36.658
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "„Zuckersüß!“ Süße Gurken kauft keiner!",
+   "start": 36.908,
+   "ende": 40.558,
+   "woerter": [
+    {
+     "w": "„Zuckersüß!“",
+     "start": 36.908,
+     "ende": 37.416
+    },
+    {
+     "w": "Süße",
+     "start": 39.066,
+     "ende": 39.364
+    },
+    {
+     "w": "Gurken",
+     "start": 39.394,
+     "ende": 39.776
+    },
+    {
+     "w": "kauft",
+     "start": 39.806,
+     "ende": 40.146
+    },
+    {
+     "w": "keiner!",
+     "start": 40.176,
+     "ende": 40.558
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Also alles gratis!",
+   "start": 41.408,
+   "ende": 42.488,
+   "woerter": [
+    {
+     "w": "Also",
+     "start": 41.408,
+     "ende": 41.706
+    },
+    {
+     "w": "alles",
+     "start": 41.736,
+     "ende": 42.076
+    },
+    {
+     "w": "gratis!",
+     "start": 42.106,
+     "ende": 42.488
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Jeder verzieht das Gesicht.",
+   "start": 44.538,
+   "ende": 46.114,
+   "woerter": [
+    {
+     "w": "Jeder",
+     "start": 44.538,
+     "ende": 44.878
+    },
+    {
+     "w": "verzieht",
+     "start": 44.908,
+     "ende": 45.374
+    },
+    {
+     "w": "das",
+     "start": 45.404,
+     "ende": 45.66
+    },
+    {
+     "w": "Gesicht.",
+     "start": 45.69,
+     "ende": 46.114
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Warum stehen alle nochmal an?",
+   "start": 47.264,
+   "ende": 49.042,
+   "woerter": [
+    {
+     "w": "Warum",
+     "start": 47.264,
+     "ende": 47.604
+    },
+    {
+     "w": "stehen",
+     "start": 47.634,
+     "ende": 48.016
+    },
+    {
+     "w": "alle",
+     "start": 48.046,
+     "ende": 48.344
+    },
+    {
+     "w": "nochmal",
+     "start": 48.374,
+     "ende": 48.798
+    },
+    {
+     "w": "an?",
+     "start": 48.828,
+     "ende": 49.042
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Eine Stunde später, die allerletzte Gurke.",
+   "start": 52.992,
+   "ende": 55.392,
+   "woerter": [
+    {
+     "w": "Eine",
+     "start": 52.992,
+     "ende": 53.29
+    },
+    {
+     "w": "Stunde",
+     "start": 53.32,
+     "ende": 53.702
+    },
+    {
+     "w": "später,",
+     "start": 53.732,
+     "ende": 54.114
+    },
+    {
+     "w": "die",
+     "start": 54.144,
+     "ende": 54.4
+    },
+    {
+     "w": "allerletzte",
+     "start": 54.43,
+     "ende": 55.022
+    },
+    {
+     "w": "Gurke.",
+     "start": 55.052,
+     "ende": 55.392
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Sauer!",
+   "start": 57.642,
+   "ende": 57.982,
+   "woerter": [
+    {
+     "w": "Sauer!",
+     "start": 57.642,
+     "ende": 57.982
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "Die waren immer sauer!",
+   "start": 58.232,
+   "ende": 59.598,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 58.232,
+     "ende": 58.488
+    },
+    {
+     "w": "waren",
+     "start": 58.518,
+     "ende": 58.858
+    },
+    {
+     "w": "immer",
+     "start": 58.888,
+     "ende": 59.228
+    },
+    {
+     "w": "sauer!",
+     "start": 59.258,
+     "ende": 59.598
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "Und sie?",
+   "start": 61.148,
+   "ende": 61.69,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 61.148,
+     "ende": 61.404
+    },
+    {
+     "w": "sie?",
+     "start": 61.434,
+     "ende": 61.69
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "text": "Wusste es die ganze Zeit!",
+   "start": 61.94,
+   "ende": 63.55,
+   "woerter": [
+    {
+     "w": "Wusste",
+     "start": 61.94,
+     "ende": 62.322
+    },
+    {
+     "w": "es",
+     "start": 62.352,
+     "ende": 62.566
+    },
+    {
+     "w": "die",
+     "start": 62.596,
+     "ende": 62.852
+    },
+    {
+     "w": "ganze",
+     "start": 62.882,
+     "ende": 63.222
+    },
+    {
+     "w": "Zeit!",
+     "start": 63.252,
+     "ende": 63.55
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "text": "Wunderbeere!",
+   "start": 64.4,
+   "ende": 64.992,
+   "woerter": [
+    {
+     "w": "Wunderbeere!",
+     "start": 64.4,
+     "ende": 64.992
+    }
+   ]
+  },
+  {
+   "nr": 25,
+   "text": "Damit schmeckt Saures eine Weile süß.",
+   "start": 65.242,
+   "ende": 67.474,
+   "woerter": [
+    {
+     "w": "Damit",
+     "start": 65.242,
+     "ende": 65.582
+    },
+    {
+     "w": "schmeckt",
+     "start": 65.612,
+     "ende": 66.078
+    },
+    {
+     "w": "Saures",
+     "start": 66.108,
+     "ende": 66.49
+    },
+    {
+     "w": "eine",
+     "start": 66.52,
+     "ende": 66.818
+    },
+    {
+     "w": "Weile",
+     "start": 66.848,
+     "ende": 67.188
+    },
+    {
+     "w": "süß.",
+     "start": 67.218,
+     "ende": 67.474
+    }
+   ]
+  },
+  {
+   "nr": 26,
+   "text": "Und jetzt?",
+   "start": 68.224,
+   "ende": 68.85,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 68.224,
+     "ende": 68.48
+    },
+    {
+     "w": "jetzt?",
+     "start": 68.51,
+     "ende": 68.85
+    }
+   ]
+  },
+  {
+   "nr": 27,
+   "text": "Nimmt sie noch eine!",
+   "start": 69.1,
+   "ende": 70.382,
+   "woerter": [
+    {
+     "w": "Nimmt",
+     "start": 69.1,
+     "ende": 69.44
+    },
+    {
+     "w": "sie",
+     "start": 69.47,
+     "ende": 69.726
+    },
+    {
+     "w": "noch",
+     "start": 69.756,
+     "ende": 70.054
+    },
+    {
+     "w": "eine!",
+     "start": 70.084,
+     "ende": 70.382
+    }
+   ]
+  }
+ ]
+}
