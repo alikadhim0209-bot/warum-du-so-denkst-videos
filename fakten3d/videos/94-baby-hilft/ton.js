@@ -40,13 +40,13 @@ a(A(10),0,'effekt-wisch_schnell',.18),tapp(A(10),0,1.0,.34),a(A(11),-1.0,'alltag
 // 13 Warum?
 a(A(11,'mehr'),.10,'effekt-squeak',.10),a(A(12),.95,'alltag-seufzer_mann',.18),
 // 14 Versuch
-a(A(13,'kleinen'),.30,'alltag-holzklotz',.16),a(A(13,'einer'),0,'effekt-plopp',.18),a(A(13,'deutlich'),-.07,'effekt-wisch_schnell',.24),a(A(13,'seltener'),.05,'effekt-ding',.10),
+a(A(13,'kleinen'),.30,'alltag-holzklotz',.16),a(A(13,'einer'),0,'effekt-plopp',.18),a(A(13,'seltener'),.05,'effekt-ding',.10),
 // 15 Klack, Wasser, Einwickeln
 a(klack,.06,'alltag-klick_trocken',.50),a(klack,.14,'horror-station4_wasser_schiesst',.20,{dauer:2.6,raus:.5}),a(A(15),.08,'mensch-erschrecken_mann',.24),a(A(15),.52,'neu-waesche_flattert',.26),a(A(15),.62,'effekt-boing',.14),tapp(A(15),.55,1.4,.18),
 // 16 Handy
 a(A(16,'rutscht'),0,'neu-socken_rutschen',.16),a(A(16,'rutscht'),.36,'neu-klaps_stoff',.22),a(A(16,'rutscht'),.70,'neu-klaps_stoff',.24),a(A(16,'rutscht'),1.18,'alltag-ablegen_weich',.34),a(A(16,'rutscht'),1.30,'mensch-erschrecken_mann_2',.18),
 // 17 Strahl wandert
-fl('horror-station4_wasser_schiesst',A(16,'weg'),1.0,A(17),.10,{von:.5,rein:.2,raus:.3}),a(A(17),-2.17,'effekt-wasser_platsch',.30),a(A(17),-1.18,'effekt-splash',.26),
+fl('horror-station4_wasser_schiesst',A(16,'weg'),1.0,A(17),.10,{von:.5,rein:.2,raus:.3}),a(A(17),-2.57,'effekt-wasser_platsch',.28),a(A(17),-1.77,'effekt-splash',.26),a(A(17),-1.02,'effekt-wasser_platsch',.26),
 // 18 Mila steht auf: Spannung, Herzschlag
 a(A(17,'steht'),.35,'alltag-stoff_wolle',.10),{klang:'mensch-herzschlag_laut',ab:A(18),versatz:.45,von:8.9,dauer:2.6,vol:.24,rein:.05,raus:.2},
 // 19 Socke, Hasenohr, um den Reifen
@@ -58,4 +58,4 @@ a(A(19,'fiel'),.0,'neu-socken_rutschen',.14),a(A(19,'fiel'),.28,'neu-klaps_stoff
 // 22 Hase fliegt
 a(A(21,'wirft'),.16,'effekt-whoosh_sanft',.26),a(A(21,'wirft'),.62,'effekt-wisch_schnell',.18),a(A(21,'wirft'),.30,'mensch-erschrecken_mann_2',.14),a(A(22),.40,'mensch-baby_kichert_1',.26,{von:.7,dauer:1.6,raus:.2}),a(A(22,'absichtlich'),.05,'effekt-glitzer',.12),
 // 23 Sturz zurück in Bild 0
-a(wer,.35,'effekt-swish',.16),a(A(23,'rein'),.12,'effekt-creak',.18),a(A(23,'rein'),.62,'effekt-whoosh2',.22,{raus:.05}),a(A(23,'rein'),.60,'alltag-ablegen_weich',.20)];
+a(wer,.35,'effekt-swish',.16),a(A(23,'rein'),.12,'effekt-creak',.18),a(A(23,'rein'),.62,'effekt-whoosh2',.22,{raus:.05}),a(A(23,'rein'),-.57,'alltag-ablegen_weich',.20)];

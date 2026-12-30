@@ -8,13 +8,13 @@ const CG=new T.Color(GRUEN),CH=new T.Color(HELL),CD=new T.Color(DUNKEL);
 let NT;const strick=()=>{if(NT)return NT;const n=128,d=new Uint8Array(n*n*4);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const u=(x/n*8)%1,v=(y/n*8)%1,s=u<.5?1:-1,uu=abs((u%.5)*4-1),h=(1-uu*uu)*(.55+.45*cos((v+s*(u%.5)*1.1)*2*PI));const i=(y*n+x)*4;d[i]=d[i+1]=d[i+2]=clamp(h)*255;d[i+3]=255}NT=new T.DataTexture(d,n,n,T.RGBAFormat);NT.wrapS=NT.wrapT=T.RepeatWrapping;NT.magFilter=T.LinearFilter;NT.minFilter=T.LinearMipmapLinearFilter;NT.generateMipmaps=true;NT.repeat.set(3,7);NT.needsUpdate=true;return NT};
 // Formen: Mittellinie in Metern (Bund -> Spitze), liegt etwa in der xz-Ebene, Unterseite y=0. welle = Knautschen
 const FORM=[
- {l:[[-.02,.012,-.15],[-.012,.014,-.08],[0,.013,-.01],[.03,.013,.045],[.095,.012,.075],[.15,.010,.072]],w:.4},
+ {l:[[-.085,.011,-.120],[-.045,.018,-.080],[.0,.013,-.030],[.018,.012,.030],[.070,.014,.062],[.135,.009,.030]],w:1.25},
  {l:[[.05,.012,-.12],[-.005,.020,-.09],[-.02,.026,-.03],[.012,.020,.03],[.06,.013,.055],[.115,.012,.02]],w:1},
  {l:[[-.09,.016,-.05],[-.05,.040,-.04],[0,.046,-.01],[.03,.030,.035],[.0,.016,.075],[-.055,.012,.085]],w:1.3},
  {l:[[.0,.012,-.13],[.03,.016,-.07],[.02,.030,-.01],[-.03,.026,.03],[-.075,.014,.02],[-.12,.012,-.03]],w:.8}];
-const schlauch=(P,{welle=.6,saat=1,flach=.40,b=.040,N=44,K=16,boden=true}={})=>{const c=new T.CatmullRomCurve3(P.map(p=>p.isVector3?p:V(...p)),false,'centripetal'),pos=[],col=[],uv=[],ix=[];let a=V(0,1,0);const F=new T.Color();
+const schlauch=(P,{welle=.6,saat=1,flach=.25,b=.049,N=44,K=16,boden=true}={})=>{const c=new T.CatmullRomCurve3(P.map(p=>p.isVector3?p:V(...p)),false,'centripetal'),pos=[],col=[],uv=[],ix=[];let a=V(0,1,0);const F=new T.Color();
   for(let i=0;i<=N;i++){const u=i/N,p=c.getPointAt(u),t=c.getTangentAt(u);a=a.clone().addScaledVector(t,-a.dot(t)).normalize();const q=t.clone().cross(a);
-    let br=b*(.94+.06*cos(u*PI*2))*(1+.16*exp(-(((u-.52)/.10)**2)));if(u>.86)br*=Math.sqrt(Math.max(.0,1-((u-.86)/.142)**2));if(u<.02)br*=1.04;const kn=welle*.10*(sin(u*31+saat*2)*.6+sin(u*53+saat)*.4);
+    let br=b*(.94+.06*cos(u*PI*2))*(1+.30*exp(-(((u-.55)/.09)**2)));if(u>.86)br*=Math.sqrt(Math.max(.0,1-((u-.86)/.142)**2));br*=1+.16*exp(-u/.05);const kn=welle*.10*(sin(u*31+saat*2)*.6+sin(u*53+saat)*.4);
     const ring=Math.floor(u*15);if(u<.10)F.copy(CD);else if(u>.88||abs(u-.53)<.035)F.copy(CD);else F.copy(ring%2?CH:CG);
     for(let j=0;j<=K;j++){const w=j/K*2*PI,x=cos(w)*br*(1+kn*.5*sin(w*2+u*9)),h=sin(w)*br*flach*(1+.22*exp(-(((u-.52)/.12)**2)))*(1+kn)+welle*.0035*sin(u*44+w*2+saat*3);const y=p.y+a.y*h+q.y*x;pos.push(p.x+a.x*h+q.x*x,boden?Math.max(.0008,y):y,p.z+a.z*h+q.z*x);col.push(F.r,F.g,F.b);uv.push(j/K,u)}}
   for(let i=0;i<N;i++)for(let j=0;j<K;j++){const A=i*(K+1)+j,B=A+K+1;ix.push(A,B,B+1,A,B+1,A+1)}

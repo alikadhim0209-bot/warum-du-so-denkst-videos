@@ -23,8 +23,8 @@ export function garten(b,{gras=2600,blick=[0,.8],mitte=[0,0,.5],weite=5.2,papa=t
     for(const x of [LEINE.x0,LEINE.x1]){B.rohr([[x,0,LEINE.z],[x,LEINE.y+.10,LEINE.z]],.032,'lack:#f4f1e6',{seg:14});B.kug(.045,'lack:#f4f1e6',[x,LEINE.y+.13,LEINE.z])}B.rohr(Array.from({length:21},(_,i)=>{const x=lerp(LEINE.x0,LEINE.x1,i/20);return[x,leineY(x),LEINE.z]}),.006,'seide:#ffffff',{seg:6});
     // Wasserhahn an der Holzsäule
     B.q(.11,.92,.11,'holz:#a87a4a',[HAHN[0],0,HAHN[2]],null,{r:.008});B.q(.14,.03,.14,'holz:#94683c',[HAHN[0],.92,HAHN[2]],null,{r:.006});B.rohr([[HAHN[0],.74,HAHN[2]+.05],[HAHN[0],.74,HAHN[2]+.15],[HAHN[0],.69,HAHN[2]+.185],[HAHN[0],.63,HAHN[2]+.185]],.014,'gold:#d2a545',{seg:12});
-    // Schlauch vom Hahn (grün) durchs Gras zum Sprenger, hinten um die Bäume
-    B.rohr([[HAHN[0],.63,HAHN[2]+.185],[HAHN[0]-.02,.25,HAHN[2]+.22],[HAHN[0]-.25,.03,HAHN[2]-.1],[1.6,.025,-1.75],[0,.025,-1.6],[-1.6,.025,-1.7],[-2.9,.025,-.9],[-3.35,.025,.4],[SPR[0]-.05,.045,SPR[2]-.10]],.016,'gummi:#3f9a4c',{seg:10});
+    // Schlauch: vom Hahn nach rechts in die Hecke, links aus der Hecke zum Sprenger. Dunkel, in Bögen, nie quer über den Rasen
+    B.rohr([[HAHN[0],.63,HAHN[2]+.185],[HAHN[0]+.03,.30,HAHN[2]+.22],[HAHN[0]+.22,.03,HAHN[2]+.18],[HAHN[0]+.75,.022,HAHN[2]-.25],[HAHN[0]+1.3,.022,HAHN[2]+.10],[HAHN[0]+2.1,.022,HAHN[2]-.55],[HAHN[0]+3.6,.022,HAHN[2]-.3]],.018,'gummi:#2f5636',{seg:10});B.rohr([[SPR[0]-.05,.045,SPR[2]-.10],[SPR[0]-.30,.022,SPR[2]-.42],[SPR[0]-.85,.022,SPR[2]-.38],[SPR[0]-1.35,.022,SPR[2]-.95],[SPR[0]-2.1,.022,SPR[2]-.8],[SPR[0]-3.1,.022,SPR[2]-1.2]],.018,'gummi:#2f5636',{seg:10});
     // Spielsachen
     B.dreh([[.0,0],[.075,0],[.10,.15],[.107,.155],[.107,.165],[.098,.165],[.074,.012],[0,.012]],'lack:#ef4b3a',[2.15,0,1.5],null,{seg:30});B.rohr([[2.05,.155,1.5],[2.07,.27,1.5],[2.15,.31,1.5],[2.23,.27,1.5],[2.25,.155,1.5]],.006,'lack:#ffd23a',{seg:8});
     for(const [x,z,c,r] of [[1.62,2.42,'#2f7fd6',.3],[1.74,2.34,'#ffc928',.9],[1.67,2.38,'#e8453a',.1]])B.q(.095,.095,.095,'lack:'+c,[x,c==='#e8453a'?.115:.018,z],[0,r,0],{r:.010});

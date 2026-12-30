@@ -19,6 +19,7 @@ export function versuch(b){const f=L.forscher(b),c=L.probekind(b),m=L.mutter(b),
    if(t<TN+.02)klammerLiegt(k);else{const hp=c.handpunkt('r',.085,.02);const w=s1(t,TN+.02,TN+.25);k.position.lerpVectors(V(KL.x,.012,KL.z),hp.clone().add(V(-.10,-.01,0)),w);k.rotation.set(0,.35*(1-w),.12*w);if(he>.5)strecken(f,'l',k.position.clone().add(V(-.10,.05,0)),{st:.985,f:.5*s1(t,TR-.1,TR+.1),fl:V(.2,-1,0),ell:V(-.2,.3,-1),u:s1(t,TR-.35,TR)})}
    f.schau(t<TR-.2?k.position:haut(c,0,6.9),1);mf(f,t+2,[[0,'aechzt',1.7],[2+TR-.15,'strahlt',1.8,.2]],{kopf:false,lidschlag:false});c.schau(t<TN?k.position:haut(f,0,6.9),1);mf(c,t+2,[[0,'eifrig',1.4],[2+TR-.1,'milagrinst',1.3,.2]],{kopf:false,lidschlag:false});f.gl()}
   else{const x=t-TS;klammerLiegt(k);strecktSich(f,t+1,KP,0,s1(x,-.2,.35)*(.93+.07*sin(x*5)));kindSitzt(c,t,0,-1.15,{kopf:[-.12,0,lerp(0,.30,s1(x,.8,1.2))],wipp:.3});f.schau(x<1.0?k.position:haut(c,0,6.9),1);mf(f,t+2,[[0,'aechzt',1.7],[2+TS+1.0,'verzweifelt',1.8,.2]],{kopf:false,lidschlag:false});c.schau(haut(f,0,6.9),1);mf(c,t+2,[[0,'wach',1.2],[2+TS+.7,'egal',1.4,.2]],{kopf:false,lidschlag:false})}
-  m.schau(haut(c,0,6.9),1);const A=[[0,[.06,.98,3.35],[.03,.60,0],36],[TS,[.05,.95,3.2],[.02,.58,0],36]],q=clamp((t-TS+.14)/.28);kamBahn(b,t,[...A,[E,[.16,.92,3.15],[.14,.58,0],36]]);
-  if(q>0&&q<1){const w=sin(PI*q),d=q<.5?w:-w;b.kamera([.05+.1*d,.95,3.2],[.02+3.0*d,.58,0],36,{t});b.cam.updateMatrixWorld(true);wisch(b,t,z=>{const qq=clamp((z-TS+.14)/.28),ww=sin(PI*qq),dd=qq<.5?ww:-ww;return[[.05+.1*dd,.95,3.2],[.02+3.0*dd,.58,0],36]})}
+  m.schau(haut(c,0,6.9),1);
+  // harter Schnitt statt Reißschwenk: Kind und Klammer sind in jedem Bild zu sehen
+  if(t<TS)kamBahn(b,t,[[0,[.06,.98,3.35],[.03,.60,0],36],[TS,[.05,.95,3.2],[.02,.58,0],36]]);else kamBahn(b,t,[[TS,[.10,.86,3.05],[.19,.52,.1],37],[E,[.12,.84,2.88],[.20,.51,.1],37]]);
   b.fokus(haut(c,0,6.9))}}
