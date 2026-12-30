@@ -128,7 +128,7 @@ def fremder():
     for i in range(5):
         for x in (-.33, .33):
             y = hy - .15 + i*.78; q = P[np.hypot(P[:, 0] - x, P[:, 1] - y) < .22]; z = q[:, 2].max(); f.an('Spine1' if i > 2 else 'Spine' if i else 'Hips', dreh([(0, .075), (.05, .07), (.085, .045), (.095, 0)], 18, p=[x, y, z - .012], farbe='#c99a3a', rot=rotx(90)), name='knopf')
-    halstuch(f, '#a5792f'); kragen(f, '#8d8b8e', .56, .58, auf=7, r0=.62, r1=.68); return hut_rund(f, '#3a2536', '#1e1420')
+    halstuch(f, '#35343a'); kragen(f, '#8d8b8e', .56, .58, auf=7, r0=.62, r1=.68); return hut_rund(f, '#3a2536', '#1e1420')
 
 @fb
 def ruth():
