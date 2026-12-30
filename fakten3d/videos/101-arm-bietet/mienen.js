@@ -55,6 +55,8 @@ sauer:[{eyeBlink:.56,eyeSquint:.75,cheekSquint:.85,noseSneer:1.0,browDown:1.1,br
 strahlt:[{mouthSmile:1.0,jawOpen:.13,mouthUpperUp:.46,mouthLowerDown:.12,mouthStretch:.12,cheekSquint:.46,eyeSquint:.12,browOuterUp:.46,browInnerUp:.34,mouthDimple:.35},{rot:.16,blinz:.25}],
 strahltw:[{mouthSmile:1.0,jawOpen:.16,mouthUpperUp:.42,mouthLowerDown:.12,mouthStretch:.10,cheekSquint:.36,eyeWide:.30,browOuterUp:.60,browInnerUp:.42,mouthDimple:.6},{rot:.16,blinz:0}],
 kautw:[{mouthSmile:.55,mouthPress:.24,cheekSquint:.20,eyeWide:.18,browOuterUp:.50,browInnerUp:.30},{blinz:0,leben:t=>({r:{jawOpen:.12*abs(sin(t*9)),mouthLeft:.20*sin(t*9),mouthRight:-.20*sin(t*9)},kopf:[.012*sin(t*18),0,0]})}],
+lieb:[{mouthSmile:.74,jawOpen:.09,mouthUpperUp:.22,mouthDimple:.55,cheekSquint:.42,eyeSquint:.10,browInnerUp:.30,browOuterUp:.26},{rot:.22,blinz:.25}],
+freude:[{mouthSmile:.80,jawOpen:.22,mouthUpperUp:.24,mouthDimple:.4,cheekSquint:.42,eyeSquint:.05,browOuterUp:.50,browInnerUp:.34},{rot:.16,blinz:.1}],
 jubelw:[{mouthSmile:1.0,jawOpen:.40,cheekSquint:.40,eyeWide:.22,browOuterUp:.66,browInnerUp:.44,mouthUpperUp:.38,mouthDimple:.5},{rot:.16,blinz:0}],
 schmeckt:[{mouthSmile:.72,cheekSquint:.40,eyeSquint:.12,browOuterUp:.40,browInnerUp:.30,mouthPress:.10,mouthDimple:.4},{rot:.14,blinz:.4}],
 halbsauer:[{eyeBlink:.42,eyeSquint:.40,cheekSquint:.40,noseSneer:.36,browDown:.46,browInnerUp:.30,mouthPucker:.46,mouthSmile:.30,mouthPress:.18},{blinz:.1,rot:.15}],

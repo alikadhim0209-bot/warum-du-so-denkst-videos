@@ -9,17 +9,22 @@ export const sch=(m,n)=>m.k['oa_'+n].getWorldPosition(V());
 export function schwebe(m,n,w,{vor=.10,st=.982,locker=.42,f=.24,rueck=false,dreh=0,je={dau:.15}}={}){const s=n==='l'?1:-1;m.updateMatrixWorld(true);const hoch=stufe(1.1,2.3,w);if(hoch){m.k['sb_'+n].rotation.z+=s*.22*hoch;m.k['sb_'+n].updateMatrixWorld(true)}const S=sch(m,n),D=m._r_(s*sin(w),-cos(w),vor).normalize(),L0=laenge(m,n)*st,H=S.clone().addScaledVector(D,L0),up=m._r_(s*cos(w),sin(w),0),F=D.clone().addScaledVector(up,-locker*stufe(.15,1.2,w)).normalize(),fl=up.clone().negate().addScaledVector(m._r_(0,0,1),-.18+dreh);m.hand(n,H,{finger:F,flaeche:fl,ellbogen:m._r_(s*.25,-.35,-1)});m.finger(n,f,je);return{S,D,H}}
 export const haengt=(m,n,o={})=>schwebe(m,n,.13+(o.w||0),{vor:.06,locker:0,f:.3,...o});
 // Hand am Kinn, an der Backe, vor dem Bauch, mit Zettel: Ruhehaltungen
+// weitere Ruhehaltungen: Hand am Kinn, Hand in der Hüfte
+const KINN=(m,k)=>{m.hand('l',m._p(-.06,k*1.07,.215),{finger:m._r_(-.95,.05,-.1),flaeche:m._r_(-.1,.1,-1),ellbogen:m._r_(.9,-.6,-.1)});m.finger('l',.35,{dau:.25});frei(m,'r',[.045,k*1.335,.185],[.25,.90,-.05],[.25,.1,-1],[.5,-1,.1],.55,{zei:.25,dau:.3})},HUEFT=(m,k)=>{haengt(m,'r');m.hand('l',m._p(m.hx||.215,k*1.02,.045),{finger:m._r_(-.55,-.55,.62),flaeche:m._r_(-.85,.1,-.5),ellbogen:m._r_(1,0,-.55)});m.finger('l',.25,{dau:.1})};
 const RU=[(m,k)=>{for(const [n,s] of [['l',1],['r',-1]])m.hand(n,m._p(s*.045,k*1.02,.215+(s>0?.028:0)),{finger:m._r_(-s*.85,-.35,.20),flaeche:m._r_(-s*.2,.1,-1),ellbogen:m._r_(s*1,-.4,-.4)}),m.finger(n,.35,{dau:.25})},
  (m,k)=>{haengt(m,'l');frei(m,'r',[.10,k*1.20,.30],[-.35,.85,.3],[-.3,.1,-1],[.8,-.8,-.1],.55,{zei:.35,dau:.35})},
  (m,k)=>{for(const [n,s] of [['l',1],['r',-1]]){const o=n==='r';m.hand(n,m._p(-s*(o?.05:.055),k*(1.20+(o?.045:-.02)),.215+(o?.05:-.02)+(m.bauchvor||0)),{finger:m._r_(-s*.97,o?.12:.05,-.22),flaeche:m._r_(-s*.18,o?-.10:-.05,-1),ellbogen:m._r_(s*.80,-.75,.05)});m.finger(n,o?.30:.4,{dau:.25})}},
  (m,k)=>{haengt(m,'r');m.hand('l',m._p(.12,k*1.02,.24),{finger:m._r_(-.8,.1,.4),flaeche:m._r_(0,.5,-.8),ellbogen:m._r_(1,-.5,-.4)});m.finger('l',.35,{dau:.3})}];
 export const ruhe=(m,i)=>RU[i%RU.length](m,m._r('oa_l').y/1.40);
+// Gäste wechseln alle 4 bis 6 Sekunden ihre Haltung, an die Filmzeit gebunden (über Schnitte hinweg gleich)
+const RG=[RU[2],HUEFT,RU[0],KINN,RU[3],(m,k)=>{haengt(m,'l');haengt(m,'r')}];
+const ruheG=(m,i,z)=>{const k=m._r('oa_l').y/1.40,per=4.2+.35*(i%5),x=z/per+i*1.37,n=Math.floor(x),u=stufe(.86,1,x-n),A=RG[(n*5+i*2)%6],B=RG[((n+1)*5+i*2)%6];if(u<=0)return A(m,k);armMisch(m,'l',()=>A(m,k),()=>B(m,k),u);armMisch(m,'r',()=>A(m,k),()=>B(m,k),u)};
 // Gäste. r: {duck,nick,zeig:{ziel,k},klatsch,dreh,ziel,miene:[[t,name,st,ü]..],staunt}
-export function gastTick(m,i,t,r={}){const [x,z]=G[i],y0=PI+(x-0)*.22,du=r.duck||0,ny=r.nick||0,dr=r.dreh||0,q=.02*sin(t*.9+i*2.1);const zeigt=r.zeig&&r.zeig.k>0;
-  steh(m,x+.012*sin(t*.7+i),z,y0+dr,t+i*1.7,{tief:.012+.26*du,beugen:.04+.26*du+.02*sin(t*1.1+i),neigen:q,drehen:.05*sin(t*.6+i*1.3),kopf:[.02+.25*du+ny,.05*sin(t*.8+i*3),.03*sin(t*.7+i*1.9)]});
+export function gastTick(m,i,t,r={}){const [x,z]=G[i],y0=PI+(x-0)*.22,du=r.duck||0,ny=r.nick||0,dr=r.dreh||0,zz=(r.z0||0)+t,q=.035*sin(zz*.8+i*2.1);const zeigt=r.zeig&&r.zeig.k>0;
+  steh(m,x+.012*sin(zz*.7+i),z,y0+dr,t+i*1.7,{tief:.012+.26*du,beugen:.04+.26*du+.02*sin(t*1.1+i),neigen:q,drehen:.05*sin(t*.6+i*1.3),kopf:[.02+.25*du+ny,.05*sin(t*.8+i*3),.03*sin(t*.7+i*1.9)]});
   const k=m._r('oa_l').y/1.40;if(r.klatsch){const u=.5+.5*cos(t*(17+i*.7)+i),ab=.035+.085*u;for(const [n,s] of [['l',1],['r',-1]]){m.hand(n,m._p(s*ab,k*1.20+(s>0?.02:0),.27),{finger:m._r_(-s*.25,.85,.5),flaeche:m._r_(-s,.05,-.05),ellbogen:m._r_(s*.9,-.9,-.1)});m.finger(n,.12,{dau:.1})}}
-  else if(du>.02){armMisch(m,'l',()=>ruhe(m,i),()=>frei(m,'l',[.10,k*1.60,.05],[-.75,.5,-.1],[-.2,-.9,-.2],[1,.1,.2],.2),du);armMisch(m,'r',()=>ruhe(m,i),()=>frei(m,'r',[.10,k*1.60,.07],[-.75,.5,-.1],[-.2,-.9,-.2],[1,.1,.2],.2),du)}
-  else{ruhe(m,i);if(zeigt){const n=r.zeig.n||'r';strecken(m,n,r.zeig.ziel,{st:.93,u:r.zeig.k,f:lerp(.3,.85,r.zeig.k),je:{zei:.04,dau:.5,mit:.85,rin:.9,kle:.9}})}}
+  else if(du>.02){armMisch(m,'l',()=>ruheG(m,i,zz),()=>frei(m,'l',[.10,k*1.60,.05],[-.75,.5,-.1],[-.2,-.9,-.2],[1,.1,.2],.2),du);armMisch(m,'r',()=>ruheG(m,i,zz),()=>frei(m,'r',[.10,k*1.60,.07],[-.75,.5,-.1],[-.2,-.9,-.2],[1,.1,.2],.2),du)}
+  else{ruheG(m,i,zz);if(zeigt){const n=r.zeig.n||'r';strecken(m,n,r.zeig.ziel,{st:.93,u:r.zeig.k,f:lerp(.3,.85,r.zeig.k),je:{zei:.04,dau:.5,mit:.85,rin:.9,kle:.9}})}}
   m.schau(r.ziel||V(0,1.45,-1.2),r.kopfk??.75);mf(m,t+i*.31,r.miene||[[0,['froh','gespannt','schmeckt','grossauge','verdutzt'][i%5],.8]],{kopf:false});m.gl();return m}
 // Tasche am Körper: hängt vorn an der linken Hüfte, Gurt über die rechte Schulter
 export function trage(l,ta,G1,G2,t=0,{schwung=0,hebt=0}={}){const h=l.k.huefte,r=l._r('huefte'),P=h.localToWorld(V(.105,l._r('oa_l').y*.705,.185).sub(r));ta.position.copy(P);ta.rotation.set(-.05+.02*sin(t*1.7),l.rotation.y+.10,.02*sin(t*1.3)+schwung,'YXZ');ta.updateMatrixWorld(true);gurte(l,ta,G1,G2,0)}
@@ -36,7 +41,7 @@ export function buehne(b,o={}){const S={},w=new Set((o.wer||'').split(' ').filte
   if(w.has('hammer'))S.ha=D.hammer(b);if(w.has('pult')){S.p=D.pult(b,{zeichen:o.pultzeichen!==false});S.p.position.set(OR.PULT[0],0,OR.PULT[1]);S.p.updateMatrixWorld(true)}
   if(w.has('umschlag'))S.u=D.umschlag(b);if(w.has('muetze'))S.mu=D.muetze(b);if(w.has('zettel'))S.z=D.zettel(b,o.zettel||40);
   S.G=[];for(const i of g)S.G[i]=L.gast(b,i);
-  S.gaeste=(t,r={})=>{for(const i of g)gastTick(S.G[i],i,t,typeof r==='function'?r(i):r)};
+  S.gaeste=(t,r={})=>{for(const i of g)gastTick(S.G[i],i,t,{z0:b.von||0,...(typeof r==='function'?r(i):r)})};
   // Herr: k = Opernglas an den Augen
   S.herr=(t,k=0,r={})=>{const h=S.h;steh(h,HE[0],HE[1],PI+(r.dreh??.18),t+2,{tief:.012+.14*(r.duck||0),beugen:.03+.2*(r.duck||0)-.03*k,neigen:.02*sin(t*1.1),kopf:[r.duck?.3*r.duck:(r.nick||0),0,.03*sin(t)]});haengt(h,'l',{w:.10});h.schau(r.ziel||S.w?.augen()||V(.1,1.6,-1.2),.8);glas(h,S.og,k);if(r.miene)mf(h,t,r.miene,{kopf:false,lidschlag:false});h.gl()};
   // Auktionatorin steht hinter dem Pult, Hände auf der Kante
@@ -62,8 +67,11 @@ export function halten(l,m,t,{schief=0,greif=1,saeule=1,x=-.94,z=-.08,zitter=0,v
   const g=()=>umfass(m,'r',P,{achse:a.clone().negate(),flaeche:V(.75,-.55,.25),ellbogen:m._r_(-.35,-.8,-.2)},{r:.031,f:.62,dau:.5});if(vorher&&greif<1)armMisch(m,'r',vorher,g,greif);else g();
   const st=()=>stemm(m,SP(1.24-.14*schief));if(vorherL&&saeule<1)armMisch(m,'l',vorherL,st,saeule);else st()}
 // Hutlose Mütze am Mund: Rechte steckt in der Mütze
-export function muetzeMund(m,mu,ab=0,seite='r'){const A=achsen(m),P=mund(m).addScaledVector(A.vor,.088+ab).addScaledVector(A.auf,-.018-ab*.9);leg(mu,P,A.auf.clone().multiplyScalar(-1),A.vor.clone().multiplyScalar(-1).addScaledVector(A.auf,.12));mu.scale.set(.92,.86,.80);mu.updateMatrixWorld(true);const s=seite==='l'?1:-1;flach(m,seite,P.clone().addScaledVector(A.vor,.010),{finger:A.auf.clone().multiplyScalar(.82).addScaledVector(A.li,-s*.55),flaeche:A.vor.clone().negate(),ellbogen:m._r_(s*.6,-1,.15)},.22,{dau:.3},.085,.020)}
+// Mütze vor dem Mund: Krone nach außen, Schirm unten; die Hand hält den Rand von der Seite, Finger außen, Daumen innen
+export function muetzeMund(m,mu,ab=0,seite='r'){const A=achsen(m),s=seite==='l'?1:-1,P=mund(m).addScaledVector(A.vor,.050+ab*.75).addScaledVector(A.auf,-.030-ab*1.05);leg(mu,P,A.auf.clone().multiplyScalar(-1).addScaledVector(A.li,s*-.25),A.vor.clone().addScaledVector(A.auf,.80));mu.scale.set(.92,.86,.80);mu.updateMatrixWorld(true);randGriff(m,mu,seite)}
+export function randGriff(m,mu,seite='r'){const s=seite==='l'?1:-1,q=mu.quaternion,X=V(1,0,0).applyQuaternion(q),Yk=V(0,1,0).applyQuaternion(q),li=m._r_(1,0,0),k=X.dot(li)*s>0?1:-1,Z=mu.localToWorld(V(k*.112,.010,.012)),innen=X.clone().multiplyScalar(-k);kneif(m,seite,Z,{finger:innen.clone().multiplyScalar(.92).add(V(0,.38,0)),flaeche:Yk.clone().negate(),ellbogen:m._r_(s*.75,-1,.05)},{zei:.36,mit:.40,rin:.44,kle:.50,dau:.42})}
 export const muetzeLiegt=(mu,g=1)=>{mu.scale.setScalar(1);mu.position.set(MB[0],MB[1]+.004,MB[2]);mu.rotation.set(.04,2.2,.06);mu.updateMatrixWorld(true)};
 // Umschlag am Boden, an Toms Schuhe gelehnt
-export const UMB=V(-.92,.012,.10);
+export const UMB=V(-1.0,.012,.135);
+export const KIPP=.80;
 export const umLage=(u,P,ry,kipp)=>{const n=V(0,cos(kipp),-sin(kipp)),v=V(0,sin(kipp),cos(kipp)),q=new T.Quaternion().setFromAxisAngle(Y,ry);leg(u,P,n.applyQuaternion(q),v.applyQuaternion(q),[0,-D.UH/2,0])};

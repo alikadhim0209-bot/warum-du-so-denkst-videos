@@ -23,14 +23,14 @@ const s15=b=>{const B=buehne(b,{wer:'aukt pult schwan hammer herr',gaeste:[0,1,2
     blicke(a,t,[[0,()=>a._p(.1,1.1,.3),.6],[C1*.5,()=>a._p(-.4,.8,.3),.6,.2],[C2,V(1.3,.5,-1.2),.7,.2]]);mf(a,t,[[0,'verdutzt',1.15],[C1*.55,'ratlos',1.15,.2]],{kopf:false,lidschlag:false});a.gl();
     ha.haengt(w.haken(),.07*sin(t*3.6),.16*sin(t*3.6+.6));w.nick(.03*sin(t*2.4),.05*sin(t*1.7));O.t2.setze(t,[[0,'wirr']]);O.t.setze(t,[[0,'wirr']]);
     h.visible=B.og.visible=teil===1;const Z=ha.pt(-.3);B.herr(t,0,{ziel:Z,miene:[[0,'grossauge']]});B.gaeste(t,i=>({ziel:Z,zeig:[0,2,5,7,1].includes(i)?{ziel:Z.clone().add(V(0,.02*sin(t*14+i),0)),k:s1(t,C1-.5,C1-.1),n:'r'}:null,miene:[[0,['grossauge','jubelw','gespannt'][i%3],1]]}));b.fokus(teil===0?GE(a):teil===1?GE(h):Z,{blende:.3});if(teil!==1)mess(b,p.zeichen,t,'pulttuch')}};
-// ---------- 16 Von oben durch die Uhr: Tom wird immer schiefer, dann sein Gesicht
+// ---------- 16 Uhr an der Säule läuft: Tom wird immer schiefer, dann sein Gesicht
 export const faechel=(l,u,t)=>{const wi=sin(t*15),Z=l._p(.10,1.13,.42),n=l._r_(1,.10,.25).normalize(),v=l._r_(.45*wi,1,.10).normalize();leg(u,Z,l._r_(.9,.0,1.0).addScaledVector(l._r_(1,0,-1),.35*wi),v,[0,-D.UH/2+.022,0]);const q=u.quaternion;umfass(l,'r',u.pt(.5,.03,0),{achse:V(1,0,0).applyQuaternion(q).multiplyScalar(1),flaeche:V(0,0,1).applyQuaternion(q).multiplyScalar(-1),ellbogen:l._r_(-.8,-.9,.0)},{r:.012,f:.72,dau:.5})};
-const s16=b=>{const B=buehne(b,{wer:'lisa tom muetze umschlag',gaeste:[0,1,3,4,5,6],saal:{...LICHT,ziel:[-.8,.9,0],weite:3}}),{l,m,O,u}=B,e=b.dauer,C=e*.60,J=C*.52,uh=D.saaluhr(b,{r:.40,blatt:false});uh.traverse(q=>{if(q.isMesh){q.material=q.material.clone();q.material.color.multiplyScalar(.50);q.material.envMapIntensity=.5;q.castShadow=false}});
-  return t=>{const x=t-C,oben=x<0,sp=s1(t,J,J+.30);if(oben)kamBahn(b,t,[[0,[-.68,3.55,-2.05],[-.68,.98,-.05],50],[C,[-.68,3.40,-1.98],[-.69,.98,-.05],50]]);else kamBahn(b,t,[[C,[-.44,1.50,-2.4],[-.48,1.16,0],62],[e,[-.52,1.50,-2.2],[-.52,1.18,0],62]]);uh.visible=oben;
-    if(oben){b.cam.updateMatrixWorld(true);uh.position.copy(b.cam.localToWorld(V(.02,-.085,-1.16)));uh.quaternion.copy(b.cam.quaternion);uh.setze(uh.tick(t,.5)+8+28*sp,18+30*sp);uh.updateMatrixWorld(true)}O.t.setze(t,[[0,'wirr']]);
+const s16=b=>{const B=buehne(b,{wer:'lisa tom muetze umschlag',gaeste:[0,1,3,4,5,6],saal:{...LICHT,ziel:[-.8,.9,0],weite:3}}),{l,m,O,u}=B,e=b.dauer,C=e*.60,J=C*.52;
+  return t=>{const x=t-C,oben=x<0,sp=s1(t,J,J+.30);if(oben)kamBahn(b,t,[[0,[-1.30,1.02,-2.62],[-1.32,1.42,0],62],[C,[-1.36,1.02,-2.46],[-1.37,1.45,0],62]],{schuettel:.001});else kamBahn(b,t,[[C,[-.96,1.46,-3.38],[-.95,1.24,0],64],[e,[-1.04,1.46,-3.10],[-1.03,1.24,0],63]],{schuettel:.001});
+    O.uhr2.setze(O.uhr2.tick(t,.5)+8+28*sp,40+17*sp);O.t.setze(t,[[0,'wirr']]);
     const sc=lerp(.45,.80,sp)+.20*s1(t,C,e-.4)+.02*sin(t*3);steh(l,.02,-.15,PI+.12,t,{tief:.02,neigen:.05,drehen:.10});schwebe(l,'l',.68+.02*sin(t*5),{vor:.12,locker:.3});halten(l,m,t,{schief:sc,zitter:1,kopf:[.03*sin(t*7),0,.05*sin(t*9)]});faechel(l,u,t);trage(l,B.ta,B.g1,B.g2,t);muetzeLiegt(B.mu);
     blicke(l,t,[[0,()=>GE(m),.85]]);mf(l,t,[[0,'gespannt',1],[C+.4,'schreck',.8,.3],[C+.9,'gespannt',1.1,.3]],{kopf:false});l.gl();blicke(m,t,[[0,V(.9,1.5,-1.8),.6],[C+.55,()=>GE(l),.6,.3]]);mf(m,t,[[0,'stemmt',1.1],[C+.05,'aechzt',1.2,.1],[C+.75,'stemmt',1.25,.2]],{kopf:false,lidschlag:false});m.gl();
-    B.gaeste(t,i=>({ziel:i%2?V(.7,1.3,-1.3):GE(m),miene:[[0,['grossauge','gespannt','baff'][i%3]]]}));b.fokus(oben?null:GE(m),{blende:oben?0:.2});if(!oben){mess(b,m.zeichen,t,'shirt');mess(b,B.ta.zeichen,t+.01,'tasche')}}};
+    B.gaeste(t,i=>({ziel:i%2?V(.7,1.3,-1.3):GE(m),miene:[[0,['grossauge','gespannt','baff'][i%3]]]}));b.fokus(GE(m),{blende:oben?.1:.2});if(!oben){mess(b,m.zeichen,t,'shirt');mess(b,B.ta.zeichen,t+.01,'tasche')}}};
 // ---------- 17 Nase an Schnabel
 const s17=b=>{const B=buehne(b,{wer:'aukt schwan hammer',gaeste:[],saal:{licht:[.35,.75,1],ziel:[.7,1.4,-1.3],weite:2}}),{a,O,w,ha,p}=B,e=b.dauer,D1=.62,R=e*.48,W=R+.26;
   return t=>{const dr=s1(t,.12,D1),gr=s1(t,R-.10,R+.18),ab=s1(t,W,W+.36),zu=s1(t,W+.02,W+.42);
@@ -43,7 +43,7 @@ const s17=b=>{const B=buehne(b,{wer:'aukt schwan hammer',gaeste:[],saal:{licht:[
     const greif=()=>umfass(a,'r',ha.pt(-.17),{achse:V(0,1,0).applyQuaternion(ha.quaternion),flaeche:a._r_(.35,-.05,.9),ellbogen:a._r_(-.9,-.7,.0)},{r:.015,f:.8,dau:.55});
     if(ab>0){const A=hk.clone().add(V(0,-.17,0)),E=a._p(-.30,1.68+.04*sin(t*11),.26),P=mix(A,E,ab).add(V(.10*sin(PI*ab),0,.12*sin(PI*ab)));ha.inHand(P,V(0,-1,0).lerp(V(.15,1,.1),ab),V(0,0,1))}
     armMisch(a,'r',ruh('r'),greif,gr);armMisch(a,'l',ruh('l'),()=>frei(a,'l',[.30,1.62+.05*sin(t*11+1),.20],[.1,.95,.1],[-.2,.2,1],[.9,-.3,-.2],.9,{dau:.8}),zu);
-    blicke(a,t,[[0,V(2,1.5,.5),.7],[D1-.1,()=>w.augen(),.85,.2],[R-.25,()=>hk.clone().add(V(0,-.2,0)),.7,.2],[W+.05,V(.8,1.7,.4),.8,.2]]);mf(a,t,[[0,'ratlos',1.1],[D1-.05,'schreck',1.15,.10],[R-.2,'gross',1.1,.2],[W-.02,'jubelw',1.15,.12]],{kopf:false,lidschlag:false});a.gl();O.t2.setze(t,[[0,'wirr']]);b.fokus(GE(a),{blende:.25})}};
+    blicke(a,t,[[0,V(2,1.5,.5),.7],[D1-.1,()=>w.augen(),.85,.2],[R-.25,()=>hk.clone().add(V(0,-.2,0)),.7,.2],[W+.05,V(.8,1.7,.4),.8,.2]]);mf(a,t,[[0,'ratlos',1.1],[D1-.05,'schreck',1.15,.10],[R-.2,'gross',1.1,.2],[W-.02,'freude',1.1,.12]],{kopf:false,lidschlag:false});a.gl();O.t2.setze(t,[[0,'wirr']]);b.fokus(GE(a),{blende:.25})}};
 // ---------- 18 Geschafft: Arm bleibt unten, Abklatschen
 export const VORN=[-.86,-.52];
 const s18=b=>{const B=buehne(b,{wer:'lisa tom muetze umschlag',gaeste:[0,1,3,4,5,6],saal:LICHT}),{l,m,O,u}=B,e=b.dauer,Ta=b.zeit(13,'Arm'),K=b.zeit(13,'unten')+.62;
@@ -51,7 +51,7 @@ const s18=b=>{const B=buehne(b,{wer:'lisa tom muetze umschlag',gaeste:[0,1,3,4,5
     steh(l,.02,-.15-.10*vor,PI+.16,t,{tief:.02,beugen:.02,neigen:.04*sin(t*3)});const H=V(-.40,1.66,-.62);const sl=.16*sin((t-Ta+.2)*11)*kfade(t,Ta-.35,Ta-.15,Ta+.55,Ta+.85);armMisch(l,'l',()=>schwebe(l,'l',lerp(.68,.30,s1(t,0,.3))+.4*abs(sl),{vor:.05+1.4*sl,locker:.05,f:.18}),()=>{l.hand('l',H.clone().add(V(.035,-.08,.0)),{finger:l._r_(.05,1,.05),flaeche:V(-1,0,-.05),ellbogen:l._r_(.7,-.8,.2)});l.finger('l',.04,{})},hi);
     anBrust(l,u);trage(l,B.ta,B.g1,B.g2,t);muetzeLiegt(B.mu);
     const [vx,vz]=VORN;steh(m,lerp(-.94,vx,vor),lerp(-.08,vz,vor),PI-.10,t,{tief:.035+.02*sin(PI*vor),beugen:.03,neigen:.03*sin(t*3+1)+.05*(1-vor)});haengt(m,'l',{w:.05});armMisch(m,'r',()=>haengt(m,'r',{w:lerp(.35,.02,vor)}),()=>{m.hand('r',H.clone().add(V(-.035,-.08,.0)),{finger:m._r_(-.05,1,.05),flaeche:V(1,0,.05),ellbogen:m._r_(-.7,-.8,.2)});m.finger('r',.04,{})},hi);
-    blicke(l,t,[[0,()=>GE(m),.8],[Ta-.35,()=>l.k.ha_l.getWorldPosition(V()),.75,.25],[K-.45,()=>GE(m),.85,.2]]);mf(l,t,[[0,'strahltw',1],[Ta-.3,'gespannt',1,.2],[Ta+.45,'jubelw',.9,.25],[K+.3,'strahltw',1.1,.2]],{kopf:false,lidschlag:false});l.gl();
+    blicke(l,t,[[0,()=>GE(m),.8],[Ta-.35,()=>l.k.ha_l.getWorldPosition(V()),.75,.25],[K-.45,()=>GE(m),.85,.2]]);mf(l,t,[[0,'lieb',1.1],[Ta-.3,'gespannt',1,.2],[Ta+.45,'jubelw',.9,.25],[K+.3,'lieb',1.15,.2]],{kopf:false,lidschlag:false});l.gl();
     blicke(m,t,[[0,V(-.3,1.9,-2.2),.6],[.75,()=>GE(l),.8,.25]]);mf(m,t,[[0,'uff',1.1],[.75,'strahlt',1,.25],[K-.1,'lacht',1,.15],[K+.5,'strahlt',1.1,.2]],{kopf:false,lidschlag:false});m.gl();
     B.gaeste(t,i=>({ziel:GE(l),klatsch:i%2&&t>K,miene:[[0,'froh',1]]}));b.fokus(GE(l),{blende:.2});mess(b,m.zeichen,t,'shirt')}};
 // ---------- 19 Augen wandern, der ganze Saal dreht sich um

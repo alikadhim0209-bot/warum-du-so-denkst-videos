@@ -31,6 +31,8 @@ export function saal(b,o={}){const O={};
   O.t=D.tafel(b,{s:.86,kette:1.2});O.t.position.set(...TAFEL);O.t.rotation.y=PI;
   O.t.traverse(q=>{q.castShadow=false});O.t2=D.tafel(b,{s:.80,kette:0});O.t2.position.set(TAFEL2[0],TAFEL2[1],ZH+.16);
   O.uhr=D.saaluhr(b,{r:.42});O.uhr.position.set(-2.25+.0,2.9,ZH+.36);O.uhr.setze(8,40);
+  // zweite Uhr an der Säule
+  O.uhr2=D.saaluhr(b,{r:.42});O.uhr2.scale.setScalar(.60);O.uhr2.position.set(SAEULE[0],2.16,SAEULE[1]-SR-.05);O.uhr2.rotation.y=PI;O.uhr2.setze(8,40);O.uhr2.traverse(q=>{q.castShadow=false});
   if(o.schild){O.schild=marke(D.KAN,{breite:.62,stil:'emaille',farbe:'#fff7ea',grund:'#8a1f3a',pos:[tx+1.02,1.70,ZV-.075],rot:[0,PI,0],eltern:b.s});}
   const zi=o.ziel||[0,1.1,0],s=o.licht||[.45,.9,-1];b.umgebung('studio',{staerke:1});b.licht({sonne:[zi[0]+s[0]*3.6,zi[1]+s[1]*3.2,zi[2]+s[2]*3.6],farbe:o.farbe||'#fff0da',staerke:o.staerke??2.4,umgebung:o.umgebung??.66,weite:o.weite??2.6,ziel:zi,weich:5,hdri:'wohnung',kante:.45,kantenfarbe:'#ffdf9e'});b.aufheller(o.fuell??.62,'#ffeeda');b.look('warm',{farbtreu:.88,bloom:.28});b.fokus(null,{blende:.35});
   return O}

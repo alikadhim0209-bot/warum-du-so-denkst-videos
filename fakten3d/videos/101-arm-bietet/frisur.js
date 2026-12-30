@@ -17,7 +17,7 @@ const luftig=(x={},teil=.006)=>({...FRANSE,n:2300,breite:[.0090,.95],buendel:.16
 const grundPony=(x={})=>luftig({n:1050,breite:[.0135,.95],vol:.006,streuung:.03,buendel:.05,tief:.80,...x});
 
 // Lisa: schulterlang, glatt, dichter gerader Pony mit weichem Ansatz
-const S0=.158,lang=voll({nur:OHNE,n:2300,vol:r=>.020*ss(0,.035,Math.abs(r.p[0]))+.006,lang:.36,schnitt:p=>-S0,stufe:.008,abflach:.1,streuung:.03,buendel:.30,breite:[.0175,.95],seg:24,kamm:(p,t,r)=>{const d=[...LANGL.kamm(p,t,r)],e=ss(.62,1,t);d[0]-=sg(p[0])*.7*e*ss(-.06,-.12,p[1]);return d}});
+const S0=.158,lang=voll({nur:OHNE,n:2300,vol:r=>.020*ss(0,.035,Math.abs(r.p[0]))+.006,lang:.36,schnitt:p=>-S0,stufe:.003,abflach:.1,streuung:.008,buendel:.04,breite:[.0175,.99],seg:24,kamm:(p,t,r)=>{const d=[...LANGL.kamm(p,t,r)],e=ss(.62,1,t);d[0]-=sg(p[0])*.7*e*ss(-.06,-.12,p[1]);return d}});
 const seiteL=(x={})=>wange({nur:p=>p[2]>-.040&&p[1]>.030&&Math.abs(p[0])>.058&&Math.abs(p[0])<.090&&p[2]<.050,kamm:(p,t)=>{const s=sg(p[0]);return[s*(.95*ss(.045,.080,p[1])+.30-.45*ss(-.02,-.08,p[1])),-1,(.45*ss(.03,.085,p[1])-.04)*ss(-.02,.015,p[2])]},lang:.31,schnitt:p=>mi(-S0,-.120,ss(-.012,.042,p[2])),seg:18,...x});
 const pony=(x={})=>luftig({n:3000,streuung:.035,buendel:.10,vol:.010,schnitt:p=>.030-.006*ss(.030,.070,Math.abs(p[0])),stufe:.005,kamm:(p,t,r)=>{const a=Math.abs(p[0]);return[sg(p[0])*.16*ss(.02,.06,a)+(p[0]-(r?r.p[0]:0))*-.6*ss(.02,.0,a),-.55-.5*ss(.09,.06,p[1]),.9*ss(.03,.085,p[1])+.06]},...x},0);
 const FEINES=[flaum(lang),unter(lang),unter(pony(),1900)];
