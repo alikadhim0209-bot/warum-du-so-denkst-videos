@@ -11,11 +11,11 @@ export default [{ende:.015,ab:0},
 // ---- Musik: verspielt im Wettkampf, spannend beim Klau und vor der Wahrheit, Stille vor dem Knall
 {klang:'musik-verspielt_1',ab:0,bis:lut,schleife:true,vol:.09,raus:.3},fl('musik-spannung_1',lut,.1,auch,.09,{rein:.4,raus:.2}),fl('musik-verspielt_1',rev,-.05,zit,.09,{rein:.15,raus:.15}),fl('musik-verspielt_1',str,.05,su,.10,{rein:.05,raus:.7}),fl('musik-verspielt_1',fa,-.06,sie,.09,{rein:.1,raus:.3}),fl('musik-verspielt_1',gra,-.1,ein,.10,{rein:.2,raus:.4}),fl('musik-spannung_1',ein,.1,sau,.09,{rein:.4,raus:.9}),fl('musik-verspielt_1',gan,-.1,null,.09,{rein:.2,raus:.02}),
 // 0 Unterglas: Biss in die Zitrone
-a(0,.10,'alltag-stoff_jacke',.14),a(0,.42,'effekt-munch',.20,{tempo:1.2}),
+a(0,.10,'alltag-stoff_jacke',.14),a(0,.24,'effekt-munch',.22,{tempo:1.2}),
 // 1 Lächeln
 a(und,r(.45),'effekt-boing',.12),a(lae,-.05,'effekt-glitzer',.14),
 // 2 Bernd zieht sich zusammen, dann hüpft er
-a(ver,.02,'neu-korb_knarzen',.24),a(ver,.45,'neu-mann_mhm',.18),a(ges,.12,'effekt-swish',.16),...[.42,.72].map(d=>a(ges,d,'neu-holz_klopf',.16)),
+...[.24,.54,.84].map(d=>a(bernd,d,'neu-holz_klopf',.14)),a(ver,.02,'neu-korb_knarzen',.24),a(ver,.45,'neu-mann_mhm',.18),a(ges,.12,'effekt-swish',.16),...[.42,.72].map(d=>a(ges,d,'neu-holz_klopf',.16)),
 // 3 Raus
 a(raus,.02,'effekt-ding',.20),a(raus,.40,'effekt-applause',.16),a(raus,r(.12),'effekt-wisch_schnell',.16),a(raus,r(.90),'alltag-seufzer_mann',.20),
 // 4 Dose auf, Bernd taucht auf
@@ -23,7 +23,7 @@ a(lut,r(.50),'neu-ringschachtel_auf',.26),a(lut,r(.70),'effekt-hop',.12),a(lut,r
 // 5 Beere fliegt, landet, Deckel zu, Dose aufs Fass
 a(rot,r(.16),'effekt-wisch_schnell',.18),a(rotes,.16,'effekt-plopp',.26),a(rotes,.48,'neu-holz_klopf',.18),a(rotes,1.05,'neu-krug_holz',.20),
 // 6 Zange kriecht, erstarrt, pfeift
-a(kl,-2.25,'alltag-stoff_jacke',.14),...[-2.0,-1.78].map(d=>a(kl,d,'neu-holz_klopf',.10)),a(kl,-1.40,'neu-frau_hm',.18),a(kl,-1.36,'effekt-boing',.12),a(kl,-1.02,'neu-mann_pfeift_unschuldig',.24),a(kl,-.30,'effekt-swish',.12),
+a(kl,-2.25,'alltag-stoff_jacke',.14),...[-2.0,-1.78].map(d=>a(kl,d,'neu-holz_klopf',.10)),a(kl,-1.42,'neu-ringschachtel_auf',.22),a(kl,-1.40,'neu-frau_hm',.18),a(kl,-1.36,'effekt-boing',.12),a(kl,-1.02,'neu-mann_pfeift_unschuldig',.24),a(kl,-.30,'effekt-swish',.12),
 // 7 Klau
 a(klw,.12,'effekt-plopp',.30),a(klw,.32,'effekt-whoosh_sanft',.12),
 // 8 Warten: lutschen, dann rückt der Zeiger dreimal
@@ -57,7 +57,7 @@ a(sue,r(.42),'neu-krug_holz',.28),a(kau,.30,'alltag-seufzer_mann',.30),
 // 22 Die Menge stürmt
 a(jed,-.55,'effekt-sprint_erde',.26,{von:1.0}),a(jed,-1.15,'eigene-crew-jubel',.22),
 // 23 Saure Gesichter der Reihe nach
-a(jed,r(.16),'horror-biss_knacken_4',.26),a(jed,r(.24),'horror-biss_knacken_2',.18),...[0,.24,.48].map((d,i)=>a(verz,d+.04,'neu-korb_knarzen',.18+.02*i,{tempo:1+.1*i})),a(verz,1.05,'horror-biss_knacken_3',.22),a(verz,1.36,'neu-korb_knarzen',.24),
+a(jed,r(.16),'horror-biss_knacken_4',.26),a(jed,r(.24),'horror-biss_knacken_2',.18),...[-.10,0,.08].map((d,i)=>a(verz,d+.04,'neu-korb_knarzen',.18+.02*i,{tempo:1+.1*i})),a(verz,.54,'horror-biss_knacken_3',.22),a(verz,.86,'neu-korb_knarzen',.24),
 // 24 Schlange rückt auf
 a(wns,r(.45),'alltag-stoff_jacke',.16),a(wns,r(.62),'neu-holz_klopf',.12),
 // 25 Schnurrbart klebt, Unschuld, er rutscht
@@ -79,6 +79,6 @@ a(gan,.28,'neu-frau_prustet_los',.34),a(gan,1.02,'effekt-laugh',.20),a(gan,.50,'
 // 33 Deckel klappt auf
 a(wun,.12,'neu-ringschachtel_auf',.26),a(wun,.20,'effekt-ding',.20),a(dam,.10,'effekt-drip',.16),a(wei,.35,'effekt-whoosh_sanft',.10),
 // 34 Eimer, Schulterzucken, die nächste Beere
-a(unj,r(.45),'alltag-stoff_jacke',.18),a(nim,-.10,'effekt-wisch_schnell',.16),a(nim,.30,'effekt-plopp',.28),
+a(unj,r(.45),'alltag-stoff_jacke',.18),a(nim,-.10,'effekt-wisch_schnell',.16),a(nim,.20,'effekt-plopp',.28),
 // 35 Wieder unter der Platte
-a(noch,r(.10),'effekt-whoosh2',.16),a(noch,r(.78),'neu-korb_knarzen',.20),a(noch,r(1.05),'effekt-munch',.12,{tempo:1.2})];
+a(noch,r(.10),'effekt-whoosh2',.16),a(noch,r(.98),'effekt-munch',.16,{tempo:1.2}),a(noch,r(1.24),'neu-korb_knarzen',.20)];
