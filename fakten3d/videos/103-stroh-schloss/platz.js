@@ -82,4 +82,4 @@ export const kopfstroh=(b,m,T0,n=26,saat=0)=>ST.halme(b,n,(i,t)=>{const a=t-T0-.
 // Strohvorbau neben dem Geheimloch: hier lehnt er; und das Kuhloch
 export const VB=1.25,LO2=[3.2,1.22],LR2=[.50,.55];
 export const vorbau=b=>ST.stapel(b,[0,1,2].map(i=>[VB+ST.BW/2+(i%2?.04:0),(i+.5)*ST.BH,ST.BT/2]));
-export const amWall=(b,o={})=>{const O=OR.feld(b,{loch:false,...o});O.lo=geheim(b,1);O.lo.stell(1,0);O.vb=vorbau(b);O.ka=kanneAuf(b);return O};
+export const amWall=(b,o={})=>{const O=OR.feld(b,{loch:false,...o});O.lo=geheim(b,o.zu?1:0);O.lo.stell(o.zu?1:0,o.zu?0:.02);O.vb=vorbau(b);O.ka=kanneAuf(b);return O};

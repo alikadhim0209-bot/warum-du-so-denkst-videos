@@ -1,6 +1,13 @@
 // Mienen des Films 97: sauer und strahlt sind die zwei Hauptgesichter
 import {registriereAusdruck} from 'mimik';const {sin,cos,abs,PI}=Math;
 const RR={
+platzt:[{jawOpen:.86,mouthSmile:.62,mouthUpperUp:.10,mouthLowerDown:.04,mouthStretch:.10,browInnerUp:.80,browOuterUp:1.0,eyeWide:.70,cheekSquint:.16,mouthDimple:.2},{blinz:0,unruhe:0,rot:.14}],
+staunt:[{jawOpen:.46,mouthSmile:.34,mouthFunnel:.10,browInnerUp:.85,browOuterUp:1.0,eyeWide:.62,cheekSquint:.10},{blinz:.1,unruhe:0,rot:.12}],
+skepsis:[{browOuterUpRight:1.15,browOuterUpLeft:.20,browDownLeft:.18,browInnerUp:.15,eyeSquintLeft:.25,mouthSmile:.34,mouthSmileRight:.30,mouthLeft:.28,mouthPress:.18,mouthDimple:.4},{blinz:.1,unruhe:0,rot:.12}],
+belustigt:[{mouthSmile:.96,jawOpen:.20,mouthUpperUp:.34,cheekSquint:.44,eyeSquint:.12,browOuterUp:.72,browInnerUp:.42,mouthDimple:.5},{blinz:.1,unruhe:0,rot:.16}],
+unglaeubig:[{browInnerUp:.95,browOuterUpRight:1.1,browOuterUpLeft:.55,eyeWide:.55,jawOpen:.30,mouthSmile:.20,mouthLeft:.14},{blinz:.1,unruhe:0,rot:.12}],
+verdattert:[{browInnerUp:1.15,browOuterUp:.75,eyeWide:.60,jawOpen:.32,mouthStretch:.22,mouthFrown:.18,mouthSmile:.16},{blinz:.15,unruhe:0,rot:.14}],
+hmm:[{browInnerUp:.55,browOuterUp:.70,mouthPucker:.24,mouthLeft:.20,mouthSmile:.18,eyeWide:.14},{blinz:.2,unruhe:0,rot:.10}],
 kussmund:[{eyeBlink:.96,mouthPucker:.95,mouthFunnel:.25,cheekSquint:.45,browInnerUp:.45,browOuterUp:.35,mouthSmile:.05},{blinz:0,unruhe:0}],
 uff:[{jawOpen:.16,mouthFunnel:.30,mouthPucker:.20,browInnerUp:.75,browOuterUp:.30,eyeBlink:.35},{blinz:0,unruhe:0}],
 trinkt:[{mouthPucker:.45,mouthFunnel:.20,jawOpen:.05,eyeBlink:.60,browOuterUp:.55,browInnerUp:.40},{blinz:0,unruhe:0}],
