@@ -22,21 +22,19 @@ Und deine beste Freundin wohnt genau tausendeins weit weg.
 
 KAPITEL
 0:00 Ein Schritt zu weit
-0:30 Störche im Berufsverkehr
-1:09 Tausendeins
-1:53 Vierunddreißig übrig
-2:27 Spinat
-3:05 Im Flur, in Schuhen
-3:32 Achtzig
-4:19 Es klingelt
-4:52 Jetzt ist was
-5:37 Einundzwanzig Uhr vierzig
-6:15 Bei der Weide
-7:04 Sonntag
+0:33 Störche im Berufsverkehr
+1:16 Tausendeins
+2:07 Vierunddreißig übrig
+2:46 Spinat
+3:27 Im Flur, in Schuhen
+3:58 Achtzig
+4:50 Es klingelt
+5:24 Jetzt ist was
+6:14 Einundzwanzig Uhr vierzig
+6:57 Bei der Weide
+7:50 Sonntag
 
 #waswärewenn #animation #freundschaft
-
-> Die Kapitelzeiten stammen von der Platzhalterstimme. Nach der Aufnahme neu eintragen.
 
 ## Angepinnter Kommentar
 Wofür würdest du deine tausend Schritte ausgeben? 👟
@@ -48,11 +46,10 @@ was wäre wenn,was wäre wenn du,tausend schritte,1000 schritte am tag,schritte 
 ## Hashtags für Shorts und TikTok
 #waswärewenn #schritte #animation #storytime #freundschaft #geschichte #nachbarn
 
-## Hochkant (`teile.json`, zwei Teile, Längen mit Platzhalterstimme)
-1. Anfang bis „Samstag ziehen wir weg.“ (2:45)
-2. „Wie weit?“ bis „Da sieht er dich.“ (2:32)
-
-Das Ende gibt es nur im langen Film. Der dritte Eintrag in `teile.json` ist nur der Endpunkt von Teil 2.
+## Hochkant (`teile.json`, drei Teile, lückenlos)
+1. Anfang bis „… es reicht rüber und wieder heim.“ (2:54)
+2. „Ihr esst seit sechs Wochen Spinat.“ bis „Vierundvierzig. Aber wenn mal …“ (2:58)
+3. „Da sieht er dich.“ bis zum Ende (2:53)
 
 ## Thumbnails (nur, was im Film vorkommt; das Ende bleibt geheim)
 1. `thumbnail_1.jpg` – „NUR EINER!“ DU streckt sich zur Klingel, Zähler rot auf 0 (Favorit)
