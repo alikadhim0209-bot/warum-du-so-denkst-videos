@@ -1254,5 +1254,101 @@
   "dateien": [
    "geschenke_druecken.mp3"
   ]
+ },
+ "zaehler_null": {
+  "art": "k",
+  "dateien": [
+   "zaehler_null.mp3"
+  ]
+ },
+ "zaehler_voll": {
+  "art": "k",
+  "dateien": [
+   "zaehler_voll.mp3"
+  ]
+ },
+ "zahlen_rieseln": {
+  "art": "k",
+  "dateien": [
+   "zahlen_rieseln.mp3"
+  ]
+ },
+ "fenster_auf": {
+  "art": "k",
+  "dateien": [
+   "fenster_auf.mp3"
+  ]
+ },
+ "orgel": {
+  "art": "k",
+  "dateien": [
+   "orgel.mp3"
+  ]
+ },
+ "ruft_mira": {
+  "art": "k",
+  "dateien": [
+   "ruft_mira.mp3"
+  ]
+ },
+ "ruft_braut": {
+  "art": "k",
+  "dateien": [
+   "ruft_braut.mp3"
+  ]
+ },
+ "achterbahn_vorbei": {
+  "art": "k",
+  "dateien": [
+   "achterbahn_vorbei.mp3"
+  ]
+ },
+ "zug_hupe_leise": {
+  "art": "k",
+  "dateien": [
+   "zug_hupe_leise.mp3"
+  ]
+ },
+ "zug_bremst": {
+  "art": "k",
+  "dateien": [
+   "zug_bremst.mp3"
+  ]
+ },
+ "nebelhorn": {
+  "art": "k",
+  "dateien": [
+   "nebelhorn.mp3"
+  ]
+ },
+ "r_bach": {
+  "art": "l",
+  "dateien": [
+   "r_bach.mp3"
+  ]
+ },
+ "r_kirche": {
+  "art": "l",
+  "dateien": [
+   "r_kirche.mp3"
+  ]
+ },
+ "r_krimi": {
+  "art": "l",
+  "dateien": [
+   "r_krimi.mp3"
+  ]
+ },
+ "schranke_glocke": {
+  "art": "l",
+  "dateien": [
+   "schranke_glocke.mp3"
+  ]
+ },
+ "bootsmotor_fern": {
+  "art": "l",
+  "dateien": [
+   "bootsmotor_fern.mp3"
+  ]
  }
 }
