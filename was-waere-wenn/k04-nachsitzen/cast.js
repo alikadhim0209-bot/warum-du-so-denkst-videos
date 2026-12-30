@@ -12,5 +12,7 @@ C.direktorin = { voice: 'DIREKTORIN', build: 'woman', h: 1.72, lash: 1, skin: '#
 // Klasse: 22 verschiedene Kinder
 const FR = ['bowl', 'ponytail', 'curly', 'short', 'long', 'messy', 'bun', 'pigtails', 'side', 'bob'], HA = ['#5a3320', '#c9702b', '#2f2350', '#e0b04a', '#8a4a26', '#3a2a20', '#d8884a'], HT = ['#f3cdb0', '#c98f66', '#8a5636', '#f6d2b8', '#e2a67f', '#7d4c30'], TO = ['#4db4ff', '#7ee08a', '#ffd23e', '#ff8a7a', '#c58bff', '#6fd0c4', '#ff9ec2', '#f2f2f2', '#e8a23a'];
 for (let i = 1; i <= 22; i++) { const h = FR[(i * 3) % 10], w = ['ponytail', 'long', 'bun', 'pigtails', 'bob'].includes(h); C['s' + i] = { build: 'kid', h: 1.28 + (i * 7 % 6) * .028, skin: HT[(i * 5) % 6], hair: h, hairC: HA[(i * 4) % 7], lash: w ? 1 : 0, freckles: i % 4 === 1 ? 1 : 0, nose: ['knopf', 'rund', 'lang', 'breit'][i % 4], glasses: i % 7 === 3 ? 'round' : undefined, glassC: '#e8553c', outfit: ['tshirt', 'hoodie', 'shirt'][i % 3], pattern: i % 3 ? undefined : 'stripes', top: TO[(i * 5) % 9], top2: '#ffffff', cord: '#ffffff', pants: ['#3f5f94', '#5a4a6e', '#4a5272'][i % 3], shoes: '#ffffff', seed: 520 + i }; }
+// "_m" und "_r": dasselbe Kind mit laengeren Armen, nur zum Melden ("_r" fuer die hinteren Reihen, ueber die Koepfe davor)
+for (const n of Object.keys(C)) if (/^(s\d+|lea|jonas)$/.test(n)) for (const [e, arm] of [['_m', [142, 136]], ['_r', [196, 190]]]) C[n + e] = { ...C[n], voice: undefined, dims: { arm } };
 Object.defineProperty(C, 'ENTE', { value: ENTE, enumerable: false });
 module.exports = C;
