@@ -4,7 +4,7 @@ import {Mensch,registriereGesicht as G} from 'mensch';import {STILE} from '/engi
 import {patch} from './patch.js';import {glaetten} from './glatt.js';import {shirtMarke} from '../../engine/marke.js';export {mf} from './mienen.js';
 const {sin,cos,abs,PI,max,min,hypot}=Math;
 // Kanal des Wasserzeichens: hier (und nur hier) umstellen
-export const KAN='die-psyche';
+export const KAN='ali-clips';
 export const APRIKOSE='#ffa268',PETROL='#0b5f7a',MOOS='#4c5a22',PFLAUME='#6a2458',HIMMEL='#5fb2ee',SCHOKO='#4a2716';
 const O='mouth/mouth-',N='nose/nose-',C='cheek/cheek-',K='chin/chin-',H='head/head-',EY='eyes/eye-scale';
 G('Lisa101',{[EY]:.66,[H+'round']:.40,[H+'oval']:.42,[N+'scale-horiz']:-.22,[N+'scale-vert']:-.26,[N+'volume']:-.24,[N+'point']:.16,[N+'greek']:-.20,[O+'scale-horiz']:.10,[O+'angles']:.30,[O+'lowerlip-volume']:.40,[O+'upperlip-volume']:.26,[O+'dimples']:1.4,[C+'volume']:.22,[C+'bones']:.46,[K+'width']:-.62,[K+'prominent']:-.04,[K+'height']:-.22});
