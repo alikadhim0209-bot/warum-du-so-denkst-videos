@@ -1,0 +1,648 @@
+{
+ "vorlaeufig": true,
+ "dauer": 69.02,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Um sechs Uhr vierzig rollt Uwes Mülltonne den Berg hinunter.",
+   "start": 0.12,
+   "ende": 3.79,
+   "woerter": [
+    {
+     "w": "Um",
+     "start": 0.12,
+     "ende": 0.334
+    },
+    {
+     "w": "sechs",
+     "start": 0.364,
+     "ende": 0.704
+    },
+    {
+     "w": "Uhr",
+     "start": 0.734,
+     "ende": 0.99
+    },
+    {
+     "w": "vierzig",
+     "start": 1.02,
+     "ende": 1.444
+    },
+    {
+     "w": "rollt",
+     "start": 1.474,
+     "ende": 1.814
+    },
+    {
+     "w": "Uwes",
+     "start": 1.844,
+     "ende": 2.142
+    },
+    {
+     "w": "Mülltonne",
+     "start": 2.172,
+     "ende": 2.68
+    },
+    {
+     "w": "den",
+     "start": 2.71,
+     "ende": 2.966
+    },
+    {
+     "w": "Berg",
+     "start": 2.996,
+     "ende": 3.294
+    },
+    {
+     "w": "hinunter.",
+     "start": 3.324,
+     "ende": 3.79
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Genau auf seinen Riesenzwerg zu!",
+   "start": 4.04,
+   "ende": 5.944,
+   "woerter": [
+    {
+     "w": "Genau",
+     "start": 4.04,
+     "ende": 4.38
+    },
+    {
+     "w": "auf",
+     "start": 4.41,
+     "ende": 4.666
+    },
+    {
+     "w": "seinen",
+     "start": 4.696,
+     "ende": 5.078
+    },
+    {
+     "w": "Riesenzwerg",
+     "start": 5.108,
+     "ende": 5.7
+    },
+    {
+     "w": "zu!",
+     "start": 5.73,
+     "ende": 5.944
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Uwe wirft sich davor.",
+   "start": 6.594,
+   "ende": 7.918,
+   "woerter": [
+    {
+     "w": "Uwe",
+     "start": 6.594,
+     "ende": 6.85
+    },
+    {
+     "w": "wirft",
+     "start": 6.88,
+     "ende": 7.22
+    },
+    {
+     "w": "sich",
+     "start": 7.25,
+     "ende": 7.548
+    },
+    {
+     "w": "davor.",
+     "start": 7.578,
+     "ende": 7.918
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Gerettet!",
+   "start": 8.168,
+   "ende": 8.634,
+   "woerter": [
+    {
+     "w": "Gerettet!",
+     "start": 8.168,
+     "ende": 8.634
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Nur der kleine Zwerg seiner Nachbarin nicht.",
+   "start": 11.484,
+   "ende": 14.128,
+   "woerter": [
+    {
+     "w": "Nur",
+     "start": 11.484,
+     "ende": 11.74
+    },
+    {
+     "w": "der",
+     "start": 11.77,
+     "ende": 12.026
+    },
+    {
+     "w": "kleine",
+     "start": 12.056,
+     "ende": 12.438
+    },
+    {
+     "w": "Zwerg",
+     "start": 12.468,
+     "ende": 12.808
+    },
+    {
+     "w": "seiner",
+     "start": 12.838,
+     "ende": 13.22
+    },
+    {
+     "w": "Nachbarin",
+     "start": 13.25,
+     "ende": 13.758
+    },
+    {
+     "w": "nicht.",
+     "start": 13.788,
+     "ende": 14.128
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Also klingelt er.",
+   "start": 15.578,
+   "ende": 16.616,
+   "woerter": [
+    {
+     "w": "Also",
+     "start": 15.578,
+     "ende": 15.876
+    },
+    {
+     "w": "klingelt",
+     "start": 15.906,
+     "ende": 16.372
+    },
+    {
+     "w": "er.",
+     "start": 16.402,
+     "ende": 16.616
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "„Sorry!“ Dann eben größer:",
+   "start": 16.866,
+   "ende": 21.694,
+   "woerter": [
+    {
+     "w": "„Sorry!“",
+     "start": 16.866,
+     "ende": 17.206
+    },
+    {
+     "w": "Dann",
+     "start": 20.656,
+     "ende": 20.954
+    },
+    {
+     "w": "eben",
+     "start": 20.984,
+     "ende": 21.282
+    },
+    {
+     "w": "größer:",
+     "start": 21.312,
+     "ende": 21.694
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "„Sorry!“ Sie klebt ihren Zwerg wieder zusammen.",
+   "start": 21.944,
+   "ende": 28.208,
+   "woerter": [
+    {
+     "w": "„Sorry!“",
+     "start": 21.944,
+     "ende": 22.284
+    },
+    {
+     "w": "Sie",
+     "start": 25.934,
+     "ende": 26.19
+    },
+    {
+     "w": "klebt",
+     "start": 26.22,
+     "ende": 26.56
+    },
+    {
+     "w": "ihren",
+     "start": 26.59,
+     "ende": 26.93
+    },
+    {
+     "w": "Zwerg",
+     "start": 26.96,
+     "ende": 27.3
+    },
+    {
+     "w": "wieder",
+     "start": 27.33,
+     "ende": 27.712
+    },
+    {
+     "w": "zusammen.",
+     "start": 27.742,
+     "ende": 28.208
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Er holt ein Megafon.",
+   "start": 29.258,
+   "ende": 30.54,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 29.258,
+     "ende": 29.472
+    },
+    {
+     "w": "holt",
+     "start": 29.502,
+     "ende": 29.8
+    },
+    {
+     "w": "ein",
+     "start": 29.83,
+     "ende": 30.086
+    },
+    {
+     "w": "Megafon.",
+     "start": 30.116,
+     "ende": 30.54
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "„Sorry!“ Drei Versuche.",
+   "start": 31.39,
+   "ende": 36.574,
+   "woerter": [
+    {
+     "w": "„Sorry!“",
+     "start": 31.39,
+     "ende": 31.73
+    },
+    {
+     "w": "Drei",
+     "start": 35.78,
+     "ende": 36.078
+    },
+    {
+     "w": "Versuche.",
+     "start": 36.108,
+     "ende": 36.574
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Drei Mal Tür zu.",
+   "start": 36.824,
+   "ende": 37.938,
+   "woerter": [
+    {
+     "w": "Drei",
+     "start": 36.824,
+     "ende": 37.122
+    },
+    {
+     "w": "Mal",
+     "start": 37.152,
+     "ende": 37.408
+    },
+    {
+     "w": "Tür",
+     "start": 37.438,
+     "ende": 37.694
+    },
+    {
+     "w": "zu.",
+     "start": 37.724,
+     "ende": 37.938
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Was will sie denn noch?",
+   "start": 39.188,
+   "ende": 40.714,
+   "woerter": [
+    {
+     "w": "Was",
+     "start": 39.188,
+     "ende": 39.444
+    },
+    {
+     "w": "will",
+     "start": 39.474,
+     "ende": 39.772
+    },
+    {
+     "w": "sie",
+     "start": 39.802,
+     "ende": 40.058
+    },
+    {
+     "w": "denn",
+     "start": 40.088,
+     "ende": 40.386
+    },
+    {
+     "w": "noch?",
+     "start": 40.416,
+     "ende": 40.714
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Nachts findet er die kleine Mütze in seiner Tasche.",
+   "start": 41.764,
+   "ende": 44.938,
+   "woerter": [
+    {
+     "w": "Nachts",
+     "start": 41.764,
+     "ende": 42.146
+    },
+    {
+     "w": "findet",
+     "start": 42.176,
+     "ende": 42.558
+    },
+    {
+     "w": "er",
+     "start": 42.588,
+     "ende": 42.802
+    },
+    {
+     "w": "die",
+     "start": 42.832,
+     "ende": 43.088
+    },
+    {
+     "w": "kleine",
+     "start": 43.118,
+     "ende": 43.5
+    },
+    {
+     "w": "Mütze",
+     "start": 43.53,
+     "ende": 43.87
+    },
+    {
+     "w": "in",
+     "start": 43.9,
+     "ende": 44.114
+    },
+    {
+     "w": "seiner",
+     "start": 44.144,
+     "ende": 44.526
+    },
+    {
+     "w": "Tasche.",
+     "start": 44.556,
+     "ende": 44.938
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Dann quietscht es.",
+   "start": 48.588,
+   "ende": 49.668,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 48.588,
+     "ende": 48.886
+    },
+    {
+     "w": "quietscht",
+     "start": 48.916,
+     "ende": 49.424
+    },
+    {
+     "w": "es.",
+     "start": 49.454,
+     "ende": 49.668
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Was ist unter dem Tuch?",
+   "start": 51.518,
+   "ende": 53.044,
+   "woerter": [
+    {
+     "w": "Was",
+     "start": 51.518,
+     "ende": 51.774
+    },
+    {
+     "w": "ist",
+     "start": 51.804,
+     "ende": 52.06
+    },
+    {
+     "w": "unter",
+     "start": 52.09,
+     "ende": 52.43
+    },
+    {
+     "w": "dem",
+     "start": 52.46,
+     "ende": 52.716
+    },
+    {
+     "w": "Tuch?",
+     "start": 52.746,
+     "ende": 53.044
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Noch ein Megafon?",
+   "start": 53.294,
+   "ende": 54.332,
+   "woerter": [
+    {
+     "w": "Noch",
+     "start": 53.294,
+     "ende": 53.592
+    },
+    {
+     "w": "ein",
+     "start": 53.622,
+     "ende": 53.878
+    },
+    {
+     "w": "Megafon?",
+     "start": 53.908,
+     "ende": 54.332
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Uwe sagt kein Wort.",
+   "start": 55.382,
+   "ende": 56.622,
+   "woerter": [
+    {
+     "w": "Uwe",
+     "start": 55.382,
+     "ende": 55.638
+    },
+    {
+     "w": "sagt",
+     "start": 55.668,
+     "ende": 55.966
+    },
+    {
+     "w": "kein",
+     "start": 55.996,
+     "ende": 56.294
+    },
+    {
+     "w": "Wort.",
+     "start": 56.324,
+     "ende": 56.622
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Eine Entschuldigung wirkt oft ehrlicher, wenn sie einen selbst etwas kostet.",
+   "start": 58.272,
+   "ende": 64.39,
+   "woerter": [
+    {
+     "w": "Eine",
+     "start": 58.272,
+     "ende": 58.57
+    },
+    {
+     "w": "Entschuldigung",
+     "start": 58.6,
+     "ende": 59.318
+    },
+    {
+     "w": "wirkt",
+     "start": 59.348,
+     "ende": 59.688
+    },
+    {
+     "w": "oft",
+     "start": 59.718,
+     "ende": 59.974
+    },
+    {
+     "w": "ehrlicher,",
+     "start": 60.004,
+     "ende": 60.512
+    },
+    {
+     "w": "wenn",
+     "start": 62.242,
+     "ende": 62.54
+    },
+    {
+     "w": "sie",
+     "start": 62.57,
+     "ende": 62.826
+    },
+    {
+     "w": "einen",
+     "start": 62.856,
+     "ende": 63.196
+    },
+    {
+     "w": "selbst",
+     "start": 63.226,
+     "ende": 63.608
+    },
+    {
+     "w": "etwas",
+     "start": 63.638,
+     "ende": 63.978
+    },
+    {
+     "w": "kostet.",
+     "start": 64.008,
+     "ende": 64.39
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Nur die Mülltonne lernt es nie.",
+   "start": 66.44,
+   "ende": 68.42,
+   "woerter": [
+    {
+     "w": "Nur",
+     "start": 66.44,
+     "ende": 66.696
+    },
+    {
+     "w": "die",
+     "start": 66.726,
+     "ende": 66.982
+    },
+    {
+     "w": "Mülltonne",
+     "start": 67.012,
+     "ende": 67.52
+    },
+    {
+     "w": "lernt",
+     "start": 67.55,
+     "ende": 67.89
+    },
+    {
+     "w": "es",
+     "start": 67.92,
+     "ende": 68.134
+    },
+    {
+     "w": "nie.",
+     "start": 68.164,
+     "ende": 68.42
+    }
+   ]
+  }
+ ]
+}

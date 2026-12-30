@@ -1,0 +1,710 @@
+{
+ "vorlaeufig": true,
+ "dauer": 71.364,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Seit neun Tagen hört Opa Rudi nichts mehr.",
+   "start": 0.12,
+   "ende": 2.798,
+   "woerter": [
+    {
+     "w": "Seit",
+     "start": 0.12,
+     "ende": 0.418
+    },
+    {
+     "w": "neun",
+     "start": 0.448,
+     "ende": 0.746
+    },
+    {
+     "w": "Tagen",
+     "start": 0.776,
+     "ende": 1.116
+    },
+    {
+     "w": "hört",
+     "start": 1.146,
+     "ende": 1.444
+    },
+    {
+     "w": "Opa",
+     "start": 1.474,
+     "ende": 1.73
+    },
+    {
+     "w": "Rudi",
+     "start": 1.76,
+     "ende": 2.058
+    },
+    {
+     "w": "nichts",
+     "start": 2.088,
+     "ende": 2.47
+    },
+    {
+     "w": "mehr.",
+     "start": 2.5,
+     "ende": 2.798
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Vor allem nicht das Wort „Abwasch!“ „Beide Ohren!",
+   "start": 3.248,
+   "ende": 6.672,
+   "woerter": [
+    {
+     "w": "Vor",
+     "start": 3.248,
+     "ende": 3.504
+    },
+    {
+     "w": "allem",
+     "start": 3.534,
+     "ende": 3.874
+    },
+    {
+     "w": "nicht",
+     "start": 3.904,
+     "ende": 4.244
+    },
+    {
+     "w": "das",
+     "start": 4.274,
+     "ende": 4.53
+    },
+    {
+     "w": "Wort",
+     "start": 4.56,
+     "ende": 4.858
+    },
+    {
+     "w": "„Abwasch!“",
+     "start": 4.888,
+     "ende": 5.312
+    },
+    {
+     "w": "„Beide",
+     "start": 5.962,
+     "ende": 6.302
+    },
+    {
+     "w": "Ohren!",
+     "start": 6.332,
+     "ende": 6.672
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Nix!“ Alles schmutzig!",
+   "start": 6.922,
+   "ende": 8.906,
+   "woerter": [
+    {
+     "w": "Nix!“",
+     "start": 6.922,
+     "ende": 7.178
+    },
+    {
+     "w": "Alles",
+     "start": 8.028,
+     "ende": 8.368
+    },
+    {
+     "w": "schmutzig!",
+     "start": 8.398,
+     "ende": 8.906
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Lotte isst Müsli aus der Gießkanne.",
+   "start": 9.156,
+   "ende": 11.304,
+   "woerter": [
+    {
+     "w": "Lotte",
+     "start": 9.156,
+     "ende": 9.496
+    },
+    {
+     "w": "isst",
+     "start": 9.526,
+     "ende": 9.824
+    },
+    {
+     "w": "Müsli",
+     "start": 9.854,
+     "ende": 10.194
+    },
+    {
+     "w": "aus",
+     "start": 10.224,
+     "ende": 10.48
+    },
+    {
+     "w": "der",
+     "start": 10.51,
+     "ende": 10.766
+    },
+    {
+     "w": "Gießkanne.",
+     "start": 10.796,
+     "ende": 11.304
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Sie testet ihn.",
+   "start": 12.454,
+   "ende": 13.408,
+   "woerter": [
+    {
+     "w": "Sie",
+     "start": 12.454,
+     "ende": 12.71
+    },
+    {
+     "w": "testet",
+     "start": 12.74,
+     "ende": 13.122
+    },
+    {
+     "w": "ihn.",
+     "start": 13.152,
+     "ende": 13.408
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Topfdeckel!",
+   "start": 13.658,
+   "ende": 14.208,
+   "woerter": [
+    {
+     "w": "Topfdeckel!",
+     "start": 13.658,
+     "ende": 14.208
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Wecker!",
+   "start": 16.158,
+   "ende": 16.54,
+   "woerter": [
+    {
+     "w": "Wecker!",
+     "start": 16.158,
+     "ende": 16.54
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Chips!",
+   "start": 18.29,
+   "ende": 18.63,
+   "woerter": [
+    {
+     "w": "Chips!",
+     "start": 18.29,
+     "ende": 18.63
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Er zuckt nicht.",
+   "start": 20.18,
+   "ende": 21.134,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 20.18,
+     "ende": 20.394
+    },
+    {
+     "w": "zuckt",
+     "start": 20.424,
+     "ende": 20.764
+    },
+    {
+     "w": "nicht.",
+     "start": 20.794,
+     "ende": 21.134
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Lotte kriegt Angst.",
+   "start": 24.184,
+   "ende": 25.306,
+   "woerter": [
+    {
+     "w": "Lotte",
+     "start": 24.184,
+     "ende": 24.524
+    },
+    {
+     "w": "kriegt",
+     "start": 24.554,
+     "ende": 24.936
+    },
+    {
+     "w": "Angst.",
+     "start": 24.966,
+     "ende": 25.306
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Rudi schämt sich.",
+   "start": 25.556,
+   "ende": 26.594,
+   "woerter": [
+    {
+     "w": "Rudi",
+     "start": 25.556,
+     "ende": 25.854
+    },
+    {
+     "w": "schämt",
+     "start": 25.884,
+     "ende": 26.266
+    },
+    {
+     "w": "sich.",
+     "start": 26.296,
+     "ende": 26.594
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Kurz.",
+   "start": 26.844,
+   "ende": 27.142,
+   "woerter": [
+    {
+     "w": "Kurz.",
+     "start": 26.844,
+     "ende": 27.142
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Ab zur Ohrenärztin!",
+   "start": 28.792,
+   "ende": 29.914,
+   "woerter": [
+    {
+     "w": "Ab",
+     "start": 28.792,
+     "ende": 29.006
+    },
+    {
+     "w": "zur",
+     "start": 29.036,
+     "ende": 29.292
+    },
+    {
+     "w": "Ohrenärztin!",
+     "start": 29.322,
+     "ende": 29.914
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Doch die Ärztin fragt nichts.",
+   "start": 33.364,
+   "ende": 35.142,
+   "woerter": [
+    {
+     "w": "Doch",
+     "start": 33.364,
+     "ende": 33.662
+    },
+    {
+     "w": "die",
+     "start": 33.692,
+     "ende": 33.948
+    },
+    {
+     "w": "Ärztin",
+     "start": 33.978,
+     "ende": 34.36
+    },
+    {
+     "w": "fragt",
+     "start": 34.39,
+     "ende": 34.73
+    },
+    {
+     "w": "nichts.",
+     "start": 34.76,
+     "ende": 35.142
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Sie schreibt nur:",
+   "start": 36.192,
+   "ende": 37.23,
+   "woerter": [
+    {
+     "w": "Sie",
+     "start": 36.192,
+     "ende": 36.448
+    },
+    {
+     "w": "schreibt",
+     "start": 36.478,
+     "ende": 36.944
+    },
+    {
+     "w": "nur:",
+     "start": 36.974,
+     "ende": 37.23
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Bitte vorlesen.",
+   "start": 37.48,
+   "ende": 38.316,
+   "woerter": [
+    {
+     "w": "Bitte",
+     "start": 37.48,
+     "ende": 37.82
+    },
+    {
+     "w": "vorlesen.",
+     "start": 37.85,
+     "ende": 38.316
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "„Heute Regen.“ Kinderspiel!",
+   "start": 39.366,
+   "ende": 40.918,
+   "woerter": [
+    {
+     "w": "„Heute",
+     "start": 39.366,
+     "ende": 39.706
+    },
+    {
+     "w": "Regen.“",
+     "start": 39.736,
+     "ende": 40.076
+    },
+    {
+     "w": "Kinderspiel!",
+     "start": 40.326,
+     "ende": 40.918
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Da holt sie einen Staubsauger.",
+   "start": 42.168,
+   "ende": 43.988,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 42.168,
+     "ende": 42.382
+    },
+    {
+     "w": "holt",
+     "start": 42.412,
+     "ende": 42.71
+    },
+    {
+     "w": "sie",
+     "start": 42.74,
+     "ende": 42.996
+    },
+    {
+     "w": "einen",
+     "start": 43.026,
+     "ende": 43.366
+    },
+    {
+     "w": "Staubsauger.",
+     "start": 43.396,
+     "ende": 43.988
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Wozu?",
+   "start": 45.438,
+   "ende": 45.736,
+   "woerter": [
+    {
+     "w": "Wozu?",
+     "start": 45.438,
+     "ende": 45.736
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Ein Trick, über hundert Jahre alt!",
+   "start": 45.986,
+   "ende": 48.05,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 45.986,
+     "ende": 46.242
+    },
+    {
+     "w": "Trick,",
+     "start": 46.272,
+     "ende": 46.612
+    },
+    {
+     "w": "über",
+     "start": 46.642,
+     "ende": 46.94
+    },
+    {
+     "w": "hundert",
+     "start": 46.97,
+     "ende": 47.394
+    },
+    {
+     "w": "Jahre",
+     "start": 47.424,
+     "ende": 47.764
+    },
+    {
+     "w": "alt!",
+     "start": 47.794,
+     "ende": 48.05
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Rudi liest weiter.",
+   "start": 50.7,
+   "ende": 51.78,
+   "woerter": [
+    {
+     "w": "Rudi",
+     "start": 50.7,
+     "ende": 50.998
+    },
+    {
+     "w": "liest",
+     "start": 51.028,
+     "ende": 51.368
+    },
+    {
+     "w": "weiter.",
+     "start": 51.398,
+     "ende": 51.78
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "Gewonnen?",
+   "start": 52.03,
+   "ende": 52.496,
+   "woerter": [
+    {
+     "w": "Gewonnen?",
+     "start": 52.03,
+     "ende": 52.496
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "„Und morgen … SONNIG!“ Erwischt!",
+   "start": 54.346,
+   "ende": 60.744,
+   "woerter": [
+    {
+     "w": "„Und",
+     "start": 54.346,
+     "ende": 54.602
+    },
+    {
+     "w": "morgen",
+     "start": 54.632,
+     "ende": 55.014
+    },
+    {
+     "w": "…",
+     "start": 55.044,
+     "ende": 55.216
+    },
+    {
+     "w": "SONNIG!“",
+     "start": 57.246,
+     "ende": 57.628
+    },
+    {
+     "w": "Erwischt!",
+     "start": 60.278,
+     "ende": 60.744
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "text": "Bei Lärm redet man automatisch lauter.",
+   "start": 60.994,
+   "ende": 63.268,
+   "woerter": [
+    {
+     "w": "Bei",
+     "start": 60.994,
+     "ende": 61.25
+    },
+    {
+     "w": "Lärm",
+     "start": 61.28,
+     "ende": 61.578
+    },
+    {
+     "w": "redet",
+     "start": 61.608,
+     "ende": 61.948
+    },
+    {
+     "w": "man",
+     "start": 61.978,
+     "ende": 62.234
+    },
+    {
+     "w": "automatisch",
+     "start": 62.264,
+     "ende": 62.856
+    },
+    {
+     "w": "lauter.",
+     "start": 62.886,
+     "ende": 63.268
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "text": "Aber nur, wenn man den Lärm hört!",
+   "start": 64.318,
+   "ende": 66.458,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 64.318,
+     "ende": 64.616
+    },
+    {
+     "w": "nur,",
+     "start": 64.646,
+     "ende": 64.902
+    },
+    {
+     "w": "wenn",
+     "start": 64.932,
+     "ende": 65.23
+    },
+    {
+     "w": "man",
+     "start": 65.26,
+     "ende": 65.516
+    },
+    {
+     "w": "den",
+     "start": 65.546,
+     "ende": 65.802
+    },
+    {
+     "w": "Lärm",
+     "start": 65.832,
+     "ende": 66.13
+    },
+    {
+     "w": "hört!",
+     "start": 66.16,
+     "ende": 66.458
+    }
+   ]
+  },
+  {
+   "nr": 25,
+   "text": "„Lotte!",
+   "start": 67.208,
+   "ende": 67.548,
+   "woerter": [
+    {
+     "w": "„Lotte!",
+     "start": 67.208,
+     "ende": 67.548
+    }
+   ]
+  },
+  {
+   "nr": 26,
+   "text": "Abtrocknen!“ „Beide Ohren!",
+   "start": 67.798,
+   "ende": 70.308,
+   "woerter": [
+    {
+     "w": "Abtrocknen!“",
+     "start": 67.798,
+     "ende": 68.348
+    },
+    {
+     "w": "„Beide",
+     "start": 69.598,
+     "ende": 69.938
+    },
+    {
+     "w": "Ohren!",
+     "start": 69.968,
+     "ende": 70.308
+    }
+   ]
+  },
+  {
+   "nr": 27,
+   "text": "Nix!“",
+   "start": 70.558,
+   "ende": 70.814,
+   "woerter": [
+    {
+     "w": "Nix!“",
+     "start": 70.558,
+     "ende": 70.814
+    }
+   ]
+  }
+ ]
+}

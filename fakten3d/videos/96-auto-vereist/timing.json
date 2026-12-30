@@ -1,0 +1,750 @@
+{
+ "vorlaeufig": true,
+ "dauer": 70.268,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Sechs Uhr vierzig!",
+   "start": 0.12,
+   "ende": 1.2,
+   "woerter": [
+    {
+     "w": "Sechs",
+     "start": 0.12,
+     "ende": 0.46
+    },
+    {
+     "w": "Uhr",
+     "start": 0.49,
+     "ende": 0.746
+    },
+    {
+     "w": "vierzig!",
+     "start": 0.776,
+     "ende": 1.2
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Holger kratzt wie verrückt.",
+   "start": 1.45,
+   "ende": 3.026,
+   "woerter": [
+    {
+     "w": "Holger",
+     "start": 1.45,
+     "ende": 1.832
+    },
+    {
+     "w": "kratzt",
+     "start": 1.862,
+     "ende": 2.244
+    },
+    {
+     "w": "wie",
+     "start": 2.274,
+     "ende": 2.53
+    },
+    {
+     "w": "verrückt.",
+     "start": 2.56,
+     "ende": 3.026
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Und die Nachbarin?",
+   "start": 3.276,
+   "ende": 4.356,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 3.276,
+     "ende": 3.532
+    },
+    {
+     "w": "die",
+     "start": 3.562,
+     "ende": 3.818
+    },
+    {
+     "w": "Nachbarin?",
+     "start": 3.848,
+     "ende": 4.356
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Fährt einfach los!",
+   "start": 4.606,
+   "ende": 5.686,
+   "woerter": [
+    {
+     "w": "Fährt",
+     "start": 4.606,
+     "ende": 4.946
+    },
+    {
+     "w": "einfach",
+     "start": 4.976,
+     "ende": 5.4
+    },
+    {
+     "w": "los!",
+     "start": 5.43,
+     "ende": 5.686
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Kein Eis!",
+   "start": 6.536,
+   "ende": 7.12,
+   "woerter": [
+    {
+     "w": "Kein",
+     "start": 6.536,
+     "ende": 6.834
+    },
+    {
+     "w": "Eis!",
+     "start": 6.864,
+     "ende": 7.12
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "„Wie macht die das?“ Abends schnüffelt er an ihrem Auto.",
+   "start": 8.17,
+   "ende": 12.366,
+   "woerter": [
+    {
+     "w": "„Wie",
+     "start": 8.17,
+     "ende": 8.426
+    },
+    {
+     "w": "macht",
+     "start": 8.456,
+     "ende": 8.796
+    },
+    {
+     "w": "die",
+     "start": 8.826,
+     "ende": 9.082
+    },
+    {
+     "w": "das?“",
+     "start": 9.112,
+     "ende": 9.368
+    },
+    {
+     "w": "Abends",
+     "start": 10.218,
+     "ende": 10.6
+    },
+    {
+     "w": "schnüffelt",
+     "start": 10.63,
+     "ende": 11.18
+    },
+    {
+     "w": "er",
+     "start": 11.21,
+     "ende": 11.424
+    },
+    {
+     "w": "an",
+     "start": 11.454,
+     "ende": 11.668
+    },
+    {
+     "w": "ihrem",
+     "start": 11.698,
+     "ende": 12.038
+    },
+    {
+     "w": "Auto.",
+     "start": 12.068,
+     "ende": 12.366
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Spülmittel?",
+   "start": 15.416,
+   "ende": 15.966,
+   "woerter": [
+    {
+     "w": "Spülmittel?",
+     "start": 15.416,
+     "ende": 15.966
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Lauter leere Flaschen!",
+   "start": 16.216,
+   "ende": 17.464,
+   "woerter": [
+    {
+     "w": "Lauter",
+     "start": 16.216,
+     "ende": 16.598
+    },
+    {
+     "w": "leere",
+     "start": 16.628,
+     "ende": 16.968
+    },
+    {
+     "w": "Flaschen!",
+     "start": 16.998,
+     "ende": 17.464
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "„Die kippt nachts was drauf!“ Also lauert er nachts.",
+   "start": 18.514,
+   "ende": 22.424,
+   "woerter": [
+    {
+     "w": "„Die",
+     "start": 18.514,
+     "ende": 18.77
+    },
+    {
+     "w": "kippt",
+     "start": 18.8,
+     "ende": 19.14
+    },
+    {
+     "w": "nachts",
+     "start": 19.17,
+     "ende": 19.552
+    },
+    {
+     "w": "was",
+     "start": 19.582,
+     "ende": 19.838
+    },
+    {
+     "w": "drauf!“",
+     "start": 19.868,
+     "ende": 20.208
+    },
+    {
+     "w": "Also",
+     "start": 21.058,
+     "ende": 21.356
+    },
+    {
+     "w": "lauert",
+     "start": 21.386,
+     "ende": 21.768
+    },
+    {
+     "w": "er",
+     "start": 21.798,
+     "ende": 22.012
+    },
+    {
+     "w": "nachts.",
+     "start": 22.042,
+     "ende": 22.424
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Sie kommt nicht.",
+   "start": 25.774,
+   "ende": 26.77,
+   "woerter": [
+    {
+     "w": "Sie",
+     "start": 25.774,
+     "ende": 26.03
+    },
+    {
+     "w": "kommt",
+     "start": 26.06,
+     "ende": 26.4
+    },
+    {
+     "w": "nicht.",
+     "start": 26.43,
+     "ende": 26.77
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Dafür kommt das Eis!",
+   "start": 28.02,
+   "ende": 29.302,
+   "woerter": [
+    {
+     "w": "Dafür",
+     "start": 28.02,
+     "ende": 28.36
+    },
+    {
+     "w": "kommt",
+     "start": 28.39,
+     "ende": 28.73
+    },
+    {
+     "w": "das",
+     "start": 28.76,
+     "ende": 29.016
+    },
+    {
+     "w": "Eis!",
+     "start": 29.046,
+     "ende": 29.302
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Bei zwei Grad plus!",
+   "start": 31.552,
+   "ende": 32.792,
+   "woerter": [
+    {
+     "w": "Bei",
+     "start": 31.552,
+     "ende": 31.808
+    },
+    {
+     "w": "zwei",
+     "start": 31.838,
+     "ende": 32.136
+    },
+    {
+     "w": "Grad",
+     "start": 32.166,
+     "ende": 32.464
+    },
+    {
+     "w": "plus!",
+     "start": 32.494,
+     "ende": 32.792
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Ihr Auto?",
+   "start": 33.842,
+   "ende": 34.426,
+   "woerter": [
+    {
+     "w": "Ihr",
+     "start": 33.842,
+     "ende": 34.098
+    },
+    {
+     "w": "Auto?",
+     "start": 34.128,
+     "ende": 34.426
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Frei.",
+   "start": 34.676,
+   "ende": 34.974,
+   "woerter": [
+    {
+     "w": "Frei.",
+     "start": 34.676,
+     "ende": 34.974
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Keiner war dran!",
+   "start": 36.224,
+   "ende": 37.22,
+   "woerter": [
+    {
+     "w": "Keiner",
+     "start": 36.224,
+     "ende": 36.606
+    },
+    {
+     "w": "war",
+     "start": 36.636,
+     "ende": 36.892
+    },
+    {
+     "w": "dran!",
+     "start": 36.922,
+     "ende": 37.22
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "„Es ist der Parkplatz!“ Den schnappt er sich!",
+   "start": 38.27,
+   "ende": 41.968,
+   "woerter": [
+    {
+     "w": "„Es",
+     "start": 38.27,
+     "ende": 38.484
+    },
+    {
+     "w": "ist",
+     "start": 38.514,
+     "ende": 38.77
+    },
+    {
+     "w": "der",
+     "start": 38.8,
+     "ende": 39.056
+    },
+    {
+     "w": "Parkplatz!“",
+     "start": 39.086,
+     "ende": 39.594
+    },
+    {
+     "w": "Den",
+     "start": 40.644,
+     "ende": 40.9
+    },
+    {
+     "w": "schnappt",
+     "start": 40.93,
+     "ende": 41.396
+    },
+    {
+     "w": "er",
+     "start": 41.426,
+     "ende": 41.64
+    },
+    {
+     "w": "sich!",
+     "start": 41.67,
+     "ende": 41.968
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Warum grinst sie so?",
+   "start": 44.218,
+   "ende": 45.5,
+   "woerter": [
+    {
+     "w": "Warum",
+     "start": 44.218,
+     "ende": 44.558
+    },
+    {
+     "w": "grinst",
+     "start": 44.588,
+     "ende": 44.97
+    },
+    {
+     "w": "sie",
+     "start": 45.0,
+     "ende": 45.256
+    },
+    {
+     "w": "so?",
+     "start": 45.286,
+     "ende": 45.5
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Morgens:",
+   "start": 48.75,
+   "ende": 49.174,
+   "woerter": [
+    {
+     "w": "Morgens:",
+     "start": 48.75,
+     "ende": 49.174
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "alles weiß!",
+   "start": 49.424,
+   "ende": 50.092,
+   "woerter": [
+    {
+     "w": "alles",
+     "start": 49.424,
+     "ende": 49.764
+    },
+    {
+     "w": "weiß!",
+     "start": 49.794,
+     "ende": 50.092
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Wieder Eis?",
+   "start": 50.342,
+   "ende": 51.01,
+   "woerter": [
+    {
+     "w": "Wieder",
+     "start": 50.342,
+     "ende": 50.724
+    },
+    {
+     "w": "Eis?",
+     "start": 50.754,
+     "ende": 51.01
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Nein!",
+   "start": 53.26,
+   "ende": 53.558,
+   "woerter": [
+    {
+     "w": "Nein!",
+     "start": 53.26,
+     "ende": 53.558
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "Das Eis hat jetzt sie!",
+   "start": 53.808,
+   "ende": 55.292,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 53.808,
+     "ende": 54.064
+    },
+    {
+     "w": "Eis",
+     "start": 54.094,
+     "ende": 54.35
+    },
+    {
+     "w": "hat",
+     "start": 54.38,
+     "ende": 54.636
+    },
+    {
+     "w": "jetzt",
+     "start": 54.666,
+     "ende": 55.006
+    },
+    {
+     "w": "sie!",
+     "start": 55.036,
+     "ende": 55.292
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "Schuld ist der klare Himmel!",
+   "start": 55.542,
+   "ende": 57.278,
+   "woerter": [
+    {
+     "w": "Schuld",
+     "start": 55.542,
+     "ende": 55.924
+    },
+    {
+     "w": "ist",
+     "start": 55.954,
+     "ende": 56.21
+    },
+    {
+     "w": "der",
+     "start": 56.24,
+     "ende": 56.496
+    },
+    {
+     "w": "klare",
+     "start": 56.526,
+     "ende": 56.866
+    },
+    {
+     "w": "Himmel!",
+     "start": 56.896,
+     "ende": 57.278
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "text": "Er klaut der Scheibe Wärme.",
+   "start": 57.928,
+   "ende": 59.622,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 57.928,
+     "ende": 58.142
+    },
+    {
+     "w": "klaut",
+     "start": 58.172,
+     "ende": 58.512
+    },
+    {
+     "w": "der",
+     "start": 58.542,
+     "ende": 58.798
+    },
+    {
+     "w": "Scheibe",
+     "start": 58.828,
+     "ende": 59.252
+    },
+    {
+     "w": "Wärme.",
+     "start": 59.282,
+     "ende": 59.622
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "text": "Die Tanne darüber hält sie oft frei.",
+   "start": 60.072,
+   "ende": 62.38,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 60.072,
+     "ende": 60.328
+    },
+    {
+     "w": "Tanne",
+     "start": 60.358,
+     "ende": 60.698
+    },
+    {
+     "w": "darüber",
+     "start": 60.728,
+     "ende": 61.152
+    },
+    {
+     "w": "hält",
+     "start": 61.182,
+     "ende": 61.48
+    },
+    {
+     "w": "sie",
+     "start": 61.51,
+     "ende": 61.766
+    },
+    {
+     "w": "oft",
+     "start": 61.796,
+     "ende": 62.052
+    },
+    {
+     "w": "frei.",
+     "start": 62.082,
+     "ende": 62.38
+    }
+   ]
+  },
+  {
+   "nr": 25,
+   "text": "Nur:",
+   "start": 63.23,
+   "ende": 63.486,
+   "woerter": [
+    {
+     "w": "Nur:",
+     "start": 63.23,
+     "ende": 63.486
+    }
+   ]
+  },
+  {
+   "nr": 26,
+   "text": "Da oben wohnt schon wer!",
+   "start": 63.736,
+   "ende": 65.304,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 63.736,
+     "ende": 63.95
+    },
+    {
+     "w": "oben",
+     "start": 63.98,
+     "ende": 64.278
+    },
+    {
+     "w": "wohnt",
+     "start": 64.308,
+     "ende": 64.648
+    },
+    {
+     "w": "schon",
+     "start": 64.678,
+     "ende": 65.018
+    },
+    {
+     "w": "wer!",
+     "start": 65.048,
+     "ende": 65.304
+    }
+   ]
+  },
+  {
+   "nr": 27,
+   "text": "„Tauschen wir zurück?“",
+   "start": 68.554,
+   "ende": 69.718,
+   "woerter": [
+    {
+     "w": "„Tauschen",
+     "start": 68.554,
+     "ende": 69.02
+    },
+    {
+     "w": "wir",
+     "start": 69.05,
+     "ende": 69.306
+    },
+    {
+     "w": "zurück?“",
+     "start": 69.336,
+     "ende": 69.718
+    }
+   ]
+  }
+ ]
+}

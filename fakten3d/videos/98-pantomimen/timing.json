@@ -1,0 +1,696 @@
+{
+ "vorlaeufig": true,
+ "dauer": 69.714,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Acht Uhr drei.",
+   "start": 0.12,
+   "ende": 1.032,
+   "woerter": [
+    {
+     "w": "Acht",
+     "start": 0.12,
+     "ende": 0.418
+    },
+    {
+     "w": "Uhr",
+     "start": 0.448,
+     "ende": 0.704
+    },
+    {
+     "w": "drei.",
+     "start": 0.734,
+     "ende": 1.032
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Rot!",
+   "start": 1.282,
+   "ende": 1.538,
+   "woerter": [
+    {
+     "w": "Rot!",
+     "start": 1.282,
+     "ende": 1.538
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Mateo springt trotzdem.",
+   "start": 1.788,
+   "ende": 3.078,
+   "woerter": [
+    {
+     "w": "Mateo",
+     "start": 1.788,
+     "ende": 2.128
+    },
+    {
+     "w": "springt",
+     "start": 2.158,
+     "ende": 2.582
+    },
+    {
+     "w": "trotzdem.",
+     "start": 2.612,
+     "ende": 3.078
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Und plötzlich hat er einen Schatten!",
+   "start": 3.328,
+   "ende": 5.518,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 3.328,
+     "ende": 3.584
+    },
+    {
+     "w": "plötzlich",
+     "start": 3.614,
+     "ende": 4.122
+    },
+    {
+     "w": "hat",
+     "start": 4.152,
+     "ende": 4.408
+    },
+    {
+     "w": "er",
+     "start": 4.438,
+     "ende": 4.652
+    },
+    {
+     "w": "einen",
+     "start": 4.682,
+     "ende": 5.022
+    },
+    {
+     "w": "Schatten!",
+     "start": 5.052,
+     "ende": 5.518
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Einen mit weißem Gesicht.",
+   "start": 6.268,
+   "ende": 7.76,
+   "woerter": [
+    {
+     "w": "Einen",
+     "start": 6.268,
+     "ende": 6.608
+    },
+    {
+     "w": "mit",
+     "start": 6.638,
+     "ende": 6.894
+    },
+    {
+     "w": "weißem",
+     "start": 6.924,
+     "ende": 7.306
+    },
+    {
+     "w": "Gesicht.",
+     "start": 7.336,
+     "ende": 7.76
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Mateo dreht sich um.",
+   "start": 8.81,
+   "ende": 10.092,
+   "woerter": [
+    {
+     "w": "Mateo",
+     "start": 8.81,
+     "ende": 9.15
+    },
+    {
+     "w": "dreht",
+     "start": 9.18,
+     "ende": 9.52
+    },
+    {
+     "w": "sich",
+     "start": 9.55,
+     "ende": 9.848
+    },
+    {
+     "w": "um.",
+     "start": 9.878,
+     "ende": 10.092
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Der auch.",
+   "start": 10.342,
+   "ende": 10.926,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 10.342,
+     "ende": 10.598
+    },
+    {
+     "w": "auch.",
+     "start": 10.628,
+     "ende": 10.926
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Wer ist das?",
+   "start": 14.876,
+   "ende": 15.704,
+   "woerter": [
+    {
+     "w": "Wer",
+     "start": 14.876,
+     "ende": 15.132
+    },
+    {
+     "w": "ist",
+     "start": 15.162,
+     "ende": 15.418
+    },
+    {
+     "w": "das?",
+     "start": 15.448,
+     "ende": 15.704
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Über Strafzettel lacht Mateo nur.",
+   "start": 16.754,
+   "ende": 18.7,
+   "woerter": [
+    {
+     "w": "Über",
+     "start": 16.754,
+     "ende": 17.052
+    },
+    {
+     "w": "Strafzettel",
+     "start": 17.082,
+     "ende": 17.674
+    },
+    {
+     "w": "lacht",
+     "start": 17.704,
+     "ende": 18.044
+    },
+    {
+     "w": "Mateo",
+     "start": 18.074,
+     "ende": 18.414
+    },
+    {
+     "w": "nur.",
+     "start": 18.444,
+     "ende": 18.7
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Aber der hier schreibt keinen.",
+   "start": 20.15,
+   "ende": 21.97,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 20.15,
+     "ende": 20.448
+    },
+    {
+     "w": "der",
+     "start": 20.478,
+     "ende": 20.734
+    },
+    {
+     "w": "hier",
+     "start": 20.764,
+     "ende": 21.062
+    },
+    {
+     "w": "schreibt",
+     "start": 21.092,
+     "ende": 21.558
+    },
+    {
+     "w": "keinen.",
+     "start": 21.588,
+     "ende": 21.97
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Er sagt kein Wort.",
+   "start": 22.22,
+   "ende": 23.418,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 22.22,
+     "ende": 22.434
+    },
+    {
+     "w": "sagt",
+     "start": 22.464,
+     "ende": 22.762
+    },
+    {
+     "w": "kein",
+     "start": 22.792,
+     "ende": 23.09
+    },
+    {
+     "w": "Wort.",
+     "start": 23.12,
+     "ende": 23.418
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Er macht ihn nur nach.",
+   "start": 24.668,
+   "ende": 26.152,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 24.668,
+     "ende": 24.882
+    },
+    {
+     "w": "macht",
+     "start": 24.912,
+     "ende": 25.252
+    },
+    {
+     "w": "ihn",
+     "start": 25.282,
+     "ende": 25.538
+    },
+    {
+     "w": "nur",
+     "start": 25.568,
+     "ende": 25.824
+    },
+    {
+     "w": "nach.",
+     "start": 25.854,
+     "ende": 26.152
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Kein Witz:",
+   "start": 29.802,
+   "ende": 30.428,
+   "woerter": [
+    {
+     "w": "Kein",
+     "start": 29.802,
+     "ende": 30.1
+    },
+    {
+     "w": "Witz:",
+     "start": 30.13,
+     "ende": 30.428
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Bogotá ersetzte wirklich Verkehrspolizisten durch Pantomimen.",
+   "start": 30.678,
+   "ende": 33.918,
+   "woerter": [
+    {
+     "w": "Bogotá",
+     "start": 30.678,
+     "ende": 31.06
+    },
+    {
+     "w": "ersetzte",
+     "start": 31.09,
+     "ende": 31.556
+    },
+    {
+     "w": "wirklich",
+     "start": 31.586,
+     "ende": 32.052
+    },
+    {
+     "w": "Verkehrspolizisten",
+     "start": 32.082,
+     "ende": 32.968
+    },
+    {
+     "w": "durch",
+     "start": 32.998,
+     "ende": 33.338
+    },
+    {
+     "w": "Pantomimen.",
+     "start": 33.368,
+     "ende": 33.918
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Aber hilft das auch gegen Autos?",
+   "start": 34.168,
+   "ende": 36.19,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 34.168,
+     "ende": 34.466
+    },
+    {
+     "w": "hilft",
+     "start": 34.496,
+     "ende": 34.836
+    },
+    {
+     "w": "das",
+     "start": 34.866,
+     "ende": 35.122
+    },
+    {
+     "w": "auch",
+     "start": 35.152,
+     "ende": 35.45
+    },
+    {
+     "w": "gegen",
+     "start": 35.48,
+     "ende": 35.82
+    },
+    {
+     "w": "Autos?",
+     "start": 35.85,
+     "ende": 36.19
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Dem Fahrer wird es peinlich!",
+   "start": 39.04,
+   "ende": 40.776,
+   "woerter": [
+    {
+     "w": "Dem",
+     "start": 39.04,
+     "ende": 39.296
+    },
+    {
+     "w": "Fahrer",
+     "start": 39.326,
+     "ende": 39.708
+    },
+    {
+     "w": "wird",
+     "start": 39.738,
+     "ende": 40.036
+    },
+    {
+     "w": "es",
+     "start": 40.066,
+     "ende": 40.28
+    },
+    {
+     "w": "peinlich!",
+     "start": 40.31,
+     "ende": 40.776
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Der Bürgermeister glaubte:",
+   "start": 41.826,
+   "ende": 43.242,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 41.826,
+     "ende": 42.082
+    },
+    {
+     "w": "Bürgermeister",
+     "start": 42.112,
+     "ende": 42.788
+    },
+    {
+     "w": "glaubte:",
+     "start": 42.818,
+     "ende": 43.242
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Auslachen wirkt stärker als Strafe.",
+   "start": 43.492,
+   "ende": 45.522,
+   "woerter": [
+    {
+     "w": "Auslachen",
+     "start": 43.492,
+     "ende": 44.0
+    },
+    {
+     "w": "wirkt",
+     "start": 44.03,
+     "ende": 44.37
+    },
+    {
+     "w": "stärker",
+     "start": 44.4,
+     "ende": 44.824
+    },
+    {
+     "w": "als",
+     "start": 44.854,
+     "ende": 45.11
+    },
+    {
+     "w": "Strafe.",
+     "start": 45.14,
+     "ende": 45.522
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Nächster Morgen.",
+   "start": 51.372,
+   "ende": 52.25,
+   "woerter": [
+    {
+     "w": "Nächster",
+     "start": 51.372,
+     "ende": 51.838
+    },
+    {
+     "w": "Morgen.",
+     "start": 51.868,
+     "ende": 52.25
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Rot.",
+   "start": 52.5,
+   "ende": 52.756,
+   "woerter": [
+    {
+     "w": "Rot.",
+     "start": 52.5,
+     "ende": 52.756
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Keiner da.",
+   "start": 53.006,
+   "ende": 53.632,
+   "woerter": [
+    {
+     "w": "Keiner",
+     "start": 53.006,
+     "ende": 53.388
+    },
+    {
+     "w": "da.",
+     "start": 53.418,
+     "ende": 53.632
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "Springt er?",
+   "start": 55.082,
+   "ende": 55.75,
+   "woerter": [
+    {
+     "w": "Springt",
+     "start": 55.082,
+     "ende": 55.506
+    },
+    {
+     "w": "er?",
+     "start": 55.536,
+     "ende": 55.75
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "Wer steckt unter der Schminke?",
+   "start": 60.1,
+   "ende": 61.92,
+   "woerter": [
+    {
+     "w": "Wer",
+     "start": 60.1,
+     "ende": 60.356
+    },
+    {
+     "w": "steckt",
+     "start": 60.386,
+     "ende": 60.768
+    },
+    {
+     "w": "unter",
+     "start": 60.798,
+     "ende": 61.138
+    },
+    {
+     "w": "der",
+     "start": 61.168,
+     "ende": 61.424
+    },
+    {
+     "w": "Schminke?",
+     "start": 61.454,
+     "ende": 61.92
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "text": "Der Polizist, den Mateo immer ausgelacht hat!",
+   "start": 63.17,
+   "ende": 65.814,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 63.17,
+     "ende": 63.426
+    },
+    {
+     "w": "Polizist,",
+     "start": 63.456,
+     "ende": 63.922
+    },
+    {
+     "w": "den",
+     "start": 63.952,
+     "ende": 64.208
+    },
+    {
+     "w": "Mateo",
+     "start": 64.238,
+     "ende": 64.578
+    },
+    {
+     "w": "immer",
+     "start": 64.608,
+     "ende": 64.948
+    },
+    {
+     "w": "ausgelacht",
+     "start": 64.978,
+     "ende": 65.528
+    },
+    {
+     "w": "hat!",
+     "start": 65.558,
+     "ende": 65.814
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "text": "Und der springt jetzt selbst bei Rot!",
+   "start": 66.664,
+   "ende": 69.014,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 66.664,
+     "ende": 66.92
+    },
+    {
+     "w": "der",
+     "start": 66.95,
+     "ende": 67.206
+    },
+    {
+     "w": "springt",
+     "start": 67.236,
+     "ende": 67.66
+    },
+    {
+     "w": "jetzt",
+     "start": 67.69,
+     "ende": 68.03
+    },
+    {
+     "w": "selbst",
+     "start": 68.06,
+     "ende": 68.442
+    },
+    {
+     "w": "bei",
+     "start": 68.472,
+     "ende": 68.728
+    },
+    {
+     "w": "Rot!",
+     "start": 68.758,
+     "ende": 69.014
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,690 @@
+{
+ "vorlaeufig": true,
+ "dauer": 71.644,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Bei dreihundert Euro geht Lisas Arm von allein hoch.",
+   "start": 0.12,
+   "ende": 3.336,
+   "woerter": [
+    {
+     "w": "Bei",
+     "start": 0.12,
+     "ende": 0.376
+    },
+    {
+     "w": "dreihundert",
+     "start": 0.406,
+     "ende": 0.998
+    },
+    {
+     "w": "Euro",
+     "start": 1.028,
+     "ende": 1.326
+    },
+    {
+     "w": "geht",
+     "start": 1.356,
+     "ende": 1.654
+    },
+    {
+     "w": "Lisas",
+     "start": 1.684,
+     "ende": 2.024
+    },
+    {
+     "w": "Arm",
+     "start": 2.054,
+     "ende": 2.31
+    },
+    {
+     "w": "von",
+     "start": 2.34,
+     "ende": 2.596
+    },
+    {
+     "w": "allein",
+     "start": 2.626,
+     "ende": 3.008
+    },
+    {
+     "w": "hoch.",
+     "start": 3.038,
+     "ende": 3.336
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Sie will gar nicht bieten!",
+   "start": 3.886,
+   "ende": 5.538,
+   "woerter": [
+    {
+     "w": "Sie",
+     "start": 3.886,
+     "ende": 4.142
+    },
+    {
+     "w": "will",
+     "start": 4.172,
+     "ende": 4.47
+    },
+    {
+     "w": "gar",
+     "start": 4.5,
+     "ende": 4.756
+    },
+    {
+     "w": "nicht",
+     "start": 4.786,
+     "ende": 5.126
+    },
+    {
+     "w": "bieten!",
+     "start": 5.156,
+     "ende": 5.538
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Sie drückt ihn runter.",
+   "start": 6.388,
+   "ende": 7.754,
+   "woerter": [
+    {
+     "w": "Sie",
+     "start": 6.388,
+     "ende": 6.644
+    },
+    {
+     "w": "drückt",
+     "start": 6.674,
+     "ende": 7.056
+    },
+    {
+     "w": "ihn",
+     "start": 7.086,
+     "ende": 7.342
+    },
+    {
+     "w": "runter.",
+     "start": 7.372,
+     "ende": 7.754
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Kaum lässt sie los, steigt er wieder!",
+   "start": 8.804,
+   "ende": 11.112,
+   "woerter": [
+    {
+     "w": "Kaum",
+     "start": 8.804,
+     "ende": 9.102
+    },
+    {
+     "w": "lässt",
+     "start": 9.132,
+     "ende": 9.472
+    },
+    {
+     "w": "sie",
+     "start": 9.502,
+     "ende": 9.758
+    },
+    {
+     "w": "los,",
+     "start": 9.788,
+     "ende": 10.044
+    },
+    {
+     "w": "steigt",
+     "start": 10.074,
+     "ende": 10.456
+    },
+    {
+     "w": "er",
+     "start": 10.486,
+     "ende": 10.7
+    },
+    {
+     "w": "wieder!",
+     "start": 10.73,
+     "ende": 11.112
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Der Holzschwan wird immer teurer.",
+   "start": 13.762,
+   "ende": 15.708,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 13.762,
+     "ende": 14.018
+    },
+    {
+     "w": "Holzschwan",
+     "start": 14.048,
+     "ende": 14.598
+    },
+    {
+     "w": "wird",
+     "start": 14.628,
+     "ende": 14.926
+    },
+    {
+     "w": "immer",
+     "start": 14.956,
+     "ende": 15.296
+    },
+    {
+     "w": "teurer.",
+     "start": 15.326,
+     "ende": 15.708
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Ihr Bruder Tom lacht Tränen.",
+   "start": 19.258,
+   "ende": 20.994,
+   "woerter": [
+    {
+     "w": "Ihr",
+     "start": 19.258,
+     "ende": 19.514
+    },
+    {
+     "w": "Bruder",
+     "start": 19.544,
+     "ende": 19.926
+    },
+    {
+     "w": "Tom",
+     "start": 19.956,
+     "ende": 20.212
+    },
+    {
+     "w": "lacht",
+     "start": 20.242,
+     "ende": 20.582
+    },
+    {
+     "w": "Tränen.",
+     "start": 20.612,
+     "ende": 20.994
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Was hat er angestellt?",
+   "start": 22.044,
+   "ende": 23.41,
+   "woerter": [
+    {
+     "w": "Was",
+     "start": 22.044,
+     "ende": 22.3
+    },
+    {
+     "w": "hat",
+     "start": 22.33,
+     "ende": 22.586
+    },
+    {
+     "w": "er",
+     "start": 22.616,
+     "ende": 22.83
+    },
+    {
+     "w": "angestellt?",
+     "start": 22.86,
+     "ende": 23.41
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Dann sieht er den Umschlag.",
+   "start": 26.36,
+   "ende": 28.054,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 26.36,
+     "ende": 26.658
+    },
+    {
+     "w": "sieht",
+     "start": 26.688,
+     "ende": 27.028
+    },
+    {
+     "w": "er",
+     "start": 27.058,
+     "ende": 27.272
+    },
+    {
+     "w": "den",
+     "start": 27.302,
+     "ende": 27.558
+    },
+    {
+     "w": "Umschlag.",
+     "start": 27.588,
+     "ende": 28.054
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Ihr gemeinsames Urlaubsgeld!",
+   "start": 28.904,
+   "ende": 30.404,
+   "woerter": [
+    {
+     "w": "Ihr",
+     "start": 28.904,
+     "ende": 29.16
+    },
+    {
+     "w": "gemeinsames",
+     "start": 29.19,
+     "ende": 29.782
+    },
+    {
+     "w": "Urlaubsgeld!",
+     "start": 29.812,
+     "ende": 30.404
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Tom hält ihren Arm fest.",
+   "start": 31.954,
+   "ende": 33.522,
+   "woerter": [
+    {
+     "w": "Tom",
+     "start": 31.954,
+     "ende": 32.21
+    },
+    {
+     "w": "hält",
+     "start": 32.24,
+     "ende": 32.538
+    },
+    {
+     "w": "ihren",
+     "start": 32.568,
+     "ende": 32.908
+    },
+    {
+     "w": "Arm",
+     "start": 32.938,
+     "ende": 33.194
+    },
+    {
+     "w": "fest.",
+     "start": 33.224,
+     "ende": 33.522
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Nur bis der Hammer fällt!",
+   "start": 36.472,
+   "ende": 38.082,
+   "woerter": [
+    {
+     "w": "Nur",
+     "start": 36.472,
+     "ende": 36.728
+    },
+    {
+     "w": "bis",
+     "start": 36.758,
+     "ende": 37.014
+    },
+    {
+     "w": "der",
+     "start": 37.044,
+     "ende": 37.3
+    },
+    {
+     "w": "Hammer",
+     "start": 37.33,
+     "ende": 37.712
+    },
+    {
+     "w": "fällt!",
+     "start": 37.742,
+     "ende": 38.082
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Wo ist der?",
+   "start": 38.932,
+   "ende": 39.718,
+   "woerter": [
+    {
+     "w": "Wo",
+     "start": 38.932,
+     "ende": 39.146
+    },
+    {
+     "w": "ist",
+     "start": 39.176,
+     "ende": 39.432
+    },
+    {
+     "w": "der?",
+     "start": 39.462,
+     "ende": 39.718
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Geschafft!",
+   "start": 46.968,
+   "ende": 47.476,
+   "woerter": [
+    {
+     "w": "Geschafft!",
+     "start": 46.968,
+     "ende": 47.476
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Ihr Arm bleibt unten.",
+   "start": 47.726,
+   "ende": 49.05,
+   "woerter": [
+    {
+     "w": "Ihr",
+     "start": 47.726,
+     "ende": 47.982
+    },
+    {
+     "w": "Arm",
+     "start": 48.012,
+     "ende": 48.268
+    },
+    {
+     "w": "bleibt",
+     "start": 48.298,
+     "ende": 48.68
+    },
+    {
+     "w": "unten.",
+     "start": 48.71,
+     "ende": 49.05
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "„Neunhundert!",
+   "start": 52.4,
+   "ende": 52.992,
+   "woerter": [
+    {
+     "w": "„Neunhundert!",
+     "start": 52.4,
+     "ende": 52.992
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Verkauft!“ An wen?",
+   "start": 53.242,
+   "ende": 55.658,
+   "woerter": [
+    {
+     "w": "Verkauft!“",
+     "start": 53.242,
+     "ende": 53.708
+    },
+    {
+     "w": "An",
+     "start": 55.158,
+     "ende": 55.372
+    },
+    {
+     "w": "wen?",
+     "start": 55.402,
+     "ende": 55.658
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Toms Streich von vorhin:",
+   "start": 57.408,
+   "ende": 58.858,
+   "woerter": [
+    {
+     "w": "Toms",
+     "start": 57.408,
+     "ende": 57.706
+    },
+    {
+     "w": "Streich",
+     "start": 57.736,
+     "ende": 58.16
+    },
+    {
+     "w": "von",
+     "start": 58.19,
+     "ende": 58.446
+    },
+    {
+     "w": "vorhin:",
+     "start": 58.476,
+     "ende": 58.858
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Lisa drückte lange gegen den Türrahmen.",
+   "start": 59.108,
+   "ende": 61.424,
+   "woerter": [
+    {
+     "w": "Lisa",
+     "start": 59.108,
+     "ende": 59.406
+    },
+    {
+     "w": "drückte",
+     "start": 59.436,
+     "ende": 59.86
+    },
+    {
+     "w": "lange",
+     "start": 59.89,
+     "ende": 60.23
+    },
+    {
+     "w": "gegen",
+     "start": 60.26,
+     "ende": 60.6
+    },
+    {
+     "w": "den",
+     "start": 60.63,
+     "ende": 60.886
+    },
+    {
+     "w": "Türrahmen.",
+     "start": 60.916,
+     "ende": 61.424
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Danach steigt der Arm oft von allein.",
+   "start": 61.874,
+   "ende": 64.224,
+   "woerter": [
+    {
+     "w": "Danach",
+     "start": 61.874,
+     "ende": 62.256
+    },
+    {
+     "w": "steigt",
+     "start": 62.286,
+     "ende": 62.668
+    },
+    {
+     "w": "der",
+     "start": 62.698,
+     "ende": 62.954
+    },
+    {
+     "w": "Arm",
+     "start": 62.984,
+     "ende": 63.24
+    },
+    {
+     "w": "oft",
+     "start": 63.27,
+     "ende": 63.526
+    },
+    {
+     "w": "von",
+     "start": 63.556,
+     "ende": 63.812
+    },
+    {
+     "w": "allein.",
+     "start": 63.842,
+     "ende": 64.224
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Und Tom?",
+   "start": 64.674,
+   "ende": 65.216,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 64.674,
+     "ende": 64.93
+    },
+    {
+     "w": "Tom?",
+     "start": 64.96,
+     "ende": 65.216
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Der drückte beim Festhalten gegen die Säule!",
+   "start": 65.466,
+   "ende": 68.11,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 65.466,
+     "ende": 65.722
+    },
+    {
+     "w": "drückte",
+     "start": 65.752,
+     "ende": 66.176
+    },
+    {
+     "w": "beim",
+     "start": 66.206,
+     "ende": 66.504
+    },
+    {
+     "w": "Festhalten",
+     "start": 66.534,
+     "ende": 67.084
+    },
+    {
+     "w": "gegen",
+     "start": 67.114,
+     "ende": 67.454
+    },
+    {
+     "w": "die",
+     "start": 67.484,
+     "ende": 67.74
+    },
+    {
+     "w": "Säule!",
+     "start": 67.77,
+     "ende": 68.11
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "„Jetzt sein Zwilling!",
+   "start": 68.76,
+   "ende": 69.924,
+   "woerter": [
+    {
+     "w": "„Jetzt",
+     "start": 68.76,
+     "ende": 69.1
+    },
+    {
+     "w": "sein",
+     "start": 69.13,
+     "ende": 69.428
+    },
+    {
+     "w": "Zwilling!",
+     "start": 69.458,
+     "ende": 69.924
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "Dreihundert Euro?“",
+   "start": 70.174,
+   "ende": 71.094,
+   "woerter": [
+    {
+     "w": "Dreihundert",
+     "start": 70.174,
+     "ende": 70.766
+    },
+    {
+     "w": "Euro?“",
+     "start": 70.796,
+     "ende": 71.094
+    }
+   ]
+  }
+ ]
+}

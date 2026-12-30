@@ -1,0 +1,677 @@
+{
+ "vorlaeufig": true,
+ "dauer": 69.326,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Foto Nummer elf.",
+   "start": 0.12,
+   "ende": 1.116,
+   "woerter": [
+    {
+     "w": "Foto",
+     "start": 0.12,
+     "ende": 0.418
+    },
+    {
+     "w": "Nummer",
+     "start": 0.448,
+     "ende": 0.83
+    },
+    {
+     "w": "elf.",
+     "start": 0.86,
+     "ende": 1.116
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Ratsch!",
+   "start": 1.366,
+   "ende": 1.748,
+   "woerter": [
+    {
+     "w": "Ratsch!",
+     "start": 1.366,
+     "ende": 1.748
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "„Das bin ich nicht!“ Die Freundin klebt es zusammen.",
+   "start": 2.298,
+   "ende": 6.108,
+   "woerter": [
+    {
+     "w": "„Das",
+     "start": 2.298,
+     "ende": 2.554
+    },
+    {
+     "w": "bin",
+     "start": 2.584,
+     "ende": 2.84
+    },
+    {
+     "w": "ich",
+     "start": 2.87,
+     "ende": 3.126
+    },
+    {
+     "w": "nicht!“",
+     "start": 3.156,
+     "ende": 3.496
+    },
+    {
+     "w": "Die",
+     "start": 4.246,
+     "ende": 4.502
+    },
+    {
+     "w": "Freundin",
+     "start": 4.532,
+     "ende": 4.998
+    },
+    {
+     "w": "klebt",
+     "start": 5.028,
+     "ende": 5.368
+    },
+    {
+     "w": "es",
+     "start": 5.398,
+     "ende": 5.612
+    },
+    {
+     "w": "zusammen.",
+     "start": 5.642,
+     "ende": 6.108
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "„Doch!",
+   "start": 6.958,
+   "ende": 7.256,
+   "woerter": [
+    {
+     "w": "„Doch!",
+     "start": 6.958,
+     "ende": 7.256
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Genau so siehst du aus!“ Der Fotograf grinst.",
+   "start": 7.506,
+   "ende": 13.246,
+   "woerter": [
+    {
+     "w": "Genau",
+     "start": 7.506,
+     "ende": 7.846
+    },
+    {
+     "w": "so",
+     "start": 7.876,
+     "ende": 8.09
+    },
+    {
+     "w": "siehst",
+     "start": 8.12,
+     "ende": 8.502
+    },
+    {
+     "w": "du",
+     "start": 8.532,
+     "ende": 8.746
+    },
+    {
+     "w": "aus!“",
+     "start": 8.776,
+     "ende": 9.032
+    },
+    {
+     "w": "Der",
+     "start": 12.082,
+     "ende": 12.338
+    },
+    {
+     "w": "Fotograf",
+     "start": 12.368,
+     "ende": 12.834
+    },
+    {
+     "w": "grinst.",
+     "start": 12.864,
+     "ende": 13.246
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "„Ich sehe auf Fotos super aus!“ „Und in fünf Minuten mache ich zu!“ Noch ein Versuch!",
+   "start": 13.496,
+   "ende": 21.312,
+   "woerter": [
+    {
+     "w": "„Ich",
+     "start": 13.496,
+     "ende": 13.752
+    },
+    {
+     "w": "sehe",
+     "start": 13.782,
+     "ende": 14.08
+    },
+    {
+     "w": "auf",
+     "start": 14.11,
+     "ende": 14.366
+    },
+    {
+     "w": "Fotos",
+     "start": 14.396,
+     "ende": 14.736
+    },
+    {
+     "w": "super",
+     "start": 14.766,
+     "ende": 15.106
+    },
+    {
+     "w": "aus!“",
+     "start": 15.136,
+     "ende": 15.392
+    },
+    {
+     "w": "„Und",
+     "start": 16.842,
+     "ende": 17.098
+    },
+    {
+     "w": "in",
+     "start": 17.128,
+     "ende": 17.342
+    },
+    {
+     "w": "fünf",
+     "start": 17.372,
+     "ende": 17.67
+    },
+    {
+     "w": "Minuten",
+     "start": 17.7,
+     "ende": 18.124
+    },
+    {
+     "w": "mache",
+     "start": 18.154,
+     "ende": 18.494
+    },
+    {
+     "w": "ich",
+     "start": 18.524,
+     "ende": 18.78
+    },
+    {
+     "w": "zu!“",
+     "start": 18.81,
+     "ende": 19.024
+    },
+    {
+     "w": "Noch",
+     "start": 20.274,
+     "ende": 20.572
+    },
+    {
+     "w": "ein",
+     "start": 20.602,
+     "ende": 20.858
+    },
+    {
+     "w": "Versuch!",
+     "start": 20.888,
+     "ende": 21.312
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Kein einziges Bild!",
+   "start": 24.962,
+   "ende": 26.084,
+   "woerter": [
+    {
+     "w": "Kein",
+     "start": 24.962,
+     "ende": 25.26
+    },
+    {
+     "w": "einziges",
+     "start": 25.29,
+     "ende": 25.756
+    },
+    {
+     "w": "Bild!",
+     "start": 25.786,
+     "ende": 26.084
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Da packt er die Kamera weg.",
+   "start": 29.534,
+   "ende": 31.346,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 29.534,
+     "ende": 29.748
+    },
+    {
+     "w": "packt",
+     "start": 29.778,
+     "ende": 30.118
+    },
+    {
+     "w": "er",
+     "start": 30.148,
+     "ende": 30.362
+    },
+    {
+     "w": "die",
+     "start": 30.392,
+     "ende": 30.648
+    },
+    {
+     "w": "Kamera",
+     "start": 30.678,
+     "ende": 31.06
+    },
+    {
+     "w": "weg.",
+     "start": 31.09,
+     "ende": 31.346
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Vorhang zu.",
+   "start": 32.796,
+   "ende": 33.464,
+   "woerter": [
+    {
+     "w": "Vorhang",
+     "start": 32.796,
+     "ende": 33.22
+    },
+    {
+     "w": "zu.",
+     "start": 33.25,
+     "ende": 33.464
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Eine einzige Taste.",
+   "start": 33.714,
+   "ende": 34.836,
+   "woerter": [
+    {
+     "w": "Eine",
+     "start": 33.714,
+     "ende": 34.012
+    },
+    {
+     "w": "einzige",
+     "start": 34.042,
+     "ende": 34.466
+    },
+    {
+     "w": "Taste.",
+     "start": 34.496,
+     "ende": 34.836
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "„Endlich!",
+   "start": 39.086,
+   "ende": 39.51,
+   "woerter": [
+    {
+     "w": "„Endlich!",
+     "start": 39.086,
+     "ende": 39.51
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Das bin ich!“ Die Freundin stutzt.",
+   "start": 39.76,
+   "ende": 43.602,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 39.76,
+     "ende": 40.016
+    },
+    {
+     "w": "bin",
+     "start": 40.046,
+     "ende": 40.302
+    },
+    {
+     "w": "ich!“",
+     "start": 40.332,
+     "ende": 40.588
+    },
+    {
+     "w": "Die",
+     "start": 42.438,
+     "ende": 42.694
+    },
+    {
+     "w": "Freundin",
+     "start": 42.724,
+     "ende": 43.19
+    },
+    {
+     "w": "stutzt.",
+     "start": 43.22,
+     "ende": 43.602
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "„Hä?",
+   "start": 43.852,
+   "ende": 44.066,
+   "woerter": [
+    {
+     "w": "„Hä?",
+     "start": 43.852,
+     "ende": 44.066
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Wer ist das denn?“ Dabei hat er gar nicht fotografiert!",
+   "start": 44.316,
+   "ende": 49.512,
+   "woerter": [
+    {
+     "w": "Wer",
+     "start": 44.316,
+     "ende": 44.572
+    },
+    {
+     "w": "ist",
+     "start": 44.602,
+     "ende": 44.858
+    },
+    {
+     "w": "das",
+     "start": 44.888,
+     "ende": 45.144
+    },
+    {
+     "w": "denn?“",
+     "start": 45.174,
+     "ende": 45.472
+    },
+    {
+     "w": "Dabei",
+     "start": 47.322,
+     "ende": 47.662
+    },
+    {
+     "w": "hat",
+     "start": 47.692,
+     "ende": 47.948
+    },
+    {
+     "w": "er",
+     "start": 47.978,
+     "ende": 48.192
+    },
+    {
+     "w": "gar",
+     "start": 48.222,
+     "ende": 48.478
+    },
+    {
+     "w": "nicht",
+     "start": 48.508,
+     "ende": 48.848
+    },
+    {
+     "w": "fotografiert!",
+     "start": 48.878,
+     "ende": 49.512
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Foto elf.",
+   "start": 51.162,
+   "ende": 51.746,
+   "woerter": [
+    {
+     "w": "Foto",
+     "start": 51.162,
+     "ende": 51.46
+    },
+    {
+     "w": "elf.",
+     "start": 51.49,
+     "ende": 51.746
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Von hinten, vor der Lampe.",
+   "start": 51.996,
+   "ende": 53.606,
+   "woerter": [
+    {
+     "w": "Von",
+     "start": 51.996,
+     "ende": 52.252
+    },
+    {
+     "w": "hinten,",
+     "start": 52.282,
+     "ende": 52.664
+    },
+    {
+     "w": "vor",
+     "start": 52.694,
+     "ende": 52.95
+    },
+    {
+     "w": "der",
+     "start": 52.98,
+     "ende": 53.236
+    },
+    {
+     "w": "Lampe.",
+     "start": 53.266,
+     "ende": 53.606
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Dasselbe Bild!",
+   "start": 55.856,
+   "ende": 56.65,
+   "woerter": [
+    {
+     "w": "Dasselbe",
+     "start": 55.856,
+     "ende": 56.322
+    },
+    {
+     "w": "Bild!",
+     "start": 56.352,
+     "ende": 56.65
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Nur gespiegelt!",
+   "start": 56.9,
+   "ende": 57.736,
+   "woerter": [
+    {
+     "w": "Nur",
+     "start": 56.9,
+     "ende": 57.156
+    },
+    {
+     "w": "gespiegelt!",
+     "start": 57.186,
+     "ende": 57.736
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Oft mögen wir unser Spiegelbild lieber.",
+   "start": 58.886,
+   "ende": 61.202,
+   "woerter": [
+    {
+     "w": "Oft",
+     "start": 58.886,
+     "ende": 59.142
+    },
+    {
+     "w": "mögen",
+     "start": 59.172,
+     "ende": 59.512
+    },
+    {
+     "w": "wir",
+     "start": 59.542,
+     "ende": 59.798
+    },
+    {
+     "w": "unser",
+     "start": 59.828,
+     "ende": 60.168
+    },
+    {
+     "w": "Spiegelbild",
+     "start": 60.198,
+     "ende": 60.79
+    },
+    {
+     "w": "lieber.",
+     "start": 60.82,
+     "ende": 61.202
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Das kennen wir.",
+   "start": 61.452,
+   "ende": 62.406,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 61.452,
+     "ende": 61.708
+    },
+    {
+     "w": "kennen",
+     "start": 61.738,
+     "ende": 62.12
+    },
+    {
+     "w": "wir.",
+     "start": 62.15,
+     "ende": 62.406
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Unsere Freunde kennen uns andersrum.",
+   "start": 62.956,
+   "ende": 65.028,
+   "woerter": [
+    {
+     "w": "Unsere",
+     "start": 62.956,
+     "ende": 63.338
+    },
+    {
+     "w": "Freunde",
+     "start": 63.368,
+     "ende": 63.792
+    },
+    {
+     "w": "kennen",
+     "start": 63.822,
+     "ende": 64.204
+    },
+    {
+     "w": "uns",
+     "start": 64.234,
+     "ende": 64.49
+    },
+    {
+     "w": "andersrum.",
+     "start": 64.52,
+     "ende": 65.028
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "„Das bin ich nicht!“",
+   "start": 67.578,
+   "ende": 68.776,
+   "woerter": [
+    {
+     "w": "„Das",
+     "start": 67.578,
+     "ende": 67.834
+    },
+    {
+     "w": "bin",
+     "start": 67.864,
+     "ende": 68.12
+    },
+    {
+     "w": "ich",
+     "start": 68.15,
+     "ende": 68.406
+    },
+    {
+     "w": "nicht!“",
+     "start": 68.436,
+     "ende": 68.776
+    }
+   ]
+  }
+ ]
+}
