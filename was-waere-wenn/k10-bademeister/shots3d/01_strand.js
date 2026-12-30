@@ -1,7 +1,7 @@
 // Dieser Bademeister hat in 30 Jahren NIEMANDEN gerettet. Niemand ist in Not: Schlaefer, Ente, drei Damen, die stehen, dann sechs Sachen. Tafel: 0, 1, 2, 5, 11, am Ende 0 mit Stern.
 module.exports = (S0, T) => {
   const H = require('../../kurz/h')(T), { A, KO, mix, gl, ruhe } = H, { P, shape, line, rr, ell, poly, smooth, clamp, rnd } = T;
-  const S = (ab, id, fn, o = {}) => S0(ab, 'e11_strand_t', { vig: .16, fahrt: 'e11_strand_k10_' + id, ...o }, fn), FRUEH = { tint: '#ffc4bc' }, ABEND = { tint: '#ffd2a0' }, WZ = -.35;
+  const S = (ab, id, fn, o = {}) => S0(ab, 'e11_strand_t', { vig: .16, fahrt: 'e11_strand_k10_' + id, ...o }, fn), FRUEH = { tint: '#ffd8d0' }, ABEND = { tint: '#ffd2a0' }, WZ = -.35;
   const boden = y => y > -2.2 ? 0 : y > -9 ? -.35 * (y + 2.2) / -6.8 : -.35 + (y + 9) * .09;
   const text = (c, s, x, y, g, f = '#2a1a52', a = 'center') => { c.fillStyle = f; c.textAlign = a; c.textBaseline = 'middle'; c.font = g + 'px Lilita'; c.fillText(s, x, y); };
   const steh = (k, n, x, y, o = {}) => A(k, n, [x, y, o.z === undefined ? boden(y) : o.z], { arms: ruhe, emo: 'neutral', blick: -90, ...o });

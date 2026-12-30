@@ -6,5 +6,5 @@ C.chef = { voice: 'CHEF', build: 'adult', h: 1.7, old: 1, skin: '#eec4aa', iris:
 C.chefj = { ...C.chef, voice: undefined, old: 0, h: 1.78, wrinkles: 0, bags: 0, hunch: 0, glasses: undefined, stache: undefined, hair: 'side', hairC: '#5a3a24' };
 C.frau = { voice: 'FRAU', build: 'woman', h: 1.54, old: 1, lash: 1, skin: '#d8a27c', iris: '#4a3020', nose: 'knopf', freckles: 1, bags: .8, wrinkles: 1, blush: .5, lips: '#b8504f', hair: 'curly', hairC: '#e6e2e6', outfit: 'coat', top: '#7a5fa8', tie: '#f2c14a', pants: '#4a4668', shoes: '#c8433a', hunch: 6, seed: 1103 };
 C.frauj = { build: 'toddler', h: 1.08, lash: 1, skin: '#d8a27c', iris: '#4a3020', nose: 'knopf', freckles: 1, hair: 'curly', hairC: '#4a2f22', outfit: 'dress', top: '#7a5fa8', pants: '#d8a27c', shoes: '#c8433a', seed: 1104 };
-C.mann = { ...E1.m3, hat: undefined, free: undefined, voice: undefined };
+C.mann = { build: 'big', h: 1.86, skin: '#e2a87e', iris: '#3a4a3a', nose: 'breit', noseC: '#cf8a66', beard: 'full', beardC: '#5a3824', bags: .4, hair: 'buzz', hairC: '#5a3824', outfit: 'shirt', pattern: 'plaid', top: '#3f7fb0', pants: '#4a4f60', shoes: '#4a3226', seed: 1105 };
 module.exports = C;
