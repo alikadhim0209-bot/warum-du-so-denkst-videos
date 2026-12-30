@@ -98,7 +98,15 @@ module.exports = T => {
 
   // ==================== Requisiten ==================== 400 Einheiten = 1 m, Ursprung unten Mitte, in der Hand Mitte des Dings
   const reg = (n, f) => P.reg(n, f);
-  reg('decke18', (c, o) => { const q = (o.at || 0) * 400, F = ['#a8455a', '#c08a5a', '#2f6488', '#b8a8a0'], R_ = c => { c.moveTo(-128, 84); c.bezierCurveTo(-140, 20, -152, -60, -142 - q, -132); c.bezierCurveTo(-60, -150, 50, -152, 134 + q, -128); c.bezierCurveTo(150, -50, 138, 20, 130, 88); c.bezierCurveTo(50, 74, -40, 72, -128, 84); c.closePath(); }; shape(c, R_, F[0], { lw: 9, shW: 34 }); c.save(); c.beginPath(); R_(c); c.clip(); for (let i = 0; i < 4; i++) { c.fillStyle = F[1 + i % 3]; c.fillRect(-200, -118 + i * 52, 400, 20); } c.restore(); c.beginPath(); R_(c); c.lineWidth = 9; c.strokeStyle = INK; c.stroke(); });
+  // Decke ueber dem Liegenden: +x = oben (Koerperlinie), -x = Saum ueber der Matratze, -y = Kopfende (umgeschlagen), +y = Fuesse
+  reg('decke18', (c, o) => { const q = (o.at || 0) * 400, F = ['#a8455a', '#c08a5a', '#2f6488', '#b8a8a0'];
+    const R_ = c => { c.moveTo(66, -138); c.bezierCurveTo(100, -140, 122 + q, -122, 126 + q, -92); c.bezierCurveTo(132 + q, -50, 112 + q * .6, -14, 104, 22); c.bezierCurveTo(100, 50, 98, 74, 78, 88); c.bezierCurveTo(40, 104, 0, 92, -40, 98); c.bezierCurveTo(-78, 104, -112, 108, -138, 98);
+      c.bezierCurveTo(-158, 88, -140, 66, -146, 48); c.bezierCurveTo(-154, 28, -138, 10, -144, -10); c.bezierCurveTo(-152, -32, -136, -50, -143, -72); c.bezierCurveTo(-150, -94, -144, -122, -124, -132); c.bezierCurveTo(-70, -148, 0, -134, 66, -138); c.closePath(); };
+    shape(c, R_, F[0], { lw: 9, shW: 30 }); c.save(); c.beginPath(); R_(c); c.clip();
+    for (let i = 0; i < 4; i++) { const y = -72 + i * 48; c.beginPath(); c.moveTo(170, y - 10); c.bezierCurveTo(60, y + 14, -60, y - 8, -190, y + 10); c.lineWidth = 19; c.strokeStyle = F[1 + i % 3]; c.stroke(); }
+    c.beginPath(); c.moveTo(150, -104); c.bezierCurveTo(60, -98, -60, -110, -190, -100); c.lineTo(-190, -190); c.lineTo(150, -190); c.closePath(); c.fillStyle = '#d9cfd0'; c.fill(); c.lineWidth = 5; c.strokeStyle = INK; c.stroke();
+    c.lineCap = 'round'; c.lineWidth = 6; c.strokeStyle = 'rgba(60,20,60,.32)'; for (const [x, y, l, b] of [[-20, -58, 104, 14], [-6, -8, 118, -12], [-26, 44, 100, 12], [62, 60, 60, -10]]) { c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x - l / 2, y + b, x - l, y + b * .3); c.stroke(); }
+    c.restore(); c.beginPath(); R_(c); c.lineWidth = 9; c.strokeStyle = INK; c.stroke(); });
   reg('loeffel18', c => { line(c, [[0, 46], [0, -40]], 17); line(c, [[0, 46], [0, -40]], 8, '#dfe4ee'); shape(c, ell(0, -58, 17, 24), '#dfe4ee', { lw: 6, shW: 6 }); });
   // Karton 60 cm breit
   reg('karton18', c => { shape(c, rr(-120, -180, 240, 180, 6), '#c9965c', { lw: 8, shW: 34 }); shape(c, rr(-120, -112, 240, 26, 2), '#e3bf86', { lw: 5, sh: false }); line(c, [[-20, -180], [-20, -150]], 6, '#a87a45'); line(c, [[20, -180], [20, -150]], 6, '#a87a45'); });
