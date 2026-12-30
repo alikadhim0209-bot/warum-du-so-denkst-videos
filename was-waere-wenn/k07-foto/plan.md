@@ -10,6 +10,8 @@ Frau Adam, neue Lehrerin · Hausmeister mit Leiter · sieben Brüder (eine Figur
 ## Orte
 Klassenzimmer und Schulflur (`k4_schule`), Fotowand im Flur als Requisite. Keine neue Kulisse. Hochkant aus „Nachsitzen“ bewährt.
 
+**Entwurf:** steht mit 28 Einstellungen (Fahrten `k7_`), Fotowand im Flur, Klasse vor der Tafel.
+
 ## Einstellungen (Probestimmen 66 s, mit echten Stimmen erwartet rund 76 s)
 | Nr | Sek. | Bild | Text |
 |---|---|---|---|
