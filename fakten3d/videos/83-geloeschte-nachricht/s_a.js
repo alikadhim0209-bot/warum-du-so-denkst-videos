@@ -12,7 +12,7 @@ export default [
 S('fegt',null,null,0,0,b=>{const O=treppe(b,{}),m=L.theo(b),be=D.besen(b),e=D.eimer(b,{breite:.375}),h=hook(b,'Wovor\nflieht er?',{oben:.115,bis:1.45,breite:.70,akzent:'flieht'}),gl=b.punkt([.70,.42,1.25],'#8fc4ff',0,2.6);e.position.copy(EI);const st=staub(b);
   const T1=b.zeit(1,'Theo'),T2=b.zeit(1,'wieder'),TB_=b.zeit(2,'Im'),TD=b.zeit(2,'Bademantel');
   return t=>{O.licht(1);
-    kamBahn(b,t,[[0,...KN],[.30,[.032,1.535,1.70],[-.03,1.495,0],40,0],[1.35,...KW],[T2,[.08,1.24,3.12],[.04,1.00,-.1],44,0],[TB_,...KW],[b.dauer,[.08,1.24,3.14],[.04,1.00,-.1],44,0]]);
+    kamBahn(b,t,[[0,...KN],[.30,[.032,1.535,1.70],[-.03,1.495,0],40,0],[1.08,...KW],[T2,[.08,1.24,3.12],[.04,1.00,-.1],44,0],[TB_,...KW],[b.dauer,[.08,1.24,3.14],[.04,1.00,-.1],44,0]]);
     const gz=t>T2-.25?(.55+.45*sin(t*23)*sin(t*7.3)):0;gl.intensity=2.6*clamp(gz)*(t>T2-.25?1:0)*(1-s1(t,TB_-.1,TB_+.1)*.6);
     const u=1-s1(t,.03,.40),ph=.25+(t-.40)*2.15;const p=(t-(TD-.06))/.80;
     if(u>0){koerperL(m,t,u,{yaw:-.04});linse(b,m,be,t,u,{seit:lerp(-.055,-.30,s1(t,0,.20)),ph:.25})}
