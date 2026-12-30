@@ -25,7 +25,7 @@ module.exports = (S0, T) => {
   // 1a Tafel mit der Null, Herr Olsen auf dem Stuhl
   S(1, 'tafel', k => { k.weg([0, .6, 'lin']); k.cam([[0, 620, 960, 1.0], [k.d, 640, 940, 1.1]]); k.hand(1.6); k.mood('m_verspielt'); tafel(k); const f = olsitz(k, { arms: { L: ruhe.L, R: [.06, .02, 'grip', 0, 'front'] } }); apfel(k, f.handR[0], f.handR[1] - 22 * f.s, f.s, 1); });
   // 1b So steht es auf der Tafel
-  S([1, 'So'], 'tafel', k => { k.weg([.5, .9, 'lin']); k.cam([[0, 700, 1000, 1.4], [k.d, 720, 990, 1.6]]); k.hand(1.2); tafel(k); });
+  S([1, 'So'], 'tafel', k => { k.weg([.5, .9, 'lin']); k.cam([[0, 700, 1110, 1.35], [k.d, 720, 1110, 1.48]]); k.hand(1.2); tafel(k); });
   // 2 Wofuer bezahlen wir Sie eigentlich?
   S(2, 'tafel', k => { k.weg([.1, .7, 'lin']); k.cam([[0, 540, 940, 1.0], [k.d, 540, 930, 1.08]]); k.hand(1.4); tafel(k); olsitz(k, { blick: -58, look: [.4, .7], emo: [[0, 'calm'], [1.6, 'confused']] }); const f = steh(k, 'chefin', -3.75, -5.2, { blick: [[0, 110], [.5, 120], [1.9, -60]], emo: 'annoyed', arms: { L: [.05, .15, 'grip', 0, 'front'], R: [.5, -.1, 'open', 0, 'front'] } }); void f; });
   // 3a Am Montag kommt Rico, in Zeitlupe
