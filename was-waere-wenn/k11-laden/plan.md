@@ -8,7 +8,9 @@
 Herr Specht, Ladendetektiv · Chef, 90, Kittel · die Frau, 74 (vor 67 Jahren war sie sieben und er 23) · Mann mit zwei Äpfeln
 
 ## Orte
-Kleiner Lebensmittelladen. Bestand prüfen, sonst die eine neue Kulisse.
+Kleiner Lebensmittelladen (**neu**, `k11_laden`). Die Türschwelle im Rückblick ist die Straße aus „Nummer 48“.
+
+**Entwurf:** steht mit 28 Einstellungen.
 
 ## Einstellungen (Probestimmen 68 s, mit echten Stimmen erwartet rund 78 s)
 | Nr | Sek. | Bild | Text |
