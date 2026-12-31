@@ -1,0 +1,9 @@
+[
+  {"name": "raumton", "von": 34.106, "bis": 69.718, "laut": -34, "ein": 0.1, "aus": 0.1},
+  {"name": "klangteppich", "von": 34.106, "bis": 37.75, "laut": -24, "ein": 0.1, "aus": 0.1, "optionen": {"art": "verspielt"}},
+  {"name": "klangteppich", "von": 38.65, "bis": 42.82, "laut": -25, "ein": 0.1, "aus": 0.1, "optionen": {"art": "verspielt"}},
+  {"name": "klangteppich", "von": 42.82, "bis": 54.378, "laut": -25, "ein": 0.1, "aus": 0.1, "optionen": {"art": "ruhig"}},
+  {"name": "klangteppich", "von": 54.378, "bis": 58.05, "laut": -25, "ein": 0.1, "aus": 0.1, "optionen": {"art": "verspielt"}},
+  {"name": "klangteppich", "von": 58.05, "bis": 61.0, "laut": -27, "ein": 0.1, "aus": 0.1, "optionen": {"art": "spannung"}},
+  {"name": "klangteppich", "von": 63.6, "bis": 69.718, "laut": -23, "ein": 0.1, "aus": 0.1, "optionen": {"art": "verspielt"}}
+]
