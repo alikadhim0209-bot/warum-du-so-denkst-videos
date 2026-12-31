@@ -1,4 +1,4 @@
-# Übersetz das nicht. Er sitzt neben dir. (`dolmetscherin`), rund 7:37 Minuten
+# Übersetz das nicht. Er sitzt neben dir. (`dolmetscherin`), rund 7:38 Minuten
 
 Langer Film, 9:16, 1080 × 1920, 30 echte Bilder je Sekunde, dazu lückenlos drei Teile. Erfundene Geschichte. Stand: Drehbuch, noch nichts gebaut, **keine Stimmen aufgenommen**. *Kursiv* = Bild, [eckig] = Regie (nicht gesprochen). Kamera, Griffe und Techniken stehen in `dolmetscherin-einstellungen.md`, gleiche Bildnummern.
 
@@ -312,7 +312,7 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
 ### 7. Hier sitzt einer, 4:44
 - **61** · 4:44 · weit · 4.6 s · *Der dunkle Nebenraum. Reuter sitzt starr am Pult. Der zweite Drehstuhl rollt langsam neben ihn und bleibt stehen. Er ist leer. Auf der Tasse zittert der Kaffee.*
   - Ton: Rollen auf Boden, dann fast still, Atem Mann
-- **62** · 4:49 · halbweit · 2.8 s · ***SCHRECK 4:** Reuters Augen. Er dreht den Kopf zur Seite, und da sitzt jemand. Ein sehr langer, dürrer Mann im dunklen Anzug, die Knie fast an der Brust, das ganze Gesicht ihm zugedreht. Keine Augen, keine Lippen. Nur Zähne, die sich bewegen.*
+- **62** · 4:49 · halbweit · 2.8 s · ***SCHRECK 4:** Reuters Augen. Er dreht den Kopf zur Seite, und da sitzt jemand. Ein viel zu langer, dürrer Mann in einem ausgeleierten braunen Strickpullover, krumm vom Sitzen, mit nackten Füßen, das ganze Gesicht ihm zugedreht. Wo Augen wären, sind Dellen. Keine Lippen, nur Zähne, die reden.*
   - Ton: SCHRECK: Schreckschlag, verzerrter Schrei, Geigen reißen, Kiefer kracht, fremde Stimme ganz nah
 - **63** · 4:52 · ab Hüfte · 4.4 s · *Von vorn: Reuter presst sich in die Lehne und starrt neben sich. Der Stuhl dort ist leer. Seine Hand fällt auf die Sprechtaste.*
   - **Reuter:** [whispering, terrified] Frau Rahal? Hier sitzt einer.
@@ -328,7 +328,7 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
   - *(danach stumm 3.0 s)*
   - Ton: Fremde Stimme durchs Glas, Rollen, Riser
 
-# TEIL 3, 5:08 bis 7:37 (2:28)
+# TEIL 3, 5:08 bis 7:38 (2:29)
 
 ### 8. Kein Wort, 5:08
 - **66** · 5:08 · halbweit · 2.6 s · ***SCHRECK 5:** Reuter kracht von innen gegen das Glas, Hände und Gesicht flach auf der Scheibe. Hinter ihm springt das Licht an, der Spiegel wird zum Fenster. Er schreit. Neben ihm steht ein leerer Stuhl.*
@@ -451,18 +451,18 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
   - *(danach stumm 0.3 s)*
   - **Untertitel:** Unten steht: „Schau nach unten.“
   - Ton: Tisch ruckt, Herzrasen (Handy), Tasten rasen
-- **97** · 7:22 · halbweit · 3.6 s · *Alles hält inne. Samira hat die Lippen fest zu. Niemand spricht. Unten entsteht Buchstabe für Buchstabe der Satz, der den ganzen Film gefehlt hat.*
+- **97** · 7:22 · halbweit · 4.2 s · *Alles hält inne. Samira hat die Lippen fest zu. Niemand spricht. Unten entsteht Buchstabe für Buchstabe der Satz, der den ganzen Film gefehlt hat.*
   - **Untertitel:** **Unten erscheint, groß und allein: „Er sitzt neben mir.“** Keine Stimme dazu
   - Ton: Nur die Tasten, ein Anschlag je Buchstabe. Nach dem Punkt Stille
 - **98** · 7:26 · ab Hüfte · 3.8 s · *Der Stuhl neben ihr knarrt. Das Polster hebt sich und wird glatt. Samira sieht hin und findet nichts mehr.*
   - **Samira:** [barely audible] Ich sehe ihn nicht mehr.
   - *(danach stumm 1.4 s)*
   - Ton: Polster dehnt sich aus. Danach fast still
-- **99** · 7:29 · halbweit · 3.4 s · *Langsam dreht sie den Kopf zu uns. Hinter ihr in der Spiegelscheibe: die Kamera mit dem roten Licht, daneben der leere Stuhl. Er rückt an die Kamera heran.*
+- **99** · 7:30 · halbweit · 3.6 s · *Langsam dreht sie den Kopf zu uns. Hinter ihr in der Spiegelscheibe: die Kamera mit dem roten Licht, daneben der leere Stuhl. Er rückt an die Kamera heran. Und dann steht da jemand, zum ersten Mal aufrecht, bis unter die Decke.*
   - **Samira:** [whispers] Siehst du ihn?
-  - *(danach stumm 1.8 s)*
+  - *(danach stumm 2.0 s)*
   - Ton: Ein Stuhl kratzt, direkt neben uns, nur rechts. Dann ein nasses Einatmen
-- **100** · 7:33 · nah · 4.2 s · ***SCHRECK 8, der stärkste:** In der Spiegelscheibe steht er neben der Kamera, zum ersten Mal aufrecht, bis unter die Decke, und setzt sich. Zu uns. Im selben Zug sinkt das Gesicht rechts neben uns ins Bild, die nackten Zähne reden. Die Mulden in der Haut sind Abdrücke von Ohren, eines neben dem anderen. Sie klappen auf und drehen sich alle zu uns. Der Film endet, während er näher kommt.*
+- **100** · 7:34 · nah · 4.2 s · ***SCHRECK 8, der stärkste:** Er setzt sich. Zu uns. Wir fahren herum, sein Gesicht ist dicht neben uns. Die Dellen in der Haut sind Abdrücke von Ohren, eines neben dem anderen. Er redet nicht mehr. Er dreht den Kopf und lauscht an uns, die Zähne rutschen an den unteren Rand. Der Film endet, während er näher kommt.*
   - Ton: SCHRECK: Knie krachen, Schreckschlag, tiefer verzerrter Schrei, Geigen reißen, fremde Stimme zum ersten Mal ganz am rechten Ohr. Klingt voll aus
 
 ---
@@ -520,7 +520,7 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
 | 5 | 5:08 | 66 | Reuter kracht von innen gegen die Scheibe |
 | 6 | 5:27 | 71 | Er sitzt schon auf dem nächsten Stuhl, und auf dem nächsten |
 | 7 | 6:29 | 85 | Er sitzt neben Samira, das Gesicht vor ihrem |
-| 8 | 7:33 | 100 | Er steht auf und setzt sich neben uns |
+| 8 | 7:34 | 100 | Er steht auf und setzt sich neben uns |
 
 Davor jeweils fast still, nie ganz tot. Ausnahme Nr. 1: Der Film beginnt damit. Nr. 5 kommt am Teilanfang direkt nach dem Riser. Dazwischen kleine Stiche: Die Stimme redet bei geschlossenem Mund weiter (Bild 21), der Stuhl springt zurück (Bild 43). **Nr. 8 ist der stärkste:** Er hat den ganzen Film nur gesessen. Jetzt steht er auf, und er tut es unseretwegen.
 
@@ -529,14 +529,14 @@ Davor jeweils fast still, nie ganz tot. Ausnahme Nr. 1: Der Film beginnt damit. 
 |---|---|---|---|---|
 | 1 | 0:00 bis 2:34 | 2:34 | Mann wirft sich vom leeren Stuhl weg | Welchen Satz hat sie weggelassen? |
 | 2 | 2:34 bis 5:08 | 2:34 | Licht aus, Stuhl vor ihr | Er sitzt jetzt neben Reuter. Kann sie ihn retten? |
-| 3 | 5:08 bis 7:37 | 2:28 | Reuter kracht gegen das Glas | keine, Schluss auf dem Schrei |
+| 3 | 5:08 bis 7:38 | 2:29 | Reuter kracht gegen das Glas | keine, Schluss auf dem Schrei |
 
 Keine Tafel, kein Schwarz, kein Hinweis „Teil 2 folgt“ am Ende. Teil 2 und 3 erklären sich in ihrem ersten Satz selbst (Bild 33 und 67). Zeiten gerechnet mit 13 Zeichen je Sekunde und 0,55 Sekunden je Zeile, nach der Aufnahme neu messen. Erlaubt sind 2:30 bis 2:58. **Reserve, falls schneller gesprochen wird:** Teil 1 Bild 19, 20, 26, 31 je +1,5 s. Teil 2 Bild 38, 41, 52, 61 je +1,5 s.
 
 ## Figuren (alle neu)
 Drei Stimmen, drei Menschen, ein Wesen. Vor dem Bauen Register in `bau/koepfe.py` und `film/vergleich.py`.
 
-1. **Samira Rahal, 27.** Jung und hübsch: ovales Gesicht mit weichem, klarem Kiefer, große, fast schwarze Augen mit klarem Lichtpunkt, kräftige, schön geschwungene Brauen, schmale gerade Nase, volle Oberlippe, kleine Narbe in der linken Augenbraue. Warme, mittelbraune Haut, überall derselbe Ton. Langes, glattes, schwarzbraunes Haar, tief im Nacken zusammengebunden, eine Strähne frei am rechten Ohr. Mittelgroß, aufrecht. **Weinroter Rollkragenpullover**, offener hellgrauer Wollmantel, schwarze Hose, dunkelgrüne Halbschuhe. Kurze Nägel ohne Lack. Keine Augenringe.
+1. **Samira Rahal, 27.** Jung und hübsch: ovales Gesicht mit weichem, klarem Kiefer, große, fast schwarze Augen mit klarem Lichtpunkt, kräftige, schön geschwungene Brauen, schmale gerade Nase, volle Oberlippe, kleine Narbe in der linken Augenbraue. Warme, mittelbraune Haut, überall derselbe Ton. Langes, glattes, schwarzbraunes Haar, tief im Nacken zusammengebunden, eine Strähne frei am rechten Ohr. Mittelgroß, aufrecht. **Weinroter Rollkragenpullover**, dunkelgraublaue Hose, dunkelgrüne Halbschuhe. Kurze Nägel ohne Lack. Keine Augenringe.
    *Stimme:* junge Frau, klar, ruhig, warm. Drei Arten: Gespräch, Mitlesen (etwas gleichmäßiger), vor der Kamera (nah, müde, trocken). Der Erzähler ist dieselbe Aufnahmeart wie vor der Kamera. Kein Akzent.
 2. **Martin Vogt, der Fremde, 41.** Anständig, verängstigt, sympathisch. Langes Gesicht, hohe Stirn, weiche graublaue Augen, tiefe Schatten darunter (drei Nächte wach), schmale Nase mit kleinem Höcker, **klare, gut lesbare Lippen**, drei Tage Bart nur am Kinn. Helle, müde Haut. Aschblondes, zerdrücktes Haar. Schlank, eingezogene Schultern. Ockerfarbene Strickjacke mit einem fehlenden Knopf, hellblaues Hemd, braune Hose, schwarze Schnürschuhe.
    *Stimme:* Mann um 40, weich, heiser, erschöpft. **Zum ersten Mal zu hören in Bild 53, live erst in Bild 58.** Das muss nach einem ganz normalen, netten Menschen klingen.
@@ -544,13 +544,13 @@ Drei Stimmen, drei Menschen, ein Wesen. Vor dem Bauen Register in `bau/koepfe.py
    *Stimme:* Mann um 50, tief, knapp, müde, später in echter Panik.
 
 ### Der Beisitzer (neue Art `beisitzer`)
-**In einer halben Sekunde zu verstehen: ein viel zu langer Mann im Anzug, der sitzt und dir das Gesicht zudreht.** Dürr, dunkler, speckig gesessener Anzug, zu kurze Ärmel, Knie fast an der Brust, lange Hände flach auf den Knien. Sitzend so groß wie ein stehender Mensch. Er sitzt immer gleich, nur der Kopf bewegt sich.
+**In einer halben Sekunde zu verstehen: ein viel zu langer Mann, der sitzt und dir das Gesicht zudreht. Einer, der seit hundert Jahren in Wartezimmern sitzt.** Kein Anzug, nichts Schwarzes (sonst denkt jeder an eine bekannte Figur). Ausgeleierter brauner Strickpullover, zu kurze Ärmel, Cordhose, an Knien und Gesäß blank gesessen, nackte lange Füße, Rücken krumm gewachsen, lange Hände auf den Knien. Sitzend so groß wie ein stehender Mensch. Er sitzt immer gleich, nur der Kopf bewegt sich.
 - **Kopf:** kahl, schmal, blass, heile Haut. **Keine Lippen:** Die Haut um den Mund ist vom ewigen Reden glatt weggewetzt, die Zähne liegen offen und reden ohne Pause. Für eine Frau, die Lippen liest, ist das das Schlimmste: Hier gibt es nichts zu lesen. Keine Augen, nur flache Mulden.
-- **Das Geheimnis der Mulden:** Es sind Abdrücke von Ohren, von allen, an die er sich je gelehnt hat. In Bild 62, 71, 85 und 87 sieht man nur unklare Dellen im Halbdunkel. Erst in Bild 100 erkennt man sie. Dann klappen sie auf und drehen sich zu uns. Alle auf einmal, weil wir geatmet haben.
+- **Das Geheimnis der Mulden:** Es sind Abdrücke von Ohren, von allen, an die er sich je gelehnt hat. In Bild 62, 71, 85 und 87 sieht man nur unklare Dellen im Halbdunkel. Zwei sitzen genau dort, wo Augen wären, darum hält man sie erst für Augenhöhlen. Erst in Bild 100 erkennt man sie. Drei Fassungen als Probe: A flach, zucken leicht. B richten sich auf. C die Haut presst sich an unser Bild.
 - **Steigerung:** 62 ganze Gestalt im blauen Halbdunkel. 71 dreimal kurz, immer näher. 85 Zähne nah. 87 er schweigt und lauscht, das ist schlimmer als das Reden. 100 er steht auf.
 - **Nicht komisch:** kein Grinsen (Mundwinkel gerade), nichts steht vom Kopf ab, Ohrabdrücke flach wie in Wachs gedrückt, nur 3 bis 4 mm Rand, unregelmäßig, verschieden groß, höchstens 14. Licht nur von der Seite, nie flach von vorn. Kein Blut, keine Wunde, keine Zunge im Vordergrund.
 - *Stimme:* nur das Gerede. Er sagt nie ein verständliches Wort.
-- **Als Allererstes als Probe bauen:** von weit, halbweit und nah, dazu das Aufstehen und Hinsetzen. Reservelösung, falls die Ohren komisch wirken: Mulden bleiben leer, stattdessen presst er in Bild 100 die glatte Gesichtsseite von außen gegen unser Bild.
+- **Als Allererstes als Probe bauen:** von weit, halbweit und nah, dazu das Aufstehen und Hinsetzen. Hauptsache am Schluss sind die Ohrabdrücke, nicht der Mund.
 
 ## Orte (4 kleine Bauten, ein zusammenhängender Gang)
 1. **Verhörraum**, 4,5 × 3,5 m: grauer Tisch, vier gleiche Stühle mit grauem Polster, nackte Neonröhre, Spiegelscheibe an der Südwand, Lautsprecher darüber, Wanduhr, Heizung mit abgeblätterter Farbe, Kabelkanal, Stativ mit Kamera in der Ecke (ab Bild 3 da), Tür zum Flur. Ecken fast schwarz.

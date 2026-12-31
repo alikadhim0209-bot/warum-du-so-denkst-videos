@@ -163,7 +163,7 @@ Keine Tafel, kein Schwarz, kein Hinweis „Teil 2 folgt“ am Ende. Teil 2 und 3
 ## Figuren (alle neu)
 Drei Stimmen, drei Menschen, ein Wesen. Vor dem Bauen Register in `bau/koepfe.py` und `film/vergleich.py`.
 
-1. **Samira Rahal, 27.** Jung und hübsch: ovales Gesicht mit weichem, klarem Kiefer, große, fast schwarze Augen mit klarem Lichtpunkt, kräftige, schön geschwungene Brauen, schmale gerade Nase, volle Oberlippe, kleine Narbe in der linken Augenbraue. Warme, mittelbraune Haut, überall derselbe Ton. Langes, glattes, schwarzbraunes Haar, tief im Nacken zusammengebunden, eine Strähne frei am rechten Ohr. Mittelgroß, aufrecht. **Weinroter Rollkragenpullover**, offener hellgrauer Wollmantel, schwarze Hose, dunkelgrüne Halbschuhe. Kurze Nägel ohne Lack. Keine Augenringe.
+1. **Samira Rahal, 27.** Jung und hübsch: ovales Gesicht mit weichem, klarem Kiefer, große, fast schwarze Augen mit klarem Lichtpunkt, kräftige, schön geschwungene Brauen, schmale gerade Nase, volle Oberlippe, kleine Narbe in der linken Augenbraue. Warme, mittelbraune Haut, überall derselbe Ton. Langes, glattes, schwarzbraunes Haar, tief im Nacken zusammengebunden, eine Strähne frei am rechten Ohr. Mittelgroß, aufrecht. **Weinroter Rollkragenpullover**, dunkelgraublaue Hose, dunkelgrüne Halbschuhe. Kurze Nägel ohne Lack. Keine Augenringe.
    *Stimme:* junge Frau, klar, ruhig, warm. Drei Arten: Gespräch, Mitlesen (etwas gleichmäßiger), vor der Kamera (nah, müde, trocken). Der Erzähler ist dieselbe Aufnahmeart wie vor der Kamera. Kein Akzent.
 2. **Martin Vogt, der Fremde, 41.** Anständig, verängstigt, sympathisch. Langes Gesicht, hohe Stirn, weiche graublaue Augen, tiefe Schatten darunter (drei Nächte wach), schmale Nase mit kleinem Höcker, **klare, gut lesbare Lippen**, drei Tage Bart nur am Kinn. Helle, müde Haut. Aschblondes, zerdrücktes Haar. Schlank, eingezogene Schultern. Ockerfarbene Strickjacke mit einem fehlenden Knopf, hellblaues Hemd, braune Hose, schwarze Schnürschuhe.
    *Stimme:* Mann um 40, weich, heiser, erschöpft. **Zum ersten Mal zu hören in Bild 53, live erst in Bild 58.** Das muss nach einem ganz normalen, netten Menschen klingen.
@@ -171,13 +171,13 @@ Drei Stimmen, drei Menschen, ein Wesen. Vor dem Bauen Register in `bau/koepfe.py
    *Stimme:* Mann um 50, tief, knapp, müde, später in echter Panik.
 
 ### Der Beisitzer (neue Art `beisitzer`)
-**In einer halben Sekunde zu verstehen: ein viel zu langer Mann im Anzug, der sitzt und dir das Gesicht zudreht.** Dürr, dunkler, speckig gesessener Anzug, zu kurze Ärmel, Knie fast an der Brust, lange Hände flach auf den Knien. Sitzend so groß wie ein stehender Mensch. Er sitzt immer gleich, nur der Kopf bewegt sich.
+**In einer halben Sekunde zu verstehen: ein viel zu langer Mann, der sitzt und dir das Gesicht zudreht. Einer, der seit hundert Jahren in Wartezimmern sitzt.** Kein Anzug, nichts Schwarzes (sonst denkt jeder an eine bekannte Figur). Ausgeleierter brauner Strickpullover, zu kurze Ärmel, Cordhose, an Knien und Gesäß blank gesessen, nackte lange Füße, Rücken krumm gewachsen, lange Hände auf den Knien. Sitzend so groß wie ein stehender Mensch. Er sitzt immer gleich, nur der Kopf bewegt sich.
 - **Kopf:** kahl, schmal, blass, heile Haut. **Keine Lippen:** Die Haut um den Mund ist vom ewigen Reden glatt weggewetzt, die Zähne liegen offen und reden ohne Pause. Für eine Frau, die Lippen liest, ist das das Schlimmste: Hier gibt es nichts zu lesen. Keine Augen, nur flache Mulden.
-- **Das Geheimnis der Mulden:** Es sind Abdrücke von Ohren, von allen, an die er sich je gelehnt hat. In Bild 62, 71, 85 und 87 sieht man nur unklare Dellen im Halbdunkel. Erst in Bild 100 erkennt man sie. Dann klappen sie auf und drehen sich zu uns. Alle auf einmal, weil wir geatmet haben.
+- **Das Geheimnis der Mulden:** Es sind Abdrücke von Ohren, von allen, an die er sich je gelehnt hat. In Bild 62, 71, 85 und 87 sieht man nur unklare Dellen im Halbdunkel. Zwei sitzen genau dort, wo Augen wären, darum hält man sie erst für Augenhöhlen. Erst in Bild 100 erkennt man sie. Drei Fassungen als Probe: A flach, zucken leicht. B richten sich auf. C die Haut presst sich an unser Bild.
 - **Steigerung:** 62 ganze Gestalt im blauen Halbdunkel. 71 dreimal kurz, immer näher. 85 Zähne nah. 87 er schweigt und lauscht, das ist schlimmer als das Reden. 100 er steht auf.
 - **Nicht komisch:** kein Grinsen (Mundwinkel gerade), nichts steht vom Kopf ab, Ohrabdrücke flach wie in Wachs gedrückt, nur 3 bis 4 mm Rand, unregelmäßig, verschieden groß, höchstens 14. Licht nur von der Seite, nie flach von vorn. Kein Blut, keine Wunde, keine Zunge im Vordergrund.
 - *Stimme:* nur das Gerede. Er sagt nie ein verständliches Wort.
-- **Als Allererstes als Probe bauen:** von weit, halbweit und nah, dazu das Aufstehen und Hinsetzen. Reservelösung, falls die Ohren komisch wirken: Mulden bleiben leer, stattdessen presst er in Bild 100 die glatte Gesichtsseite von außen gegen unser Bild.
+- **Als Allererstes als Probe bauen:** von weit, halbweit und nah, dazu das Aufstehen und Hinsetzen. Hauptsache am Schluss sind die Ohrabdrücke, nicht der Mund.
 
 ## Orte (4 kleine Bauten, ein zusammenhängender Gang)
 1. **Verhörraum**, 4,5 × 3,5 m: grauer Tisch, vier gleiche Stühle mit grauem Polster, nackte Neonröhre, Spiegelscheibe an der Südwand, Lautsprecher darüber, Wanduhr, Heizung mit abgeblätterter Farbe, Kabelkanal, Stativ mit Kamera in der Ecke (ab Bild 3 da), Tür zum Flur. Ecken fast schwarz.
@@ -269,10 +269,9 @@ Vor dem Rechnen je Ort ein Testbild, dazu Probebilder: Samiras Gesicht und Hand 
 | Drehstuhl im Nebenraum | leer, steht an der Wand | rollt in Bild 61 neben Reuter, folgt ihm in Bild 65 | steht in Bild 66 neben ihm |
 | Aufnahmegerät | auf dem Tisch, rotes Licht, ab Bild 30 bei Reuter | ab Bild 42 am Pult | bleibt dort |
 | Reuters Tasse | nicht da | Bild 40 in der Hand, ab Bild 41 auf dem Pult | steht dort |
-| Blatt | auf dem Tisch | auf dem Tisch | auf dem Tisch, umgedreht in Bild 95 |
+| Blatt | auf dem Tisch, in Bild 11 halb unter einer Akte | auf dem Tisch | halb unter der Akte, frei und gedreht in Bild 95 |
 | Stift | auf dem Blatt | ab Bild 39 am Boden | liegt am Boden |
 | Samiras Tasche | ab Bild 4 an ihrer Lehne | dort | dort, in den Kamerabildern verdeckt |
-| Samiras Mantel | offen an | offen an | an bis Bild 89. In allen Kamerabildern (auch Bild 11) über der Lehne, sie trägt nur den Pullover |
 | Stativ mit Kamera | steht in der Ecke, aus | dort | ab Bild 90 auf Martins Seite, rotes Licht |
 | Laptop | zugeklappt am Tischende, in Bild 11 offen | zugeklappt | offen in den Kamerabildern |
 | Tür zum Verhörraum | auf bis Bild 3, dann zu, auf in Bild 31 | knallt zu in Bild 32 | auf ab Bild 69, zu ab Bild 90 |
@@ -280,7 +279,7 @@ Vor dem Rechnen je Ort ein Testbild, dazu Probebilder: Samiras Gesicht und Hand 
 | Handabdrücke auf der Scheibe | keine, aber in Bild 11 schon da | ab Bild 51 von Samira | ab Bild 66 auch von Reuter, bleiben |
 | Reuter | steht, geht um den Tisch | sitzt am Pult, in Bild 65 in der Ecke | am Automaten ab Bild 72, steht ab Bild 86 |
 
-**Achtung bei Bild 11:** Es liegt zeitlich nach Bild 90. Abdrücke auf der Scheibe, Mantel über der Lehne, Stativ, fehlender Martin: alles wie am Ende. Uhren: 3:52, 3:55, 3:58.
+**Achtung bei Bild 11:** Es liegt zeitlich nach Bild 90. Abdrücke auf der Scheibe, Stativ, fehlender Martin: alles wie am Ende. Uhren: 3:52, 3:55, 3:58.
 """+'\n'.join(einst)+f"""
 
 ## Kameraansichten, gezählt
