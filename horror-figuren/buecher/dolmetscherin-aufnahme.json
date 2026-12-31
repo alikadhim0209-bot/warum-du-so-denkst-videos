@@ -1,0 +1,294 @@
+{
+ "modell": "eleven_v4",
+ "stuecke": [
+  {
+   "datei": "dolmetscherin-kamera",
+   "rolle": "kamera",
+   "stimme": "Annabell - Clear, warm female",
+   "voice_id": "NgJT2MH21QwkYX8nxGmP",
+   "zeilen": [
+    "Z12",
+    "Z13",
+    "Z59",
+    "Z75",
+    "Z76",
+    "Z77",
+    "Z78",
+    "Z79",
+    "Z80",
+    "Z81",
+    "Z82"
+   ],
+   "text": "[calm] Ich tippe das mit, für alle, die nicht hören.\n\n[clearly] Fehlt unten ein Satz, ist das Absicht.\n\n[quieter] Wer den Satz nachspricht, neben dem sitzt er. Such ihn nicht neben mir.\n\n[exhausted] Jeder Satz hier hat ihn näher geholt. Das war es mir wert.\n\n[urgent] Wenn du den Satz irgendwo siehst: Lies ihn nicht.\n\n[puzzled] Da fehlt ein Wort.\n\n[whispers] Das schreibe ich nicht.\n\n[breathless] Er hat geübt.\n\n[screaming] Schau nicht nach unten!\n\n[barely audible] Ich sehe ihn nicht mehr.\n\n[whispers] Siehst du ihn?",
+   "zeichen": 518
+  },
+  {
+   "datei": "dolmetscherin-martin-schreit",
+   "rolle": "laut",
+   "stimme": "Finn - Friendly Conversational Voice",
+   "voice_id": "1J0wWp4zPQIvsK7Xwh34",
+   "zeilen": [
+    "Z46",
+    "Z57",
+    "Z68"
+   ],
+   "text": "[screaming, on tape] Er sitzt neben mir!\n\n[horrified] Er darf nicht reden!\n\n[shouting] Übersetzen Sie das nicht! Sonst sitzt er neben Ihnen!",
+   "zeichen": 140
+  },
+  {
+   "datei": "dolmetscherin-erz",
+   "rolle": "erz",
+   "stimme": "Annabell - Clear, warm female",
+   "voice_id": "NgJT2MH21QwkYX8nxGmP",
+   "zeilen": [
+    "Z1",
+    "Z25",
+    "Z28",
+    "Z31",
+    "Z33",
+    "Z34",
+    "Z38",
+    "Z49",
+    "Z61",
+    "Z72",
+    "Z74"
+   ],
+   "text": "Zehn nach drei in der Nacht. Fünf Dolmetscher waren vor mir dran.\n\nSein Mund war zu. Und es redete weiter.\n\nDann sagte er mir etwas, ganz ohne Stimme.\n\nDas war gelogen. Ich hatte Angst, dass es mir zuhört.\n\nEr hatte mir einen Satz gesagt. Genau den habe ich weggelassen.\n\nEin Mann spricht Deutsch, und alle hören eine fremde Sprache. Nur ich lese seine Lippen.\n\nSehen kann ihn nur der, neben dem er sitzt.\n\nSolange er die Taste drückt, hört er uns nicht.\n\nJetzt klang er genauso.\n\nIch habe den Mund gehalten. Diesmal war es richtig.\n\nUnd dann liest es jemand. Ich hatte geschwiegen. Also rede ich.",
+   "zeichen": 597
+  },
+  {
+   "datei": "dolmetscherin-samira-1",
+   "rolle": "samira",
+   "stimme": "Annabell - Clear, warm female",
+   "voice_id": "NgJT2MH21QwkYX8nxGmP",
+   "zeilen": [
+    "Z3",
+    "Z6",
+    "Z8",
+    "Z9",
+    "Z11",
+    "Z14",
+    "Z16",
+    "Z17",
+    "Z22",
+    "Z23",
+    "Z27",
+    "Z30"
+   ],
+   "text": "Ich dolmetsche für Gehörlose. Ich lese Lippen.\n\n[slowly] Das passt nicht.\n\nDer Ton. Sein Mund sagt etwas anderes.\n\n[certain] Herr Reuter, der Mann spricht Deutsch.\n\nHören Sie nicht hin. Sehen Sie hin.\n\n[reading along] Ich habe seit drei Nächten nicht geschlafen.\n\nEr. Beim Dolmetschen sage ich „ich“ und meine ihn.\n\n[reading along] Ich schreie, weil er lauter ist.\n\n[quietly] Das war er nicht.\n\nWer sitzt da, Herr Reuter?\n\n[shaken] Er hat gar nichts gesagt.\n\n[too fast] Er ist nur müde.",
+   "zeichen": 486
+  },
+  {
+   "datei": "dolmetscherin-samira-2",
+   "rolle": "samira",
+   "stimme": "Annabell - Clear, warm female",
+   "voice_id": "NgJT2MH21QwkYX8nxGmP",
+   "zeilen": [
+    "Z35",
+    "Z36",
+    "Z37",
+    "Z39",
+    "Z40",
+    "Z41",
+    "Z42",
+    "Z43",
+    "Z44",
+    "Z48",
+    "Z53",
+    "Z54",
+    "Z58"
+   ],
+   "text": "[whispers] Der ist warm.\n\nDa sitzt einer. Und er redet über Sie drüber.\n\nIch sehe da niemanden.\n\nJedes laute Wort holt ihn näher.\n\n[quietly] Und wenn er am Ohr ist?\n\n[barely] Dann redet nur noch er.\n\n[reading] Auf der Aufnahme hört man nur Sie. Ihn nicht.\n\n[horrified] Darum sollte er sie löschen! Wer Ihnen nachspricht, neben dem sitzt er.\n\n[shouting] Herr Reuter! Ausschalten!\n\n[shouting] Sagen Sie es nicht nach!\n\nIch höre Sie.\n\n[slowly] Herr Reuter?\n\n[quietly] Das war mein Satz. Den ich nicht gesagt habe.",
+   "zeichen": 510
+  },
+  {
+   "datei": "dolmetscherin-samira-3",
+   "rolle": "samira",
+   "stimme": "Annabell - Clear, warm female",
+   "voice_id": "NgJT2MH21QwkYX8nxGmP",
+   "zeilen": [
+    "Z60",
+    "Z62",
+    "Z66",
+    "Z67",
+    "Z69",
+    "Z70"
+   ],
+   "text": "[loud, clear] Mund zu! Kein Wort!\n\n[urgent] Wie haben Sie ihn bekommen?\n\nHerr Reuter, ich lese Sie. Ich spreche für Sie.\n\n[reading along, softly] Ich habe zwei Töchter.\n\n[calm] Ich habe heute schon einen Satz weggelassen.\n\n[clear, steady] Er sitzt neben mir.",
+   "zeichen": 258
+  },
+  {
+   "datei": "dolmetscherin-reuter-1",
+   "rolle": "reuter",
+   "stimme": "Helmut - Distinctive and Authentic",
+   "voice_id": "5KvpaGteYkNayiswuX2h",
+   "zeilen": [
+    "Z2",
+    "Z4",
+    "Z5",
+    "Z7",
+    "Z10",
+    "Z15",
+    "Z18",
+    "Z19",
+    "Z20",
+    "Z21",
+    "Z24",
+    "Z26",
+    "Z29",
+    "Z32"
+   ],
+   "text": "[tired] Er redet so seit Mitternacht. Keiner kennt die Sprache.\n\nSie sind die Letzte auf meiner Liste.\n\nKeine Papiere, kein Handy, kein Name.\n\nWas passt nicht?\n\n[annoyed] Das ist doch kein Deutsch!\n\nSie?\n\nWer, er?\n\nSchreiben? Nur Striche.\n\nDarauf zeigt er schon die ganze Nacht.\n\n[sharp] Füße still halten.\n\nKeiner. Das sehen Sie doch.\n\n[loud] Schluss jetzt! Was hat er gesagt?\n\nUnd?\n\nDann höre ich mir das jetzt selbst an.",
+   "zeichen": 423
+  },
+  {
+   "datei": "dolmetscherin-reuter-2",
+   "rolle": "reuter",
+   "stimme": "Helmut - Distinctive and Authentic",
+   "voice_id": "5KvpaGteYkNayiswuX2h",
+   "zeilen": [
+    "Z45",
+    "Z47",
+    "Z50",
+    "Z55",
+    "Z56"
+   ],
+   "text": "[on tape] War noch jemand bei Ihnen?\n\n[stunned] Frau Rahal, Sie hatten recht. Das ist Deutsch.\n\n[calm] Ich frage, ob noch jemand da war. Er sagt: Er sitzt neben mir.\n\n[whispering, terrified] Frau Rahal? Hier sitzt einer.\n\n[panicking] Wer sind Sie? Gehen Sie weg!",
+   "zeichen": 262
+  },
+  {
+   "datei": "dolmetscherin-reuter-3",
+   "rolle": "reuter",
+   "stimme": "Helmut - Distinctive and Authentic",
+   "voice_id": "5KvpaGteYkNayiswuX2h",
+   "zeilen": [
+    "Z71",
+    "Z73"
+   ],
+   "text": "[gasping] Ist er weg?\n\n[hoarse] Die Aufnahme ist schon beim Schreibdienst. Die tippen es gerade ab.",
+   "zeichen": 99
+  },
+  {
+   "datei": "dolmetscherin-martin",
+   "rolle": "martin",
+   "stimme": "Finn - Friendly Conversational Voice",
+   "voice_id": "1J0wWp4zPQIvsK7Xwh34",
+   "zeilen": [
+    "Z51",
+    "Z52",
+    "Z63",
+    "Z64",
+    "Z65"
+   ],
+   "text": "[amazed] Er ist weg.\n\n[crying with relief] Ich heiße Martin Vogt. Ich fahre Bus. In Kassel.\n\n[low, fast] Eine Frau am Bahnsteig. Sie hielt mir ihr Handy hin. Da stand der Satz.\n\n[quietly] Ich habe ihn nur gelesen. Wer liest, sagt es im Kopf.\n\nIch wollte das keinem antun. Darum habe ich geschrien.",
+   "zeichen": 297
+  }
+ ],
+ "geraeusche": [],
+ "sammlung": [
+  {
+   "was": "Das Gerede (fremde Stimme)",
+   "name": "fertige Aufnahmen von Martin und Reuter, rückwärts, tiefer, gedämpft, dazu ganz leise `fluestern_1` bis `_4`"
+  },
+  {
+   "was": "Neonröhre, Licht aus und an",
+   "name": "`neonroehre`, `stromausfall_1`, `lichtschalter_1` bis `_4`"
+  },
+  {
+   "was": "Wanduhr",
+   "name": "`wanduhr`, `uhr tickt`"
+  },
+  {
+   "was": "Stuhl kratzt, schlägt an, rückt",
+   "name": "`stuhl_1` bis `_4`, `stuhl_ruecken_1`, `platte schieben`"
+  },
+  {
+   "was": "Polster knarrt",
+   "name": "`Stuhl knarrt`, `Stuhl knarrt 2`, `Bürostuhl lehnt zurück`"
+  },
+  {
+   "was": "Drehstuhl rollt",
+   "name": "`stuhl rollt`"
+  },
+  {
+   "was": "Tisch kracht",
+   "name": "`faust_tuer_1` bis `_3` mit `Wuchtiger Schlag`"
+  },
+  {
+   "was": "Türen, Klinken",
+   "name": "`stahltuer_1` bis `_4`, `klinke_1` bis `_4`, `tuer_zu`"
+  },
+  {
+   "was": "Schritte, Rennen auf Stein",
+   "name": "`schritte_flur`, `schritt_stein_1` bis `_4` einzeln, `film/schritte.py`"
+  },
+  {
+   "was": "Stift fällt, rollt",
+   "name": "`ablegen weich`, `stift kullert`"
+  },
+  {
+   "was": "Papier",
+   "name": "`papier`, `papier leicht`"
+  },
+  {
+   "was": "Gerät, Taste, Stecker, Sprechanlage",
+   "name": "`taste_rekorder_1`, `kassettentaste_1` bis `_4`, `sprechanlage_1`, `funk_1` bis `_4`"
+  },
+  {
+   "was": "Kaffeemaschine tropft, Tasse",
+   "name": "`Wassertropfen`, `tasse ab`"
+  },
+  {
+   "was": "Tippen, einzelne Anschläge",
+   "name": "`tippen tastatur`, `taste klick`"
+  },
+  {
+   "was": "Schläge gegen Glas",
+   "name": "`hand nasses blech`, `faust_tuer_4` leise"
+  },
+  {
+   "was": "Automat brummt, Dosen klappern",
+   "name": "`kuehlschrank brummt`, `geschirr bebt`, `metal`"
+  },
+  {
+   "was": "Körper prallt, rutscht",
+   "name": "`koerper_faellt_1`, `_2`, `_4`"
+  },
+  {
+   "was": "Schneeregen im Hof",
+   "name": "`Regen draußen`, `regen_fenster`"
+  },
+  {
+   "was": "Nasses Einatmen am Ohr",
+   "name": "`einatmen_nass_1`"
+  },
+  {
+   "was": "Zähne ticken, schnappen",
+   "name": "`zaehneklappern` einzelne Schläge, `zaehne schnappen`, `maul_schnappen_1`"
+  },
+  {
+   "was": "Knie krachen beim Aufstehen",
+   "name": "`knochen_brechen_1` und `_2`, `kiefer krachen`"
+  },
+  {
+   "was": "Atem, Erschrecken, Schluchzen",
+   "name": "`atem_frau`, `atem_mann`, `keuchen_mann`, `einatmen schreck frau`, `Mann erschrickt`, `Mann Schluchzer`"
+  },
+  {
+   "was": "Herz",
+   "name": "`herzrasen_handy`, `herzschlag_handy`"
+  },
+  {
+   "was": "Schreck",
+   "name": "`schreck_schlag_1` und `_2`, `schrei_verzerrt_1` und `_2`, `geigen_reissen_1` und `_2`"
+  },
+  {
+   "was": "Letzter Schrei",
+   "name": "`mann_schreit_1` stark tiefer, `viele_muender_schrei_1`, `schrei_verzerrt_2`"
+  },
+  {
+   "was": "Spannung",
+   "name": "`spannung_teppich_1` und `_2`, `geigen_steigen_1` und `_2`, `drone_dunkel`, `Anstieg vor dem Schlag`"
+  }
+ ]
+}
