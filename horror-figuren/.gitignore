@@ -2,3 +2,4 @@ node_modules
 __pycache__
 web/modelle/kl-*.glb
 web/modelle/hb-*.glb
+web/modelle/wa-*.glb
