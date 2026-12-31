@@ -25,7 +25,13 @@ Gemessen: 1:35,2 lang, kein Schwarzbild, kein Standbild ab 1 s. Selbst durchgese
 | Untertitel | alter Satz geht weg, bevor der neue kommt; E6 unter dem Kinn, E1 unter dem Wasserzeichen |
 | Selbst gefunden | Hand liegt jetzt in jeder Stellung an der Kurbel (E11, E19); in E16 sieht sie die Finger nicht mehr an |
 
-**Noch offen:**
+## Dritte Runde: nur E16 und Wasserzeichen (31.12.)
+Die Vorschau im Speicher zeigt noch die alte Fassung von E16 und die Wasserzeichen mit Tropfen. Neu nur als Bilder: `testbilder/waschanlage/e16-1.jpg` bis `e16-4.jpg`.
+- **E16:** die echte Hand des Wesens aus E21 in Farbe und Gewebe des Himmels, in den Stoff gedrückt, mit Handfläche, fünf Fingern, Handgelenk und Unterarm. Bewegung einmal ganz gerechnet und angesehen.
+- **Tür:** Platten weg, glatter Himmel mit einer leichten Falte.
+- **Wasserzeichen:** keine Tropfen mehr davor, geprüft in E1, E2, E12, E21 und im Vorschaubild. In E21 ist der Aufkleber jetzt ganz im Bild.
+
+**Noch offen (zweite Vorschau):**
 - E9: Der Untertitel streift das Wasserzeichen am Duftbaum.
 - E21, 1:32,8: Der zweite Arm ist etwa 0,1 s lang zum Teil von der ersten Hand verdeckt.
 - E16 an der Tür: Ihr Gesicht ist am Rand angeschnitten.
