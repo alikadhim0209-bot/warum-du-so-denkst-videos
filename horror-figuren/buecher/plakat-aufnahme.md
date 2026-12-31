@@ -1,5 +1,10 @@
 # Aufnahmeliste `plakat`
 
+## ZUERST LESEN: Neue erste Sätze (31.12.2026, vom Büro bestätigt)
+Vor der Aufnahme eintragen in: Buch, diese Liste samt JSON, Untertitel. Zeichenzahl neu zählen. Sonst wird der alte Satz aufgenommen. Grund: Watchtime-Regel 29.
+- Bild 2, Lea erzählt. Alt: „Null Uhr vierzig. Eine Frau sucht ihr Kind. Auf dem Plakat bin ich.“
+- **Neu: „Eine Frau sucht nachts ihr Kind. Auf dem Plakat bin ich.“** Bild 2 wird dafür rund 1 s kürzer.
+
 **Noch nichts aufgenommen, nichts erzeugt, keine Credits ausgegeben. Erst nach der ausdrücklichen Freigabe.** Maschinenlesbar in `plakat-aufnahme.json`.
 
 ## Stimmen (Vorschlag, nur nach der Beschreibung ausgesucht, noch nicht angehört)
