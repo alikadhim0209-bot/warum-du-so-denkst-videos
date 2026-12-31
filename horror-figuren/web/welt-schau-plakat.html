@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:Mont;src:url(/schrift/montserrat-latin-800-normal.woff2);font-weight:100 900}body{margin:0;background:#000}</style><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+await document.fonts.load('800 60px Mont'); const R = await import('/regie-plakat.js');
+// Pruefseite: zelle({ n:'Name der Einstellung oder Probe', t:Sekunden, w, h })
+window.zelle = (o) => R.bild(o); window.namen = () => R.namen(); window.bereit = true;
+</script>
