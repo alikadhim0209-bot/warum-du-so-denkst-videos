@@ -203,7 +203,7 @@ B('h','Ärmel','Lea reißt nicht. Sie beugt sich vor und spricht ganz ruhig, wie
 B('w','Säule','Der Bus hält mit einem Zischen. Lea rennt mit dem Beutel los und springt hinein. Die Türen schließen sich. Anzeige: „JETZT“.',
  [],4.6,'Bremse, Druckluft, Bustür, Schritte, Bustür, Anfahren','Weit von der Säule aus, ohne Schnitt','Henkel in der Faust, Beutel schwingt nach, Fuß auf die Stufe, Hand an die Stange','2, 4, 5, 8, 12, 13','11, 13, 30, 86, 109')
 B('w','Rückblick zur Haltestelle','Der Bus fährt weg. Im Lichtkegel bleibt die Umarmung zurück. Auf der Straße liegt nur ein einziger Schatten. Er hat vier Arme und zwei Köpfe.',
- [],3.4,'Bus wird leiser, dann ganz fern ein gemeinsames Einatmen','Von hinten am Bus, der Lichtkegel wird kleiner (Weltbild)','Schatten genau aus der Figur gerechnet','4, 5, 7, 13, 15','35, 37, 110')
+ [],2.9,'Bus wird leiser, dann ganz fern ein gemeinsames Einatmen','Von hinten am Bus, der Lichtkegel wird kleiner (Weltbild)','Schatten genau aus der Figur gerechnet','4, 5, 7, 13, 15','35, 37, 110')
 B('h','Busfenster','Lea am Fenster, von außen. Sie atmet auf, zum ersten Mal seit dem Anfang. Das Handy zeigt wieder Balken. Draußen überholt ein dunkles Auto ohne Licht den Bus. Sie sieht es nicht.',
  [(E,'Im Bus habe ich wieder Netz. Die Polizei fährt zur Haltestelle.')],.6,'Bus innen gedämpft, Aufatmen','Neben dem Bus her, Lichter ziehen über die Scheibe','Handy rechts, Bildschirm zum Gesicht','4, 5, 8, 12','2, 29, 71, 114')
 
