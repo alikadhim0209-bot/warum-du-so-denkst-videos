@@ -1,4 +1,4 @@
-# Kameraplan „Auto auf dem Uni-Dach" (1080 x 1920, 30 Bilder/s, 66,12 s, @die.psyche_22)
+# Kameraplan „Auto auf dem Uni-Dach" (1080 x 1920, 30 Bilder/s, 66,12 s, @alis.clips_22)
 
 24 Einstellungen. Jede hat genau eine weiche Bewegung, bei jedem Schnitt wechselt die Bildgröße, alle Grenzen hängen an Wörtern (`plan.an` / `plan.ende`, gesammelt in `zeiten(plan)`), nie an festen Sekunden. Die Liste `schnitte(plan)` in `src/dach.js` hat dieselben Namen und Grenzen. **Fertig gebaut sind nur drei Lagen:** das Bild am Ende der Rückwärtsfahrt in Nr. 1, Nr. 8 und Nr. 23. Alle anderen zeigen als Platzhalter die Totale mit richtigem Zustand von Auto, Mütze, Taube und Tageszeit.
 
@@ -82,3 +82,11 @@ Von „Champagner!" (60,3 s) bis zum Schluss sind es 5,8 s, also unter der Grenz
 - Nr. 8: man muss sehen, dass der Feuerwehrmann das Auto mit beiden Händen gepackt hat. Helm rutscht ihm über die Augen. Autoseite ohne Zeichen.
 - Nr. 23: Kopf und Hände so weiß wie sonst, Lampe nur als warmer Rand. Lichtfleck auf dem Pult schwächer. Hand frei vom Lampenschirm.
 - Mütze auf dem Autodach in Nr. 1 etwas kleiner und weiter hinten, erst in Nr. 6 wird sie wichtig.
+
+## Vorgaben vom Büro (31.12., Bau frei nach KIPPT)
+
+- **Kanal ist Ali.Clips:** überall @alis.clips_22 mit 22 (Autoseite, Messingschild, Vorschaubild).
+- Nr. 1: Dekan weiter nach rechts oder Auto etwas kleiner. Er ist der Witz, darf nicht klein am Rand stehen.
+- Nr. 8: Hupe und Taube klar trennen: man sieht, dass die Taube auf die Hupe drückt (jetzt wirkt die Hupe wie ein Schnabel).
+- Nr. 13: Lachen darf man noch nicht erkennen; bebende Schultern müssen auch nach Wut aussehen.
+- Nr. 16 bis 18: zusammen rund 7,5 s fast ohne Text. Mit Ton tragen (Schritte, Glas, Stille), nicht länger werden lassen.

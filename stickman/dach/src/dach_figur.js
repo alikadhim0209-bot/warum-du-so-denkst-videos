@@ -6,7 +6,7 @@ import { TUSCHE, HELL, TAU, GR, kl, mi, farbe, setzeLicht, flaeche, linie, kreis
 import { malKopf, malKopfHinten } from './figur_kopf.js';
 import { LICHT, GESICHTER, RADIUS, strichstaerke } from './figur.js';
 export const V = THREE.Vector3, UP = new V(0, 1, 0), v3 = (x, y, z) => new V(x, y, z);
-export const KANAL = '@die.psyche_22';
+export const KANAL = '@alis.clips_22';
 // Aula: warmes Buehnenlicht von links. gegen: Scheinwerfer im Ruecken der Figuren
 // lampe: warmes Tischlicht nachts. mond: kuehles Nachtlicht draussen
 LICHT.aula = { ...LICHT.innen, seite: -1, rand: '#ffe0b8' };
