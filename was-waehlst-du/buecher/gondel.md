@@ -1,7 +1,7 @@
 # 40 Meter hoch: Der Retter klopft. Mach nicht auf!
 
 Kanal **Horror Stories** (8356396), Kurzfilm 9:16, 30 Bilder je Sekunde. Auftrag nachwahl3. Kennwort `gondel`.
-**Stand (31.12.): Drehbuch, Look und Gesichter freigegeben. Der ganze Film ist als kleine stumme Vorschau gebaut, letzte Bildrunde eingebaut. Ton-Liste: `gondel-ton.md`.** Keine Stimme, kein Geräusch gemacht.
+**Stand (31.12.): Drehbuch, Look und Gesichter freigegeben. Das Bild ist freigegeben, die Stimmen warten auf das Zeichen des Boss-Chats. Ton-Liste: `gondel-ton.md`.** Keine Stimme, kein Geräusch gemacht.
 
 <!--LAENGE-->
 Länge geschätzt: **1:42,1**. Davon weit 32%, halb 46%, nah 23%. Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst.
@@ -168,7 +168,7 @@ Zur Not gehen `klopfen`, `aufzug_ruck`, `holz_frost_1` und `effekt-schnur_sirrt`
 Jede Person hat ihre Seite und Farbe: RETTER links und blau, DU Mitte und weiß, JONAS Mitte und hellgelb. In E1 steht er ausnahmsweise rechts, sein Untertitel liegt dort unter ihm. Nie über Zettel, Mund, Atemwolke, Hebel oder Griff. Die Zettel im Bild bekommen keinen eigenen Untertitel.
 
 ## Vorschaubild
-Sein Gesicht mit Helm groß an der vereisten Scheibe, daneben klein der Zettel NICHT AUFMACHEN. Höchstens vier Wörter: „ER HAT KEIN SEIL“ verrät zu viel, darum „TÜR AUF ODER ZU?“. Fertig: `testbilder/gondel/vorschaubild.jpg` (ohne den Zettel, er passt aus diesem Blickwinkel nicht ins Bild).
+Sein Gesicht mit Helm groß an der vereisten Scheibe, daneben klein der Zettel NICHT AUFMACHEN. Höchstens vier Wörter: „ER HAT KEIN SEIL“ verrät zu viel, darum „TÜR AUF ODER ZU?“. Fertig: `testbilder/gondel/vorschaubild.jpg`.
 
 ## Wasserzeichen
 `@horror.storys_22`, darunter 22: auf der Außenwand der anderen Gondel, wie eine Gondelnummer (E2 ab Sekunde 3, dann E9 und E18), und auf DUs Schürze (E7, E13, E20 bei der Wahl). Deine eigene Gondel trägt nur eine normale Nummer. Im Schreckmoment ist es nicht im Bild, nur kurz davor in E20.
