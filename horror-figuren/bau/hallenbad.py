@@ -9,11 +9,17 @@ K['hallenbad.mann'] = k(dict(kopf=[('breit', .5), ('eckig', .3)], kiefer=[('brei
 FL, FUGE, ALGE = '#d9d2ba', '#3b4038', '#18211d'
 def huelle_glatt(f, wo, ab, farbe, glatt=3): return f.huelle(wo, ab, farbe, glatt=glatt)
 def kappe(f):   # Badekappe aus der Kopfflaeche selbst: liegt ueberall an, ueber den Ohren, sauberer Rand mit Wulst
-    hd = np.where(f.W0[:, f.names.index('mixamorig:Head')] > .5)[0]; hd = hd[np.isin(hd, koerper())]; P = f.V[hd]; ey = f.V[gruppe('helper-l-eye')][:, 1].mean(); H = P[:, 1].max() - ey; z0, z1 = P[P[:, 1] > ey][:, 2].min(), P[(P[:, 1] > ey + .3*H)][:, 2].max(); im = np.zeros(len(f.V), bool); im[hd] = True
-    lin = lambda V: ey + H*(-.34 + .78*np.clip((V[:, 2] - z0)/(z1 - z0), 0, 1.1))
-    def form(Q): y = lin(Q); Q = Q.copy(); Q[:, 1] = np.maximum(Q[:, 1], y); return Q
-    def farbe(Q, C): d = (Q[:, 1] - lin(Q))/H; C[d < .045] = hexc('#b9821a'); return C
-    f.huelle(lambda V: im & (V[:, 1] > lin(V) - .24*H), .17, '#e8b72a', saum=farbe, glatt=5, name='hut', form=form, weg=False); f.kap = (lin, ey, H, z0, z1); return f
+    hd = np.where(f.W0[:, f.names.index('mixamorig:Head')] > .5)[0]; hd = hd[np.isin(hd, koerper())]; P = f.V[hd]; ey = f.V[gruppe('helper-l-eye')][:, 1].mean(); H = P[:, 1].max() - ey; z0, z1 = P[P[:, 1] > ey][:, 2].min(), P[(P[:, 1] > ey + .3*H)][:, 2].max(); im = np.zeros(len(f.V), bool); im[hd] = True; V0 = base()[0]; im &= ~((abs(V0[:, 0]) > .70) & (V0[:, 1] < 7.50) & (V0[:, 2] < .95) & (V0[:, 2] > .0))   # Ohren bleiben frei
+    if not hasattr(f, 'kf'): f.kf = Kopfform(f.V, f.J, f.kopf*f.masst())
+    K_ = f.kf; n, m = 72, 22; A = np.linspace(0, 2*np.pi, n, endpoint=False); c = (1 + np.cos(A))/2; er = np.radians(-20 + 26*c + 13*c**3)   # Rand: vorn hoch an der Stirn, ueber den Ohren, hinten tief im Nacken
+    R = np.array([[K_.r(a, e0 + (np.pi/2 - e0)*j/m) for a, e0 in zip(A, er)] for j in range(m + 1)])
+    for _ in range(3): R = (R + np.roll(R, 1, 1) + np.roll(R, -1, 1) + np.vstack([R[:1], R[:-1]]) + np.vstack([R[1:], R[-1:]]))/5   # glatt wie Gummi
+    V = []; C = []; G_, D_ = hexc('#e8b72a'), hexc('#b9821a')
+    for j, (dr, farbe) in enumerate([(-.05, D_), (.085, D_), (.105, D_), (.075, G_)] + [(.075, G_)]*m):
+        i = max(0, j - 3); q = i/m
+        for a, e0, r in zip(A, er, R[min(i, m)]): e = e0 + (np.pi/2 - e0)*q + (0 if j > 2 else [0, .004, .022][j]) + (.035 if j == 3 else 0); V.append(K_.c + K_.richt(a, e)*(r + dr)); C.append(farbe)
+    T = [t for j in range(m + 3) for i in range(n) for p_, q_ in [(j*n + i, j*n + (i + 1) % n)] for t in ((p_, q_, p_ + n), (q_, q_ + n, p_ + n))]
+    f.an('Head', (np.array(V), np.array(T), np.array(C)), name='hut'); f.kap = (None, ey, H, z0, z1); return f
 def brille_oben(f):   # Schwimmbrille, auf die Stirn geschoben: zwei Glaeser, Steg, Band rund um die Kappe
     h = f.teile['hut'][0]; Q = h.V; c = np.array([0, 0, (f.kap[3] + f.kap[4])/2]); ey, H = f.kap[1], f.kap[2]; w = f.nur('Head')
     def rand(a, y):   # aeusserster Punkt der Kappe in Richtung a auf Hoehe y
@@ -29,11 +35,12 @@ def mann():
     f = Figur(dict(id='hallenbad.mann', name='Mann', kopf=1.05, makro=dict(gender=1, age=.58, muscle=.66, weight=.50, height=.60), farben=dict(ringstark=0)))
     P = base()[0]; x, y = abs(P[:, 0]), P[:, 1]; bw = np.clip((6.84 - y + np.maximum(0, x - .40)*1.5)/.22, 0, 1)*np.clip((P[:, 2] - .05)/.25, 0, 1)*np.clip((y - 6.0)/.15, 0, 1)*np.clip(np.hypot(x/.30, (y - 6.60)/.13)*2 - 1.6, 0, 1)*f.W0[:, f.names.index('mixamorig:Head')]; f.hautfarbe[:] = f.hautfarbe*(1 - .17*bw[:, None]) + hexc('#4a4038')*.17*bw[:, None]   # Bartschatten, glatt rasiert
     f.striche_gesicht().augen(weiss='#f3efe8', licht=.10).mund(zahn='#f3eee2')
-    arm = region(f, 'Arm', 'ForeArm', ab=.30); rest = region(f, 'Hips', 'Spine', 'Spine1', 'Spine2', 'Shoulder', 'UpLeg', 'Leg', ab=.22)
-    f.huelle(lambda V: rest, .055, '#2b303c', glatt=2); f.huelle(lambda V: arm, .065, '#7a1f33', glatt=2); kragenring(f, '#20232b', .34, 0, .52, .64); kappe(f); brille_oben(f); f.fertig(AUS + 'mann.glb')
+    an = region(f, 'Hips', 'Spine', 'Spine1', 'Spine2', 'Shoulder', 'UpLeg', 'Leg', 'Arm', 'ForeArm', 'Neck', ab=.40); ny = f.g('Neck')[1]; kr = ny + .30   # Anzug aus einem Stueck, oben sauberer Stehkragen (Farben und Naehte malt der Film)
+    def form(Q): Q = Q.copy(); m = np.hypot(Q[:, 0], Q[:, 2]) < 1.3; Q[m, 1] = np.minimum(Q[m, 1], kr + .10*np.clip(-Q[m, 2], -.6, .6)); return Q
+    f.huelle(lambda V: an & ((V[:, 1] < kr + .26) | (np.hypot(V[:, 0], V[:, 2]) > 1.3)), .06, '#2b303c', glatt=2, form=form); kappe(f); brille_oben(f); f.fertig(AUS + 'mann.glb')
 def wesen():
-    f = Figur(dict(id='hallenbad.wesen', name='Wesen', kopf=.96, kopfform=(.90, 1.14, .96), form={'head/head-scale-horiz-decr': .8, 'head/head-fat-decr': .8, 'nose/nose-scale-depth-decr': 1.6, 'nose/nose-scale-horiz-decr': 1., 'nose/nose-scale-vert-decr': .6, 'mouth/mouth-lowerlip-height-decr': 1., 'mouth/mouth-upperlip-height-decr': 1.1, 'lr:ears/ear-scale-decr': 1.6, 'lr:ears/ear-wing-decr': 1.2, 'torso/measure-shoulder-dist-incr': .8},
-        makro=dict(gender=.7, age=.62, muscle=.52, weight=.16, height=.74), strecken=dict(Neck=1.35, Arm=1.42, ForeArm=1.55, UpLeg=1.16, Leg=1.20, **{f'Hand{n}{i}': 1.75 for n in ('Index', 'Middle', 'Ring', 'Pinky') for i in (1, 2, 3)}, **{f'HandThumb{i}': 1.35 for i in (2, 3)}), farben=dict(haut=FL, lippe='#8b8a78', ringstark=0, mund='#0d0f0d', nagel=None)))
+    f = Figur(dict(id='hallenbad.wesen', name='Wesen', kopf=1.22, kopfform=(.98, 1.10, 1.0), form={'head/head-scale-horiz-decr': .8, 'head/head-fat-decr': .8, 'nose/nose-scale-depth-decr': 1.6, 'nose/nose-scale-horiz-decr': 1., 'nose/nose-scale-vert-decr': .6, 'mouth/mouth-lowerlip-height-decr': 1., 'mouth/mouth-upperlip-height-decr': 1.1, 'lr:ears/ear-scale-decr': 1.6, 'lr:ears/ear-wing-decr': 1.2, 'torso/measure-shoulder-dist-incr': 1.6},
+        makro=dict(gender=.7, age=.62, muscle=.52, weight=.16, height=.74), strecken=dict(Neck=1.30, Arm=1.62, ForeArm=1.80, UpLeg=1.16, Leg=1.20, **{f'Hand{n}{i}': 1.75 for n in ('Index', 'Middle', 'Ring', 'Pinky') for i in (1, 2, 3)}, **{f'HandThumb{i}': 1.35 for i in (2, 3)}), farben=dict(haut=FL, lippe='#8b8a78', ringstark=0, mund='#0d0f0d', nagel=None)))
     for x in 'lr':   # Augen zugewachsen und die Hoehlen fast glatt
         f.V = f.V + f.M['lid_' + x]
         for q in ('lid_', 'auf_', 'kneif_'): f.M[q + x] = f.M[q + x]*0
