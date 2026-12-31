@@ -6,7 +6,7 @@ Kanal Horror Stories (8356396). Stand 31.12.2026: Das Bild ist vom Boss-Chat fre
 1. **Zeichen vom Boss-Chat** für die Stimmen.
 2. **Vier Stimmen aussuchen** (unten), Kennungen hier eintragen.
 3. **27 Sätze aufnehmen**, jeden als eigene Datei: `mann0.mp3`, `frau0.mp3` … (Namen in der Tabelle).
-4. **Echte Längen eintragen**, siehe „So kommen die Längen in den Film“.
+4. **Echte Wortzeiten speichern**, siehe „So kommen die Längen in den Film“.
 5. **Feste Zeiten durchgehen** (unten), kleine Vorschau ansehen.
 6. **Geräusche und Musik** mischen, mit `horror-figuren/film/schreckton.py` prüfen.
 7. **Groß rechnen** (1080 × 1920), dann die Abnahme nach `FEHLERLISTE.md`.
@@ -58,22 +58,22 @@ Das Wort in Klammern steht vor dem Satz und wird nicht gesprochen. Ob das gewäh
 Zwei Stellen überlappen mit Absicht: `frau0` fällt `mann1` ins Wort (0,45 s), `frau5` fällt `mann7` ins Wort (0,1 s), `frau6` folgt sofort auf `mann8` (0,15 s).
 
 ## So kommen die Längen in den Film
-- In `was-waehlst-du/buecher/keller_plan.py` steht oben `DAUER = {}`. Dort je Satz die echte Länge eintragen, zum Beispiel `{("mann", 0): 1.42, ("frau", 0): 2.31}`.
-- Dann `python3 was-waehlst-du/buecher/keller_plan.py` (Buch) und `… --json <ordner>/plan.json` (Film). Schnitte, Untertitel und Mund richten sich danach.
-- Die Zeiten der einzelnen Wörter rechnet das Programm nach der Zahl der Buchstaben. Besser sind die echten Wortzeiten aus der Aufnahme. Dafür muss `woerter()` im Plan noch eine Datei lesen können. **Das ist noch nicht gebaut.**
-- Diese Datei neu schreiben, wenn die Längen da sind: Die Zeiten unten verschieben sich mit.
+1. Zu jeder Aufnahme die Wortzeiten holen und als `was-waehlst-du/buecher/keller-zeiten.json` speichern. Aufbau wie `keller-zeiten-beispiel.json`: je Satz die Länge der Tondatei und jedes Wort mit Anfang und Ende, in Sekunden ab Beginn der Tondatei.
+2. `python3 was-waehlst-du/buecher/keller_plan.py` (Buch) und `… --json <ordner>/plan.json` (Film). Die Datei wird von selbst gefunden. Schnitte, Untertitel und Mund richten sich danach. Zum Probieren geht auch `--zeiten <andere Datei>`.
+3. Passt ein Wort nicht zum Buch, fehlt eins oder überlappen Zeiten, bricht das Programm ab und nennt Satz und Wort. Sätze ohne Eintrag bleiben geschätzt, es sagt, welche.
+4. Regie-Wörter wie `[whispers]` gehören nicht in die Datei.
+
+**Getestet am 31.12. mit erfundenen Zeiten, ohne Stimme:** 27 Sätze, mal schneller, mal langsamer (Film dann 2:05 statt 1:51). Alle Wörter liegen auf der vorgegebenen Zeit, kein Satz läuft über einen Schnitt, jeder Mund bewegt sich bei jedem Wort und ist nach dem Satz zu. Von jedem Satz ein Bild angesehen: Untertitel und Figur stimmen. Eine Datei mit Fehlern wurde abgelehnt. **Nicht getestet:** echte Aufnahmen und die Bewegungen am Stück.
 
 ## Feste Zeiten im Bild
 Diese Bewegungen hängen am Anfang der Einstellung, nicht am Wort. Wird ein Satz deutlich länger oder kürzer (mehr als etwa 0,3 s), hier nachsehen (`horror-figuren/web/film-keller.js`, Zeile mit der Nummer):
 
 | Bild | Fest ab Beginn der Einstellung | Worauf achten |
 |---|---|---|
-| E2 | Licht springt bei 1,15–1,6 s von ihm zu ihr | muss auf „Nein!“ der FRAU liegen |
-| E3 | Schalter 0,42 s, Lampe aus 1,95 s, Kamera zu DU 1,6–5,8 s | DU muss groß im Bild sein, bevor ihr Satz endet |
+| E3 | Schalter 0,42 s, Lampe aus 1,95 s | die Kamera zu DU geht schon mit der Länge mit |
 | E4 | senkt den Kopf 2,2–2,6 s | nach „Bitte!“ |
 | E5 | zerrt 0,15–0,85 s, sackt 3,5 s | nicht mitten im Wort |
 | E8 | drei Rucke 0,12 / 0,62 / 1,10 s | je einer auf „Lüge!“, „Das war sie!“, „Eben gerade!“ |
-| E9 | Handy weg 2,05 s, dreht sich 2,55 s | „Kein Netz.“ muss vorher fertig sein |
 | E10 | Schnitt nah 1,25 s, Schlüssel 1,9–2,5 s | Schlüsselgeräusch genau darauf |
 | E11 | Fuß zurück 0,45–0,85 s, DU weicht 0,95–1,95 s | Tür oben bei 0,2 s |
 | E12 | Kanister abgestellt 2,95 s | Geräusch darauf |
@@ -81,12 +81,11 @@ Diese Bewegungen hängen am Anfang der Einstellung, nicht am Wort. Wird ein Satz
 | E18 | Hand kommt 0,4–1,4 s, zuckt 1,95 s, weg 3,0 s | Satz beginnt erst nach dem Zucken |
 | E19 | DU steht auf 0,1–1,0 s, weicht 1,0–2,4 s | – |
 | E20 | Tritte alle 0,74 s | Stufen darauf legen |
-| E23 | Schwenk 1,0–1,55 s | muss zwischen „Bind mich los!“ und „Nein, mich!“ liegen |
 | E24 | Fremder eine Stufe tiefer 2,6–3,2 s | Knarren darauf |
 | E27 | Lampe hoch 0,4–1,15 s | fast still |
 | E28 | Licht an 0,05 s | Schlag genau auf dieses Bild |
 
-Am Wort hängen schon: E1 (Schnitt auf „Hier unten!“), E6, E7, E16, E19 (Gesichter), E21 (Ducken), E22, E24, E25 (Nahaufnahmen bei A und B), E29 (Lächeln verschwindet).
+Am Wort hängen schon: E1 (Schnitt auf „Hier unten!“), E2 (Licht springt auf „Nein!“), E9 (Handy weg nach „Kein Netz.“), E23 (Schwenk auf „Nein, mich!“), E6, E7, E16, E19 (Gesichter), E21 (Ducken), E22, E24, E25 (Nahaufnahmen bei A und B), E29 (Lächeln verschwindet).
 
 ## Geräusche
 „Sammlung“ = `zentrale/sounds/<Datei>.mp3` im privaten Repo. „Horror“ = `klaenge/<Datei>.ogg` im selben privaten Repo, Branch `claude/affectionate-gates-2uiy6z`. Alle Dateinamen unten habe ich mit den beiden Listen verglichen, sie sind da. **Klangdateien nie in dieses öffentliche Repo legen.**
