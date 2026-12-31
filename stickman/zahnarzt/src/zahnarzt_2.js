@@ -23,7 +23,7 @@ export function augenbild(R, plan, S) {
 
 // ---------- Nr. 8: "Die will nie wieder hin!" ----------
 export function niewiederbild(R, plan, S) {
-  const o = innenort(R), F = flur(o, { uhr: [10, 2] }), cam = new Kamera(46), t0 = S.ab, papa = new Koerper(LOOKS3.papa), ole = new Koerper(LOOKS3.ole), s = papa.s, so = ole.s, ta = stofftasche(o, { b: 0.52, h: 0.46, henkel: 0.05 }), nie = plan.an('nie'), hin = plan.an('hin'), ende = plan.ende('hin'); flurzusatz(o, F); F.g.remove(F.schild); F.tueren[0].stelle(0.9); F.tueren[1].stelle(0.12); o.scene.add(papa.g, ole.g); const schuh = einzelschuh(LOOKS3.ole); o.scene.add(schuh.g);
+  const o = innenort(R), F = flur(o, { uhr: [10, 2] }), cam = new Kamera(46), t0 = S.ab, papa = new Koerper(LOOKS3.papa), ole = new Koerper(LOOKS3.ole), s = papa.s, so = ole.s, ta = stofftasche(o, { b: 0.42, h: 0.36, henkel: 0.05, zeichen: false }), nie = plan.an('nie'), hin = plan.an('hin'), ende = plan.ende('hin'); flurzusatz(o, F); F.g.remove(F.schild); F.tueren[0].stelle(0.9); F.tueren[1].stelle(0.12); o.scene.add(papa.g, ole.g); const schuh = einzelschuh(LOOKS3.ole); o.scene.add(schuh.g);
   const O0 = nie - 0.15, VO = 4.3;
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const u = t - t0, weg = 0.34 * weich(0, 1.7, u), P = v3(1.35 - 0.1 * weg, 0, 1.55 + weg), lehn = 0.05 + 0.13 * weich(0.1, 0.7, u) - 0.09 * weich(ende + 0.1, ende + 0.5, t) + 0.02 * Math.sin(t * 7), d = v3(-0.12 + 0.05 * Math.sin(t * 1.9), 0, 1).normalize(), l = seite(d), nick = 0.03 * Math.sin((t - t0) * 9) * (t < ende ? 1 : 0.3);

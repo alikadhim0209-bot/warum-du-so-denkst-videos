@@ -74,7 +74,7 @@ export function klettert(R, plan, S) {
 
 // 25: dieselbe Fahrt wie Nr. 1, laeuft auf Bild 0 zu. Papa klemmt im viel zu kleinen Stuhl, die Zwillinge schauen von links und rechts herein, Mia hat den Pinsel
 export const papa = (R, plan, S) => ringszene(R, plan, S, { schuhlook: LOOKS3.papa, schuhmass: 0.6, zeit: (t) => t - plan.dauer, figur: ({ o, st, vor, hoch, L0, ort0 }) => {
-  const k = new Koerper({ ...LOOKS3.papa, sockenfarbe: '#fbf8f4' }, { latz: 'zeichen' }), ole = new Koerper(mantel('ole', { auf: false, offen: true }), { kurz: true }), mia = miaHeute(o), pi = kitzelpinsel(o), s = k.s, w0 = plan.an('Und wo'), we = plan.ende('Pinsel?'); o.scene.add(k.g, ole.g);
+  const k = new Koerper({ ...LOOKS3.papa, sockenfarbe: '#fbf8f4', latzmass: 0.74 }, { latz: 'zeichen' }), ole = new Koerper(mantel('ole', { auf: false, offen: true }), { kurz: true }), mia = miaHeute(o), pi = kitzelpinsel(o), s = k.s, w0 = plan.an('Und wo'), we = plan.ende('Pinsel?'); o.scene.add(k.g, ole.g);
   return { s, zeige(cam, t, u, L) {
     // Anfahrt: weiter oben beginnen, bei Bild 0 genau die Kamera von Nr. 1
     const an0 = 1 - weich(-2.3, -1.1, u); cam.position.addScaledVector(vor, -0.06 * an0).addScaledVector(hoch, -0.022 * an0); cam.updateMatrixWorld(); const auf = weich(-0.42, -0.05, u), st1 = Math.sin(u * 17), zi = 0.012 * Math.sin(u * 23), ach = L.achse, gr = (q) => L.griff[q].clone().addScaledVector(ach, -0.2);
