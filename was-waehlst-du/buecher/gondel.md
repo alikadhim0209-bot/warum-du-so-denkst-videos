@@ -1,7 +1,7 @@
 # 40 Meter hoch: Der Retter klopft. Mach nicht auf!
 
 Kanal **Horror Stories** (8356396), Kurzfilm 9:16, 30 Bilder je Sekunde. Auftrag nachwahl3. Kennwort `gondel`.
-**Stand (31.12.): Drehbuch, Look und Gesichter freigegeben. Der ganze Film ist als kleine stumme Vorschau gebaut.** Keine Stimme, kein Geräusch gemacht.
+**Stand (31.12.): Drehbuch, Look und Gesichter freigegeben. Der ganze Film ist als kleine stumme Vorschau gebaut, letzte Bildrunde eingebaut. Ton-Liste: `gondel-ton.md`.** Keine Stimme, kein Geräusch gemacht.
 
 <!--LAENGE-->
 Länge geschätzt: **1:42,1**. Davon weit 32%, halb 46%, nah 23%. Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst.

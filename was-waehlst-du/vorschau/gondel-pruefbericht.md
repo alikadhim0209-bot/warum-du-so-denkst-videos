@@ -14,6 +14,13 @@ Wiederholte Fehler aus der gemeinsamen Liste: Nr. 8 (Hand wechselt am Schnitt), 
 
 Selbst gefunden und behoben: sein Blick zum Griff kam zu früh (falsche Zeitmarke), Helm und Knie steckten in der Scheibe und in der Tür, HILFE war beim Hochhalten kurz lesbar, der Notruf war beim Drücken verdeckt.
 
-Messwerte: 1:42,1, 540 × 960, 30 Bilder je Sekunde, kein Schwarzbild, kein Standbild ab 1 s, keine einzelnen falschen Bilder. Ton noch keiner.
+Messwerte (letzte Fassung): 1:42,1, 540 × 960, 30 Bilder je Sekunde, kein Schwarzbild, kein Standbild ab 1 s, keine einzelnen falschen Bilder. Ton noch keiner.
 
 **Nicht geprüft:** Ton, Lippen zur echten Stimme (Zeiten sind geschätzt), große Fassung am Stück.
+
+## Letzte Runde (Wünsche des Boss-Chats, kein zweiter Prüfer)
+JONAS von vorn mit blauen Lippen und kleinem Lächeln, Hand an seiner Wange. Bei „B“ steht die FRAU mit dem Zettel hinter ihm. In E22 schlagen zuerst die Hände ans Glas, Eis splittert, danach ist er still. Die Gondel rutscht rund einen Meter. In E3 bleibt die Stütze im Bild, bis die Gondeln da sind. Die FRAU ist überall blond und heller. Unter dem Eis ahnt man nur noch das H deutlich, den Rest schwach.
+
+Dabei selbst gefunden: Nach dem Rutschen blieb das Deckenlicht am alten Platz stehen. Jetzt wandert es mit.
+
+**Keller-Film nachgemessen:** 29 Bilder, aus jeder Einstellung eines, mit der alten und der neuen `maschine.js` gerechnet: alle 29 sind Byte für Byte gleich.
