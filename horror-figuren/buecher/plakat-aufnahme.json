@@ -1,0 +1,370 @@
+{
+ "modell": "eleven_v4",
+ "extra": [
+  {
+   "datei": "plakat-schrei",
+   "stimme": "Emily - Natural & Likable",
+   "voice_id": "I592VybgtSQDGgm2P1db",
+   "wo": "Bild 98, Zeile Z97",
+   "dauer": "1,5 bis 2 s",
+   "text": "[screams at the top of her lungs, desperate] Maaaaaamaaaa!"
+  },
+  {
+   "datei": "plakat-lachen",
+   "stimme": "Emily - Natural & Likable",
+   "voice_id": "I592VybgtSQDGgm2P1db",
+   "wo": "Bild 50 (Zeile Z57), 59 und 74",
+   "dauer": "4 bis 5 s",
+   "text": "[forced short laugh] Haha.\n\n[laughs brightly, girlish, short] Hahaha!\n\n[laughs hard, faster and faster, breathless] Hahahahaha!"
+  }
+ ],
+ "stuecke": [
+  {
+   "datei": "plakat-erz",
+   "rolle": "erz",
+   "stimme": "Emily - Natural & Likable",
+   "voice_id": "I592VybgtSQDGgm2P1db",
+   "zeilen": [
+    "Z1",
+    "Z14",
+    "Z20",
+    "Z34",
+    "Z37",
+    "Z54",
+    "Z58",
+    "Z65",
+    "Z66",
+    "Z67",
+    "Z69",
+    "Z71",
+    "Z85",
+    "Z89",
+    "Z91",
+    "Z92",
+    "Z94",
+    "Z95"
+   ],
+   "text": "Null Uhr vierzig. Eine Frau sucht ihr Kind. Auf dem Plakat bin ich.\n\nDer letzte Bus kommt in elf Minuten. Netz gibt es hier keins.\n\nDarunter klebt ein anderes Mädchen. Und darunter noch eins.\n\nEiner von den beiden ist gefährlich, denke ich.\n\nEine Fremde klebt Plakate mit meinem Gesicht. Der Mann im Auto wollte mich vor ihr retten.\n\nMeinen Namen habe ich nie gesagt.\n\nIch lache nur, damit sie nicht merken, dass ich nachdenke.\n\nSie haben meinen Leberfleck und meine Augen. Und sie wissen, was ich weiß.\n\nNoch vier Minuten. Zur Straße komme ich nur an ihnen vorbei.\n\nDa steht nirgends vermisst.\n\nEin einziges Mal Mama, und beide haben alles vergessen. Das will ich noch mal sehen.\n\nDiese zwei haben mich als Tochter ausgesucht. In drei Minuten kommt mein Bus.\n\nJeder will mir ähnlicher sein. So sehr, dass sie jetzt selbst neunzehn sind.\n\nJetzt haben beide eine Tochter. Nur bin es nicht ich.\n\nIm Bus habe ich wieder Netz. Die Polizei fährt zur Haltestelle.\n\nKurz nach halb zwei bin ich zu Hause.\n\nSie wissen, was ich weiß. Auch, wo mein Schlüssel liegt.\n\nIch habe aus ihnen Töchter gemacht. Und Töchter brauchen eine Mutter.",
+   "zeichen": 1125
+  },
+  {
+   "datei": "plakat-lea-1",
+   "rolle": "lea",
+   "stimme": "Emily - Natural & Likable",
+   "voice_id": "I592VybgtSQDGgm2P1db",
+   "zeilen": [
+    "Z3",
+    "Z5",
+    "Z7",
+    "Z9",
+    "Z12",
+    "Z16",
+    "Z17",
+    "Z21",
+    "Z23",
+    "Z26",
+    "Z28",
+    "Z32",
+    "Z35"
+   ],
+   "text": "[confused] Das … das bin ja ich.\n\n[firmly] Ich kenne Sie nicht.\n\n[unsure] Ist Ihre Tochter weggelaufen?\n\n[tense] Das Foto ist von gestern. Da saß ich genau hier.\n\n[lying] Ja. Ganz viele.\n\n[wary] Und Sie nicht?\n\n[tense] Woher wissen Sie das?\n\n[whispers] Alle neunzehn. Wo sind die?\n\n[whispers] Und keiner sucht sie?\n\n[scared] Bleiben Sie weg von mir!\n\n[breathless] Fahren Sie mich weg?\n\n[exhales] Danke.\n\n[uneasy] Wonach riecht das hier?",
+   "zeichen": 436
+  },
+  {
+   "datei": "plakat-lea-2",
+   "rolle": "lea",
+   "stimme": "Emily - Natural & Likable",
+   "voice_id": "I592VybgtSQDGgm2P1db",
+   "zeilen": [
+    "Z40",
+    "Z42",
+    "Z44",
+    "Z47",
+    "Z49",
+    "Z51",
+    "Z59",
+    "Z68",
+    "Z70"
+   ],
+   "text": "[shocked] Sie gehören zusammen.\n\n[scared] Lassen Sie mich raus.\n\n[whispers] Was sieht man nicht?\n\n[whispers] Das sind jedes Mal andere Eltern.\n\n[quietly] Und wo sind die Mädchen jetzt?\n\n[trembling] Ich werde im März zwanzig.\n\n[weakly] Mama? Mir ist schlecht.\n\n[whispers] Sie hat kein Kind verloren. Sie sucht sich eins aus.\n\n[calling, clear] Mama? Papa? Ich bin hier.",
+   "zeichen": 367
+  },
+  {
+   "datei": "plakat-lea-3",
+   "rolle": "lea",
+   "stimme": "Emily - Natural & Likable",
+   "voice_id": "I592VybgtSQDGgm2P1db",
+   "zeilen": [
+    "Z73",
+    "Z76",
+    "Z81",
+    "Z86",
+    "Z90",
+    "Z93"
+   ],
+   "text": "[steady] Erst will ich was wissen. Wem sehe ich ähnlicher?\n\n[thoughtful] Mama hat meine Augen. Aber Papa hat mein Kinn.\n\n[calm] Stimmt. Papa? Mehr hast du nicht von mir?\n\n[quietly] Fertig. Und jetzt guckt euch mal an.\n\n[softly] Ihr habt sie doch gefunden.\n\n[whispers] Kleister.",
+   "zeichen": 277
+  },
+  {
+   "datei": "plakat-frau-1",
+   "rolle": "frau",
+   "stimme": "Nadine Narrative – Warm & Expressive",
+   "voice_id": "mlDV16PgT63p9bCPQh7X",
+   "zeilen": [
+    "Z2",
+    "Z4",
+    "Z6",
+    "Z8",
+    "Z10",
+    "Z11",
+    "Z13",
+    "Z25",
+    "Z27"
+   ],
+   "text": "[softly] Hast du meine Tochter gesehen?\n\n[warmly] Ja. Das sieht man sofort.\n\n[friendly] Noch nicht.\n\n[wistful] Das tun sie alle. Am Anfang.\n\n[admiring] So ein hübsches Muttermal. Genau unterm Auge.\n\n[gently] Wartet zu Hause jemand auf dich?\n\n[softly] Nein.\n\n[tenderly] Frierst du, mein Schatz?\n\n[worried] Du erkältest dich noch.",
+   "zeichen": 328
+  },
+  {
+   "datei": "plakat-frau-2",
+   "rolle": "frau",
+   "stimme": "Nadine Narrative – Warm & Expressive",
+   "voice_id": "mlDV16PgT63p9bCPQh7X",
+   "zeilen": [
+    "Z38",
+    "Z41",
+    "Z45",
+    "Z46",
+    "Z50",
+    "Z52",
+    "Z53",
+    "Z56",
+    "Z60",
+    "Z62",
+    "Z64"
+   ],
+   "text": "[sighs] War sie brav?\n\n[happily] Sechsundzwanzig Jahre.\n\n[lovingly] Dass du unsere bist.\n\n[proud] Guck mal. Das waren wir.\n\n[lightly] Die sind zwanzig geworden.\n\n[tenderly] Dann haben wir ja noch bis März.\n\n[sweetly] Lach mal für uns, Lea.\n\n[lovingly] Das ist jetzt vorbei.\n\n[moved, whispers] Sie hat Mama gesagt.\n\n[calling, singsong] Lea! Es wird kalt!\n\n[calling, tender] Wir sind dir nicht böse!",
+   "zeichen": 397
+  },
+  {
+   "datei": "plakat-frau-3",
+   "rolle": "frau",
+   "stimme": "Nadine Narrative – Warm & Expressive",
+   "voice_id": "mlDV16PgT63p9bCPQh7X",
+   "zeilen": [
+    "Z72",
+    "Z74",
+    "Z78",
+    "Z80"
+   ],
+   "text": "[tenderly] Kommst du jetzt nach Hause?\n\n[instantly] Mir.\n\n[sharp] Ein Kinn? Sie hat meine Haare!\n\n[laughing louder] Wie ich!",
+   "zeichen": 124
+  },
+  {
+   "datei": "plakat-fahrer-1",
+   "rolle": "fahrer",
+   "stimme": "Achim – Deep, Expressive German Narrator",
+   "voice_id": "1AE3v0DPQUkbdMdUf6T8",
+   "zeilen": [
+    "Z15",
+    "Z18",
+    "Z19",
+    "Z22",
+    "Z24",
+    "Z29",
+    "Z30",
+    "Z31",
+    "Z33",
+    "Z36"
+   ],
+   "text": "[urgent, low] Steig ein. Die Frau ist gefährlich.\n\n[heavily] Ich sehe ihr seit Jahren dabei zu.\n\n[calmly] Kluges Mädchen. Dann guck nach, was unter deinem Plakat klebt.\n\n[quietly, from the car] Weg. Jede, die sie aussucht, ist danach weg.\n\n[quietly] Nein. Die vermisst ja keiner.\n\n[gently] Nein. Der Motor bleibt aus. Du wartest nur hier drin auf deinen Bus.\n\n[friendly] Hinten ist offen. Schöne grüne Augen hast du.\n\n[kindly] Schnall dich bitte an. Falls sie kommt, fahre ich doch.\n\n[warmly] Dafür sind wir doch da.\n\n[softly] Nach Kleister.",
+   "zeichen": 541
+  },
+  {
+   "datei": "plakat-fahrer-2",
+   "rolle": "fahrer",
+   "stimme": "Achim – Deep, Expressive German Narrator",
+   "voice_id": "1AE3v0DPQUkbdMdUf6T8",
+   "zeilen": [
+    "Z39",
+    "Z43",
+    "Z48",
+    "Z55",
+    "Z61",
+    "Z63"
+   ],
+   "text": "[warmly] Ganz lieb.\n\n[kindly] Gleich. Man sieht es noch nicht genug.\n\n[amused] Nein. Das sind immer wir.\n\n[gently] Du wohnst allein. Dritter Stock.\n\n[alarmed] Nicht ins Auto! Mach ihr auf!\n\n[calling, warm] Komm nach Hause!",
+   "zeichen": 222
+  },
+  {
+   "datei": "plakat-fahrer-3",
+   "rolle": "fahrer",
+   "stimme": "Achim – Deep, Expressive German Narrator",
+   "voice_id": "1AE3v0DPQUkbdMdUf6T8",
+   "zeilen": [
+    "Z75",
+    "Z77",
+    "Z79",
+    "Z82"
+   ],
+   "text": "[instantly] Mir.\n\n[proud] Siehst du?\n\n[laughing] So lacht sie! Wie ich!\n\n[strained] Die Nase! Die Locken!",
+   "zeichen": 105
+  },
+  {
+   "datei": "plakat-zwei",
+   "rolle": "zwei",
+   "stimme": "Emily - Natural & Likable",
+   "voice_id": "I592VybgtSQDGgm2P1db",
+   "zeilen": [
+    "Z83",
+    "Z84",
+    "Z87",
+    "Z88",
+    "Z96"
+   ],
+   "text": "[strained] Und die Stimme!\n\n[hissing] Ich habe sie zuerst ausgesucht!\n\n[moved] Da bist du ja, mein Kind.\n\n[whispers] Ich lasse dich nie wieder los.\n\n[softly, childlike] Mama?",
+   "zeichen": 174
+  }
+ ],
+ "geraeusche": [
+  {
+   "datei": "kleister_nass",
+   "bild": "Bild 5, 9, 10, 22, 38, 47, 73, 83, 86",
+   "sekunden": 3,
+   "text": "Thick wet wallpaper paste slowly pulling apart in long sticky strings, then a wet smack, extremely close, dry room, no music, no voices"
+  },
+  {
+   "datei": "kleister_klatscher",
+   "bild": "Bild 1, 35",
+   "sekunden": 1.2,
+   "text": "One heavy wet slap of a paste-soaked paper sheet hitting a wooden board right next to the ear, sharp attack, short sticky tail, no music, no voices"
+  },
+  {
+   "datei": "buerste_eimer",
+   "bild": "Bild 4, 6, 7, 12, 15",
+   "sekunden": 3,
+   "text": "Wide paste brush stirring thick glue in a metal bucket, dripping, then two slow wet strokes across rough wood, close, quiet night, no music, no voices"
+  },
+  {
+   "datei": "papier_reisst_nass",
+   "bild": "Bild 17, 18",
+   "sekunden": 3,
+   "text": "Damp layered poster paper being peeled and torn off a wooden wall in three separate slow rips, each one deeper, close, no music, no voices"
+  },
+  {
+   "datei": "hupe_reifen",
+   "bild": "Bild 13",
+   "sekunden": 2.5,
+   "text": "Old station wagon car horn blasting once suddenly and very loud, tires skidding on gravel right after it, night forest, no music, no voices"
+  },
+  {
+   "datei": "laub_schritte",
+   "bild": "Bild 54, 56, 58, 61",
+   "sekunden": 5,
+   "text": "Slow heavy footsteps in deep dry autumn leaves in a silent forest at night, two people, one step at a time, no music, no voices"
+  },
+  {
+   "datei": "bus_haelt",
+   "bild": "Bild 79, 84, 87, 88",
+   "sekunden": 8,
+   "text": "City bus arriving on a quiet country road at night, brakes squeal softly, air brake hiss, pneumatic folding door opens, closes, bus drives away into the distance, no music, no voices"
+  },
+  {
+   "datei": "haut_knochen",
+   "bild": "Bild 39, 67, 72, 76, 77, 83",
+   "sekunden": 4,
+   "text": "Close cracking of neck vertebrae twice, then tight wet skin stretching and a jaw joint popping, dry and disgusting, very close, no music, no voices"
+  }
+ ],
+ "sammlung": [
+  {
+   "was": "Atem, Schnuppern",
+   "name": "atem_frau",
+   "bild": "1, 26, 32, 54, 57, 61, 65, 77, 85, 88, 89, 91, 96"
+  },
+  {
+   "was": "Herzschlag, Herzrasen",
+   "name": "herzschlag",
+   "bild": "8, 23 bis 25, 34, 46, 48, 53, 56, 57, 61, 68, 79, 86, 93, 94, 96"
+  },
+  {
+   "was": "Schritte auf Kies",
+   "name": "schritt_kies_1 bis _4",
+   "bild": "11, 24, 25, 54, 61, 66, 68, 80, 84"
+  },
+  {
+   "was": "Schritte im Treppenhaus",
+   "name": "schritt_stein_1 bis _4",
+   "bild": "90"
+  },
+  {
+   "was": "Autotür",
+   "name": "autotuer_1 bis _4",
+   "bild": "28, 37, 53"
+  },
+  {
+   "was": "Gurt",
+   "name": "gurt_1 bis _4",
+   "bild": "29, 32, 37, 52"
+  },
+  {
+   "was": "Motor",
+   "name": "motor_start_1 bis _4, auto_innen",
+   "bild": "13 bis 16"
+  },
+  {
+   "was": "Verriegelung",
+   "name": "riegel_1 bis _4",
+   "bild": "34, viermal"
+  },
+  {
+   "was": "Wind, Wald",
+   "name": "wind",
+   "bild": "19, 45, 66, 69"
+  },
+  {
+   "was": "Trafo der Lampe",
+   "name": "neonroehre",
+   "bild": "2, 10, 81"
+  },
+  {
+   "was": "Uhr im Auto",
+   "name": "wanduhr",
+   "bild": "31, 49"
+  },
+  {
+   "was": "Papier",
+   "name": "papier",
+   "bild": "21, 42, 43, 62"
+  },
+  {
+   "was": "Anzeige, Zeitschalter",
+   "name": "lichtschalter_2, _4",
+   "bild": "11, 75, 90, 91, 95"
+  },
+  {
+   "was": "Klinke, Tür",
+   "name": "klinke_1 bis _4, tuer_knarrt",
+   "bild": "35, 97"
+  },
+  {
+   "was": "Tropfen",
+   "name": "wassertropfen_1, _2",
+   "bild": "3, 21, 33, 92"
+  },
+  {
+   "was": "Stoff",
+   "name": "stoff",
+   "bild": "83, 85"
+  },
+  {
+   "was": "Schrecksekunden",
+   "name": "schreck_schlag, schrei_verzerrt, geigen_reissen, knochen_brechen",
+   "bild": "1, 13, 22, 35, 60, 67, 85, 98"
+  },
+  {
+   "was": "Spannung",
+   "name": "spannung_steigt, drone_dunkel, schlag_tief",
+   "bild": "6, 33, 34, 39, 41, 44, 64, 71, 75"
+  }
+ ]
+}
