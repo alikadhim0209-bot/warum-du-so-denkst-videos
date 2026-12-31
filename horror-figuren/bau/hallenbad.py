@@ -40,7 +40,7 @@ def mann():
     f.huelle(lambda V: an & ((V[:, 1] < kr + .26) | (np.hypot(V[:, 0], V[:, 2]) > 1.3)), .06, '#2b303c', glatt=2, form=form); kappe(f); brille_oben(f); f.fertig(AUS + 'mann.glb')
 def wesen():
     f = Figur(dict(id='hallenbad.wesen', name='Wesen', kopf=1.22, kopfform=(.98, 1.10, 1.0), form={'head/head-scale-horiz-decr': .8, 'head/head-fat-decr': .8, 'nose/nose-scale-depth-decr': 1.6, 'nose/nose-scale-horiz-decr': 1., 'nose/nose-scale-vert-decr': .6, 'mouth/mouth-lowerlip-height-decr': 1., 'mouth/mouth-upperlip-height-decr': 1.1, 'lr:ears/ear-scale-decr': 1.6, 'lr:ears/ear-wing-decr': 1.2, 'torso/measure-shoulder-dist-incr': 1.6},
-        makro=dict(gender=.7, age=.62, muscle=.52, weight=.16, height=.74), strecken=dict(Neck=1.30, Arm=1.62, ForeArm=1.80, UpLeg=1.16, Leg=1.20, **{f'Hand{n}{i}': 1.75 for n in ('Index', 'Middle', 'Ring', 'Pinky') for i in (1, 2, 3)}, **{f'HandThumb{i}': 1.35 for i in (2, 3)}), farben=dict(haut=FL, lippe='#8b8a78', ringstark=0, mund='#0d0f0d', nagel=None)))
+        makro=dict(gender=.7, age=.62, muscle=.52, weight=.16, height=.74), strecken=dict(Neck=1.30, Arm=1.62, ForeArm=1.80, UpLeg=1.16, Leg=1.20, **{f'Hand{n}{i}': 2.15 for n in ('Index', 'Middle', 'Ring', 'Pinky') for i in (1, 2, 3)}, **{f'HandThumb{i}': 1.6 for i in (2, 3)}), farben=dict(haut=FL, lippe='#8b8a78', ringstark=0, mund='#0d0f0d', nagel=None)))
     for x in 'lr':   # Augen zugewachsen und die Hoehlen fast glatt
         f.V = f.V + f.M['lid_' + x]
         for q in ('lid_', 'auf_', 'kneif_'): f.M[q + x] = f.M[q + x]*0
