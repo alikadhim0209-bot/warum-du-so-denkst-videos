@@ -44,6 +44,13 @@ Kanal Horror Stories (8356396). Stand 31.12.2026: **Es gibt noch keinen Ton.** A
 
 Am Wort hängen Untertitel, Lippen und die Bildwechsel in E2, E3, E5, E9, E10, E13, E15, E16 und E17. Die übrigen Bewegungen laufen fest ab Beginn der Einstellung.
 
+## Beim großen Rechnen
+- E18: näher heran, ihr Gesicht ist klein.
+- E22: näher am Ausschnitt von Bild 1.
+- E17: „A Balkon“ und „B Tür“ nicht auf ihrem Haar.
+- E14: Hände am Türrahmen prüfen.
+- E19, E20, E21 neu rechnen: Zähne und Stäbe sind nach der Vorschau geändert. Alle Einstellungen mit Balkon mitprüfen, das Geländer hat ein neues Material.
+
 ## Geräusche
 „Sammlung“ = `zentrale/sounds` im privaten Repo, „Horror“ = `klaenge` dort. Nur nach Namen ausgesucht, **noch nichts angehört**. Klangdateien nie in dieses öffentliche Repo legen. „(neu)“ steht in der Liste der fehlenden Geräusche im Buch.
 
