@@ -1,10 +1,13 @@
 """Plan zu "Zwei Gefesselte im Keller". Zählt Zeichen und Zeiten und schreibt die Tabellen in keller.md neu.
 Aufruf: python3 was-waehlst-du/buecher/keller_plan.py
 Zeitplan für den Film: … --json <build>/plan.json
-Satzlängen sind GESCHÄTZT (14,5 Zeichen je Sekunde + 0,25 s). Nach der echten Aufnahme DAUER je Zeile eintragen."""
+Ohne keller-zeiten.json sind die Satzlängen GESCHÄTZT (14,5 Zeichen je Sekunde + 0,25 s)."""
 import json, os, re, sys
 TEMPO, LUFT = 14.5, .25
-DAUER = {}  # nach der Aufnahme: {('mann', 0): 1.42, ...}
+DAUER = {}  # nur Längen, falls es keine Wortzeiten gibt: {('mann', 0): 1.42, ...}
+# Echte Wortzeiten: keller-zeiten.json neben dieser Datei (oder --zeiten <datei>). Je Satz { "dauer": Sekunden der Tondatei, "w": [[Wort, Anfang, Ende], ...] },
+# Zeiten ab Beginn der Tondatei. Fehlende Sätze bleiben geschätzt. Aufbau und Prüfung: lies_zeiten().
+ZEITEN = {}
 # Einstellung: Vorlauf vor dem 1. Satz, Nachlauf, Größe, Zeilen (wer, Text, Regie, Überlappung), Bild, Hände/Körper, Gefühl, Geräusch
 E = [
  (.4,.1,'halb',[('mann','Hilfe! Hier unten!','ruft, heiser',0)],
@@ -85,29 +88,46 @@ E = [
   'Er blinzelt nicht.','freundlich, falsch','sein Satz, ein Stuhl knarrt, Seil fällt auf Stein'),
 ]
 NAMEN = {'du':'DU','frau':'FRAU','mann':'MANN','fremder':'FREMDER'}
-def laenge(w,i,t): return DAUER.get((w,i), len(t)/TEMPO+LUFT)
+def laenge(w,i,t): return ZEITEN[f'{w}{i}']['dauer'] if f'{w}{i}' in ZEITEN else DAUER.get((w,i), len(t)/TEMPO+LUFT)
+def nur(x): return re.sub(r'[^a-zäöüß0-9]','',x.lower())
+def lies_zeiten(pfad):  # prüft Wort für Wort gegen das Drehbuch und bricht mit klarer Meldung ab, bevor etwas falsch gerechnet wird
+    roh=json.load(open(pfad,encoding='utf8')); n={}; soll={}; F=[]
+    for e in E:
+        for w,s,*_ in e[3]: i=n.get(w,0); n[w]=i+1; soll[f'{w}{i}']=s
+    for k in roh:
+        if k not in soll: F.append(f'{k}: diesen Satz gibt es nicht'); continue
+        L=[(str(a),float(b),float(c)) for a,b,c in roh[k]['w'] if nur(str(a))]; W=soll[k].split(); d=float(roh[k]['dauer'])
+        if [nur(x[0]) for x in L]!=[nur(x) for x in W]: F.append(f"{k}: Wörter passen nicht. Buch: {' '.join(W)} | Datei: {' '.join(x[0] for x in L)}"); continue
+        for (x,a,b),nach in zip(L,L[1:]+[None]):
+            if not 0<=a<b<=d+.02: F.append(f'{k}: „{x}“ hat falsche Zeiten {a} bis {b} (Datei {d} s)')
+            if nach and nach[1]<b-.02: F.append(f'{k}: „{nach[0]}“ beginnt vor dem Ende von „{x}“')
+        ZEITEN[k]=dict(dauer=d,w=[(y,a,b) for y,(_,a,b) in zip(W,L)])   # Schreibweise und Satzzeichen immer aus dem Buch
+    if F: sys.exit('FEHLER in '+pfad+':\n'+'\n'.join(F))
+    return [k for k in soll if k not in ZEITEN]
 def woerter(s,a,b):  # Pause nach Satzende .28 s, Rest nach Buchstaben
     W=s.split(); p=[.28 if x[-1] in '.!?' else .10 if x[-1]==',' else 0 for x in W[:-1]]+[0]; g=[len(x)+1.5 for x in W]; k=max(.4,(b-a-sum(p)))/sum(g); q=(b-a)/(k*sum(g)+sum(p)); o=[]; t=a
     for x,y,z in zip(W,g,p): o.append(dict(t=x,a=round(t,3),b=round(t+y*k*q,3))); t+=(y*k+z)*q
     return o
 def zeit(s): return f"{int(s//60)}:{s%60:04.1f}".replace('.',',')
 def main():
+    g=sys.argv; z=g[g.index('--zeiten')+1] if '--zeiten' in g else os.path.join(os.path.dirname(os.path.abspath(__file__)),'keller-zeiten.json')
+    if '--zeiten' in g or os.path.exists(z): offen=lies_zeiten(z); print(f'Echte Wortzeiten: {len(ZEITEN)} Sätze'+(f', noch geschätzt: {", ".join(offen)}' if offen else ', vollständig'),file=sys.stderr)
     SZ=[]; ZL={}; t=0; n={}; gr={}; voll={}; T=[]; H={}; D=[]; text=[]
     for k,(vor,nach,g,Z,bild,hand,gef,ton) in enumerate(E,1):
         a=t; t+=vor; sp=[]
         for w,s,regie,ueb in Z:
             i=n.get(w,0); n[w]=i+1; voll.setdefault(w,[]).append((s,regie))
-            t-=ueb; b=t; t+=laenge(w,i,s); ZL[f'{w}{i}']=dict(wer=w,text=s,sz=k,a=round(b,3),b=round(t,3),w=woerter(s,b+.05,t-.12)); sp.append(f"**{NAMEN[w]}** ({regie}): {s}")
+            t-=ueb; b=t; t+=laenge(w,i,s); ZL[f'{w}{i}']=dict(wer=w,text=s,sz=k,a=round(b,3),b=round(t,3),w=[dict(t=x,a=round(b+p,3),b=round(b+q,3)) for x,p,q in ZEITEN[f'{w}{i}']['w']] if f'{w}{i}' in ZEITEN else woerter(s,b+.05,t-.12)); sp.append(f"**{NAMEN[w]}** ({regie}): {s}")
             D.append(f"- {zeit(b)} **{NAMEN[w]}** ({regie}): {s}")
         t+=nach; SZ.append([k,round(a,3),round(t,3)]); gr[g]=gr.get(g,0)+t-a
         for h in re.findall(r'\(H(\d)\)',bild): H.setdefault(int(h),[]).append(f"{zeit(a)} (E{k})")
         T.append(f"| {k} | {zeit(a)}–{zeit(t)} | {g} | {bild} | {hand} | {gef} | {ton} | {'<br>'.join(sp) or '–'} |")
-    if '--json' in sys.argv: json.dump(dict(fps=30,dauer=round(t,3),szenen=SZ,zeilen=ZL),open(sys.argv[-1],'w')); return
+    if '--json' in sys.argv: json.dump(dict(fps=30,dauer=round(t,3),szenen=SZ,zeilen=ZL),open(sys.argv[sys.argv.index('--json')+1],'w')); return
     tab=["| Nr. | Zeit | Größe | Bild | Hände, Körper | Gefühl | Geräusch | Text |","|---|---|---|---|---|---|---|---|"]+T
     ges=sum(len(s) for L in voll.values() for s,_ in L)
     z=["| Rolle | Sätze (Einstellungen mit Text) | Zeichen |","|---|---|---|"]+[f"| {NAMEN[w]} | {len(L)} | {sum(len(s) for s,_ in L)} |" for w,L in voll.items()]+[f"| **zusammen** | {sum(map(len,voll.values()))} | **{ges}** |"]
     z+=["",f"Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regie-Wörter. Dazu kommen beim Aufnehmen kurze Regie-Angaben und Pausen."]
-    l=[f"Länge geschätzt: **{zeit(t)}**. Davon weit {gr['weit']/t:.0%}, halb {gr['halb']/t:.0%}, nah {gr['nah']/t:.0%}. Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst."]
+    l=[f"Länge {'mit echten Wortzeiten' if len(ZEITEN)==sum(map(len,voll.values())) else 'geschätzt'}: **{zeit(t)}**. Davon weit {gr['weit']/t:.0%}, halb {gr['halb']/t:.0%}, nah {gr['nah']/t:.0%}.{'' if ZEITEN else ' Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst.'}"]
     p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'keller.md'); m=open(p,encoding='utf8').read()
     for name,inh in dict(TABELLE=tab,ZEICHEN=z,LAENGE=l,DIALOG=D).items():
         m=re.sub(rf'(<!--{name}-->).*?(<!--/{name}-->)',lambda x:x[1]+'\n'+'\n'.join(inh)+'\n'+x[2],m,flags=re.S)
