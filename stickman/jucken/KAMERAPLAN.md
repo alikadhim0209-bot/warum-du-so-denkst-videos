@@ -52,3 +52,12 @@
 - Nr. 21: Durch die Lupe sieht man genau das, was auf dem Schild ist (jetzt taucht ein Zeichen auf, das wie ein Mensch aussieht). Glas näher am Schild. Neue Köpfe im Hintergrund nicht halb verdeckt.
 - Hände: Finger auch aus der Ferne klar, nicht krümelig. Der Vollbart sitzt tiefer, Augen ganz frei.
 - Vorbilder für die Rechenzeit: Fahrgäste, die weit weg sind, einfacher; Schatten nur, wo man sie sieht. Ziel 2,3 s je Bild.
+
+## Vorgaben vom Büro (31.12., Bau frei, aber erst nach der Vorschau von AUTO)
+
+- Bild 1 und Nr. 2: In der ersten Sekunde muss man „Rücken juckt" lesen. Zunge WEG. Verzogenes Gesicht oder seliges Grinsen, eine Hand greift nach hinten zum Kragen und kommt nicht dran, der Pullover rutscht hoch und runter. Seufzer wie ein zufriedener Bär, kurz und komisch. Niemand darf die Szene neben der Dame falsch verstehen.
+- Bild 1: Das Schild im Kragen blitzt kurz, ohne dass es jemand erklärt.
+- Nr. 21: Rucksack und Untertitel dürfen sich nicht überlappen.
+- Nr. 8 und 20: Bei „alle nach hinten" keine Figur durch Sitze oder Stangen, Füße fest am Boden.
+- „Rund zwei von drei" gilt nur für Menschen, die ein Kratz-Video sahen. Quelle in den ersten Kommentar.
+- Sparsam: höchstens zwei Helfer, keine doppelten Prüfrunden. Danach vorerst kein neuer Film (Island wartet bis nach dem 4.1., 17 Uhr).
