@@ -66,3 +66,12 @@
 
 Alle 26 Einstellungen gebaut, 13 Mängel bearbeitet, Ton gemischt (jucken_betten.py), 67,65 s. Offen: Antwort vom Büro, Stimme Enno, Endfassung.
 Schwach geblieben: Schild in Nr. 1 blitzt nur kurz und klein; Bild ist bei 36 bis 37 s (schlafender Bäcker) und 48 bis 50 s (Schild und Lupe) am ruhigsten; Ben ist in Nr. 26 anfangs links angeschnitten; in Nr. 24 liegt "Kratzen." auf dem Hinterkopf; Klänge nur gemessen, nicht gehört (Kratzen ist aus Stoffgeräuschen gemacht).
+
+## Bild frei (Büro, 31.12.). Wünsche für die Endfassung, NOCH NICHT gebaut
+
+1. Nr. 2 (rund 4 s, „Wie ein Bär!“): Das gehobene Bein liegt quer vor dem Pullover, der Schuh ist riesig am Rand, man versteht es nicht. Bein seitlich zeigen, wie es zittert, oder ganz weglassen und nur das Gesicht.
+2. Nr. 10 (23 bis 24 s): Im Glas sieht man nur braune und weiße Flächen. Klar Haare zeigen, groß und sauber, oder gleich ihr Riesenauge.
+3. Nr. 15 (36 bis 37 s): Die Tüte bläht sich beim Schnarchen mit. Nr. 21 (48 bis 50 s): bei 49 s ganz kurz auf ihr rotes Gesicht heran.
+4. Nr. 26: Ben ganz im Bild, am Anfang nicht links angeschnitten.
+
+Ruht, bis die Stimme Enno da ist. Die Reihenfolge der fünf Stickman-Filme schreibt das Büro.
