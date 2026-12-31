@@ -1,0 +1,78 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "hinweis": "Echte Stimme kommt spaeter (ElevenLabs, Enno). Zeiten vorlaeufig geschaetzt aus fakten3d/videos/106-buehne-kippt/timing.json",
+ "held": {},
+ "saetze": [
+  {
+   "text": "Der König rollt von der Bühne!"
+  },
+  {
+   "text": "Neunzehn Minuten vor der Aufführung!"
+  },
+  {
+   "text": "Die ist schief!"
+  },
+  {
+   "text": "Also Bücher drunter."
+  },
+  {
+   "text": "Jetzt rollt er nach vorn."
+  },
+  {
+   "text": "Also Ziegel drunter!"
+  },
+  {
+   "text": "Jetzt rollt er nach hinten."
+  },
+  {
+   "text": "Und was sucht der Hausmeister im Klavier?"
+  },
+  {
+   "text": "Links zu tief?"
+  },
+  {
+   "text": "Dann muss rechts Gewicht drauf!"
+  },
+  {
+   "text": "In einem echten Versuch sollten Leute ein wackliges Spielzeugdach reparieren."
+  },
+  {
+   "text": "Auch da bauten viele etwas dran."
+  },
+  {
+   "text": "Den einfacheren Trick übersahen sie."
+  },
+  {
+   "text": "Welchen?"
+  },
+  {
+   "text": "Eine Minute noch!"
+  },
+  {
+   "text": "Der Saal klatscht schon!"
+  },
+  {
+   "text": "Nur noch die Triangel."
+  },
+  {
+   "text": "Immer noch schief!"
+  },
+  {
+   "text": "„Ach, unter der Bühne!"
+  },
+  {
+   "text": "Mein Türkeil!“ Keil weg, Bühne gerade!"
+  },
+  {
+   "text": "Ans Wegnehmen denken wir oft nicht."
+  },
+  {
+   "text": "„Der König!"
+  },
+  {
+   "text": "Bücher!“"
+  }
+ ],
+ "enno": "[excited] Der König rollt … von der Bühne! Neunzehn Minuten vor der Aufführung! Die ist schief! [confident] Also Bücher drunter. [surprised] Jetzt rollt er … nach vorn. [confident] Also Ziegel drunter! [surprised] Jetzt rollt er … nach hinten. [curious] Und was sucht der Hausmeister … im Klavier? [mischievously] Links zu tief? Dann muss rechts … Gewicht drauf! [calm] In einem echten Versuch sollten Leute ein wackliges Spielzeugdach reparieren. Auch da bauten viele … etwas dran. Den einfacheren Trick … übersahen sie. [curious] Welchen? [excited] Eine Minute noch! Der Saal klatscht schon! [whispers] Nur noch … die Triangel. [exasperated] Immer noch … schief! [cheerfully] „Ach, unter der Bühne! Mein … Türkeil!“ [warmly] Keil weg, Bühne gerade! Ans … Wegnehmen denken wir oft nicht. [shouting] „Der König! Bücher!“",
+ "hook": "Warum kippt hier alles?"
+}

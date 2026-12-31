@@ -1,0 +1,5 @@
+// Zusaetzliche Werkstoffe der Folge "kippt": gemasertes Kistenholz (Farbe kommt je Teil aus c)
+import * as THREE from 'three';
+import { canvasTex, rng } from './engine.js';
+const holz = () => { const T = canvasTex(1024, 512, (c, w, h) => { const R = rng(17); c.fillStyle = '#efe6da'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 2 + R() * 5) { c.fillStyle = R() < 0.5 ? `rgba(110,60,24,${0.05 + 0.2 * R()})` : `rgba(255,246,228,${0.1 + 0.2 * R()})`; c.fillRect(0, y, w, 1 + 3 * R()); } for (let i = 0; i < 9; i++) { const x = R() * w, y = R() * h; for (let k = 5; k > 0; k--) { c.strokeStyle = `rgba(92,44,18,${0.5 - k * 0.07})`; c.lineWidth = 2; c.beginPath(); c.ellipse(x, y, k * 9, k * 4, 0, 0, 7); c.stroke(); } } }); T.wrapS = T.wrapT = THREE.RepeatWrapping; T.anisotropy = 8; T.repeat.set(1 / 0.9, 1 / 0.45); T.meter = 1; return T; };
+export function stoffeK(o) { const W = o.W; if (!W.kistenholz) { W.kistenholz = W.farbe.clone(); W.kistenholz.map = holz(); W.kistenholz.name = 'kistenholz'; } return W; }
