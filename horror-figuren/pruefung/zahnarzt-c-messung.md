@@ -36,3 +36,6 @@ Unverändert: 106 Einstellungen, 7:48,9, Teile 2:35, 2:35, 2:38. Alle Sprechzeit
 - Reinweiße Flächen im Behandlungsraum weg: Boden und Stuhlbezug dunkler, gilt für alle Bilder dort. In 13 zusätzlich die Lampe schwächer.
 - 45: Schild größer und näher. 90: ab Hüfte, Gesicht 18 bis 21 % der Bildhöhe.
 - Größen am Bild gemessen, ohne die Bilder ohne Gesicht: weit 21, halbweit 32, ab Hüfte 38, nah 2 %.
+
+## OFFEN, vor dem großen Rechnen erledigen
+- **90 ab 3 s:** Kolbes Hand liegt über der Nase statt über dem Mund und wirkt, als steckte sie im Gesicht. Tiefer setzen, flach auf die Lippen, die Augen bleiben frei. Danach 25, 65 und 91 ansehen, dort ist es dieselbe Handhaltung.
