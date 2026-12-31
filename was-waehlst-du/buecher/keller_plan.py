@@ -8,7 +8,7 @@ DAUER = {}  # nach der Aufnahme: {('mann', 0): 1.42, ...}
 # Einstellung: Vorlauf vor dem 1. Satz, Nachlauf, Größe, Zeilen (wer, Text, Regie, Überlappung), Bild, Hände/Körper, Gefühl, Geräusch
 E = [
  (.4,.1,'halb',[('mann','Hilfe! Hier unten!','ruft, heiser',0)],
-  'Kellertreppe von unten: DU kommt mitten im Schritt herunter, Gesicht ganz im Bild. Der Lichtkegel läuft über die Stufen, darauf schmale nasse Tritte **(H1)**. Auf dem Latz der Aufdruck, in der Hosenschlaufe eine schwere Rohrzange.',
+  'Bild 1 (bis „Hilfe!“): beide Gefesselten im Halbdunkel bei Schneelicht, nah, er ruft. Ihre Hände sieht man nicht. Dann Kellertreppe von unten: DU kommt mitten im Schritt herunter, Gesicht ganz im Bild. Der Lichtkegel läuft über die Stufen, darauf schmale nasse Tritte **(H1)**. Auf dem Latz der Aufdruck, in der Hosenschlaufe eine schwere Rohrzange.',
   'Rechts Taschenlampe in der Faust, links am Handlauf. Am Gürtel Schlüssel mit rotem Anhänger.','DU: wachsam, stockt beim Ruf','Holzstufen knarren je Tritt, Wind draußen, Kellerraum'),
  (.05,.6,'weit',[('mann','Die hat mich entführt!','drängend',0),('frau','Nein! Er war’s! Bind mich los!','verzweifelt',.45)],
   'Von vorn, alle drei Gesichter im Bild: links die FRAU, rechts der MANN, gleich groß, beide mit Seil um Oberkörper und Lehne. DU steht rechts neben dem Bild, ihr Lichtkegel trifft erst ihn, dann sie. In der Mitte ein Pfeiler mit altem Kirmesplakat.',
@@ -70,7 +70,7 @@ E = [
  (.2,.25,'halb',[('du','Sie ist zu schwach für die Luke. Und er hat eine Scherbe.','flüstert, hastig',0)],
   'DU halb zwischen den beiden, Blick zum Schacht, dann zur Scherbe. Hinten auf der Treppe rückt der Schatten eine Stufe tiefer.','Lampe in der rechten Hand, noch aus, links am Pfeiler.','Panik, die sie unterdrückt','eine Stufe knarrt'),
  (.3,1.6,'weit',[('du','Für beide reicht die Zeit nicht. A, die Frau losbinden? Oder B, den Mann? Schreib es, schnell!','flüstert, drängend',0)],
-  '**Die Wahl.** Weit von vorn: links FRAU, rechts MANN, Mitte DU, darüber das Plakat, hinten in der Treppenöffnung schwach der Mantel des FREMDEN. Kleine Schrift „A die Frau“ über ihrer Seite, „B den Mann“ über seiner. Hände, Füße und Gesichter bleiben frei.',
+  '**Die Wahl.** Weit von vorn: links FRAU, rechts MANN, Mitte DU, darüber das Plakat, hinten in der Treppenöffnung schwach der Mantel des FREMDEN. Bei „A, die Frau“ kurz nah auf sie, bei „B, den Mann“ kurz nah auf ihn, dann wieder weit. Kleine Schrift „A die Frau“ über ihrer Seite, „B den Mann“ über seiner. Hände, Füße und Gesichter bleiben frei.',
   'DU: ein Schritt nach links, ein Schritt nach rechts, bleibt stehen.','Zerrissen','Herz rast, Geigen steigen'),
  (1.7,.1,'halb',[],
   'Neben der Treppenöffnung schiebt sich eine Hand um die Ecke und tastet zum Schalter. Am kleinen Finger hängt ein Schlüssel mit rotem Anhänger, gleiches Haus-Zeichen wie bei DU **(H7)**.',
