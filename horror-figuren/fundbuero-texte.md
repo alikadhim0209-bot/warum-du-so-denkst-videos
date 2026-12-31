@@ -30,7 +30,7 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 Zeiten sind geschätzt und werden nach der Aufnahme neu gemessen: 0:00 bis 2:30, 2:30 bis 5:20, 5:20 bis Schluss.
 
 **Teil 1**
-- Titel: Er will etwas abholen, das ich erst morgen verliere (Teil 1)
+- Titel: Er will holen, was ich erst morgen verliere (Teil 1)
 - Text: Er beschreibt ihren Ring bis auf den Kratzer. Nur trägt Nele ihn noch am Finger. Teil 2 folgt. Erfundene Geschichte, mit KI-Hilfe erstellt.
 - Hashtags: #Horrorgeschichte #Gruselgeschichte #Fundbüro #DunkleAkte
 - Erster Kommentar: Wem glaubst du, dem Mann oder der Stimme am Telefon? Like und folge, damit du Teil 2 nicht verpasst.
