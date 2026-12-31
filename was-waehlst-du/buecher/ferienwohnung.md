@@ -1,7 +1,7 @@
 # Ferienwohnung, 2:10 Uhr: Jemand schließt dich ein.
 
 Kanal **Horror Stories** (8356396), Kurzfilm 9:16, 30 Bilder je Sekunde. Auftrag nachwahl3, sechster und letzter Film der Reihe. Kennwort `ferienwohnung`.
-**Stand (31.12.): Drehbuch, vierte Fassung. Ja vom Boss-Chat und vom Büro. Als Nächstes drei Testbilder.** Kein Bild, keine Stimme, kein Geräusch gemacht.
+**Stand (31.12.): Drehbuch, vierte Fassung. Ja vom Boss-Chat und vom Büro. Drei Testbilder und eine Bewegungsprobe liegen in `was-waehlst-du/testbilder/ferienwohnung`.** Keine Stimme, kein Geräusch gemacht.
 
 <!--LAENGE-->
 Länge geschätzt: **1:21,6**. Davon weit 44%, halb 37%, nah 19%. Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst.
@@ -171,7 +171,7 @@ Kein Gesicht nah vor der Kamera, kein Licht aus, keine schwarze Karte, kein geme
 ## Der Raum (gilt für jede Einstellung)
 - **Ein Zimmer, eine Achse:** 6,5 m lang, 3,8 m breit, 2,5 m hoch. Hinten die Haustür, vorn die Glastür zum Balkon, genau gegenüber.
 - **Von der Haustür aus gesehen:** links Bett und Nachttisch, rechts Tisch mit Fernglas und Strichliste, kleine Küchenzeile. Neben der Haustür Wanduhr, Haken mit Badetuch und das kleine Fenster mit Winterladen.
-- **Balkon:** 2,6 m breit, 2,2 m tief, Fliesen 30 cm. Klappstühle in einer Reihe an der linken Seite, der dritte Platz bleibt frei. Rechts der Weg zu den drei Stufen. Geländer aus runden weißen Stäben, Lichterkette am oberen Rand.
+- **Balkon:** 2,6 m breit, 2,2 m tief, Fliesen 30 cm. Klappstühle nebeneinander vor dem hinteren Geländer, Blick zum Zimmer, der dritte Platz rechts bleibt frei. Rechts der Weg zu den drei Stufen. Geländer aus runden weißen Stäben, Lichterkette am oberen Rand.
 - **Die Mitte** ist die Stelle, über die der gerade Weg führt. Der Rand rechts am Geländer ist sicher.
 - **Auto** auf dem Strandweg, 25 m entfernt, etwas links. Sein Licht fällt durch die Glastür quer durchs Zimmer bis an die Haustür. Darum liegen dort am Ende die drei Schatten.
 - **Boden im Zimmer:** grüngrauer Teppich, die Fliesen sind weiß mit Petrol in den Fugen. Der Unterschied ist am Handy sofort zu sehen.

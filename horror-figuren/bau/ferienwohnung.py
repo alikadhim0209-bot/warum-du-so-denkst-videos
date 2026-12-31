@@ -1,0 +1,58 @@
+"""Figur fuer "Ferienwohnung, 2:10 Uhr" (Horror Stories): DU, Frau, 31, zaehlt Zugvoegel. Alle Kleidung aus der Koerperflaeche, keine Kleiderpakete noetig.
+Aufruf: MH_DATA=<ordner> python3 bau/ferienwohnung.py  ->  web/modelle/fw-du.glb"""
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from melden import *
+from gondel import jacke
+AUS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../web/modelle/fw-')
+LILA = '#7b2fc0'
+K['ferien.du'] = k(dict(kopf=[('oval', .70)], kiefer=[('spitz', .35), ('kantig', .10)], augen=[('gross', .75), ('mandel', .35)], nase=[('kurz', .25), ('breit', .16)], mund=[('normal', .9), ('voll', .18)], ohr=('klein', .5), wange=('hoch', .45), koerper=[('langbeinig', .35)]),
+    dict(jung=1, schoen=1, lidform='rund', form='gerade', brauen=.046, braue='#120d0c', nase='fluegel', wimpern=3, ecken=0, kinn=0), dict(haut='#8d5f45', lippe='#83484a', wange='#9d5a44', wangestark=.16, rosig=.5, nagel='#c39d8a'), augen=dict(rp=.18, ri=.50, iris='#2c1a11'))
+def locken(f, farbe='#17110f', n=300, seed=4):   # dichte kurze Locken: glatte Haube darunter, darauf versetzte Korkenzieher-Ringe
+    from anruf110 import glatt
+    linie = [(0, 27), (25, 26), (42, 22), (54, 13), (63, 1), (70, -9), (82, -13), (92, -8), (102, -8), (112, -16), (130, -28), (180, -34)]
+    f.kf = Kopfform(f.V, f.J, f.kopf*f.masst())
+    glatt(f, farbe, linie, .16); Kf = f.kf; rng = np.random.default_rng(seed); X, Y = zip(*linie); V = []; T = []; C = []; c0 = hexc(farbe); o = 0; P = []
+    for i in range(n*3):
+        z = 1 - (i + .5)/(n*3)*1.66; e = np.degrees(np.arcsin(np.clip(z, -1, 1))); a = i*2.39996; d = abs((np.degrees(a) + 180) % 360 - 180)
+        if e < np.interp(d, X, Y) + 1.5: continue
+        P.append((a, np.radians(e)))
+    for a, e in P:
+        a += rng.normal(0, .03); e += rng.normal(0, .02); r = rng.uniform(.12, .175); W = rng.uniform(1.3, 1.9); ph = rng.uniform(0, 7); off = rng.uniform(.16, .36); c = Kf.p(a, e, off); nr = Kf.richt(a, e); u = np.cross(nr, [0, 1., .2]); u /= np.linalg.norm(u) + 1e-9; w = np.cross(nr, u); m = 20; s = 6; R = []
+        for j in range(m + 1):
+            b = ph + j/m*W*2*np.pi; h = (j/m - .5)*.12; ra = r*(1 - .22*j/m); R.append(c + (u*np.cos(b) + w*np.sin(b))*ra*.92 + nr*(h + .07) + np.array([0, -.03*j/m, 0]))
+        R = np.array(R); t = np.gradient(R, axis=0); t /= np.linalg.norm(t, axis=1, keepdims=True); q = nr - t*(t @ nr)[:, None]; q /= np.linalg.norm(q, axis=1, keepdims=True) + 1e-9; b2 = np.cross(t, q); hell = rng.uniform(1.0, 2.6)
+        for j in range(m + 1):
+            d_ = .044*np.sin(np.pi*min(1, max(0, (j + .8)/(m + 1.6))))**.5
+            for g_ in range(s): x = 2*np.pi*g_/s; V.append(R[j] + (q[j]*np.cos(x) + b2[j]*np.sin(x))*d_); C.append(np.clip(c0*hell*(1 + .5*np.cos(x)), 0, 1))
+        for j in range(m):
+            for g_ in range(s): p, q_ = o + j*s + g_, o + j*s + (g_ + 1) % s; T += [(p, q_, p + s), (q_, q_ + s, p + s)]
+        o += (m + 1)*s
+    f.dazu('haare', Teil(np.array(V), np.array(T), np.array(C), np.tile(f.nur('Head'), (len(V), 1)), art='stoff', kante=.30))
+def mund(f):   # Zaehne und Zunge aus dem Grundkoerper selbst: dunkel gehalten, folgen dem Kiefer
+    B, _, F, _, G = base(); T = dreiecke(F); g = np.array([G[i] for i, q in enumerate(F) for _ in range(len(q) - 2)])
+    for n, c in (('helper-upper-teeth', '#241816'), ('helper-lower-teeth', '#1e1412'), ('helper-tongue', '#3c161b')):
+        t = T[g == n]
+        if not len(t): continue
+        u, inv = np.unique(t, return_inverse=True); f.dazu('mund', Teil(f.V[u], inv.reshape(-1, 3), hexc(c), f.W[u], M={k_: m_[u] for k_, m_ in f.M.items() if np.abs(m_[u]).max() > 1e-5}, art='stoff', kante=0.))
+def glaette(f, t, lo, hi, n=150):   # Brust und Bauch der Jacke faltenfrei: Stoff spannt darueber, keine Mulden
+    P = t.V; T = t.T; E = np.unique(np.sort(np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1), axis=0); deg = np.zeros(len(P)); np.add.at(deg, E.ravel(), 1); arm = t.W[:, [i for i, q in enumerate(f.kn) if re.search('Arm|Hand', q)]].sum(1); w = np.clip((P[:, 1] - lo)/.5, 0, 1)*np.clip((hi - P[:, 1])/.4, 0, 1)*np.clip(1 - arm*1.05, 0, 1); w = w[:, None]; Z = P[:, 2].copy()
+    for _ in range(n): A = np.zeros_like(P); np.add.at(A, E[:, 0], P[E[:, 1]]); np.add.at(A, E[:, 1], P[E[:, 0]]); P = P*(1 - .6*w) + .6*w*A/np.maximum(deg, 1)[:, None]
+    N = normalen(P, T); P = P + N*.16*w; t.V = P; t.N = normalen(P, T)
+def reissverschluss(f, y0, y1):   # durchgehend, haengt an denselben Knochen wie die Jacke darunter
+    Q = [(t.V, t.W) for n in ('kleidung', 'kragen') for t in f.teile[n]]; V = np.vstack([q[0] for q in Q]); W = np.vstack([q[1] for q in Q]); P = []; G = []
+    for y in np.arange(y0, y1, -.12):
+        k = (abs(V[:, 0]) < .22) & (abs(V[:, 1] - y) < .20) & (V[:, 2] > 0)
+        if k.any(): i = np.flatnonzero(k)[V[k, 2].argmax()]; P.append([0, y, V[i, 2] + .012]); G.append(W[i])
+    P = np.array(P); G = np.array(G)
+    for _ in range(4): P[1:-1] = (P[:-2] + 2*P[1:-1] + P[2:])/4; G[1:-1] = (G[:-2] + 2*G[1:-1] + G[2:])/4
+    for r, off, c in ((.052, 0, '#3d1763'), (.020, .045, '#c4c8d0')):
+        a = np.arange(8)*np.pi/4; n = len(P); V2 = np.array([p + [np.cos(b)*r, 0, np.sin(b)*r*.8 + off] for p in P for b in a]); T = [t for i in range(n - 1) for j in range(8) for p, q in [(i*8 + j, i*8 + (j + 1) % 8)] for t in ((p, p + 8, q), (q, p + 8, q + 8))]; q = Teil(V2, T, hexc(c), np.repeat(G, 8, 0), kante=.4)
+        if ((q.N*(V2 - np.repeat(P, 8, 0))).sum(1)).mean() < 0: q = Teil(V2, np.array(T)[:, ::-1], hexc(c), np.repeat(G, 8, 0), kante=.4)
+        f.dazu('kleidung', q)
+def du():
+    f = Figur(dict(id='ferien.du', name='Du', kopf=1.05, makro=dict(gender=0, age=.47, muscle=.52, weight=.38, height=.58, african=.55), farben=dict(ringstark=0)))
+    f.striche_gesicht().augen(weiss='#f3efe9', licht=.12); mund(f); locken(f)
+    ny, hy = f.g('Neck')[1], f.g('Hips')[1]; be = region(f, 'Hips', 'UpLeg', 'Leg', ab=.45); fy = f.g('LeftFoot')[1]
+    f.huelle(lambda V: be & (V[:, 1] > fy + .25) & (V[:, 1] < hy + .95), lambda P: .10 + .05*np.clip((hy - P[:, 1])/3, 0, 1), '#2b303b', falten=.030, glatt=5)
+    jacke(f, LILA, .25); glaette(f, f.teile['kleidung'][-1], hy + .5, ny - .95); hs = region(f, 'Neck', 'Shoulder', 'Spine2', ab=.5); f.huelle(lambda V: hs & (V[:, 1] > ny - .95) & (V[:, 1] < ny + .10), .19, LILA, glatt=3, weg=False, kante=.3); f.teile['kragen'].pop(); kragenring(f, LILA, .40, 1.5, .46, .60); reissverschluss(f, ny + .20, hy - .58); f.fertig(AUS + 'du.glb')
+if __name__ == '__main__': du(); print('fertig')
