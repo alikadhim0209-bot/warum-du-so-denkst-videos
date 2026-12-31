@@ -1,0 +1,69 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "hinweis": "Echte Stimme kommt spaeter (ElevenLabs, Enno). Zeiten vorlaeufig geschaetzt aus fakten3d/videos/108-jucken-im-bus/timing.json",
+ "held": {},
+ "saetze": [
+  {
+   "text": "Ein Mann reibt sich im Bus an der Stange."
+  },
+  {
+   "text": "Wie ein Bär!"
+  },
+  {
+   "text": "Da juckt es die Frau gegenüber."
+  },
+  {
+   "text": "Dann den Schüler."
+  },
+  {
+   "text": "Das Ehepaar."
+  },
+  {
+   "text": "Sogar den Fahrer!"
+  },
+  {
+   "text": "„Der hat Flöhe!“ Alles drängt nach hinten."
+  },
+  {
+   "text": "„Haare her!“ Die Lupe findet nichts."
+  },
+  {
+   "text": "Alle kratzen weiter."
+  },
+  {
+   "text": "Nur die letzte Reihe nicht!"
+  },
+  {
+   "text": "Eine kaut Brezel."
+  },
+  {
+   "text": "Einer schläft."
+  },
+  {
+   "text": "Warum juckt es die nicht?"
+  },
+  {
+   "text": "„Den juckt nichts?"
+  },
+  {
+   "text": "Das ist der Flohkönig!“ Ratsch!"
+  },
+  {
+   "text": "Nur das Schild im Pullover!"
+  },
+  {
+   "text": "Warum kratzen die anderen trotzdem?"
+  },
+  {
+   "text": "Im Labor sahen Leute Videos vom Kratzen."
+  },
+  {
+   "text": "Rund zwei von drei kratzten sich beim Zusehen mit."
+  },
+  {
+   "text": "Juckt es dich gerade?"
+  }
+ ],
+ "enno": "[excited] Ein Mann reibt sich im Bus an der Stange. Wie ein … Bär! [curious] Da juckt es die Frau gegenüber. Dann den Schüler. Das Ehepaar. [surprised] Sogar … den Fahrer! [shouting] „Der hat Flöhe!“ [excited] Alles drängt nach hinten. [annoyed] „Haare her!“ [curious] Die Lupe findet … nichts. Alle kratzen weiter. Nur … die letzte Reihe nicht! [playfully] Eine kaut Brezel. Einer … schläft. [curious] Warum juckt es die nicht? [whispers] „Den juckt nichts? Das ist der … Flohkönig!“ [excited] Ratsch! [laughing] Nur das Schild im Pullover! [curious] Warum kratzen die anderen … trotzdem? Im Labor sahen Leute Videos … vom Kratzen. [surprised] Rund zwei von drei … kratzten sich beim Zusehen mit. [mischievously] Juckt es … dich gerade?",
+ "hook": "Was hat der?!"
+}
