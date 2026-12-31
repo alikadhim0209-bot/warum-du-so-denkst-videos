@@ -36,8 +36,8 @@ Der Mann ohne Papiere heißt Martin Vogt und fährt Bus in Kassel. **Er spricht 
 | 0:00, live | Martin schreit ihn den Stuhl an | Er hat ihn schon, nichts ändert sich. Man hört nur das Gerede. Sein Gesicht ist weggedreht, Samira kann nicht lesen | Bild 1 |
 | 2:00 | Martin warnt stumm. **Der Satz selbst fällt dabei nicht** | Samira bleibt verschont | Bild 25 |
 | 4:03, Aufnahme | Martins Stimme vom Gerät | Reuter hört nur zu, noch passiert nichts | Bild 53 |
-| 4:19 | Reuter spricht ihn nach | Martin ist frei, der Sitz neben ihm wird glatt. Er sitzt neben Reuter | Bild 56 bis 62 |
-| 6:21 | Samira sagt ihn mit Absicht | Reuter ist frei. Er sitzt neben ihr | Bild 83 bis 85 |
+| 4:20 | Reuter spricht ihn nach | Martin ist frei, der Sitz neben ihm wird glatt. Er sitzt neben Reuter | Bild 56 bis 62 |
+| 6:22 | Samira sagt ihn mit Absicht | Reuter ist frei. Er sitzt neben ihr | Bild 83 bis 85 |
 | 7:22 | keiner spricht. **Der Zuschauer liest ihn** | Samira ist frei. Er sitzt neben uns | Bild 97 bis 100 |
 
 Gehört wird der Satz dreimal (Aufnahme, Reuter, Samira). **Geschrieben steht er genau einmal, in Bild 97.** An den drei Stellen davor bleibt der Untertitel leer. Das kündigt Samira in Bild 11 selbst an.
@@ -46,14 +46,14 @@ Gehört wird der Satz dreimal (Aufnahme, Reuter, Samira). **Geschrieben steht er
 | Bild | Zeit | Was unten steht |
 |---|---|---|
 | 53 | 4:03 | Reuters Frage steht unten. Dann **Lücke.** Unten steht nichts, solange der Satz zu hören ist |
-| 56 | 4:19 | „Er sagt:“ steht unten. Dann **Lücke.** Unten steht nichts, solange der Satz zu hören ist |
+| 56 | 4:20 | „Er sagt:“ steht unten. Dann **Lücke.** Unten steht nichts, solange der Satz zu hören ist |
 | 67 | 5:11 | Beim zweiten Satz steht unten: „Such ihn neben mir.“ Ein Wort fehlt |
-| 83 | 6:21 | **Lücke.** Unten steht nichts, solange der Satz zu hören ist |
+| 83 | 6:22 | **Lücke.** Unten steht nichts, solange der Satz zu hören ist |
 | 92 | 7:05 | Unten steht: „Wenn du den Satz irgendwo siehst: Lies ihn.“ Ein Wort fehlt |
 | 93 | 7:11 | Unten steht: „Da fehlt noch ein Satz.“ |
 | 94 | 7:14 | Unten steht: „Das schreibe ich.“ |
 | 95 | 7:16 | Unten steht nichts, solange das Blatt zu lesen ist |
-| 96 | 7:19 | Unten steht: „Schau nach unten.“ |
+| 96 | 7:20 | Unten steht: „Schau nach unten.“ |
 | 97 | 7:22 | **Unten erscheint, groß und allein: „Er sitzt neben mir.“** Keine Stimme dazu |
 
 Alle anderen Untertitel stimmen Wort für Wort. **Diese Liste bekommt der Prüfer vorher.** Wird der Film hochgeladen, keine automatischen Untertitel der App einschalten und keine Untertiteldatei mitgeben, sonst steht der Satz zu früh da. Er kommt auch in Titel, Beschreibung und Kommentar nie in der Ich-Form vor.
@@ -61,7 +61,7 @@ Alle anderen Untertitel stimmen Wort für Wort. **Diese Liste bekommt der Prüfe
 ## Es muss sich neu anfühlen: die vier Antworten
 1. **Was ist neu?** Ein Mann spricht Deutsch, und alle hören eine fremde Sprache. Und ein Untertitel, der nicht von der Sprecherin kommt.
 2. **Was glauben alle falsch?** Dass der Fremde eine unbekannte Sprache spricht, und dass die Schrift unten harmlos ist.
-3. **Was läuft ab?** Der Abstand des leeren Stuhls. Dreimal genau dieselbe Sicht auf Samira vor der Kamera: eine Armlänge (0:51), eine Handbreit (5:11), Lehne an Lehne (6:59).
+3. **Was läuft ab?** Der Abstand des leeren Stuhls. Dreimal genau dieselbe Sicht auf Samira vor der Kamera: eine Armlänge (0:51), eine Handbreit (5:11), Lehne an Lehne (7:00).
 4. **Was ist der Beweis?** Die Aufnahme aus Bild 1. Am Anfang hört man das Gerede, in Bild 53 denselben Moment auf Deutsch. Dazu das Blatt mit den Strichen, das man nur umdrehen muss.
 
 `Vorbild: Vorgarten und elf Nächte (eigener Kanal) | Muster: normales Gespräch, ein Satz stimmt nicht; stille Hinweise zum Selberfinden; Zuschauer wird am Ende gemeint | neu: Thema, Figuren, Ort, Wendung, erster Satz, Titel`
@@ -80,26 +80,26 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
   - **Samira (erzählt):** Zehn nach drei in der Nacht. Fünf Dolmetscher waren vor mir dran.
   - *(danach stumm 0.8 s)*
   - Ton: Sein Schrei bricht ab, Atem, Neonröhre
-- **3** · 0:08 · weit · 5.4 s · *Der ganze Raum: ein Tisch, vier Stühle, eine nackte Röhre, dunkle Ecken. An der Rückwand eine große Spiegelscheibe. Der Mann hat sich wieder gesetzt. Neben ihm steht der leere Stuhl. Polizist Reuter lehnt an der Wand. Wanduhr: 3:10.*
+- **3** · 0:08 · weit · 5.2 s · *Der ganze Raum: ein Tisch, vier Stühle, eine nackte Röhre, dunkle Ecken. An der Rückwand eine große Spiegelscheibe. Der Mann hat sich wieder gesetzt. Neben ihm steht der leere Stuhl. Polizist Reuter lehnt an der Wand. Wanduhr: 3:10.*
   - **Reuter:** [tired] Er redet so seit Mitternacht. Keiner kennt die Sprache.
-  - *(danach stumm 0.6 s)*
+  - *(danach stumm 0.4 s)*
   - Ton: Neonröhre summt, Wanduhr
-- **4** · 0:14 · halbweit · 8.1 s · *Reuter schiebt ihr einen Stuhl hin. Samira stellt die Tasche ab und setzt sich dem Mann gegenüber.*
+- **4** · 0:13 · halbweit · 8.1 s · *Reuter schiebt ihr einen Stuhl hin. Samira stellt die Tasche ab und setzt sich dem Mann gegenüber.*
   - **Samira:** Ich dolmetsche für Gehörlose. Ich lese Lippen.
   - **Reuter:** Sie sind die Letzte auf meiner Liste.
   - *(danach stumm 0.6 s)*
   - Ton: Stuhl, Stoff
-- **5** · 0:22 · weit · 4.8 s · *Die Wache von außen: ein flacher Bau im Schneeregen, alle Fenster dunkel, nur eines hell. Ein einziger Wagen steht davor.*
+- **5** · 0:22 · weit · 4.4 s · *Die Wache von außen: ein flacher Bau im Schneeregen, alle Fenster dunkel, nur eines hell. Ein einziger Wagen steht davor.*
   - **Reuter:** Keine Papiere, kein Handy, kein Name.
-  - *(danach stumm 1.4 s)*
+  - *(danach stumm 1.0 s)*
   - Ton: Schneeregen, Stimme wie durch die Wand
-- **6** · 0:27 · ab Hüfte · 3.6 s · *Der Mann beugt sich vor und redet auf Samira ein. Er ist blass, höflich, am Ende seiner Kraft. Aus dem Raum kommt nur die fremde Sprache, sehr schnell.*
+- **6** · 0:26 · ab Hüfte · 3.6 s · *Der Mann beugt sich vor und redet auf Samira ein. Er ist blass, höflich, am Ende seiner Kraft. Aus dem Raum kommt nur die fremde Sprache, sehr schnell.*
   - *Martins Lippen (nicht aufnehmen):* „Bitte. Sehen Sie mich an. Ich spreche ganz normal.“
   - Ton: Die fremde Stimme, nah, etwas dumpf
-- **7** · 0:30 · nah · 2.2 s · *Nur seine Lippen. Sie gehen langsam und deutlich. Die Stimme dazu rast.*
+- **7** · 0:30 · nah · 3.0 s · *Nur seine Lippen. Sie gehen langsam und deutlich. Die Stimme dazu rast.*
   - *Martins Lippen (nicht aufnehmen):* „Können Sie mich lesen?“
   - Ton: Fremde Stimme, dann kurz fast weg
-- **8** · 0:32 · halbweit · 7.4 s · *Samira hebt die Hand: Halt. Sie sieht auf seinen Mund, dann zu Reuter.*
+- **8** · 0:33 · halbweit · 7.4 s · *Samira hebt die Hand: Halt. Sie sieht auf seinen Mund, dann zu Reuter.*
   - **Samira:** [slowly] Das passt nicht.
   - **Reuter:** Was passt nicht?
   - **Samira:** Der Ton. Sein Mund sagt etwas anderes.
@@ -109,64 +109,65 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
   - **Samira:** [certain] Herr Reuter, der Mann spricht Deutsch.
   - *(danach stumm 1.2 s)*
   - Ton: Tiefer Ton nach dem Satz, leise
-- **10** · 0:44 · ab Hüfte · 6.4 s · *Reuter lacht einmal kurz, ohne Freude. Der Mann nickt und hört nicht auf zu nicken. Ihm steigen Tränen in die Augen.*
+- **10** · 0:45 · ab Hüfte · 6.4 s · *Reuter lacht einmal kurz, ohne Freude. Der Mann nickt und hört nicht auf zu nicken. Ihm steigen Tränen in die Augen.*
   - **Reuter:** [annoyed] Das ist doch kein Deutsch!
   - **Samira:** Hören Sie nicht hin. Sehen Sie hin.
   - *(danach stumm 0.6 s)*
   - Ton: Fremde Stimme leise, bricht ab
 
 ### 2. Wenn ich „ich“ sage, 0:51
-- **11** · 0:51 · weit · 8.0 s · *Schnitt. Dieselbe Nacht, derselbe Raum, später. Samira sitzt allein am Tisch und spricht in eine Kamera auf einem Stativ, genau zu uns. Eine Hand liegt am Laptop. Links neben ihr steht ein leerer Stuhl, eine Armlänge entfernt. Wanduhr: 3:52.*
-  - **Samira:** [to camera, calm] Ich tippe das mit, für alle, die nicht hören. Fehlt unten ein Satz, ist das Absicht.
-  - *(danach stumm 1.0 s)*
+- **11** · 0:51 · weit · 8.8 s · *Schnitt. Dieselbe Nacht, derselbe Raum, später. Samira sitzt allein am Tisch und spricht in eine Kamera auf einem Stativ, genau zu uns. Eine Hand liegt am Laptop. Links neben ihr steht ein leerer Stuhl, eine Armlänge entfernt. Wanduhr: 3:52.*
+  - **Samira:** [to camera, calm] Ich tippe das mit, für alle, die nicht hören.
+  - **Samira:** [slowly, clearly] Fehlt unten ein Satz, ist das Absicht.
+  - *(danach stumm 1.3 s)*
   - Ton: Kein Raumsummen, trocken wie eine Aufnahme, Tasten
-- **12** · 0:59 · halbweit · 9.6 s · *Wieder 3:14 Uhr. Der Mann formt langsam Worte, Samira spricht sie laut mit, fast im selben Moment.*
+- **12** · 1:00 · halbweit · 9.6 s · *Wieder 3:14 Uhr. Der Mann formt langsam Worte, Samira spricht sie laut mit, fast im selben Moment.*
   - *Martins Lippen (nicht aufnehmen):* „Ich habe seit drei Nächten nicht geschlafen.“
   - **Samira:** [reading along] Ich habe seit drei Nächten nicht geschlafen.
   - **Reuter:** Sie?
   - **Samira:** Er. Beim Dolmetschen sage ich „ich“ und meine ihn.
   - *(danach stumm 0.4 s)*
   - Ton: Fremde Stimme leise unter Samira
-- **13** · 1:08 · ab Hüfte · 5.8 s · *Der Mann sieht nur sie an. Sein Blick springt immer wieder zur Seite.*
+- **13** · 1:09 · ab Hüfte · 5.8 s · *Der Mann sieht nur sie an. Sein Blick springt immer wieder zur Seite.*
   - *Martins Lippen (nicht aufnehmen):* „Ich schreie, weil er lauter ist.“
   - **Samira:** [reading along] Ich schreie, weil er lauter ist.
   - **Reuter:** Wer, er?
   - *(danach stumm 1.6 s)*
   - Ton: Fremde Stimme bricht mit seinen Lippen nicht ganz zugleich ab
-- **14** · 1:14 · nah · 2.4 s · *Auf dem Tisch liegt ein Blatt, voll mit krummen Strichen. Der Stift liegt quer darüber.*
+- **14** · 1:15 · nah · 2.4 s · *Auf dem Tisch liegt ein Blatt, voll mit krummen Strichen. Der Stift liegt quer darüber.*
   - **Reuter:** Schreiben? Nur Striche.
   - Ton: Papier
-- **15** · 1:17 · ab Hüfte · 4.3 s · *Der Mann schlägt mit dem Finger auf das Aufnahmegerät. Einmal, zweimal. Er schüttelt den Kopf.*
+- **15** · 1:18 · ab Hüfte · 4.3 s · *Der Mann schlägt mit dem Finger auf das Aufnahmegerät. Einmal, zweimal. Er schüttelt den Kopf.*
   - **Reuter:** Darauf zeigt er schon die ganze Nacht.
   - *(danach stumm 0.8 s)*
   - Ton: Finger auf Kunststoff, fremde Stimme
-- **16** · 1:21 · halbweit · 3.4 s · *Tief unter dem Tisch: seine Schuhe stehen still am Boden. Daneben rutscht der leere Stuhl ein Stück auf ihn zu. Von allein.*
+- **16** · 1:22 · halbweit · 3.4 s · *Tief unter dem Tisch: seine Schuhe stehen still am Boden. Daneben rutscht der leere Stuhl ein Stück auf ihn zu. Von allein.*
   - Ton: Stuhlbein kratzt über den Boden, kurz und nah
-- **17** · 1:24 · ab Hüfte · 4.8 s · *Reuter hat es nur gehört. Samira hat es gesehen.*
+- **17** · 1:25 · ab Hüfte · 4.4 s · *Reuter hat es nur gehört. Samira hat es gesehen.*
   - **Reuter:** [sharp] Füße still halten.
   - **Samira:** [quietly] Das war er nicht.
-  - *(danach stumm 1.0 s)*
+  - *(danach stumm 0.6 s)*
   - Ton: Wanduhr
-- **18** · 1:29 · weit · 5.8 s · *Der ganze Raum von oben in der Ecke. Drei Menschen, vier Stühle. Der leere steht jetzt schief und näher.*
+- **18** · 1:30 · weit · 5.6 s · *Der ganze Raum von oben in der Ecke. Drei Menschen, vier Stühle. Der leere steht jetzt schief und näher.*
   - **Samira:** Wer sitzt da, Herr Reuter?
   - **Reuter:** Keiner. Das sehen Sie doch.
-  - *(danach stumm 0.6 s)*
+  - *(danach stumm 0.4 s)*
   - Ton: Neonröhre flackert einmal hörbar
 - **19** · 1:35 · weit · 3.6 s · *Von der anderen Seite der Scheibe: ein dunkler Nebenraum, in dem niemand ist. Zwei leere Drehstühle, ein Pult. Durch das Glas sieht man die drei hell und klein, wie in einem Aquarium.*
   - Ton: Alles dumpf durch das Glas, Kaffeemaschine tropft
 
 ### 3. Sein Mund ist zu, 1:39
-- **20** · 1:39 · halbweit · 4.0 s · *Reuter stellt sich hinter den Mann. Von dort sieht er seinen Mund nicht. Der Mann redet, dann presst er sich plötzlich beide Hände auf die Lippen.*
+- **20** · 1:39 · halbweit · 3.6 s · *Reuter stellt sich hinter den Mann. Von dort sieht er seinen Mund nicht. Der Mann redet, dann presst er sich plötzlich beide Hände auf die Lippen.*
   - Ton: Fremde Stimme, Schritte, Stoff
-- **21** · 1:43 · nah · 2.6 s · *Seine Hände liegen fest auf dem Mund. Nichts bewegt sich darunter. Und die fremde Stimme redet weiter.*
+- **21** · 1:43 · nah · 3.0 s · *Seine Hände liegen fest auf dem Mund. Nichts bewegt sich darunter. Und die fremde Stimme redet weiter.*
   - Ton: Die fremde Stimme allein, ruhig, jetzt deutlich von links
-- **22** · 1:45 · ab Hüfte · 5.9 s · *Samira hört auf zu atmen. Ihr Blick geht langsam von seinem Mund zum leeren Stuhl.*
+- **22** · 1:46 · ab Hüfte · 5.9 s · *Samira hört auf zu atmen. Ihr Blick geht langsam von seinem Mund zum leeren Stuhl.*
   - **Samira (erzählt):** Sein Mund war zu. Und es redete weiter.
   - *(danach stumm 2.4 s)*
   - Ton: Die Stimme bricht ab. Fast still
 - **23** · 1:51 · halbweit · 2.4 s · ***SCHRECK 2:** Der leere Stuhl kracht gegen seinen Stuhl, so hart, dass der Mann zur Seite geschleudert wird. Der Stift springt auf der Tischplatte.*
   - Ton: SCHRECK: Stuhl schlägt an, Schreckschlag, verzerrter Schrei, Geigen reißen
-- **24** · 1:53 · halbweit · 6.4 s · *Reuter packt nur die Lehne des leeren Stuhls und schüttelt den Kopf: Das war der Mann, denkt er. Samira ist aufgesprungen.*
+- **24** · 1:54 · halbweit · 6.4 s · *Reuter packt nur die Lehne des leeren Stuhls und schüttelt den Kopf: Das war der Mann, denkt er. Samira ist aufgesprungen.*
   - **Reuter:** [loud] Schluss jetzt! Was hat er gesagt?
   - **Samira:** [shaken] Er hat gar nichts gesagt.
   - *(danach stumm 0.8 s)*
@@ -178,7 +179,7 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
   - Ton: Kein Laut außer Herzschlag (Handy)
 - **26** · 2:06 · halbweit · 3.4 s · *Samira liest es ihm ab. Man sieht genau, wann sie es versteht: Ihre Hände rutschen vom Tisch, ihr Blick springt zum leeren Stuhl.*
   - Ton: Kein Laut außer Herzschlag (Handy), Polster knarrt
-- **27** · 2:09 · nah · 2.2 s · *Samiras Ohr und Wange. Eine Haarsträhne hebt sich, als würde dicht daneben jemand Luft holen.*
+- **27** · 2:10 · nah · 2.2 s · *Samiras Ohr und Wange. Eine Haarsträhne hebt sich, als würde dicht daneben jemand Luft holen.*
   - Ton: Ein nasses Einatmen, ganz nah
 - **28** · 2:12 · ab Hüfte · 4.0 s · *Reuter wartet. Samira sieht den leeren Stuhl an, dann ihn.*
   - **Reuter:** Und?
@@ -198,7 +199,7 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
   - *(danach stumm 3.0 s)*
   - Ton: Schritte, Klinke. Riser sehr leise
 
-# TEIL 2, 2:34 bis 5:08 (2:34)
+# TEIL 2, 2:34 bis 5:09 (2:34)
 
 ### 4. Der Stuhl dreht sich um, 2:34
 - **32** · 2:34 · ab Hüfte · 2.6 s · ***SCHRECK 3:** Die Tür knallt zu, das Licht fällt aus. Es springt wieder an. Der leere Stuhl steht jetzt direkt vor Samira, ihr zugedreht, die Sitzfläche an ihren Knien.*
@@ -207,7 +208,7 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
   - **Samira (erzählt):** Ein Mann spricht Deutsch, und alle hören eine fremde Sprache. Nur ich lese seine Lippen.
   - *(danach stumm 0.4 s)*
   - Ton: Neonröhre summt wieder an
-- **34** · 2:44 · nah · 2.4 s · *Die Sitzfläche. Das graue Polster ist tief eingedrückt, wie unter einem Menschen. Es knarrt.*
+- **34** · 2:45 · nah · 2.4 s · *Die Sitzfläche. Das graue Polster ist tief eingedrückt, wie unter einem Menschen. Es knarrt.*
   - Ton: Polster knarrt
 - **35** · 2:47 · halbweit · 3.4 s · *Samira geht in die Knie und hält die Hand über den Sitz. Sie zieht sie zurück.*
   - **Samira:** [whispers] Der ist warm.
@@ -230,7 +231,7 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
   - Ton: Stift klappert auf den Boden, sehr laut in der Stille
 - **40** · 3:10 · weit · 4.2 s · *Der lange Flur, leer: an der Wand eine Reihe aus neun Stühlen, am Ende ein Getränkeautomat mit dem Wasserzeichen. Reuter geht mit der Tasse und dem Gerät zur nächsten Tür.*
   - Ton: Schritte auf Stein, Automat brummt
-- **41** · 3:14 · weit · 4.4 s · *Hinter der Scheibe, der Nebenraum: dunkel, zwei Drehstühle, Mischpult, Mikrofon mit Sprechtaste, Kaffeemaschine, ein Plakat mit dem Wasserzeichen. Durch die Scheibe sieht man die beiden stumm im Licht. Reuter kommt herein und stellt die Tasse ab.*
+- **41** · 3:15 · weit · 4.4 s · *Hinter der Scheibe, der Nebenraum: dunkel, zwei Drehstühle, Mischpult, Mikrofon mit Sprechtaste, Kaffeemaschine, ein Plakat mit dem Wasserzeichen. Durch die Scheibe sieht man die beiden stumm im Licht. Reuter kommt herein und stellt die Tasse ab.*
   - Ton: Kaffeemaschine tropft, Tür, Schritte
 - **42** · 3:19 · halbweit · 3.0 s · *Reuter steckt das Gerät an und setzt sich. Auf dem Bildschirm steht groß: „AN SCHREIBDIENST GESENDET · 3:31“. Daneben ein Foto: er mit zwei Töchtern.*
   - Ton: Stecker klickt, kurzer Ton
@@ -239,18 +240,18 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
 - **43** · 3:22 · ab Hüfte · 2.6 s · *Der Mann vergisst sich und spricht laut. Sofort ist die fremde Stimme da, und der Stuhl reißt herum und springt zu ihm zurück.*
   - *Martins Lippen (nicht aufnehmen):* „Bitte beeilen Sie sich!“
   - Ton: Fremde Stimme laut, Stuhl schlägt auf, Stich der Geigen
-- **44** · 3:24 · halbweit · 4.0 s · *Der Mann schlägt sich die Hand vor den Mund. Der leere Stuhl steht jetzt eine Handbreit neben seiner Schulter. Die Lehne neigt sich ihm zu.*
+- **44** · 3:25 · halbweit · 4.0 s · *Der Mann schlägt sich die Hand vor den Mund. Der leere Stuhl steht jetzt eine Handbreit neben seiner Schulter. Die Lehne neigt sich ihm zu.*
   - Ton: Holz knarrt, Atem Mann, die fremde Stimme bricht ab
-- **45** · 3:28 · halbweit · 4.0 s · *Samira begreift. Sie misst mit den Augen: Stuhl, Schulter, Ohr.*
+- **45** · 3:29 · halbweit · 4.0 s · *Samira begreift. Sie misst mit den Augen: Stuhl, Schulter, Ohr.*
   - **Samira:** Jedes laute Wort holt ihn näher.
   - *(danach stumm 1.0 s)*
   - Ton: Herzschlag (Handy)
-- **46** · 3:32 · ab Hüfte · 4.3 s · *Der Mann legt langsam zwei Finger an sein eigenes Ohr.*
+- **46** · 3:33 · ab Hüfte · 4.3 s · *Der Mann legt langsam zwei Finger an sein eigenes Ohr.*
   - *Martins Lippen (nicht aufnehmen):* „Dann redet nur noch er.“
   - **Samira:** [quietly] Und wenn er am Ohr ist?
   - *(danach stumm 2.0 s)*
   - Ton: Herzschlag (Handy)
-- **47** · 3:36 · ab Hüfte · 3.5 s · *Sie liest es und muss schlucken.*
+- **47** · 3:37 · ab Hüfte · 3.5 s · *Sie liest es und muss schlucken.*
   - **Samira:** [barely] Dann redet nur noch er.
   - *(danach stumm 1.2 s)*
   - Ton: Fast still
@@ -261,11 +262,11 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
   - **Samira:** [reading] Auf der Aufnahme hört man nur Sie. Ihn nicht.
   - *(danach stumm 0.8 s)*
   - Ton: Wanduhr schneller im Ohr
-- **50** · 3:48 · ab Hüfte · 7.0 s · *Jetzt versteht sie, was sie verschwiegen hat.*
+- **50** · 3:49 · ab Hüfte · 7.0 s · *Jetzt versteht sie, was sie verschwiegen hat.*
   - **Samira:** [horrified] Darum sollte er sie löschen! Wer Ihnen nachspricht, neben dem sitzt er.
   - *(danach stumm 1.0 s)*
   - Ton: Riser beginnt
-- **51** · 3:55 · weit · 3.5 s · *Beide Räume zugleich, wie aufgeschnitten: links im Licht rennt Samira zur Scheibe, rechts im Dunkeln sitzt Reuter mit geschlossenen Augen. Dazwischen nur das Glas.*
+- **51** · 3:56 · weit · 3.5 s · *Beide Räume zugleich, wie aufgeschnitten: links im Licht rennt Samira zur Scheibe, rechts im Dunkeln sitzt Reuter mit geschlossenen Augen. Dazwischen nur das Glas.*
   - **Samira:** [shouting] Herr Reuter! Ausschalten!
   - *(danach stumm 1.0 s)*
   - Ton: Schritte, Fäuste auf Glas, rechts nur dumpf
@@ -283,23 +284,23 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
   - **Reuter:** [stunned] Frau Rahal, Sie hatten recht. Das ist Deutsch.
   - *(danach stumm 0.5 s)*
   - Ton: Sprechanlage knackt
-- **55** · 4:12 · halbweit · 6.9 s · *Seine Stimme kommt aus dem Lautsprecher über ihr. Samira schreit gegen ihr eigenes Spiegelbild.*
+- **55** · 4:13 · halbweit · 6.9 s · *Seine Stimme kommt aus dem Lautsprecher über ihr. Samira schreit gegen ihr eigenes Spiegelbild.*
   - **Samira:** [shouting] Sagen Sie es nicht nach!
   - **Samira (erzählt):** Solange er die Taste drückt, hört er uns nicht.
   - *(danach stumm 0.3 s)*
   - Ton: Lautsprecher rauscht, Herzrasen (Handy)
-- **56** · 4:19 · halbweit · 7.9 s · *Reuter beugt sich zum Mikrofon. Er will es ihr nur vorlesen, Wort für Wort.*
+- **56** · 4:20 · halbweit · 7.9 s · *Reuter beugt sich zum Mikrofon. Er will es ihr nur vorlesen, Wort für Wort.*
   - **Reuter:** [over intercom] Ich frage, ob noch jemand da war. Er sagt: Er sitzt neben mir.
   - *(danach stumm 2.6 s)*
   - **Untertitel:** „Er sagt:“ steht unten. Dann **Lücke.** Unten steht nichts, solange der Satz zu hören ist
   - Ton: Nach dem Satz reißt alles ab. Nur Raumton
-- **57** · 4:27 · nah · 2.4 s · *Die Mulde im grauen Polster hebt sich. Langsam wird der Sitz wieder glatt.*
+- **57** · 4:28 · nah · 2.4 s · *Die Mulde im grauen Polster hebt sich. Langsam wird der Sitz wieder glatt.*
   - Ton: Polster dehnt sich knarrend aus
 - **58** · 4:30 · ab Hüfte · 3.8 s · *Der Mann starrt auf den Stuhl. Dann spricht er laut. Zum ersten Mal ist es seine eigene Stimme.*
   - **Martin:** [amazed] Er ist weg.
   - *(danach stumm 2.4 s)*
   - Ton: Seine Stimme ganz trocken und nah
-- **59** · 4:33 · halbweit · 6.4 s · *Er lacht und weint zugleich und muss sich setzen. Samira dreht sich an der Scheibe um.*
+- **59** · 4:34 · halbweit · 6.4 s · *Er lacht und weint zugleich und muss sich setzen. Samira dreht sich an der Scheibe um.*
   - **Martin:** [crying with relief] Ich heiße Martin Vogt. Ich fahre Bus. In Kassel.
   - **Samira:** Ich höre Sie.
   - *(danach stumm 0.6 s)*
@@ -309,8 +310,8 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
   - *(danach stumm 2.8 s)*
   - Ton: Nichts. Dann ein Drehstuhl, der langsam rollt
 
-### 7. Hier sitzt einer, 4:44
-- **61** · 4:44 · weit · 4.6 s · *Der dunkle Nebenraum. Reuter sitzt starr am Pult. Der zweite Drehstuhl rollt langsam neben ihn und bleibt stehen. Er ist leer. Auf der Tasse zittert der Kaffee.*
+### 7. Hier sitzt einer, 4:45
+- **61** · 4:45 · weit · 4.6 s · *Der dunkle Nebenraum. Reuter sitzt starr am Pult. Der zweite Drehstuhl rollt langsam neben ihn und bleibt stehen. Er ist leer. Auf der Tasse zittert der Kaffee.*
   - Ton: Rollen auf Boden, dann fast still, Atem Mann
 - **62** · 4:49 · halbweit · 2.8 s · ***SCHRECK 4:** Reuters Augen. Er dreht den Kopf zur Seite, und da sitzt jemand. Ein viel zu langer, dürrer Mann in einem ausgeleierten braunen Strickpullover, krumm vom Sitzen, mit nackten Füßen, das ganze Gesicht ihm zugedreht. Wo Augen wären, sind Dellen. Keine Lippen, nur Zähne, die reden.*
   - Ton: SCHRECK: Schreckschlag, verzerrter Schrei, Geigen reißen, Kiefer kracht, fremde Stimme ganz nah
@@ -323,15 +324,15 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
   - **Martin:** [horrified] Er darf nicht reden!
   - *(danach stumm 0.6 s)*
   - Ton: Lautsprecher übersteuert, durch die Wand dumpf die fremde Stimme
-- **65** · 5:01 · weit · 7.0 s · *Beide Räume zugleich: links die zwei an der Scheibe, rechts Reuter, der in die Ecke zurückweicht. Der leere Drehstuhl rollt ihm nach, mit jedem Schrei ein Stück.*
+- **65** · 5:02 · weit · 7.0 s · *Beide Räume zugleich: links die zwei an der Scheibe, rechts Reuter, der in die Ecke zurückweicht. Der leere Drehstuhl rollt ihm nach, mit jedem Schrei ein Stück.*
   - **Samira:** [quietly] Das war mein Satz. Den ich nicht gesagt habe.
   - *(danach stumm 3.0 s)*
   - Ton: Fremde Stimme durchs Glas, Rollen, Riser
 
-# TEIL 3, 5:08 bis 7:38 (2:29)
+# TEIL 3, 5:09 bis 7:38 (2:29)
 
-### 8. Kein Wort, 5:08
-- **66** · 5:08 · halbweit · 2.6 s · ***SCHRECK 5:** Reuter kracht von innen gegen das Glas, Hände und Gesicht flach auf der Scheibe. Hinter ihm springt das Licht an, der Spiegel wird zum Fenster. Er schreit. Neben ihm steht ein leerer Stuhl.*
+### 8. Kein Wort, 5:09
+- **66** · 5:09 · halbweit · 2.6 s · ***SCHRECK 5:** Reuter kracht von innen gegen das Glas, Hände und Gesicht flach auf der Scheibe. Hinter ihm springt das Licht an, der Spiegel wird zum Fenster. Er schreit. Neben ihm steht ein leerer Stuhl.*
   - Ton: SCHRECK: Schlag auf Glas, Schreckschlag, Schrei Mann, Geigen reißen
 - **67** · 5:11 · weit · 6.8 s · *Schnitt zur Kamera, 3:55 Uhr. Samira spricht zu uns. Der leere Stuhl steht jetzt eine Handbreit neben ihr. Er war eine Armlänge weg.*
   - **Samira:** [to camera, quieter] Wer den Satz nachspricht, neben dem sitzt er. Such ihn nicht neben mir.
@@ -347,23 +348,23 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
   - Ton: Schritte, Klinke, Tür schlägt an
 - **70** · 5:24 · weit · 3.2 s · *Wieder der lange Flur mit den neun leeren Stühlen und dem Getränkeautomaten. Reuter rennt auf uns zu, an den Stühlen vorbei.*
   - Ton: Rennen auf Stein, Keuchen Mann, Automat brummt
-- **71** · 5:27 · halbweit · 3.2 s · ***SCHRECK 6:** Mit Reuters Augen: Auf dem dritten Stuhl sitzt der lange Mann, das Gesicht ihm zugedreht. Vorbei. Auf dem sechsten sitzt er schon wieder. Vorbei. Auf dem letzten auch.*
+- **71** · 5:28 · halbweit · 3.2 s · ***SCHRECK 6:** Mit Reuters Augen: Auf dem dritten Stuhl sitzt der lange Mann, das Gesicht ihm zugedreht. Vorbei. Auf dem sechsten sitzt er schon wieder. Vorbei. Auf dem letzten auch.*
   - Ton: SCHRECK: dreimal Schlag, jedes Mal lauter, Geigen reißen, fremde Stimme ohne Pause
-- **72** · 5:30 · halbweit · 3.0 s · *Reuter stolpert, prallt gegen den Automaten und rutscht daran zu Boden. Neben ihm steht der letzte Stuhl.*
+- **72** · 5:31 · halbweit · 3.0 s · *Reuter stolpert, prallt gegen den Automaten und rutscht daran zu Boden. Neben ihm steht der letzte Stuhl.*
   - Ton: Körper prallt an Blech, Dosen klappern, Stoff
-- **73** · 5:33 · ab Hüfte · 4.1 s · *Er redet und redet. Er kann vor Angst nicht aufhören. Aus seinem Mund kommt nur noch die fremde Sprache.*
+- **73** · 5:34 · ab Hüfte · 4.1 s · *Er redet und redet. Er kann vor Angst nicht aufhören. Aus seinem Mund kommt nur noch die fremde Sprache.*
   - *Reuters Lippen (nicht aufnehmen):* „Geh weg. Geh weg. Ich habe dir nichts getan.“
   - **Samira (erzählt):** Jetzt klang er genauso.
   - *(danach stumm 1.8 s)*
   - Ton: Fremde Stimme, dieselbe wie bei Martin
 
-### 9. Nur gelesen, 5:37
-- **74** · 5:37 · halbweit · 8.8 s · *Samira und Martin bleiben drei Schritte vor ihm stehen. Der Stuhl rückt vor ihren Augen an Reuter heran.*
+### 9. Nur gelesen, 5:38
+- **74** · 5:38 · halbweit · 8.8 s · *Samira und Martin bleiben drei Schritte vor ihm stehen. Der Stuhl rückt vor ihren Augen an Reuter heran.*
   - **Samira:** [urgent] Wie haben Sie ihn bekommen?
   - **Martin:** [low, fast] Eine Frau am Bahnsteig. Sie hielt mir ihr Handy hin. Da stand der Satz.
   - *(danach stumm 0.2 s)*
   - Ton: Stuhl kratzt, fremde Stimme hinten
-- **75** · 5:46 · ab Hüfte · 5.8 s · *Er schämt sich bis heute.*
+- **75** · 5:47 · ab Hüfte · 5.8 s · *Er schämt sich bis heute.*
   - **Martin:** [quietly] Ich habe ihn nur gelesen. Wer liest, sagt es im Kopf.
   - *(danach stumm 1.2 s)*
   - Ton: Tiefer Ton, leise
@@ -371,7 +372,7 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
   - **Martin:** Ich wollte das keinem antun. Darum habe ich geschrien.
   - *(danach stumm 0.4 s)*
   - Ton: Fremde Stimme hallt, Herzschlag (Handy)
-- **77** · 5:57 · nah · 2.4 s · *Reuters Ohr. Im Bild daneben nur die obere Kante der leeren Lehne. Seine Haut gibt nach, als würde sich etwas fest dagegen drücken.*
+- **77** · 5:58 · nah · 2.4 s · *Reuters Ohr. Im Bild daneben nur die obere Kante der leeren Lehne. Seine Haut gibt nach, als würde sich etwas fest dagegen drücken.*
   - Ton: Fremde Stimme wird zum Flüstern, dann reißt sie ab
 - **78** · 6:00 · halbweit · 3.2 s · *Reuter verstummt mitten im Wort. Die Arme sinken, der Blick wird leer. Er sitzt nur noch da. Allein die Lippen bewegen sich noch, ganz schwach.*
   - Ton: Stille. Nur der Automat brummt
@@ -384,15 +385,15 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
   - **Samira:** [reading along, softly] Ich habe zwei Töchter.
   - *(danach stumm 1.4 s)*
   - Ton: Herzschlag (Handy) langsam
-- **81** · 6:11 · ab Hüfte · 5.2 s · *Martin begreift, was sie vorhat.*
+- **81** · 6:12 · ab Hüfte · 5.2 s · *Martin begreift, was sie vorhat.*
   - **Martin:** [shouting] Übersetzen Sie das nicht! Sonst sitzt er neben Ihnen!
   - *(danach stumm 0.6 s)*
   - Ton: Stimme hallt im Flur
-- **82** · 6:16 · ab Hüfte · 4.9 s · *Samira schließt kurz die Augen. Dann sieht sie Reuter fest an.*
+- **82** · 6:17 · ab Hüfte · 4.9 s · *Samira schließt kurz die Augen. Dann sieht sie Reuter fest an.*
   - **Samira:** [calm] Ich habe heute schon einen Satz weggelassen.
   - *(danach stumm 1.0 s)*
   - Ton: Alles wird leiser
-- **83** · 6:21 · halbweit · 4.8 s · *Sie sagt ihn. Laut, in der Ich-Form, wie es ihr Beruf ist.*
+- **83** · 6:22 · halbweit · 4.8 s · *Sie sagt ihn. Laut, in der Ich-Form, wie es ihr Beruf ist.*
   - **Samira:** [clear, steady] Er sitzt neben mir.
   - *(danach stumm 2.8 s)*
   - **Untertitel:** **Lücke.** Unten steht nichts, solange der Satz zu hören ist
@@ -401,7 +402,7 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
   - **Reuter:** [gasping] Ist er weg?
   - *(danach stumm 1.8 s)*
   - Ton: Einatmen Mann, dann fast still. Hinter uns ein Atemzug
-- **85** · 6:29 · nah · 2.6 s · ***SCHRECK 7:** Samira dreht langsam den Kopf. Er sitzt neben ihr auf dem Boden, die Knie an den Ohren, das Gesicht eine Handbreit vor ihrem. Wo Lippen waren, ist die Haut glatt weggewetzt vom Reden. Darüber keine Augen, nur flache Mulden in der Haut.*
+- **85** · 6:30 · nah · 2.6 s · ***SCHRECK 7:** Samira dreht langsam den Kopf. Er sitzt neben ihr auf dem Boden, die Knie an den Ohren, das Gesicht eine Handbreit vor ihrem. Wo Lippen waren, ist die Haut glatt weggewetzt vom Reden. Darüber keine Augen, nur flache Mulden in der Haut.*
   - Ton: SCHRECK: Schreckschlag, verzerrter Schrei, Geigen reißen, Zähne schnappen, fremde Stimme direkt vorn
 
 ### 10. Schweigen kann ich, 6:32
@@ -415,15 +416,15 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
   - **Reuter:** [hoarse] Die Aufnahme ist schon beim Schreibdienst. Die tippen es gerade ab.
   - *(danach stumm 0.6 s)*
   - Ton: Automat brummt
-- **89** · 6:48 · weit · 6.4 s · *Der lange Flur. Samira geht langsam zurück zum Verhörraum. Die beiden Männer bleiben stehen, Reuter hat ein Telefon am Ohr und schüttelt den Kopf: Es nimmt keiner ab. Hinter ihr geht Lampe um Lampe aus.*
+- **89** · 6:49 · weit · 6.4 s · *Der lange Flur. Samira geht langsam zurück zum Verhörraum. Die beiden Männer bleiben stehen, Reuter hat ein Telefon am Ohr und schüttelt den Kopf: Es nimmt keiner ab. Hinter ihr geht Lampe um Lampe aus.*
   - **Samira (erzählt):** Und dann liest es jemand. Ich hatte geschwiegen. Also rede ich.
   - *(danach stumm 1.0 s)*
   - Ton: Schritte, Lampen klacken aus
 - **90** · 6:55 · halbweit · 4.6 s · *Im Verhörraum: Samira schließt die Tür, rückt das Stativ mit der Kamera an die Tischseite, an der Martin saß, und drückt den Knopf. Das rote Licht geht an. Neben dem Stativ bleibt der Stuhl stehen, auf dem ER die ganze Nacht saß.*
   - Ton: Tür fällt ins Schloss, Stativ schabt, Knopf klickt
 
-### 11. Da fehlt ein Wort, 6:59
-- **91** · 6:59 · weit · 5.6 s · *Wieder vor der Kamera, 3:58 Uhr. Der leere Stuhl steht jetzt Lehne an Lehne mit ihrem. Eine Haarsträhne klebt an ihrem Ohr, als läge etwas darauf.*
+### 11. Da fehlt ein Wort, 7:00
+- **91** · 7:00 · weit · 5.6 s · *Wieder vor der Kamera, 3:58 Uhr. Der leere Stuhl steht jetzt Lehne an Lehne mit ihrem. Eine Haarsträhne klebt an ihrem Ohr, als läge etwas darauf.*
   - **Samira:** [to camera, exhausted] Jeder Satz hier hat ihn näher geholt. Das war es mir wert.
   - *(danach stumm 0.6 s)*
   - Ton: Trocken wie eine Aufnahme, Tasten
@@ -446,7 +447,7 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
   - *(danach stumm 1.8 s)*
   - **Untertitel:** Unten steht nichts, solange das Blatt zu lesen ist
   - Ton: Papier, sonst nichts
-- **96** · 7:19 · ab Hüfte · 2.6 s · *Sie wirft sich nach vorn zur Kamera und will sie zuhalten. Die rechte Hand bleibt an den Tasten kleben, der Arm spannt.*
+- **96** · 7:20 · ab Hüfte · 2.6 s · *Sie wirft sich nach vorn zur Kamera und will sie zuhalten. Die rechte Hand bleibt an den Tasten kleben, der Arm spannt.*
   - **Samira:** [screaming] Schau nicht nach unten!
   - *(danach stumm 0.3 s)*
   - **Untertitel:** Unten steht: „Schau nach unten.“
@@ -454,7 +455,7 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
 - **97** · 7:22 · halbweit · 4.2 s · *Alles hält inne. Samira hat die Lippen fest zu. Niemand spricht. Unten entsteht Buchstabe für Buchstabe der Satz, der den ganzen Film gefehlt hat.*
   - **Untertitel:** **Unten erscheint, groß und allein: „Er sitzt neben mir.“** Keine Stimme dazu
   - Ton: Nur die Tasten, ein Anschlag je Buchstabe. Nach dem Punkt Stille
-- **98** · 7:26 · ab Hüfte · 3.8 s · *Der Stuhl neben ihr knarrt. Das Polster hebt sich und wird glatt. Samira sieht hin und findet nichts mehr.*
+- **98** · 7:27 · ab Hüfte · 3.8 s · *Der Stuhl neben ihr knarrt. Das Polster hebt sich und wird glatt. Samira sieht hin und findet nichts mehr.*
   - **Samira:** [barely audible] Ich sehe ihn nicht mehr.
   - *(danach stumm 1.4 s)*
   - Ton: Polster dehnt sich aus. Danach fast still
@@ -506,7 +507,7 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
   - `zahnarzt`, der nächste Nachbar: Auch dort geht etwas durch Aussprechen über, und am Ende ist der Zuschauer gemeint. Diese Nähe bleibt. Anders sind: keine Zahl, kein Zählen, einmal reicht, der Gegner verspricht sich nicht. Die Heldin nimmt es freiwillig auf sich. Der Zuschauer spricht nicht mit, er kann sich gegen das Lesen gar nicht wehren.
   - `schaffner` (Fahrkarte): Auch dort warnt ein Fremder. Hier ist kein Mensch der Böse, der Platz ist leer.
   - `fundbuero`: keine Stimme am Telefon, keine gestohlene Stimme, keine Höflichkeit. `plakat`: niemand wird jemandem ähnlich. `station4`: kein Regelzettel. `klassentreffen`: Auch dort gibt es einen leeren Stuhl, dort saß ein Vergessener, hier wechselt der Platz.
-- **Fremde Sprache:** Es ist ausdrücklich keine. Der Ton entsteht aus den fertigen Aufnahmen von Martin und Reuter, rückwärts, tiefer und gedämpft. Kein Wort wird erfunden, kein Land genannt, niemand macht sich darüber lustig.
+- **Fremde Sprache:** Es ist ausdrücklich keine. Der Ton entsteht aus den fertigen Aufnahmen von Martin und Reuter, rückwärts, tiefer und gedämpft. **Sie klingt klar erfunden, nie wie eine echte Sprache:** Wer sie hört, darf an kein Land und kein Volk denken. In der Tonprobe eigens darauf hören; klingt eine Stelle nach einer echten Sprache, wird sie anders geschnitten. Kein echtes Wort bleibt verständlich, kein Land genannt, niemand macht sich darüber lustig.
 - **Gehörlose** werden sachlich genannt. Lippenlesen klappt im echten Leben nur teilweise, hier ist es Samiras Beruf und Können. Es kommt keine Gebärde vor, damit keine falsch gezeigt wird.
 - **Polizei:** erfunden, sachlich, kein Wappen, kein Ortsname. Reuter ist müde und ungeduldig, nie grob. Er fasst Martin nicht an.
 
@@ -517,9 +518,9 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
 | 2 | 1:51 | 23 | Der leere Stuhl kracht gegen ihn |
 | 3 | 2:34 | 32 | Licht aus, Licht an: Der Stuhl steht vor Samira |
 | 4 | 4:49 | 62 | Reuter dreht den Kopf, und da sitzt er, ganz |
-| 5 | 5:08 | 66 | Reuter kracht von innen gegen die Scheibe |
-| 6 | 5:27 | 71 | Er sitzt schon auf dem nächsten Stuhl, und auf dem nächsten |
-| 7 | 6:29 | 85 | Er sitzt neben Samira, das Gesicht vor ihrem |
+| 5 | 5:09 | 66 | Reuter kracht von innen gegen die Scheibe |
+| 6 | 5:28 | 71 | Er sitzt schon auf dem nächsten Stuhl, und auf dem nächsten |
+| 7 | 6:30 | 85 | Er sitzt neben Samira, das Gesicht vor ihrem |
 | 8 | 7:34 | 100 | Er steht auf und setzt sich neben uns |
 
 Davor jeweils fast still, nie ganz tot. Ausnahme Nr. 1: Der Film beginnt damit. Nr. 5 kommt am Teilanfang direkt nach dem Riser. Dazwischen kleine Stiche: Die Stimme redet bei geschlossenem Mund weiter (Bild 21), der Stuhl springt zurück (Bild 43). **Nr. 8 ist der stärkste:** Er hat den ganzen Film nur gesessen. Jetzt steht er auf, und er tut es unseretwegen.
@@ -528,8 +529,8 @@ Davor jeweils fast still, nie ganz tot. Ausnahme Nr. 1: Der Film beginnt damit. 
 | Teil | Film | Länge | Erster Schreck | Offene Frage am Ende |
 |---|---|---|---|---|
 | 1 | 0:00 bis 2:34 | 2:34 | Mann wirft sich vom leeren Stuhl weg | Welchen Satz hat sie weggelassen? |
-| 2 | 2:34 bis 5:08 | 2:34 | Licht aus, Stuhl vor ihr | Er sitzt jetzt neben Reuter. Kann sie ihn retten? |
-| 3 | 5:08 bis 7:38 | 2:29 | Reuter kracht gegen das Glas | keine, Schluss auf dem Schrei |
+| 2 | 2:34 bis 5:09 | 2:34 | Licht aus, Stuhl vor ihr | Er sitzt jetzt neben Reuter. Kann sie ihn retten? |
+| 3 | 5:09 bis 7:38 | 2:29 | Reuter kracht gegen das Glas | keine, Schluss auf dem Schrei |
 
 Keine Tafel, kein Schwarz, kein Hinweis „Teil 2 folgt“ am Ende. Teil 2 und 3 erklären sich in ihrem ersten Satz selbst (Bild 33 und 67). Zeiten gerechnet mit 13 Zeichen je Sekunde und 0,55 Sekunden je Zeile, nach der Aufnahme neu messen. Erlaubt sind 2:30 bis 2:58. **Reserve, falls schneller gesprochen wird:** Teil 1 Bild 19, 20, 26, 31 je +1,5 s. Teil 2 Bild 38, 41, 52, 61 je +1,5 s.
 
@@ -576,7 +577,7 @@ Drei Stimmen, drei Menschen, ein Wesen. Vor dem Bauen Register in `bau/koepfe.py
 | Lippen ohne eigene Stimme | Martins und Reuters stumme Sätze nach dem Text in der Zeile „Lippen“, langsam und deutlich, gleiche Lautformen wie sonst |
 
 ## Wasserzeichen „@horror.storys_22“, darunter „22“
-Stofftasche: Bild 2 (0:02, 2 Sekunden groß und ganz). Plakat im Nebenraum: Bild 19 (1:35), 41 (3:14), 61 (4:44). Getränkeautomat: Bild 40 (3:10), 70 (5:24), 72 (5:30). So steht es in jedem Teil. Nie auf Polizeischildern, nie gespiegelt (in der Spiegelscheibe ist nie eines zu sehen), nie über Gesicht, Untertitel oder Schreckbild.
+Stofftasche: Bild 2 (0:02, 2 Sekunden groß und ganz). Plakat im Nebenraum: Bild 19 (1:35), 41 (3:15), 61 (4:45). Getränkeautomat: Bild 40 (3:10), 70 (5:24), 72 (5:31). So steht es in jedem Teil. Nie auf Polizeischildern, nie gespiegelt (in der Spiegelscheibe ist nie eines zu sehen), nie über Gesicht, Untertitel oder Schreckbild.
 
 ## Ton
 Fast keine Musik. Es tragen: Neonröhre, Wanduhr, das Kratzen des Stuhls, das Gerede. **Das Gerede ist sein Geräusch:** Der Zuschauer lernt in Bild 21, dass es nicht aus Martins Mund kommt, und hört in Bild 73, dass es den Menschen gewechselt hat. Alles vor der Kamera (Bild 11, 67, 91 bis 99) klingt trocken wie eine Aufnahme, ohne ihn. In Bild 100 ist er zum ersten Mal ganz rechts am Ohr, auf dem Handy in der Mitte mitgemischt. Die Stille nach dem getippten Satz (Bild 97) nie kürzen. Herzrasen nur mit `herzrasen_handy` und `herzschlag_handy`.
@@ -588,11 +589,11 @@ Fast keine Musik. Es tragen: Neonröhre, Wanduhr, das Kratzen des Stuhls, das Ge
 |---|---|---|---|
 | Samira (erzählt) | 11 | 577 | 577 |
 | Reuter | 21 | 633 | 757 |
-| Samira | 41 | 1331 | 1720 |
+| Samira | 42 | 1330 | 1737 |
 | Martin | 8 | 329 | 425 |
-| **Zusammen** | **81** | **2870** | **3479** |
+| **Zusammen** | **82** | **2869** | **3496** |
 
-Zum Aufnehmen sind es drei Stimmen: Samira mit Erzählung 2297, Reuter 757, Martin 425 Zeichen (mit Regie). Die stummen Lippensätze werden nicht aufgenommen. Das Gerede und die Schreie kosten nichts: vorhandene Aufnahmen, bearbeitet.
+Zum Aufnehmen sind es drei Stimmen: Samira mit Erzählung 2314, Reuter 757, Martin 425 Zeichen (mit Regie). Die stummen Lippensätze werden nicht aufgenommen. Das Gerede und die Schreie kosten nichts: vorhandene Aufnahmen, bearbeitet.
 
 ## Titel und Bild (Vorschlag)
 - **Ganzer Film:** Übersetz das nicht. Er sitzt neben dir. (39 Zeichen, hält, was er verspricht)

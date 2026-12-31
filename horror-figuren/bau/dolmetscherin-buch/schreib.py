@@ -140,7 +140,7 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
   - `zahnarzt`, der nächste Nachbar: Auch dort geht etwas durch Aussprechen über, und am Ende ist der Zuschauer gemeint. Diese Nähe bleibt. Anders sind: keine Zahl, kein Zählen, einmal reicht, der Gegner verspricht sich nicht. Die Heldin nimmt es freiwillig auf sich. Der Zuschauer spricht nicht mit, er kann sich gegen das Lesen gar nicht wehren.
   - `schaffner` (Fahrkarte): Auch dort warnt ein Fremder. Hier ist kein Mensch der Böse, der Platz ist leer.
   - `fundbuero`: keine Stimme am Telefon, keine gestohlene Stimme, keine Höflichkeit. `plakat`: niemand wird jemandem ähnlich. `station4`: kein Regelzettel. `klassentreffen`: Auch dort gibt es einen leeren Stuhl, dort saß ein Vergessener, hier wechselt der Platz.
-- **Fremde Sprache:** Es ist ausdrücklich keine. Der Ton entsteht aus den fertigen Aufnahmen von Martin und Reuter, rückwärts, tiefer und gedämpft. Kein Wort wird erfunden, kein Land genannt, niemand macht sich darüber lustig.
+- **Fremde Sprache:** Es ist ausdrücklich keine. Der Ton entsteht aus den fertigen Aufnahmen von Martin und Reuter, rückwärts, tiefer und gedämpft. **Sie klingt klar erfunden, nie wie eine echte Sprache:** Wer sie hört, darf an kein Land und kein Volk denken. In der Tonprobe eigens darauf hören; klingt eine Stelle nach einer echten Sprache, wird sie anders geschnitten. Kein echtes Wort bleibt verständlich, kein Land genannt, niemand macht sich darüber lustig.
 - **Gehörlose** werden sachlich genannt. Lippenlesen klappt im echten Leben nur teilweise, hier ist es Samiras Beruf und Können. Es kommt keine Gebärde vor, damit keine falsch gezeigt wird.
 - **Polizei:** erfunden, sachlich, kein Wappen, kein Ortsname. Reuter ist müde und ungeduldig, nie grob. Er fasst Martin nicht an.
 
@@ -235,7 +235,7 @@ Gehört zu `dolmetscherin.md`, gleiche Bildnummern. {len(b)} Einstellungen, rund
 **Weit {p[W]} % · halbweit ab Knie {p[H]} % · ab Hüfte {p[A]} % · nah {p[N]} % der Laufzeit** ({gn[W]} / {gn[H]} / {gn[A]} / {gn[N]} Einstellungen). Weit und halbweit zusammen **{round(100*(g[W]+g[H])/ges)} %**, nie zwei nahe hintereinander.
 - **Halbweit** heißt: Figur ab dem Knie oder ganz, der Ort füllt mehr als die Hälfte des Bildes. In den Proben am Bild nachmessen.
 - **Ab Hüfte** heißt: der Raum bleibt zu erkennen, das Gesicht ist nie höher als ein Drittel des Bildes.
-- Länger als 2,6 s nah ist nur der letzte Schreck (Bild 100).
+- Länger als 2,6 s nah sind nur Bild 7 und 21 (je 3 s, sie tragen „er spricht Deutsch, aber einer redet lauter“) und der letzte Schreck (Bild 100).
 - **Keine Kameraansicht öfter als 4-mal.** Der Name der Ansicht steht vorn in der Spalte Kamera, die Zählung unten.
 - Jede Einstellung über 6 Sekunden hat unter „Danach neu“ eine Handlung, eine Reaktion oder eine Kamerabewegung.
 
@@ -333,4 +333,21 @@ Nichts muss neu gemacht werden. **Einziges Risiko:** Klingt das rückwärts gele
 5. Bild 38 und 39: der Stift auf dem unsichtbaren Schoß.
 6. Bild 66: Spiegel wird zum Fenster.
 """
+texte=f'''# „Übersetz das nicht. Er sitzt neben dir.“ (`dolmetscherin.mp4`)
+
+## ACHTUNG: Diese Untertitel sind mit Absicht falsch oder fehlen
+**Nicht verbessern. Keine automatischen Untertitel einschalten. Keine Untertiteldatei mitgeben.** Die Fehler sind die Geschichte: Jemand anderes schreibt unten mit.
+
+| Bild | Zeit im ganzen Film | Was unten steht |
+|---|---|---|
+{ut}
+
+Alle anderen Untertitel stimmen Wort für Wort. Der Satz aus Bild 97 kommt in Titel, Beschreibung, Kommentar und Tags nie in der Ich-Form vor. Die Zeiten sind geplant und werden nach dem Schnitt neu eingetragen.
+
+## Titel
+Übersetz das nicht. Er sitzt neben dir.
+
+Beschreibung, erster Kommentar, Tags, Titelbild und Teile kommen nach der Freigabe des Films dazu. **Noch nicht zum Einplanen.**
+'''
+open(ZIEL+'../dolmetscherin-texte.md','w').write(texte)
 open(ZIEL+'dolmetscherin.md','w').write(buch); open(ZIEL+'dolmetscherin-einstellungen.md','w').write(liste)
