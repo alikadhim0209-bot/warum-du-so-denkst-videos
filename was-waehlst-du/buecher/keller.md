@@ -1,7 +1,7 @@
 # Zwei Gefesselte im Keller. Nur einen darfst du losbinden.
 
 Kanal **Horror Stories** (8356396, seit 31.12., Ali baut für den früheren Wahl-Kanal nichts mehr), Kurzfilm 9:16, 30 Bilder je Sekunde. Auftrag nachwahl3. Kennwort `keller`.
-**Stand (31.12.): Der Boss-Chat hat den ganzen Film als kleine, stumme Vorschau freigegeben. Sie liegt in `was-waehlst-du/vorschau/keller-vorschau.mp4` (alle 29 Einstellungen, 540 × 960, geschätzte Satzlängen). Danach Prüfer, dann erst groß rechnen.** Einzelbilder: `was-waehlst-du/testbilder/`. Keine Stimme, kein Geräusch gemacht.
+**Stand (31.12.): Das Bild ist vom Boss-Chat freigegeben.** Kleine stumme Vorschau: `was-waehlst-du/vorschau/keller-vorschau.mp4`, Prüferbericht daneben, Vorschaubild: `was-waehlst-du/testbilder/vorschaubild.jpg`. Was für die Fertigstellung fehlt, steht in `keller-ton.md`. Keine Stimme, kein Geräusch gemacht.
 
 <!--LAENGE-->
 Länge geschätzt: **1:51,4**. Davon weit 41%, halb 43%, nah 17%. Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst.
@@ -154,12 +154,7 @@ Vier Rollen, vier Stimmen, kein Erzähler. Vor dem Bauen vergleiche ich die Gesi
 ## Geräusche
 **Schon in der Sammlung:** knarrende Holzstufen (3), Schritte auf Stein und Schnee, Schlüssel dreht, Tür knarrt, Lichtschalter, Seil spannt, Stuhl rückt, Tropfen, Kellerraum, Stoff, Wind, Motor aus, Atem Frau, Keuchen Mann, Frau schluchzt, Herzrasen fürs Handy, Spannung, Anstieg, steigende und reißende Geigen, verzerrter Schrei, Schreckschlag.
 
-**Fehlte, dafür gibt es Ähnliches in der Sammlung (nach dem Namen ausgesucht, noch nicht am Bild geprüft):**
-1. Klick der Taschenlampe: `alltag-taste_klick` oder `alltag-klick_trocken`
-2. Putz rieselt: `alltag-sand_schieben`, leise
-3. Seil fällt auf Stein: `alltag-ablegen_weich`
-4. Kanister auf Dielen: `alltag-eimer_abstellen`, dumpf gefiltert
-5. Scherbe schabt am Seil: `kratzen_1`, kurz und leise. Hier am ehesten neu machen, wenn es nicht passt.
+Genaue Liste mit Dateinamen und Zeiten: `keller-ton.md`.
 
 **Drei Schrecke:** Schlüssel im Schloss (E10/E11), „Drei Schatten?“ (E21), Gesicht im Lampenlicht (E28, der stärkste, davor 1,8 s fast still).
 
@@ -185,5 +180,4 @@ Keine Verletzung wird gezeigt, nur rote Haut. Kein Knoten wird erklärt. Kein �
 
 ## Ehrlich: noch offen
 - Satzlängen und Gesamtlänge sind geschätzt.
-- Am schwierigsten werden die Seile und Hände in E18 und die Hand am Schalter in E26. Die zeige ich zuerst als Testbild.
 - Doppelt? Horror Stories hat laut Boss-Chat das Büro seit 1.11. geprüft, nichts doppelt.
