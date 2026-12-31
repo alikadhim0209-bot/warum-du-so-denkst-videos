@@ -6,7 +6,7 @@ from mischen import wann, spur, huelle, db, np
 S = os.path.join(HIER, '..', 'src'); lade = lambda n: json.load(open(os.path.join(S, n))); Z = lade('dach.zeit.json'); W, D = Z['woerter'], Z['dauer']
 an = lambda wort, d=0, nr=1, ende=False: round(wann({'wort': wort, 'nr': nr, 'ende': ende, 'versatz': d}, W), 3)
 # Zeitpunkte wie in zeiten(plan) aus dach_hilfe.js
-dach, niemand, knall, hupe1, nein = an('Auf', -.08), an('Niemand', -.06), an('Dekan', -.12, ende=True), an('Dekan', .26, ende=True), an('Oh', -.08)
+dach, niemand, knall, hupe1, nein = an('Auf', -.08), an('Niemand', -.06), an('Dekan', -.12, ende=True), an('Dekan', .46, ende=True), an('Oh', -.08)
 polizei, ab, landet, stand, schaut, ahnt = an('Polizei', -.08), an('Runter', -.16), an('Mütze', .55, 2, True), an('Das', -.08, 2), an('Der', -.08, 3), an('Er', -.08)
 tage, fliegen, nacht, keiner, kiste, sekt, draussen = an('Drei', -.08), an('Fliegen', -.08), an('Nachts', -.08), an('Keiner', -.08, 2), an('Nur', -.08, 2), an('Champagner', -.08), an('Draußen', -.08)
 b = lambda name, von, bis, laut, art=None, **o: {'name': name, 'von': von, 'bis': bis, 'laut': laut, **o, **({'optionen': {'art': art}} if art else {})}
