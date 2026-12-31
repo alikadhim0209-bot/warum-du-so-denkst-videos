@@ -38,8 +38,8 @@ export const kugelpunkte = (n, fn) => Array.from({ length: n }, (_, i) => { cons
 // ---------- Mund weit offen: gesicht { maul 0..1, froh 0..1, luecke } ----------
 function maul(c, S, m, froh = 0, luecke = false) {
   const g = (x, y) => S.k.g(x, y).slice(0, 2), b = mi(0.2, 0.36, m) * (0.82 + 0.18 * froh), o = mi(0.42, 0.33, m) + 0.02 - 0.03 * froh, u = mi(0.55, 0.88, m), P = [], n = 14;
-  for (let i = 0; i <= n; i++) { const q = i / n, e = Math.sin(Math.PI * q); P.push(g(mi(-b, b, q), o - 0.045 * e * (1 - froh) + 0.06 * e * froh - 0.06 * froh * (2 * q - 1) ** 2 + (1 - froh) * 0.02 * Math.sin(q * 13))); }
-  for (let i = 1; i < 2 * n; i++) { const a = (i / (2 * n)) * Math.PI, e = Math.pow(Math.sin(a), froh > 0.5 ? 0.72 : 0.5); P.push(g(Math.cos(a) * b * (froh > 0.5 ? 1 - 0.06 * Math.sin(a) : 0.96), o + (u - o) * e + (1 - froh) * 0.018 * Math.sin(a * 7))); }
+  for (let i = 0; i <= n; i++) { const q = i / n, e = Math.sin(Math.PI * q); P.push(g(mi(-b, b, q), o - 0.045 * e * (1 - froh) + 0.06 * e * froh - 0.06 * froh * (2 * q - 1) ** 2)); }
+  for (let i = 1; i < 2 * n; i++) { const a = (i / (2 * n)) * Math.PI, e = Math.pow(Math.sin(a), froh > 0.5 ? 0.72 : 0.5); P.push(g(Math.cos(a) * b * (froh > 0.5 ? 1 - 0.06 * Math.sin(a) : 0.96), o + (u - o) * e)); }
   const weg = () => { c.beginPath(); P.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p))); c.closePath(); }; c.save(); weg(); c.lineJoin = 'round'; c.lineWidth = S.lw * 1.5; c.strokeStyle = farbe(TUSCHE); c.stroke(); c.fillStyle = farbe('#4a1020'); c.fill(); c.clip();
   const z = g(0.02, u + 0.02), h = u - o; kreis(c, z[0], z[1], b * 0.74, '#e0596f', h * 0.46); kreis(c, z[0], z[1] - h * 0.14, b * 0.46, '#f28d9c', h * 0.2); linie(c, [[z[0], z[1] - h * 0.36], [z[0] + 0.01, z[1]]], 0.018, '#b83a55', 0.8);
   // obere Zahnreihe; die Luecke sitzt neben den Schneidezaehnen
@@ -194,7 +194,7 @@ export class Koerper {
   kopfmitte(o) { return (o.kopf || o.h).clone().addScaledVector(new V(0, 1, 0).applyQuaternion(o.q), (this.kopf.r / this.s - 0.3) * this.s * 0.8); }
   // Hand mit Fingern: kratzt (kralle), greift um eine Stange, liegt flach, Daumen hoch oder lockere Faust
   baueHand(G, k, o, H, vor, v, s) {
-    const T = [], q = s * (this.look.handgross || HG), ach = o.griff?.[k], fi = o.finger?.[k], da = o.daumen?.[k], P = (a, x, b, y, c, z) => H.clone().addScaledVector(a, x * q).addScaledVector(b, y * q).addScaledVector(c, z * q), ku = (p, r, sk) => { const g = new THREE.SphereGeometry(r * q, 14, 10), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, 0, 0); if (sk) g.applyQuaternion(sk); g.translate(p.x, p.y, p.z); T.push(g); };
+    const T = [], q = s * (this.look.handgross || HG) * (o.handmal?.[k] || 1), ach = o.griff?.[k], fi = o.finger?.[k], da = o.daumen?.[k], P = (a, x, b, y, c, z) => H.clone().addScaledVector(a, x * q).addScaledVector(b, y * q).addScaledVector(c, z * q), ku = (p, r, sk) => { const g = new THREE.SphereGeometry(r * q, 14, 10), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, 0, 0); if (sk) g.applyQuaternion(sk); g.translate(p.x, p.y, p.z); T.push(g); };
     const finger = (A0, r = 0.0198) => { const A = A0.length > 5 ? A0 : new THREE.CatmullRomCurve3(A0).getPoints(7), n = A.length; T.push(rohrGeo([A[0], ...A, A[n - 1].clone().addScaledVector(A[n - 1].clone().sub(A[n - 2]).normalize(), r * 0.8 * q)], [0.004 * q, ...A.map((_, i) => (i === n - 1 ? r * 0.8 : r) * q), 0.003 * q], 12)); };
     const kr = o.kralle?.[k];
     if (kr) { // Kratzhand: H = Handteller ueber der Flaeche, Kuppen stehen auf der Flaeche. n Flaechennormale, f Fingerrichtung, w Fingerspiel (rad)

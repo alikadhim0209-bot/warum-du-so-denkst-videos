@@ -10,7 +10,7 @@ function gangschuss(R, plan, S) {
   const T = zeiten(plan), o = busort(R, { fokus: [0, 0.4, -2.4], schatten: 7 }), cam = new Kamera(60), w = welt(o, plan, { front: false, kabine: false, schild: false }), G = tueteneu(o, mitBrezel(o, new Fahrgaeste(o))), L = new Haengelupe(o), fl = atemfleck(o), zz = zzz(o);
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const Z = zustand(t, plan); w.zeige(Z); const a = klemm((t - S.ab) / (S.bis - S.ab)), u = klemm((t - S.ab - 0.05) / 1.75), f = 0.9 * (u * u * (3 - 2 * u)) + 0.1 * a; cam.stelle([[0, [misch(-0.04, 0.2, f), misch(1.34, 1.27, f), misch(0.62, -2.3, f)], [misch(0.0, 0.32, f), misch(1.12, 1.16, f), misch(-3.4, -5.3, f)], misch(68, 74, f)]], t, { wackeln: 0.003 });
-    const E = wild(t, 1, { gast1: { d: v3(0.25, 0, 1).normalize() } }), auf = weich(T.letzte + 1.2, T.letzte + 1.8, t); E.brezel = brezelfrau(G, Z, { seit: T.brezel - 1.75, stufe0: 0, blick: v3(misch(0, 0.2, auf), 1.35, -2) }); E.baecker = schlaf(Z); const H = G.zeige(Z, cam, E); L.zeige(G.f.dame, H.dame, 0.05 * sw(t, 1.3)); fl.zeige(Z); G.f.baecker.zeige({ ...H.baecker, ...tuetenhaende(Z), gesicht: E.baecker.gesicht, ...E.baecker.dazu }, cam, t); zz(G.f.baecker.kopfmitte(H.baecker).add(v3(-0.22, 0.24, 0.1)), cam, t, auf); o.zeige(t, cam);
+    const E = wild(t, 1, { gast1: { d: v3(0.25, 0, 1).normalize() } }), auf = weich(T.letzte + 1.2, T.letzte + 1.8, t); E.brezel = brezelfrau(G, Z, { seit: T.brezel - 1.75, stufe0: 0, blick: v3(misch(0, 0.2, auf), 1.35, -2) }); E.baecker = schlaf(Z); const H = G.zeige(Z, cam, E); L.zeige(G.f.dame, H.dame, 0.05 * sw(t, 1.3)); fl.zeige(Z); G.f.baecker.zeige({ ...H.baecker, ...tuetenhaende(Z), gesicht: E.baecker.gesicht, ...E.baecker.dazu }, cam, t); zz(G.f.baecker.kopfmitte(H.baecker).add(v3(-0.4, 0.42, 0.1)), cam, t, auf); o.zeige(t, cam);
   } };
 }
 
@@ -20,7 +20,7 @@ function letztereihe(R, plan, S) {
   return { scene: o.scene, look: { ...o.look, vig: 0.26 }, cam, zeige(t) {
     const Z = zustand(t, plan); w.zeige(Z); const u = weich(T.brezel + 0.95, T.schlaeft + 0.7, t), a = klemm((t - S.ab) / (S.bis - S.ab)), f = 0.9 * u + 0.1 * a;
     cam.stelle([[0, [misch(-0.2, 0.2, f), misch(1.4, 1.34, f), misch(-3.42, -3.0, f)], [misch(-0.4, 1.0, f), misch(1.24, 1.12, f), -5.15], misch(60, 65, f)]], t, { wackeln: 0.004 });
-    const E = { brezel: brezelfrau(G, Z, { seit: T.brezel - 0.25, stufe0: 1, blick: v3(misch(-0.1, 0.5, u), 1.35, -2.4) }), baecker: schlaf(Z) }, H = G.zeige(Z, cam, E); fl.zeige(Z); G.f.baecker.zeige({ ...H.baecker, ...tuetenhaende(Z), gesicht: E.baecker.gesicht, ...E.baecker.dazu }, cam, t); zz(G.f.baecker.kopfmitte(H.baecker).add(v3(-0.24, 0.26, 0.1)), cam, t, u); o.zeige(t, cam);
+    const E = { brezel: brezelfrau(G, Z, { seit: T.brezel - 0.25, stufe0: 1, blick: v3(misch(-0.1, 0.5, u), 1.35, -2.4) }), baecker: schlaf(Z) }, H = G.zeige(Z, cam, E); fl.zeige(Z); G.f.baecker.zeige({ ...H.baecker, ...tuetenhaende(Z), gesicht: E.baecker.gesicht, ...E.baecker.dazu }, cam, t); zz(G.f.baecker.kopfmitte(H.baecker).add(v3(-0.42, 0.42, 0.1)), cam, t, u); o.zeige(t, cam);
   } };
 }
 

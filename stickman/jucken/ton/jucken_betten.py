@@ -22,7 +22,7 @@ BETTEN = [
     b('gemurmel', alles, hinten, -24, ein=.2, aus=.1), b('gemurmel', alle, brezel - .6, -27, seed=1, ein=.2, aus=.6), b('gemurmel', trotz, wach, -27, seed=2, ein=.3, aus=.3), b('raumton', labor, dich, -28, 'flur', ein=.05, aus=.05),
     # Musik
     M(0, floehe, -23, 'anfang', ein=.02, aus=.015), M(alles, starr, -24, 'treibend', aus=.02), M(zurueck, haare, -26, seed=1, ein=.1), M(haare, alle, -23, 'spannung', aus=.05),
-    M(alle, warum, -24, seed=1, aus=.3), M(warum, ratsch - .02, -22, 'spannung', seed=0, ein=.2, aus=.02), M(schild, trotz, -21, 'froehlich', aus=.3), M(trotz, wach, -26, seed=2, ein=.3, aus=.3),
+    M(alle, warum, -24, seed=1, aus=.3), M(warum, ratsch - .02, -25, 'spannung', seed=0, ein=.2, aus=.02), M(schild, trotz, -21, 'froehlich', aus=.3), M(trotz, wach, -26, seed=2, ein=.3, aus=.3),
     M(labor, dich, -26, seed=1, ein=.15, aus=.1), M(dich, 'ende', -23, 'schluss', ein=.06, aus=.02),
 ]
 T = lade('jucken_ton_1.json') + lade('jucken_ton_2.json'); zahl = {}
@@ -31,7 +31,7 @@ for e in T:
     if n == 'rascheln':
         if e.get('dauer', 1) <= .45 and not (allein < t < ratsch): e['name'] = 'kratzen'; e['laut'] += 1; e['dauer'] = min(e['dauer'], .28)
         else: e['name'] = 'wolle'
-    if n == 'klebeband': e['name'] = 'naht'; e['laut'] = -5; e['vorn'] = True
+    if n == 'klebeband': e['name'] = 'naht'; e['laut'] = -4; e['vorn'] = True
     if n == 'motor:lkw' and t > ratsch: e['name'] = 'bus_an'; e['laut'] = -13
     if n == 'stuhl' and labor < t < dich: e['name'] = 'rollt'; e['dauer'] = 1.0
     if n in ('tuer_auf', 'tuer_zu:auto') and hinten - .5 < t < haare: e['name'] = 'tuer:bus'; e['laut'] = -13; e['dauer'] = .8
@@ -40,6 +40,8 @@ for e in T:  # feste Varianten, damit eine neue Zeile nicht alle anderen Klaenge
 # Spitzen zaehmen: gemessener 100-ms-Pegel; darueber zaehlt nur noch ein Teil. Tragende Stellen duerfen lauter bleiben als der Rest
 gross = lambda t: abs(t - ratsch) < .05 or paar + 1.9 < t < floehe and abs(t - gruen - .33) < .06
 for i, e in enumerate(T):
+    if e['name'] == 'naht': continue  # der Riss ist die Pointe, er bleibt vorn
+    if ratsch - 1.3 < wann(e, W) < ratsch - .03: e['laut'] -= 6  # leise davor, damit der Riss knallt
     t, x, *_ = spur(e, i, W, D); v = float(huelle(np.pad(x, ((0, 2400), (0, 0))), 100).max()) - 3.1; g = -31 if gross(wann(e, W)) else -39 if e['name'] == 'kratzen' else -35
     if v > g: e['laut'] = round(e['laut'] - (v - g) * .65, 1)
 T.sort(key=lambda e: wann(e, W)); L = BETTEN + T

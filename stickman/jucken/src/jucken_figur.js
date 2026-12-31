@@ -35,14 +35,14 @@ function bob(c, K, S, look, vorn) {
 // Baecker: hohe weisse Baeckermuetze (gerades Band, runder Bausch, leicht geneigt, wippt beim Schnarchen). gesicht.muetze 1..0 = Hoehe, 0 = ohne Muetze
 function baeckermuetze(c, K, S, look, vorn) {
   const G = K.gesicht, m = G.muetze ?? 1; if (!vorn || m < 0.02) return;
-  const e = G.sprechen || 0, wi = 0.05 * Math.sin(K.t * 2.6) + 0.1 * e, W = '#ffffff', gr = '#b9b3c6', kipp = 0.2 + wi, P = (x, y, z) => S.k.dreh(x + kipp * Math.max(0, y - 0.9) * 0.8, -(0.62 + (y - 0.62) * m), z - 0.06);
+  const e = G.sprechen || 0, wi = 0.05 * Math.sin(K.t * 2.6) + 0.1 * e, W = '#ffffff', gr = '#b9b3c6', kipp = 0.2 + wi, P = (x, y, z) => S.k.dreh(x + kipp * Math.max(0, y - 0.9) * 0.8, -(0.55 + (y - 0.55) * m), z - 0.06);
   // Bausch: Kugeln ringsum und oben, gemeinsame schwarze Kontur
-  const L = []; for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU + 0.2; L.push([...P(Math.cos(a) * 0.62, 1.42 + 0.05 * Math.sin(i * 2.3), Math.sin(a) * 0.62), 0.42]); } L.push([...P(0.02, 1.62, 0), 0.52], [...P(0, 1.3, 0), 0.72]); L.sort((a, b) => a[2] - b[2]);
+  const L = []; for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU + 0.2; L.push([...P(Math.cos(a) * 0.62, 1.14 + 0.04 * Math.sin(i * 2.3), Math.sin(a) * 0.62), 0.38]); } L.push([...P(0.02, 1.3, 0), 0.42], [...P(0, 1.0, 0), 0.72]); L.sort((a, b) => a[2] - b[2]);
   const st = 1 + 0.04 * e; c.fillStyle = farbe('#1c1226'); c.beginPath(); for (const [x, y, , r] of L) { c.moveTo(x + r * st + S.lw, y); c.arc(x, y, r * st + S.lw, 0, TAU); } c.fill(); c.fillStyle = farbe(W); c.beginPath(); for (const [x, y, , r] of L) { c.moveTo(x + r * st, y); c.arc(x, y, r * st, 0, TAU); } c.fill();
   // Falten laufen vom Band in den Bausch
-  for (const a of [0.5, 0.95, 1.35, 1.8, 2.25, 2.65]) { const p = P(Math.cos(a) * 0.76, 1.04, Math.sin(a) * 0.76), q = P(Math.cos(a) * 0.86, 1.34, Math.sin(a) * 0.86), r = P(Math.cos(a) * 0.78, 1.56 + 0.06 * Math.sin(a * 9), Math.sin(a) * 0.8); if (q[2] > 0) pinsel(c, [p, q, r].map((v) => [v[0], v[1]]), 0.05, gr, { a: 0.95 }); }
+  for (const a of [0.5, 0.95, 1.35, 1.8, 2.25, 2.65]) { const p = P(Math.cos(a) * 0.76, 0.86, Math.sin(a) * 0.76), q = P(Math.cos(a) * 0.86, 1.1, Math.sin(a) * 0.86), r = P(Math.cos(a) * 0.78, 1.28 + 0.06 * Math.sin(a * 9), Math.sin(a) * 0.8); if (q[2] > 0) pinsel(c, [p, q, r].map((v) => [v[0], v[1]]), 0.05, gr, { a: 0.95 }); }
   // glattes hohes Band
-  const H = koerper(c, S, [...ring(S, 0.86, 0.56, { z: -0.04 }), ...ring(S, 0.82, 0.56 + 0.5 * Math.max(0.3, m), { z: -0.06 })], W); imKoerper(c, H, () => { const x = Math.max(...H.map((p) => p[0])), y0 = Math.min(...H.map((p) => p[1])), y1 = Math.max(...H.map((p) => p[1])); c.fillStyle = farbe('#d9d4e2'); c.fillRect(x - 0.3, y0, 0.3, y1 - y0); });
+  const H = koerper(c, S, [...ring(S, 0.88, 0.48, { z: -0.02, neig: 0.22 }), ...ring(S, 0.83, 0.5 + 0.38 * Math.max(0.3, m), { z: -0.06 })], W); imKoerper(c, H, () => { const x = Math.max(...H.map((p) => p[0])), y0 = Math.min(...H.map((p) => p[1])), y1 = Math.max(...H.map((p) => p[1])); c.fillStyle = farbe('#d9d4e2'); c.fillRect(x - 0.3, y0, 0.3, y1 - y0); });
 }
 // Brezel-Frau: schwarzer Zopf seitlich ueber der Schulter, hellblaues Band
 function seitenzopf(c, K, S, look, vorn) {
