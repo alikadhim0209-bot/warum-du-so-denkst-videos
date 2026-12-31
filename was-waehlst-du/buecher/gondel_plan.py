@@ -1,0 +1,109 @@
+"""Plan zu "40 Meter hoch: Der Retter klopft. Mach nicht auf!". Zählt Zeichen und Zeiten und schreibt die Tabellen in gondel.md neu.
+Aufruf: python3 was-waehlst-du/buecher/gondel_plan.py
+Zeitplan für den Film: … --json <build>/plan.json
+Satzlängen sind GESCHÄTZT (14,5 Zeichen je Sekunde + 0,25 s). Nach der echten Aufnahme DAUER je Zeile eintragen."""
+import json, os, re, sys
+TEMPO, LUFT = 14.5, .25
+DAUER = {}  # nach der Aufnahme: {('retter', 0): 1.42, ...}
+# Einstellung: Vorlauf vor dem 1. Satz, Nachlauf, Größe, Zeilen (wer, Text, Regie, Überlappung), Bild, Hände/Körper, Gefühl, Geräusch
+E = [
+ (.35,.15,'halb',[('retter','Bergrettung! Mach die Tür auf!','ruft, gedämpft durchs Glas',0)],
+  '**Bild 1:** beide Gesichter groß und ganz im Bild, dazwischen nur die Türscheibe. Links DU von der Seite, vor ihrem Mund eine Atemwolke, ihre Scheibenseite beschlägt. Rechts draußen der RETTER halb von vorn, Helm, Schnee im Bart. Vor seinem Mund ist nichts, das Glas bleibt klar **(H1)**.',
+  'Er klopft mit den Knöcheln der rechten Hand, die linke hält die Skihalterung außen an der Tür. DU zuckt zurück, eine Hand am Haltegriff.','DU erschrickt. Er freundlich und dringend','Drei harte Schläge auf Glas, Sturm draußen dumpf'),
+ (.7,.5,'halb',[('du','Nicht aufmachen? Das ist doch die Bergrettung!','erschrocken, liest vor',0)],
+  'Kamera schwenkt mit ihrem Blick zum Fenster gegenüber. Vier Meter weiter steht die andere Gondel, Licht an. Die FRAU drückt einen Zettel an ihr Fenster: **NICHT AUFMACHEN**. Über dem Zettel nur ihre Augen, neben ihr ist die Scheibe beschlagen **(H2)**. Unter dem Fenster auf der Gondelwand das Wasserzeichen, wie eine Gondelnummer. DUs Gesicht steht vorn rechts im Bild.',
+  'FRAU: beide Hände flach auf den Zettelrändern, Daumen vorn. DU dreht erst Augen, dann Kopf, dann Schultern.','DU verwirrt. Die FRAU starrt an DU vorbei zur Tür','Papier klatscht dumpf an Glas, Klopfen läuft weiter'),
+ (1.2,1.0,'weit',[('du','Wir hängen vierzig Meter hoch. Seit zwanzig Minuten steht alles still.','leise, angespannt',0)],
+  '**Weltbild:** Kamera steigt am Stützpfeiler hoch. Unten im Schnee ein Holzkreuz, daran ein roter Helm mit weißem Streifen und der Nummer 7 **(H3)**. Weiter oben die zwei Gondeln im Schneetreiben, warm erleuchtet, tief unten Tannen. Der RETTER steht außen auf der Türschwelle, hält sich mit einer Hand. Von ihm führt kein Seil nach oben **(H4)**.',
+  'Beide Gondeln pendeln träge in derselben Bö. Seine Stiefel stehen ganz auf der schmalen Schwelle.','klein und verloren','Sturm voll und offen, Stahlseil singt, Kabine ächzt'),
+ (.5,.3,'halb',[('du','Jonas? Nicht einschlafen!','liebevoll, drängend',0),('jonas','Mir ist gar nicht mehr kalt.','schläfrig, kaum hörbar',-.25)],
+  'Innen: JONAS sitzt zusammengesunken auf der Bank, nasse Mütze, Reif an der Jacke, ihre Winterjacke liegt über ihm. Schwache kleine Atemwolken. DU kniet vor ihm, sie selbst nur in Pulli und Schürze (Aufdruck).',
+  'DU legt beide Hände außen an seine Oberarme und reibt. Seine Hände liegen schlaff im Schoß.','DU voller Sorge. JONAS lächelt müde, das macht Angst','Stoff reibt, Zähneklappern nur bei DU. **Ab hier Herzrasen**'),
+ (.35,.5,'nah',[('retter','Dein Bruder muss hier raus. Sofort.','ruhig, bestimmt',0)],
+  'RETTER nah hinter der Scheibe, Helm rot mit weißem Streifen und einer **7 (H3)**. Schneeflocken liegen auf Wange und Wimpern und schmelzen nicht **(H5)**. Wo seine nackte Hand das Glas berührt, wachsen Eisblumen **(H6)**.',
+  'Rechte Handfläche flach auf dem Glas, fünf Finger, Kuppen aufgedrückt. Kein Handschuh.','besorgt, aber die Augen bleiben ruhig','Eis knistert ganz fein'),
+ (.9,.5,'weit',[('du','Der Notruf ist tot. Mein Handy auch.','gehetzt',0)],
+  'Ganze Kabine von der vorderen Bank aus: links die Tür mit seinem Gesicht, rechts das Fenster zur FRAU, hinten JONAS. An der Wand das alte Plakat „Hüttenabend“, darunter die Notruf-Taste, dunkel. Auf dem Boden Schneeschaufel, Thermosflasche, eine Pfütze mit Eisrand.',
+  'DU drückt die Taste mit dem Daumen, zweimal, nichts. In der linken Hand das Handy mit schwarzem Bildschirm, sie legt es auf die Bank.','DU hektisch, sucht einen Ausweg','Taste klickt leer, Handy auf Holz, Kabine knarrt'),
+ (.5,.35,'halb',[('du','Warum hält die Frau dann den Zettel hoch?','misstrauisch',0)],
+  'DU steht auf, von vorn, zwischen Tür (links im Bild) und Fenster (rechts im Bild). Hinter ihr JONAS auf der Bank. An der Wand ein altes Plakat „Hüttenabend“.',
+  'Sie stützt sich an der Haltestange ab und zeigt mit offener Hand zum Fenster.','DU schwankt zwischen beiden','Schritte auf Metallboden, Gondel knarrt'),
+ (.15,.2,'nah',[('retter','Frag sie doch, wer die Bahn angehalten hat.','leise, fast freundlich',0)],
+  'RETTER schräg durchs Glas, sein Blick geht an DU vorbei zur anderen Gondel. Sein Mund ist nah an der Scheibe, sie bleibt klar **(H1)**.',
+  'Er nickt langsam hinüber. Die linke Hand bleibt an der Halterung.','sicher, ein Lächeln nur mit dem Mund','sein Satz, Sturm dahinter'),
+ (1.0,.4,'halb',[('du','Waren Sie das? Haben Sie uns angehalten?','laut, ungläubig',0)],
+  'Blick durchs Fenster auf die FRAU, halb. Der Zettel ist unten. In ihrer Hand ein **Funkgerät**, der Daumen auf der Taste. An ihrer Gondel hängt ein Schild **GESPERRT**. Auf ihrer Jacke dasselbe Bergbahn-Zeichen wie an der Wand deiner Gondel **(H7)**.',
+  'DU zeigt auf das Funkgerät und nach oben zum Seil. Die FRAU lässt das Funkgerät schnell sinken.','DU wütend und ängstlich','Funk rauscht ganz fern'),
+ (1.8,.7,'nah',[('du','Sie nickt.','tonlos',0)],
+  'FRAU nah: Sie sieht DU zum ersten Mal an, die Augen glänzen. Dann nickt sie, langsam. Ihr Atem beschlägt das Glas **(H2)**.',
+  'Ihre freie Hand liegt flach am Fensterrahmen.','Schuld, keine Erklärung','Alles wird leiser, nur Herz und Wind'),
+ (.5,.8,'weit',[('retter','Vor zwölf Jahren ist hier einer abgestürzt. Wegen ihr.','leise, bitter',0)],
+  'Blick an seiner Schulter vorbei steil nach unten: seine Stiefel auf der Schwelle, darunter vierzig Meter Schneetreiben, ganz unten klein das Holzkreuz mit dem roten Fleck **(H3)**. Dann hebt sich die Kamera zur FRAU: Sie presst die Hand vor den Mund.',
+  'Er schaut nicht hinunter. Er schaut nur zu ihr.','zum ersten Mal ist etwas Echtes in seinem Gesicht','Wind zieht nach unten weg, tiefer Ton beginnt'),
+ (2.4,1.2,'weit',[],
+  '**Außen, weit von der Seite:** Der RETTER hängt an der Tür, unter ihm vierzig Meter Luft. Er verlagert sein Gewicht nach hinten. Genau dabei rutscht die Gondel einen halben Meter das Seil hinunter und stoppt hart **(H8)**. An seinem Gurt baumelt ein leerer Karabiner **(H4)**. Tief im Tal zwei winzige Lichter, die den Hang heraufkriechen.',
+  'Seine Knie federn mit, die Hand lässt nicht los. Drinnen fällt DU gegen die Bank.','–','**Ruck:** Metall kreischt, dumpfer Schlag, Scheiben klirren'),
+ (.3,.3,'halb',[('retter','Die Klemme rutscht! Zieh den roten Hebel!','laut, drängend',0)],
+  'Innen, von vorn: DU rappelt sich hoch. Über der Tür der rote Hebel hinter einer kleinen Klappe, darauf „NUR AUF ANWEISUNG“. Gegenüber steht die andere Gondel jetzt ein Stück höher.',
+  'DU zieht sich an der Haltestange hoch, schaut zuerst zu JONAS, dann zum Hebel.','Panik','Kabine schwingt nach, Hebelklappe klappert'),
+ (.2,.3,'halb',[('du','Machen Sie doch von außen auf!','fordernd',0),('retter','Das geht nur von innen.','einen Tick zu schnell',-.3)],
+  'Durch die Tür: Direkt neben seiner Hand sitzt außen ein Griff mit dem Schild **ÖFFNEN**, blank und ohne Eis. Er sieht kurz hin und fasst ihn nicht an **(H9)**.',
+  'Seine Hand rückt ein Stück vom Griff weg. DU steht zwei Schritte von der Tür entfernt.','DU stutzt. Er lächelt weiter','Klopfen setzt wieder ein, langsamer'),
+ (1.8,.7,'halb',[('du','Noch zehn Minuten? Bis was denn?','verzweifelt',0)],
+  'Beide Fäuste schlagen gegen das Fenster gegenüber, dann hält die FRAU einen zweiten Zettel hoch: **NOCH 10 MINUTEN**. Eis wächst auf deinem Fenster von den Rändern nach innen, nur die Mitte ist noch frei.',
+  'DU wischt mit dem Ärmel über das Glas. Das Eis ist innen, sie reibt es nur dünner.','DU den Tränen nah','Fäuste auf Glas, weit weg. Ärmel reibt auf Eis'),
+ (.2,.4,'nah',[('retter','So lange hält er nicht durch. Lass mich rein, und in fünf Minuten liegt er im Warmen.','sanft',0)],
+  'RETTER nah, sein Blick geht hinunter zu JONAS. Die Eisblumen reichen jetzt über die halbe Türscheibe **(H6)**.',
+  'Er klopft nur noch mit einem Finger, im Takt ihres Herzschlags.','sanft, das macht Angst','ein Finger tippt auf Glas, Herz im selben Takt'),
+ (.8,1.6,'halb',[('du','Jonas? Jonas! Mach die Augen auf!','Stimme bricht',0)],
+  'DU hockt bei JONAS. Seine Augen sind zu, sein Kopf rutscht zur Seite an die Wand. Seine Atemwolke ist winzig, aber noch da.',
+  'DU fängt seinen Kopf mit einer Hand an der Wange, die andere hält seine Schulter.','nackte Angst, eine Träne löst sich und fällt','Herz sehr laut, sein flacher Atem'),
+ (2.6,.8,'weit',[],
+  '**Außen, von vorn:** beide Gondeln nebeneinander im Sturm. Links steht der RETTER auf der Schwelle, rechts schlägt die FRAU gegen ihr Fenster, dazwischen DU in der hellen Kabine. Die zweite Rutschbewegung: ein kurzer Ruck.',
+  'DU steht auf und geht zwei Schritte zur Tür.','–','Sturm heult auf, Metall ruckt, Geigen steigen'),
+ (.3,.3,'halb',[('du','Jonas erfriert mir hier. Und einer von den beiden lügt.','flüstert, hastig',0)],
+  'DU halb von vorn, ihre Atemwolke groß im Licht. Links hinter ihr das Gesicht an der Türscheibe, rechts das kleine freie Loch im Eis mit den Augen der FRAU.',
+  'Sie klappt die kleine Klappe hoch und legt die Finger um den roten Hebel. Sie zieht noch nicht.','zerrissen','Klappe klickt, Herz, Geigen'),
+ (.25,1.7,'weit',[('du','Mach ich A und öffne die Tür? Oder B, und wir warten und frieren weiter? Schreib es, schnell!','flüstert, drängend',0)],
+  '**Die Wahl.** Von vorn: links die Tür mit dem RETTER, in der Mitte DU mit der Hand am Hebel, rechts das Fenster zur FRAU, unten JONAS. Bei „A“ kurz näher zur Tür, bei „B“ kurz näher zu JONAS, dann wieder weit. Kleine Schrift „A Tür auf“ links, „B Tür zu“ rechts. Gesichter, Hebel und Zettel bleiben frei.',
+  'Hand bleibt am Hebel. Er bewegt sich einen Fingerbreit, dann hält sie inne.','sie weiß es nicht','Herz rast, Klopfen wird schneller, ein Ton steigt an'),
+ (1.8,0,'halb',[],
+  'Ein Knacken, das Licht in der Gondel geht aus. Fast dunkel, nur Schneelicht: Umrisse von DU und die Türscheibe. **Draußen an der Tür steht niemand mehr.**',
+  'DU hält still, die Hand noch am Hebel.','Atem stockt','Klopfen **bricht ab**. 1,8 s fast still: nur ihr Atem und leiser Wind'),
+ (1.4,.1,'nah',[],
+  '**Stärkster Schreck.** Das Licht springt an. DU fährt herum: Sein Gesicht klebt riesig am anderen Fenster, genau vor der FRAU, und verdeckt ihren Zettel. Auf dieser Seite gibt es außen weder Schwelle noch Griff (zu sehen in E18).',
+  'Beide Hände flach am Glas, fünf Finger. DU prallt zurück und stößt an die Haltestange.','DU schreit kurz auf. Er ist ganz ruhig','Faustschlag aufs Glas, Schreckschlag, Geigen, verzerrter Schrei übereinander'),
+ (.4,.9,'nah',[('retter','Dir ist doch auch kalt. Mach die Tür auf.','sehr leise, freundlich, ganz nah',0)],
+  'Gleiche Einstellung läuft weiter, Kamera fährt langsam heran. Eis wächst unter seinen Händen zu, Schnee liegt auf seinen offenen Augenlidern **(H5)**. Zuletzt sind nur Augen und Mund frei, das Lächeln geht langsam weg. Unter dem Kinn „A oder B?“. Schluss im Bild, kein Schwarz.',
+  'Er blinzelt nicht.','freundlich, falsch','Eis knistert, sein Satz. Dann ein einzelnes Klopfen, wie am Anfang'),
+]
+NAMEN = {'du':'DU','retter':'RETTER','jonas':'JONAS'}
+def laenge(w,i,t): return DAUER.get((w,i), len(t)/TEMPO+LUFT)
+def woerter(s,a,b):  # Pause nach Satzende .28 s, Rest nach Buchstaben
+    W=s.split(); p=[.28 if x[-1] in '.!?' else .10 if x[-1]==',' else 0 for x in W[:-1]]+[0]; g=[len(x)+1.5 for x in W]; k=max(.4,(b-a-sum(p)))/sum(g); q=(b-a)/(k*sum(g)+sum(p)); o=[]; t=a
+    for x,y,z in zip(W,g,p): o.append(dict(t=x,a=round(t,3),b=round(t+y*k*q,3))); t+=(y*k+z)*q
+    return o
+def zeit(s): return f"{int(s//60)}:{s%60:04.1f}".replace('.',',')
+def main():
+    SZ=[]; ZL={}; t=0; n={}; gr={}; voll={}; T=[]; H={}; D=[]; text=[]
+    for k,(vor,nach,g,Z,bild,hand,gef,ton) in enumerate(E,1):
+        a=t; t+=vor; sp=[]
+        for w,s,regie,ueb in Z:
+            i=n.get(w,0); n[w]=i+1; voll.setdefault(w,[]).append((s,regie))
+            t-=ueb; b=t; t+=laenge(w,i,s); ZL[f'{w}{i}']=dict(wer=w,text=s,sz=k,a=round(b,3),b=round(t,3),w=woerter(s,b+.05,t-.12)); sp.append(f"**{NAMEN[w]}** ({regie}): {s}")
+            D.append(f"- {zeit(b)} **{NAMEN[w]}** ({regie}): {s}")
+        t+=nach; SZ.append([k,round(a,3),round(t,3)]); gr[g]=gr.get(g,0)+t-a
+        for h in re.findall(r'\(H(\d)\)',bild): H.setdefault(int(h),[]).append(f"{zeit(a)} (E{k})")
+        T.append(f"| {k} | {zeit(a)}–{zeit(t)} | {g} | {bild} | {hand} | {gef} | {ton} | {'<br>'.join(sp) or '–'} |")
+    if '--json' in sys.argv: json.dump(dict(fps=30,dauer=round(t,3),szenen=SZ,zeilen=ZL),open(sys.argv[-1],'w')); return
+    tab=["| Nr. | Zeit | Größe | Bild | Hände, Körper | Gefühl | Geräusch | Text |","|---|---|---|---|---|---|---|---|"]+T
+    ges=sum(len(s) for L in voll.values() for s,_ in L)
+    z=["| Rolle | Sätze (Einstellungen mit Text) | Zeichen |","|---|---|---|"]+[f"| {NAMEN[w]} | {len(L)} | {sum(len(s) for s,_ in L)} |" for w,L in voll.items()]+[f"| **zusammen** | {sum(map(len,voll.values()))} | **{ges}** |"]
+    z+=["",f"Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regie-Wörter. Dazu kommen beim Aufnehmen kurze Regie-Angaben und Pausen."]
+    l=[f"Länge geschätzt: **{zeit(t)}**. Davon weit {gr['weit']/t:.0%}, halb {gr['halb']/t:.0%}, nah {gr['nah']/t:.0%}. Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst."]
+    p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'gondel.md'); m=open(p,encoding='utf8').read()
+    for name,inh in dict(TABELLE=tab,ZEICHEN=z,LAENGE=l,DIALOG=D).items():
+        m=re.sub(rf'(<!--{name}-->).*?(<!--/{name}-->)',lambda x:x[1]+'\n'+'\n'.join(inh)+'\n'+x[2],m,flags=re.S)
+    for h,L in H.items(): m=re.sub(rf'(<!--H{h}-->).*?(<!--/H{h}-->)',lambda x:x[1]+', '.join(L)+x[2],m)
+    open(p,'w',encoding='utf8').write(m); print(l[0]); print('\n'.join(z)); print(H)
+if __name__=='__main__': main()
