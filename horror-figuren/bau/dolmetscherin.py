@@ -15,7 +15,7 @@ koepfe.KOEPFE.update({
     dict(jung=1, form='gerade', brauen=.040, braue='#22150f', lidform='mandel', lid=.028, nase='punkte', wimpern=2, ecken=0, kinn=0, unter=0, mund=.011),
     dict(haut='#c98e66', lippe='#a5524c', wange='#c67d5c', ringstark=0), augen=dict(rp=.17, ri=.50, iris='#3a2014', rand='#160b06'), mund=dict(zahn='#fbf8f0')),
  'dolmetscherin.martin': k(dict(kopf=[('lang', .22), ('oval', .45)], kiefer=[('kantig', .30), ('spitz', .15)], augen=[('gross', .50), ('haengend', .18)], nase=[('haken', .16), ('gerade', .35), ('schmal', .30)], mund=[('voll', .22), ('breit', .22)], ohr=('gross', .25), wange=[('hohl', .22)], stirn=('hoch', .12), koerper=[('schmal', .5), ('rundruecken', .45)]),
-    dict(jung=1, form='gerade', brauen=.042, braue='#7d6040', lidform='mandel', lid=.026, nase='punkte', ringe=1, stirn=0, ecken=0, kinn=0), dict(haut='#e6bd9c', lippe='#b4736a', wange='#d99f86', ringstark=.34, ring='#8a6468'), augen=dict(rp=.15, ri=.45, iris='#7d99a8', rand='#3a4c58'), mund=dict(zahn='#f3eddd')),
+    dict(jung=1, form='gerade', brauen=.042, braue='#7d6040', lidform='mandel', lid=.026, nase='punkte', ringe=1, stirn=0, ecken=0, kinn=0), dict(haut='#e6bd9c', lippe='#c99682', wange='#d99f86', ringstark=.34, ring='#8a6468'), augen=dict(rp=.15, ri=.45, iris='#7d99a8', rand='#3a4c58'), mund=dict(zahn='#e6dcc4')),
  'dolmetscherin.reuter': k(dict(kopf=[('rund', .55), ('breit', .35)], kiefer=[('breit', .45)], augen=[('gross', .55)], nase=[('breit', .42), ('knolle', .20)], mund=[('duenn', .22)], ohr=('klein', .8), wange=('pausbacken', .22), stirn=('normal', 1), koerper=[('bauch', .40), ('fass', .45), ('kurzhals', .45)]),
     dict(form='gerade', brauen=.054, braue='#33261f', lidform='normal', lid=.026, nase='breit', falten=1, ringe=0, ecken=0, kinn=0), dict(haut='#dba988', lippe='#a5675a', wange='#cf8e74', ringstark=.16, ring='#6a4640'), augen=dict(rp=.14, ri=.44, iris='#8a6034', rand='#38230f'), mund=dict(zahn='#ece4d0')),
  'dolmetscherin.beisitzer': k(dict(kopf=[('lang', .30), ('hager', .7), ('schmal', .3)], kiefer=[('lang', .25), ('spitz', .4)], augen=('mittel', .4), nase=('flach', 1), wange=('hoch', .9), mund=('normal', 1), ohr=('klein', 1.0), koerper=[('rundruecken', 1.0), ('langbeinig', 3.0), ('schmal', .9), ('schwanenhals', .7)]),
@@ -105,9 +105,14 @@ def stoppeln(f, n, farbe, y0=6.36, sx=.17, sy=.075, seed=3):
         x, y = rng.normal(0, sx), y0 + rng.normal(0, sy)
         if y > 6.46 or y < 6.18 or abs(x) > .34: continue
         f.st.flaeche([(x - .004, y), (x, y + .013), (x + .004, y), (x, y - .013)], farbe, .004)
+def zaehne_glatt(f):
+    """Schneidekanten auf eine ruhige Linie bringen, sonst sieht die Reihe in der Naehe zackig aus"""
+    t = f.teile['mund'][0]; V = t.V; u = np.abs(np.asarray(t.M['kiefer'])).sum(1) > 1e-9; ab = np.linspace(-1, 1, 19)*np.abs(V[:, 0]).max(); mi = (ab[1:] + ab[:-1])/2
+    for unten in (False, True):
+        ix = np.flatnonzero(u == unten); sg = 1 if unten else -1; k = np.array([np.max(sg*V[ix][(V[ix, 0] >= a) & (V[ix, 0] <= b), 1], initial=-9e9) for a, b in zip(ab[:-1], ab[1:])]); ok = k > -9e8; p = np.polyfit(mi[ok]**2, k[ok], 1); grenze = np.polyval(p, V[ix, 0]**2) - .018*f.kopf; V[ix, 1] = sg*np.minimum(sg*V[ix, 1], grenze)
 @do
 def martin():
-    f = Figur(dict(name='Martin Vogt', makro=dict(gender=.95, age=.58, muscle=.36, weight=.36, height=.55), kopf=1.10)); glatt_gesicht(f); stoppeln(f, 150, '#a5835f'); f.augen().mund(); f.kf = Kopfform(f.V, f.J, f.kopf*f.masst())
+    f = Figur(dict(name='Martin Vogt', makro=dict(gender=.95, age=.58, muscle=.36, weight=.36, height=.55), kopf=1.10)); glatt_gesicht(f); stoppeln(f, 150, '#8b6b4c'); f.augen().mund(); zaehne_glatt(f); f.kf = Kopfform(f.V, f.J, f.kopf*f.masst())
     kurzhaar(f, '#7d6240', '#b3925f'); hose(f, '#4b3826', .11); schuhe(f, '#1d1a1a', '#3a3a40'); strickjacke(f, '#b98a3a', '#9a6f2b', '#a9c4dc', '#bcd3e6'); return f
 
 def schnauzer(f, farbe, seed=5):
