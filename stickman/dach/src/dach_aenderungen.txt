@@ -1,0 +1,4 @@
+Person BILD an Person TON (nur Verschiebungen ueber 0,1 s; alle Zeiten in s)
+alt 10.16 -> neu 10.36  Hupe der Taube in Nr. 4 (jetzt T.zu + 0.58 statt + 0.38; der Dekan zuckt erst dadurch)
+Unveraendert: Fensterknall 9.78, Hupen in Nr. 8, Muetze landet 26.59, Muetze ab 28.09 (Hand am Schirm ab 28.0), Tuer, Kissen, Kiste, Tuch, Pult.
+Neu im Bild, Ton nicht noetig: in Nr. 8 flattert die Taube 0,34 s vor jeder Hupe kurz hoch und landet auf dem Ball.

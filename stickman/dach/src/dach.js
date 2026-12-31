@@ -1,23 +1,19 @@
-// Kurzfilm "Auto auf dem Uni-Dach". Zusammenbau nach KAMERAPLAN.md (24 Einstellungen, alle Grenzen haengen an Woertern).
-// Fertig gebaut: Lage A von Nr. 1 (bildA), Nr. 8 (bildB), Nr. 23 (bildC). Alle anderen zeigen die Totale mit richtigem Zustand als Platzhalter.
-// Pruefhilfe: --q "lang=de&test=figuren" (auch totale, bildA, bildB, bildC)
+// Kurzfilm "Auto auf dem Uni-Dach": Zusammenbau aus sechs Teilen, 24 Einstellungen, alle Grenzen haengen an gesprochenen Woertern (siehe ../KAMERAPLAN.md).
+// Nr. 1 bis 4: dach_1.js, 5 bis 8: _2, 9 bis 12: _3, 13 bis 15: _4, 16 bis 19: _5, 20 bis 24: _6. Figuren: dach_figur.js, Welt und zustand(t): dach_hilfe.js, Innenraeume: dach_innen.js.
+// Pruefhilfe (Testfiguren und alte Testbilder): --q "lang=de&test=figuren"
 import { folge } from './folge.js';
-import { bildA, bildB, bildC, figuren, totale } from './dach_test.js';
-import { zeiten, frageschild } from './dach_hilfe.js';
+import { TEIL1 } from './dach_1.js';
+import { TEIL2 } from './dach_2.js';
+import { TEIL3 } from './dach_3.js';
+import { TEIL4 } from './dach_4.js';
+import { TEIL5 } from './dach_5.js';
+import { TEIL6 } from './dach_6.js';
 
-// Schnittliste [Name, Beginn in s, Bau, Zusaetze]
-export function schnitte(plan) {
-  const T = zeiten(plan), v = 0.08, a = (w, n) => plan.an(w, n), e = (w, n) => plan.ende(w, n);
-  return [
-    ['herausschuss', 0, bildA, { ueber: (c, t) => frageschild(c, t) }],
-    ['platz', T.dach - v], ['reihum', T.wer - v], ['fensterzu', T.niemand - v], ['muede', T.muede - v], ['ohnein', T.ohnein - v], ['leiter', T.polizei - v],
-    ['zerren', T.zerrt, bildB], ['muetzenflug', a('kommt nur')], ['gelandet', T.landet - 0.12], ['bogenflug', T.stand - v], ['durchsauto', T.schaut - v], ['ahnt', T.ahnt - v],
-    ['raffer', T.tage - v], ['koffer', T.fliegen - v], ['schritte', T.nacht - v], ['kissen', e('auf der Treppe!') + 0.4], ['tuerauf', T.keiner - 2.4], ['keinerda', T.keiner - v], ['kiste', T.kiste - v], ['ausderkiste', e('Nur eine Kiste.') + 0.5],
-    ['champagner', T.champagner - v], ['glueckwunsch', T.glueck - v * 0.7, bildC], ['draussen', T.draussen - v],
-  ];
-}
-export async function build(R, plan, q) {
+export const ALLE = [...TEIL1, ...TEIL2, ...TEIL3, ...TEIL4, ...TEIL5, ...TEIL6];
+export async function build(R, plan) {
   const test = new URLSearchParams(location.search).get('test');
-  if (test) return folge(R, plan, [{ id: test, ab: 0, bau: { figuren, totale, bildA, bildB, bildC }[test] }]);
-  return folge(R, plan, schnitte(plan).map(([id, ab, bau = totale, mehr = {}]) => ({ id, ab, bau, ...mehr })));
+  if (test) { const m = await import('./dach_test.js'); return folge(R, plan, [{ id: test, ab: 0, bau: m[test] }]); }
+  const L = ALLE.map((s) => ({ ...s, ab: s.ab(plan) }));
+  if (L.length !== 24 || new Set(L.map((s) => s.id)).size !== 24 || new Set(L.map((s) => s.bau)).size !== 24 || L[0].ab !== 0 || L.some((s, i) => typeof s.bau !== 'function' || !(s.ab < plan.dauer) || (i && !(s.ab > L[i - 1].ab)))) throw new Error('dach: 24 Einstellungen erwartet, jede genau einmal und in Zeitfolge; gefunden ' + L.map((s) => s.id + '@' + s.ab.toFixed(2)).join(' '));
+  globalThis.console.log(L.map((s) => s.id + '@' + s.ab.toFixed(2)).join(' '), 'Dauer', plan.dauer); return folge(R, plan, L);
 }
