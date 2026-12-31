@@ -405,7 +405,7 @@ Der Film läuft in Echtzeit, von 23:52 Uhr bis kurz vor Mitternacht. Zu lesen is
   - Ton: Schlüssel kratzt, Klack, Klack, Herzrasen (Handy) laut
 - **99** · 7:12 · halbweit · 4.2 s · *Er reißt die Tür auf, springt hinaus, zieht sie zu und schließt von draußen ab.*
   - Ton: Schlüssel, Tür auf, Regen laut, Tür zu, Schlüssel zweimal, Herzrasen (Handy)
-- **100** · 7:17 · weit · 4.2 s · *Von der Straße: Jonas weicht in den Regen zurück. Hinter der Scheibe geht im Flur eine Lampe nach der anderen aus. Eine Gestalt kommt näher. Ihr Kopf hängt hinten zwischen den Schultern.*
+- **100** · 7:17 · weit · 4.2 s · *Von der Straße: Jonas weicht in den Regen zurück. Hinter der Scheibe geht im Flur eine Lampe nach der anderen aus. Eine Gestalt kommt näher. Ihr Kopf liegt schief auf der Schulter.*
   - Ton: Schalter fallen, Schritte in Gummischuhen, Regen
 - **101** · 7:21 · halbweit · 4.4 s · *Die Gestalt bleibt dicht hinter der Scheibe stehen. Weit unter dem Kinn beschlägt das Glas, als würde dort jemand atmen.*
   - Ton: Regen, ein Atemzug hinter Glas, Klack gegen die Scheibe
@@ -424,7 +424,7 @@ Der Film läuft in Echtzeit, von 23:52 Uhr bis kurz vor Mitternacht. Zu lesen is
   - **Jonas (erzählt):** Aber du.
   - *(danach stumm 1.5 s)*
   - Ton: Alles still, nur Raumton
-- **106** · 7:44 · nah · 3.6 s · ***SCHRECK 7, der stärkste:** Es dreht sich von der Seite ins Bild. Der Kopf hängt schlaff nach hinten. Darunter, wo der Hals war, sitzt ein zweiter Mund mit zwei vollen Reihen gerader Zähne. Er reißt auf und schreit. Der Film endet, während er auf uns zukommt.*
+- **106** · 7:44 · nah · 3.6 s · ***SCHRECK 7, der stärkste:** Es dreht sich von der Seite ins Bild. Der Kopf liegt schlaff zur Seite auf der Schulter. Darunter, wo der Hals war, sitzt ein zweiter Mund mit zwei vollen Reihen gerader Zähne. Er reißt auf und schreit. Der Film endet, während er auf uns zukommt.*
   - Ton: SCHRECK: tiefer Schrei ganz vorn, verzerrter Schrei, Geigen reißen, Zähne schnappen, Kiefer kracht, Schreckschlag. Klingt voll aus
 
 ---
@@ -500,7 +500,7 @@ Drei Stimmen, zwei handelnde Figuren. Vor dem Bauen Register in `bau/koepfe.py` 
 | 3 | Er wandert in den Hals. Der alte Kopf wird zum leeren Deckel, darunter ein neuer Mund | 91, 92 (nur Schatten), 100 (nur Umriss), 106 |
 
 ### Das Wesen am Ende (neue Art `zweitermund`)
-Kolbes Körper im Kittel. Der Kopf hängt schlaff nach hinten, das Gesicht zeigt zur Decke, der alte Mund ist zu und still. Wo der Hals war, sitzt **waagerecht ein zweiter Mund**: schmale, trockene, blasse Lippen aus heiler Haut, zwei volle Reihen gerader Menschenzähne, dahinter dunkel. Er öffnet sich wie ein Kiefer, der nach unten klappt. Die Zähne sind immer zu sehen, auch geschlossen, damit nie eine glatte Hautspalte entsteht. Keine Zunge, kein Blut, kein Riss, kein breites Grinsen: Die Mundwinkel zeigen gerade oder leicht nach unten. Der Körper geht sicher und langsam, der Kopf pendelt bei jedem Schritt mit. **Früh als Probe bauen, zu und offen, von vorn, schräg und als Umriss, und auf ungewollte oder komische Formen prüfen.**
+Kolbes Körper im Kittel. Im Schatten (Bild 92) kippt der Kopf zuerst nach hinten weg. Danach liegt er schlaff zur Seite auf der Schulter, so erkennt man das alte Gesicht. Der alte Mund ist still. Wo der Hals war, sitzt **waagerecht ein zweiter Mund**: schmale, trockene, blasse Lippen aus heiler Haut, zwei volle Reihen gerader Menschenzähne, dahinter dunkel. Er öffnet sich wie ein Kiefer, der nach unten klappt. Die Zähne sind immer zu sehen, auch geschlossen, damit nie eine glatte Hautspalte entsteht. Keine Zunge, kein Blut, kein Riss, kein breites Grinsen: Die Mundwinkel zeigen gerade oder leicht nach unten. Der Körper geht sicher und langsam, der Kopf pendelt bei jedem Schritt mit. **Früh als Probe bauen, zu und offen, von vorn, schräg und als Umriss, und auf ungewollte oder komische Formen prüfen.**
 
 ## Orte (5 kleine Bauten, ein zusammenhängendes Erdgeschoss)
 1. **Behandlungsraum**, 4,5 × 4 m: Stuhl in der Mitte mit verstellbarer Lehne und Pedal, Lampe am Gelenkarm, Ablage aus Metall, Hocker auf Rollen, Schrankzeile mit Waschbecken und Spiegel, Bildschirm mit Röntgenbild, vergittertes Fenster mit halb offenen Lamellen, Wanduhr, Plakat. Links die Tür zum Flur, rechts die Schiebetür aus Milchglas. Eine einzige harte Lampe, der Rest dunkel.
