@@ -81,7 +81,8 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 - Erster Kommentar: Hast du nach unten geschaut?
 
 ## Titelbild (1280 × 720)
-1. `titelbilder/dolmetscherin-1.jpg`: „WER SITZT HIER?“ Samira starrt auf den leeren Stuhl neben sich, das Polster ist eingedrückt. Ersatz.
-2. `titelbilder/dolmetscherin-2.jpg`: „NICHT ÜBERSETZEN!“ Samira groß, beide Hände auf dem Mund, Blick zum leeren Stuhl. **Mein Vorschlag**, weil man Augen und Hände auch ganz klein sofort sieht.
+Ein Bild, zwei Aufschriften: Samira hält sich mit beiden Händen den Mund zu und schaut auf den leeren Stuhl neben sich. Das Polster ist eingedrückt.
+1. `titelbilder/dolmetscherin-1.jpg`: „WER SITZT DA?“ **Wird genommen.** Der Titel sagt schon „Übersetz das nicht“.
+2. `titelbilder/dolmetscherin-2.jpg`: „NICHT ÜBERSETZEN!“ Ersatz.
 
-Beide gibt es auch ohne Text: `dolmetscherin-1-ohne-text.jpg` und `dolmetscherin-2-ohne-text.jpg`. Kein Blut. Keins verrät das Wesen, die Regel oder den Trick mit der Schrift.
+Ohne Text: `dolmetscherin-ohne-text.jpg`. Kein Blut. Verrät weder das Wesen noch die Regel oder den Trick mit der Schrift.

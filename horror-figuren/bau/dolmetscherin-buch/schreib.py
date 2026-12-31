@@ -222,7 +222,7 @@ Zum Aufnehmen sind es drei Stimmen: Samira mit Erzählung {z[E][2]+z[I][2]}, Reu
 - **Ganzer Film:** Übersetz das nicht. Er sitzt neben dir. (39 Zeichen, hält, was er verspricht)
 - **Andere Möglichkeiten:** „Lies den letzten Untertitel nicht.“ · „Alle hören eine fremde Sprache. Er spricht Deutsch.“
 - **Teile:** derselbe Titel mit „(Teil 1)“, „(Teil 2)“, „(Teil 3)“
-- **Titelbild:** eigenes Bild, 1280 × 720: Samira von vorn, entsetzt, hart beleuchtet. Neben ihr ein leerer Stuhl mit tiefer Mulde, dicht an ihrer Schulter. Schrift: „NICHT ÜBERSETZEN“. Zeigt weder das Wesen noch den Trick mit der Schrift.
+- **Titelbild:** eigenes Bild, 1280 × 720: Samira von vorn, entsetzt, hart beleuchtet. Neben ihr ein leerer Stuhl mit tiefer Mulde, dicht an ihrer Schulter. Schrift: „WER SITZT DA?“ (Ersatz „NICHT ÜBERSETZEN!“). Zeigt weder das Wesen noch den Trick mit der Schrift.
 - **Erster Kommentar:** Hand aufs Herz: Hast du den letzten Satz gelesen, oder hast du rechtzeitig weggeschaut?
 """
 av='\n'.join(f"| {k} ({len(x)}) | {', '.join(map(str,x))} |" for k,x in sorted(v.items(),key=lambda q:-len(q[1])) if len(x)>1)
@@ -407,10 +407,11 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 - Erster Kommentar: Hast du nach unten geschaut?
 
 ## Titelbild (1280 × 720)
-1. `titelbilder/dolmetscherin-1.jpg`: „WER SITZT HIER?“ Samira starrt auf den leeren Stuhl neben sich, das Polster ist eingedrückt. Ersatz.
-2. `titelbilder/dolmetscherin-2.jpg`: „NICHT ÜBERSETZEN!“ Samira groß, beide Hände auf dem Mund, Blick zum leeren Stuhl. **Mein Vorschlag**, weil man Augen und Hände auch ganz klein sofort sieht.
+Ein Bild, zwei Aufschriften: Samira hält sich mit beiden Händen den Mund zu und schaut auf den leeren Stuhl neben sich. Das Polster ist eingedrückt.
+1. `titelbilder/dolmetscherin-1.jpg`: „WER SITZT DA?“ **Wird genommen.** Der Titel sagt schon „Übersetz das nicht“.
+2. `titelbilder/dolmetscherin-2.jpg`: „NICHT ÜBERSETZEN!“ Ersatz.
 
-Beide gibt es auch ohne Text: `dolmetscherin-1-ohne-text.jpg` und `dolmetscherin-2-ohne-text.jpg`. Kein Blut. Keins verrät das Wesen, die Regel oder den Trick mit der Schrift.
+Ohne Text: `dolmetscherin-ohne-text.jpg`. Kein Blut. Verrät weder das Wesen noch die Regel oder den Trick mit der Schrift.
 '''
 open(ZIEL+'../dolmetscherin-texte.md','w').write(texte)
 open(ZIEL+'dolmetscherin.md','w').write(buch); open(ZIEL+'dolmetscherin-einstellungen.md','w').write(liste)

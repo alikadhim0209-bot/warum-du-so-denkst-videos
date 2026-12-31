@@ -463,7 +463,7 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
   - **Samira:** [whispers] Siehst du ihn?
   - *(danach stumm 2.0 s)*
   - Ton: Ein Stuhl kratzt, direkt neben uns, nur rechts. Dann ein nasses Einatmen
-- **100** · 7:34 · nah · 4.4 s · ***SCHRECK 8, der stärkste:** Er setzt sich. Zu uns. Schnitt, sein Gesicht ist dicht neben uns. Die Dellen in der Haut sind Abdrücke von Ohren, eines neben dem anderen. Er redet nicht mehr. Er dreht den Kopf und lauscht an uns, die Zähne rutschen an den unteren Rand. Der Film endet, während er näher kommt.*
+- **100** · 7:34 · nah · 4.4 s · ***SCHRECK 8, der stärkste:** Er setzt sich. Zu uns. Schnitt, sein Gesicht ist dicht neben uns. Die Dellen in der Haut sind Abdrücke von Ohren, eines neben dem anderen. Er redet nicht mehr. Er dreht den Kopf und lauscht an uns, Augenmulde und zwei klare Ohrabdrücke bleiben bis zum letzten Bild zu sehen. Der Film endet, während er näher kommt.*
   - Ton: SCHRECK: Knie krachen, Schreckschlag, tiefer verzerrter Schrei, Geigen reißen, fremde Stimme zum ersten Mal ganz am rechten Ohr. Klingt voll aus
 
 ---
@@ -599,5 +599,5 @@ Zum Aufnehmen sind es drei Stimmen: Samira mit Erzählung 2273, Reuter 748, Mart
 - **Ganzer Film:** Übersetz das nicht. Er sitzt neben dir. (39 Zeichen, hält, was er verspricht)
 - **Andere Möglichkeiten:** „Lies den letzten Untertitel nicht.“ · „Alle hören eine fremde Sprache. Er spricht Deutsch.“
 - **Teile:** derselbe Titel mit „(Teil 1)“, „(Teil 2)“, „(Teil 3)“
-- **Titelbild:** eigenes Bild, 1280 × 720: Samira von vorn, entsetzt, hart beleuchtet. Neben ihr ein leerer Stuhl mit tiefer Mulde, dicht an ihrer Schulter. Schrift: „NICHT ÜBERSETZEN“. Zeigt weder das Wesen noch den Trick mit der Schrift.
+- **Titelbild:** eigenes Bild, 1280 × 720: Samira von vorn, entsetzt, hart beleuchtet. Neben ihr ein leerer Stuhl mit tiefer Mulde, dicht an ihrer Schulter. Schrift: „WER SITZT DA?“ (Ersatz „NICHT ÜBERSETZEN!“). Zeigt weder das Wesen noch den Trick mit der Schrift.
 - **Erster Kommentar:** Hand aufs Herz: Hast du den letzten Satz gelesen, oder hast du rechtzeitig weggeschaut?
