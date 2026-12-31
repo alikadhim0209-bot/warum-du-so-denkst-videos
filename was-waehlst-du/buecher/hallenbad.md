@@ -181,7 +181,7 @@ Diesmal ein Mann, weil Keller und Gondel beide eine junge Frau hatten.
 DU weiß, Mitte. DURCHSAGE rot wie die Ziffern, ebenfalls Mitte. In den Bildern halb über, halb unter Wasser (E1, E3, E16) sitzt die Schrift zwischen Gesicht und Gestalt oder dicht darunter, Unterkante nie tiefer als 80 %. Nie auf der Gestalt, der Tafel, der Leiter oder dem Foto. In E4 und E9 beginnt der Satz erst, wenn der Hinweis 1,7 s frei zu sehen war.
 
 ## Vorschaubild
-Halb über, halb unter Wasser: oben sein Gesicht mit gelber Kappe, unten im Lichtkegel die sitzende Gestalt. Höchstens vier Wörter: „NICHT BEWEGEN“.
+Fertig: sein Gesicht mit gelber Kappe, davor die gekachelte Hand aus dem Wasser, dunkles Blaugrün. „NICHT BEWEGEN“. Datei `was-waehlst-du/testbilder/hallenbad/vorschaubild.jpg`.
 
 ## Wasserzeichen
 `@horror.storys_22`, darunter 22: auf dem **Schwimmbrett** (E12 und E14 groß; in E1 sieht man das Brett nur von der Kante) und hinten auf der **Badekappe** (E2 ab Sekunde 2, E21 und E22 vorn im Bild). In E22 liegt die Kappe unten vorn, die Gestalt darüber bleibt frei. Von vorn sieht man auf der Kappe nichts. Nie im Spiegelbild lesbar.

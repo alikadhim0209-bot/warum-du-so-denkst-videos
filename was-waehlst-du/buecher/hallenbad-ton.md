@@ -35,7 +35,9 @@ Kanal Horror Stories (8356396). Stand 31.12.2026: **Es gibt noch keinen Ton.** A
 2. `python3 was-waehlst-du/buecher/hallenbad_plan.py` und `… --json <ordner>/plan.json`.
 3. Von der ersten Durchsage bis zum zweiten Gong bleiben es genau 60 Sekunden, E17 gleicht aus. Wird E17 kürzer als 3,5 s, bricht das Programm ab.
 
-**Noch nicht mit echten Wortzeiten getestet.** Fest ab Beginn der Einstellung laufen: E3 (Ring), E5 (Tropfen), E10 (Zug), E13, E14 (Hand am Brett), E19, E21, E22. Am Wort hängen: E2, E5 (Schluss), E8 bis E12, E14 (Gesicht), E15, E16, E18, E20.
+**Getestet am 31.12. mit erfundenen Zeiten, ohne Stimme:** 16 Sätze, schneller und gemischt. Alle Wörter liegen genau auf der vorgegebenen Zeit, kein Satz läuft über einen Schnitt, die Uhr läuft echte 60 Sekunden. Eine Datei mit falschem Wort und falscher Zeit wurde abgelehnt. Sprechen alle rund 11 % langsamer, bricht das Programm ab: Zwischen Durchsage und Gong ist nur 2,9 s Luft. Dann kürzer sprechen lassen oder E15 oder E16 kürzen. **Nicht getestet:** echte Aufnahmen und die Bewegungen am Stück.
+
+ Fest ab Beginn der Einstellung laufen: E3 (Ring), E5 (Tropfen), E10 (Zug), E13, E14 (Hand am Brett), E19, E21, E22. Am Wort hängen: E2, E5 (Schluss), E8 bis E12, E14 (Gesicht), E15, E16, E18, E20.
 
 ## Geräusche
 „Sammlung“ = `zentrale/sounds` im privaten Repo, „Horror“ = `klaenge` dort im Branch `claude/affectionate-gates-2uiy6z`. Nur nach Namen ausgesucht, **noch nichts angehört**. Klangdateien nie in dieses öffentliche Repo legen. „(neu)“ steht in der Liste der fehlenden Geräusche im Buch.
@@ -59,7 +61,7 @@ Kanal Horror Stories (8356396). Stand 31.12.2026: **Es gibt noch keinen Ton.** A
 | E13 | 0:52,8 | Fliesen (neu) | – | vier Züge zu 0,85 s, ganz nah, von rechts nach links |
 | E14 | 0:56,6 | Fliesen (neu) | – | **3. Schreck, leise:** Finger am Brett |
 | E15 | 1:00,8 | `drone_dunkel` | Horror | tiefer Ton beginnt |
-| E17 | 1:14,6 | `mensch-herzschlag_handy` | Sammlung | ein Schlag je 0,62 s, genau auf den Ringen. Alles andere weg |
+| E17 | 1:15,1 | `mensch-herzschlag_handy` | Sammlung | erster Schlag 1,0 s nach dem Schnitt, dann alle 0,62 s, genau auf den Ringen. Davor 1 s ganz still. Alles andere weg |
 | E18 | 1:23,7 | Hand auf Wasser (neu) | – | Hand kommt heraus, dann streicht sie ab etwa 5 s |
 | E19 | 1:30,2 | Gong (neu) | – | **4. Schreck,** dazu Wellenmaschine (neu) |
 | E19 | 1:30,9 | `sog_schnitt_2` | Horror | Wesen schießt zum Loch, 1,9 s |
@@ -67,7 +69,7 @@ Kanal Horror Stories (8356396). Stand 31.12.2026: **Es gibt noch keinen Ton.** A
 | E20 | 1:35,8 | `mensch-herzrasen_handy` | Sammlung | laut |
 | E21 | 1:42,6 | – | – | Musik reißt ab. 1,5 s nur ablaufendes Wasser |
 | E22 | 1:44,1 | Große Welle (neu) | – | baut sich auf |
-| E22 | 1:45,1 | `schreck_schlag_1` | Horror | **5. und stärkster Schreck.** Genau wenn das Wesen aufleuchtet, dazu `geigen_reissen_1` und `schrei_verzerrt_1` |
+| E22 | 1:45,2 | `schreck_schlag_1` | Horror | **5. und stärkster Schreck.** Das Licht schwillt ab 0,3 s an und ist bei 1,1 s ganz hell, dort liegt der Schlag, dazu `geigen_reissen_1` und `schrei_verzerrt_1` |
 
 ## Regeln für die Mischung
 - Stimme vorn, Musik und Raum in den Sätzen mindestens 18 dB leiser. Spitze höchstens −1 dBTP.

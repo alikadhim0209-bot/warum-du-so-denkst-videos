@@ -5,6 +5,9 @@ Kanal Horror Stories (8356396). Noch nicht eingeplant. Ein Termin nur, wenn Ali 
 ## Titel
 Licht aus im Hallenbad. Unten am Grund sitzt jemand.
 
+## Vorschaubild
+`was-waehlst-du/testbilder/hallenbad/vorschaubild.jpg` (1080 × 1920): sein Gesicht mit gelber Kappe, davor die gekachelte Hand, dunkles Blaugrün, „NICHT BEWEGEN“. Als eigenes Titelbild hochladen, nicht in den Film schneiden.
+
 ## Text unter dem Video
 Du schwimmst allein, das Licht geht aus. Unten auf den Fliesen sitzt etwas, und es kommt näher. In einer Minute springt die Wellenmaschine an.
 
