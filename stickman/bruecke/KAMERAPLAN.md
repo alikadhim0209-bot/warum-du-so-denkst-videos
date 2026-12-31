@@ -41,3 +41,13 @@ Alle Grenzen hängen an Wörtern: `plan.an('…')`. Die Sekunden sind nur Richtw
 - Zeichen mindestens 260 px breit, sobald es gezeigt werden soll; sonst so klein, dass es nur Requisit ist.
 - Anschluss Nr. 13 auf 14 und Nr. 24 auf 1 mit gleichem Ausschnitt rechnen und übereinanderlegen.
 - Kommt die echte Stimme: `bruecke.zeit.json` tauschen, dann alle Grenzen einmal ansehen.
+
+## Nachtrag vom Büro (31.12., nach den Testbildern) – gilt für alle Einstellungen
+- Look passt, genau so weiter.
+- **Nr. 23 ist der stärkste Moment:** näher an ihn heran (Kopf groß), wärmeres Bühnenlicht, voller Saal. Auf der Leinwand das Nachtfoto der Brücke von damals (Laternen, Striche auf dem Gehweg, der kleine Junge im senfgelben Mantel mit derselben Tolle flach am Boden), dazu Zahl und Ohr. Man muss sofort verstehen: Das ist derselbe Junge. In Nr. 20 bis 22 zeigt die Leinwand nur Striche, Zahl und Ohr, der Junge erscheint erst in Nr. 23.
+- **Nr. 1:** Pinselarm schlanker, kein Rohr, Hand klar am Stiel, verdeckt seine Hände nicht. Untertitel „klatscht er“ liegt frei, nicht auf dem Pinsel.
+- **Freunde auch von weitem und von hinten unterscheidbar (Nr. 7):** Rot: sehr groß, rundes krauses Haar. Türkis: glattes Haar mit langem Pony und Kapuze, dünner. In allen Einstellungen gleich.
+
+## Watchtime (Regel 29)
+- Hook-Schild neu: „Warum liegt er da?“ (macht die Frage bis Sekunde 3 klar), höchstens 2 s sichtbar, dann schnell weg, nie über Gesicht oder Tolle.
+- Vom Wort „Lineal“ bis zum Filmende höchstens 6 s, Ende in Bewegung.
