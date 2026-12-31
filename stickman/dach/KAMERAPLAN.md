@@ -90,3 +90,8 @@ Von „Champagner!" (60,3 s) bis zum Schluss sind es 5,8 s, also unter der Grenz
 - Nr. 8: Hupe und Taube klar trennen: man sieht, dass die Taube auf die Hupe drückt (jetzt wirkt die Hupe wie ein Schnabel).
 - Nr. 13: Lachen darf man noch nicht erkennen; bebende Schultern müssen auch nach Wut aussehen.
 - Nr. 16 bis 18: zusammen rund 7,5 s fast ohne Text. Mit Ton tragen (Schritte, Glas, Stille), nicht länger werden lassen.
+
+## Offen für die Endfassung (nach Ansicht der ganzen Vorschau)
+
+- 31,6 bis 32,8 s: Das Auto mit dem Zeichen füllt rund 1,2 s fast allein das Bild. Kürzer, oder die Taube läuft am Rand vorbei.
+- 13,3 bis 14,6 s: ruhigste Stelle, der Rothaarige könnte noch einmal kurz einnicken.
