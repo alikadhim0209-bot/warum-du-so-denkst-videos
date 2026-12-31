@@ -22,3 +22,7 @@ Kein zweiter Prüfer, selbst nachgesehen.
 | E11, E15 | E11 nah mit der Tür im Rücken, E15 über das große Handy hinweg |
 | E9 | Schnitt statt Fahrt, das Handy ist nie angeschnitten |
 | E17 | Haarfarbe wie in E19 |
+| Büro: weißer Fetzen beim Klingeln | weg, Einstellung ist neu |
+| Büro: Licht im Mund, beide | kein Glanzpunkt, leuchtende Zunge, Lippenrand hell |
+| Büro: Pullover | bei 8 bis 11 s und in den anderen nahen Bildern an der Tür angeglichen |
+| Büro: Blinzeln | Lider schließen ganz und hängen nach unten |
