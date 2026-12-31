@@ -1,5 +1,10 @@
 # Aufnahmeliste `dolmetscherin`
 
+## ZUERST LESEN: Neue erste Sätze (31.12.2026, vom Büro bestätigt)
+Vor der Aufnahme eintragen in: Buch, diese Liste samt JSON, Untertitel. Zeichenzahl neu zählen. Sonst wird der alte Satz aufgenommen. Grund: Watchtime-Regel 29.
+- Bild 2, Samira erzählt. Alt: „Zehn nach drei in der Nacht. Fünf Dolmetscher waren vor mir dran.“
+- **Neu: „Fünf Dolmetscher haben ihn nicht verstanden. Ich habe auf seinen Mund gesehen.“** Etwas länger, an Bild 2 prüfen.
+
 **Noch nichts aufgenommen, nichts erzeugt, keine Credits ausgegeben. Erst nach der ausdrücklichen Freigabe.** Maschinenlesbar in `dolmetscherin-aufnahme.json`.
 
 ## Stimmen (Vorschlag, nur nach der Beschreibung ausgesucht, noch nicht angehört)
