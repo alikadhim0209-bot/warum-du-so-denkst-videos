@@ -25,3 +25,9 @@
 
 ## Größen und Zeiten
 Unverändert: 106 Einstellungen, 7:48,9, Teile 2:35, 2:35, 2:38. Alle Sprechzeiten sind geschätzt, es gibt noch keine Stimmen.
+
+## Nachtrag Haltepunkt D
+- Füße in 40, 79, 93 und 95 rutschen nicht mehr (alle unter 0,55 m/s). In 95 macht Jonas jetzt zwei echte Schritte.
+- 99: Schlüsselhand unter 5 cm am Schloss. 98: 5 cm.
+- 40: Jonas steigt weiter unten vom Stuhl, vorher ging er durch die hochgeklappte Armlehne. Beim Aufsetzen steht sein Schuh noch auf dem Fuß der kippenden Ablage.
+- 73 bis 106: Der Putzwagen liegt überall umgekippt, der Boden ist nass.

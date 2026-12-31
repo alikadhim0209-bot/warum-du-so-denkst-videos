@@ -6,6 +6,7 @@
 #         Figuren      SEITE=zahnarzt-schau node film/zahnarzt-bogen.js ...                              spec: [{"f":"kolbe","sicht":"kopf","text":"Kolbe"}]
 #         Bewegung     node film/zahnarzt-probe.js <aus.mp4> "p1 p53 p106" 270 4
 #         Zeitplan     python3 film/zahnarzt.py ; Vorschau  UNTER=1 node film/zahnarzt-vorschau.js <ordner> 270 8 4 ; Messung  node film/zahnarzt-messen.js
+#         Titelbild    node film/zahnarzt-titel.js ; Durchstossen  node film/zahnarzt-pruefe.js .1 ; Aufnahmeliste  python3 film/zahnarzt-aufnahme.py
 #         vorher       export NODE_PATH=$(npm root -g)
 # Modelle, Texturen und node_modules nie pushen.
 set -e; H="$(cd "$(dirname "$0")/.." && pwd)"; Z=${1:-/tmp/mhdata}; cd "$H"

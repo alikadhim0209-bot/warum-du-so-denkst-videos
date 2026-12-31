@@ -27,6 +27,8 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 **Erster Kommentar:** Ganz ehrlich: Hast du laut mitgezählt? Und bis wohin?
 
 ## Drei Teile (TikTok, Instagram, YouTube Shorts)
+„Teil 2 folgt“ und „Teil 3 folgt“ stehen nur im Text, nie im Bild.
+
 Zeiten sind geschätzt und werden nach der Aufnahme neu gemessen: 0:00 bis 2:35, 2:35 bis 5:10, 5:10 bis Schluss.
 
 **Teil 1**
@@ -60,7 +62,7 @@ Zeiten sind geschätzt und werden nach der Aufnahme neu gemessen: 0:00 bis 2:35,
 - Erster Kommentar: Bis zu welcher Zahl hast du mitgezählt?
 
 ## Titelbild (1280 × 720)
-1. `titelbilder/zahnarzt-1.jpg`: „EINER ZU VIEL!“ Jonas liegt erschrocken im Stuhl, hinter ihm der Mann mit den riesigen Augen, daneben das Röntgenbild mit dem fremden Zahn.
-2. `titelbilder/zahnarzt-2.jpg`: „NICHT DEIN ZAHN!“ Der Mann groß und lächelnd, die Augen riesig hinter der Lupe, links das Röntgenbild. **Vorschlag**, weil man Augen und Zahn auch ganz klein sofort sieht.
+1. `titelbilder/zahnarzt-1.jpg`: „EINER ZU VIEL!“ Jonas liegt erschrocken im Stuhl, hinter ihm der Mann mit den riesigen Augen, daneben das Röntgenbild mit dem fremden Zahn. Ersatz.
+2. `titelbilder/zahnarzt-2.jpg`: „NICHT DEIN ZAHN!“ Der Mann groß, eine Gesichtshälfte im Schatten, die Augen riesig hinter der Lupe, links das Röntgenbild. **Wird genommen**, weil man Augen und Zahn auch ganz klein sofort sieht.
 
 Beide gibt es auch ohne Text: `zahnarzt-1-ohne-text.jpg` und `zahnarzt-2-ohne-text.jpg`. Kein Blut. Keins verrät die Regel, den Hals oder das Ende.
