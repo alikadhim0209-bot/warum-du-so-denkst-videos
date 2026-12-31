@@ -459,11 +459,11 @@ Eine Nacht, eine Wache. Wanduhr 3:10 (Bild 3), Bildschirm 3:31 (Bild 42), vor de
   - **Samira:** [barely audible] Ich sehe ihn nicht mehr.
   - *(danach stumm 1.4 s)*
   - Ton: Polster dehnt sich aus. Danach fast still
-- **99** · 7:30 · halbweit · 3.6 s · *Langsam dreht sie den Kopf zu uns. Hinter ihr in der Spiegelscheibe: die Kamera mit dem roten Licht, daneben der leere Stuhl. Er rückt an die Kamera heran. Und dann steht da jemand, zum ersten Mal aufrecht, bis unter die Decke.*
+- **99** · 7:30 · halbweit · 3.6 s · *Langsam dreht sie den Kopf zu uns. Hinter ihr in der Spiegelscheibe: die Kamera mit dem roten Licht, daneben der leere Stuhl. Er rückt an die Kamera heran. Und dann steht da jemand, zum ersten Mal auf den Beinen, krumm bis unter die Decke, der Kopf geknickt, die Arme lang und still.*
   - **Samira:** [whispers] Siehst du ihn?
   - *(danach stumm 2.0 s)*
   - Ton: Ein Stuhl kratzt, direkt neben uns, nur rechts. Dann ein nasses Einatmen
-- **100** · 7:34 · nah · 4.2 s · ***SCHRECK 8, der stärkste:** Er setzt sich. Zu uns. Wir fahren herum, sein Gesicht ist dicht neben uns. Die Dellen in der Haut sind Abdrücke von Ohren, eines neben dem anderen. Er redet nicht mehr. Er dreht den Kopf und lauscht an uns, die Zähne rutschen an den unteren Rand. Der Film endet, während er näher kommt.*
+- **100** · 7:34 · nah · 4.4 s · ***SCHRECK 8, der stärkste:** Er setzt sich. Zu uns. Schnitt, sein Gesicht ist dicht neben uns. Die Dellen in der Haut sind Abdrücke von Ohren, eines neben dem anderen. Er redet nicht mehr. Er dreht den Kopf und lauscht an uns, die Zähne rutschen an den unteren Rand. Der Film endet, während er näher kommt.*
   - Ton: SCHRECK: Knie krachen, Schreckschlag, tiefer verzerrter Schrei, Geigen reißen, fremde Stimme zum ersten Mal ganz am rechten Ohr. Klingt voll aus
 
 ---
@@ -547,7 +547,7 @@ Drei Stimmen, drei Menschen, ein Wesen. Vor dem Bauen Register in `bau/koepfe.py
 ### Der Beisitzer (neue Art `beisitzer`)
 **In einer halben Sekunde zu verstehen: ein viel zu langer Mann, der sitzt und dir das Gesicht zudreht. Einer, der seit hundert Jahren in Wartezimmern sitzt.** Kein Anzug, nichts Schwarzes (sonst denkt jeder an eine bekannte Figur). Ausgeleierter brauner Strickpullover, zu kurze Ärmel, Cordhose, an Knien und Gesäß blank gesessen, nackte lange Füße, Rücken krumm gewachsen, lange Hände auf den Knien. Sitzend so groß wie ein stehender Mensch. Er sitzt immer gleich, nur der Kopf bewegt sich.
 - **Kopf:** kahl, schmal, blass, heile Haut. **Keine Lippen:** Die Haut um den Mund ist vom ewigen Reden glatt weggewetzt, die Zähne liegen offen und reden ohne Pause. Für eine Frau, die Lippen liest, ist das das Schlimmste: Hier gibt es nichts zu lesen. Keine Augen, nur flache Mulden.
-- **Das Geheimnis der Mulden:** Es sind Abdrücke von Ohren, von allen, an die er sich je gelehnt hat. In Bild 62, 71, 85 und 87 sieht man nur unklare Dellen im Halbdunkel. Zwei sitzen genau dort, wo Augen wären, darum hält man sie erst für Augenhöhlen. Erst in Bild 100 erkennt man sie. Drei Fassungen als Probe: A flach, zucken leicht. B richten sich auf. C die Haut presst sich an unser Bild.
+- **Das Geheimnis der Mulden:** Es sind Abdrücke von Ohren, von allen, an die er sich je gelehnt hat. In Bild 62, 71, 85 und 87 sieht man nur unklare Dellen im Halbdunkel. Die Augenhöhlen selbst bleiben leer, dort sitzt nie ein Ohr. Erst in Bild 100 erkennt man die Abdrücke, durch Schatten, nicht durch Farbe: verschieden groß, gedreht, übereinander. Gewählt ist Fassung A: flach, sie zucken leicht.
 - **Steigerung:** 62 ganze Gestalt im blauen Halbdunkel. 71 dreimal kurz, immer näher. 85 Zähne nah. 87 er schweigt und lauscht, das ist schlimmer als das Reden. 100 er steht auf.
 - **Nicht komisch:** kein Grinsen (Mundwinkel gerade), nichts steht vom Kopf ab, Ohrabdrücke flach wie in Wachs gedrückt, nur 3 bis 4 mm Rand, unregelmäßig, verschieden groß, höchstens 14. Licht nur von der Seite, nie flach von vorn. Kein Blut, keine Wunde, keine Zunge im Vordergrund.
 - *Stimme:* nur das Gerede. Er sagt nie ein verständliches Wort.

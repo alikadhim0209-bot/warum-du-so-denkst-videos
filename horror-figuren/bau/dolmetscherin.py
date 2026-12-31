@@ -18,7 +18,7 @@ koepfe.KOEPFE.update({
     dict(jung=1, form='gerade', brauen=.042, braue='#7d6040', lidform='mandel', lid=.026, nase='punkte', ringe=1, stirn=0, ecken=0, kinn=0), dict(haut='#e6bd9c', lippe='#b4736a', wange='#d99f86', ringstark=.34, ring='#8a6468'), augen=dict(rp=.15, ri=.45, iris='#7d99a8', rand='#3a4c58'), mund=dict(zahn='#f3eddd')),
  'dolmetscherin.reuter': k(dict(kopf=[('rund', .55), ('breit', .35)], kiefer=[('breit', .45)], augen=[('gross', .55)], nase=[('breit', .42), ('knolle', .20)], mund=[('duenn', .22)], ohr=('klein', .8), wange=('pausbacken', .22), stirn=('normal', 1), koerper=[('bauch', .40), ('fass', .45), ('kurzhals', .45)]),
     dict(form='gerade', brauen=.054, braue='#33261f', lidform='normal', lid=.026, nase='breit', falten=1, ringe=0, ecken=0, kinn=0), dict(haut='#dba988', lippe='#a5675a', wange='#cf8e74', ringstark=.16, ring='#6a4640'), augen=dict(rp=.14, ri=.44, iris='#8a6034', rand='#38230f'), mund=dict(zahn='#ece4d0')),
- 'dolmetscherin.beisitzer': k(dict(kopf=[('lang', .30), ('hager', .7), ('schmal', .3)], kiefer=[('lang', .25), ('spitz', .4)], augen=('mittel', .4), nase=('flach', 1), wange=('hoch', .9), mund=('normal', 1), ohr=('klein', 1.0), koerper=[('rundruecken', 1.0), ('langbeinig', 2.1), ('schmal', .9), ('schwanenhals', .7)]),
+ 'dolmetscherin.beisitzer': k(dict(kopf=[('lang', .30), ('hager', .7), ('schmal', .3)], kiefer=[('lang', .25), ('spitz', .4)], augen=('mittel', .4), nase=('flach', 1), wange=('hoch', .9), mund=('normal', 1), ohr=('klein', 1.0), koerper=[('rundruecken', 1.0), ('langbeinig', 3.0), ('schmal', .9), ('schwanenhals', .7)]),
     dict(form='normal', brauen=.0001, braue='#d8bfa6', nase='gerade', falten=0, ecken=0, kinn=0), dict(haut='#d3b8a2', lippe='#c7a894', wange='#cfb19a', nagel='#b9a07e', nagelrand='#8d7656', ringstark=0)),
 })
 DO = {}
@@ -82,7 +82,7 @@ def kurzhaar(f, farbe, hell, seed=9):
     V = np.vstack(st['V']); f.dazu('haare', Teil(V, np.array(st['T']), np.vstack(st['C']), np.tile(f.nur('Head'), (len(V), 1)), kante=.22))
 def strickjacke(f, farbe, rand, hemd, hemdk):
     ny, hy = f.g('Neck')[1], f.g('Hips')[1]; m = lambda V: rumpfmaske(f, V, .95) & (V[:, 1] < ny - .02) | armteil(f, V, .96); t = fuell(f, m, lambda P: .13 + .10*(1 - gs(P[:, 1], hy - .3, hy + .9)), farbe, glatt=8, falten=.045); glatt_n(t, 6); saum(f, t, rand, .075); yt, yo = hy + 1.75, ny - .26; B = lambda u: .04 + .60*u**.85
-    u = np.linspace(0, 1, 34); q = np.linspace(-1, 1, 15); auf_flaeche(f, B(u)[:, None]*q[None]*1.08, np.tile((yt + (yo + .10 - yt)*u)[:, None], (1, 15)), hemd, .030 + .05*np.tile(u[:, None], (1, 15))**4, .5, 'hemd', [t])
+    u = np.linspace(0, 1, 34); q = np.linspace(-1, 1, 15); auf_flaeche(f, B(u)[:, None]*q[None]*1.08, np.tile((yt + (yo + .20 - yt)*u)[:, None], (1, 15)), hemd, .034 + .115*np.tile(u[:, None], (1, 15))**6, .5, 'hemd', [t])
     auf_flaeche(f, np.tile([-.035, 0, .035], (24, 1)), np.tile(np.linspace(yt + .05, yo - .30, 24)[:, None], (1, 3)), hemdk, np.tile([.03, .05, .03], (24, 1)), .6, 'hemd', [t])
     for sg in (-1, 1):   # Blende am Ausschnitt, laeuft unten in die Knopfleiste
         u = np.linspace(0, 1, 36); w = np.linspace(0, 1, 6); X = (B(u)[:, None] - .02 + .15*w[None])*sg; Y = np.tile((yt - .03 + (yo + .10 - yt)*u)[:, None], (1, 6)); hh = np.array([.02, .065, .072, .070, .06, -.02])
@@ -98,7 +98,7 @@ def strickjacke(f, farbe, rand, hemd, hemdk):
         y = yt - .12 - (4 - i)*.50; q = P[np.hypot(P[:, 0], P[:, 1] - y) < .2]
         if len(q): f.an('Spine1' if i > 2 else 'Spine' if i else 'Hips', dreh([(0, .06), (.045, .055), (.075, .04), (.08, 0)], 16, p=[0, y, q[:, 2].max() - .01], farbe='#5a3a20', rot=rotx(90)), name='knopf')
     for x in (-.80, .80): yy = np.linspace(hy + .0, hy + .66, 8); xx = np.linspace(-.34, .34, 6); auf_flaeche(f, x + np.tile(xx, (8, 1)), np.tile(yy[:, None], (1, 6)), rand, np.pad(np.full((6, 4), .055), 1, constant_values=-.03), .9, 'tasche', [t])
-    kragen(f, hemdk, .32, .38, auf=17, r0=.62, r1=.72); return t
+    kragen(f, hemdk, .19, .20, auf=27, r0=.60, r1=.70); return t
 def stoppeln(f, n, farbe, y0=6.36, sx=.17, sy=.075, seed=3):
     rng = np.random.default_rng(seed)
     for _ in range(n):
@@ -111,10 +111,11 @@ def martin():
     kurzhaar(f, '#7d6240', '#b3925f'); hose(f, '#4b3826', .11); schuhe(f, '#1d1a1a', '#3a3a40'); strickjacke(f, '#b98a3a', '#9a6f2b', '#a9c4dc', '#bcd3e6'); return f
 
 def schnauzer(f, farbe, seed=5):
-    rng = np.random.default_rng(seed)
+    rng = np.random.default_rng(seed); xs = np.linspace(-.235, .235, 25); o = lambda x: 6.775 - .30*x*x - .06*abs(x)   # dichter Grund, darauf kurze Haare
+    f.st.flaeche([(x, o(x) - .004) for x in xs] + [(x, o(x) - (.108 - .055*(abs(x)/.235)**2)) for x in xs[::-1]], farbe, .012)
     for sg in (1, -1):
-        for _ in range(120):
-            x = rng.uniform(.004, .235); o = 6.775 - .30*x*x - .06*x; y = rng.uniform(o - .075, o); L = rng.uniform(.045, .075); a = np.radians(np.interp(x, [0, .235], [-82, -38]) + rng.normal(0, 6)); f.st.strich([(sg*x, y), (sg*(x + .5*L*np.cos(a)), y + .5*L*np.sin(a)), (sg*(x + L*np.cos(a)), y + L*np.sin(a) - .004)], .013, farbe if rng.uniform() < .8 else '#5a4a40', 5, 'ende', heben=.018)
+        for _ in range(210):
+            x = rng.uniform(.004, .235); o = 6.775 - .30*x*x - .06*x; y = rng.uniform(o - .075, o); L = rng.uniform(.040, .060); a = np.radians(np.interp(x, [0, .235], [-82, -38]) + rng.normal(0, 6)); f.st.strich([(sg*x, y), (sg*(x + .5*L*np.cos(a)), y + .5*L*np.sin(a)), (sg*(x + L*np.cos(a)), y + L*np.sin(a) - .004)], .010, farbe if rng.uniform() < .72 else '#4a3a31', 5, 'ende', heben=.018)
 @do
 def reuter():
     f = Figur(dict(name='Reuter', makro=dict(gender=1, age=.66, muscle=.55, weight=.62, height=.56), kopf=1.08)); f.striche_gesicht(falten=1); schnauzer(f, '#2c211c'); f.augen().mund(); ny, hy = f.g('Neck')[1], f.g('Hips')[1]
@@ -132,6 +133,11 @@ def reuter():
         for j in range(3): a, b_ = i*4 + j, ((i+1) % n)*4 + j; T += [(a, b_, a+1), (a+1, b_, b_+1)]
     f.dazu('guertel', Teil(np.array(V), np.array(T), hexc('#141418'), np.tile(f.nur('Hips'), (len(V), 1)), kante=.8)); z = max(q[2] for q in V); f.an('Hips', quader(.34, .22, .05, (0, yb, z + .02), '#a9adb4'), name='schnalle'); return f
 
+def gerade_pulli(f, t, hy, ny):
+    """ausgeleiert: keine Taille. Der Rumpf haengt wie ein Sack von den Schultern, unten am weitesten, vorn eine Beule"""
+    W = np.asarray(t.W); arm = W[:, [i for i, n in enumerate(f.kn) if 'Arm' in n or 'Hand' in n]].sum(1); V = t.V; c = f.g('Spine'); y1 = ny - 1.35; m = (1 - gs(arm, .12, .45))*(1 - gs(V[:, 1], y1 - .7, y1 + .3))
+    q = (V[:, 1] > y1 - .5) & (V[:, 1] < y1) & (arm < .1); bx = np.percentile(np.abs(V[q, 0]), 97)*1.10; z = V[q, 2]; z0 = (z.max() + z.min())/2; bz = (z.max() - z.min())/2; a = np.arctan2(V[:, 0], V[:, 2] - z0); u = np.clip((y1 - V[:, 1])/(y1 - hy + .6), 0, 1)
+    ziel = (np.abs(np.sin(a)/(bx*(1 + .10*u)))**2.6 + np.abs(np.cos(a)/(bz*(1 + .22*u)))**2.6)**(-1/2.6)*(1 + .035*np.sin(a*5 + 3*u) + .03*np.sin(a*9 - 5*u) + .10*np.exp(-((u - .75)/.25)**2)*np.clip(np.cos(a), 0, 1)); r = np.hypot(V[:, 0], V[:, 2] - z0); n = np.maximum(r, ziel); k = 1 + m*(n/np.maximum(r, 1e-6) - 1); V[:, 0] *= k; V[:, 2] = z0 + (V[:, 2] - z0)*k
 @do
 def beisitzer():
     """zu lang, zu duenn, vom Sitzen krumm. Ausgeleierter brauner Strickpullover, Cordhose an Knien und Gesaess blank, nackte lange Fuesse"""
@@ -143,7 +149,7 @@ def beisitzer():
     f.Nk = normalen(f.V, _fb._fig.koerper()); f.Ng = f.glatte_normalen()
     hl = f.V[:, 1].min() + 1.35; t = fuell(f, lambda V: region(f, 'UpLeg', 'Leg', 'Hips', ab=.6) & (V[:, 1] > hl), lambda P: .15 + .10*gs(P[:, 1], f.g('Hips')[1] - 2, hl), '#6d5a3c', glatt=7, falten=.05); glatt_n(t, 4)
     C = np.tile(hexc('#6d5a3c'), (len(t.V), 1)); kn = f.g('LeftLeg'); a = np.abs(t.V[:, 0]); d = np.sqrt(((a - abs(kn[0]))/.75)**2 + ((t.V[:, 1] - kn[1] - .1)/1.0)**2 + ((t.V[:, 2] - kn[2] - .75)/.75)**2); g = np.clip(1.25 - d, 0, 1)[:, None]; h = gs(-t.V[:, 2], .2, .9)[:, None]*(gs(t.V[:, 1], hy - 1.2, hy - .2))[:, None]; g = np.maximum(g, h*.8); C = C*(1 - .80*g) + hexc('#b3a07c')*.80*g; t.C = C; saum(f, t, '#574629', .05)
-    m = lambda V: rumpfmaske(f, V, 1.15) & (V[:, 1] < ny - .10) | armteil(f, V, .80); t = fuell(f, m, lambda P: .20 + .30*(1 - gs(P[:, 1], hy - .6, hy + 1.5)), '#5f4230', glatt=9, falten=.085); glatt_n(t, 4); saum(f, t, '#4c3324', .10); halsbund(f, '#4c3324', tief=.10, breit=.03, r=.50); return f
+    m = lambda V: rumpfmaske(f, V, 1.15) & (V[:, 1] < ny - .10) | armteil(f, V, .80); t = fuell(f, m, lambda P: .20 + .30*(1 - gs(P[:, 1], hy - .6, hy + 1.5)), '#5f4230', glatt=9, falten=.085); gerade_pulli(f, t, hy, ny); glatt_n(t, 3); saum(f, t, '#4c3324', .10); halsbund(f, '#4c3324', tief=.10, breit=.03, r=.50); return f
 
 def baum(n): f = DO[n](); p = AUS + n + '.glb'; ny = f.g('Neck')[1]; f.fertig(p, sichtbar=(lambda V: (V[:, 1] < ny - .42) | (V[:, 1] > ny + .75)) if n == 'beisitzer' else None); return n, os.path.getsize(p)//1024
 if __name__ == '__main__':
