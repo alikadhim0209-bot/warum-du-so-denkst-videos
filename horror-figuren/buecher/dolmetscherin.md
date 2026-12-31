@@ -599,5 +599,5 @@ Zum Aufnehmen sind es drei Stimmen: Samira mit Erzählung 2273, Reuter 748, Mart
 - **Ganzer Film:** Übersetz das nicht. Er sitzt neben dir. (39 Zeichen, hält, was er verspricht)
 - **Andere Möglichkeiten:** „Lies den letzten Untertitel nicht.“ · „Alle hören eine fremde Sprache. Er spricht Deutsch.“
 - **Teile:** derselbe Titel mit „(Teil 1)“, „(Teil 2)“, „(Teil 3)“
-- **Titelbild:** eigenes Bild, 1280 × 720: Samira von vorn, entsetzt, hart beleuchtet. Neben ihr ein leerer Stuhl mit tiefer Mulde, dicht an ihrer Schulter. Schrift: „WER SITZT DA?“ (Ersatz „NICHT ÜBERSETZEN!“). Zeigt weder das Wesen noch den Trick mit der Schrift.
+- **Titelbild:** eigenes Bild, 1280 × 720: Samira von vorn, entsetzt, hart beleuchtet. Neben ihr ein leerer Stuhl mit tiefer Mulde, dicht an ihrer Schulter. Schrift: „NICHT ÜBERSETZEN!“ (Ersatz „WER SITZT DA?“). Zeigt weder das Wesen noch den Trick mit der Schrift.
 - **Erster Kommentar:** Hand aufs Herz: Hast du den letzten Satz gelesen, oder hast du rechtzeitig weggeschaut?

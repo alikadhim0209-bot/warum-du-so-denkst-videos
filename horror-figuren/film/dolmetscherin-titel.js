@@ -1,4 +1,4 @@
-// Titelbilder "dolmetscherin": node film/dolmetscherin-titel.js -> titelbilder/dolmetscherin-1.jpg (WER SITZT DA?), -2.jpg (Ersatz: NICHT UEBERSETZEN!), gleiches Bild, dazu -ohne-text.jpg (1280 x 720)
+// Titelbilder "dolmetscherin": node film/dolmetscherin-titel.js -> titelbilder/dolmetscherin-2.jpg (NICHT UEBERSETZEN!, wird genommen), -1.jpg (Ersatz: WER SITZT DA?), gleiches Bild, dazu -ohne-text.jpg (1280 x 720)
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), http = require('http'), R = path.join(__dirname, '../web'), AUS = path.join(__dirname, '../titelbilder');
 const T = [ // Name, Zeilen, Schrift x y, Groesse, Mitte des Lichts x y (Rest wird dunkler)
   ['titel2', ['WER', 'SITZT DA?'], [1250, 14], 104, [660, 430]], ['titel2', ['NICHT', 'ÜBERSETZEN!'], [1250, 14], 90, [660, 430]]];

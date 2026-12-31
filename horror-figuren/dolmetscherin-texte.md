@@ -82,7 +82,7 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 
 ## Titelbild (1280 × 720)
 Ein Bild, zwei Aufschriften: Samira hält sich mit beiden Händen den Mund zu und schaut auf den leeren Stuhl neben sich. Das Polster ist eingedrückt.
-1. `titelbilder/dolmetscherin-1.jpg`: „WER SITZT DA?“ **Wird genommen.** Der Titel sagt schon „Übersetz das nicht“.
-2. `titelbilder/dolmetscherin-2.jpg`: „NICHT ÜBERSETZEN!“ Ersatz.
+1. `titelbilder/dolmetscherin-2.jpg`: „NICHT ÜBERSETZEN!“ **Wird genommen.**
+2. `titelbilder/dolmetscherin-1.jpg`: „WER SITZT DA?“ Ersatz.
 
 Ohne Text: `dolmetscherin-ohne-text.jpg`. Kein Blut. Verrät weder das Wesen noch die Regel oder den Trick mit der Schrift.
