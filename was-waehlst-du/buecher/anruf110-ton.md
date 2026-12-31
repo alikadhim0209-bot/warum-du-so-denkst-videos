@@ -88,3 +88,8 @@ Fest ab Beginn der Einstellung laufen fast alle Bewegungen. Am Wort hängen die 
 - **Zu zweit, aber ein Klang:** Schritte und Schläge der zwei immer nur einmal, nie doppelt.
 - In E7 und am Ende von E17 fast still, nie ganz tot. Davon leben die Schrecke danach.
 - Der Film beginnt mit Ton in Bild 0 und endet mitten im Klingeln, ohne Ausblenden.
+
+## Beim großen Rechnen
+Das Bild ist seit 31.12. frei (Boss-Chat, b012936). Erst mit echten Stimmen neu rechnen, dann in voller Größe. Dabei noch ändern:
+- **E13:** Zunge dunkler und länger, damit sie nicht rund wirkt.
+- **E3, halbnah:** Zeigefinger bei beiden sichtbar strecken.
