@@ -60,4 +60,16 @@ Links und rechts gelten immer vom Zuschauer aus, von vorn gesehen.
 ## Watchtime (Regel 29)
 - Hook-Schild „Warum kippt hier alles?“ bis 1,9 s, oben, nie über Gesicht oder Untertitel.
 - Steigerung: 0 Kante, 10 Türknall, 17 Loch im Schloss, 26 unter der Bühne, 28 Zeitraffer, 33 Versuch, 44 Matchschnitt, 50 Einfrieren, 53 Turm fällt, 64 Keil, 69 Segel.
-- **Offen:** Vom Wort „Türkeil“ (63,78 s) bis zum Ende sind es 7,5 s, erlaubt sind 6 s. Ab „Keil weg“ (65,26 s) sind es 6,0 s. Die Zeiten wurden nicht geändert. Es fehlen 1,5 s, zu holen nur in den Pausen nach „Türkeil!“, nach „gerade!“ und nach „nicht.“ oder im Text.
+- **Gelöst (Büro):** „Bühne gerade!“ ist gestrichen, Pausen gekürzt. Neue Länge 69,75 s, vom Wort „Türkeil“ bis zum Ende 5,97 s. Alle Zeiten ab Nr. 25 in der Tabelle sind dadurch rund 0,5 bis 1,5 s früher; es gelten nur die Wortanker.
+
+## Nachtrag aus der Durchsicht der Testbilder
+- A: Kostüme in der Kiste sind nur bunte Hügel: echte Kleidungsstücke (Ärmel, Hut, Rüsche, Schal hängt über den Rand). Untertitel nicht auf dem Kistenrand. Umhang verdeckt den Unterarm der Lehrerin nicht, die Hand greift klar ins Leere.
+- B: Zuschauer wirken wie graue Puppen, ein anderer Stil als die Hauptfiguren: Köpfe weiß mit schwarzer Kontur, einfachere Gesichter, keine großen rosa Backen bei allen. Triangel größer und vor dunklem Grund (Stelle im Bild freihalten, Glanzpunkt). Unteres Drittel ist leerer Boden: Kamera tiefer oder näher. Drache weniger überstrahlt.
+- C: Keil klar als Türkeil lesbar (eine schräge Rampe, geriffelt, keine Käseecke), fest in der Faust. Bühne im Bild fast waagerecht, damit das Ergebnis zu sehen ist; Leiste an der Wand als Vergleich. Beine des Hausmeisters weniger leer: Kamera etwas näher.
+
+## Nachtrag vom Büro (ganzer Bau ist frei)
+- Türkeil: typische Keilform, flach und schräg, eine einfache Farbe, keine Zacken. In Nr. 25 klar unter der Tür zeigen.
+- Nr. 20: Die Triangel ist der Witz. Am Handy sofort zu sehen: größer, helles Metall, dunkler Hintergrund dahinter.
+- Weiße Hände mit schwarzem Rand bleiben.
+- Versuch vorsichtig wie im Text („viele“, „oft“).
+- „Bühne gerade!“ wird nicht mehr gesprochen: das Bild muss es zeigen (Bühnenkante liegt genau auf einer Linie mit der Holzleiste).

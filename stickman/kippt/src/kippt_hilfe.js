@@ -27,7 +27,7 @@ const ZT = new WeakMap();
 export function zeiten(plan) {
   if (!ZT.has(plan)) { const a = (w, n) => plan.an(w, n), e = (w, n) => plan.ende(w, n);
     ZT.set(plan, { buch: a('Bücher drunter') + 0.35, vor: a('Jetzt rollt er nach vorn') + 0.25, ziegel: a('Ziegel drunter') + 0.35, zurueck: a('Jetzt rollt er nach hinten') + 0.2, raus: e('Jetzt rollt er nach hinten') + 0.7,
-      turm0: e('Dann muss rechts Gewicht drauf') + 0.2, turm1: a('In einem echten Versuch') - 0.2, triangel: e('Nur noch die Triangel'), knall: e('Nur noch die Triangel') + 2.6, schief: a('Immer noch schief'), stiel: a('unter der Bühne', 1), keilweg: a('Mein Türkeil') - 0.05, faellt: a('Türkeil', 1) + 0.02, gerade: a('Bühne gerade'), wind: a('Der König', 2) - 0.35, ende: plan.dauer }); }
+      turm0: e('Dann muss rechts Gewicht drauf') + 0.2, turm1: a('In einem echten Versuch') - 0.2, triangel: e('Nur noch die Triangel'), knall: e('Nur noch die Triangel') + 2.6, schief: a('Immer noch schief'), stiel: a('unter der Bühne', 1), keilweg: a('Mein Türkeil') - 0.05, faellt: a('Türkeil', 1) + 0.02, gerade: a('Keil weg'), wind: a('Der König', 2) - 0.35, ende: plan.dauer }); }
   return ZT.get(plan);
 }
 const fallweg = (u) => (u < 1 ? u * u : 1 - 0.09 * Math.abs(Math.sin((u - 1) * 5.2)) * Math.exp(-(u - 1) * 3.2)); // Fall mit zwei kleinen Nachspruengen
