@@ -55,7 +55,7 @@ E = [
   'Er stellt den zweiten Koffer ab, richtet sich auf, sieht her und geht los.','jetzt fürchtet sie ihn','Kofferraum fällt zu, Schritte im Sand, werden schneller'),
  (1.3,.3,'weit',[('du','Das Haus sackt ab! Ich muss hier raus!','erschrocken, laut geflüstert',0)],'6',
   '**Das Bett rutscht.** Mit einem Ruck zieht es einen Meter zum Balkon hin und lässt eine dunkle Spur im Teppich. Der Nachttisch rutscht mit, die Lampe fällt und rollt. Der ganze Boden neigt sich. Dann ihr Gesicht.',
-  'Sie reißt beide Hände vor sich hoch und weicht aus.','sie glaubt, die Flut spült das Haus weg','**3. Schreck:** langes Knirschen, Bettfüße kreischen, die Lampe fällt'),
+  'Sie taumelt zur Seite, dann steht sie schräg, eine Hand an der Wand, das Gewicht auf einem Bein.','sie glaubt, die Flut spült das Haus weg','**3. Schreck:** langes Knirschen, Bettfüße kreischen, die Lampe fällt'),
  (.15,.25,'weit',[('du','A: über den Balkon, bevor alles absackt? Fünf Schritte bis zum Strand. Oder B: hier an der Tür warten? Da kommt er. Schreib A oder B, schnell!','flüstert, drängend, direkt zu uns',0)],'8, bis an ihre Zehen',
   '**Die Wahl, und man sieht beide Wege.** Zuerst DU genau in der Mitte zwischen beiden Türen. Bei „A“ der Balkon aus ihrer Sicht: rechts neben den Stühlen ist der Weg frei, Stufen, Sand, kein Mensch. Bei „B“ die Haustür, unter ihr wandert ein Schatten. Dann **0,7 s nah und groß ihre nackten Zehen: Die Fliesen reichen bis genau davor.** Dann wieder ihr Gesicht. Klein im Bild „A Balkon“ links, „B Tür“ rechts.',
   'Der lila Koffer steht vor der Schiene. Sie hält das Handy vor der Brust. Bei A und B dreht sie Kopf und Schultern mit.','zerrissen','Herz rast, Geigen steigen, Schritte ums Haus'),

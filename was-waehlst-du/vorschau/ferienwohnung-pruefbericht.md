@@ -15,14 +15,16 @@ Watchtime laut Prüfer: 6 von 6, der Ton zählt dabei als geplant. Er fand den F
 ## Wünsche vom Büro
 | Punkt | Jetzt |
 |---|---|
-| E19 | ein Biss, ganz zu, der Koffer ist weg. Danach ein Schlucken, die Lichterkette wird hineingezogen |
+| E19 | ein Biss in 4 bis 5 Bildern, ganz zu, der Koffer ist sofort weg. Danach ein Schlucken, die Lichterkette wird hineingezogen |
 | Sie bei E19 | zuckt zurück, reißt die Hände hoch, rennt aus dem Bild |
-| E16 | Nachttisch mit Schublade, Knauf und Beinen, Bett rutscht einen Meter, dunkle Spur im Teppich |
+| E16 | Sie taumelt schräg und fängt sich mit einer Hand an der Wand. Nachttisch mit Schublade, Knauf und Beinen, Bett rutscht einen Meter, dunkle Spur im Teppich |
 | E15 | Mann mit Kapuze stellt den Koffer ab, richtet sich auf, sieht her, geht los |
+| E22 | Augen weit, Blick zum Schloss, Gesicht größer |
 | E1 | Haken-Schrift liegt über den Haaren im freien Bild |
 
 ## Noch nicht gut oder nicht geprüft
 - E18: Sie steht weit hinten, ihr Gesicht ist klein.
-- E22 ist etwas weiter weg als Bild 1, der Sprung zum Anfang ist zu sehen.
+- E22 ist nicht ganz derselbe Ausschnitt wie Bild 1, der Sprung zum Anfang ist zu sehen.
+- E16, E19 und E22 wurden nach dem Prüfer noch einmal geändert und nur vom Bearbeiter angesehen. In E16 ist nicht sicher, ob die Hand die Wand genau berührt.
 - E10 zeigt den Zähler nicht, nur die Stühle. Er kommt in E11.
 - Lippen nur in Standbildern und kleinen Bögen gesehen. Gesicht noch nicht mit allen alten Figuren verglichen.
