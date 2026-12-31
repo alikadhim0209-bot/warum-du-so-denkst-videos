@@ -199,7 +199,7 @@ Der Film läuft in Echtzeit, von 23:52 Uhr bis kurz vor Mitternacht. Zu lesen is
   - **Der Arzt:** [pleading] Nur noch einmal. Dann dürfen Sie gehen.
   - *(danach stumm 0.6 s)*
   - Ton: Lampe summt
-- **40** · 2:48 · weit · 3.6 s · *Jonas rollt sich vom Stuhl. Die Ablage kippt, Metall scheppert über den Boden. Er rennt zur Tür und reißt an der Klinke.*
+- **40** · 2:48 · weit · 3.6 s · *Jonas rollt sich vom Stuhl, die Beine zuerst. Dabei kippt die Ablage um, Metall scheppert über den Boden. Er rennt zur Tür und reißt an der Klinke.*
   - Ton: Metall scheppert, schnelle Schritte, Klinke rüttelt
 - **41** · 2:51 · halbweit · 2.9 s · *Der Mann bleibt am Stuhl stehen und klopft leicht auf den Schlüsselbund an seinem Gürtel.*
   - **Der Arzt:** Den Schlüssel habe ich.
@@ -409,7 +409,7 @@ Der Film läuft in Echtzeit, von 23:52 Uhr bis kurz vor Mitternacht. Zu lesen is
   - Ton: Schalter fallen, Schritte in Gummischuhen, Regen
 - **101** · 7:21 · halbweit · 4.4 s · *Die Gestalt bleibt dicht hinter der Scheibe stehen. Weit unter dem Kinn beschlägt das Glas, als würde dort jemand atmen.*
   - Ton: Regen, ein Atemzug hinter Glas, Klack gegen die Scheibe
-- **102** · 7:26 · ab Hüfte · 7.5 s · *Regen läuft ihm übers Gesicht. Er flüstert nicht einmal.*
+- **102** · 7:26 · ab Hüfte · 7.5 s · *Regen läuft ihm übers Gesicht. Er hält sich selbst fest und flüstert nicht einmal.*
   - **Jonas (erzählt):** Er ist durch. Jetzt hat er einen eigenen Mund. Und der sucht den Nächsten, der laut zählt.
   - Ton: Regen, darunter ganz tiefer Ton
 - **103** · 7:33 · weit · 5.7 s · *Schnitt. Wir stehen jetzt drinnen, im dunklen Flur. Jonas ist draußen, klein hinter der verschlossenen Scheibe. Die Gestalt ist nicht mehr zu sehen. Rechts an der Wand schwach der Kalender mit dem Wasserzeichen. Direkt neben uns zählt es.*

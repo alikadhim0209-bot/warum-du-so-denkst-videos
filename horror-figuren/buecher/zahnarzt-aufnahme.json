@@ -1,0 +1,342 @@
+{
+ "modell": "eleven_v4",
+ "stuecke": [
+  {
+   "datei": "zahnarzt-arzt-korrektur",
+   "rolle": "korrektur",
+   "stimme": "Lucian – Velvet Voice",
+   "voice_id": "UHf453EvLVOvTUulToi3",
+   "zeilen": [
+    "Z23",
+    "Z66",
+    "Z78"
+   ],
+   "text": "[instantly] Dreißig.\n\n[instantly] Zwölf.\n\n[instantly] Dreiunddreißig.",
+   "zeichen": 69
+  },
+  {
+   "datei": "zahnarzt-jonas-zaehlt",
+   "rolle": "zaehlt",
+   "stimme": "Paul - Friendly but Confident",
+   "voice_id": "95KdOEhYVFqJAU4IIlRK",
+   "zeilen": [
+    "Z59",
+    "Z61",
+    "Z62",
+    "Z64",
+    "Z65",
+    "Z68",
+    "Z70",
+    "Z71",
+    "Z73",
+    "Z74",
+    "Z75",
+    "Z76",
+    "Z77"
+   ],
+   "text": "[flat] Vier.\n\n[flat] Fünf. Sechs. Sieben.\n\n[flat] Acht. Neun.\n\n[flat] Zehn. Elf.\n\n[flat] Dreizehn.\n\n[flat] Dreizehn. Vierzehn. Fünfzehn.\n\n[flat] Sechzehn. Siebzehn.\n\n[flat] Achtzehn. Neunzehn. Zwanzig.\n\n[flat] Einundzwanzig. Zweiundzwanzig. Dreiundzwanzig.\n\n[flat, faster] Vierundzwanzig. Fünfundzwanzig. Sechsundzwanzig.\n\n[flat, faster] Siebenundzwanzig. Achtundzwanzig. Neunundzwanzig.\n\n[flat, fast] Dreißig. Einunddreißig. Zweiunddreißig.\n\n[straining] Vierunddreißig.",
+   "zeichen": 470
+  },
+  {
+   "datei": "zahnarzt-erz",
+   "rolle": "erz",
+   "stimme": "Paul - Friendly but Confident",
+   "voice_id": "95KdOEhYVFqJAU4IIlRK",
+   "zeilen": [
+    "Z2",
+    "Z3",
+    "Z8",
+    "Z20",
+    "Z33",
+    "Z38",
+    "Z39",
+    "Z40",
+    "Z60",
+    "Z63",
+    "Z67",
+    "Z80",
+    "Z82",
+    "Z84",
+    "Z85"
+   ],
+   "text": "Sonntag, acht Minuten vor Mitternacht.\n\nEin Mensch hat zweiunddreißig Zähne. Bei mir ist da noch einer.\n\nIch hatte Zahnschmerzen, und nur hier brannte noch Licht.\n\nFalls du mitzählst: bitte leise.\n\nEr ist kein Arzt. Und in meinem Kiefer sitzt ein Zahn, der nicht mir gehört.\n\nDer Kittel ist geliehen. Er putzt hier.\n\nDer nächste Zettel hat dieselbe Nummer wie meiner.\n\nDurch die Tür hat er nach meiner Nummer gefragt. Ich habe sie laut gesagt.\n\nWer die Zahl dreimal sagt, ist verloren. Zweimal habe ich sie gesagt. Und jetzt zählt mein Mund von allein.\n\nIch rufe die Polizei. Aber aus meinem Mund kommen nur Zahlen.\n\nAufhören kann ich nicht. Aber verzählen kann ich mich.\n\nBei mir ist wieder alles vollzählig. Gezählt habe ich nur im Kopf.\n\nEr ist durch. Jetzt hat er einen eigenen Mund. Und der sucht den Nächsten, der laut zählt.\n\nIch habe nichts gesagt.\n\nAber du.",
+   "zeichen": 866
+  },
+  {
+   "datei": "zahnarzt-jonas-1",
+   "rolle": "jonas",
+   "stimme": "Paul - Friendly but Confident",
+   "voice_id": "95KdOEhYVFqJAU4IIlRK",
+   "zeilen": [
+    "Z4",
+    "Z6",
+    "Z9",
+    "Z11",
+    "Z13",
+    "Z16",
+    "Z18",
+    "Z21",
+    "Z22",
+    "Z25",
+    "Z26",
+    "Z28",
+    "Z31"
+   ],
+   "text": "[uneasy] Was ist? Warum hören Sie auf?\n\nWarum schließen Sie ab?\n\nKomisch. Seit ich hier liege, tut nichts mehr weh.\n\nWie bitte?\n\n[shocked] Der hat sich bewegt!\n\nUnd wem gehört der?\n\nSagen Sie mir doch einfach, wie viele.\n\n[hesitant] Eins. Zwei. Drei.\n\nAchtundzwanzig. Neunundzwanzig. Einunddreißig.\n\nDreißig. Einunddreißig. Zweiunddreißig.\n\n[hesitant] Dreiunddreißig.\n\n[scared] Zweimal was?\n\n[whispers] Wer sind Sie?",
+   "zeichen": 416
+  },
+  {
+   "datei": "zahnarzt-jonas-2",
+   "rolle": "jonas",
+   "stimme": "Paul - Friendly but Confident",
+   "voice_id": "95KdOEhYVFqJAU4IIlRK",
+   "zeilen": [
+    "Z37",
+    "Z41",
+    "Z43",
+    "Z47",
+    "Z51",
+    "Z54",
+    "Z56",
+    "Z58"
+   ],
+   "text": "[shouting] Hallo! Ist da jemand?\n\n[whispers] Und dann hatte ich ihn.\n\n[whispers] Was ist das für ein Zahn?\n\nUnd warum ich?\n\n[angry] Und jetzt soll ich das machen?\n\n[firmly] Ich sage die Zahl nie wieder.\n\n[flat] Eins.\n\n[muffled, flat] Zwei. Drei.",
+   "zeichen": 245
+  },
+  {
+   "datei": "zahnarzt-jonas-3",
+   "rolle": "jonas",
+   "stimme": "Paul - Friendly but Confident",
+   "voice_id": "95KdOEhYVFqJAU4IIlRK",
+   "zeilen": [
+    "Z79"
+   ],
+   "text": "[quietly] Das war dreimal.",
+   "zeichen": 26
+  },
+  {
+   "datei": "zahnarzt-arzt-1",
+   "rolle": "arzt",
+   "stimme": "Lucian – Velvet Voice",
+   "voice_id": "UHf453EvLVOvTUulToi3",
+   "zeilen": [
+    "Z1",
+    "Z5",
+    "Z7",
+    "Z10",
+    "Z12",
+    "Z14",
+    "Z15",
+    "Z17",
+    "Z19",
+    "Z24",
+    "Z27",
+    "Z29",
+    "Z32"
+   ],
+   "text": "Einunddreißig. Zweiunddreißig.\n\n[softly] Da ist einer zu viel.\n\n[friendly] Damit uns keiner stört.\n\n[amazed] Mir auch nicht.\n\nFühlen Sie mal ganz hinten. Mit der Zunge.\n\n[relieved] Dann ist er es.\n\nZweiunddreißig gehören Ihnen. Der da nicht.\n\nZählen Sie selbst nach. Laut.\n\n[evasive] Das sage ich nicht gern.\n\n[embarrassed] Verzeihung. Ich höre jeden Fehler.\n\n[relieved] Das war zweimal.\n\n[gently] Einmal fehlt noch.\n\n[friendly] Zählen Sie noch einmal. Bitte.",
+   "zeichen": 459
+  },
+  {
+   "datei": "zahnarzt-arzt-2",
+   "rolle": "arzt",
+   "stimme": "Lucian – Velvet Voice",
+   "voice_id": "UHf453EvLVOvTUulToi3",
+   "zeilen": [
+    "Z34",
+    "Z35",
+    "Z36",
+    "Z42",
+    "Z44",
+    "Z45",
+    "Z46",
+    "Z48",
+    "Z49",
+    "Z50",
+    "Z52",
+    "Z53",
+    "Z55",
+    "Z57"
+   ],
+   "text": "[pleading] Nur noch einmal. Dann dürfen Sie gehen.\n\nDen Schlüssel habe ich.\n\n[calling] Da geht es nur ins Wartezimmer.\n\n[soothing] Keine Angst. Er probiert nur, ob er schon durchpasst.\n\n[quietly] Der erste. Von jemand anderem.\n\nWer neben ihm die Zahl sagt, zu dem kommt er.\n\n[slowly] Einmal, und er kommt. Zweimal, und er zählt mit. Dreimal, und er ist durch.\n\nSie haben geklingelt.\n\n[tired] Neunzehn Jahre hatte ich ihn. Zweimal habe ich die Zahl gesagt.\n\n[exhausted] Jede Nacht zählt er. Und vor der letzten Zahl halte ich mir den Mund zu.\n\n[softly] Nein. Sie bringen es zu Ende.\n\nSolange er nicht durch ist, kann er zu mir zurück.\n\n[sadly] Das habe ich auch gedacht.\n\n[whispers] Jetzt fängt er an.",
+   "zeichen": 700
+  },
+  {
+   "datei": "zahnarzt-arzt-3",
+   "rolle": "arzt",
+   "stimme": "Lucian – Velvet Voice",
+   "voice_id": "UHf453EvLVOvTUulToi3",
+   "zeilen": [
+    "Z69",
+    "Z72"
+   ],
+   "text": "[gently] Hände weg vom Mund.\n\n[whispers] Gleich ist es vorbei.",
+   "zeichen": 62
+  },
+  {
+   "datei": "zahnarzt-ding",
+   "rolle": "ding",
+   "stimme": "Lucian – Velvet Voice",
+   "voice_id": "UHf453EvLVOvTUulToi3",
+   "zeilen": [
+    "Z81",
+    "Z83"
+   ],
+   "text": "[deep, slow] Eins. Zwei. Drei.\n\n[deep, slow] Einunddreißig. Zweiunddreißig.",
+   "zeichen": 75
+  },
+  {
+   "datei": "zahnarzt-telefon",
+   "rolle": "tel",
+   "stimme": "Irene wise and confident",
+   "voice_id": "6BJSwM3QRbAChpMT6OLF",
+   "zeilen": [
+    "Z30"
+   ],
+   "text": "[calm] Hier ist Doktor Ilmrath. Sie hatten angerufen? Meine Praxis ist heute zu.",
+   "zeichen": 80
+  }
+ ],
+ "geraeusche": [
+  {
+   "datei": "zahn_klack",
+   "bild": "Bild 12, 16, 20, 22, 27, 54, 57, 62, 69, 77, 81 bis 84, 86, 90, 91, 97, 98, 101",
+   "sekunden": 1,
+   "text": "One single dry hard click of a tooth hitting a tooth, extremely close, as if inside the listener's own skull, bone conduction, very short, no reverb, no music, no voices"
+  },
+  {
+   "datei": "zaehne_schnappen",
+   "bild": "Bild 53, 106",
+   "sekunden": 1.2,
+   "text": "Jaws full of teeth snapping shut once, brutal hard bite, wet and bony, extremely loud and close, sharp attack, no music, no voices"
+  },
+  {
+   "datei": "zahn_naehmaschine",
+   "bild": "Bild 91",
+   "sekunden": 3,
+   "text": "Teeth chattering faster and faster like a sewing machine, dry and mechanical, very close, stops abruptly, no music, no voices"
+  },
+  {
+   "datei": "kiefer_haut",
+   "bild": "Bild 53, 62, 92, 106",
+   "sekunden": 3,
+   "text": "Jaw joint cracking twice, then tight wet skin stretching slowly from the inside, disgusting, very close, no music, no voices"
+  },
+  {
+   "datei": "stuhl_motor",
+   "bild": "Bild 37",
+   "sekunden": 2.5,
+   "text": "Electric dental chair motor whining up suddenly and very loud, then a hard metal clunk at the end stop, close, no music, no voices"
+  },
+  {
+   "datei": "ablage_scheppert",
+   "bild": "Bild 40, 73",
+   "sekunden": 2.5,
+   "text": "Steel instrument tray and a metal bucket crashing onto a hard floor, instruments scattering, small room, sharp attack, no music, no voices"
+  },
+  {
+   "datei": "aquarium",
+   "bild": "Bild 22, 46, 51, 52, 59, 68",
+   "sekunden": 8,
+   "text": "Quiet aquarium filter bubbling steadily in an empty waiting room at night, close, calm loop, no music, no voices"
+  },
+  {
+   "datei": "gummischuhe",
+   "bild": "Bild 34, 55, 58, 100",
+   "sekunden": 5,
+   "text": "Slow footsteps in rubber clogs on wet linoleum in an empty hallway, soft squeak on every step, a key ring swinging, no music, no voices"
+  }
+ ],
+ "sammlung": [
+  {
+   "was": "Regen am Fenster",
+   "name": "regen_fenster",
+   "bild": "3, 8, 16, 26, 35, 43, 44, 63, 65, 84, 99 bis 103"
+  },
+  {
+   "was": "Wanduhr",
+   "name": "wanduhr",
+   "bild": "3, 4, 10, 17, 26, 34, 78, 83"
+  },
+  {
+   "was": "Lampe summt",
+   "name": "neonroehre",
+   "bild": "2, 19, 39"
+  },
+  {
+   "was": "Lampenschalter",
+   "name": "lichtschalter_2, _4",
+   "bild": "1, 100"
+  },
+  {
+   "was": "Schlüssel, Bund",
+   "name": "schluessel_dreht, schluesselbund_1 bis _4",
+   "bild": "7, 41, 55, 93 bis 95, 98, 99"
+  },
+  {
+   "was": "Klinke",
+   "name": "klinke_ruettelt, klinke_1 bis _4",
+   "bild": "40, 43, 95"
+  },
+  {
+   "was": "Schläge gegen Glas",
+   "name": "faust_tuer_1 bis _4",
+   "bild": "44"
+  },
+  {
+   "was": "Papier",
+   "name": "papier",
+   "bild": "48, 49"
+  },
+  {
+   "was": "Stoff",
+   "name": "stoff",
+   "bild": "24, 30, 72"
+  },
+  {
+   "was": "Stuhl",
+   "name": "stuhl_1 bis _4",
+   "bild": "54, 61, 67"
+  },
+  {
+   "was": "Handy",
+   "name": "handy_vibriert, telefon_klingelt",
+   "bild": "31, 32"
+  },
+  {
+   "was": "Tropfen",
+   "name": "wassertropfen_1, _2",
+   "bild": "22, 29, 45, 96"
+  },
+  {
+   "was": "Atem Mann",
+   "name": "atem_mann",
+   "bild": "1, 25, 72, 94, 96, 101"
+  },
+  {
+   "was": "Herzschlag, Herzrasen",
+   "name": "herzschlag_handy, herzrasen_handy",
+   "bild": "13, 28 bis 30, 38, 50, 54, 55, 57, 66, 71, 80, 94, 98, 99"
+  },
+  {
+   "was": "Körper fällt",
+   "name": "koerper_faellt_1, _2, _4",
+   "bild": "93"
+  },
+  {
+   "was": "Flur, leer",
+   "name": "klinikflur_1 bis _4",
+   "bild": "22, 97"
+  },
+  {
+   "was": "Schrecksekunden",
+   "name": "schreck_schlag, schrei_verzerrt, geigen_reissen, knochen_brechen",
+   "bild": "1, 27, 37, 53, 72, 92, 106"
+  },
+  {
+   "was": "Spannung",
+   "name": "spannung_steigt, drone_dunkel, schlag_tief",
+   "bild": "6, 32, 36, 47, 60, 70, 85, 86, 102, 106"
+  }
+ ]
+}

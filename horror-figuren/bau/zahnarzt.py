@@ -10,7 +10,7 @@ from plakat import glatt_gesicht, kuerze
 AUS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../web/modelle/za-')
 _fb.LINKS['an'] = False
 koepfe.KOEPFE.update({
- 'zahnarzt.jonas': k(dict(kopf=[('oval', .85)], kiefer=[('kantig', .55), ('grube', .30), ('spitz', .20)], augen=[('gross', .70), ('mandel', .12)], nase=[('gerade', .50), ('schmal', .25)], mund=[('voll', .42)], ohr=('klein', .4), wange=('hoch', .28), stirn=('niedrig', .75), koerper=[('v', .12)]),
+ 'zahnarzt.jonas': k(dict(kopf=[('oval', .85)], kiefer=[('kantig', .55), ('grube', .30), ('spitz', .20)], augen=[('gross', .70), ('mandel', .12)], nase=[('gerade', .50), ('schmal', .25)], mund=[('voll', .42)], ohr=('klein', .4), wange=('hoch', .28), stirn=('niedrig', .75), koerper=[('schmal', .30)]),
     dict(jung=1, form='gerade', brauen=.050, braue='#2a1a12', lidform='mandel', lid=.026, nase='punkte', wimpern=0, ecken=0, kinn=0, unter=0, mund=.012),
     dict(haut='#d9a27a', lippe='#b06a58', wange='#d58f6c', ringstark=0), augen=dict(rp=.16, ri=.47, iris='#4a2c18', rand='#1c0f08'), mund=dict(zahn='#fbf8f0')),
  'zahnarzt.kolbe': k(dict(kopf=[('breit', .55), ('flach', .25)], kiefer=[('breit', .30), ('kantig', .25)], augen=[('mittel', .75), ('haengend', .22)], nase=[('gerade', .40), ('breit', .22)], mund=[('duenn', .30), ('breit', .25)], ohr=('rund', .5), wange=[('flach', .35), ('hohl', .15)], stirn=('niedrig', .45), koerper=[('schwanenhals', .65), ('rundruecken', .30), ('fass', .35)]),
@@ -56,10 +56,13 @@ def kordel(f, farbe, basis):
     for x, l in ((-.30, 1.15), (.32, 1.0)): ys = np.linspace(ny - .52, ny - .52 - l, 12); P = np.array([[x + .03*np.sin(q*5), q, vorn(x, q) + .05] for q in ys]); V, T, C = _rohr(P, .032, hexc(farbe), 8); f.dazu('kordel', Teil(V, T, C, np.tile(f.nur('Spine2'), (len(V), 1)), kante=.5))
 @za
 def jonas():
-    f = Figur(dict(name='Jonas', makro=dict(gender=.92, age=.44, muscle=.36, weight=.38, height=.56), kopf=1.10)); glatt_gesicht(f); f.augen().mund(); ny, hy = f.g('Neck')[1], f.g('Hips')[1]
+    f = Figur(dict(name='Jonas', makro=dict(gender=.92, age=.44, muscle=.30, weight=.37, height=.56), kopf=1.10)); glatt_gesicht(f); f.augen().mund(); ny, hy = f.g('Neck')[1], f.g('Hips')[1]
     for x, y in ((-.62, 6.20), (-.55, 6.05)): pass
     wellenhaar(f, '#33211a', '#7a5138'); hose(f, '#33456b', .11); schuhe(f, '#dcdad2', '#efece4')
-    m = lambda V: rumpfmaske(f, V, .62) & (V[:, 1] < ny - .06) | armteil(f, V, .97); t = fuell(f, m, lambda P: .115 + .07*(1 - gs(P[:, 1], hy - .1, hy + 1.1)), '#c2562a', glatt=8, falten=.045); glatt_n(t, 6); saum(f, t, '#9c4320', .085); y = np.linspace(hy + .02, hy + .86, 9); x = np.linspace(-.86, .86, 11); auf_flaeche(f, np.tile(x, (9, 1)), np.tile(y[:, None], (1, 11)), '#b34e26', np.pad(np.full((7, 9), .07), 1, constant_values=-.03), .9, 'tasche', [t])
+    m = lambda V: rumpfmaske(f, V, .62) & (V[:, 1] < ny - .06) | armteil(f, V, .97); t = fuell(f, m, lambda P: .098 + .10*(1 - gs(P[:, 1], hy - .1, hy + 1.1)), '#c2562a', glatt=8, falten=.045); glatt_n(t, 6); saum(f, t, '#9c4320', .085); y = np.linspace(hy + .02, hy + .86, 9); x = np.linspace(-.86, .86, 11); auf_flaeche(f, np.tile(x, (9, 1)), np.tile(y[:, None], (1, 11)), '#b34e26', np.pad(np.full((7, 9), .07), 1, constant_values=-.03), .9, 'tasche', [t])
+    for q in f.teile['kleidung']:   # Jeans unter dem Pullover enger, sonst blitzt sie neben der Tasche durch
+        if q is t or np.ptp(q.V[:, 1]) < 1: continue
+        c = f.g('Hips'); g = gs(q.V[:, 1], hy - .55, hy - .30); q.V[:, [0, 2]] = c[[0, 2]] + (q.V[:, [0, 2]] - c[[0, 2]])*(1 - .20*g)[:, None]
     kapuze(f, '#c2562a', '#a94a24'); kordel(f, '#efe6d6', [t]); return f
 
 def sprossen(f, n, farbe, seed=5):
