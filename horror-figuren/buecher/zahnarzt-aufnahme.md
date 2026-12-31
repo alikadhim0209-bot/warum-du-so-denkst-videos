@@ -1,5 +1,10 @@
 # Aufnahmeliste `zahnarzt`
 
+## ZUERST LESEN: Neue erste Sätze (31.12.2026, vom Büro bestätigt)
+Vor der Aufnahme eintragen in: Buch, diese Liste samt JSON, Untertitel. Zeichenzahl neu zählen. Sonst wird der alte Satz aufgenommen. Grund: Watchtime-Regel 29.
+- Bild 3, Jonas erzählt. Alt: „Sonntag, acht Minuten vor Mitternacht.“ **Neu: „Ein Mensch hat zweiunddreißig Zähne.“**
+- Bild 4, Jonas erzählt. Alt: „Ein Mensch hat zweiunddreißig Zähne. Bei mir ist da noch einer.“ **Neu: „Bei mir ist da noch einer. Aber die Zahl sagt er nicht.“**
+
 **Noch nichts aufgenommen, nichts erzeugt, keine Credits ausgegeben. Erst nach der ausdrücklichen Freigabe.** Maschinenlesbar in `zahnarzt-aufnahme.json`.
 
 ## Stimmen (Vorschlag, nur nach der Beschreibung ausgesucht, noch nicht angehört)
