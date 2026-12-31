@@ -1,0 +1,90 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "hinweis": "Echte Stimme kommt spaeter (ElevenLabs, Enno). Zeiten vorlaeufig geschaetzt aus fakten3d/videos/104-bruecke-lineal/timing.json",
+ "held": {},
+ "saetze": [
+  {
+   "text": "Schon wieder klatscht er flach auf die Brücke!"
+  },
+  {
+   "text": "Kopf runter."
+  },
+  {
+   "text": "Strich."
+  },
+  {
+   "text": "Weiter!"
+  },
+  {
+   "text": "Was soll das?"
+  },
+  {
+   "text": "Studenten messen die Brücke!"
+  },
+  {
+   "text": "Er ist der Kleinste."
+  },
+  {
+   "text": "Also ist er das Lineal!"
+  },
+  {
+   "text": "Für die ganze Brücke!"
+  },
+  {
+   "text": "Hält er das durch?"
+  },
+  {
+   "text": "Nein!"
+  },
+  {
+   "text": "Egal."
+  },
+  {
+   "text": "Dann tragen sie ihn eben!"
+  },
+  {
+   "text": "Dreihundertvierundsechzig Komma vier Längen."
+  },
+  {
+   "text": "Und ein Ohr!"
+  },
+  {
+   "text": "Jahrzehnte später wird die Brücke repariert."
+  },
+  {
+   "text": "Striche weg!"
+  },
+  {
+   "text": "Da kommt die Polizei."
+  },
+  {
+   "text": "Ärger?"
+  },
+  {
+   "text": "Nein!"
+  },
+  {
+   "text": "Sie will die Striche zurück!"
+  },
+  {
+   "text": "Damit meldet sie, wo es kracht."
+  },
+  {
+   "text": "Und der Weltverband für Normen?"
+  },
+  {
+   "text": "Der bestimmt sogar die Größe vom A-vier-Blatt!"
+  },
+  {
+   "text": "Er hat einen neuen Präsidenten."
+  },
+  {
+   "text": "Ist der sauer?"
+  },
+  {
+   "text": "Der Präsident ist das Lineal!"
+  }
+ ],
+ "enno": "[excited] Schon wieder klatscht er flach auf die Brücke! Kopf runter. Strich. Weiter! [curious] Was soll das? Studenten messen die Brücke! [amused] Er ist der Kleinste. Also ist er … das Lineal! [surprised] Für die ganze Brücke! [curious] Hält er das durch? … [amused] Nein! [mischievously] Egal. Dann tragen sie ihn eben! [proudly] Dreihundertvierundsechzig Komma vier Längen. Und … ein Ohr! [serious] Jahrzehnte später wird die Brücke repariert. Striche weg! [nervous] Da kommt die Polizei. … Ärger? [surprised] Nein! Sie will die Striche … zurück! Damit meldet sie, wo es kracht. [curious] Und der Weltverband für Normen? [serious] Der bestimmt sogar die Größe vom A-vier-Blatt! [nervous] Er hat einen neuen Präsidenten. Ist der sauer? … [excited] Der Präsident … ist das Lineal!",
+ "hook": "Nochmal hinlegen!"
+}
