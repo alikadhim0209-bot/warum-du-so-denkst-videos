@@ -61,3 +61,8 @@
 - Nr. 8 und 20: Bei „alle nach hinten" keine Figur durch Sitze oder Stangen, Füße fest am Boden.
 - „Rund zwei von drei" gilt nur für Menschen, die ein Kratz-Video sahen. Quelle in den ersten Kommentar.
 - Sparsam: höchstens zwei Helfer, keine doppelten Prüfrunden. Danach vorerst kein neuer Film (Island wartet bis nach dem 4.1., 17 Uhr).
+
+## Stand nach der ganzen Vorschau (31.12.)
+
+Alle 26 Einstellungen gebaut, 13 Mängel bearbeitet, Ton gemischt (jucken_betten.py), 67,65 s. Offen: Antwort vom Büro, Stimme Enno, Endfassung.
+Schwach geblieben: Schild in Nr. 1 blitzt nur kurz und klein; Bild ist bei 36 bis 37 s (schlafender Bäcker) und 48 bis 50 s (Schild und Lupe) am ruhigsten; Ben ist in Nr. 26 anfangs links angeschnitten; in Nr. 24 liegt "Kratzen." auf dem Hinterkopf; Klänge nur gemessen, nicht gehört (Kratzen ist aus Stoffgeräuschen gemacht).
