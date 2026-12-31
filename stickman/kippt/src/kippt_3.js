@@ -1,7 +1,7 @@
 // Folge "kippt", Nr. 10 bis 13: Links zu tief, unter der Buehne, Turm im Zeitraffer, Zylinder.
 import * as THREE from 'three';
 import { Kamera, klemm, weich, misch, stoss } from './folge.js';
-import { haltung, steht3, kniet3, mische3, v3, UP, aulaort, aula, aulatuer, kulisse, Buehne, Turm, Koenig, setzeKoenig, kostuemkiste, zustand, zeiten, lichtstaub, kegel, BEINE, Bau } from './kippt_hilfe.js';
+import { kram, haltung, steht3, kniet3, mische3, v3, UP, aulaort, aula, aulatuer, kulisse, Buehne, Turm, Koenig, setzeKoenig, kostuemkiste, zustand, zeiten, lichtstaub, kegel, BEINE, Bau } from './kippt_hilfe.js';
 import { V, TAU, w3, glatt, glattV, puls, figur, wanduhr, saal, staubwolke, hutding, notenblaetter } from './kippt_teile.js';
 
 // ---------- Nr. 10: "Links zu tief?" Bleistift zeigt links, wandert nach rechts, ihre Augen leuchten ----------
@@ -22,10 +22,10 @@ export function links(R, plan, S) {
 export function drunter(R, plan, S) {
   const o = aulaort(R, { sonne: [-4, 7, 8], kraft: 2.2, hemi: 1.45, fokus: [0, 0, 0.4] }), cam = new Kamera(70), sc = o.scene; aula(o); aulatuer(o); kulisse(o, { loch: true }); const b = new Buehne(o), T0 = new Turm(o, b), k = new Koenig(o), p = figur(o, 'papa'), T = zeiten(plan), zu = T.kiste, wolke = staubwolke(o, 7), riesel = lichtstaub(70, [-1.0, 1.0, 0.02, 0.42, -0.8, 0.8], { gross: 0.012, k: 1, farbe: 0xffe2b0 }); o.dazu(k.g); sc.add(riesel);
   // Kram unter der Buehne: Ball, Kreide, vergessener Fetzen. Nichts davon weist auf den Keil hin
-  const B = new Bau(o.W); B.geo('glanz', new THREE.SphereGeometry(0.09, 24, 16), { p: [-0.28, 0.09, -0.35], c: 0xffc62a }); B.geo('farbe', new THREE.TorusGeometry(0.0905, 0.008, 8, 32), { p: [-0.28, 0.09, -0.35], r: [0.4, 0.5, 0], c: 0xd8283c }); B.rohr('farbe', 0.016, 0.016, 0.11, [-0.5, 0.016, 0.42], { c: 0xfffdf6, n: 10, r: [Math.PI / 2, 0, 0.6] }); B.rohr('farbe', 0.016, 0.016, 0.09, [-0.36, 0.016, 0.5], { c: 0x7ad0ff, n: 10, r: [Math.PI / 2, 0, -0.5] }); o.dazu(B.fertig());
+  const B = new Bau(o.W); B.geo('glanz', new THREE.SphereGeometry(0.09, 24, 16), { p: [-0.28, 0.09, -0.35], c: 0xffc62a }); B.geo('farbe', new THREE.TorusGeometry(0.0905, 0.008, 8, 32), { p: [-0.28, 0.09, -0.35], r: [0.4, 0.5, 0], c: 0xd8283c }); B.rohr('farbe', 0.016, 0.016, 0.11, [-0.5, 0.016, 0.42], { c: 0xfffdf6, n: 10, r: [Math.PI / 2, 0, 0.6] }); B.rohr('farbe', 0.016, 0.016, 0.09, [-0.36, 0.016, 0.5], { c: 0x7ad0ff, n: 10, r: [Math.PI / 2, 0, -0.5] }); o.dazu(B.fertig()); kram(o, [['schwert', 0.3, 2.3, 0.35], ['eimer', 0.85, 1.95, 0.4, 0x2f8ee0], ['rolle', 0.1, 2.75, -0.2, 0x9a5fd8], ['buch', 0.75, 2.7, 0.5, 0x4fb85e]]);
   return { scene: sc, look: { ...o.look, vig: 0.4 }, cam, zeige(t) {
     const Z = zustand(t, plan), ruck = stoss(t, zu, 0.6, 5); b.zeige(Z); T0.zeige(Z, { t }); const r1 = zu - 0.58;
-    cam.stelle([[0, glatt([[S.ab, [-1.95, 0.3, 0.5]], [r1 - 0.1, [-1.0, 0.22, 0.34]], [r1 + 0.1, [-0.55, 0.3, 1.2]], [zu - 0.18, [0.2, 1.14, 4.35]], [S.bis, [0.24, 1.12, 4.15]]], t), glatt([[S.ab, [0.7, 0.24, -0.25]], [r1 - 0.1, [0.75, 0.24, -0.05]], [r1 + 0.1, [0.6, 0.4, 0.0]], [zu - 0.18, [0.44, 0.98, 0]], [S.bis, [0.45, 0.95, 0]]], t), glatt([[S.ab, 70], [r1, 70], [zu - 0.18, 58], [S.bis, 57]], t)]], t, { wackeln: 0.006, schlag: ruck * 1.0 });
+    cam.stelle([[0, glatt([[S.ab, [-1.95, 0.3, 0.5]], [r1 - 0.1, [-1.0, 0.22, 0.34]], [r1 + 0.1, [-0.55, 0.3, 1.2]], [zu - 0.18, [0.3, 1.14, 4.95]], [S.bis, [0.34, 1.12, 4.75]]], t), glatt([[S.ab, [0.7, 0.24, -0.25]], [r1 - 0.1, [0.75, 0.24, -0.05]], [r1 + 0.1, [0.6, 0.4, 0.0]], [zu - 0.18, [0.49, 0.98, 0]], [S.bis, [0.5, 0.95, 0]]], t), glatt([[S.ab, 70], [r1, 70], [zu - 0.18, 58], [S.bis, 57]], t)]], t, { wackeln: 0.006, schlag: ruck * 1.0 });
     setzeKoenig(k, Z, { wind: [0, -0.1, -0.1], kippt: [-0.05 * ruck, 0.05 * ruck], auge: [0.7, 0], krone: [0, 0.01 + 0.14 * Math.abs(ruck), 0.06 + 0.2 * ruck] });
     // Papa laesst die Kiste fallen und springt zurueck, Lehrerin zeigt drauf
     const ab = weich(zu - 0.14, zu + 0.02, t), pp = v3(1.42 + 0.06 * ab, 0.1 * Math.sin(Math.PI * klemm((t - zu) / 0.3)), 0.5), kh = Z.auf(0.52, 0.26, 0.55 + 0.9 * (1 - klemm(Z.turm))); p.zeige(steht3(p.s, pp, v3(-0.8, 0, 0.5).normalize(), { lehn: 0.02 - 0.08 * ab, hand: { l: v3(0.98, 1.42, 0.55).lerp(pp.clone().add(v3(-0.3, 0.95, 0.42)), ab), r: v3(1.0, 1.42, 0.12).lerp(pp.clone().add(v3(0.42, 1.0, 0.1)), ab) }, blick: v3(0.3, 0.9, 1.4) }), cam, t, { gesicht: t < zu ? { augen: 'gekniffen', mund: 'zaehne' } : { augen: 'weit', brauen: 'hoch', maul: 0.6 }, kopfopt: { stauch: 0.1 * ruck, schweiss: 1 } }); void kh;
@@ -39,7 +39,7 @@ export function zeitraffer(R, plan, S) {
   return { scene: sc, look: { ...o.look, vig: 0.36 }, cam, zeige(t) {
     const Z = zustand(t, plan), n = Math.max(1, Z.turm), g = Math.floor(n + 1e-6), u = n - g; b.zeige(Z); T0.zeige(Z, { t }); A.abend(Z.abend); uhr.stelle(Z.uhr); P.zeige(Z.saal); P.P.userData.stimmung(u > 0.02 ? 'luft' : 'ruhig');
     const f = weich(T.turm0 - 0.1, T.turm1 + 0.15, t), lan = Array.from({ length: 4 }, (_, i) => stoss(t, T.turm0 + 0.2 + ((i + 1 / 2.6) * (T.turm1 - T.turm0 - 0.2)) / 4, 0.4, 7)).reduce((a, x) => a + x, 0);
-    cam.stelle([[0, [misch(-0.3, -0.05, f), misch(1.7, 2.65, f ** 0.6), misch(5.7, 6.1, f)], [misch(0.1, 0.02, f), misch(1.1, 1.5, f), 0], misch(55, 57, f)]], t, { wackeln: 0.005, schlag: lan * 0.45 });
+    cam.stelle([[0, [misch(-0.3, -0.05, f), misch(1.7, 2.65, f ** 0.6), misch(6.6, 7.0, f) - 0.5 * klemm((t - T.turm1 - 0.05) / 0.9) ** 1.3], [misch(0.12, 0.08, f), misch(1.1, 1.5, f), 0], misch(56, 58, f)]], t, { wackeln: 0.005, schlag: lan * 0.45 });
     setzeKoenig(k, Z, { wind: [0, -0.1, -0.1], kippt: [-0.03 * lan, 0.03 * lan], auge: [0.6, -0.2 - 0.6 * f], krone: [0, 0.01 + 0.05 * Math.abs(lan), 0.06] });
     // Posen springen je Stufe weiter (Zeitraffer), dazwischen bewegen sich beide zuegig
     const pose = (i, e) => { const h = 1.05 + 0.18 * Math.min(4, i), s = i % 2 ? 1 : -1, pp = v3(1.5, 0, 0.42 + 0.08 * s), kopf = pp.clone().setY(1.2); return steht3(p.s, pp, v3(-0.6, 0, 0.7 + 0.2 * s).normalize(), { lehn: 0.02 + 0.05 * s, hand: { l: v3(1.0, Math.min(1.75, h), 0.62), r: v3(1.02, Math.min(1.7, h - 0.1 * s), 0.1) }, blick: v3(0.4, h + 0.4, 0.9) }); void kopf; };
@@ -72,7 +72,7 @@ export function zylinder(R, plan, S) {
 const an = (w, n) => (plan) => plan.an(w, n) - 0.06;
 export const TEIL3 = [
   { id: 'n10', ab: an('Links zu tief'), bau: links },
-  { id: 'n11', ab: an('Dann muss rechts'), bau: drunter },
-  { id: 'n12', ab: (plan) => plan.ende('Gewicht drauf') + 0.2, bau: zeitraffer },
+  { id: 'n11', ab: (plan) => plan.an('Dann muss rechts'), bau: drunter },
+  { id: 'n12', ab: (plan) => plan.ende('Gewicht drauf') + 0.3, bau: zeitraffer },
   { id: 'n13', ab: (plan) => plan.an('In einem echten Versuch') - 2.1, bau: zylinder },
 ];

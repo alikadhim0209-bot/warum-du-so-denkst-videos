@@ -46,6 +46,7 @@ def umrechnen(L, W, Z):
     """Klaenge von der englischen Filmzeit in die Zeit einer anderen Sprachfassung legen (Z = <folge>.de.json)"""
     A = np.array(Z['anker']); T = np.linspace(0, A[-1, 0], 20001); F = bruecke(A, T); um = lambda t: float(np.interp(t, F, T)); ende = A[-1, 1]; aus = []
     for E in L:
+        if 'stille' in E: aus.append({'stille': [um(x) for x in E['stille']]})
         if 'name' not in E: continue
         E = dict(E); t = wann(E, W); [E.pop(x, None) for x in ('wort', 'nr', 'ende', 'versatz')]; bett = 'bis' in E or ('von' in E and 't' not in E) or (E['name'] in BETTEN and 'dauer' not in E); neu = um(t) + min(t, 0)
         if bett:
@@ -76,7 +77,11 @@ def mische(stimme, L, W, ziel=-14.0, abstand=4.5, senke=3.0, grund=True):
         t, x, nm, b, g = spur(E, i, W, dauer); x = x * lin(.7); j = int(round(t * SR)); a = max(0, -j); j = max(0, j); m = min(len(x) - a, n - j)
         if m <= 0: print(f'ACHTUNG: {nm} bei {t:.2f} s liegt ausserhalb der Folge'); continue
         (bett if b else ruf)[j:j + m] += x[a:a + m]; liste.append((t, m / SR, nm, b, g, bool(E.get('vorn'))))
-    if grund: bett += lin(-20) * wege(klang('raumton', dauer=dauer, seed=99), 0)[:n]  # nie digitale Stille zwischen den Betten
+    if grund:  # nie digitale Stille zwischen den Betten; {"stille": [von, bis]} nimmt den Grundton dort um 26 dB zurueck (Folge kippt, nach dem Pling)
+        leise = np.ones(n)
+        for E in L:
+            if 'stille' in E: leise[N(E['stille'][0]):N(E['stille'][1])] = lin(-26)
+        bett += lin(-20) * wege(klang('raumton', dauer=dauer, seed=99), 0)[:n] * uniform_filter1d(leise, N(.06))[:, None]
     # Sprache erkannt? Pegel der Stimme, rasch auf, langsam zu
     hv = huelle(v, 60); an = np.clip((hv + 34) / 12, 0, 1); an = uniform_filter1d(maximum_filter1d(an, N(.09)), N(.07)); vorn = np.zeros(n)
     for t, d, nm, b, g, vo in liste:

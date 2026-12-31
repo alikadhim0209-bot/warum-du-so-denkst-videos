@@ -1,7 +1,7 @@
 // Folge "kippt", Nr. 1 bis 4: Kante, Kostuemhaufen und Uhr, Schraege, Buecher.
 import * as THREE from 'three';
 import { Kamera, klemm, weich, misch, stoss } from './folge.js';
-import { haltung, steht3, kniet3, mische3, spur3, v3, UP, aulaort, aula, aulatuer, plakat, kulisse, Buehne, Koenig, setzeKoenig, kostuemkiste, zustand, zeiten, lichtstaub, striche, kegel, frageschild, BUEHNE, BEINE, KIPPWINKEL, KISTE } from './kippt_hilfe.js';
+import { kram, haltung, steht3, kniet3, mische3, spur3, v3, UP, aulaort, aula, aulatuer, plakat, kulisse, Buehne, Koenig, setzeKoenig, kostuemkiste, zustand, zeiten, lichtstaub, striche, kegel, frageschild, BUEHNE, BEINE, KIPPWINKEL, KISTE } from './kippt_hilfe.js';
 import { V, TAU, w3, achse, glatt, glattV, puls, figur, wanduhr, saal, pappmond, staubwolke } from './kippt_teile.js';
 
 // ---------- Nr. 1 und Nr. 26: Blick an der Kante. u = Sekunden seit Bild 0 (Nr. 26: u = t - plan.dauer, laeuft auf 0 zu) ----------
@@ -24,7 +24,7 @@ export function KOENIGSPIEL(u, Z) {
   return { wind: [misch(0.95, 0.12, ru), misch(-0.5 - 0.75 * weich(0.02, 0.2, u) + 0.05 * Math.sin(u * 9), -0.9, ru), misch(-0.3, -0.35, ru)], breite: 0.95, lang: 0.68, kippt: [0.05 + 0.1 * Math.exp(-3 * tl) * Math.sin(tl * 11) * ru, 0.1 * (1 - fall) + 0.03 * Math.sin(u * 21) * (1 - ru) + 0.07 * Math.exp(-2.2 * tl) * Math.sin(tl * 9) * ru], auge: [-0.55 + 0.2 * Math.sin(u * 17) * (1 - ru), misch(0.75, -0.5, ru)], krone: [-0.02, 0.05 + 0.015 * Math.sin(u * 19) + Math.max(0, kr), 0.26 + tl * 5] };
 }
 export function kante(R, plan, S, { zeit = (t) => t } = {}) {
-  const o = aulaort(R, { sonne: [-7, 8, 6], kraft: 2.3, hemi: 1.45, fokus: [-0.8, 0, 0] }), cam = new Kamera(68), sc = o.scene; aula(o, { links: false, klavier: false }); aulatuer(o); kulisse(o); const b = new Buehne(o), k = new Koenig(o), l = figur(o, 'lehrerin', { sonne: [-0.6, 0.65, 0.5] }); o.dazu(k.g); kostuemkiste(o); const wolke = staubwolke(o, 7);
+  const o = aulaort(R, { sonne: [-7, 8, 6], kraft: 2.3, hemi: 1.45, fokus: [-0.8, 0, 0] }), cam = new Kamera(68), sc = o.scene; aula(o, { links: false, klavier: false }); aulatuer(o); kulisse(o); const b = new Buehne(o), k = new Koenig(o), l = figur(o, 'lehrerin', { sonne: [-0.6, 0.65, 0.5] }); o.dazu(k.g); kostuemkiste(o, { schild: 'gross' }); const wolke = staubwolke(o, 7);
   o.dazu(kegel([2.6, 5.4, -3.2], [-0.4, 0.5, 0.1], 1.5, { farbe: 0xffe6b4, k: 0.2, r0: 0.12 })); const staub = lichtstaub(90, [-2.2, 2.4, 0.4, 3.2, -2.4, 1.2], { gross: 0.013, k: 0.7 }); sc.add(staub); const zug = striche([[[0.25, 0.09, -0.26], [1.25, 0.09, -0.3], 0.013], [[0.3, 0.05, 0.22], [1.45, 0.05, 0.22], 0.015], [[0.3, 0.45, 0.02], [1.1, 0.47, 0.0], 0.009]], { k: 0.8 }); o.dazu(zug);
   return { scene: sc, look: { ...o.look, vig: 0.4 }, cam, zeige(t) {
     const u = zeit(t), Z = zustand(t, plan), K = Z.koenig; b.zeige(Z); cam.stelle(KANTENBLICK(u), t, { ...KANTENRUHE, schlag: (stoss(u, 0.73, 0.45, 5) + 0.6 * stoss(u, 0.78, 0.45, 6)) * 0.35 });
@@ -39,7 +39,7 @@ export function haufen(R, plan, S) {
   const o = aulaort(R, { sonne: [-6, 8, 7], kraft: 2.3, hemi: 1.5, fokus: [-1.4, 0, 0] }), cam = new Kamera(50), sc = o.scene; aula(o, { matten: false }); kulisse(o); const b = new Buehne(o), k = new Koenig(o), uhr = wanduhr(o); o.dazu(k.g); kostuemkiste(o); const staub = lichtstaub(70, [-3, 0.5, 0.6, 3.2, -3, 1.4], { gross: 0.012, k: 0.7 }); sc.add(staub);
   const T = zeiten(plan), an = S.ab, kt = plan.an('Neunzehn') + 0.36, sw = plan.an('vor der') - 0.12;
   return { scene: sc, look: { ...o.look, vig: 0.36 }, cam, zeige(t) {
-    const Z = zustand(t, plan), f = weich(sw, sw + 0.8, t), g = (t - an) / 2.5; b.zeige(Z); cam.stelle([[0, glatt([[an, [-1.98, 1.32, 2.5]], [sw, [-2.0, 1.36, 2.36]], [sw + 0.8, [-2.02, 1.5, 2.2]], [S.bis, [-2.03, 1.52, 2.1]]], t), misch([-1.68, 1.3, 0.15], [-2.36, 2.22, -4.9], f), misch(50, 31, f)]], t, { wackeln: 0.006, schlag: stoss(t, kt, 0.35, 8) * 0.25 });
+    const Z = zustand(t, plan), f = weich(sw, sw + 0.8, t), g = (t - an) / 2.5; b.zeige(Z); cam.stelle([[0, glatt([[an, [-1.98, 1.32, 2.5]], [sw, [-2.0, 1.36, 2.36]], [sw + 0.8, [-2.02, 1.5, 2.2]], [S.bis, [-2.03, 1.52, 2.1]]], t), misch([-1.68, 1.3, 0.15], [-1.58, 1.02, -4.9], f), misch(50, 47, f)]], t, { wackeln: 0.006, schlag: stoss(t, kt, 0.35, 8) * 0.25 });
     // Krone: faellt von oben genau auf den Kopf, huepft einmal nach und kippt schief
     const a = t - kt, y = a < 0 ? 5 * a * a - 0.0 : 0.09 * Math.abs(Math.sin(a * 13)) * Math.exp(-a * 7), sq = Math.exp(-Math.max(0, a) * 6) * Math.sin(Math.max(0, a) * 17) * (a > 0 ? 1 : 0);
     setzeKoenig(k, Z, { wind: [0.3 + 0.05 * Math.sin(t * 3), -0.15, -0.35], lang: 0.68, kippt: [0.05 + 0.05 * sq, 0.02 * Math.sin(t * 2.3) + 0.05 * sq], auge: a < -0.25 ? [-0.1 + 0.3 * Math.sin(t * 5), 0.7] : a < 0.5 ? [0.1, a < 0 ? 0.9 : 0.9 * Math.cos(a * 12) * Math.exp(-a * 3) - 0.6 * (1 - Math.exp(-a * 5))] : [0.6 * Math.sin((t - kt) * 2.4), -0.45], krone: [0.0, 0.03 + y, a < 0 ? a * 4 + 0.2 : 0.2 + 0.12 * sq] });
@@ -49,10 +49,10 @@ export function haufen(R, plan, S) {
 
 // ---------- Nr. 3: "Die ist schief!" Kamera legt sich mit ihrem Kopf in die Schraege ----------
 export function schief(R, plan, S) {
-  const o = aulaort(R, { sonne: [-6, 9, 8], kraft: 2.2, hemi: 1.5, fokus: [-0.4, 0, 0] }), cam = new Kamera(54), sc = o.scene; aula(o); aulatuer(o); kulisse(o); const b = new Buehne(o), k = new Koenig(o), l = figur(o, 'lehrerin', { sonne: [-0.4, 0.75, 0.6] }), m = pappmond(o), uhr = wanduhr(o); o.dazu(k.g); kostuemkiste(o); const staub = lichtstaub(70, [-2.5, 2.4, 0.4, 3.2, -2.4, 1.4], { gross: 0.013, k: 0.6 }); sc.add(staub);
+  const o = aulaort(R, { sonne: [-6, 9, 8], kraft: 2.2, hemi: 1.5, fokus: [-0.4, 0, 0] }), cam = new Kamera(54), sc = o.scene; aula(o); aulatuer(o); kulisse(o); kram(o, [['eimer', -0.78, 1.5, 0.4, 0x2f8ee0], ['schwert', -0.3, 1.75, 0.35], ['lampe', 0.12, 1.45, -0.3], ['rolle', -0.62, 1.98, 0.25, 0x9a5fd8]]); const b = new Buehne(o), k = new Koenig(o), l = figur(o, 'lehrerin', { sonne: [-0.4, 0.75, 0.6] }), m = pappmond(o), uhr = wanduhr(o); o.dazu(k.g); kostuemkiste(o); const staub = lichtstaub(70, [-2.5, 2.4, 0.4, 3.2, -2.4, 1.4], { gross: 0.013, k: 0.6 }); sc.add(staub);
   const A = plan.an('Die ist schief'), sch = plan.an('schief');
   return { scene: sc, look: { ...o.look, vig: 0.38 }, cam, zeige(t) {
-    const Z = zustand(t, plan), f = weich(A + 0.08, sch + 0.35, t); b.zeige(Z); cam.stelle([[0, [-0.4 + 0.05 * f, 1.0, 4.75 - 0.35 * weich(S.ab, S.bis, t)], [-0.4, 1.09, 0], 43]], t, { wackeln: 0.006, rollen: -KIPPWINKEL * 1.0 * f });
+    const Z = zustand(t, plan), f = weich(A + 0.08, sch + 0.35, t); b.zeige(Z); cam.stelle([[0, [-0.4 + 0.05 * f, 1.0, 4.55 - 0.35 * weich(S.ab, S.bis, t)], [-0.4, 1.09, 0], 43]], t, { wackeln: 0.006, rollen: -KIPPWINKEL * 1.0 * f });
     setzeKoenig(k, Z, { wind: [0.28, -0.15, -0.35], lang: 0.68, kippt: [0.05, 0.02 * Math.sin(t * 2.3)], auge: [0.5 * weich(A, A + 0.5, t) + 0.2 * Math.sin(t * 6), -0.4], krone: [0, 0.03, 0.2 + 0.02 * Math.sin(t * 4)] });
     // Lehrerin: haengt noch am Rand, reisst den Kopf zur Kamera herum und legt ihn genau so schraeg wie die Buehne
     const L = LEHRBAHN(2.4, Z, l.s), H = { ...L.H }, r = weich(S.ab + 0.02, S.ab + 0.26, t), q0 = H.kq; { const s = l.s, ax = v3(-1, 0.32 * r + 0.06, 0.1), h = Z.auf(-0.12, -0.2, 0.18); const G = haltung(s, { h, ax, vorn: v3(-0.1, -1, 0.35), blick: v3(-2, 1.12, 1.35).lerp(cam.position.clone(), r), kopfvor: 0.16, kopfab: 0.09 + 0.008 * Math.sin(t * 5), kippt: -0.02 - 0.3 * f, hand: { l: Z.auf(-0.56, 0.7, 0.05), r: Z.auf(-0.2, 0.6, 0.05 + 0.2 * f + 0.02 * Math.sin(t * 7)) }, fuss: { l: Z.auf(0.48, -0.32, 0.08), r: Z.auf(0.48, -0.08, 0.07 + 0.1 * puls(t, sch, sch + 0.5)) }, zehe: { l: v3(0.5, -0.8, 0), r: v3(0.5, -0.8, 0) }, pol: { al: v3(0, 0.4, 1), ar: v3(0.6, 0.6, 0.7), bl: v3(0, -1, 0.3), br: v3(0, -1, 0.5) } }); l.zeige(G, cam, t, { sa: v3(1, Math.tan(KIPPWINKEL) * f + 0.5 * (1 - f), 0.1), finger: { l: v3(-0.6, -0.1, 0.8) }, handnormale: { l: v3(0, 1, 0) }, gesicht: t < sch ? { augen: 'offen', brauen: 'hoch', mund: 'offen', sprechen: 0.35 + 0.35 * Math.sin(t * 19), blick: [0, 0] } : t < sch + 0.4 ? { augen: 'weit', brauen: 'hoch', maul: 0.6 } : { augen: 'halb', brauen: 'skeptisch', mund: 'schief', blick: [-0.5, 0.2] } }); }
@@ -84,7 +84,7 @@ export function buecher(R, plan, S) {
 const an = (w, n) => (plan) => plan.an(w, n) - 0.06;
 export const TEIL1 = [
   { id: 'n01', ab: () => 0, bau: kante, ueber: (c, t) => frageschild(c, t, undefined, { y: 150 }) },
-  { id: 'n02', ab: an('Neunzehn Minuten'), bau: haufen },
+  { id: 'n02', ab: (plan) => plan.an('Neunzehn Minuten'), bau: haufen },
   { id: 'n03', ab: an('Die ist schief'), bau: schief },
   { id: 'n04', ab: an('Also Bücher'), bau: buecher },
 ];

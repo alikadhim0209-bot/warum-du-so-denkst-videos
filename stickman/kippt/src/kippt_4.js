@@ -26,6 +26,8 @@ function raum(R, fokus = [0, 0, 0]) {
   o.dazu(B.fertig({ schatten: false })); B = new Bau(W);
   // Tisch
   B.geo('farbe', rund(1.9, 0.9, 0.06, 0.08, 0.015).rotateX(-Math.PI / 2), { p: [0, TH - 0.03, 0], c: 0xfff6e6 }); B.geo('kistenholz', rund(1.86, 0.86, 0.05, 0.07, 0.01).rotateX(-Math.PI / 2), { p: [0, TH - 0.083, 0], c: 0xd8954a }); for (const x of [-0.8, 0.8]) for (const z of [-0.33, 0.33]) B.stange('kistenholz', 0.032, [x, 0, z], [x * 0.96, TH - 0.09, z * 0.95], { c: 0xc88442 }); B.kasten('kistenholz', [1.6, 0.09, 0.03], [0, TH - 0.15, 0.36], { c: 0xc88442 });
+  // buntes Tischtuch haengt vorn bis kurz ueber den Boden: ruhige Flaeche, die Beine dahinter stoeren nicht
+  for (let i = -12; i <= 12; i++) B.rohr('farbe', 0.042, 0.05, TH - 0.12, [i * 0.074, (TH - 0.12) / 2 + 0.05, 0.4 + 0.012 * (i % 2)], { c: i % 2 ? 0xf28a5a : 0xffa06a, n: 10 }); for (let i = -11; i <= 11; i += 2) B.geo('farbe', new THREE.CylinderGeometry(0.045, 0.045, 0.012, 18).rotateX(Math.PI / 2), { p: [i * 0.074, 0.3 + 0.16 * (((i + 11) / 2) % 2), 0.47], c: 0xfff6e6 });
   o.dazu(B.fertig()); o.look = { ...o.look, vig: 0.24, bloom: 0.4, sat: 1.12 }; return o;
 }
 // ---------- Holzsteine ----------
@@ -90,8 +92,8 @@ export function stuetzen(R, plan, S) {
 }
 
 // ---------- 16 und 17 teilen sich eine Kamerafahrt: Kamera(16) = Tisch + HK * (Kamera(17) - Turmfuss) ----------
-const FAHRT = (plan) => { const a = plan.an('Den einfacheren') - 0.06, c = plan.an('Welchen') - 0.06, e = plan.an('Eine Minute') - 0.06; return (t) => { const u = t < c ? misch(0.86, 0, weich(a - 0.5, c + 0.9, t) / weich(a - 0.5, c + 0.9, c)) : -0.26 * weich(c - 0.35, e + 0.4, t) + 0.26 * weich(c - 0.35, e + 0.4, c); return u; }; };
-const KOPFLAGE = v3(-0.42, 0.13, -2.75); // Kopfmitte vom Kameraort aus, in beiden Einstellungen gleich
+const FAHRT = (plan) => { const a = plan.an('Den einfacheren') - 0.06, c = plan.an('Welchen'), e = plan.an('Eine Minute') - 0.06; return (t) => { const u = t < c ? misch(0.86, 0, weich(a - 0.5, c + 0.9, t) / weich(a - 0.5, c + 0.9, c)) : -0.26 * weich(c - 0.35, e + 0.4, t) + 0.26 * weich(c - 0.35, e + 0.4, c); return u; }; };
+const KOPFLAGE = v3(-0.44, 0.13, -2.75); // Kopfmitte vom Kameraort aus, in beiden Einstellungen gleich
 const blickpunkt = (fuss, k, u) => { const c = v3(-0.12 + 0.1 * u, 1.26 - 0.5, 5.35 + u), z = v3(-0.14, 0.9, 0); return [fuss.clone().addScaledVector(c, k), fuss.clone().addScaledVector(z, k)]; };
 const denkt = (plan, t, k) => ({ kippt: 0.2 + 0.05 * Math.sin(t * 1.4), augen: 'offen', blick: [0.75, 0.5 + 0.2 * Math.sin(t * 1.9)] , brauen: 'skeptisch', mund: Math.sin(t * 2.3) > 0.5 && !k ? 'schief' : 'klein' });
 
@@ -122,13 +124,13 @@ export function welchen(R, plan, S) {
 // 18: von hinter dem Turm in den klatschenden Saal, dann herum auf ihr eingefrorenes Laecheln; die Hand hinter dem Ruecken winkt den Papa weg
 const SITZ = v3(-0.02, 0, 2.95);
 export function klatscht(R, plan, S) {
-  const o = aulaort(R, { sonne: [-5, 8, 6], kraft: 1.9, hemi: 1.45, schatten: 7, fokus: [0.8, 0, 0.6] }), karte1 = o.K.sun.shadow.mapSize.set(1024, 1024), cam = new Kamera(56), sc = o.scene; aula(o, { klavier: false, reihen: 8, saal: true, vorhang: true, plakat: false }); aulatuer(o); kulisse(o, { loch: true, p: [-1.6, 0, -4.55] }); const b = new Buehne(o), T = new Turm(o, b), k = new Koenig(o), l = new Koerper(LOOKS3.lehrerin, { sonne: [-0.45, 0.7, 0.55] }), pa = new Koerper(LOOKS3.papa, { sonne: [-0.45, 0.7, 0.55] }); o.dazu(k.g); sc.add(l.g, pa.g);
+  const o = aulaort(R, { sonne: [-5, 8, 6], kraft: 1.9, hemi: 1.45, schatten: 7, fokus: [0.8, 0, 0.6] }), karte1 = o.K.sun.shadow.mapSize.set(1024, 1024), cam = new Kamera(56), sc = o.scene; aula(o, { klavier: false, matten: false, reihen: 8, saal: true, vorhang: true, plakat: false }); aulatuer(o); kulisse(o, { loch: true, p: [-1.6, 0, -4.55] }); const b = new Buehne(o), T = new Turm(o, b), k = new Koenig(o), l = new Koerper(LOOKS3.lehrerin, { sonne: [-0.45, 0.7, 0.55] }), pa = new Koerper(LOOKS3.papa, { sonne: [-0.45, 0.7, 0.55] }); o.dazu(k.g); sc.add(l.g, pa.g);
   const P = publikum(o, plaetze({ bis: 8, halb: 5, frei: (x, r) => r === 0 && Math.abs(x - SITZ.x) < 0.45 }), { stimmung: 'jubel' }), staub = lichtstaub(90, [-2, 3, 0.2, 3.4, -2, 3], { gross: 0.011, k: 0.6 }), ts = plan.an('Saal klatscht'); sc.add(staub);
   return { scene: sc, look: { ...o.look, vig: 0.32 }, cam, zeige(t) {
     const Z = zustand(t, plan), [auf, schlag] = KLATSCH(plan, t), u = weich(S.ab - 0.5, S.bis - 0.55, t), a = misch(-0.12, 2.3, u), rr = misch(3.5, 2.35, u), mi = v3(misch(0.95, 1.4, u), 0, misch(0, 0.5, u)); // Bogen aussen rechts herum
     cam.stelle([[0, [mi.x + rr * Math.sin(a) + 0.1, misch(1.95, 1.5, u), mi.z - rr * Math.cos(a)], [misch(0.95, 1.33, u), misch(1.25, 1.2, u), misch(1.2, 0.4, u)], misch(58, 50, u)]], t, { wackeln: 0.004, schlag: schlag * 0.05 }); const hopp = 0.03 * Math.abs(Math.sin(klemm(schlag, 0, 1) * Math.PI)); b.zeige(Z); T.zeige(Z, { wackel: 1.7 }); T.teile.forEach((q, i) => (q.position.y += hopp * (0.25 + i * 0.3))); setzeKoenig(k, Z, { auge: [0.5 * Math.sin(t * 6.8), 0.1] });
     P.userData.stimmung?.('jubel'); P.userData.zeig?.(t); P.userData.klatsch?.(t, auf); P.position.y = 0.018 * auf;
-    const s = l.s, p = v3(1.5, 0, 0.42), d = v3(0.1, 0, 1).normalize(), w = Math.sin(t * 21), wink = v3(1.3 + 0.03 * w, 0.8 + 0.05 * w, 0.08), v = v3(2.1, 1.12 + 0.03 * Math.sin(t * 5), 0.72), H = steht3(s, p, d, { hand: { l: v, r: wink }, blick: u > 0.55 ? cam.position.clone().lerp(v3(0.6, 1.5, 4), 0.25) : v3(0.4, 1.4, 4), kippt: 0.05 * Math.sin(t * 2.6), lehn: -0.03, y: 0, pol: { ar: v3(-1, 0.1, -0.5), al: v3(0.9, -0.8, -0.2) } });
+    const s = l.s, p = v3(1.5, 0, 0.42), d = v3(0.1, 0, 1).normalize(), w = Math.sin(t * 21), wink = v3(1.27 + 0.03 * w, 1.06 + 0.05 * w, 0.08), v = v3(2.1, 1.12 + 0.03 * Math.sin(t * 5), 0.72), H = steht3(s, p, d, { hand: { l: v, r: wink }, blick: u > 0.55 ? cam.position.clone().lerp(v3(0.6, 1.5, 4), 0.25) : v3(0.4, 1.4, 4), kippt: 0.05 * Math.sin(t * 2.6), lehn: -0.03, y: 0, pol: { ar: v3(-1, 0.1, -0.5), al: v3(0.9, -0.8, -0.2) } });
     l.zeige({ ...H, gesicht: { augen: t > S.bis - 1.0 && t < S.bis - 0.55 ? 'weit' : 'gross', brauen: 'hoch', mund: 'grinsen', blick: [t > S.bis - 1.0 && t < S.bis - 0.5 ? -0.9 : 0.1 * Math.sin(t * 3), 0], roetung: 0.3 }, kopfopt: { schweiss: weich(ts, ts + 0.8, t) }, finger: { r: v3(-0.35 + 0.3 * w, -1, -0.5), l: v3(0.25 + 0.12 * Math.sin(t * 9), 1, 0.2) }, handnormale: { r: v3(0, 0.3, -1), l: v3(0, 0, 1) } }, cam, t);
     // Papa huscht geduckt zu seinem Platz und setzt sich
     const g = weich(S.ab - 0.35, S.ab + 1.55, t), sp = pa.s, von = v3(0.55, 0, 1.35), zu = SITZ.clone().add(v3(0, 0, -0.3)), pp = von.clone().lerp(zu, g), dl = zu.clone().sub(von).normalize(), dreh = weich(S.ab + 1.45, S.ab + 1.85, t), sitzt = weich(S.ab + 1.7, S.ab + 2.1, t), dp = dl.clone().lerp(v3(0.12, 0, -1), dreh); dp.x += 0.7 * Math.sin(dreh * Math.PI); dp.normalize(); const li = seite(dp), schl = 0.05 + 0.2 * auf, KL = (q) => pp.clone().addScaledVector(dp, 0.42 * sp).addScaledVector(li, q * schl * sp).setY((0.98 - 0.14 * sitzt) * sp);
@@ -139,6 +141,6 @@ export function klatscht(R, plan, S) {
 const an = (w, n) => (plan) => plan.an(w, n) - 0.06;
 export const einstellungen4 = [
   { id: 'dach', ab: an('In einem echten Versuch'), bau: dach }, { id: 'stuetzen', ab: an('Auch da bauten'), bau: stuetzen }, { id: 'gruebelt', ab: an('Den einfacheren Trick'), bau: gruebelt },
-  { id: 'welchen', ab: an('Welchen'), bau: welchen }, { id: 'klatscht', ab: an('Eine Minute noch'), bau: klatscht },
+  { id: 'welchen', ab: (plan) => plan.an('Welchen'), bau: welchen }, { id: 'klatscht', ab: an('Eine Minute noch'), bau: klatscht },
 ];
 export const TEIL4 = einstellungen4;

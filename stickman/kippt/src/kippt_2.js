@@ -1,7 +1,7 @@
 // Folge "kippt", Nr. 5 bis 9: nach vorn, Luftzug, Ziegel, durchs Schloss, Klavier.
 import * as THREE from 'three';
 import { Kamera, klemm, weich, misch, stoss } from './folge.js';
-import { haltung, steht3, kniet3, mische3, v3, UP, aulaort, aula, aulatuer, plakat, kulisse, Buehne, Koenig, setzeKoenig, kostuemkiste, zustand, zeiten, lichtstaub, striche, BEINE, BUEHNE, zeichenschild, rund, Bau, vielfach } from './kippt_hilfe.js';
+import { kram, haltung, steht3, kniet3, mische3, v3, UP, aulaort, aula, aulatuer, plakat, kulisse, Buehne, Koenig, setzeKoenig, kostuemkiste, zustand, zeiten, lichtstaub, striche, BEINE, BUEHNE, zeichenschild, rund, Bau, vielfach } from './kippt_hilfe.js';
 import { V, TAU, w3, glatt, glattV, puls, figur, wanduhr, saal, holzkarren, ziegelstapel, notenblaetter, staubwolke, schnipsel, hutding } from './kippt_teile.js';
 const reden = (t, k = 0.35) => k + k * Math.sin(t * 19);
 
@@ -23,7 +23,7 @@ export function vorn(R, plan, S) {
 
 // ---------- Nr. 6: Luftzug, Tuer knallt, alle zucken; Hausmeister sucht unter den Stuehlen ----------
 export function luftzug(R, plan, S) {
-  const o = aulaort(R, { sonne: [-4, 9, 6], kraft: 2.0, hemi: 1.55, fokus: [0.5, 0, 0.6], schatten: 8 }), cam = new Kamera(56), sc = o.scene; aula(o, { plakat: false, matten: false, reihen: 8, saal: true }); const tu = aulatuer(o); kulisse(o); kostuemkiste(o); holzkarren(o, { p: [2.25, 0, 0.62], ry: -Math.PI / 2 + 0.35 });
+  const o = aulaort(R, { sonne: [-4, 9, 6], kraft: 2.0, hemi: 1.55, fokus: [0.5, 0, 0.6], schatten: 8 }), cam = new Kamera(56), sc = o.scene; aula(o, { plakat: false, matten: false, reihen: 8, saal: true }); const tu = aulatuer(o); kulisse(o); kostuemkiste(o); kram(o, [['rolle', -0.2, 2.3, 1.75, 0x9a5fd8], ['buch', -0.12, 1.86, 1.1, 0x3fb46a], ['eimer', -0.42, 2.72]]); holzkarren(o, { p: [2.25, 0, 0.62], ry: -Math.PI / 2 + 0.35 });
   const b = new Buehne(o), k = new Koenig(o), P = saal(o, { bis: 4, halb: 5, frei: (x, r) => r === 0 && x > -1.2 && x < 0.2 }), h = figur(o, 'hausmeister'), p = figur(o, 'papa'), l = figur(o, 'lehrerin'), hut = hutding(o, 0.28), nb = notenblaetter(o, 11); o.dazu(k.g); const T = zeiten(plan), zu = T.zug, r1 = S.ab + 0.32, r2 = zu + 0.42, st = lichtstaub(60, [-2, 3, 0.4, 3, -1, 3], { gross: 0.012, k: 0.6 }); sc.add(st);
   return { scene: sc, look: { ...o.look, vig: 0.36 }, cam, zeige(t) {
     const Z = zustand(t, plan), w = weich(r1, r1 + 0.24, t), z = weich(r2, r2 + 0.34, t), ruck = stoss(t, zu, 0.6, 5); b.zeige(Z); P.zeige(Z.saal); tu.userData.auf(Z.tuer);
@@ -65,11 +65,11 @@ export function ziegel(R, plan, S) {
 
 // ---------- Nr. 8: Koenig rollt rueckwaerts durch das gemalte Schloss ----------
 export function schloss(R, plan, S) {
-  const o = aulaort(R, { sonne: [-4, 8, 8], kraft: 2.2, hemi: 1.5, fokus: [0, 0, -0.4], schatten: 7 }), cam = new Kamera(52), sc = o.scene; aula(o); aulatuer(o); const ganz = kulisse(o), loch = kulisse(o, { loch: true }), b = new Buehne(o), k = new Koenig(o), p = figur(o, 'papa', { sonne: [-0.4, 0.75, 0.55] }), l = figur(o, 'lehrerin', { sonne: [-0.4, 0.75, 0.55] }), uhr = wanduhr(o); o.dazu(k.g); kostuemkiste(o);
+  const o = aulaort(R, { sonne: [-4, 8, 8], kraft: 2.2, hemi: 1.5, fokus: [0, 0, -0.4], schatten: 7 }), cam = new Kamera(52), sc = o.scene; aula(o); aulatuer(o); const ganz = kulisse(o), loch = kulisse(o, { loch: true }), b = new Buehne(o), k = new Koenig(o), p = figur(o, 'papa', { sonne: [-0.4, 0.75, 0.55] }), l = figur(o, 'lehrerin', { sonne: [-0.4, 0.75, 0.55] }), uhr = wanduhr(o); o.dazu(k.g); kostuemkiste(o); kram(o, [['lampe', 0.42, 1.7, -0.3], ['schwert', 0.05, 2.2, 0.35], ['eimer', -0.32, 1.95, 0.4, 0x2f8ee0], ['rolle', -0.62, 2.45, -0.2, 0x9a5fd8], ['buch', 0.45, 2.45, 0.5, 0x4fb85e]]);
   const T = zeiten(plan), tl = T.loch, ra = T.raus, sch = schnipsel(o, 26, [0xcfa8d8, 0xb890c8, 0x8a3a28, 0xf4e4c0]), wolke = staubwolke(o, 7), st = lichtstaub(60, [-2, 2, 0.3, 2.8, -2, 2], { gross: 0.012, k: 0.6 }); sc.add(st); const gk = ganz.g || ganz, lk = loch.g || loch;
   return { scene: sc, look: { ...o.look, vig: 0.36 }, cam, zeige(t) {
     const Z = zustand(t, plan), nach = t >= tl, f = weich(tl + 0.1, tl + 0.6, t) * (1 - weich(ra - 0.15, ra + 0.25, t)), g = weich(ra - 0.1, ra + 0.3, t), kr = stoss(t, tl, 0.5, 6), pl = stoss(t, ra + 0.12, 0.6, 5); b.zeige(Z); gk.visible = !nach; lk.visible = nach;
-    const p0 = misch([-0.05, 1.5, 4.9], [0.0, 1.42, 4.45], weich(S.ab, tl, t)), z0 = [-0.02, 1.02, -0.4]; cam.stelle([[0, misch(misch(p0, [0.05, 1.3, 1.55], f), [-0.1, 1.05, 4.35], g), misch(misch(z0, [0.05, 1.05, -3.4], f), [-0.35, 0.92, 0], g), misch(56, 58, g)]], t, { wackeln: 0.006, schlag: kr * 0.7 + pl * 0.6 });
+    const p0 = misch([-0.05, 1.5, 4.9], [0.0, 1.42, 4.45], weich(S.ab, tl, t)), z0 = [-0.02, 1.02, -0.4]; cam.stelle([[0, misch(misch(p0, [0.2, 1.38, 0.35], f), [-0.1 - 0.12 * klemm((t - ra) / 1.6), 1.05, 4.4 - 0.32 * klemm((t - ra) / 1.6)], g), misch(misch(z0, [0.05, 1.05, -3.4], f), [-0.35, 0.92, 0], g), misch(56, 58, g)]], t, { wackeln: 0.006, schlag: kr * 0.7 + pl * 0.6 });
     const sw = nach ? Math.exp(-(t - tl) * 1.1) * Math.sin((t - tl) * 8.5) : 0; setzeKoenig(k, Z, { wind: [0, -0.15, nach ? 0.35 * Math.exp(-(t - tl) * 3) : 0.75 * klemm(Z.koenig.v / 2)], kippt: [0.05 * Math.sin(t * 20) * (nach ? 0 : 1) + 0.16 * sw, 0.13 * sw], auge: [nach ? 0.6 * sw : 0.2 * Math.sin(t * 9), nach ? 0.2 : -0.7], krone: [0, 0.02 + 0.1 * Math.abs(kr), 0.1 + 0.4 * sw] });
     sch([0.05, 1.25, -2.62], nach ? t - tl : 0); wolke(v3(0.05, 0.1, -3.0), nach ? (t - tl) / 0.9 : 0, 0.9);
     // Lehrerin rennt links hinterher und greift ins Leere; schlaegt dann die Haende an die Wangen
@@ -109,7 +109,7 @@ export function klavier(R, plan, S) {
 const an = (w, n) => (plan) => plan.an(w, n) - 0.06;
 export const TEIL2 = [
   { id: 'n05', ab: an('Jetzt rollt er nach vorn'), bau: vorn },
-  { id: 'n06', ab: (plan) => plan.ende('nach vorn') + 0.2, bau: luftzug },
+  { id: 'n06', ab: (plan) => plan.ende('nach vorn') + 0.3, bau: luftzug },
   { id: 'n07', ab: an('Also Ziegel'), bau: ziegel },
   { id: 'n08', ab: an('Jetzt rollt er nach hinten'), bau: schloss },
   { id: 'n09', ab: an('Und was sucht'), bau: klavier },
