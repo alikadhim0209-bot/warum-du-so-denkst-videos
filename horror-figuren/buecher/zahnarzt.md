@@ -33,7 +33,7 @@ Der dreiunddreißigste Zahn ist der erste Zahn von jemand anderem. Er sitzt imme
 | Kurz vor dem Film, durch die Tür | Jonas | 1 | Der Zahn kommt zu ihm. Kolbe hat keine Schmerzen mehr | Bild 10, erklärt in Bild 50 |
 | 1:49 | Jonas | 2 | Der Zahn schlägt zu, wandert, zählt ab jetzt mit | Bild 26 und 27 |
 | Bild 50: Jonas will den Zettel ablesen | keiner | | Er presst die Lippen zu | Bild 50 |
-| 6:28 | Kolbe | 3 | Der Zahn springt zu ihm zurück und bricht durch | Bild 89 bis 92 |
+| 6:29 | Kolbe | 3 | Der Zahn springt zu ihm zurück und bricht durch | Bild 89 bis 92 |
 | Schluss | es wartet | | Der Zuschauer soll sie sagen | Bild 103 |
 
 Gesprochen fällt die Zahl im Film also **genau zweimal**: einmal von Jonas, einmal vom falschen Arzt. Erzähler und Ärztin sagen sie nie. Der Mann weicht dreimal aus: „Da ist einer zu viel“, „Der da nicht“, „Das sage ich nicht gern“.
@@ -187,7 +187,7 @@ Der Film läuft in Echtzeit, von 23:52 Uhr bis kurz vor Mitternacht. Zu lesen is
   - *(danach stumm 2.2 s)*
   - Ton: Geigen steigen, reißen ab
 
-# TEIL 2, 2:35 bis 5:10 (2:34)
+# TEIL 2, 2:35 bis 5:10 (2:35)
 
 ### 5. Da geht es nur ins Wartezimmer, 2:35
 - **37** · 2:35 · ab Hüfte · 2.3 s · ***SCHRECK 3:** Der Stuhl kracht nach hinten. Jonas kippt mit, das Handy fliegt aus seiner Hand unter den Schrank. Der Mann hat den Fuß auf dem Pedal.*
@@ -266,20 +266,20 @@ Der Film läuft in Echtzeit, von 23:52 Uhr bis kurz vor Mitternacht. Zu lesen is
   - **Der Arzt:** Wer neben ihm die Zahl sagt, zu dem kommt er.
   - *(danach stumm 0.5 s)*
   - Ton: Stuhl knarrt
-- **62** · 4:15 · ab Hüfte · 7.3 s · *Er hebt für jedes Mal einen Finger.*
+- **62** · 4:15 · ab Hüfte · 7.9 s · *Er hebt für jedes Mal einen Finger.*
   - **Der Arzt:** [slowly] Einmal, und er kommt. Zweimal, und er zählt mit. Dreimal, und er ist durch.
-  - *(danach stumm 1.0 s)*
+  - *(danach stumm 1.6 s)*
   - Ton: Nach jedem Satz ein leises Klacken aus Jonas’ Kiefer
-- **63** · 4:22 · halbweit · 5.2 s · *Jonas schiebt sich langsam an der Wand entlang, weg von ihm.*
+- **63** · 4:23 · halbweit · 5.2 s · *Jonas schiebt sich langsam an der Wand entlang, weg von ihm.*
   - **Jonas:** Und warum ich?
   - **Der Arzt:** Sie haben geklingelt.
   - *(danach stumm 1.4 s)*
   - Ton: Regen
-- **64** · 4:27 · ab Hüfte · 5.9 s · *Er zieht die Handschuhe aus. Darunter rote, rissige Hände vom Putzen. Die Lupenbrille nimmt er ab.*
+- **64** · 4:28 · ab Hüfte · 5.9 s · *Er zieht die Handschuhe aus. Darunter rote, rissige Hände vom Putzen. Die Lupenbrille nimmt er ab.*
   - **Der Arzt:** [tired] Neunzehn Jahre hatte ich ihn. Zweimal habe ich die Zahl gesagt.
   - *(danach stumm 0.5 s)*
   - Ton: Gummi schnalzt
-- **65** · 4:33 · weit · 6.5 s · *Durch das vergitterte Fenster, von draußen im Regen: grünes Licht, der eine sitzt, der andere steht an der Wand, dazwischen leere Stühle.*
+- **65** · 4:34 · weit · 6.5 s · *Durch das vergitterte Fenster, von draußen im Regen: grünes Licht, der eine sitzt, der andere steht an der Wand, dazwischen leere Stühle.*
   - **Der Arzt:** [exhausted] Jede Nacht zählt er. Und vor der letzten Zahl halte ich mir den Mund zu.
   - *(danach stumm 0.4 s)*
   - Ton: Regen vorn, Stimme leise und klar
@@ -288,23 +288,23 @@ Der Film läuft in Echtzeit, von 23:52 Uhr bis kurz vor Mitternacht. Zu lesen is
   - **Der Arzt:** [softly] Nein. Sie bringen es zu Ende.
   - *(danach stumm 0.7 s)*
   - Ton: Herzrasen (Handy) leise
-- **67** · 4:46 · halbweit · 4.8 s · *Der Mann steht auf und stellt sich in den Bogen. Der Weg ist zu.*
+- **67** · 4:47 · halbweit · 4.8 s · *Der Mann steht auf und stellt sich in den Bogen. Der Weg ist zu.*
   - **Der Arzt:** Solange er nicht durch ist, kann er zu mir zurück.
   - *(danach stumm 0.4 s)*
   - Ton: Stuhl, zwei Schritte
-- **68** · 4:51 · ab Hüfte · 6.1 s · *Jonas schüttelt den Kopf.*
+- **68** · 4:52 · ab Hüfte · 6.1 s · *Jonas schüttelt den Kopf.*
   - **Jonas:** [firmly] Ich sage die Zahl nie wieder.
   - **Der Arzt:** [sadly] Das habe ich auch gedacht.
   - *(danach stumm 0.8 s)*
   - Ton: Aquarium hört auf zu blubbern
-- **69** · 4:57 · halbweit · 4.2 s · *Es klackt. Einmal. Zweimal. Jonas’ Unterkiefer geht auf, langsam, ohne dass er es will. Er fasst danach.*
+- **69** · 4:58 · halbweit · 4.2 s · *Es klackt. Einmal. Zweimal. Jonas’ Unterkiefer geht auf, langsam, ohne dass er es will. Er fasst danach.*
   - Ton: Klack, Klack, sonst fast still
-- **70** · 5:01 · ab Hüfte · 4.9 s · *Die Stimme ist ganz ruhig. Seine Augen sind es nicht.*
+- **70** · 5:02 · ab Hüfte · 4.9 s · *Die Stimme ist ganz ruhig. Seine Augen sind es nicht.*
   - **Jonas:** [flat] Eins.
   - **Der Arzt:** [whispers] Jetzt fängt er an.
   - *(danach stumm 2.0 s)*
   - Ton: Tiefer Ton
-- **71** · 5:06 · halbweit · 3.6 s · *Jonas presst beide Hände auf den Mund. Zwischen den Fingern zählt es weiter.*
+- **71** · 5:07 · halbweit · 3.6 s · *Jonas presst beide Hände auf den Mund. Zwischen den Fingern zählt es weiter.*
   - **Jonas:** [muffled, flat] Zwei. Drei.
   - *(danach stumm 2.0 s)*
   - Ton: Dumpf durch die Hände, Herzrasen (Handy), reißt ab
@@ -315,21 +315,21 @@ Der Film läuft in Echtzeit, von 23:52 Uhr bis kurz vor Mitternacht. Zu lesen is
 - **72** · 5:10 · ab Hüfte · 2.6 s · ***SCHRECK 5:** Jonas drängt sich an ihm vorbei und rennt los. Eine rissige Hand schießt in seine Kapuze und reißt ihn zurück, sein Gesicht schnellt auf uns zu. Der Mund sagt freundlich die nächste Zahl.*
   - **Jonas:** [flat] Vier.
   - Ton: SCHRECK: Stoff reißt straff, Schreckschlag, Geigen reißen, Einatmen. Danach trocken das Wort
-- **73** · 5:12 · weit · 8.8 s · *Jonas reißt sich los und wirft den Putzwagen um. Eimer krachen zwischen die beiden, Wasser läuft über den Boden.*
+- **73** · 5:13 · weit · 8.8 s · *Jonas reißt sich los und wirft den Putzwagen um. Eimer krachen zwischen die beiden, Wasser läuft über den Boden.*
   - **Jonas (erzählt):** Wer die Zahl dreimal sagt, ist verloren. Zweimal habe ich sie gesagt. Und jetzt zählt mein Mund von allein.
   - Ton: Blecheimer krachen, Wasser, Schritte
-- **74** · 5:21 · halbweit · 3.4 s · *Jonas zieht die Schiebetür zu und klemmt den Hocker davor.*
+- **74** · 5:22 · halbweit · 3.4 s · *Jonas zieht die Schiebetür zu und klemmt den Hocker davor.*
   - **Jonas:** [flat] Fünf. Sechs. Sieben.
   - Ton: Schiebetür rollt, Hocker schlägt an
 - **75** · 5:25 · halbweit · 3.2 s · *Er kniet sich hin und zieht das Handy unter dem Schrank hervor. Der Bildschirm ist gesprungen, aber hell.*
   - **Jonas:** [flat] Acht. Neun.
   - Ton: Knie, Handy schabt
-- **76** · 5:28 · ab Hüfte · 7.5 s · *Das Handy am Ohr, auf dem gesprungenen Display steht „110“. Jemand hebt ab. Jonas will um Hilfe bitten und kann nur zählen. Dann wird das Display schwarz.*
+- **76** · 5:28 · ab Hüfte · 7.5 s · *Das Handy am Ohr, auf dem gesprungenen Display steht nur kurz „110“. Jemand hebt ab. Jonas will um Hilfe bitten und kann nur zählen. Dann wird das Display schwarz.*
   - **Jonas (erzählt):** Ich rufe die Polizei. Aber aus meinem Mund kommen nur Zahlen.
   - **Jonas:** [flat] Zehn. Elf.
   - *(danach stumm 0.7 s)*
   - Ton: Freizeichen, Knacken beim Abheben, leise Leitung, dann bricht sie ab
-- **77** · 5:35 · halbweit · 3.5 s · *Hinter dem Milchglas erscheint der Umriss des Mannes. Jonas verzählt sich vor Schreck.*
+- **77** · 5:36 · halbweit · 3.5 s · *Hinter dem Milchglas erscheint der Umriss des Mannes. Jonas verzählt sich vor Schreck.*
   - **Jonas:** [flat] Dreizehn.
   - **Der Arzt:** [instantly] Zwölf.
   - *(danach stumm 1.2 s)*
@@ -338,7 +338,7 @@ Der Film läuft in Echtzeit, von 23:52 Uhr bis kurz vor Mitternacht. Zu lesen is
   - **Jonas (erzählt):** Aufhören kann ich nicht. Aber verzählen kann ich mich.
   - *(danach stumm 0.8 s)*
   - Ton: Uhr tickt
-- **79** · 5:44 · weit · 5.6 s · *Die Schiebetür fährt auf, der Hocker rollt weg. Der Mann tritt ins Licht. Jonas legt das Handy hin, geht zum Stuhl und setzt sich. Freiwillig.*
+- **79** · 5:45 · weit · 5.6 s · *Die Schiebetür fährt auf, der Hocker rollt weg. Der Mann tritt ins Licht. Jonas legt das Handy hin, geht zum Stuhl und setzt sich. Freiwillig.*
   - **Jonas:** [flat] Dreizehn. Vierzehn. Fünfzehn.
   - Ton: Schiebetür, Hocker rollt, Schritte
 
@@ -347,19 +347,19 @@ Der Film läuft in Echtzeit, von 23:52 Uhr bis kurz vor Mitternacht. Zu lesen is
   - **Der Arzt:** [gently] Hände weg vom Mund.
   - **Jonas:** [flat] Sechzehn. Siebzehn.
   - Ton: Leder, Herzrasen (Handy)
-- **81** · 5:54 · weit · 4.0 s · *Senkrecht von oben, wie am Anfang: der Lichtkreis, die zwei darin. Der Kreis ist enger geworden.*
+- **81** · 5:55 · weit · 4.0 s · *Senkrecht von oben, wie am Anfang: der Lichtkreis, die zwei darin. Der Kreis ist enger geworden.*
   - **Jonas:** [flat] Achtzehn. Neunzehn. Zwanzig.
   - Ton: Stimme mit Raumhall, Klack nach jeder Zahl
-- **82** · 5:58 · ab Hüfte · 2.8 s · *Seine Lippen zählen stumm mit. Ihm laufen Tränen.*
+- **82** · 5:59 · ab Hüfte · 2.8 s · *Seine Lippen zählen stumm mit. Ihm laufen Tränen.*
   - **Der Arzt:** [whispers] Gleich ist es vorbei.
   - *(danach stumm 0.6 s)*
   - Ton: Klack, Klack im Takt
 - **83** · 6:01 · halbweit · 4.6 s · *Wanduhr: 23:58. Jonas redet mit ruhigem Mund und weinenden Augen.*
   - **Jonas:** [flat] Einundzwanzig. Zweiundzwanzig. Dreiundzwanzig.
   - Ton: Uhr und Klacken im selben Takt
-- **84** · 6:05 · weit · 3.6 s · *Von draußen durch Gitter und Regen: im einzigen hellen Zimmer des Hauses sitzen sich zwei Menschen ganz nah gegenüber, als würden sie beten.*
+- **84** · 6:06 · weit · 3.6 s · *Von draußen durch Gitter und Regen: im einzigen hellen Zimmer des Hauses sitzen sich zwei Menschen ganz nah gegenüber, als würden sie beten.*
   - Ton: Regen, das Klacken geht durch die Scheibe weiter
-- **85** · 6:09 · ab Hüfte · 4.7 s · *Jonas schaut nur noch auf die Lippen des Mannes. Sie sind genau im Takt.*
+- **85** · 6:10 · ab Hüfte · 4.7 s · *Jonas schaut nur noch auf die Lippen des Mannes. Sie sind genau im Takt.*
   - **Jonas:** [flat, faster] Vierundzwanzig. Fünfundzwanzig. Sechsundzwanzig.
   - Ton: Riser beginnt sehr leise
 - **86** · 6:14 · halbweit · 4.8 s · *Beide sind weit nach vorn gebeugt, Stirn an Stirn, wie bei einem Spiel.*
@@ -369,11 +369,11 @@ Der Film läuft in Echtzeit, von 23:52 Uhr bis kurz vor Mitternacht. Zu lesen is
   - **Jonas:** [flat, fast] Dreißig. Einunddreißig. Zweiunddreißig.
   - *(danach stumm 1.8 s)*
   - Ton: Alles reißt ab, nur Raumton
-- **88** · 6:24 · ab Hüfte · 4.0 s · *Jonas’ Kiefer zittert. Etwas drückt von innen gegen seine Lippen. Er zwingt den Mund in eine andere Form. Das Gesicht des Mannes ist scharf dahinter.*
+- **88** · 6:25 · ab Hüfte · 4.0 s · *Jonas’ Kiefer zittert. Etwas drückt von innen gegen seine Lippen. Er zwingt den Mund in eine andere Form. Das Gesicht des Mannes ist scharf dahinter.*
   - **Jonas:** [straining] Vierunddreißig.
   - *(danach stumm 0.3 s)*
   - Ton: Kein Ton außer der Stimme, nur leiser Raumton
-- **89** · 6:28 · ab Hüfte · 4.3 s · *Es kommt sofort. Er kann nicht anders. Danach steht sein Mund noch offen. Jonas’ Gesicht bleibt vorn im Halbprofil zu sehen.*
+- **89** · 6:29 · ab Hüfte · 4.3 s · *Es kommt sofort. Er kann nicht anders. Danach steht sein Mund noch offen. Jonas’ Gesicht bleibt vorn im Halbprofil zu sehen.*
   - **Der Arzt:** [instantly] Dreiunddreißig.
   - *(danach stumm 2.6 s)*
   - Ton: Das Wort trocken und nah, danach Stille
@@ -382,10 +382,10 @@ Der Film läuft in Echtzeit, von 23:52 Uhr bis kurz vor Mitternacht. Zu lesen is
   - *(danach stumm 2.6 s)*
   - Ton: Nur Raumton. Dann ein Klacken. Es kommt nicht mehr von Jonas
 
-### 10. Er ist durch, 6:37
-- **91** · 6:37 · ab Hüfte · 3.2 s · *Er drückt beide Hände auf den Mund. Es hilft nicht. Es klackt in ihm, schneller und schneller, und wandert nach unten zum Hals.*
+### 10. Er ist durch, 6:38
+- **91** · 6:38 · ab Hüfte · 3.2 s · *Er drückt beide Hände auf den Mund. Es hilft nicht. Es klackt in ihm, schneller und schneller, und wandert nach unten zum Hals.*
   - Ton: Klacken wie eine Nähmaschine, bricht ab
-- **92** · 6:40 · weit · 3.4 s · ***SCHRECK 6:** Er taumelt gegen die Lampe. Sie schwingt herum und wirft seinen Schatten riesig an die Wand. Im Schatten kippt sein Kopf nach hinten wie ein Deckel. Darunter klappt etwas auf, das Zähne hat.*
+- **92** · 6:41 · weit · 3.4 s · ***SCHRECK 6:** Er taumelt gegen die Lampe. Sie schwingt herum und wirft seinen Schatten riesig an die Wand. Im Schatten kippt sein Kopf nach hinten wie ein Deckel. Darunter klappt etwas auf, das Zähne hat.*
   - Ton: SCHRECK: Lampe schlägt, Halsknochen krachen, Kiefer kracht, verzerrter Schrei, Schreckschlag
 - **93** · 6:44 · halbweit · 3.2 s · *Er sackt hinter dem Stuhl zusammen, mit dem Rücken zu uns. Der Schlüsselbund rutscht über den Boden bis vor Jonas’ Schuhe. Die Lampe pendelt.*
   - Ton: Körper fällt, Bund schlittert, Lampe quietscht aus
@@ -393,30 +393,30 @@ Der Film läuft in Echtzeit, von 23:52 Uhr bis kurz vor Mitternacht. Zu lesen is
   - Ton: Atem Mann, Bund klirrt ganz leise, Herzrasen (Handy)
 - **95** · 6:52 · halbweit · 4.4 s · *Jonas schließt auf und geht rückwärts hinaus, den Blick auf dem Stuhl.*
   - Ton: Bund, Schlüssel dreht zweimal, Klinke
-- **96** · 6:56 · ab Hüfte · 6.2 s · *Im Flur bleibt er stehen. Die Zunge fährt einmal langsam unter der Wange entlang. Er atmet auf.*
+- **96** · 6:57 · ab Hüfte · 6.2 s · *Im Flur bleibt er stehen. Die Zunge fährt einmal langsam unter der Wange entlang. Er atmet auf.*
   - **Jonas (erzählt):** Bei mir ist wieder alles vollzählig. Gezählt habe ich nur im Kopf.
   - *(danach stumm 0.6 s)*
   - Ton: Aufatmen, Wasser tropft
-- **97** · 7:02 · weit · 4.8 s · *Jonas an der Haustür, er sucht den richtigen Schlüssel. Weit hinter ihm geht im Behandlungsraum das Licht aus.*
+- **97** · 7:03 · weit · 4.8 s · *Jonas an der Haustür, er sucht den richtigen Schlüssel. Weit hinter ihm geht im Behandlungsraum das Licht aus.*
   - **Das Ding:** [deep, slow] Eins. Zwei. Drei.
   - *(danach stumm 1.0 s)*
   - Ton: Stimme tief und nass aus der Ferne, nach jeder Zahl ein Klacken
-- **98** · 7:07 · ab Hüfte · 5.2 s · *Jonas’ Hände am Schloss. Der erste Schlüssel passt nicht. Der zweite auch nicht. Hinter ihm klackt es näher.*
+- **98** · 7:08 · ab Hüfte · 5.2 s · *Jonas’ Hände am Schloss. Der erste Schlüssel passt nicht. Der zweite auch nicht. Hinter ihm klackt es näher.*
   - Ton: Schlüssel kratzt, Klack, Klack, Herzrasen (Handy) laut
-- **99** · 7:12 · halbweit · 4.2 s · *Er reißt die Tür auf, springt hinaus, zieht sie zu und schließt von draußen ab.*
+- **99** · 7:13 · halbweit · 4.2 s · *Er reißt die Tür auf, springt hinaus, zieht sie zu und schließt von draußen ab.*
   - Ton: Schlüssel, Tür auf, Regen laut, Tür zu, Schlüssel zweimal, Herzrasen (Handy)
 - **100** · 7:17 · weit · 4.2 s · *Von der Straße: Jonas weicht in den Regen zurück. Hinter der Scheibe geht im Flur eine Lampe nach der anderen aus. Eine Gestalt kommt näher. Ihr Kopf liegt schief auf der Schulter.*
   - Ton: Schalter fallen, Schritte in Gummischuhen, Regen
 - **101** · 7:21 · halbweit · 4.4 s · *Die Gestalt bleibt dicht hinter der Scheibe stehen. Weit unter dem Kinn beschlägt das Glas, als würde dort jemand atmen.*
   - Ton: Regen, ein Atemzug hinter Glas, Klack gegen die Scheibe
-- **102** · 7:25 · ab Hüfte · 7.5 s · *Regen läuft ihm übers Gesicht. Er flüstert nicht einmal.*
+- **102** · 7:26 · ab Hüfte · 7.5 s · *Regen läuft ihm übers Gesicht. Er flüstert nicht einmal.*
   - **Jonas (erzählt):** Er ist durch. Jetzt hat er einen eigenen Mund. Und der sucht den Nächsten, der laut zählt.
   - Ton: Regen, darunter ganz tiefer Ton
 - **103** · 7:33 · weit · 5.7 s · *Schnitt. Wir stehen jetzt drinnen, im dunklen Flur. Jonas ist draußen, klein hinter der verschlossenen Scheibe. Die Gestalt ist nicht mehr zu sehen. Rechts an der Wand schwach der Kalender mit dem Wasserzeichen. Direkt neben uns zählt es.*
   - **Das Ding:** [deep, slow] Einunddreißig. Zweiunddreißig.
   - *(danach stumm 2.6 s)*
   - Ton: Die Stimme direkt am Ohr, dann wartet sie. Fast still, Regen nur hinter Glas
-- **104** · 7:38 · halbweit · 3.1 s · *Jonas legt den Finger auf die Lippen und schüttelt den Kopf. Er sieht genau in die Kamera.*
+- **104** · 7:39 · halbweit · 3.1 s · *Jonas legt den Finger auf die Lippen und schüttelt den Kopf. Er sieht genau in die Kamera.*
   - **Jonas (erzählt):** Ich habe nichts gesagt.
   - *(danach stumm 0.8 s)*
   - Ton: Fast still
@@ -424,7 +424,7 @@ Der Film läuft in Echtzeit, von 23:52 Uhr bis kurz vor Mitternacht. Zu lesen is
   - **Jonas (erzählt):** Aber du.
   - *(danach stumm 1.5 s)*
   - Ton: Alles still, nur Raumton
-- **106** · 7:44 · nah · 3.6 s · ***SCHRECK 7, der stärkste:** Es dreht sich von der Seite ins Bild. Der Kopf liegt schlaff zur Seite auf der Schulter. Darunter, wo der Hals war, sitzt ein zweiter Mund mit zwei vollen Reihen gerader Zähne. Er reißt auf und schreit. Der Film endet, während er auf uns zukommt.*
+- **106** · 7:45 · nah · 3.6 s · ***SCHRECK 7, der stärkste:** Es dreht sich von der Seite ins Bild. Der Kopf liegt schlaff zur Seite auf der Schulter. Darunter, wo der Hals war, sitzt ein zweiter Mund mit zwei vollen Reihen gerader Zähne. Er reißt auf und schreit. Der Film endet, während er auf uns zukommt.*
   - Ton: SCHRECK: tiefer Schrei ganz vorn, verzerrter Schrei, Geigen reißen, Zähne schnappen, Kiefer kracht, Schreckschlag. Klingt voll aus
 
 ---
@@ -468,8 +468,8 @@ Der Film läuft in Echtzeit, von 23:52 Uhr bis kurz vor Mitternacht. Zu lesen is
 | 3 | 2:35 | 37 | Der Stuhl kracht nach hinten |
 | 4 | 3:37 | 53 | Ein ganzes Gebiss drückt sich von innen gegen die Wange |
 | 5 | 5:10 | 72 | Hand in der Kapuze, der Mund sagt freundlich „Vier“ |
-| 6 | 6:40 | 92 | Im Schatten kippt der Kopf nach hinten, darunter gehen Zähne auf |
-| 7 | 7:44 | 106 | Der zweite Mund schreit neben uns und kommt auf uns zu |
+| 6 | 6:41 | 92 | Im Schatten kippt der Kopf nach hinten, darunter gehen Zähne auf |
+| 7 | 7:45 | 106 | Der zweite Mund schreit neben uns und kommt auf uns zu |
 
 Davor jeweils 0,5 bis 2,6 Sekunden fast still, nie ganz tot. Ausnahme Nr. 1: Der Film beginnt damit, davor nur 0,4 Sekunden Lampensummen. Dazwischen kleine Stiche: Handy schrillt (Bild 31), Klacken im Versteck (Bild 57). **Nr. 7 ist der stärkste:** Zum ersten Mal ist das Ganze zu sehen, und es ist auf unserer Seite der Tür.
 
@@ -477,7 +477,7 @@ Davor jeweils 0,5 bis 2,6 Sekunden fast still, nie ganz tot. Ausnahme Nr. 1: Der
 | Teil | Film | Länge | Erster Schreck | Offene Frage am Ende |
 |---|---|---|---|---|
 | 1 | 0:00 bis 2:35 | 2:35 | Lampe an, Gesicht verkehrt herum | Wer ist der Mann, und was passiert beim dritten Mal? |
-| 2 | 2:35 bis 5:10 | 2:34 | Stuhl kracht nach hinten | Jonas’ Mund zählt von allein. Wie hält er ihn auf? |
+| 2 | 2:35 bis 5:10 | 2:35 | Stuhl kracht nach hinten | Jonas’ Mund zählt von allein. Wie hält er ihn auf? |
 | 3 | 5:10 bis 7:48 | 2:38 | Hand in der Kapuze | keine, Schluss auf dem Schrei |
 
 Keine Tafel, kein Schwarz, kein Hinweis „Teil 2 folgt“ am Ende. Teil 2 und 3 erklären sich in ihrem ersten Erzählsatz selbst (Bild 38 und 73). Zeiten gerechnet mit 13 Zeichen je Sekunde, 0,55 Sekunden je Zeile und kleinen Pausen zwischen den Zahlen, nach der Aufnahme neu messen. Erlaubt sind 2:30 bis 2:58. **Reserve:** In Teil 1 und 2 dürfen diese stummen Stellen nach der Aufnahme zusammen um je rund 6 Sekunden wachsen: Teil 1 Bild 20 (+1,5), 29 (+1,5), 34 (+1,5), 35 (+1,5). Teil 2 Bild 46 (+1), 55 (+2), 56 (+1,5), 57 (+1,5).
@@ -551,5 +551,5 @@ Zum Aufnehmen sind es drei Stimmen: Jonas mit Erzählung 1933, der falsche Zahna
 ## Titel und Bild (Vorschlag)
 - **Ganzer Film:** Der Zahnarzt zählt 33 Zähne. Ein Mensch hat 32.
 - **Teile:** derselbe Titel mit „(Teil 1)“, „(Teil 2)“, „(Teil 3)“
-- **Titelbild:** eigenes Bild, 1280 × 720, wie in den ersten zwei Sekunden: der Mann mit den riesigen Augen hinter der Lupenbrille beugt sich über Jonas’ erschrockenes Gesicht, daneben leuchtet das Röntgenbild. Schrift: „EINER ZU VIEL“. Verrät weder die Regel noch den Hals.
+- **Titelbild:** eigenes Bild, 1280 × 720, wie in den ersten zwei Sekunden: der Mann mit den riesigen Augen hinter der Lupenbrille beugt sich über Jonas’ erschrockenes Gesicht, daneben leuchtet das Röntgenbild. Schrift: „EINER ZU VIEL“. Verrät weder die Regel noch den Hals. Kein Blut, keine offene Wunde.
 - **Erster Kommentar:** Ganz ehrlich: Hast du laut mitgezählt? Und bis wohin?
