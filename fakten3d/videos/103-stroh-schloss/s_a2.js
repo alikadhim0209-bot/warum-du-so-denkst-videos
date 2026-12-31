@@ -40,8 +40,8 @@ S('nase',4,null,0,luecke([3,'es'],[4,'Da'],.50),b=>{look(b);const O=amWall(b,{we
   return t=>{const zu=s1(t,T1+.02,T1+.18),la=s1(t,T2,T2+.25);const x=1.03-.20*zu;wo(n,x,1.20,PI/2-.08);n.pose({tief:.05-.03*zu,beugen:lerp(.46,.06,zu)+.05*la*abs(sin(t*11)),kopf:[lerp(-.30,-.16,zu)-.08*la,0,.05],versatz:[0,0,0],atem:sin(t*4)});n.fuss('l',n._p(.10,0,.10));n.fuss('r',n._p(-.10,0,-.14));n.updateMatrixWorld(true);
    H(n,hmix([[.17,.70,.28],[-.1,-1,.3],[0,0,-1],[1,.1,-.4],.2],[[.24,1.26,.30],[0,1,.1],[0,0,1],[1,-.6,-.2],.1,{spreiz:.4}],zu*(1-la*.0)),hmix([[.17,.70,.28],[-.1,-1,.3],[0,0,-1],[1,.1,-.4],.2],[[.06,1.18+.02*la*sin(t*12),.21],[-.7,.6,0],[0,0,-1],[.9,-.7,-.1],.15],zu));
    mf(n,t,[[0,'skepsis',1],[T1+.02,'schreck',1.1,.06],[T2,'lacht',1.15,.18]]);n.schau(V(2.1,1.28,1.18),.5);wind(n,[-.05*pulse(t,[T1+.12],.08,.35),0,0],t);L.schaukel(n,t,.10+.9*(t>T1?exp(-(t-T1)*2.2):0));n.gl();
-   const sch=pulse(t,[T1+.05],.10,.22);kuhLebt(k,t,{kau:t<T1-.3?1:.0,gier:0,kopf:.02-.16*sch,senk:-.30,ohr:sch,vor:0});
-   kamBahn(b,t,[[0,[1.36,1.46,3.75],[1.36,1.36,1.18],33],[T1,[1.34,1.44,3.45],[1.34,1.36,1.18],32],[T1+.35,[1.24,1.50,3.55],[1.24,1.40,1.18],35],[dr,[1.23,1.52,3.50],[1.23,1.41,1.18],35]]);b.fokus(null,{blende:0})}}),
+   const sch=pulse(t,[T1+.05],.10,.22);kuhLebt(k,t+.6,{kau:t<T1-.3?1:.0,gier:.10,kopf:.02-.16*sch,senk:-.30,ohr:sch,vor:0});
+   kamBahn(b,t,[[0,[1.38,1.46,3.85],[1.38,1.36,1.18],39],[T1,[1.34,1.44,3.80],[1.34,1.36,1.18],40],[T1+.22,[1.27,1.50,3.85],[1.27,1.40,1.18],41],[dr,[1.26,1.52,3.80],[1.26,1.41,1.18],41]]);b.fokus(null,{blende:0})}}),
 // ---------- 6 Die Kuh frisst ein Loch, er merkt nichts
 S('frisst',4,null,0,0,b=>{look(b);const O=amWall(b,{weite:4.5,ziel:[3,1.2,.8],nah:[2.9,2.4],gw:[5,3.5]});const m=L.bauer(b),tas=D.tasse(b),k=kuhAn(b,LO2[0]+1.17,.50,-1.85),lo=ST.loch(b,LO2,LR2,{zwei:true,tief:1.5}),dr=b.dauer,TL=b.zeit(4,'Loch'),bi=[b.zeit(4,'frisst'),b.zeit(4,'Kuh'),TL+.02,b.zeit(4,'Stroh')];
   bi.forEach((q,i)=>ST.ausbruch(b,60,[LO2[0],LO2[1]+.05,.05],q,{v:1.7,breit:1,vor:.7,saat:7+i}));const bu=ST.haufen(b,[.10,.08,.12],{n:150,l:.22,saat:8});

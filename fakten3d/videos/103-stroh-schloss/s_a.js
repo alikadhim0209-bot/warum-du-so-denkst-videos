@@ -7,13 +7,13 @@ export function ausbruchPose(m,tas,a){const v=stufe(-.42,.12,a),n=feder(a,.05,.1
   frei(m,'l',[.40+.02*w,1.06+.20*v+w,.40],[.35,.85,.35],[-.1,.1,1],[.9,-.5,-.2],.12,{spreiz:.55})}
 export function rahmenBild(b,{zeit='morgen',wand=true}={}){const O=OR.feld(b,{zeit,wand,loch:false,weite:5,ziel:[-.8,1.1,1],nah:[0,1.4],halme:2200,gw:[4,3]});return O}
 export default [
-S('platzt',null,null,0,0,b=>{look(b);const O=rahmenBild(b),lo=geheim(b),m=L.bauer(b),tas=D.tasse(b),ka=kanneAuf(b),k=kuhAn(b,1.62,.30,-PI/2),h=hook(b,'Da wohnt\njemand?!',{oben:.088,bis:1.18,breite:.52,akzent:'jemand?!'}),n=L.nachbarin(b),r=D.rad(b),hf=ST.haufen(b,[.50,.33,.40],{n:1300}),hb=ST.haufen(b,[.62,.20,.42],{n:700,saat:5});
+S('platzt',null,null,0,0,b=>{look(b);const O=rahmenBild(b),lo=geheim(b),m=L.bauer(b),tas=D.tasse(b),ka=kanneAuf(b),h=hook(b,'Da wohnt\njemand?!',{oben:.088,bis:1.18,breite:.52,akzent:'jemand?!'}),n=L.nachbarin(b),r=D.rad(b),hf=ST.haufen(b,[.50,.33,.40],{n:1300}),hb=ST.haufen(b,[.62,.20,.42],{n:700,saat:5});
   ST.ausbruch(b,300,[LO[0],LO[1],.05],i=>-.16,{v:4.6,breit:1.25,vor:.8,frei:(P,i)=>{const c=V(KAM0.p[0],KAM0.p[1],KAM0.p[2]),d=V(...P).sub(c),l=d.length();return l<.42}});ST.ausbruch(b,150,[LO[0],LO[1]+.3,.1],i=>-.05+.35*zufall(i,5),{v:2.4,breit:1.1,vor:.5,saat:4});ST.ausbruch(b,90,[LO[0],LO[1],.08],-.42,{v:2.4,breit:1.1,vor:.5,saat:17,frei:P=>V(...P).sub(V(...KAM0.p)).length()<.42});b.staubwolke([LO[0],LO[1]-.5,.1],{start:-.4,groesse:.35,n:8,farbe:'#d9b878'});
   const T1=b.zeit(1,'Aus')-.05,TH=b.zeit(1,'Bauer')+.02,TL=b.zeit(1,'Schlafanzug')+.10,TE=b.dauer,TP=b.zeit(1,'platzt'),TS=TL+.62,fall=.46,TA=TL-fall;kopfstroh(b,m,T1+.35,34);kopfstroh(b,m,TL,22,5);b.staubwolke([.3,.03,.95],{start:TL,groesse:.30,n:12,farbe:'#c9a878'});
   const hoch=.62;ST.ausbruch(b,110,[LO[0],LO[1]+.1,.12],TP-.06,{v:2.6,breit:1.2,vor:.8,saat:11});kopfstroh(b,m,TP,26,9);
-  // Kaffee schwappt: Tropfen mit eigener Flugbahn, bis sie den Boden erreichen
-  [[T1+.22,.12,1.52,.50],[TP+.12,-.20,2.02,.42],[TP+.52,-.24,2.02,.42],[TL+.02,-.10,1.36,1.18]].forEach(([T0,x,y,z],j)=>b.teilchen(22,'ballen',(i,t)=>{const a=t-T0-.05*zufall(i,80+j);if(a<0||a>.75)return null;const w=zufall(i,81+j)*6.28,v=.4+.7*zufall(i,82+j),Y=y+(1.0+1.1*zufall(i,83+j))*a-4.905*a*a;if(Y<.02)return null;return{p:[x+cos(w)*v*a,Y,z+sin(w)*v*a],s:.011+.010*zufall(i,84+j),a:1,c:[.085,.030,.008]}}));
-  return t=>{hf.visible=t<T1;hf.position.set(LO[0]+.14,.60,.40);hb.visible=!hf.visible;hb.position.set(LO[0]+.55,0,.12);lo.stell(0,.04);k.position.x=t<T1?1.45:2.15;k.position.z=t<T1?.52:.95;ka.rotation.y=t<T1?.36:.10;ka.position.x=ka.kl.position.x=t<T1?-.155:KA[0];kuhLebt(k,t,{gier:.10+.12*stufe(T1,T1+.4,t),kau:1,kopf:.05});
+  // Kaffee schwappt: wenige Tropfen starten am Tassenrand (Ort je Schwapp vorab gemessen) und fliegen vom Körper weg
+  const schwapp=[TP+.12,TP+.52,TL+.02],rand=[];schwapp.forEach((T0,j)=>b.teilchen(6,'ballen',(i,t)=>{const a=t-T0-.05*zufall(i,80+j);if(a<0||a>.75||!rand[j])return null;const {x,y,z}=rand[j],v=.55+.65*zufall(i,82+j),Y=y+(1.0+.9*zufall(i,83+j))*a-4.905*a*a;if(Y<.02)return null;return{p:[x-v*a,Y,z+(.5*zufall(i,81+j)-.15)*a],s:.009+.007*zufall(i,84+j),a:1,c:[.085,.030,.008]}}));
+  const bild=t=>{hf.visible=t<T1;hf.position.set(LO[0]+.14,.60,.40);hb.visible=!hf.visible;hb.position.set(LO[0]+.55,0,.12);lo.stell(0,.04);ka.rotation.y=t<T1?.36:.10;ka.position.x=ka.kl.position.x=t<T1?-.155:KA[0];
     if(t<T1)ausbruchPose(m,tas,t);
     else if(t<TA){ // purzelt nach vorn heraus, Stiefel über die Kante, schnellt hoch, rudert ums Gleichgewicht, geht in die Hocke
       const x=t-T1,vor=s1(t,T1,T1+.32),st=s1(t,T1+.40,T1+.92),auf=s1(t,TP-.10,TP+.16),kipp=s1(t,TP+.10,TP+.30)*(1-s1(t,TA-.20,TA)),ho=s1(t,TA-.30,TA-.02),wk=sin((t-TP)*13),rud=t*15,fe=feder(t,TP+.10,.10,17,5);
@@ -33,5 +33,5 @@ S('platzt',null,null,0,0,b=>{look(b);const O=rahmenBild(b),lo=geheim(b),m=L.baue
     const w=s1(t,TS-.75,TE+.35);const X=lerp(-4.4,-1.75,Math.min(1,w*1.05));n.visible=r.visible=t>TS-.8;if(n.visible){faehrt(n,r,X,2.75,PI/2,X+5,t);mf(n,t,[[0,'verdutzt']]);n.gl()}
     if(t<T1-1e-6){const u=stufe(0,T1,t);b.kamera([KAM0.p[0],KAM0.p[1],KAM0.p[2]+.05*u],KAM0.q,KAM0.f,{t,wackeln:.003,schuettel:.02*exp(-t*6)});h(t);b.fokus(null,{blende:0})}
     else{h(t);kamBahn(b,t,[[T1,[-.95,.95,2.15],[.02,1.13,.10],46],[TP-.12,[-.90,1.02,2.40],[.05,1.20,.10],46],[TP+.10,[-.72,1.22,2.95],[.10,1.34,.15],47],[TA-.02,[-.68,1.16,2.90],[.10,1.30,.15],47],[TA+.0001-.02,[-.75,.62,3.55],[.10,1.02,.55],46],[TL+.05,[-.72,.66,3.45],[.10,.92,.75],46],[TS+.1,[-.55,.95,3.35],[.06,.98,.80],46],[TE,[-.50,1.0,3.30],[.04,1.0,.80],46]],{schuettel:t>TL?.03*exp(-(t-TL)*9):0});b.fokus(null,{blende:0})}
-    mess(b,ka.zeichen,t,'Kanne')}}),
+    mess(b,ka.zeichen,t,'Kanne')};schwapp.forEach((T0,j)=>{bild(T0);rand[j]=tas.localToWorld(V(0,.095,0))});return bild}),
 ];
