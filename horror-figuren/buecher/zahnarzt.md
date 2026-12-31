@@ -385,7 +385,7 @@ Der Film läuft in Echtzeit, von 23:52 Uhr bis kurz vor Mitternacht. Zu lesen is
 ### 10. Er ist durch, 6:38
 - **91** · 6:38 · ab Hüfte · 3.2 s · *Er drückt beide Hände auf den Mund. Es hilft nicht. Es klackt in ihm, schneller und schneller, und wandert nach unten zum Hals.*
   - Ton: Klacken wie eine Nähmaschine, bricht ab
-- **92** · 6:41 · weit · 3.4 s · ***SCHRECK 6:** Er taumelt gegen die Lampe. Sie schwingt herum und wirft seinen Schatten riesig an die Wand. Im Schatten kippt sein Kopf nach hinten wie ein Deckel. Darunter klappt etwas auf, das Zähne hat.*
+- **92** · 6:41 · weit · 3.4 s · ***SCHRECK 6:** Er taumelt gegen die Lampe. Sie schwingt herum und wirft seinen Schatten riesig an die Wand. Im Schatten kippt sein Kopf nach hinten weg. Auf dem Halsstumpf klappt ein kurzer, menschlicher Kiefer auf.*
   - Ton: SCHRECK: Lampe schlägt, Halsknochen krachen, Kiefer kracht, verzerrter Schrei, Schreckschlag
 - **93** · 6:44 · halbweit · 3.2 s · *Er sackt hinter dem Stuhl zusammen, mit dem Rücken zu uns. Der Schlüsselbund rutscht über den Boden bis vor Jonas’ Schuhe. Die Lampe pendelt.*
   - Ton: Körper fällt, Bund schlittert, Lampe quietscht aus
@@ -424,7 +424,7 @@ Der Film läuft in Echtzeit, von 23:52 Uhr bis kurz vor Mitternacht. Zu lesen is
   - **Jonas (erzählt):** Aber du.
   - *(danach stumm 1.5 s)*
   - Ton: Alles still, nur Raumton
-- **106** · 7:45 · nah · 3.6 s · ***SCHRECK 7, der stärkste:** Es dreht sich von der Seite ins Bild. Der Kopf liegt schlaff zur Seite auf der Schulter. Darunter, wo der Hals war, sitzt ein zweiter Mund mit zwei vollen Reihen gerader Zähne. Er reißt auf und schreit. Der Film endet, während er auf uns zukommt.*
+- **106** · 7:45 · nah · 3.6 s · ***SCHRECK 7, der stärkste:** Es dreht sich von der Seite ins Bild, eine halbe Sekunde ganz zu sehen ab Hüfte: Der Kopf liegt schlaff auf der Schulter, die Augen leer. Dann schießt es auf uns zu. Dort, wo der Hals war, sitzt ein zweiter Mund mit zwei vollen Reihen gerader Zähne. Er reißt auf und schreit. Der Film endet, während er auf uns zukommt.*
   - Ton: SCHRECK: tiefer Schrei ganz vorn, verzerrter Schrei, Geigen reißen, Zähne schnappen, Kiefer kracht, Schreckschlag. Klingt voll aus
 
 ---

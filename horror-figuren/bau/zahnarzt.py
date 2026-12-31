@@ -10,7 +10,7 @@ from plakat import glatt_gesicht, kuerze
 AUS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../web/modelle/za-')
 _fb.LINKS['an'] = False
 koepfe.KOEPFE.update({
- 'zahnarzt.jonas': k(dict(kopf=[('oval', .85)], kiefer=[('kantig', .55), ('grube', .30), ('spitz', .20)], augen=[('gross', .70), ('mandel', .12)], nase=[('gerade', .50), ('schmal', .25)], mund=[('voll', .42)], ohr=('klein', .4), wange=('hoch', .28), stirn=('niedrig', .75), koerper=[('v', .45)]),
+ 'zahnarzt.jonas': k(dict(kopf=[('oval', .85)], kiefer=[('kantig', .55), ('grube', .30), ('spitz', .20)], augen=[('gross', .70), ('mandel', .12)], nase=[('gerade', .50), ('schmal', .25)], mund=[('voll', .42)], ohr=('klein', .4), wange=('hoch', .28), stirn=('niedrig', .75), koerper=[('v', .12)]),
     dict(jung=1, form='gerade', brauen=.050, braue='#2a1a12', lidform='mandel', lid=.026, nase='punkte', wimpern=0, ecken=0, kinn=0, unter=0, mund=.012),
     dict(haut='#d9a27a', lippe='#b06a58', wange='#d58f6c', ringstark=0), augen=dict(rp=.16, ri=.47, iris='#4a2c18', rand='#1c0f08'), mund=dict(zahn='#fbf8f0')),
  'zahnarzt.kolbe': k(dict(kopf=[('breit', .55), ('flach', .25)], kiefer=[('breit', .30), ('kantig', .25)], augen=[('mittel', .75), ('haengend', .22)], nase=[('gerade', .40), ('breit', .22)], mund=[('duenn', .30), ('breit', .25)], ohr=('rund', .5), wange=[('flach', .35), ('hohl', .15)], stirn=('niedrig', .45), koerper=[('schwanenhals', .65), ('rundruecken', .30), ('fass', .35)]),
@@ -56,10 +56,10 @@ def kordel(f, farbe, basis):
     for x, l in ((-.30, 1.15), (.32, 1.0)): ys = np.linspace(ny - .52, ny - .52 - l, 12); P = np.array([[x + .03*np.sin(q*5), q, vorn(x, q) + .05] for q in ys]); V, T, C = _rohr(P, .032, hexc(farbe), 8); f.dazu('kordel', Teil(V, T, C, np.tile(f.nur('Spine2'), (len(V), 1)), kante=.5))
 @za
 def jonas():
-    f = Figur(dict(name='Jonas', makro=dict(gender=.92, age=.44, muscle=.50, weight=.40, height=.56), kopf=1.10)); glatt_gesicht(f); f.augen().mund(); ny, hy = f.g('Neck')[1], f.g('Hips')[1]
+    f = Figur(dict(name='Jonas', makro=dict(gender=.92, age=.44, muscle=.36, weight=.38, height=.56), kopf=1.10)); glatt_gesicht(f); f.augen().mund(); ny, hy = f.g('Neck')[1], f.g('Hips')[1]
     for x, y in ((-.62, 6.20), (-.55, 6.05)): pass
     wellenhaar(f, '#33211a', '#7a5138'); hose(f, '#33456b', .11); schuhe(f, '#dcdad2', '#efece4')
-    m = lambda V: rumpfmaske(f, V, .62) & (V[:, 1] < ny - .06) | armteil(f, V, .97); t = fuell(f, m, .15, '#c2562a', glatt=8, falten=.045); glatt_n(t, 6); saum(f, t, '#9c4320', .085); y = np.linspace(hy + .02, hy + .86, 9); x = np.linspace(-.86, .86, 11); auf_flaeche(f, np.tile(x, (9, 1)), np.tile(y[:, None], (1, 11)), '#b34e26', np.pad(np.full((7, 9), .07), 1, constant_values=-.03), .9, 'tasche', [t])
+    m = lambda V: rumpfmaske(f, V, .62) & (V[:, 1] < ny - .06) | armteil(f, V, .97); t = fuell(f, m, lambda P: .115 + .07*(1 - gs(P[:, 1], hy - .1, hy + 1.1)), '#c2562a', glatt=8, falten=.045); glatt_n(t, 6); saum(f, t, '#9c4320', .085); y = np.linspace(hy + .02, hy + .86, 9); x = np.linspace(-.86, .86, 11); auf_flaeche(f, np.tile(x, (9, 1)), np.tile(y[:, None], (1, 11)), '#b34e26', np.pad(np.full((7, 9), .07), 1, constant_values=-.03), .9, 'tasche', [t])
     kapuze(f, '#c2562a', '#a94a24'); kordel(f, '#efe6d6', [t]); return f
 
 def sprossen(f, n, farbe, seed=5):
@@ -88,12 +88,30 @@ def halsbund(f, farbe, tief=0., breit=.10, r=.535):
     for i in range(n):
         for j in range(m - 1): a, b = i*m + j, ((i+1) % n)*m + j; T += [(a, a + 1, b), (a + 1, b + 1, b)]
     f.dazu('bund', Teil(np.array(V), np.array(T), hexc(farbe), np.tile(f.nur('Spine2')*.6 + f.nur('Neck')*.4, (len(V), 1)), kante=.7))
-def kittel(f, farbe, rand, enge=1., aerm=.80, bis=4.6):
+def kittel(f, farbe, rand, enge=1., aerm=.80, bis=4.6, hemd='#2f5140', hemd2='#38604b'):
     """Arztkittel, zu eng und zu kurz an den Armen, oben offen: der Hals bleibt frei"""
-    ny, hy = f.g('Neck')[1], f.g('Hips')[1]; import fundbuero_naehen as na; alt = na.armteil; na.armteil = lambda f_, V, x: alt(f_, V, aerm)
-    langmantel(f, farbe, rand, bis, .72, .17, falten=.025, aerm=aerm, weitA=.30, rx=1.74, rz=1.42, hoch=-.10, bein=.6); na.armteil = alt; kl = [t for t in f.teile['kleidung'] if len(t.V) > 800]
-    ys = np.linspace(hy + 1.05, ny - .62, 60); auf_flaeche(f, np.tile([-.22, -.21, .0, .20, .22], (60, 1)), np.tile(ys[:, None], (1, 5)), '#f4f4f0', np.tile([-.05, .035, .045, .03, -.05], (60, 1)), .8, 'leiste', kl); P = np.vstack([t.V for t in kl] + [f.teile['leiste'][0].V])
-    for i in range(4): y = hy + 1.25 + i*.46; q = P[np.hypot(P[:, 0], P[:, 1] - y) < .22]; f.an('Spine2' if i > 1 else 'Spine1', dreh([(0, .06), (.05, .055), (.075, .035), (.08, 0)], 16, p=[0, y, q[:, 2].max() - .012], farbe='#d8d6cc', rot=rotx(90)), name='knopf')
+    ny, hy = f.g('Neck')[1], f.g('Hips')[1]; vor = {id(t) for t in f.teile['kleidung']}; import fundbuero_naehen as na; alt = na.armteil; na.armteil = lambda f_, V, x: alt(f_, V, aerm)
+    langmantel(f, farbe, rand, bis, .72, .17, falten=.025, aerm=aerm, weitA=.30, rx=1.74, rz=1.42, hoch=-.10, bein=.6); na.armteil = alt; kl = [t for t in f.teile['kleidung'] if len(t.V) > 800 and id(t) not in vor]
+    rock = [t for t in kl if np.ptp(t.V[:, 1]) > 1 and t.V[:, 1].max() < ny - 1.2]   # Rock setzt weich unter dem Oberteil an, keine Naht in der Taille
+    for t in rock: c = f.g('Spine'); d = t.V[:, [0, 2]] - c[[0, 2]]; r = np.linalg.norm(d, axis=1); g = 1 - gs(t.V[:, 1].max() - t.V[:, 1], .0, .55); t.V[:, [0, 2]] = c[[0, 2]] + d*((r - .11*g)/r)[:, None]; y0 = t.V[:, 1].max()
+    for t in kl:
+        if any(t is q for q in rock): continue
+        g = gs(y0 - .16 - t.V[:, 1], 0, .22)*(np.abs(t.V[:, 0]) < 1.9)*(t.W[:, [i for i, n in enumerate(f.kn) if 'Arm' in n or 'Hand' in n]].sum(1) < .3); t.V[:, [0, 2]] = c[[0, 2]] + (t.V[:, [0, 2]] - c[[0, 2]])*(1 - .28*g)[:, None]
+    yt, yo, yu = hy + 1.62, ny - .30, min(t.V[:, 1].min() for t in kl) + .10; B = lambda u: .05 + .62*u**.85   # V-Ausschnitt: Spitze yt, oben am Hals yo, halbe Breite B
+    for t in kl:   # Halsbund hinten weiss, vorn Hemdfarbe
+        pass
+    ys = np.linspace(yu, yt + .10, 90); auf_flaeche(f, np.tile([-.13, -.12, .06, .24, .26], (90, 1)), np.tile(ys[:, None], (1, 5)), farbe, np.tile([-.05, .035, .045, .05, -.03], (90, 1)), .9, 'leiste', kl)
+    u = np.linspace(0, 1, 34); q = np.linspace(-1, 1, 15); auf_flaeche(f, B(u)[:, None]*q[None]*1.10, np.tile((yt + (yo + .10 - yt)*u)[:, None], (1, 15)), hemd, .045 + .07*np.tile(u[:, None], (1, 15))**4, .5, 'hemd', kl)
+    auf_flaeche(f, np.tile([-.035, 0, .035], (24, 1)), np.tile(np.linspace(yt + .05, yo - .55, 24)[:, None], (1, 3)), hemd2, np.tile([.05, .07, .05], (24, 1)), .6, 'hemd', kl)
+    for sg in (-1, 1):
+        u = np.linspace(0, 1, 40); aus = np.interp(u, [0, .30, .60, .66, .67, .80, 1], [.02, .22, .42, .46, .25, .30, .20]); w = np.linspace(0, 1, 9); X = (B(u)[:, None] - .03 + aus[:, None]*w[None])*sg; Y = np.tile((yt - .04 + (yo + .06 - yt)*u)[:, None], (1, 9)) + (np.where(u < .66, .10*u/.66, -.03)[:, None])*w[None]
+        if sg < 0: X, Y = X[:, ::-1], Y[:, ::-1]
+        hh = np.array([.075, .10, .105, .10, .095, .09, .085, .075, -.02]); auf_flaeche(f, X, Y, '#f6f7f3', np.tile(hh if sg > 0 else hh[::-1], (40, 1)), 1., 'revers', kl)
+        u = np.linspace(0, 1, 14); w = np.linspace(0, 1, 7); X = (.50 - .30*u[:, None] - (.20*(1 - .2*u))[:, None]*(1 - w[None]) + .10)*sg*.92; Y = yo + .08 - .46*u[:, None] - .10*(1 - w[None])   # offener Hemdkragen
+        if sg < 0: X, Y = X[:, ::-1], np.broadcast_to(Y, X.shape)[:, ::-1]
+        auf_flaeche(f, X, np.broadcast_to(Y, X.shape), hemd2, np.full((14, 7), .085), 1., 'hemd', kl)
+    P = np.vstack([t.V for t in kl] + [f.teile['leiste'][0].V])
+    for i in range(4): y = yt - .16 - i*.52; q = P[np.hypot(P[:, 0] - .06, P[:, 1] - y) < .22]; f.an('Spine1' if i < 2 else 'Hips', dreh([(0, .06), (.05, .055), (.075, .035), (.08, 0)], 16, p=[.06, y, q[:, 2].max() - .012], farbe='#d8d6cc', rot=rotx(90)), name='knopf')
     for x in (-.86, .86): yy = np.linspace(hy + .02, hy + .74, 8); xx = np.linspace(-.36, .36, 6); auf_flaeche(f, x + np.tile(xx, (8, 1)), np.tile(yy[:, None], (1, 6)), '#efefeb', np.pad(np.full((6, 4), .05), 1, constant_values=-.03), .9, 'tasche', kl)
     return kl
 def schild_(f, kl, x=.56, y=None):   # Namensschild, die Schrift legt die Szene als Bild darauf
@@ -103,14 +121,14 @@ def kolbe():
     f = Figur(dict(name='Kolbe', makro=dict(gender=1, age=.56, muscle=.55, weight=.58, height=.50), kopf=1.08)); f.striche_gesicht(falten=1); sprossen(f, 46, '#c08a62'); f.augen().mund(); ny, hy = f.g('Neck')[1], f.g('Hips')[1]
     for s in ('Left', 'Right'): w = f.W[:, [i for i, n in enumerate(f.kn) if s + 'Hand' in n]].sum(1); m = gs(w, .4, .9)[:, None]; f.hautfarbe = f.hautfarbe*(1 - m*.55) + hexc('#cf7a66')*m*.55
     f.kf = Kopfform(f.V, f.J, f.kopf*f.masst()); scheitelhaar_kurz(f, '#a8642f', '#d2935a'); hose(f, '#5a5d63', .12); schuhe(f, '#2f6fa8', '#d8d8d4')
-    kuerze(f, f.V[:, 1].min() + 5.1); kl = kittel(f, '#eceeea', '#d3d6d0'); schild_(f, kl)
+    kuerze(f, f.V[:, 1].min() + 5.1); kl = kittel(f, '#eceeea', '#d3d6d0'); schild_(f, kl, x=.80)
     a, b = f.kn.index('mixamorig:Neck'), f.kn.index('mixamorig:Spine2')   # Kleidung haengt nie am Hals, sonst zerrt der gekippte Kopf am Kragen
-    for n in ('kleidung', 'leiste', 'tasche', 'knopf'):
+    for n in ('kleidung', 'leiste', 'tasche', 'knopf', 'hemd', 'revers'):
         for t in f.teile.get(n, []): t.W = np.array(t.W); hd = f.kn.index('mixamorig:Head'); t.W[:, b] += t.W[:, a] + t.W[:, hd]; t.W[:, a] = t.W[:, hd] = 0
     return f
 @za
 def ilmrath():
-    f = Figur(dict(name='Dr. Ilmrath', makro=dict(gender=.04, age=.78, muscle=.40, weight=.36, height=.48), kopf=1.08)); f.striche_gesicht(falten=2).augen().mund(); f.haar(dict(stirn=46, pony=36, seite=0, hinten=-26, dicke=.13, farbe='#c9ccd0', breite=9, wild=.5, reihen=3, scheitel=-20, kante=.25)); ny = f.g('Neck')[1]; hose(f, '#2c3038', .1); schuhe(f, '#23242a', '#2b2b30'); brille(f, '#2b2b32'); kittel(f, '#eceeea', '#d3d6d0', aerm=.97); return f
+    f = Figur(dict(name='Dr. Ilmrath', makro=dict(gender=.04, age=.78, muscle=.40, weight=.36, height=.48), kopf=1.08)); f.striche_gesicht(falten=2).augen().mund(); f.haar(dict(stirn=46, pony=36, seite=0, hinten=-26, dicke=.13, farbe='#c9ccd0', breite=9, wild=.5, reihen=3, scheitel=-20, kante=.25)); ny = f.g('Neck')[1]; hose(f, '#2c3038', .1); schuhe(f, '#23242a', '#2b2b30'); brille(f, '#2b2b32'); kittel(f, '#eceeea', '#d3d6d0', aerm=.97, hemd='#5f7a90', hemd2='#7390a6'); return f
 @za
 def helferin():
     f = Figur(dict(name='Helferin', makro=dict(gender=.05, age=.45, muscle=.4, weight=.45, height=.42), kopf=1.10)); f.striche_gesicht(jung=1).augen().mund(); f.kf = Kopfform(f.V, f.J, f.kopf*f.masst()); scheitelhaar(f, '#2c1a14', '#5e3a2a', seed=6, teil=20); f.haar(dict(stirn=47, pony=47, seite=8, hinten=-30, dicke=.05, farbe='#2a1812', breite=9, wild=.1, scheitel=20, reihen=2, kante=.2), seed=4); ny = f.g('Neck')[1]; hose(f, '#e4e6e4', .1); schuhe(f, '#efece4', '#efece4'); t = fuell(f, lambda V: rumpfmaske(f, V, .75) & (V[:, 1] < ny + .02) | armteil(f, V, .10), .14, '#7fb6b0', glatt=6, falten=.02); glatt_n(t, 4); saum(f, t, '#5e938d', .05); return f
