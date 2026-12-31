@@ -31,3 +31,8 @@ Unverändert: 106 Einstellungen, 7:48,9, Teile 2:35, 2:35, 2:38. Alle Sprechzeit
 - 99: Schlüsselhand unter 5 cm am Schloss. 98: 5 cm.
 - 40: Jonas steigt weiter unten vom Stuhl, vorher ging er durch die hochgeklappte Armlehne. Beim Aufsetzen steht sein Schuh noch auf dem Fuß der kippenden Ablage.
 - 73 bis 106: Der Putzwagen liegt überall umgekippt, der Boden ist nass.
+
+## Nachtrag zu D
+- Reinweiße Flächen im Behandlungsraum weg: Boden und Stuhlbezug dunkler, gilt für alle Bilder dort. In 13 zusätzlich die Lampe schwächer.
+- 45: Schild größer und näher. 90: ab Hüfte, Gesicht 18 bis 21 % der Bildhöhe.
+- Größen am Bild gemessen, ohne die Bilder ohne Gesicht: weit 21, halbweit 32, ab Hüfte 38, nah 2 %.

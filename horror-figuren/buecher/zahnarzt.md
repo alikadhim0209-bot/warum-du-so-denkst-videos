@@ -377,7 +377,7 @@ Der Film läuft in Echtzeit, von 23:52 Uhr bis kurz vor Mitternacht. Zu lesen is
   - **Der Arzt:** [instantly] Dreiunddreißig.
   - *(danach stumm 2.6 s)*
   - Ton: Das Wort trocken und nah, danach Stille
-- **90** · 6:33 · halbweit · 4.4 s · *Keiner bewegt sich. Dann lässt der Mann die Handgelenke los und hebt langsam die Hand an den eigenen Mund.*
+- **90** · 6:33 · ab Hüfte · 4.4 s · *Keiner bewegt sich. Dann reißt der Mann die Augen auf: Er begreift es. Er lässt die Handgelenke los und hebt langsam die Hand an den eigenen Mund.*
   - **Jonas:** [quietly] Das war dreimal.
   - *(danach stumm 2.6 s)*
   - Ton: Nur Raumton. Dann ein Klacken. Es kommt nicht mehr von Jonas

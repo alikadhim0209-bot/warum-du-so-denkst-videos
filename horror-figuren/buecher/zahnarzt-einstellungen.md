@@ -2,7 +2,7 @@
 
 Gehört zu `zahnarzt.md`, gleiche Bildnummern. 106 Einstellungen, rund 7:48, im Schnitt 4.4 s.
 
-**Weit 21 % · halbweit ab Knie 35 % · ab Hüfte 40 % · nah 4 % der Laufzeit** (21 / 37 / 40 / 8 Einstellungen). Weit und halbweit zusammen **56 %**, nie zwei nahe hintereinander.
+**Weit 21 % · halbweit ab Knie 34 % · ab Hüfte 41 % · nah 4 % der Laufzeit** (21 / 36 / 41 / 8 Einstellungen). Weit und halbweit zusammen **55 %**, nie zwei nahe hintereinander.
 - **Halbweit** heißt: Figur ab dem Knie oder ganz, der Ort füllt mehr als die Hälfte des Bildes. In den Proben am Bild nachmessen.
 - **Ab Hüfte** heißt: der Raum bleibt zu erkennen, das Gesicht ist nie höher als ein Drittel des Bildes.
 - Länger als 2,6 s nah ist nur der letzte Schreck (Bild 106).
@@ -184,7 +184,7 @@ Vor dem Rechnen je Ort ein Testbild, dazu Probebilder: Jonas’ Gesicht und Hand
 | 87 | 6:19 | 5.8 | ab Hüfte | Der Takt stimmt genau. Dann presst der Mann die Lippen zu und dreht das Gesicht weg. | **Beide hintereinander:** Halbnah wie bei der ersten Runde. **Danach neu:** Nach der letzten Zahl fährt die Kamera langsam auf den stummen Mund zu. | Arme locker, Atmen, Blinzeln | 4, 5, 12 | 22, 41, 85 |
 | 88 | 6:25 | 4.0 | ab Hüfte | Jonas’ Kiefer zittert. Etwas drückt von innen gegen seine Lippen. Er zwingt den Mund in eine andere Form. Das Gesicht des Mannes ist scharf dahinter. | **Jonas ganz ruhig:** Halbnah von vorn, ganz ruhig, beide Gesichter im Bild. Untertitel dieser Zeile groß und allein. | Arme locker, Atmen, Blinzeln | 4, 5, 12 | 21, 22, 43 |
 | 89 | 6:29 | 4.3 | ab Hüfte | Es kommt sofort. Er kann nicht anders. Danach steht sein Mund noch offen. Jonas’ Gesicht bleibt vorn im Halbprofil zu sehen. | **Über Jonas auf den Arzt:** Über Jonas’ Schulter, leicht von unten, beide Gesichter im Bild. Untertitel dieser Zeile groß und allein. | Arme locker, Atmen, Blinzeln | 4, 5, 12 | 22, 43, 85, 101 |
-| 90 | 6:33 | 4.4 | halbweit | Keiner bewegt sich. Dann lässt der Mann die Handgelenke los und hebt langsam die Hand an den eigenen Mund. | **Stuhl von der Seite:** Seitlich, die Kamera steht fast. | Finger öffnen sich einer nach dem anderen | 4, 5, 12 | 11, 27, 41 |
+| 90 | 6:33 | 4.4 | ab Hüfte | Keiner bewegt sich. Dann reißt der Mann die Augen auf: Er begreift es. Er lässt die Handgelenke los und hebt langsam die Hand an den eigenen Mund. | **Schräg von der Seite, beide:** Ab Hüfte schräg von der Seite, beide Gesichter im Bild, dann langsam auf den Mann zu. | Finger öffnen sich einer nach dem anderen | 4, 5, 12 | 11, 27, 41 |
 
 ### 10. Er ist durch
 
@@ -210,12 +210,12 @@ Vor dem Rechnen je Ort ein Testbild, dazu Probebilder: Jonas’ Gesicht und Hand
 ## Kameraansichten, gezählt
 | Ansicht | Bilder |
 |---|---|
-| Stuhl von der Seite (4) | 2, 11, 86, 90 |
 | Raum aus der Ecke (4) | 3, 35, 40, 79 |
 | Über Jonas auf den Arzt (4) | 6, 19, 36, 89 |
 | Von vorn auf den Arzt (4) | 10, 24, 34, 82 |
 | Von vorn auf Jonas (4) | 13, 17, 28, 33 |
 | Flur lang (4) | 22, 43, 73, 97 |
+| Stuhl von der Seite (3) | 2, 11, 86 |
 | Vom Fußende (3) | 4, 23, 38 |
 | Tür zum Flur (3) | 7, 41, 95 |
 | Haustür von außen (3) | 44, 100, 101 |
@@ -240,7 +240,7 @@ Vor dem Rechnen je Ort ein Testbild, dazu Probebilder: Jonas’ Gesicht und Hand
 | Haustür von innen (2) | 99, 103 |
 | Jonas hinter Glas (2) | 104, 105 |
 
-Nur einmal kommen vor: 8, 12, 15, 20, 27, 29, 31, 32, 39, 45, 46, 49, 53, 54, 58, 68, 70, 71, 72, 75, 76, 77, 80, 88, 91, 92, 93, 94, 96, 98, 102, 106.
+Nur einmal kommen vor: 8, 12, 15, 20, 27, 29, 31, 32, 39, 45, 46, 49, 53, 54, 58, 68, 70, 71, 72, 75, 76, 77, 80, 88, 90, 91, 92, 93, 94, 96, 98, 102, 106.
 
 ## Geräusche
 Geprüft gegen beide Listen im privaten Repo (`klaenge/` auf `claude/affectionate-gates-2uiy6z`, `zentrale/sounds` auf `claude/bold-cerf-z1u105`). Nur nach Namen geprüft, noch nicht angehört.
