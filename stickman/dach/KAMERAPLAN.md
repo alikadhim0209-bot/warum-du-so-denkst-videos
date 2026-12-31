@@ -95,3 +95,14 @@ Von „Champagner!" (60,3 s) bis zum Schluss sind es 5,8 s, also unter der Grenz
 
 - 31,6 bis 32,8 s: Das Auto mit dem Zeichen füllt rund 1,2 s fast allein das Bild. Kürzer, oder die Taube läuft am Rand vorbei.
 - 13,3 bis 14,6 s: ruhigste Stelle, der Rothaarige könnte noch einmal kurz einnicken.
+
+## Bild frei (Büro, 31.12.). Wünsche für die Endfassung, NOCH NICHT gebaut
+
+1. Nr. 21 (58 bis 60 s): Die vier Hände sind riesig, unten gerade abgeschnitten, sehen wie Füße aus. Kleiner, Finger greifen über den Kistenrand.
+2. Nr. 11 (32 s): Auto-Seite kürzer; am besten fährt der Dekan mit verschränkten Armen noch mit ins Bild.
+3. Nr. 5 (11 bis 14 s): drei fast gleiche Bilder. Einer nickt ein, der Kopf fällt in die Blumen, der andere stupst ihn hoch.
+4. Nr. 14 (rund 40 s, Büro nennt 38 bis 40 s): Übergang von Tag zu Nacht ist oben ein grauer, unsauberer Fleck. Klarer Wechsel, Sonne und Mond ziehen schnell durch.
+5. Nr. 24 Ende: Mütze wieder aufs Auto. Die Taube bringt sie zurück und lässt sie fallen. Macht den Neustart sauber und ist die kleine Pointe. Klang dazu.
+6. In der fertigen Mischung Hupe, Ächzen und Jubel prüfen; Ali hört sie beim fertigen Film.
+
+Ruht, bis die Stimme Enno da ist.
