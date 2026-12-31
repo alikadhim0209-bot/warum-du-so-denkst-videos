@@ -68,7 +68,7 @@ def locken(f, name='haare', M=None, seed=5, lang=1.0, n1=760, mit_kappe=True):
         ed = max(ans(zi) + 2, min(e - 12, 34 - 26*rng.uniform(0, 1))); P = []; off0 = .26*rng.uniform(0, 1)
         n_a = 11; v0, v1 = K.richt(D(az), D(e)), K.richt(D(zi), D(ed)); wv = max(1e-3, np.arccos(np.clip(v0 @ v1, -1, 1))); hebt = .10 if ad < 70 else .06
         for u in np.linspace(0, 1, n_a): v = (np.sin((1 - u)*wv)*v0 + np.sin(u*wv)*v1)/np.sin(wv); P.append(K.p(np.arctan2(v[0], v[2]), np.arcsin(np.clip(v[1], -1, 1)), .05 + .24*gs(e, 40, 72)*(1 - .45*u) + off0*gs(u, .1, .6)*(1 - .5*gs(e, 50, 75)) + hebt*(1 - .9*gs(e, 40, 66))*np.sin(np.pi*min(1, u*1.05))**.9 + .05*np.sin(u*13 + i)*gs(u, .1, .4)))
-        aus = np.array([np.sin(D(zi)), 0, np.cos(D(zi))]); quer = np.array([aus[2], 0, -aus[0]]); p0 = P[-1]; ziel = K.c[1] - S*(1.62*lang*kurz + rng.uniform(-.24, .16)*lang) - (.10*S if ad > 120 else 0); fall = max(.35*S, p0[1] - ziel); m = max(10, int(fall/S*24)); r_ = S*rng.uniform(.050, .095); dr = rng.choice([-1, 1])*rng.uniform(7.5, 10.)/S; ph = rng.uniform(0, 6.28); baus = S*(.16 + .12*rng.uniform(0, 1))
+        aus = np.array([np.sin(D(zi)), 0, np.cos(D(zi))]); quer = np.array([aus[2], 0, -aus[0]]); p0 = P[-1]; ziel = K.c[1] - S*(1.62*lang*kurz + rng.uniform(-.42, .16)*lang) - (.10*S if ad > 120 else 0); fall = max(.35*S, p0[1] - ziel); m = max(10, int(fall/S*24)); r_ = S*rng.uniform(.050, .095); dr = rng.choice([-1, 1])*rng.uniform(7.5, 10.)/S; ph = rng.uniform(0, 6.28); baus = S*(.16 + .12*rng.uniform(0, 1))
         if kurz < 1: baus *= .35
         ac = [p0 + np.array([0, -fall*u, 0]) + aus*baus*np.sin(u*np.pi*.72) - aus*S*.10*u**2 for u in np.linspace(0, 1, m + 1)[1:]]
         # Mitte des Halses freihalten: nichts laeuft in Hals oder Schulter
@@ -78,7 +78,7 @@ def locken(f, name='haare', M=None, seed=5, lang=1.0, n1=760, mit_kappe=True):
             if l < mi: q += d/max(l, 1e-6)*(mi - l)
         A = np.vstack([P, ac]); L = len(A); s_ = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(A, axis=0), axis=1))]); am = r_*(.35 + .65*gs(np.linspace(0, 1, L), .12, .50))*gs(np.linspace(0, 1, L), .0, .16)*(1 - .35*gs(np.linspace(0, 1, L), .85, 1.))
         ns_ = int(s_[-1]/S*24); si = np.linspace(0, s_[-1], ns_); Q = np.stack([np.interp(si, s_, A[:, j]) for j in range(3)], 1); am = np.interp(si, s_, am); tg = np.gradient(Q, axis=0); tg /= np.maximum(np.linalg.norm(tg, axis=1, keepdims=True), 1e-9); u1 = np.cross(tg, quer); u1 /= np.maximum(np.linalg.norm(u1, axis=1, keepdims=True), 1e-9); u2 = np.cross(tg, u1); w = si*dr + ph
-        Q = Q + u1*(am*np.cos(w))[:, None] + u2*(am*np.sin(w))[:, None]; t = np.linspace(0, 1, ns_); R = S*rng.uniform(.014, .026)*np.minimum(1, .45 + t*4)*np.sqrt(np.clip((1 - t)/.14, .04, 1)); hell = np.clip(.18 + .55*t + .28*np.cos(w - 1.0)*gs(t, .2, .5) + rng.uniform(-.15, .15), 0, 1)[:, None]; tief = (1 - gs(t, .0, .30))[:, None]*.55
+        Q = Q + u1*(am*np.cos(w))[:, None] + u2*(am*np.sin(w))[:, None]; t = np.linspace(0, 1, ns_); R = S*rng.uniform(.014, .026)*np.minimum(1, .45 + t*4)*np.clip((1 - t)/.42, .02, 1)**.8; hell = np.clip(.18 + .55*t + .28*np.cos(w - 1.0)*gs(t, .2, .5) + rng.uniform(-.15, .15), 0, 1)[:, None]; tief = (1 - gs(t, .0, .30))[:, None]*.55
         C = (c0*(1 - hell) + c1*hell)*(1 - tief) + cw*tief; rohr(Q, R, C*rng.uniform(.93, 1.05))
     V = np.vstack(st['V']); return f.dazu(name, Teil(V, np.array(st['T']), np.vstack(st['C']), np.tile(f.nur('Head'), (len(V), 1)), M, kante=.22))
 
