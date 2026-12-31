@@ -14,7 +14,7 @@ K['gondel.retter'] = k(dict(kopf=[('eckig', .45), ('lang', .15)], kiefer=[('kant
 K['gondel.frau'] = k(dict(kopf=[('rund', .5), ('oval', .3)], kiefer=[('weich', .6)], augen=[('mittel', .7), ('weit', .2)], nase=[('kurz', .3), ('gerade', .3)], mund=[('normal', 1), ('duenn', .2)], ohr=('normal', 1), wange=('pausbacken', .25), koerper=[('birne', .3)]),
     dict(schoen=1, lidform='zart', form='gerade', brauen=.042, braue='#8a7558', nase='fluegel', wimpern=1, falten=1, stirn=0, ringe=1, ecken=0, kinn=0), dict(haut='#e4b99d', lippe='#a8645c', wange='#d68c76', wangestark=.18, rosig=.8, ring='#8c6a6c', ringstark=.42, nagel='#d8a894'), augen=dict(rp=.16, ri=.42, iris='#6a5238'))
 
-def muetze(f, farben, neig=-14): return hut(f, [(1.20, -.22), (1.25, -.16), (1.25, .06), (1.20, .10), (1.21, .28), (1.12, .50), (.84, .66), (.45, .74), (0, .77)], farben, e=24, neig=neig)
+def muetze(f, farben, neig=-14): return hut(f, [(1.16, -.24), (1.21, -.21), (1.225, -.12), (1.22, .02), (1.18, .07), (1.17, .10), (1.19, .22), (1.175, .38), (1.11, .54), (.99, .68), (.80, .80), (.55, .88), (.28, .92), (0, .93)], farben, e=24, neig=neig, n=60)
 def seitenzopf(f, farbe):   # geflochtener Zopf: hinter dem linken Ohr heraus, ueber die Schulter nach vorn auf die Brust
     n, h, a = f.g('Neck'), f.g('Head'), f.g('LeftArm'); c = np.array([[.34, h[1] + .55, -.52], [.62, h[1] + .10, -.44], [.80, n[1] + .22, -.05], [.80, n[1] - .10, .52], [.70, n[1] - .75, .98], [.64, n[1] - 1.50, 1.16], [.62, n[1] - 2.10, 1.18]], float); u = np.linspace(0, len(c) - 1, 74); P = np.stack([np.interp(u, range(len(c)), c[:, i]) for i in range(3)], 1)
     for _ in range(14): P[1:-1] = (P[:-2] + 2*P[1:-1] + P[2:])/4
@@ -53,20 +53,29 @@ def schuerze(f, farbe, band):   # Latzschuerze: Gitter vorn auf dem Stoff, folgt
     for _ in range(6): ww[1:-1] = (ww[:-2] + ww[1:-1]*2 + ww[2:])/4; ww[:, 1:-1] = (ww[:, :-2] + ww[:, 1:-1]*2 + ww[:, 2:])/4
     T = [t for r in range(nz - 1) for c in range(nx - 1) for a in [r*nx + c] for t in ((a, a + nx, a + 1), (a + 1, a + nx, a + nx + 1))]; f.dazu('kleidung', Teil(V, np.array(T), hexc(farbe), ww.reshape(nz*nx, -1), kante=.8)); return f
 def weiter(f, d=.15): t = f.teile['kleidung'][-1]; t.V = t.V + t.N*np.array([1, 0, 1])*d   # Mantelschoss weiter, damit die Hose beim Beugen nicht durchstoesst
+def jacke(f, farbe, ab=.24):   # gerade Jacke bis zur Huefte: Rumpf und Aermel aus der Koerperflaeche, Saum glatt, keine Taille, keine Glocke
+    hy = f.g('Hips')[1]; ho = region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', ab=.6); be = region(f, 'Hips', 'LeftUpLeg', 'RightUpLeg', ab=.5); saum = hy - .62; ny = f.g('Neck')[1]
+    f.huelle(lambda V: ho | (be & (V[:, 1] > saum - .35)), ab, farbe, falten=.035, glatt=6); t = f.teile['kleidung'][-1]; P = t.V; arm = t.W[:, [i for i, n in enumerate(f.kn) if re.search('Arm|Hand', n)]].sum(1); ru = arm < .30; a = np.arctan2(P[:, 0], P[:, 2]); r = np.hypot(P[:, 0], P[:, 2]); n = 48; b_ = ((a + np.pi)/(2*np.pi)*n).astype(int) % n; R = np.zeros(n); zone = ru & (P[:, 1] < hy + 1.6)
+    for i in range(n): q = zone & (b_ == i); R[i] = r[q].max() if q.any() else 0
+    for _ in range(4): R = np.maximum(R, .98*(np.roll(R, 1) + np.roll(R, -1))/2)
+    for _ in range(3): R = (np.roll(R, 1) + 2*R + np.roll(R, -1))/4
+    u = (a + np.pi)/(2*np.pi)*n - .5; i0 = np.floor(u).astype(int); fr = u - i0; Z = R[i0 % n]*(1 - fr) + R[(i0 + 1) % n]*fr; k = np.clip((hy + 3.0 - P[:, 1])/1.8, 0, 1); k = k*k*(3 - 2*k)*ru; neu = np.maximum(r, Z*.985)*k + r*(1 - k); P[:, 0] *= neu/np.maximum(r, 1e-6); P[:, 2] *= neu/np.maximum(r, 1e-6); P[:, 1] = np.where(ru & (P[:, 1] < saum), saum, P[:, 1])
+    ih = f.nur('Hips'); q = np.clip((hy + .3 - P[:, 1])/.6, 0, 1)[:, None]*ru[:, None]; t.W = t.W*(1 - .75*q) + ih*.75*q; t.N = normalen(P, t.T) if hasattr(t, 'T') else t.N; kragenring(f, farbe); return f
 def lea():
     f = Figur(dict(id='gondel.lea', name='Lea', kopf=1.06, makro=dict(gender=0, age=.44, muscle=.46, weight=.40, height=.52), farben=dict(ringstark=0))); sprossen(f)
     f.striche_gesicht().augen(weiss='#f7f3ee', licht=.115).mund(zahn='#f7f3ea'); f.haar(dict(weich=1, welle=.05, schwung=.35, stirn=34, pony=30, seite=4, hinten=-26, langvorn=.55, lang=.15, farbe=ROT, breite=9, wild=.5, scheitel=22, dicke=.12, bausch=.25, reihen=4, kante=.4)); seitenzopf(f, '#87391b')
-    f.kleid('toigo_wool_pants', ['#2c3036']).kleid('toigo_ankle_boots_male', ['#4b3427']).kleid('toigo_fisherman_sweater', ['#2f6148'], lift=.075, falten=.045); schuerze(f, '#35486f', '#c7bda6'); kragenring(f, '#3a7356', .34, 0, .52, .66); f.fertig(AUS + 'lea.glb')
+    f.kleid('toigo_wool_pants', ['#2c3036']).kleid('toigo_ankle_boots_male', ['#4b3427']).kleid('toigo_fisherman_sweater', ['#2f6148'], lift=.12, falten=.045); schuerze(f, '#35486f', '#c7bda6'); kragenring(f, '#3a7356', .34, 0, .52, .66); f.fertig(AUS + 'lea.glb')
 def jonas():
     f = Figur(dict(id='gondel.jonas', name='Jonas', kopf=1.04, makro=dict(gender=1, age=.43, muscle=.46, weight=.34, height=.58), farben=dict(ringstark=0))); sprossen(f)
     f.striche_gesicht().augen(weiss='#f0ebe6', licht=.09).mund(zahn='#f2ede2'); f.haar(dict(weich=1, stirn=30, pony=24, seite=-4, hinten=-28, dicke=.10, farbe=ROT, reihen=3, breite=9, wild=.9, kante=.4, scheitel=-12))
-    f.kleid('toigo_wool_pants', ['#3a3f3a']).kleid('shoes03', ['#3b2f26']).kleid('toigo_fisherman_sweater', ['#8b8577', '#8b8577'], teilung=lambda c, y=f.g('Neck')[1]: 1 - ((abs(c[:, 0]) < 1.25) & (c[:, 1] > y - .95)), nur=[0], weg=False); kragenring(f, '#9a9484', .36, 0, .46, .60); mantel(f, '#3f6494', .20, 7.7, .06); weiter(f); muetze(f, ['#767b80']*3 + ['#8d9297']*6); f.fertig(AUS + 'jonas.glb')
+    f.kleid('toigo_wool_pants', ['#3a3f3a']).kleid('shoes03', ['#3b2f26']).kleid('toigo_fisherman_sweater', ['#8b8577', '#8b8577'], teilung=lambda c, y=f.g('Neck')[1]: 1 - ((abs(c[:, 0]) < 1.25) & (c[:, 1] > y - .95)), nur=[0], weg=False); kragenring(f, '#9a9484', .36, 0, .46, .60); mantel(f, '#3f6494', .20, 7.7, .06); weiter(f); muetze(f, ['#4d555e']*5 + ['#5a636d']*9); f.fertig(AUS + 'jonas.glb')
 def retter():
     f = Figur(dict(id='gondel.retter', name='Retter', kopf=1.03, makro=dict(gender=1, age=.56, muscle=.62, weight=.46, height=.64), farben=dict(ringstark=0)))
     f.striche_gesicht().augen(weiss='#ece9e4', licht=.06).mund(zahn='#f0ebe0'); f.haar(dict(weich=1, stirn=40, pony=36, seite=-2, hinten=-24, dicke=.07, farbe='#2a211d', reihen=3, breite=9, wild=.5, kante=.4, scheitel=16)); kurzbart(f, ['#33281f', '#443529', '#2a2019', '#57473a'])
     f.kleid('toigo_wool_pants', ['#2b2f38']).kleid('toigo_ankle_boots_male', ['#2a211b'], lift=.06).kleid('toigo_fisherman_sweater', ['#272b33', '#272b33'], teilung=lambda c, y=f.g('Neck')[1]: 1 - ((abs(c[:, 0]) < 1.25) & (c[:, 1] > y - .95)), nur=[0], weg=False); kragenring(f, '#272b33', .38, 0, .46, .62)
-    mantel(f, '#c9591f', .22, 7.5, .05); weiter(f)
-    R_, W_ = '#b8242a', '#efece4'; hut(f, [(1.24, -.20), (1.33, -.15), (1.34, .00), (1.32, .12), (1.31, .14), (1.27, .30), (1.25, .32), (1.14, .50), (.96, .66), (.70, .78), (.38, .85), (0, .87)], [R_, R_, R_, R_, W_, W_, R_, R_, R_, R_, R_], e=27, neig=-7); schirm(f, '#8f1a20', e=25, l=.20, breit=62, tief=-.10); f.fertig(AUS + 'retter.glb')
+    jacke(f, '#c9591f')
+    R_, D_, W_ = '#c01f28', '#7e151c', '#efece4'   # Bergsteigerhelm: glatte Schale, Randlippe, kurzer Schirm, weisser Streifen
+    hut(f, [(1.19, -.25), (1.37, -.25), (1.40, -.20), (1.36, -.14), (1.355, .02), (1.35, .14), (1.345, .16), (1.31, .34), (1.30, .36), (1.23, .52), (1.10, .68), (.90, .81), (.62, .90), (.30, .945), (0, .955)], [D_, D_, D_, R_, R_, R_, W_, W_, R_, R_, R_, R_, R_, R_], e=27, neig=-6, n=64); schirm(f, D_, e=24, l=.42, breit=54, tief=-.16); f.fertig(AUS + 'retter.glb')
 def frau():
     f = Figur(dict(id='gondel.frau', name='Frau', kopf=1.05, makro=dict(gender=0, age=.62, muscle=.40, weight=.50, height=.50), farben=dict(ringstark=0)))
     f.striche_gesicht().augen(weiss='#f3eee8', licht=.10).mund(zahn='#f2ede0'); f.haar(dict(weich=1, welle=.06, schwung=.4, stirn=30, pony=18, seite=-6, hinten=-30, langvorn=.45, lang=.35, farbe='#b49d74', breite=9, wild=.8, scheitel=-20, dicke=.17, bausch=.55, reihen=4, kante=.4)); brille(f, '#3a2f2c')
