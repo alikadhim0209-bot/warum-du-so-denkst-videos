@@ -1,0 +1,641 @@
+{
+ "vorlaeufig": true,
+ "dauer": 67.65,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Ein Mann reibt sich im Bus an der Stange.",
+   "start": 0.12,
+   "ende": 2.874,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 0.12,
+     "ende": 0.376
+    },
+    {
+     "w": "Mann",
+     "start": 0.406,
+     "ende": 0.704
+    },
+    {
+     "w": "reibt",
+     "start": 0.734,
+     "ende": 1.074
+    },
+    {
+     "w": "sich",
+     "start": 1.104,
+     "ende": 1.402
+    },
+    {
+     "w": "im",
+     "start": 1.432,
+     "ende": 1.646
+    },
+    {
+     "w": "Bus",
+     "start": 1.676,
+     "ende": 1.932
+    },
+    {
+     "w": "an",
+     "start": 1.962,
+     "ende": 2.176
+    },
+    {
+     "w": "der",
+     "start": 2.206,
+     "ende": 2.462
+    },
+    {
+     "w": "Stange.",
+     "start": 2.492,
+     "ende": 2.874
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Wie ein Bär!",
+   "start": 3.124,
+   "ende": 3.952,
+   "woerter": [
+    {
+     "w": "Wie",
+     "start": 3.124,
+     "ende": 3.38
+    },
+    {
+     "w": "ein",
+     "start": 3.41,
+     "ende": 3.666
+    },
+    {
+     "w": "Bär!",
+     "start": 3.696,
+     "ende": 3.952
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Da juckt es die Frau gegenüber.",
+   "start": 4.902,
+   "ende": 6.882,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 4.902,
+     "ende": 5.116
+    },
+    {
+     "w": "juckt",
+     "start": 5.146,
+     "ende": 5.486
+    },
+    {
+     "w": "es",
+     "start": 5.516,
+     "ende": 5.73
+    },
+    {
+     "w": "die",
+     "start": 5.76,
+     "ende": 6.016
+    },
+    {
+     "w": "Frau",
+     "start": 6.046,
+     "ende": 6.344
+    },
+    {
+     "w": "gegenüber.",
+     "start": 6.374,
+     "ende": 6.882
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Dann den Schüler.",
+   "start": 7.932,
+   "ende": 8.97,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 7.932,
+     "ende": 8.23
+    },
+    {
+     "w": "den",
+     "start": 8.26,
+     "ende": 8.516
+    },
+    {
+     "w": "Schüler.",
+     "start": 8.546,
+     "ende": 8.97
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Das Ehepaar.",
+   "start": 9.22,
+   "ende": 9.93,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 9.22,
+     "ende": 9.476
+    },
+    {
+     "w": "Ehepaar.",
+     "start": 9.506,
+     "ende": 9.93
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Sogar den Fahrer!",
+   "start": 11.98,
+   "ende": 13.018,
+   "woerter": [
+    {
+     "w": "Sogar",
+     "start": 11.98,
+     "ende": 12.32
+    },
+    {
+     "w": "den",
+     "start": 12.35,
+     "ende": 12.606
+    },
+    {
+     "w": "Fahrer!",
+     "start": 12.636,
+     "ende": 13.018
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "„Der hat Flöhe!“ Alles drängt nach hinten.",
+   "start": 15.068,
+   "ende": 19.122,
+   "woerter": [
+    {
+     "w": "„Der",
+     "start": 15.068,
+     "ende": 15.324
+    },
+    {
+     "w": "hat",
+     "start": 15.354,
+     "ende": 15.61
+    },
+    {
+     "w": "Flöhe!“",
+     "start": 15.64,
+     "ende": 15.98
+    },
+    {
+     "w": "Alles",
+     "start": 17.63,
+     "ende": 17.97
+    },
+    {
+     "w": "drängt",
+     "start": 18.0,
+     "ende": 18.382
+    },
+    {
+     "w": "nach",
+     "start": 18.412,
+     "ende": 18.71
+    },
+    {
+     "w": "hinten.",
+     "start": 18.74,
+     "ende": 19.122
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "„Haare her!“ Die Lupe findet nichts.",
+   "start": 23.322,
+   "ende": 25.606,
+   "woerter": [
+    {
+     "w": "„Haare",
+     "start": 23.322,
+     "ende": 23.662
+    },
+    {
+     "w": "her!“",
+     "start": 23.692,
+     "ende": 23.948
+    },
+    {
+     "w": "Die",
+     "start": 24.198,
+     "ende": 24.454
+    },
+    {
+     "w": "Lupe",
+     "start": 24.484,
+     "ende": 24.782
+    },
+    {
+     "w": "findet",
+     "start": 24.812,
+     "ende": 25.194
+    },
+    {
+     "w": "nichts.",
+     "start": 25.224,
+     "ende": 25.606
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Alle kratzen weiter.",
+   "start": 29.256,
+   "ende": 30.42,
+   "woerter": [
+    {
+     "w": "Alle",
+     "start": 29.256,
+     "ende": 29.554
+    },
+    {
+     "w": "kratzen",
+     "start": 29.584,
+     "ende": 30.008
+    },
+    {
+     "w": "weiter.",
+     "start": 30.038,
+     "ende": 30.42
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Nur die letzte Reihe nicht!",
+   "start": 30.67,
+   "ende": 32.364,
+   "woerter": [
+    {
+     "w": "Nur",
+     "start": 30.67,
+     "ende": 30.926
+    },
+    {
+     "w": "die",
+     "start": 30.956,
+     "ende": 31.212
+    },
+    {
+     "w": "letzte",
+     "start": 31.242,
+     "ende": 31.624
+    },
+    {
+     "w": "Reihe",
+     "start": 31.654,
+     "ende": 31.994
+    },
+    {
+     "w": "nicht!",
+     "start": 32.024,
+     "ende": 32.364
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Eine kaut Brezel.",
+   "start": 33.414,
+   "ende": 34.452,
+   "woerter": [
+    {
+     "w": "Eine",
+     "start": 33.414,
+     "ende": 33.712
+    },
+    {
+     "w": "kaut",
+     "start": 33.742,
+     "ende": 34.04
+    },
+    {
+     "w": "Brezel.",
+     "start": 34.07,
+     "ende": 34.452
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Einer schläft.",
+   "start": 34.702,
+   "ende": 35.496,
+   "woerter": [
+    {
+     "w": "Einer",
+     "start": 34.702,
+     "ende": 35.042
+    },
+    {
+     "w": "schläft.",
+     "start": 35.072,
+     "ende": 35.496
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Warum juckt es die nicht?",
+   "start": 37.346,
+   "ende": 38.956,
+   "woerter": [
+    {
+     "w": "Warum",
+     "start": 37.346,
+     "ende": 37.686
+    },
+    {
+     "w": "juckt",
+     "start": 37.716,
+     "ende": 38.056
+    },
+    {
+     "w": "es",
+     "start": 38.086,
+     "ende": 38.3
+    },
+    {
+     "w": "die",
+     "start": 38.33,
+     "ende": 38.586
+    },
+    {
+     "w": "nicht?",
+     "start": 38.616,
+     "ende": 38.956
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "„Den juckt nichts?",
+   "start": 39.806,
+   "ende": 40.844,
+   "woerter": [
+    {
+     "w": "„Den",
+     "start": 39.806,
+     "ende": 40.062
+    },
+    {
+     "w": "juckt",
+     "start": 40.092,
+     "ende": 40.432
+    },
+    {
+     "w": "nichts?",
+     "start": 40.462,
+     "ende": 40.844
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Das ist der Flohkönig!“ Ratsch!",
+   "start": 41.094,
+   "ende": 45.892,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 41.094,
+     "ende": 41.35
+    },
+    {
+     "w": "ist",
+     "start": 41.38,
+     "ende": 41.636
+    },
+    {
+     "w": "der",
+     "start": 41.666,
+     "ende": 41.922
+    },
+    {
+     "w": "Flohkönig!“",
+     "start": 41.952,
+     "ende": 42.46
+    },
+    {
+     "w": "Ratsch!",
+     "start": 45.51,
+     "ende": 45.892
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Nur das Schild im Pullover!",
+   "start": 47.942,
+   "ende": 49.636,
+   "woerter": [
+    {
+     "w": "Nur",
+     "start": 47.942,
+     "ende": 48.198
+    },
+    {
+     "w": "das",
+     "start": 48.228,
+     "ende": 48.484
+    },
+    {
+     "w": "Schild",
+     "start": 48.514,
+     "ende": 48.896
+    },
+    {
+     "w": "im",
+     "start": 48.926,
+     "ende": 49.14
+    },
+    {
+     "w": "Pullover!",
+     "start": 49.17,
+     "ende": 49.636
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Warum kratzen die anderen trotzdem?",
+   "start": 51.686,
+   "ende": 53.716,
+   "woerter": [
+    {
+     "w": "Warum",
+     "start": 51.686,
+     "ende": 52.026
+    },
+    {
+     "w": "kratzen",
+     "start": 52.056,
+     "ende": 52.48
+    },
+    {
+     "w": "die",
+     "start": 52.51,
+     "ende": 52.766
+    },
+    {
+     "w": "anderen",
+     "start": 52.796,
+     "ende": 53.22
+    },
+    {
+     "w": "trotzdem?",
+     "start": 53.25,
+     "ende": 53.716
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Im Labor sahen Leute Videos vom Kratzen.",
+   "start": 58.316,
+   "ende": 60.792,
+   "woerter": [
+    {
+     "w": "Im",
+     "start": 58.316,
+     "ende": 58.53
+    },
+    {
+     "w": "Labor",
+     "start": 58.56,
+     "ende": 58.9
+    },
+    {
+     "w": "sahen",
+     "start": 58.93,
+     "ende": 59.27
+    },
+    {
+     "w": "Leute",
+     "start": 59.3,
+     "ende": 59.64
+    },
+    {
+     "w": "Videos",
+     "start": 59.67,
+     "ende": 60.052
+    },
+    {
+     "w": "vom",
+     "start": 60.082,
+     "ende": 60.338
+    },
+    {
+     "w": "Kratzen.",
+     "start": 60.368,
+     "ende": 60.792
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Rund zwei von drei kratzten sich beim Zusehen mit.",
+   "start": 61.242,
+   "ende": 64.374,
+   "woerter": [
+    {
+     "w": "Rund",
+     "start": 61.242,
+     "ende": 61.54
+    },
+    {
+     "w": "zwei",
+     "start": 61.57,
+     "ende": 61.868
+    },
+    {
+     "w": "von",
+     "start": 61.898,
+     "ende": 62.154
+    },
+    {
+     "w": "drei",
+     "start": 62.184,
+     "ende": 62.482
+    },
+    {
+     "w": "kratzten",
+     "start": 62.512,
+     "ende": 62.978
+    },
+    {
+     "w": "sich",
+     "start": 63.008,
+     "ende": 63.306
+    },
+    {
+     "w": "beim",
+     "start": 63.336,
+     "ende": 63.634
+    },
+    {
+     "w": "Zusehen",
+     "start": 63.664,
+     "ende": 64.088
+    },
+    {
+     "w": "mit.",
+     "start": 64.118,
+     "ende": 64.374
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Juckt es dich gerade?",
+   "start": 64.874,
+   "ende": 66.198,
+   "woerter": [
+    {
+     "w": "Juckt",
+     "start": 64.874,
+     "ende": 65.214
+    },
+    {
+     "w": "es",
+     "start": 65.244,
+     "ende": 65.458
+    },
+    {
+     "w": "dich",
+     "start": 65.488,
+     "ende": 65.786
+    },
+    {
+     "w": "gerade?",
+     "start": 65.816,
+     "ende": 66.198
+    }
+   ]
+  }
+ ]
+}
