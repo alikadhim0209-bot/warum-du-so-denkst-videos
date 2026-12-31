@@ -1,6 +1,6 @@
 {
  "vorlaeufig": true,
- "dauer": 71.28,
+ "dauer": 69.75,
  "saetze": [
   {
    "nr": 0,
@@ -581,9 +581,9 @@
   },
   {
    "nr": 19,
-   "text": "Mein Türkeil!“ Keil weg, Bühne gerade!",
+   "text": "Mein Türkeil!“ Keil weg!",
    "start": 63.456,
-   "ende": 66.624,
+   "ende": 65.344,
    "woerter": [
     {
      "w": "Mein",
@@ -597,92 +597,82 @@
     },
     {
      "w": "Keil",
-     "start": 65.258,
-     "ende": 65.556
+     "start": 64.76,
+     "ende": 65.058
     },
     {
-     "w": "weg,",
-     "start": 65.586,
-     "ende": 65.842
-    },
-    {
-     "w": "Bühne",
-     "start": 65.872,
-     "ende": 66.212
-    },
-    {
-     "w": "gerade!",
-     "start": 66.242,
-     "ende": 66.624
+     "w": "weg!",
+     "start": 65.088,
+     "ende": 65.344
     }
    ]
   },
   {
    "nr": 20,
    "text": "Ans Wegnehmen denken wir oft nicht.",
-   "start": 66.874,
-   "ende": 69.022,
+   "start": 65.594,
+   "ende": 67.742,
    "woerter": [
     {
      "w": "Ans",
-     "start": 66.874,
-     "ende": 67.13
+     "start": 65.594,
+     "ende": 65.85
     },
     {
      "w": "Wegnehmen",
-     "start": 67.16,
-     "ende": 67.668
+     "start": 65.88,
+     "ende": 66.388
     },
     {
      "w": "denken",
-     "start": 67.698,
-     "ende": 68.08
+     "start": 66.418,
+     "ende": 66.8
     },
     {
      "w": "wir",
-     "start": 68.11,
-     "ende": 68.366
+     "start": 66.83,
+     "ende": 67.086
     },
     {
      "w": "oft",
-     "start": 68.396,
-     "ende": 68.652
+     "start": 67.116,
+     "ende": 67.372
     },
     {
      "w": "nicht.",
-     "start": 68.682,
-     "ende": 69.022
+     "start": 67.402,
+     "ende": 67.742
     }
    ]
   },
   {
    "nr": 21,
    "text": "„Der König!",
-   "start": 69.472,
-   "ende": 70.098,
+   "start": 68.092,
+   "ende": 68.718,
    "woerter": [
     {
      "w": "„Der",
-     "start": 69.472,
-     "ende": 69.728
+     "start": 68.092,
+     "ende": 68.348
     },
     {
      "w": "König!",
-     "start": 69.758,
-     "ende": 70.098
+     "start": 68.378,
+     "ende": 68.718
     }
    ]
   },
   {
    "nr": 22,
    "text": "Bücher!“",
-   "start": 70.348,
-   "ende": 70.73,
+   "start": 68.918,
+   "ende": 69.3,
    "woerter": [
     {
      "w": "Bücher!“",
-     "start": 70.348,
-     "ende": 70.73
+     "start": 68.918,
+     "ende": 69.3
     }
    ]
   }
