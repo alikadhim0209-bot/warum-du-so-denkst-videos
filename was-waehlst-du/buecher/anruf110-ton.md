@@ -91,5 +91,5 @@ Fest ab Beginn der Einstellung laufen fast alle Bewegungen. Am Wort hängen die 
 
 ## Beim großen Rechnen
 Das Bild ist seit 31.12. frei (Boss-Chat, b012936). Erst mit echten Stimmen neu rechnen, dann in voller Größe. Dabei noch ändern:
-- **E13:** ohne Zunge (schon im Programm geändert). Rachen dunkel, Licht am hellsten ganz hinten und unten, Lippenrand und Gaumen leuchten schwach mit. Beim Mann noch das winzige rote Dreieck oben im Mund abdunkeln.
+- **E13:** ohne Zunge (schon im Programm geändert). Rachen dunkel, Licht am hellsten ganz hinten und unten, Lippenrand und Gaumen leuchten schwach mit. Standbild ist frei. Noch: rotes Dreieck beim Mann weg, innerer Mundrand glatt statt zackig.
 - **E3, halbnah:** Zeigefinger bei beiden sichtbar strecken.
