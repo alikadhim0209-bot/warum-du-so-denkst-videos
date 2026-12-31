@@ -202,7 +202,7 @@ B('h','Er denkt nach. Unter dem Kragen raschelt es, als blättere jemand in taus
 B('h','Nele schiebt ihm den Stempelbogen hin.',
   [(N,'Dann sind Sie eine Fundsache. Geben Sie sich bitte ab.')],0,'Papier gleitet','Seitlich, beide','Blatt liegt auf, Finger obenauf','4, 12','57, 80')
 B('n','Er sieht auf das Schild über dem Tresen. Und lächelt wieder. Diesmal auch mit den Augen.',
-  [(F,'[warmly] Sehr gern.')],1.0,'Riser, ganz leise','Nah, das Schild spiegelt sich in beiden Augen','Spiegelung seitenrichtig gerechnet: im Auge verkehrt und unlesbar, nur Form und Licht','4, 5, 8, 12','22, 29')
+  [(F,'[warmly] Sehr gern.')],1.9,'Riser, ganz leise','Nah, das Schild spiegelt sich in beiden Augen','Spiegelung seitenrichtig gerechnet: im Auge verkehrt und unlesbar, nur Form und Licht','4, 5, 8, 12','22, 29')
 B('w','Er verbeugt sich tief über den Tresen. Und sinkt in sich zusammen. Der Mantel wird flach, aus Kragen und Ärmeln rieseln hunderte feuchte Papieranhänger. Der Hut rollt über die Platte auf Neles Seite und bleibt mit der Öffnung nach oben liegen.',
   [],4.6,'Stoff sackt, Papierregen, dumpfer Fall, Hut rollt aus','Weit von der Seite, ohne Schnitt','Erst Schultern, dann Brust, dann Ärmel. Nach dem Aufliegen rutscht nichts mehr von selbst','3, 4, 5, 6, 12','13, 18, 24, 76, 96')
 B('k','Stille. Nele tritt an den Tresen und schaut in den Hut.',
