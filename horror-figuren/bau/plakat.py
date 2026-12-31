@@ -83,13 +83,16 @@ def locken(f, name='haare', M=None, seed=5, lang=1.0, n1=760, mit_kappe=True):
     V = np.vstack(st['V']); return f.dazu(name, Teil(V, np.array(st['T']), np.vstack(st['C']), np.tile(f.nur('Head'), (len(V), 1)), M, kante=.22))
 
 LEAM = dict(gender=.05, age=.395, muscle=.38, weight=.42, height=.60)
-def glatt_gesicht(f):   # keine Stirnlinie, keine Zornfalte, kein Strich neben dem Mund, auch nicht im Gefuehl
+def glatt_gesicht(f, nur_traenen=0, **o):   # keine Stirnlinie, keine Zornfalte, kein Strich neben dem Mund, auch nicht im Gefuehl
     alt = f.st.strich
     def strich(P, *a, **k):
         w = k.get('wachs') or (a[6] if len(a) > 6 else None)
-        if w and any(q.split('_')[0] in ('b', 'laecheln', 'n', 'wut', 'angst') for q in w) and 'traene' not in w: return
+        if w and 'traene' in w:
+            if a and isinstance(a[0], float) and (abs(P[0][0]) > .36 or a[1] == '#ffffff' or a[0] > .06 or a[2] == 18): return
+            a = (.013, *a[1:]) if a else a
+        if w and any(q.split('_')[0] in ('b', 'laecheln', 'n', 'wut', 'angst') for q in w) and 'traene' not in w and not nur_traenen: return
         return alt(P, *a, **k)
-    f.st.strich = strich; f.striche_gesicht(jung=1); f.st.strich = alt
+    f.st.strich = strich; f.striche_gesicht(**(o or dict(jung=1))); f.st.strich = alt; return f
 def leakopf(f): glatt_gesicht(f); sommersprossen_(f); f.augen().mund(); luecke(f, 1); fleck(f); locken(f); return f
 def luecke(f, an):
     """Kleine Zahnluecke: die beiden oberen Schneidezaehne ruecken auseinander. an=1 fest, an=0 als Regler 'luecke'"""
@@ -187,7 +190,7 @@ def zu_teile(f, L, d):
 @fp
 def frau():
     f = Figur(dict(name='Die Frau', makro=dict(gender=.04, age=.62, muscle=.38, weight=.36, height=.60), kopf=1.10)); L, d = zu_lea(f)
-    f.striche_gesicht(falten=1).augen().mund(); luecke(f, 0); fleck(f); zu_teile(f, L, d); f.kf = Kopfform(f.V, f.J, f.kopf*f.masst())
+    glatt_gesicht(f, 1, falten=1).augen().mund(); luecke(f, 0); fleck(f); zu_teile(f, L, d); f.kf = Kopfform(f.V, f.J, f.kopf*f.masst())
     glatthaar(f, '#4a2f23', '#b07f5e'); eigen_folgt(f, d); hose(f, '#17161b', .05, bis=.95, weit=.0); schuhe(f, '#141317', '#17161b'); rock(f, '#5c1f25'); frauenmantel(f); return f
 def rock(f, farbe):
     hy = f.g('Hips')[1]; b = f.V[:, 1].min(); n, m = 72, 14; c = f.g('Spine')[[0, 2]]; V = []; T = []; W = []
@@ -241,7 +244,7 @@ def _t(alter=.44, w=.4, h=.45, kopf=1.10, **o): return dict(makro=dict(gender=.0
 @fp
 def t1(): f = Figur(_t()); f.striche_gesicht(jung=1).augen().mund(); f.haar(dict(stirn=30, pony=16, seite=-4, hinten=-40, lang=1.5, langvorn=1.3, dicke=.08, farbe='#17141a', breite=8, wild=.15, reihen=3, kante=.25)); return tochter(f, '#b8433a')
 @fp
-def t2(): f = Figur(_t(alter=.52, w=.44, h=.5, kopf=1.06)); f.striche_gesicht(jung=1).augen().mund(); f.haar(dict(stirn=44, pony=40, seite=-6, hinten=-40, dicke=.07, farbe='#8a4526', breite=8, wild=.3, scheitel=0, reihen=3, kante=.25)); zoepfe(f, '#9a5030'); return tochter(f, '#e0b23a')
+def t2(): f = Figur(_t(alter=.52, w=.44, h=.5, kopf=1.06)); f.striche_gesicht(jung=1).augen().mund(); f.haar(dict(stirn=40, pony=33, seite=-10, hinten=-42, dicke=.20, farbe='#5e2814', breite=9, wild=.5, scheitel=0, reihen=4, kante=.3)); zoepfe(f, '#6d3018'); return tochter(f, '#e0b23a')
 @fp
 def t3(): f = Figur(_t()); f.striche_gesicht(jung=1).augen().mund(); f.haar(dict(stirn=46, pony=42, seite=4, hinten=-32, dicke=.30, farbe='#1a1311', breite=11, wild=1.6, reihen=4, kante=.2, bausch=1.)); return tochter(f, '#d8d2c2')
 @fp
@@ -253,7 +256,7 @@ def zoepfe(f, farbe):
     for sg in (1, -1):
         p0 = K.p(D(sg*104), D(-26), .10)
         for s_ in range(3):
-            u = np.linspace(0, 1, 60); w = u*2*np.pi*4.2 + s_*2.094; P = np.stack([p0[0] + sg*S*(.06*np.sin(u*np.pi) + .10*u) + S*.075*np.cos(w), p0[1] - 1.5*S*u, p0[2] + S*(.55*u) + S*.045*np.sin(2*w)], 1); N = np.tile([sg*.5, 0, .86], (60, 1)); band(f, P, N, .16*S, .06*S, None, farbe, rng, st)
+            u = np.linspace(0, 1, 60); w = u*2*np.pi*4.2 + s_*2.094; P = np.stack([p0[0] + sg*S*(.06*np.sin(u*np.pi) + .10*u) + S*.115*np.cos(w), p0[1] - 1.5*S*u, p0[2] + S*(.55*u) + S*.045*np.sin(2*w)], 1); N = np.tile([sg*.5, 0, .86], (60, 1)); band(f, P, N, .25*S, .09*S, None, farbe, rng, st)
     V = np.vstack(st['V']); h = gs(p0[1] - V[:, 1], .3*S, 1.4*S)[:, None]; f.dazu('zoepfe', Teil(V, np.array(st['T']), np.vstack(st['C']), f.nur('Head')*(1 - h*.8) + f.nur('Spine2')*h*.8, kante=.3))
 
 def baum(n):
