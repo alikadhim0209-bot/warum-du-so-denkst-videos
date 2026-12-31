@@ -7,11 +7,12 @@ import { Ort } from './aussen_basis.js';
 import { Bau } from './aussen_bau.js';
 import { kegel, scheine, lichtflecken } from './aussen_wetter.js';
 import { canvasTex, newId, rng } from './engine.js';
+import { schwung, fliege } from './fahrten.js';
 import { zeichenMalen, UP, v3 } from './dach_figur.js';
 export * from './dach_figur.js';
 export { Bau, kegel, scheine, lichtflecken };
 const V = THREE.Vector3, TAU = Math.PI * 2;
-export const GRUND = -22, AUTO0 = [0, 0.17, 0], FENSTER = { dekan: { x: -2.7, y0: 0.45, y1: 2.25, z: 0.85, m: 0 }, student: { x: 3.8, y0: 0.3, y1: 2.05, z: 0.95, m: 0.95 } }, BODEN = -0.5, HUPE = [-0.94, 1.36, 0.52], MUETZE0 = [-0.3, 1.9, -0.95];
+export const GRUND = -22, AUTO0 = [0, 0.17, 0], FENSTER = { dekan: { x: -2.7, y0: 0.45, y1: 2.25, z: 0.85, m: 0 }, student: { x: 3.8, y0: 0.3, y1: 2.05, z: 0.95, m: 0.95 } }, BODEN = -0.5, HUPE = [-0.94, 1.36, 0.52], MUETZE0 = [-0.3, 1.9, -1.12];
 const STEIN = 0xf7ead0, STEIN2 = 0xe6d2ae, ZIEGEL = 0xd2694a, SCHIEFER = 0x54749c, TUERKIS = 0x17b8b4, TUERKIS2 = 0x0e8f92, CREME = 0xfff2d2, CHROM = 0xdde6ee, ROST = 0xa9552a;
 
 // ---------- Kleine Helfer ----------
@@ -22,6 +23,13 @@ export const schriftfeld = (b, h, { rand = '#1d3f8f', grund = '#fffaf0', leucht 
 export const frageschild = (c, t, text = 'Wer parkt da oben?', { t0 = 0, t1 = 1.9, y = 168, b = 860, h = 124 } = {}) => { if (t > t1) return; const u = Math.min(1, (t - t0) / 0.16 + 0.75), a = Math.min(1, (t1 - t) / 0.16); c.save(); c.globalAlpha = a; c.translate(540, y - (1 - a) * 40); c.rotate(-0.018); c.scale(u, u); c.fillStyle = '#140d22'; c.beginPath(); c.roundRect(-b / 2 - 8, -h / 2 - 8, b + 16, h + 24, 34); c.fill(); c.fillStyle = '#ffd21e'; c.beginPath(); c.roundRect(-b / 2, -h / 2, b, h, 28); c.fill(); c.fillStyle = '#ffe780'; c.beginPath(); c.roundRect(-b / 2 + 12, -h / 2 + 9, b - 24, 16, 8); c.fill(); let f = 88; c.font = `900 ${f}px "Libre Franklin"`; f *= Math.min(1, (b - 70) / c.measureText(text).width); c.font = `900 ${f}px "Libre Franklin"`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#140d22'; c.fillText(text, 0, 8); c.restore(); };
 // Fahrtstriche (additiv hell): Liste [[von],[bis],Dicke]
 export function striche(L, { farbe = 0xffffff, k = 0.8 } = {}) { const g = new THREE.Group(); for (const [a, b, r] of L) { const A = new V(...a), d = new V(...b).sub(A), m = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.2, r, d.length(), 6).translate(0, d.length() / 2, 0), new THREE.MeshBasicMaterial({ color: farbe, transparent: true, opacity: k, depthWrite: false })); m.position.copy(A); m.quaternion.setFromUnitVectors(UP, d.normalize()); m.userData.kind = 'noink'; g.add(m); } return g; }
+
+// Weiche Kamerafahrt durch alle Punkte [[t,[pos],[ziel],fov],...], auch unterhalb des Firstes (y < 0). ruheAn/ruheAus = Ende steht
+export const flug = (cam, K, t, o = {}) => fliege(cam, K, t, { boden: -99, ...o });
+// Weiche Spur durch Zahlen oder Listen [[t, wert], ...]; Enden ruhen
+export const bahn = (K, t) => { const z = !Array.isArray(K[0][1]), a = schwung(z ? K.map(([q, w]) => [q, [w]]) : K, t, { ruheAn: true, ruheAus: true }); return z ? a[0] : a; };
+export const bahnV = (K, t) => new V(...bahn(K, t));
+export const puls = (t, a, b, r = 0.12) => weich(a, a + r, t) * (1 - weich(b - r, b, t));
 
 // ---------- Ort: Himmel und Licht ----------
 // stimmung 'tag' | 'afternoon' | 'nacht' | 'morgen'. Die Welt liegt so, dass der First auf Himmelshoehe 0 ist; Dunst macht die Tiefe spuerbar
@@ -177,7 +185,7 @@ export const mond = (o, p = [60, 34, 30], r = 7) => { const m = new THREE.Mesh(n
 const ZT = new WeakMap();
 export function zeiten(plan) {
   if (ZT.has(plan)) return ZT.get(plan); const a = (w, n = 1) => plan.an(w, n), e = (w, n = 1) => plan.ende(w, n);
-  const T = { auto: a('Auto!'), dach: a('Auf dem Dach'), wer: a('Wer war das?'), niemand: a('Niemand weiß es'), zu: e('sagt der strenge Dekan') + 0.12, muede: a('Warum sind die zwei'), ohnein: a('Oh nein'), polizei: a('Polizei!'), feuerwehr: a('Feuerwehr!'), zerrt: e('Feuerwehr!') + 0.3, ab: a('Runter kommt') - 0.16, landet: e('nur die Mütze.') + 0.55, stand: a('Das Auto stand'), schaut: a('Der Dekan schaut'), ahnt: a('Er ahnt'), tage: a('Drei Tage'), tageEnde: e('kämpfen die Profis.') + 0.6, fliegen: a('Fliegen sie'), nacht: a('Nachts'), keiner: a('Keiner da?'), kiste: a('Nur eine Kiste.'), champagner: a('Champagner!'), glueck: a('Glückwunsch'), dekan2: a('vom Dekan!'), draussen: a('Draußen sagt'), ende: plan.dauer };
+  const T = { auto: a('Auto!'), dach: a('Auf dem Dach'), wer: a('Wer war das?'), niemand: a('Niemand weiß es'), zu: e('sagt der strenge Dekan') - 0.12, muede: a('Warum sind die zwei'), ohnein: a('Oh nein'), polizei: a('Polizei!'), feuerwehr: a('Feuerwehr!'), zerrt: e('Feuerwehr!') + 0.3, ab: a('Runter kommt') - 0.16, landet: e('nur die Mütze.') + 0.55, stand: a('Das Auto stand'), schaut: a('Der Dekan schaut'), ahnt: a('Er ahnt'), tage: a('Drei Tage'), tageEnde: e('kämpfen die Profis.') + 0.6, fliegen: a('Fliegen sie'), nacht: a('Nachts'), keiner: a('Keiner da?'), kiste: a('Nur eine Kiste.'), champagner: a('Champagner!'), glueck: a('Glückwunsch'), dekan2: a('vom Dekan!'), draussen: a('Draußen sagt'), ende: plan.dauer };
   T.eingesteckt = e('schaut genau zu ihnen.') - 0.7; ZT.set(plan, T); return T;
 }
 // Alles, was sich ueber Schnitte hinweg merken muss: Neigung des Autos, Ort der Muetze, Ort der Taube, Tageszeit, Leiter, Fensterfluegel
@@ -185,7 +193,7 @@ export function zustand(t, plan) {
   const T = zeiten(plan), Z = { t };
   // Auto: ruhiges Wippen um den First (Periode rund 2,6 s), Stoesse mit Abklingen; beim Zerren kippt die Haube zum Feuerwehrmann
   const zerr = weich(T.zerrt, T.zerrt + 0.5, t) * (1 - weich(T.ab + 0.1, T.ab + 0.5, t)), ruck = Math.max(0, Math.sin((t - T.zerrt) * 5.2)) ** 2;
-  Z.auto = { nick: 0.045 * Math.sin(t * 2.4 + 1.2) + 0.11 * stoss(t, 0.0, 1.6, 1.1) + 0.06 * stoss(t, T.dach + 1.4, 1.2, 1.4) + 0.05 * stoss(t, T.zu, 1.2, 1.6) + zerr * (0.1 + 0.13 * ruck) - 0.13 * stoss(t, T.ab + 0.15, 1.8, 1.0), roll: 0.018 * Math.sin(t * 1.7), druck: 0 };
+  Z.auto = { nick: 0.045 * Math.sin(t * 2.4 + 1.2) + 0.11 * stoss(t, 0.0, 1.6, 1.1) + 0.06 * stoss(t, T.dach + 2.2, 1.2, 1.4) + 0.05 * stoss(t, T.zu, 1.2, 1.6) + zerr * (0.1 + 0.13 * ruck) - 0.13 * stoss(t, T.ab + 0.15, 1.8, 1.0), roll: 0.018 * Math.sin(t * 1.7), druck: 0 };
   // Tageszeit: tag 0 = Tag, 1 = Nacht; sonne/mond als Bogenwinkel 0..PI im Zeitraffer ueber drei Tage
   const u = klemm((t - T.tage) / (T.tageEnde - T.tage)) * 3, imRaffer = t >= T.tage && t < T.tageEnde, ph = u % 1;
   Z.zeit = { stimmung: t < T.tage ? 'tag' : imRaffer ? 'raffer' : t < T.nacht ? 'nachmittag' : t < T.draussen ? 'nacht' : 'morgen', nacht: imRaffer ? weich(0.45, 0.58, ph) * (1 - weich(0.9, 1, ph)) : t >= T.nacht && t < T.draussen ? 1 : 0, tagnr: imRaffer ? Math.min(3, 1 + Math.floor(u)) : t < T.tage ? 1 : 3, sonne: imRaffer ? klemm(ph / 0.5) * Math.PI : 1.1, mond: imRaffer ? klemm((ph - 0.5) / 0.5) * Math.PI : 1.2 };
@@ -193,14 +201,14 @@ export function zustand(t, plan) {
   const wo = t < T.ab ? 'dach' : t < T.landet ? 'luft' : t < T.landet + 1.5 ? 'dekankopf' : t < T.eingesteckt ? 'dekanhand' : t < T.keiner ? 'talar' : 'flasche'; const f = klemm((t - T.ab) / (T.landet - T.ab));
   Z.muetze = { wo, rutsch: 0.42 * weich(T.zerrt + 1, T.ab, t), dreh: 0.5, flug: f, p: [misch(MUETZE0[0], -2.62, f ** 0.9), misch(2.1, 2.15, f) + 1.7 * Math.sin(Math.PI * f ** 0.6), misch(-0.5, 0.1, f) + 1.3 * Math.sin(Math.PI * f)], r: [0.5 * Math.sin(f * 9), 0.5 + f * 9, 0.5 * Math.cos(f * 7)] };
   // Taube: kommt beim Dach, sitzt im Auto, drueckt die Hupe, spaeter auf dem Helm, dann wieder auf dem Dach des Autos
-  const hup = [T.zu + 0.45, T.zerrt + 0.7, T.zerrt + 1.7, T.zerrt + 2.7, T.zerrt + 3.6]; Z.hupen = hup; Z.auto.druck = Math.max(...hup.map((h) => weich(h - 0.06, h + 0.05, t) * (1 - weich(h + 0.16, h + 0.36, t)))); if (t > T.ab - 0.3 && t < T.ab + 0.9) Z.auto.druck = Math.max(Z.auto.druck, weich(T.ab - 0.05, T.ab + 0.1, t));
-  Z.taube = t < T.dach ? { wo: 'weg' } : t < T.dach + 1.5 ? { wo: 'anflug', u: (t - T.dach) / 1.5 } : t < T.zu + 0.2 ? { wo: 'lenkrad' } : t < T.tage ? { wo: 'hupe', hops: Z.auto.druck } : t < T.fliegen ? { wo: 'helm' } : { wo: 'autodach' };
+  const hup = [T.zu + 0.38, T.zerrt + 0.7, T.zerrt + 1.7, T.zerrt + 2.7, T.zerrt + 3.6]; Z.hupen = hup; Z.auto.druck = Math.max(...hup.map((h) => weich(h - 0.06, h + 0.05, t) * (1 - weich(h + 0.16, h + 0.36, t)))); if (t > T.ab - 0.3 && t < T.ab + 0.9) Z.auto.druck = Math.max(Z.auto.druck, weich(T.ab - 0.05, T.ab + 0.1, t));
+  Z.taube = t < T.dach ? { wo: 'weg' } : t < T.dach + 0.95 ? { wo: 'weg' } : t < T.dach + 2.25 ? { wo: 'anflug', u: (t - T.dach - 0.95) / 1.3 } : t < T.zu + 0.04 ? { wo: 'autodach' } : t < T.zu + 0.3 ? { wo: 'springt', u: weich(T.zu + 0.04, T.zu + 0.3, t) } : t < T.landet ? { wo: 'hupe', hops: Z.auto.druck } : t < T.tage ? { wo: 'autodach' } : t < T.fliegen ? { wo: 'helm' } : { wo: 'autodach' };
   Z.leiter = weich(T.feuerwehr, T.feuerwehr + 0.55, t) * (t < T.fliegen ? 1 : 0);
-  Z.fenster = { dekan: t < T.zu - 0.15 ? 1 : t < T.zu ? 1 - weich(T.zu - 0.15, T.zu, t) : misch(0.0, 0.16, weich(T.zu + 0.6, T.zu + 1.1, t)) + weich(T.landet - 1.2, T.landet - 0.8, t) * 0.84 - (t > T.tage && t < T.draussen ? 1 : 0), student: t < T.nacht ? 1 : 0 }; Z.fenster.dekan = t >= T.champagner ? 1 : klemm(Z.fenster.dekan);
+  Z.fenster = { dekan: t < T.zu - 0.15 ? 1 : t < T.zu ? 1 - weich(T.zu - 0.15, T.zu, t) : misch(0.0, 0.16, weich(T.zu + 0.56, T.zu + 0.78, t)) + weich(T.landet - 1.2, T.landet - 0.8, t) * 0.84 - (t > T.tage && t < T.draussen ? 1 : 0), student: t < T.nacht ? weich(T.feuerwehr + 0.3, T.feuerwehr + 0.5, t) : 0 }; Z.fenster.dekan = t >= T.champagner ? 1 : klemm(Z.fenster.dekan);
   return Z;
 }
 // Muetze und Taube nach dem Zustand setzen (nach auto.zeige aufrufen)
 export function setzeDinge(Z, { auto, m, taube, helm, dreh = 0.5 } = {}) {
   if (m) { m.visible = Z.muetze.wo === 'dach' || Z.muetze.wo === 'luft'; if (Z.muetze.wo === 'dach') { m.position.copy(auto.punkt([MUETZE0[0] - 0.12 * Z.muetze.rutsch, MUETZE0[1], MUETZE0[2] + 0.5 * Z.muetze.rutsch])); m.quaternion.copy(auto.lage).multiply(new THREE.Quaternion().setFromAxisAngle(UP, Z.muetze.dreh)); } else { m.position.set(...Z.muetze.p); m.rotation.set(...Z.muetze.r); } }
-  if (taube) { const q = Z.taube, k = [0.5 * zitter(Z.t, 3, 0.8), 0.15 * zitter(Z.t, 5, 1.3)]; if (q.wo === 'hupe') taube.zeige({ p: auto.punkt([HUPE[0], HUPE[1] + 0.05 - 0.05 * Z.auto.druck, HUPE[2]]), dreh, flug: 0.25 * Z.auto.druck, schlag: 0.5 * Math.sin(Z.t * 30), kopf: k }); else if (q.wo === 'lenkrad') taube.zeige({ p: auto.punkt([0.34, 1.34, 0.22]), dreh: 1.2, kopf: k }); else if (q.wo === 'autodach') taube.zeige({ p: auto.punkt([0.3, 1.92, 0.3]), dreh: 0.8, kopf: k }); else if (q.wo === 'helm' && helm) taube.zeige({ p: helm, dreh: 0.6, kopf: k }); else if (q.wo === 'anflug') { const u = q.u, z = auto.punkt([0.34, 1.34, 0.22]); taube.zeige({ p: [misch(2.6, z.x, weich(0, 1, u)), z.y + 1.4 * (1 - u) ** 1.5, misch(4.5, z.z, weich(0, 1, u))], dreh: Math.PI + 0.4, flug: 1, schlag: 0.9 * Math.sin(Z.t * 42), kopf: [0, 0] }); } else taube.zeige({}); }
+  if (taube) { const q = Z.taube, k = [0.5 * zitter(Z.t, 3, 0.8), 0.15 * zitter(Z.t, 5, 1.3)]; if (q.wo === 'hupe') taube.zeige({ p: auto.punkt([HUPE[0], HUPE[1] + 0.05 - 0.05 * Z.auto.druck, HUPE[2]]), dreh, flug: 0.25 * Z.auto.druck, schlag: 0.5 * Math.sin(Z.t * 30), kopf: k }); else if (q.wo === 'lenkrad') taube.zeige({ p: auto.punkt([0.34, 1.34, 0.22]), dreh: 1.2, kopf: k }); else if (q.wo === 'autodach') taube.zeige({ p: auto.punkt([0.3, 1.92, 0.3]), dreh: 0.8, kopf: k }); else if (q.wo === 'helm' && helm) taube.zeige({ p: helm, dreh: 0.6, kopf: k }); else if (q.wo === 'anflug') { const u = q.u, z = auto.punkt([0.3, 1.92, 0.3]), l = weich(0.82, 1, u); taube.zeige({ p: [misch(2.6, z.x, weich(0, 1, u)), z.y + 1.1 * (1 - u) ** 1.5 + 0.12 * Math.sin(Math.PI * u), misch(4.5, z.z, weich(0, 1, u))], dreh: misch(Math.PI + 0.4, 0.8, l), flug: 1 - l, schlag: 0.9 * Math.sin(Z.t * 42), kopf: [0, 0] }); } else if (q.wo === 'springt') { const A = auto.punkt([0.3, 1.92, 0.3]), E = auto.punkt([HUPE[0], HUPE[1] + 0.05, HUPE[2]]), p = A.lerp(E, q.u); p.y += 0.5 * Math.sin(Math.PI * q.u) * (1 - 0.4 * q.u); taube.zeige({ p, dreh: misch(0.8, dreh, q.u), flug: Math.sin(Math.PI * q.u) ** 0.5, schlag: 0.8 * Math.sin(Z.t * 40), kopf: k }); } else taube.zeige({}); }
 }
