@@ -74,10 +74,10 @@ E = [
   'Das Licht bleibt an. Eine Böe drückt Schnee gegen alle Scheiben, alles draußen wird weiß, auch sein Gesicht verschwindet darin. Das Klopfen hört auf. Der Schnee rutscht an der Türscheibe herunter: **Dort steht niemand mehr.** Nur der Abdruck seiner Hand im Eis.',
   'DU beugt sich langsam zur Türscheibe vor, die Hand noch am Hebel. Die Gondel schwingt aus.','hofft kurz, atmet aus. Ihre Wolke steht im Licht','Böe wie eine Wand, dann Klopfen **weg**. 1,5 s fast still: nur ihr Atem, Schnee rutscht über Glas'),
  (1.4,.1,'nah',[],
-  '**Stärkster Schreck.** Schlag hinter ihr. Aus DUs Augen, sie fährt herum: Zuerst schlagen nur seine Hände aus dem Dunkel ans andere Fenster, die Scheibe bebt, Eissplitter springen weg. In fünf Bildern ist sein Gesicht da, die Stirn fast am Glas, die Augen weit und still, Licht von unten, hinter ihm nur dunkler Sturm. Auf dieser Seite gibt es außen weder Schwelle noch Griff (zu sehen in E18).',
+  '**Stärkster Schreck.** Schlag hinter ihr. Aus DUs Augen, sie fährt herum: Zuerst schlagen nur seine Hände aus dem Dunkel ans andere Fenster, die Scheibe bebt, Eissplitter springen weg. In fünf Bildern ist sein Gesicht da, die Stirn fast am Glas, die Augen weit und still, Licht von unten. Er lächelt nur mit dem Mund. Links hinter ihm hängt hell die andere Gondel, die FRAU hält sich dort die Hand vor den Mund. Drumherum ist es dunkel.',
   'Beide Hände flach am Glas, unten nur angeschnitten. Das Bild zuckt mit DU zurück, danach ist alles still.','DU schreit kurz auf. Er ist ganz ruhig','Faustschlag aufs Glas, Schreckschlag, Geigen, verzerrter Schrei übereinander'),
  (.4,.9,'nah',[('retter','Dir ist doch auch kalt. Mach die Tür auf.','sehr leise, freundlich, ganz nah',0)],
-  'Gleiche Einstellung läuft weiter, Kamera fährt langsam heran. Eis wächst unter seinen Händen zu, Schnee liegt auf seinen offenen Augenlidern **(H5)**. Zuletzt sind nur Augen und Mund frei, das Lächeln geht langsam weg. Unter dem Kinn „A oder B?“. Schluss im Bild, kein Schwarz.',
+  'Gleiche Einstellung läuft weiter, Kamera fährt langsam heran. Eis wächst unter seinen Händen zu, Schnee liegt auf seinen offenen Augenlidern **(H5)**. Er blinzelt nicht, das Lächeln geht langsam weg. Unter dem Kinn „A oder B?“. Schluss im Bild, kein Schwarz.',
   'Er blinzelt nicht.','freundlich, falsch','Eis knistert, sein Satz. Dann ein einzelnes Klopfen, wie am Anfang'),
 ]
 NAMEN = {'du':'DU','retter':'RETTER','jonas':'JONAS'}

@@ -21,6 +21,8 @@ Messwerte (letzte Fassung): 1:42,1, 540 × 960, 30 Bilder je Sekunde, kein Schwa
 ## Letzte Runde (Wünsche des Boss-Chats, kein zweiter Prüfer)
 JONAS von vorn mit blauen Lippen und kleinem Lächeln, Hand an seiner Wange. Bei „B“ steht die FRAU mit dem Zettel hinter ihm. In E22 schlagen zuerst die Hände ans Glas, Eis splittert, danach ist er still. Die Gondel rutscht rund einen Meter. In E3 bleibt die Stütze im Bild, bis die Gondeln da sind. Die FRAU ist überall blond und heller. Unter dem Eis ahnt man nur noch das H deutlich, den Rest schwach.
 
+Zusätze vom Büro: Er blinzelt nicht, lächelt nur mit dem Mund, das Lächeln verschwindet am Ende. Der Kopf sitzt tiefer im Kragen. In E22 und E23 sieht man links hinter ihm hell die andere Gondel mit der FRAU. Dafür hängt sie nur in diesen beiden Bildern 3,6 m weiter weg.
+
 Dabei selbst gefunden: Nach dem Rutschen blieb das Deckenlicht am alten Platz stehen. Jetzt wandert es mit.
 
 **Keller-Film nachgemessen:** 29 Bilder, aus jeder Einstellung eines, mit der alten und der neuen `maschine.js` gerechnet: alle 29 sind Byte für Byte gleich.
