@@ -15,21 +15,24 @@ K['anruf.kern'] = k(dict(kopf=[('oval', .5), ('schmal', .3)], kiefer=[('weich', 
     dict(schoen=1, form='gerade', brauen=.036, braue='#a39a8e', nase='fluegel', lidform='rund', falten=1, stirn=0, ringe=1, wimpern=2, ecken=0, kinn=0), dict(haut='#e2bda3', lippe='#b0675e', wange='#d98d78', wangestark=.20, rosig=.8, ring='#946e70', ringstark=.35, nagel='#dcb09c'), augen=dict(rp=.15, ri=.40, iris='#5f7f5c'))
 BLAU, HEMD = '#22335a', '#b9c8dc'
 HEMDTEIL = lambda f: (lambda c, y=f.g('Neck')[1]: 1 - ((abs(c[:, 0]) < 1.25) & (c[:, 1] > y - .95)))
+def kragen(f, farbe, h, r0, r1):   # der Kragen aus jacke() ist zu weit: gegen einen engen tauschen
+    f.teile['kragen'].pop(); return kragenring(f, farbe, h, 14, r0, r1)
 def muetze(f):   # Schirmmuetze: hohes Band, flacher Teller, kein Zeichen (das leere Schild kommt im Film dazu)
-    hut(f, [(1.04, -.20), (1.06, .08), (1.07, .14), (1.23, .36), (1.24, .42), (1.16, .52), (.62, .60), (0, .61)], ['#141c33', '#c9ced6', BLAU, BLAU, '#2b3d69', '#26375f', '#26375f'], e=23, n=64); schirm(f, '#0e1018', e=20, l=.40, breit=56, tief=-.18); return f
-def uniform(f):
+    hut(f, [(1.10, -.20), (1.12, .08), (1.13, .14), (1.27, .36), (1.28, .42), (1.20, .52), (.64, .60), (0, .61)], ['#141c33', '#c9ced6', BLAU, BLAU, '#2b3d69', '#26375f', '#26375f'], e=28, n=64); schirm(f, '#0e1018', e=25, l=.40, breit=56, tief=-.18); return f
+def uniform(f, r1=.62):
     f.hautfarbe[region(f, 'Spine2', 'Spine1', 'Shoulder', ab=.55)] = hexc(BLAU)   # nichts Helles im Halsausschnitt
-    f.kleid('toigo_wool_pants', ['#1b2540']).kleid('toigo_ankle_boots_male', ['#14151a']).kleid('toigo_fisherman_sweater', [BLAU, BLAU], teilung=HEMDTEIL(f), nur=[0], weg=False); jacke(f, BLAU, .15); return muetze(f)
+    f.hautfarbe[region(f, 'Hips', 'UpLeg', 'Leg', 'Foot', ab=.5)] = hexc('#1b2540')
+    f.kleid('toigo_wool_pants', ['#1b2540']).kleid('toigo_ankle_boots_male', ['#14151a']).kleid('toigo_fisherman_sweater', [BLAU, BLAU], teilung=HEMDTEIL(f), nur=[0], weg=False); jacke(f, BLAU, .20); kragen(f, BLAU, .40, .50, r1); return muetze(f)
 def du():
     f = Figur(dict(id='anruf.du', name='Du', kopf=1.06, makro=dict(gender=0, age=.50, muscle=.42, weight=.34, height=.56, asian=.25), farben=dict(ringstark=0)))
     f.striche_gesicht().augen(weiss='#f6f2ec', licht=.115).mund(zahn='#f7f3ea'); f.haar(dict(weich=1, welle=.02, schwung=.35, stirn=34, pony=13, seite=-24, hinten=-42, langvorn=.75, lang=.70, farbe='#2c1c16', breite=9, wild=.4, scheitel=0, dicke=.14, bausch=.35, reihen=4, kante=.4))
-    f.kleid('toigo_wool_pants', ['#3b4350']).kleid('toigo_flats', ['#8d8a86']).kleid('toigo_fisherman_sweater', ['#858b92', '#858b92'], teilung=HEMDTEIL(f), nur=[0], weg=False); kragenring(f, '#8f959c', .22, 0, .46, .60); jacke(f, '#d9a02c', .15); f.fertig(AUS + 'du.glb')
+    f.kleid('toigo_wool_pants', ['#3b4350']).kleid('toigo_flats', ['#8d8a86']).kleid('toigo_fisherman_sweater', ['#a8761f', '#a8761f'], teilung=HEMDTEIL(f), nur=[0], weg=False); kragenring(f, '#a8761f', .22, 0, .42, .50); jacke(f, '#d9a02c', .20); kragen(f, '#d9a02c', .28, .48, .66); f.fertig(AUS + 'du.glb')
 def uf():
     f = Figur(dict(id='anruf.uf', name='UF', kopf=1.05, makro=dict(gender=0, age=.46, muscle=.48, weight=.36, height=.615), farben=dict(ringstark=0)))
-    f.striche_gesicht().augen(weiss='#efece8', licht=.07).mund(zahn='#f2ede2'); f.haar(dict(weich=1, stirn=40, pony=38, seite=2, hinten=-26, dicke=.08, farbe='#b8964e', breite=9, wild=.15, reihen=3, kante=.4, scheitel=12)); dutt(f, '#a98745', .42, 0); uniform(f); f.fertig(AUS + 'uf.glb')
+    f.striche_gesicht().augen(weiss='#efece8', licht=.07).mund(zahn='#f2ede2'); f.haar(dict(weich=1, stirn=27, pony=24, seite=-9, hinten=-26, langvorn=.45, dicke=.06, farbe='#b8964e', breite=9, wild=.15, reihen=3, kante=.4, scheitel=12)); dutt(f, '#a98745', .42, 0); uniform(f); f.fertig(AUS + 'uf.glb')
 def um():
     f = Figur(dict(id='anruf.um', name='UM', kopf=1.03, makro=dict(gender=1, age=.63, muscle=.58, weight=.48, height=.462), farben=dict(ringstark=0)))
-    f.striche_gesicht().augen(weiss='#ece8e2', licht=.06).mund(zahn='#eee8da'); f.haar(dict(weich=1, stirn=44, pony=40, seite=2, hinten=-22, dicke=.06, farbe='#8b8a8a', breite=9, wild=.3, reihen=3, kante=.4)); uniform(f); f.fertig(AUS + 'um.glb')
+    f.striche_gesicht().augen(weiss='#ece8e2', licht=.06).mund(zahn='#eee8da'); f.haar(dict(weich=1, stirn=28, pony=26, seite=-8, hinten=-24, langvorn=.40, dicke=.05, farbe='#7d7c7c', breite=9, wild=.3, reihen=3, kante=.4)); uniform(f, .76); f.fertig(AUS + 'um.glb')
 def kern():
     f = Figur(dict(id='anruf.kern', name='Kern', kopf=1.04, makro=dict(gender=0, age=.84, muscle=.36, weight=.34, height=.54), farben=dict(ringstark=0)))
     f.striche_gesicht().augen(weiss='#f3eee8', licht=.10).mund(zahn='#efe8d8'); f.haar(dict(weich=1, welle=.05, schwung=.3, stirn=38, pony=30, seite=-2, hinten=-28, dicke=.12, farbe='#e4e0d8', breite=9, wild=.6, scheitel=-10, bausch=.3, reihen=4, kante=.4))
