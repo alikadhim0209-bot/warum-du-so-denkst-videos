@@ -60,7 +60,7 @@ Zeiten sind geschätzt und werden nach der Aufnahme neu gemessen: 0:00 bis 2:30,
 - Erster Kommentar: Hast du gemerkt, wer dir das alles erzählt hat? Like, wenn du noch einmal von vorn schaust, und folge für die nächste Geschichte.
 
 ## Titelbild (1280 × 720)
-1. `titelbilder/fundbuero-1.jpg`: „GIB IHM NICHTS!“ Vorn Neles Hand mit dem blauen Ring, seine fremde Hand mit grünen Nägeln und Anhänger greift danach, dahinter sein Gesicht. **Empfehlung**, weil man die Gefahr auch ganz klein sofort sieht.
-2. `titelbilder/fundbuero-2.jpg`: „GIB IHM NICHTS!“ Nele mit weiten Augen und Hand vor dem Mund, er dicht hinter ihr. Zeigt, dass er am Ende hinter dem Tresen steht.
+1. `titelbilder/fundbuero-1.jpg`: „GIB IHM NICHTS!“ Vorn Neles Hand mit dem blauen Ring, seine fremde Hand mit grünen Nägeln und Anhänger greift danach, dahinter sein Gesicht. **Wird genommen**, die Gefahr sieht man auch ganz klein sofort.
+2. `titelbilder/fundbuero-2.jpg`: „GIB IHM NICHTS!“ Nele mit weiten Augen und Hand vor dem Mund, er dicht hinter ihr. Nur Ersatz, verrät zu viel vom Schluss.
 
 Beide gibt es auch ohne Text: `fundbuero-1-ohne-text.jpg` und `fundbuero-2-ohne-text.jpg`.
