@@ -35,7 +35,7 @@ Kanal Horror Stories (8356396). Stand 31.12.2026: **Es gibt noch keinen Ton.** A
 2. `python3 was-waehlst-du/buecher/hallenbad_plan.py` und `… --json <ordner>/plan.json`.
 3. Von der ersten Durchsage bis zum zweiten Gong bleiben es genau 60 Sekunden, E17 gleicht aus. Wird E17 kürzer als 3,5 s, bricht das Programm ab.
 
-**Getestet am 31.12. mit erfundenen Zeiten, ohne Stimme:** 16 Sätze, schneller und gemischt. Alle Wörter liegen genau auf der vorgegebenen Zeit, kein Satz läuft über einen Schnitt, die Uhr läuft echte 60 Sekunden. Eine Datei mit falschem Wort und falscher Zeit wurde abgelehnt. Sprechen alle rund 11 % langsamer, bricht das Programm ab: Zwischen Durchsage und Gong ist nur 2,9 s Luft. Dann kürzer sprechen lassen oder E15 oder E16 kürzen. **Nicht getestet:** echte Aufnahmen und die Bewegungen am Stück.
+**Getestet am 31.12. mit erfundenen Zeiten, ohne Stimme:** 16 Sätze, schneller und gemischt. Alle Wörter liegen genau auf der vorgegebenen Zeit, kein Satz läuft über einen Schnitt, die Uhr läuft echte 60 Sekunden. Eine Datei mit falschem Wort und falscher Zeit wurde abgelehnt. Sprechen alle rund 11 % langsamer, bricht das Programm ab: Zwischen Durchsage und Gong ist nur 2,9 s Luft. **Das lösen wir bei der Aufnahme:** `du4` bis `du12` zügig genug sprechen lassen, zusammen höchstens 2,9 s länger als geplant. **Nicht getestet:** echte Aufnahmen und die Bewegungen am Stück.
 
  Fest ab Beginn der Einstellung laufen: E3 (Ring), E5 (Tropfen), E10 (Zug), E13, E14 (Hand am Brett), E19, E21, E22. Am Wort hängen: E2, E5 (Schluss), E8 bis E12, E14 (Gesicht), E15, E16, E18, E20.
 
