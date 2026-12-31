@@ -91,3 +91,8 @@ Fest ab Beginn der Einstellung laufen fast alle Bewegungen. Am Wort hängen nur 
 - In E16 und in E20 nach dem Navi fast still, nie ganz tot. Davon lebt der Schluss.
 - Was draußen ist, klingt dumpf. Was drinnen ist, klingt nah.
 - Der Film beginnt mit Ton in Bild 0 und endet mitten im Lärm, ohne Ausblenden.
+
+## Beim großen Rechnen (vom Boss-Chat, 31.12., erst mit den echten Stimmen)
+1. **Blinzeln** (rund 0:22,8 und 1:06): Geschlossene Lider sind nach oben gebogen und wirken wie Lachen. Nach unten gebogen zeichnen, mit Schalter, andere Filme bleiben gleich.
+2. **E9:** Untertitel weg vom Wasserzeichen. **E16 an der Tür:** ihr Gesicht nicht angeschnitten.
+3. **Neue E16 und tropfenfreie Wasserzeichen** in den Film nehmen. Alle Einstellungen neu rechnen, die alte Vorschau nicht weiterverwenden. Die Hand in E16 am Anfang (erste 0,3 s) weich auftauchen lassen.
