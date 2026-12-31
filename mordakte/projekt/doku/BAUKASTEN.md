@@ -130,3 +130,8 @@ Neue Titel und Schlagwörter: `TITEL_NEU.md`. `thumb/bau.mjs` kann jetzt `halb` 
 - Jeder Moment muss bei gleicher Zeit immer gleich aussehen, egal was vorher gezeichnet wurde. Sonst springt es an den Schnittstellen der Render-Abschnitte.
 - `figur.js` macht die Pose vor jedem Bild frisch, `bau.js` hat `spaet(f)`: alles, was von der Kamera abhängt (Schnee, Regen, Wolken), läuft erst direkt vor dem Bild.
 - Prüfen: `node pruef_alle.mjs <ziel.jpg> <film>` (Werte unter 10 = gut), Unterschiede ansehen: `node pruef_diff.mjs <film> <ziel.jpg> '[["ort","moment"]]'`.
+
+## Nur den Anfang eines fertigen Films austauschen (31.12.2026)
+- `anfang/bau.py` schreibt `<film>_a/plan.json` mit neuen Schnitten bis zu einem alten Schnitt (dort sitzt ein Schlüsselbild), `render.mjs <film>_a` rechnet nur diese Sekunden, `anfang/kleb.sh <film> <ende> <bilder>` klebt sie verlustfrei vor den alten Film und mischt Schlag und leises Wischen dazu. Stimme, Länge und Kapitelzeiten bleiben gleich.
+- Haken-Schrift: Einblendung `typ:'haken'` (Zeilen `z`, ab Bild 0 sichtbar, nie über ein Gesicht legen).
+- Näher heran ohne neue Szene: `zo:[zoom,mitteX,mitteY,tempo]` bei einer 3D-Szene.
