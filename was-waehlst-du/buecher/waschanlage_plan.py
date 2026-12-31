@@ -41,7 +41,7 @@ E = [
  (1.5,.3,'halb',[('anlage','Zwei: Wasser.','freundlich, vom Band',0),('du','Da hinten sitzt keiner. Und die Kurbel dreht sich!','flüstert, stockt',-.45)],'2 leuchtet',
   'Harte Wasserstrahlen reißen den Schaum von den Scheiben. **Im Rückspiegel groß:** die leere Rückbank, im Fußraum ihre Tasche mit dem leuchtenden Handy. An der hinteren Tür **dreht sich die Fensterkurbel**, ruckweise, ein Viertel nach dem anderen. Von oben tropft es weiß auf den Griff.',
   'Ihre Augen im Spiegel, der Kopf bleibt vorn. Den dünnen Arm, der hinter der Türsäule herunterkommt, sieht nur, wer genau hinschaut.','ungläubig, starr','Strahlen auf allen Scheiben, Wasser läuft innen an der Tür herunter','**2. Schreck:** Hochdruck trifft Blech. Dann die Kurbel: knirsch, Pause, knirsch'),
- (.4,.9,'halb',[('du','Du bist nass? Dann trockne ich dich!','entschlossen, schnell',0)],'2',
+ (.4,.9,'halb',[('du','Es kommt mit dem Wasser! Heizung, volle Kraft!','entschlossen, schnell',0)],'2',
   '**Weg 2:** Sie dreht den Regler der Heizung bis zum Anschlag. Warme Luft bläst an die Scheibe, von unten nach oben wird das Glas klar. Die weißen Hände trocknen, werden zu Staub und rieseln aufs Armaturenbrett.',
   'Daumen und zwei Finger am Drehknopf, er dreht mit der Hand. Ihre Haare bewegen sich im Luftzug.','kämpft','Wasser prasselt auf die Scheibe, dahinter die rote Walze','Gebläse fährt hoch, Regler klickt'),
  (1.5,.5,'weit',[('du','Es trocknet. Es hört auf!','hoffnungsvoll',0)],'2',
