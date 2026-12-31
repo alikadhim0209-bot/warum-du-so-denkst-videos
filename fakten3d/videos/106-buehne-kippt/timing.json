@@ -4,69 +4,77 @@
  "saetze": [
   {
    "nr": 0,
-   "text": "Neunzehn Minuten vor der Aufführung rollt der König von der Bühne!",
+   "text": "Der König rollt von der Bühne!",
    "start": 0.12,
-   "ende": 4.16,
+   "ende": 2.058,
    "woerter": [
     {
-     "w": "Neunzehn",
+     "w": "Der",
      "start": 0.12,
-     "ende": 0.586
-    },
-    {
-     "w": "Minuten",
-     "start": 0.616,
-     "ende": 1.04
-    },
-    {
-     "w": "vor",
-     "start": 1.07,
-     "ende": 1.326
-    },
-    {
-     "w": "der",
-     "start": 1.356,
-     "ende": 1.612
-    },
-    {
-     "w": "Aufführung",
-     "start": 1.642,
-     "ende": 2.192
-    },
-    {
-     "w": "rollt",
-     "start": 2.222,
-     "ende": 2.562
-    },
-    {
-     "w": "der",
-     "start": 2.592,
-     "ende": 2.848
+     "ende": 0.376
     },
     {
      "w": "König",
-     "start": 2.878,
-     "ende": 3.218
+     "start": 0.406,
+     "ende": 0.746
+    },
+    {
+     "w": "rollt",
+     "start": 0.776,
+     "ende": 1.116
     },
     {
      "w": "von",
-     "start": 3.248,
-     "ende": 3.504
+     "start": 1.146,
+     "ende": 1.402
     },
     {
      "w": "der",
-     "start": 3.534,
-     "ende": 3.79
+     "start": 1.432,
+     "ende": 1.688
     },
     {
      "w": "Bühne!",
-     "start": 3.82,
-     "ende": 4.16
+     "start": 1.718,
+     "ende": 2.058
     }
    ]
   },
   {
    "nr": 1,
+   "text": "Neunzehn Minuten vor der Aufführung!",
+   "start": 2.358,
+   "ende": 4.43,
+   "woerter": [
+    {
+     "w": "Neunzehn",
+     "start": 2.358,
+     "ende": 2.824
+    },
+    {
+     "w": "Minuten",
+     "start": 2.854,
+     "ende": 3.278
+    },
+    {
+     "w": "vor",
+     "start": 3.308,
+     "ende": 3.564
+    },
+    {
+     "w": "der",
+     "start": 3.594,
+     "ende": 3.85
+    },
+    {
+     "w": "Aufführung!",
+     "start": 3.88,
+     "ende": 4.43
+    }
+   ]
+  },
+  {
+   "nr": 2,
    "text": "Die ist schief!",
    "start": 4.91,
    "ende": 5.864,
@@ -89,7 +97,7 @@
    ]
   },
   {
-   "nr": 2,
+   "nr": 3,
    "text": "Also Bücher drunter.",
    "start": 6.414,
    "ende": 7.578,
@@ -112,7 +120,7 @@
    ]
   },
   {
-   "nr": 3,
+   "nr": 4,
    "text": "Jetzt rollt er nach vorn.",
    "start": 8.628,
    "ende": 10.238,
@@ -145,7 +153,7 @@
    ]
   },
   {
-   "nr": 4,
+   "nr": 5,
    "text": "Also Ziegel drunter!",
    "start": 13.888,
    "ende": 15.052,
@@ -168,7 +176,7 @@
    ]
   },
   {
-   "nr": 5,
+   "nr": 6,
    "text": "Jetzt rollt er nach hinten.",
    "start": 16.302,
    "ende": 17.996,
@@ -201,7 +209,7 @@
    ]
   },
   {
-   "nr": 6,
+   "nr": 7,
    "text": "Und was sucht der Hausmeister im Klavier?",
    "start": 20.046,
    "ende": 22.564,
@@ -244,7 +252,7 @@
    ]
   },
   {
-   "nr": 7,
+   "nr": 8,
    "text": "Links zu tief?",
    "start": 24.414,
    "ende": 25.326,
@@ -267,7 +275,7 @@
    ]
   },
   {
-   "nr": 8,
+   "nr": 9,
    "text": "Dann muss rechts Gewicht drauf!",
    "start": 25.576,
    "ende": 27.438,
@@ -300,7 +308,7 @@
    ]
   },
   {
-   "nr": 9,
+   "nr": 10,
    "text": "In einem echten Versuch sollten Leute ein wackliges Spielzeugdach reparieren.",
    "start": 32.888,
    "ende": 37.272,
@@ -358,7 +366,7 @@
    ]
   },
   {
-   "nr": 10,
+   "nr": 11,
    "text": "Auch da bauten viele etwas dran.",
    "start": 37.922,
    "ende": 39.944,
@@ -396,7 +404,7 @@
    ]
   },
   {
-   "nr": 11,
+   "nr": 12,
    "text": "Den einfacheren Trick übersahen sie.",
    "start": 41.194,
    "ende": 43.266,
@@ -429,7 +437,7 @@
    ]
   },
   {
-   "nr": 12,
+   "nr": 13,
    "text": "Welchen?",
    "start": 43.516,
    "ende": 43.94,
@@ -442,7 +450,7 @@
    ]
   },
   {
-   "nr": 13,
+   "nr": 14,
    "text": "Eine Minute noch!",
    "start": 45.19,
    "ende": 46.228,
@@ -465,7 +473,7 @@
    ]
   },
   {
-   "nr": 14,
+   "nr": 15,
    "text": "Der Saal klatscht schon!",
    "start": 46.478,
    "ende": 47.928,
@@ -493,7 +501,7 @@
    ]
   },
   {
-   "nr": 15,
+   "nr": 16,
    "text": "Nur noch die Triangel.",
    "start": 49.578,
    "ende": 50.944,
@@ -521,7 +529,7 @@
    ]
   },
   {
-   "nr": 16,
+   "nr": 17,
    "text": "Immer noch schief!",
    "start": 56.794,
    "ende": 57.874,
@@ -544,7 +552,7 @@
    ]
   },
   {
-   "nr": 17,
+   "nr": 18,
    "text": "„Ach, unter der Bühne!",
    "start": 61.924,
    "ende": 63.206,
@@ -572,7 +580,7 @@
    ]
   },
   {
-   "nr": 18,
+   "nr": 19,
    "text": "Mein Türkeil!“ Keil weg, Bühne gerade!",
    "start": 63.456,
    "ende": 66.624,
@@ -610,7 +618,7 @@
    ]
   },
   {
-   "nr": 19,
+   "nr": 20,
    "text": "Ans Wegnehmen denken wir oft nicht.",
    "start": 66.874,
    "ende": 69.022,
@@ -648,7 +656,7 @@
    ]
   },
   {
-   "nr": 20,
+   "nr": 21,
    "text": "„Der König!",
    "start": 69.472,
    "ende": 70.098,
@@ -666,7 +674,7 @@
    ]
   },
   {
-   "nr": 21,
+   "nr": 22,
    "text": "Bücher!“",
    "start": 70.348,
    "ende": 70.73,
