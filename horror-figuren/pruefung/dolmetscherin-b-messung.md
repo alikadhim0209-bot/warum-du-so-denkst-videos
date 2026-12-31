@@ -56,6 +56,9 @@ Grenzen: Gesicht unter 10 % der Bildhöhe weit, bis 17 % halbweit, bis 33 % ab H
 - **78 bis 84, 88:** Hände auf den Beinen bis 2,5 cm im eigenen Pullover oder Hemd, in 79 kurz 4,4 cm beim Aufrichten. **Offen.**
 - **Tippen (11, 67, 91 bis 97):** Die rechte Hand liegt 7 bis 12 cm neben dem berechneten Punkt. Im Bild liegen die Finger am Rand der Tasten. **Offen.**
 - **86:** Reuters Hand 13 cm neben der Stelle am Automaten. **Offen.**
+- **64:** Martin will Samira am Ärmel packen, seine Hand bleibt 35 cm davor. **Offen, wichtigster Punkt.**
+- **2:** Samiras Hand 17 cm neben der Klinke, sie ist nicht im Bild. **Offen.**
+- **88:** Samiras Hände 8 bis 11 cm neben den Knien. **Offen.**
 - **96:** Samiras Hand erreicht die Kamera nicht, gewollt.
 - **Füße rutschen kurz:** 31 beim Loslassen der Tür (6 cm in einem Bild), 23, 59, 72. **Offen, klein.** In 1, 53 und 66 reißt es ihn weg, gewollt.
 - **51:** Samiras rechte Hand ist beim Schlag ans Glas für ein Bild zu schnell (16 m/s). **Offen.**
