@@ -49,12 +49,28 @@ def reissverschluss(f, y0, y1):   # durchgehend, haengt an denselben Knochen wie
         a = np.arange(8)*np.pi/4; n = len(P); V2 = np.array([p + [np.cos(b)*r, 0, np.sin(b)*r*.8 + off] for p in P for b in a]); T = [t for i in range(n - 1) for j in range(8) for p, q in [(i*8 + j, i*8 + (j + 1) % 8)] for t in ((p, p + 8, q), (q, p + 8, q + 8))]; q = Teil(V2, T, hexc(c), np.repeat(G, 8, 0), kante=.4)
         if ((q.N*(V2 - np.repeat(P, 8, 0))).sum(1)).mean() < 0: q = Teil(V2, np.array(T)[:, ::-1], hexc(c), np.repeat(G, 8, 0), kante=.4)
         f.dazu('kleidung', q)
+def stehkragen(f, farbe, h=.46):   # Stehkragen, der dem Hals folgt: Abstand ueberall gleich, vorn wie hinten zu, unten tief in der Jacke
+    c = f.g('Neck'); m = f.masst(); n = 56; X = f.W[:, [i for i, q in enumerate(f.kn) if re.search('Arm|Hand', q)]].sum(1) < .2; P = f.V[X] - c; a = np.arctan2(P[:, 0], P[:, 2]); r = np.hypot(P[:, 0], P[:, 2]); ringe = []
+    for y in (-.42, -.22, -.02, .16, .30):
+        R = np.zeros(n)
+        for i in range(n):
+            w = np.radians(360*i/n); d = np.abs((a - w + np.pi) % (2*np.pi) - np.pi); q = (d < .14) & (np.abs(P[:, 1] - y) < .14) & (r < 1.0); R[i] = r[q].max() if q.any() else 0
+        R[R == 0] = np.median(R[R > 0]); R = np.minimum(R, .82)
+        for _ in range(6): R = (np.roll(R, 1) + 2*R + np.roll(R, -1))/4
+        ringe.append(R)
+    M = np.maximum(ringe[3], ringe[4]); M = np.maximum(M, ringe[2]*.93); vo = np.cos(2*np.pi*np.arange(n)/n); vo = np.where(vo > 0, 1., .75)*np.abs(vo)**.6; ab = [(-.50 + .20*(1 - vo), M*(1.78 - .90*vo) + .10 - .10*vo), (-.26 + .17*(1 - vo), M*(1.42 - .44*vo) + .10 - .04*vo), (-.08 + .11*(1 - vo), M*(1.14 - .08*vo) + .09), (.10, M + .085), (h*.86, M + .075), (h, M + .055), (h*.97, M + .015), (.05, M + .01)]; V = []; T = []; k_ = len(ab)
+    for i in range(n):
+        w = np.radians(360*i/n); v = (1 + np.cos(w))/2
+        for j, (y, R) in enumerate(ab): y = np.broadcast_to(y, n)[i]; V.append(c + np.array([np.sin(w)*R[i], y - (.10*v if j > 2 else 0), np.cos(w)*R[i]]))
+    for i in range(n):
+        for j in range(k_ - 1): a_, b_ = i*k_ + j, ((i + 1) % n)*k_ + j; T += [(a_, b_, a_ + 1), (a_ + 1, b_, b_ + 1)]
+    f.dazu('kragen', Teil(np.array(V), T, hexc(farbe), np.tile(f.nur('Spine2')*.55 + f.nur('Neck')*.45, (len(V), 1)), kante=.5)); print('Hals', M.min().round(2), M.max().round(2), 'masst', m)
 def du():
     f = Figur(dict(id='ferien.du', name='Du', kopf=1.05, makro=dict(gender=0, age=.47, muscle=.52, weight=.38, height=.58, african=.55), farben=dict(ringstark=0)))
     f.striche_gesicht().augen(weiss='#f3efe9', licht=.12); mund(f); locken(f)
     ny, hy = f.g('Neck')[1], f.g('Hips')[1]; be = region(f, 'Hips', 'UpLeg', 'Leg', ab=.45); fy = f.g('LeftFoot')[1]
     f.huelle(lambda V: be & (V[:, 1] > fy + .25) & (V[:, 1] < hy + .95), lambda P: .10 + .05*np.clip((hy - P[:, 1])/3, 0, 1), '#2b303b', falten=.030, glatt=5)
-    jacke(f, LILA, .25); glaette(f, f.teile['kleidung'][-1], hy + .5, ny - .95); hs = region(f, 'Neck', 'Shoulder', 'Spine2', ab=.5); f.huelle(lambda V: hs & (V[:, 1] > ny - .95) & (V[:, 1] < ny + .10), .19, LILA, glatt=3, weg=False, kante=.3); f.teile['kragen'].pop(); kragenring(f, LILA, .40, 1.5, .46, .60); reissverschluss(f, ny + .20, hy - .58); f.fertig(AUS + 'du.glb')
+    jacke(f, LILA, .25); glaette(f, f.teile['kleidung'][-1], hy + .5, ny - .95); hs = region(f, 'Neck', 'Shoulder', 'Spine2', ab=.5); f.huelle(lambda V: hs & (V[:, 1] > ny - .95) & (V[:, 1] < ny + .10), .20, LILA, glatt=3, kante=.3); f.teile['kragen'].pop(); stehkragen(f, LILA); reissverschluss(f, ny + .34, hy - .58); f.fertig(AUS + 'du.glb')
 K['ferien.mann'] = k(dict(kopf=[('lang', .4), ('eckig', .3)], kiefer=[('breit', .3)], augen=[('mittel', .6)], nase=[('gross', .3)], mund=[('normal', .8)], ohr=('gross', .3), koerper=[('v', .3)]), dict(schoen=1, form='gerade', brauen=.06, braue='#8b8784', nase='fluegel', falten=1, ecken=0, kinn=0), dict(haut='#c79f86', lippe='#92645a'), augen=dict(rp=.14, ri=.4, iris='#55645f'))
 def mann():   # Vermieter, etwa 60: Regenjacke mit Kapuze im Nacken, man sieht ihn nur im Gegenlicht
     f = Figur(dict(id='ferien.mann', name='Mann', kopf=1.03, makro=dict(gender=1, age=.74, muscle=.5, weight=.5, height=.60), farben=dict(ringstark=0))); f.striche_gesicht().augen(weiss='#ece8e2', licht=.08); mund(f); f.haar(dict(weich=1, stirn=36, pony=32, seite=-6, hinten=-24, dicke=.08, farbe='#a5a3a0', reihen=3, breite=9, wild=.5, kante=.4)); hy, ny = f.g('Hips')[1], f.g('Neck')[1]; be = region(f, 'Hips', 'UpLeg', 'Leg', 'Foot', 'Toe', ab=.45)
