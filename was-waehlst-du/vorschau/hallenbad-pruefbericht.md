@@ -22,3 +22,15 @@ Wiederholte Fehler aus der gemeinsamen Liste: Nr. 2 und 3.
 Messwerte (letzte Fassung): 1:47,7, 540 × 960, 30 Bilder je Sekunde, 9,6 MB, kein Schwarzbild, kein Standbild ab 1 s, keine einzelnen falschen Bilder. Ton noch keiner.
 
 **Nicht geprüft:** Ton, Lippen zur echten Stimme (Zeiten sind geschätzt), große Fassung.
+
+## Zweite Vorschau (Wünsche von Boss-Chat und Büro, kein zweiter Prüfer)
+Neue Datei `hallenbad-vorschau-2.mp4`, 1:47,7, 540 × 960, unter 10 MB, kein Schwarzbild, kein Standbild ab 1 s, keine einzelnen falschen Bilder. Selbst angesehen: zwei Bilder je Sekunde über den ganzen Film.
+
+- **Wasser:** überall klare Wasserlinie, Spiegelbild, darunter grün und trüb. Kamera in nahen Bildern knapp über dem Wasser.
+- **Herz und Hand:** erst glatter Spiegel mit lesbaren Ziffern, dann Ringe, dann die Hand flach auf dem Wasser, seitlich gesehen. Er bleibt starr.
+- **Gesicht:** keine Zähne, Augen weit, Angst wächst von Bild zu Bild, nasse Haut, Tränen dünner.
+- **1:07:** Er liegt fast waagerecht, Arm nach vorn zur Leiter. Beine überall geschlossen.
+- **Foto 1974:** Beine wieder gut zu sehen, rund um das Wesen.
+- **Schluss:** Arm greift nach vorn, Hand groß, Finger gespreizt.
+- **Lichtstreifen** an Wand und Decke dünner und schwächer.
+- **Zwei Gesichter ersetzt:** 0:19 Blick über seine Schulter hinunter zum Wesen, 1:35 Blick auf den leeren Boden.
