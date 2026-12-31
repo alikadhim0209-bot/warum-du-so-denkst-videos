@@ -1,11 +1,10 @@
-// Stickman (neu) 104 "Er war das Lineal": Drehbuch 104-bruecke-lineal. Stand: drei Szenen fuer die Testbilder (Bild 0, 5, 21), Rest folgt nach KAMERAPLAN.md
+// Stickman (neu) 104 "Er war das Lineal": Drehbuch 104-bruecke-lineal. Alle 24 Einstellungen; Zeiten haengen an den Woertern (bruecke.zeit.json).
+// Nr. 1 bis 13 Nacht: bruecke_1.js (dort auch 2 und 3), Nr. 14 bis 24 Tag und Saal: bruecke_6.js (dort auch 4 und 5)
 import { folge } from './folge.js';
-import { aufprall, ganzebruecke, hook } from './bruecke_1.js';
-import { praesident } from './bruecke_5.js';
+import { einstellungen as nacht } from './bruecke_1.js';
+import { einstellungen as tag } from './bruecke_6.js';
 export async function build(R, plan) {
-  return folge(R, plan, [
-    { id: 'aufprall', ab: 0, bau: aufprall, ueber: hook('Nochmal hinlegen!', plan.an('Kopf runter') - 0.1) },
-    { id: 'ganzebruecke', ab: plan.an('Für die ganze Brücke') - 0.06, bau: ganzebruecke },
-    { id: 'praesident', ab: plan.an('Der Präsident ist das') - 0.06, bau: praesident },
-  ]);
+  const L = [...nacht, ...tag].map((s) => ({ ...s, ab: typeof s.ab === 'function' ? s.ab(plan) : s.ab })).sort((a, b) => a.ab - b.ab);
+  if (L.length !== 24 || new Set(L.map((s) => s.id)).size !== 24) throw new Error('bruecke: es muessen 24 verschiedene Einstellungen sein, sind ' + L.map((s) => s.id));
+  return folge(R, plan, L);
 }
