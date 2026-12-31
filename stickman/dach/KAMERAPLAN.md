@@ -106,3 +106,5 @@ Von „Champagner!" (60,3 s) bis zum Schluss sind es 5,8 s, also unter der Grenz
 6. In der fertigen Mischung Hupe, Ächzen und Jubel prüfen; Ali hört sie beim fertigen Film.
 
 Ruht, bis die Stimme Enno da ist.
+
+Hinweis: src/figur_kopf.js ist die eigene Kopf-Datei dieser Folge (neuer Mund), sie gilt vor der im Ordner baukasten. ton/mischen.py und ton/sammlung.py ebenso.
