@@ -1,7 +1,7 @@
 # Dieser Junge ist auf 7 Klassenfotos. Er wird nie ÄLTER.
 
 ## 01 foto
-N: Auf sieben Klassenfotos steht derselbe Junge. [p0.3]
+N: Seit sieben Jahren steht derselbe Junge auf dem Foto der vierten Klasse. [p0.3]
 N: Frau Adam ist neu. Sie hängt die vierten Klassen auf. Jedes Jahr ein Foto, jedes Jahr andere Kinder. [p0.3]
 N: Vor sieben Jahren. Zweite Reihe, ganz links. Roter Pullover, Loch am Ellbogen. [p0.3]
 N: Vor sechs Jahren. Zweite Reihe, ganz links. Dasselbe Loch. [p0.3]

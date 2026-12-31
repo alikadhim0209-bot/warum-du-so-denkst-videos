@@ -32,12 +32,13 @@ module.exports = (S0, T) => {
   P.reg('k7_hocker', c => { for (const x of [-60, 60]) { line(c, [[x * .8, -150], [x, 0]], 20); line(c, [[x * .8, -150], [x, 0]], 11, '#c98a4a'); } shape(c, rr(-84, -176, 168, 30, 10), '#e0a85a', { lw: 9, shW: 10 }); });
   P.reg('k7_besen', c => { line(c, [[0, -470], [0, -60]], 18); line(c, [[0, -470], [0, -60]], 9, '#c98a4a'); shape(c, poly([[-34, -80], [34, -80], [74, 0], [-74, 0]]), '#e0b04a', { lw: 8, shW: 14 }); for (const x of [-40, -14, 14, 40]) line(c, [[x * .6, -60], [x, -8]], 4, '#a87a2a'); });
 
-  // 1a Fahrt ueber die Fotos, immer derselbe rote Fleck
-  S(1, 'wand', k => { k.weg([0, .6, 'lin']); k.cam([[0, 480, 820, 1.5], [k.d, 600, 1000, 1.5, 'lin']]); k.hand(1.5); k.mood('m_schleich'); wand(k); });
+  // 1a Frau Adam haengt das siebte Foto auf und stutzt: ueberall derselbe rote Fleck
+  const LETZTES = (k, u, dreh = 0) => H.flaeche(k, [mix(5.95, PL(6)[0], u), -.1, mix(1.05, PL(6)[2], u)], [1, 0, 0], [0, 0, -1], c => { c.rotate(.12 * (1 - u) + dreh); rahmen(k, c, 6, 640); });
+  S(1, 'wand', k => { k.weg([0, .3, 'lin']); k.cam([[0, 600, 1075, 1.1], [k.d, 610, 1105, 1.2, 'io']]); k.hand(1.6); k.mood('m_schleich'); wand(k, 6); LETZTES(k, gl(.35 + k.t / .9)); adam(k, [6.42, -.5], { blick: [[0, -150], [.7, -150], [1.0, -128]], emo: [[0, 'neutral'], [.75, 'surprised']], look: [[0, -.6, .3], [.7, -.6, .3], [.95, -.9, -.4]], arms: { L: [.62, .3, 'open', 0, 'front'], R: [-.35, .42, 'open', 0, 'front'] } }); });
   // 1b Nah: der Junge guckt uns an
   S([1, 'derselbe'], 'wand', k => { k.weg([.6, .8, 'lin']); wand(k); gross(k, 0, k.kf([[0, .55], [k.d, 1, 'out']])); });
-  // 2a Frau Adam haengt auf
-  S(2, 'wand', k => { k.weg([0, .7, 'lin']); k.hand(2); wand(k, 6); const u = gl(k.t / 1.1); H.flaeche(k, [mix(5.95, PL(6)[0], u), -.1, mix(1.05, PL(6)[2], u)], [1, 0, 0], [0, 0, -1], c => { c.rotate(.12 * (1 - u)); rahmen(k, c, 6, 640); }); adam(k, [6.42, -.5], { blick: [[0, -150], [1.4, -160], [2.0, -110]], emo: 'happy', look: [-.5, .5], arms: { L: [.62, .3, 'open', 0, 'front'], R: [-.35, .42, 'open', 0, 'front'] } }); });
+  // 2a Sie steht noch da, rueckt das Foto gerade
+  S(2, 'wand', k => { k.weg([.3, .7, 'lin']); k.cam([[0, 560, 1080, 1.06], [k.d, 560, 1080, 1.1]]); k.hand(2); wand(k, 6); LETZTES(k, 1, k.kf([[0, .05], [.5, -.03, 'io'], [1.1, 0, 'io']])); adam(k, [6.42, -.5], { blick: [[0, -150], [1.4, -160], [2.0, -110]], emo: [[0, 'curious'], [1.5, 'happy']], look: [-.5, .5], arms: { L: [.62, .3, 'open', 0, 'front'], R: [-.35, .42, 'open', 0, 'front'] } }); });
   // 2b Jedes Jahr andere Kinder
   S([2, 'Jedes'], 'wand', k => { k.weg([.1, .9, 'lin']); k.hand(1.4); wand(k); });
   // 3a Vor sieben Jahren

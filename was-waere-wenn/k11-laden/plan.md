@@ -12,10 +12,12 @@ Kleiner Lebensmittelladen (**neu**, `k11_laden`). Die Türschwelle im Rückblick
 
 **Entwurf:** steht mit 28 Einstellungen.
 
+**Anfang neu (Regel 29, Watchtime):** Sekunde 0 mit Gesicht, Text und Zeiten unverändert (68,6 s). Bogen: `bogen_anfang.jpg`.
+
 ## Einstellungen (Probestimmen 68 s, mit echten Stimmen erwartet rund 78 s)
 | Nr | Sek. | Bild | Text |
 |---|---|---|---|
-| 1 | 0.0 | Regal, 23 Dosen Pfirsiche, eine steht vor der Reihe | Jeden Freitag steht eine Dose zu viel im Regal. |
+| 1 | 0.0 | Herr Specht zählt mit dem Finger die Dosen, eine steht oben auf der Reihe | Jeden Freitag steht eine Dose zu viel im Regal. |
 | 2 | 1.9 | Nah: die eine Dose | „ |
 | 3 | 3.4 | Herr Specht mit Klemmbrett | Herr Specht ist Ladendetektiv. Er zählt nach. Vierundzwanzig… |
 | 4 | 5.9 | Lieferschein: 24 | „ |

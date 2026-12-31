@@ -31,10 +31,10 @@ module.exports = (S0, T) => {
   const TRICHTER = { L: [.02, -.34, 'open', 0, 'front'], R: [.02, -.34, 'open', 0, 'front'] };
   const flut = (k, a = 1) => { const q = k.p3(3, 13.4, 12.55); H.schein(k, q.x, q.y, Math.max(200, q.ppm * 2.6), '255,232,170', .75 * a); };
 
-  // 1a Winziger Mann auf dem riesigen Turm, vorn Badegaeste
-  S(1, '', 'unten', k => { k.weg([0, .7, 'lin']); k.hand(2); k.mood('m_verspielt'); H.zeit(k, '14:00', .1, { y: 240 }); dieter(k); kiste(k); ruecken(k); laub(k); });
-  // 1b Dieter guckt ueber die Kante, die Kiste am Rand
-  S([1, 'steht'], '', 'oben', k => { banner(k); k.weg([0, .7, 'lin']); k.hand(2.5); k.text('14:00', { at: [540, 240], size: 190, color: '#ffffff', t0: -1, t1: .9, stroke: 34 }); kiste(k); dieter(k, { emo: [[0, 'neutral'], [.6, 'worried']], blick: [[0, -80], [.6, -100]], look: [0, .9], pitch: .5, lean: 5 }); });
+  // 1a Dieter nah auf dem Turm: beugt sich ueber die Kante, erschrickt, richtet sich auf. 14:00, die Kiste am Rand
+  S(1, '', 'oben', k => { banner(k); k.weg([0, .7, 'lin']); k.mood('m_verspielt'); k.cam([[0, 650, 770, 1.3], [k.d, 630, 790, 1.2, 'io']]); k.hand(2.5); k.text('14:00', { at: [540, 240], size: 190, color: '#ffffff', t0: -1, t1: 2.6, stroke: 34 }); kiste(k); const u = Math.sin(k.t * 9) * .05; dieter(k, { emo: [[0, 'worried'], [1.0, 'scared']], blick: [[0, -112], [1.0, -112], [1.5, -118]], look: [[0, 0, .9], [1.1, 0, .9], [1.5, .1, 0]], pitch: [[0, .5], [1.0, .55], [1.5, .05]], lean: [[0, 12], [1.0, 14], [1.4, -5]], arms: [[0, { L: [.35, .3, 'open', 0, 'front'], R: [.35, .3, 'open', 0, 'front'] }], [1.0, { L: [.35, .3, 'open', 0, 'front'], R: [.35, .3, 'open', 0, 'front'] }], [1.4, { L: [.55 + u, -.05, 'open', 0, 'front'], R: [.55 - u, -.05, 'open', 0, 'front'] }]] }); });
+  // 1b Winziger Mann auf dem riesigen Turm, vorn Badegaeste
+  S([1, 'auf'], '', 'unten', k => { k.weg([0, .7, 'lin']); k.hand(2); dieter(k); kiste(k); ruecken(k); laub(k); });
   // 2 Spring!
   S(2, '', 'kind', k => { k.weg([0, .8, 'lin']); k.cam([[0, 540, 1118, 1.2], [k.d, 540, 1112, 1.26]]); k.hand(2); gaeste(k, 'gucken', { ohne: q => q[1] > 13.3 }); kind(k, { arms: TRICHTER, emo: 'joy', pitch: -.5 }); });
   // 3 Ich will gar nicht springen

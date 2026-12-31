@@ -11,11 +11,13 @@ Dieter (Latzhose, Schnauzer) · Kind mit Schwimmring · Bademeister mit Megafon 
 Freibad (`e17_freibad`). **Neu:** Zehnmeterturm mit Plattform und Flutlicht, dazu Abend- und Nachtlicht. Das ist die eine neue Kulisse.
 **Hochkant geprüft:** Turm steht als Entwurf (`k6_`, `k6d_`, `k6n_` in `sets/fahrten/e17_freibad.py`), Tag und Nacht funktionieren. Nachtwolken dunkel, Plattform matt, Blick über die Kante beim Rückwärtszählen (`k6_kante`).
 
+**Anfang neu (Regel 29, Watchtime):** Sekunde 0 mit Gesicht, neuer erster Satz. Entwurf jetzt 65,2 s; alle Zeiten ab Nr. 3 liegen rund 1,5 s später als in der Tabelle. Bogen: `bogen_anfang.jpg`.
+
 ## Einstellungen (Probestimmen 63 s, mit echten Stimmen erwartet rund 72 s)
 | Nr | Sek. | Bild | Text |
 |---|---|---|---|
-| 1 | 0.0 | Steil von unten: winziger Mann auf dem Turm, am Rand eine unscheinbare graue Kiste | Um vierzehn Uhr steht ein Mann auf dem Zehner. |
-| 2 | 1.8 | Oben: Dieter guckt über die Kante, graue Kiste am Bildrand | „ |
+| 1 | 0.0 | Dieter nah auf dem Turm, guckt über die Kante und erschrickt, 14:00, graue Kiste am Rand | Vierzehn Uhr. In sechs Stunden steht dieser Mann immer noch auf dem Zehner. |
+| 2 | 3.3 | Totale: winziger Mann auf dem Turm, vorn die Leute von hinten | „ |
 | 3 | 3.2 | Kind mit Schwimmring, Hände am Mund | Spring! |
 | 4 | 4.0 | Dieter schüttelt beide Hände | Ich will gar nicht springen! |
 | 5 | 5.4 | Kind nickt weise, hinter ihm nicken zehn Leute | Das sagen alle! |

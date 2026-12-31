@@ -12,12 +12,14 @@ Klassenzimmer und Schulflur (`k4_schule`), Fotowand im Flur als Requisite. Keine
 
 **Entwurf:** steht mit 28 Einstellungen (Fahrten `k7_`), Fotowand im Flur, Klasse vor der Tafel.
 
+**Anfang neu (Regel 29, Watchtime):** Sekunde 0 mit Gesicht, neuer erster Satz. Entwurf jetzt 68,2 s; alle Zeiten ab Nr. 4 liegen rund 1,3 s später als in der Tabelle. Bogen: `bogen_anfang.jpg`.
+
 ## Einstellungen (Probestimmen 66 s, mit echten Stimmen erwartet rund 76 s)
 | Nr | Sek. | Bild | Text |
 |---|---|---|---|
-| 1 | 0.0 | Fahrt über sieben gerahmte Fotos, immer derselbe rote Fleck | Auf sieben Klassenfotos steht derselbe Junge. |
+| 1 | 0.0 | Frau Adam hängt das siebte Foto auf und stutzt | Seit sieben Jahren steht derselbe Junge auf dem Foto der vierten Klasse. |
 | 2 | 1.5 | Nah: der Junge guckt uns an | „ |
-| 3 | 3.2 | Frau Adam auf der Leiter, hängt auf | Frau Adam ist neu. Sie hängt die vierten Klassen auf. Jed… |
+| 3 | 4.4 | Frau Adam steht noch da, rückt das Foto gerade | Frau Adam ist neu. Sie hängt die vierten Klassen auf. Jed… |
 | 4 | 6.4 | Die Fotowand, darüber: 4. KLASSEN | „ |
 | 5 | 9.5 | Foto vor sieben Jahren | Vor sieben Jahren. Zweite Reihe, ganz links. Roter Pullover,… |
 | 6 | 12.6 | Nah: Loch am Ellbogen | „ |

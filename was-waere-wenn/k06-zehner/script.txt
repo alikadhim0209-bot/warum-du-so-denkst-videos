@@ -1,7 +1,7 @@
 # Er steht seit 6 STUNDEN auf dem Zehner
 
 ## 01 zehner
-N: Um vierzehn Uhr steht ein Mann auf dem Zehner. [p0.2]
+N: Vierzehn Uhr. In sechs Stunden steht dieser Mann immer noch auf dem Zehner. [p0.2]
 KIND: Spring!
 DIETER: Ich will gar nicht springen!
 KIND: Das sagen alle! [p0.4]
