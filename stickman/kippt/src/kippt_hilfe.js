@@ -39,7 +39,9 @@ export function zustand(t, plan) {
   Z.buecher = weich(T.buch - 0.25, T.buch, t) * (1 - weich(T.raus, T.raus + 0.25, t)); Z.ziegel = weich(T.ziegel - 0.25, T.ziegel, t) * (1 - weich(T.raus + 0.1, T.raus + 0.35, t));
   Z.keil = t < T.keilweg; Z.stiel = weich(T.stiel, T.stiel + 0.5, t) * (t < T.faellt ? 1 : 0); // Stiel hebt, danach ist der Keil frei
   const r = t < T.faellt ? KEILHOEHE + STIELHUB * Z.stiel : (KEILHOEHE + STIELHUB) * (1 - fallweg((t - T.faellt) / 0.3));
-  Z.hoehe = { lh: BUCHHOEHE * Z.buecher, lv: ZIEGELHOEHE * Z.ziegel, r: Math.max(0, r) };
+  // Pointe am Schluss: unter dem rechten Bein liegt noch EIN vergessener Ziegel, die Buehne steht wieder leicht schief
+  Z.rest = t >= T.gerade - 0.06;
+  Z.hoehe = { lh: BUCHHOEHE * Z.buecher, lv: ZIEGELHOEHE * Z.ziegel, r: Z.rest ? RESTHOEHE : Math.max(0, r) };
   // Ebene durch die drei Beinfuesse: y = a + bx x + bz z
   const h = Z.hoehe, bz = (h.lv - h.lh) / (BEINE.lv[1] - BEINE.lh[1]), bx = (h.r - (h.lh + h.lv) / 2) / (BEINE.r[0] - BEINE.lh[0]); Z.a = h.r - bx * BEINE.r[0]; Z.bx = bx; Z.bz = bz; Z.winkel = Math.atan(bx); Z.nick = Math.atan(bz);
   Z.q = new THREE.Quaternion().setFromUnitVectors(UP, new V(-bx, 1, -bz).normalize()); Z.p = new V(0, Z.a, 0);
@@ -135,6 +137,7 @@ export function kulisse(o, { loch = false, p = [0, 0, -2.7], ry = 0, b = 3.4, h 
 }
 
 // ---------- Buehne auf drei Beinen ----------
+export const RESTHOEHE = 0.115;
 export class Buehne {
   // schuerze: dunkelroter Stoff rundum geschlossen um das rechte Bein (auch nach innen, damit der Keil von keiner Seite zu sehen ist). Erst wenn der Hausmeister sie hebt, darf sie weg
   constructor(o, { schuerze = true } = {}) {
@@ -146,9 +149,9 @@ export class Buehne {
     this.auflage = new THREE.Group(); this.g.add(this.auflage); // Dinge, die mitkippen: y = 0 auf den Dielen
     this.auflage.position.y = h; this.keil = tuerkeil(o); this.keil.rotation.y = Math.PI; this.keil.position.set(BEINE.r[0], 0, 0); o.dazu(this.keil);
     const G = new Bau(W), gelb = { c: 0xffd21e }; G.rohr('glanz', 0.062, 0.055, 0.24, [0, 0.15, 0], { ...gelb, n: 16 }); G.geo('glanz', rund(0.24, 0.1, 0.115, 0.045, 0.02), { p: [-0.05, 0.055, 0], ...gelb }); G.rohr('glanz', 0.068, 0.068, 0.03, [0, 0.265, 0], { c: 0xd99a00, n: 16 }); G.kasten('farbe', [0.245, 0.022, 0.12], [-0.05, 0.011, 0], { c: 0x8a4a12 }); this.stiefel = G.fertig(); this.stiefel.position.set(-0.96, 0, 0.3); this.auflage.add(this.stiefel);
-    const Bu = new Bau(W); [[0xd8402e, 0.44, 0.3], [0x2f78d8, 0.4, 0.32], [0xffc62a, 0.42, 0.28], [0x54b06a, 0.38, 0.3]].forEach(([c, x, z], i) => { const y = (i + 0.5) * (BUCHHOEHE / 4); Bu.kasten('farbe', [x, 0.036, z], [0, y, 0], { c, r: [0, 0.2 * Math.sin(i * 2.4), 0] }); }); this.buecher = Bu.fertig(); o.dazu(this.buecher); const Zi = new Bau(W); for (let i = 0; i < 4; i++) Zi.kasten('farbe', [0.25, ZIEGELHOEHE / 4 - 0.006, 0.2], [0, (i + 0.5) * (ZIEGELHOEHE / 4), 0], { c: i % 2 ? 0xd06238 : 0xc05430, r: [0, 0.12 * Math.sin(i * 3.1), 0] }); this.ziegel = Zi.fertig(); o.dazu(this.ziegel);
+    const Bu = new Bau(W); [[0xd8402e, 0.44, 0.3], [0x2f78d8, 0.4, 0.32], [0xffc62a, 0.42, 0.28], [0x54b06a, 0.38, 0.3]].forEach(([c, x, z], i) => { const y = (i + 0.5) * (BUCHHOEHE / 4); Bu.kasten('farbe', [x, 0.036, z], [0, y, 0], { c, r: [0, 0.2 * Math.sin(i * 2.4), 0] }); }); this.buecher = Bu.fertig(); o.dazu(this.buecher); const Zi = new Bau(W); for (let i = 0; i < 4; i++) Zi.kasten('farbe', [0.25, ZIEGELHOEHE / 4 - 0.006, 0.2], [0, (i + 0.5) * (ZIEGELHOEHE / 4), 0], { c: i % 2 ? 0xd06238 : 0xc05430, r: [0, 0.12 * Math.sin(i * 3.1), 0] }); this.ziegel = Zi.fertig(); o.dazu(this.ziegel); const Re = new Bau(W); Re.geo('glanz', rund(0.4, RESTHOEHE, 0.26, 0.02, 0.012), { p: [0.02, RESTHOEHE / 2, 0.04], r: [0, 0.22, 0], c: 0xff6a34 }); this.rest = Re.fertig(); this.rest.position.set(BEINE.r[0], 0, BEINE.r[1]); o.dazu(this.rest);
   }
-  zeige(Z) { this.stiefel.visible = !!Z.koenig.gehalten; this.g.position.copy(Z.p); this.g.quaternion.copy(Z.q); this.keil.visible = Z.keil; this.buecher.visible = Z.buecher > 0.02; this.buecher.position.set(BEINE.lh[0] - 0.5 * (1 - Z.buecher), 0, BEINE.lh[1]); this.ziegel.visible = Z.ziegel > 0.02; this.ziegel.position.set(BEINE.lv[0] - 0.5 * (1 - Z.ziegel), 0, BEINE.lv[1]); this.g.updateMatrixWorld(); return this; }
+  zeige(Z) { this.stiefel.visible = !!Z.koenig.gehalten; this.g.position.copy(Z.p); this.g.quaternion.copy(Z.q); this.keil.visible = Z.keil; this.rest.visible = !!Z.rest; if (this.schuerze && Z.rest) this.schuerze.visible = false; this.buecher.visible = Z.buecher > 0.02; this.buecher.position.set(BEINE.lh[0] - 0.5 * (1 - Z.buecher), 0, BEINE.lh[1]); this.ziegel.visible = Z.ziegel > 0.02; this.ziegel.position.set(BEINE.lv[0] - 0.5 * (1 - Z.ziegel), 0, BEINE.lv[1]); this.g.updateMatrixWorld(); return this; }
 }
 // Der Tuerkeil: flache schraege Rampe, eine Farbe, KEILHOEHE hoch. Ursprung = Unterseite unter dem Bein, duenne Spitze nach +x (bis KEILSPITZE)
 export const KEILSPITZE = 0.4;
