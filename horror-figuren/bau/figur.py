@@ -367,11 +367,11 @@ class Figur:
         for i in range(g['stirn']): y = 7.80 + .085*i; S.strich([(-.30 + .03*i, y), (-.12, y + .025), (.10, y - .005), (.31 - .04*i, y + .02)], .012, ink, 24, 'mitte')
         # Traenen (wachsen mit 'traene')
         for sg in (1, -1):
-            for x0, l, d in ((.265, .60, .042), (.435, .40, .032)):
+            for x0, l, d in ((.265, .60, .023), (.435, .40, .017)):
                 w = {'traene': 1}; P = lambda dx, u: (sg*(x0 + dx + .035*np.sin(u*2.4)), 7.205 - l*u)
                 S.strich([P(0, u) for u in (0, .3, .6, .9)], d, '#8fc6e6', 22, 'voll', False, .022, w); S.strich([P(-.006, u) for u in (.05, .35, .7)], d*.35, '#ffffff', 16, 'mitte', False, .030, w)
-                y = 7.205 - l*1.0; x = P(0, 1.)[0]; S.strich([(x, y + .085), (x, y + .02), (x, y - .055)], d*2.1, '#8fc6e6', 16, 'mitte', False, .024, w); S.strich([(x - .012, y + .02), (x - .013, y - .025)], d*.55, '#ffffff', 8, 'mitte', False, .034, w)
-            S.strich([(sg*.20, 7.212), (sg*.31, 7.19), (sg*.45, 7.225)], .026, '#bfe2f4', 18, 'mitte', False, .024, {'traene': 1})
+                y = 7.205 - l*1.0; x = P(0, 1.)[0]; S.strich([(x, y + .085), (x, y + .02), (x, y - .055)], d*2.6, '#8fc6e6', 16, 'mitte', False, .024, w); S.strich([(x - .012, y + .02), (x - .013, y - .025)], d*.55, '#ffffff', 8, 'mitte', False, .034, w)
+            S.strich([(sg*.20, 7.212), (sg*.31, 7.19), (sg*.45, 7.225)], .015, '#bfe2f4', 18, 'mitte', False, .024, {'traene': 1})
         # Falten, die erst mit dem Gefuehl entstehen
         st = lambda P, d, w, form='mitte', beide=True, n=16: S.strich(P, d, ink, n, form, beide, wachs=w)
         for i, y in enumerate((7.83,) if jung else (7.80, 7.89, 7.98)): st([(.03, y + .012), (.16, y + .03), (.30, y + .01 - .01*i)], .010 if jung else .017 - .002*i, {'b_hoch_*': .8, 'b_innen_*': .55, 'angst': .7, 'brauen_hoch': .8}, n=18)
