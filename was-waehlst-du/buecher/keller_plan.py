@@ -11,7 +11,7 @@ E = [
   'Kellertreppe von unten: DU kommt mitten im Schritt herunter, Gesicht ganz im Bild. Der Lichtkegel läuft über die Stufen, darauf schmale nasse Tritte **(H1)**. Auf dem Latz der Aufdruck, in der Hosenschlaufe eine schwere Rohrzange.',
   'Rechts Taschenlampe in der Faust, links am Handlauf. Am Gürtel Schlüssel mit rotem Anhänger.','DU: wachsam, stockt beim Ruf','Holzstufen knarren je Tritt, Wind draußen, Kellerraum'),
  (.05,.6,'weit',[('mann','Die hat mich entführt!','drängend',0),('frau','Nein! Er war’s! Bind mich los!','verzweifelt',.45)],
-  'Über DUs Schulter in den Keller: Der Lichtkegel trifft rechts den MANN, dann links die FRAU, beide auf Stühlen, dazwischen ein Pfeiler mit altem Kirmesplakat.',
+  'Schräg von vorn, alle drei Gesichter im Bild: links groß die FRAU, rechts der MANN, beide mit Seil um Oberkörper und Lehne. Dahinter steht DU in der Treppenöffnung, ihr Lichtkegel springt von ihm zu ihr. Dazwischen ein Pfeiler mit altem Kirmesplakat.',
   'Beide: Hände hinter der Lehne. Er zerrt, der Stuhl ruckt mit. Sie beugt sich vor.','Er wütend und heiser, sie in Tränen','Stuhl ruckt auf Stein, Seil spannt'),
  (.55,.35,'weit',[('du','Das Haus steht seit vier Monaten leer. Ich soll hier nur das Wasser abstellen.','erschrocken, leise',0)],
   'Ganzer Raum von hinten durch das Regal: Gewölbe, Rohre, Hauptwasserhahn, Kohlenofen, hinten die Treppe. Die Birne geht an und pendelt leicht.',

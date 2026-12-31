@@ -1,7 +1,7 @@
 # Zwei Gefesselte im Keller. Nur einen darfst du losbinden.
 
 Kanal **Horror Stories** (8356396, seit 31.12., Ali baut für den früheren Wahl-Kanal nichts mehr), Kurzfilm 9:16, 30 Bilder je Sekunde. Auftrag nachwahl3. Kennwort `keller`.
-**Stand: Drehbuch vom Boss-Chat für die Testbilder freigegeben (30.12.). Testbilder zweite Fassung und Bewegungsprobe E8 (31.12.), warten auf Freigabe:** Ordner `was-waehlst-du/testbilder/`. Keine Stimme, kein Geräusch gemacht.
+**Stand: Drehbuch vom Boss-Chat für die Testbilder freigegeben (30.12.). Testbilder dritte Fassung und Bewegungsprobe E8 (31.12.), warten auf Freigabe:** Ordner `was-waehlst-du/testbilder/`. Keine Stimme, kein Geräusch gemacht.
 
 <!--LAENGE-->
 Länge geschätzt: **1:51,4**. Davon weit 41%, halb 43%, nah 17%. Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst.
@@ -19,7 +19,7 @@ Länge geschätzt: **1:51,4**. Davon weit 41%, halb 43%, nah 17%. Satzlängen si
   - **20 Minuten vor dir:** Ihr Mann setzt sie ab, schließt ihr auf und fährt weg. In 20 Minuten Schneefall wird ihre schmale Spur halb zugedeckt, ist aber noch zu sehen.
   - **20 bis 6 Minuten vor dir:** Sie bleibt oben im eiskalten Haus und telefoniert (darum sagt der Mann: „vorhin noch oben“). Dort schmilzt der Schnee an ihren Stiefeln nicht.
   - **6 Minuten vor dir:** Sie geht in den Keller. Erst hier taut der Schnee langsam. Darum sind ihre Tritte auf der Treppe noch nass und ihre Pfützen wachsen erst während des Films.
-  - **3 Minuten vor dir:** Sie hört dein Auto. Sie macht das Licht aus, zieht ihren Stuhl vom Ofen heran, legt sich das Seil um die Hände und hält das Ende selbst fest. Hinaus kann sie nicht, die Treppe ist der einzige Weg.
+  - **3 Minuten vor dir:** Sie hört dein Auto. Sie macht das Licht aus, zieht ihren Stuhl vom Ofen heran, wirft sich zwei weite Schlingen über Kopf und Lehne, steckt die Hände nach hinten in ein loses Seil und hält das Ende selbst fest. Für Knoten reicht die Zeit nicht. Hinaus kann sie nicht, die Treppe ist der einzige Weg.
   - **Dann** schließt du auf, schließt hinter dir ab, suchst oben die Kellertür. Der Mann hört deine Schritte, streift das Tuch vom Mund und ruft.
 - **Warum greift sie nicht an?** Sie ist allein, du hast schweres Werkzeug dabei. Ihr Mann kommt gleich, sie muss nur Zeit gewinnen.
 - **Oben kommt** also ihr Mann. Er sieht dein Auto und weiß: Es ist jemand da.
@@ -39,7 +39,7 @@ Warum nicht beide: Die Zeit reicht nicht. Warum nicht keinen: Allein kommst du n
 | H2 | Schnee an ihren Stiefeln, später Pfützen. Seine Schuhe sind trocken und staubig. | <!--H2-->0:12,8 (E4), 0:18,6 (E5), 0:52,9 (E14)<!--/H2--> |
 | H3 | Sauberes Viereck am Ofen, vier frische Striche im Staub bis zu ihrem Stuhl | <!--H3-->0:12,8 (E4)<!--/H3--> |
 | H4 | Nur eine Decke, ein Becher, ein Teller, alles bei ihm | <!--H4-->0:18,6 (E5)<!--/H4--> |
-| H5 | Ihr Seil liegt lose, das Ende hält sie selbst in der Faust. Seins ist fest. | <!--H5-->1:07,4 (E18)<!--/H5--> |
+| H5 | Ihr Seil an den Händen liegt lose, das Ende hält sie selbst in der Faust. Um den Oberkörper hängen nur zwei weite Schlingen ohne Knoten. Seins sind vier straffe Lagen mit Knoten hinter der Lehne, dort kommt er selbst nicht hin. | <!--H5-->1:07,4 (E18)<!--/H5--> |
 | H6 | Er hat ein Tuch um den Hals und gerötete Handgelenke, sie nicht | <!--H6-->0:18,6 (E5), 1:07,4 (E18)<!--/H6--> |
 | H7 | Kurzes Stück rotes Band an ihrem Kragen, gleiche Farbe wie der Anhänger des Fremden. Die Karte bleibt unter der Jacke. | <!--H7-->0:12,8 (E4), 1:42,1 (E26)<!--/H7--> |
 | H8 | Als oben der Schlüssel geht, erschrickt er. Sie wird ruhiger. | <!--H8-->0:42,2 (E11)<!--/H8--> |
@@ -98,7 +98,7 @@ Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regi
 | Nr. | Zeit | Größe | Bild | Hände, Körper | Gefühl | Geräusch | Text |
 |---|---|---|---|---|---|---|---|
 | 1 | 0:00,0–0:02,0 | halb | Kellertreppe von unten: DU kommt mitten im Schritt herunter, Gesicht ganz im Bild. Der Lichtkegel läuft über die Stufen, darauf schmale nasse Tritte **(H1)**. Auf dem Latz der Aufdruck, in der Hosenschlaufe eine schwere Rohrzange. | Rechts Taschenlampe in der Faust, links am Handlauf. Am Gürtel Schlüssel mit rotem Anhänger. | DU: wachsam, stockt beim Ruf | Holzstufen knarren je Tritt, Wind draußen, Kellerraum | **MANN** (ruft, heiser): Hilfe! Hier unten! |
-| 2 | 0:02,0–0:06,3 | weit | Über DUs Schulter in den Keller: Der Lichtkegel trifft rechts den MANN, dann links die FRAU, beide auf Stühlen, dazwischen ein Pfeiler mit altem Kirmesplakat. | Beide: Hände hinter der Lehne. Er zerrt, der Stuhl ruckt mit. Sie beugt sich vor. | Er wütend und heiser, sie in Tränen | Stuhl ruckt auf Stein, Seil spannt | **MANN** (drängend): Die hat mich entführt!<br>**FRAU** (verzweifelt): Nein! Er war’s! Bind mich los! |
+| 2 | 0:02,0–0:06,3 | weit | Schräg von vorn, alle drei Gesichter im Bild: links groß die FRAU, rechts der MANN, beide mit Seil um Oberkörper und Lehne. Dahinter steht DU in der Treppenöffnung, ihr Lichtkegel springt von ihm zu ihr. Dazwischen ein Pfeiler mit altem Kirmesplakat. | Beide: Hände hinter der Lehne. Er zerrt, der Stuhl ruckt mit. Sie beugt sich vor. | Er wütend und heiser, sie in Tränen | Stuhl ruckt auf Stein, Seil spannt | **MANN** (drängend): Die hat mich entführt!<br>**FRAU** (verzweifelt): Nein! Er war’s! Bind mich los! |
 | 3 | 0:06,3–0:12,8 | weit | Ganzer Raum von hinten durch das Regal: Gewölbe, Rohre, Hauptwasserhahn, Kohlenofen, hinten die Treppe. Die Birne geht an und pendelt leicht. | DU drückt mit links den Schalter neben der Treppenöffnung (Zeigefinger, Kontakt), schaltet rechts die Lampe aus, steckt sie in die Hosentasche. | DU: Schrecksekunde, einen halben Schritt zurück | Schalter, Lampenklick, Tropfen | **DU** (erschrocken, leise): Das Haus steht seit vier Monaten leer. Ich soll hier nur das Wasser abstellen. |
 | 4 | 0:12,8–0:18,6 | halb | FRAU von vorn bis zu den Füßen: gefütterte Stiefel mit Schneeresten im Profil **(H2)**. Am Kragen ein kurzes Stück rotes Band **(H7)**. Neben dem Ofen ein sauberes Viereck im Staub, von dort vier frische Striche bis zu ihrem Stuhl **(H3)**. | Hände hinter der Lehne, Schultern hoch, Knie zusammen. | Trauer, eine Träne läuft und fällt | leises Schluchzen, Stoff | **FRAU** (weint, schwach): Bitte! Ich sitze seit gestern hier. Ich kann kaum noch stehen. |
 | 5 | 0:18,6–0:23,2 | halb | MANN von vorn bis zu den Füßen: staubige, trockene Halbschuhe **(H2)**, Tuch lose um den Hals **(H6)**. Neben ihm eine Decke, ein Blechbecher, ein Teller **(H4)**. | Zerrt einmal, sackt zurück. Füße fest am Boden. | Wut, dann Erschöpfung | Seil spannt, Becher klirrt am Stuhlbein | **MANN** (fassungslos): Seit gestern? Die war vorhin noch oben! |
@@ -130,14 +130,14 @@ Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regi
 
 ## Der Raum (gilt für jede Einstellung)
 - Ziegelkeller, 5,2 × 4 m, 2,6 m hoch. Von vorn gesehen: links die FRAU, rechts der MANN (so steht A links), 1,8 m Abstand, dazwischen ein Pfeiler. Sie sehen gegenseitig ihre Hände nicht.
-- Treppe hinten rechts hinter einer Wandöffnung, zwölf Holzstufen. Lichtschalter unten an der Wand direkt neben der Öffnung.
+- Treppe hinten rechts hinter einer Wandöffnung, also im Rücken der beiden (darum wird E2 von vorn gezeigt, über DUs Schulter sähe man nur Rücken), zwölf Holzstufen. Lichtschalter unten an der Wand direkt neben der Öffnung.
 - Kohlenschacht hinten links über dem Ofen: glatt, Rand auf 1,9 m, Eisenluke auf 3,2 m. Hinter der FRAU das Regal, hinter dem MANN Wasseruhr und Haupthahn.
 - Licht: eine Birne in der Mitte, dazu Taschenlampe, Handy und Schneelicht aus dem Lukenspalt.
 - Kleinkram: Kohlenofen, Regal mit Einmachgläsern, Rohre mit Reif, Wasseruhr, Kartons, Spinnweben, Staub.
 
 ## Anschlüsse, die nie wechseln
 - DU: Taschenlampe rechts bis E3, dann aus in der Hosentasche, ab E22 wieder rechts. Handy nur in E9. Schlüssel immer am Gürtel links.
-- MANN und FRAU: Hände immer hinter der Lehne, Knoten in jedem Bild gleich. Tuch immer um seinen Hals.
+- MANN und FRAU: Hände immer hinter der Lehne, Seile um Hände und Oberkörper in jedem Bild gleich. Tuch immer um seinen Hals.
 - Pfützen bei ihr: E4 nur Schneereste, E14 kleine Pfützen, E25 größer.
 - Drei Dinge kommen wieder: roter Anhänger, Taschenlampe, Schnee.
 
