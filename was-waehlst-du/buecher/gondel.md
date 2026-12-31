@@ -1,10 +1,10 @@
 # 40 Meter hoch: Der Retter klopft. Mach nicht auf!
 
 Kanal **Horror Stories** (8356396), Kurzfilm 9:16, 30 Bilder je Sekunde. Auftrag nachwahl3. Kennwort `gondel`.
-**Stand (31.12.): Nur das Drehbuch. Wartet auf Freigabe vom Boss-Chat.** Kein Bild gebaut, keine Stimme, kein Geräusch gemacht.
+**Stand (31.12.): Drehbuch vom Boss-Chat freigegeben für Testbilder, mit zwei Änderungen (Zettel 2, Schluss ohne Licht aus), beide eingebaut.** Keine Stimme, kein Geräusch gemacht.
 
 <!--LAENGE-->
-Länge geschätzt: **1:41,3**. Davon weit 32%, halb 45%, nah 23%. Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst.
+Länge geschätzt: **1:42,1**. Davon weit 32%, halb 46%, nah 23%. Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst.
 <!--/LAENGE-->
 
 **In einem Satz:** Eine Kellnerin will ihren durchgefrorenen Bruder nachts ins Tal bringen, da bleibt die Gondel stehen, und der Mann vor der Tür und die Frau gegenüber wollen genau das Gegenteil von ihr.
@@ -39,7 +39,7 @@ Länge geschätzt: **1:41,3**. Davon weit 32%, halb 45%, nah 23%. Satzlängen si
 | H2 | Die FRAU atmet: Ihr Fenster beschlägt. Sie lebt. | <!--H2-->0:02,8 (E2), 0:39,5 (E10)<!--/H2--> |
 | H3 | Am Kreuz unten hängt derselbe Helm: rot, weißer Streifen, Nummer 7 | <!--H3-->0:07,4 (E3), 0:19,9 (E5), 0:42,9 (E11)<!--/H3--> |
 | H4 | Kein Seil nach oben, am Gurt ein leerer Karabiner | <!--H4-->0:07,4 (E3), 0:48,2 (E12)<!--/H4--> |
-| H5 | Schnee schmilzt auf seiner Haut nicht | <!--H5-->0:19,9 (E5), 1:37,0 (E23)<!--/H5--> |
+| H5 | Schnee schmilzt auf seiner Haut nicht | <!--H5-->0:19,9 (E5), 1:37,8 (E23)<!--/H5--> |
 | H6 | Unter seiner nackten Hand wachsen Eisblumen | <!--H6-->0:19,9 (E5), 1:05,4 (E16)<!--/H6--> |
 | H7 | Die Jacke der FRAU trägt das Zeichen der Bergbahn. Sie gehört dazu. | <!--H7-->0:35,1 (E9)<!--/H7--> |
 | H8 | Die Gondel rutscht genau dann, wenn er sich bewegt | <!--H8-->0:48,2 (E12)<!--/H8--> |
@@ -55,7 +55,7 @@ Länge geschätzt: **1:41,3**. Davon weit 32%, halb 45%, nah 23%. Satzlängen si
 - Der Zettel ist sofort fertig (sie hat ihn vor einer Viertelstunde geschrieben).
 - Sie sieht an dir vorbei (sie sieht ihn an). Beim Nicken wirkt sie schuldig (wegen damals).
 - Der RETTER sagt: „Vor zwölf Jahren ist hier einer abgestürzt. Wegen ihr.“ Das stimmt sogar. Er sagt nur nicht, dass er selbst das war.
-- „Noch 10 Minuten“ klingt wie eine Drohung (es ist die Zeit bis zur Hilfe).
+- „… KOMMT IN 10 MINUTEN“ klingt wie eine Drohung (unter dem Eis steht HILFE).
 
 ## Text am Stück
 <!--DIALOG-->
@@ -74,15 +74,15 @@ Länge geschätzt: **1:41,3**. Davon weit 32%, halb 45%, nah 23%. Satzlängen si
 - 0:52,1 **RETTER** (laut, drängend): Die Klemme rutscht! Zieh den roten Hebel!
 - 0:55,7 **DU** (fordernd): Machen Sie doch von außen auf!
 - 0:58,3 **RETTER** (einen Tick zu schnell): Das geht nur von innen.
-- 1:02,2 **DU** (verzweifelt): Noch zehn Minuten? Bis was denn?
+- 1:02,2 **DU** (verzweifelt): Kommt in zehn Minuten? Wer denn?
 - 1:05,6 **RETTER** (sanft): So lange hält er nicht durch. Lass mich rein, und in fünf Minuten liegt er im Warmen.
 - 1:12,9 **DU** (Stimme bricht): Jonas? Jonas! Mach die Augen auf!
 - 1:20,7 **DU** (flüstert, hastig): Jonas erfriert mir hier. Und einer von den beiden lügt.
 - 1:25,3 **DU** (flüstert, drängend): Mach ich A und öffne die Tür? Oder B, und wir warten und frieren weiter? Schreib es, schnell!
-- 1:37,4 **RETTER** (sehr leise, freundlich, ganz nah): Dir ist doch auch kalt. Mach die Tür auf.
+- 1:38,2 **RETTER** (sehr leise, freundlich, ganz nah): Dir ist doch auch kalt. Mach die Tür auf.
 <!--/DIALOG-->
 
-Die FRAU spricht nie. Im Bild stehen: NICHT AUFMACHEN, NOCH 10 MINUTEN, GESPERRT, ÖFFNEN, NUR AUF ANWEISUNG.
+Die FRAU spricht nie. Im Bild stehen: NICHT AUFMACHEN, HILFE KOMMT IN 10 MINUTEN (HILFE unter Eis), GESPERRT, ÖFFNEN, NUR AUF ANWEISUNG.
 
 ## Zeichen des gesprochenen Textes
 <!--ZEICHEN-->
@@ -114,22 +114,22 @@ Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regi
 | 12 | 0:48,2–0:51,8 | weit | **Außen, weit von der Seite:** Der RETTER hängt an der Tür, unter ihm vierzig Meter Luft. Er verlagert sein Gewicht nach hinten. Genau dabei rutscht die Gondel einen halben Meter das Seil hinunter und stoppt hart **(H8)**. An seinem Gurt baumelt ein leerer Karabiner **(H4)**. Tief im Tal zwei winzige Lichter, die den Hang heraufkriechen. | Seine Knie federn mit, die Hand lässt nicht los. Drinnen fällt DU gegen die Bank. | – | **Ruck:** Metall kreischt, dumpfer Schlag, Scheiben klirren | – |
 | 13 | 0:51,8–0:55,5 | halb | Innen, von vorn: DU rappelt sich hoch. Über der Tür der rote Hebel hinter einer kleinen Klappe, darauf „NUR AUF ANWEISUNG“. Gegenüber steht die andere Gondel jetzt ein Stück höher. | DU zieht sich an der Haltestange hoch, schaut zuerst zu JONAS, dann zum Hebel. | Panik | Kabine schwingt nach, Hebelklappe klappert | **RETTER** (laut, drängend): Die Klemme rutscht! Zieh den roten Hebel! |
 | 14 | 0:55,5–1:00,4 | halb | Durch die Tür: Direkt neben seiner Hand sitzt außen ein Griff mit dem Schild **ÖFFNEN**, blank und ohne Eis. Er sieht kurz hin und fasst ihn nicht an **(H9)**. | Seine Hand rückt ein Stück vom Griff weg. DU steht zwei Schritte von der Tür entfernt. | DU stutzt. Er lächelt weiter | Klopfen setzt wieder ein, langsamer | **DU** (fordernd): Machen Sie doch von außen auf!<br>**RETTER** (einen Tick zu schnell): Das geht nur von innen. |
-| 15 | 1:00,4–1:05,4 | halb | Beide Fäuste schlagen gegen das Fenster gegenüber, dann hält die FRAU einen zweiten Zettel hoch: **NOCH 10 MINUTEN**. Eis wächst auf deinem Fenster von den Rändern nach innen, nur die Mitte ist noch frei. | DU wischt mit dem Ärmel über das Glas. Das Eis ist innen, sie reibt es nur dünner. | DU den Tränen nah | Fäuste auf Glas, weit weg. Ärmel reibt auf Eis | **DU** (verzweifelt): Noch zehn Minuten? Bis was denn? |
+| 15 | 1:00,4–1:05,4 | halb | Beide Fäuste schlagen gegen das Fenster gegenüber, dann hält die FRAU einen zweiten Zettel hoch: **HILFE KOMMT IN 10 MINUTEN**. Auf deinem Fenster wächst das Eis von den Rändern nach innen und liegt genau über dem ersten Wort. Zu lesen ist nur „… KOMMT IN 10 MINUTEN“. Unter dem Eis schimmert der Rand vom **H**. | DU wischt mit dem Ärmel über das Glas. Das Eis ist innen, sie reibt es nur dünner. | DU den Tränen nah | Fäuste auf Glas, weit weg. Ärmel reibt auf Eis | **DU** (verzweifelt): Kommt in zehn Minuten? Wer denn? |
 | 16 | 1:05,4–1:12,1 | nah | RETTER nah, sein Blick geht hinunter zu JONAS. Die Eisblumen reichen jetzt über die halbe Türscheibe **(H6)**. | Er klopft nur noch mit einem Finger, im Takt ihres Herzschlags. | sanft, das macht Angst | ein Finger tippt auf Glas, Herz im selben Takt | **RETTER** (sanft): So lange hält er nicht durch. Lass mich rein, und in fünf Minuten liegt er im Warmen. |
 | 17 | 1:12,1–1:17,0 | halb | DU hockt bei JONAS. Seine Augen sind zu, sein Kopf rutscht zur Seite an die Wand. Seine Atemwolke ist winzig, aber noch da. | DU fängt seinen Kopf mit einer Hand an der Wange, die andere hält seine Schulter. | nackte Angst, eine Träne löst sich und fällt | Herz sehr laut, sein flacher Atem | **DU** (Stimme bricht): Jonas? Jonas! Mach die Augen auf! |
 | 18 | 1:17,0–1:20,4 | weit | **Außen, von vorn:** beide Gondeln nebeneinander im Sturm. Links steht der RETTER auf der Schwelle, rechts schlägt die FRAU gegen ihr Fenster, dazwischen DU in der hellen Kabine. Die zweite Rutschbewegung: ein kurzer Ruck. | DU steht auf und geht zwei Schritte zur Tür. | – | Sturm heult auf, Metall ruckt, Geigen steigen | – |
 | 19 | 1:20,4–1:25,1 | halb | DU halb von vorn, ihre Atemwolke groß im Licht. Links hinter ihr das Gesicht an der Türscheibe, rechts das kleine freie Loch im Eis mit den Augen der FRAU. | Sie klappt die kleine Klappe hoch und legt die Finger um den roten Hebel. Sie zieht noch nicht. | zerrissen | Klappe klickt, Herz, Geigen | **DU** (flüstert, hastig): Jonas erfriert mir hier. Und einer von den beiden lügt. |
 | 20 | 1:25,1–1:33,7 | weit | **Die Wahl.** Von vorn: links die Tür mit dem RETTER, in der Mitte DU mit der Hand am Hebel, rechts das Fenster zur FRAU, unten JONAS. Bei „A“ kurz näher zur Tür, bei „B“ kurz näher zu JONAS, dann wieder weit. Kleine Schrift „A Tür auf“ links, „B Tür zu“ rechts. Gesichter, Hebel und Zettel bleiben frei. | Hand bleibt am Hebel. Er bewegt sich einen Fingerbreit, dann hält sie inne. | sie weiß es nicht | Herz rast, Klopfen wird schneller, ein Ton steigt an | **DU** (flüstert, drängend): Mach ich A und öffne die Tür? Oder B, und wir warten und frieren weiter? Schreib es, schnell! |
-| 21 | 1:33,7–1:35,5 | halb | Ein Knacken, das Licht in der Gondel geht aus. Fast dunkel, nur Schneelicht: Umrisse von DU und die Türscheibe. **Draußen an der Tür steht niemand mehr.** | DU hält still, die Hand noch am Hebel. | Atem stockt | Klopfen **bricht ab**. 1,8 s fast still: nur ihr Atem und leiser Wind | – |
-| 22 | 1:35,5–1:37,0 | nah | **Stärkster Schreck.** Das Licht springt an. DU fährt herum: Sein Gesicht klebt riesig am anderen Fenster, genau vor der FRAU, und verdeckt ihren Zettel. Auf dieser Seite gibt es außen weder Schwelle noch Griff (zu sehen in E18). | Beide Hände flach am Glas, fünf Finger. DU prallt zurück und stößt an die Haltestange. | DU schreit kurz auf. Er ist ganz ruhig | Faustschlag aufs Glas, Schreckschlag, Geigen, verzerrter Schrei übereinander | – |
-| 23 | 1:37,0–1:41,3 | nah | Gleiche Einstellung läuft weiter, Kamera fährt langsam heran. Eis wächst unter seinen Händen zu, Schnee liegt auf seinen offenen Augenlidern **(H5)**. Zuletzt sind nur Augen und Mund frei, das Lächeln geht langsam weg. Unter dem Kinn „A oder B?“. Schluss im Bild, kein Schwarz. | Er blinzelt nicht. | freundlich, falsch | Eis knistert, sein Satz. Dann ein einzelnes Klopfen, wie am Anfang | **RETTER** (sehr leise, freundlich, ganz nah): Dir ist doch auch kalt. Mach die Tür auf. |
+| 21 | 1:33,7–1:36,3 | halb | Das Licht bleibt an. Eine Böe drückt Schnee gegen alle Scheiben, alles draußen wird weiß, auch sein Gesicht verschwindet darin. Das Klopfen hört auf. Der Schnee rutscht an der Türscheibe herunter: **Dort steht niemand mehr.** Nur der Abdruck seiner Hand im Eis. | DU beugt sich langsam zur Türscheibe vor, die Hand noch am Hebel. Die Gondel schwingt aus. | hofft kurz, atmet aus. Ihre Wolke steht im Licht | Böe wie eine Wand, dann Klopfen **weg**. 1,5 s fast still: nur ihr Atem, Schnee rutscht über Glas | – |
+| 22 | 1:36,3–1:37,8 | nah | **Stärkster Schreck.** Schlag hinter ihr. DU fährt herum: Seine Hand hat das Eis am anderen Fenster getroffen, sein Gesicht klebt riesig dahinter, genau vor der FRAU, und verdeckt ihren Zettel. Auf dieser Seite gibt es außen weder Schwelle noch Griff (zu sehen in E18). | Beide Hände flach am Glas, fünf Finger. DU prallt zurück und stößt an die Haltestange. | DU schreit kurz auf. Er ist ganz ruhig | Faustschlag aufs Glas, Schreckschlag, Geigen, verzerrter Schrei übereinander | – |
+| 23 | 1:37,8–1:42,1 | nah | Gleiche Einstellung läuft weiter, Kamera fährt langsam heran. Eis wächst unter seinen Händen zu, Schnee liegt auf seinen offenen Augenlidern **(H5)**. Zuletzt sind nur Augen und Mund frei, das Lächeln geht langsam weg. Unter dem Kinn „A oder B?“. Schluss im Bild, kein Schwarz. | Er blinzelt nicht. | freundlich, falsch | Eis knistert, sein Satz. Dann ein einzelnes Klopfen, wie am Anfang | **RETTER** (sehr leise, freundlich, ganz nah): Dir ist doch auch kalt. Mach die Tür auf. |
 <!--/TABELLE-->
 
 ## Der Raum (gilt für jede Einstellung)
 - Kabine für acht Leute: 2,0 m lang, 1,9 m breit, 2,1 m hoch. Zwei Bänke, vorn und hinten. **Von der vorderen Bank aus gesehen: links die Tür, rechts das Fenster zur anderen Gondel**, hinten sitzt JONAS. So steht A immer links und B immer rechts.
 - Außen an der Türseite: schmale Schwelle, Skihalterung, Griff „ÖFFNEN“. Außen an der Fensterseite: glatt, kein Halt. Das zeigt E18.
 - Die andere Gondel hängt am Gegenseil, 4 m von Scheibe zu Scheibe, Licht an. Ab E12 steht sie einen halben Meter höher, weil deine gerutscht ist.
-- Licht: kaltweiße Leuchte an der Decke, warmes Licht von gegenüber, bläuliches Schneelicht. Kantenlicht auf dunkler Kleidung.
+- Licht: kaltweiße Leuchte an der Decke, sie bleibt den ganzen Film an, warmes Licht von gegenüber, bläuliches Schneelicht. Kantenlicht auf dunkler Kleidung.
 - Kleinkram: Haltestange, nasse Handschuhe, Thermosflasche, schwarzes Handy, Schneeschaufel, Pfützen, die zu Eis werden, Aufkleber, Kratzer, altes Plakat.
 - Wind: eine Richtung für alles, vom Tal her, in Böen. Schnee treibt schräg vorbei.
 
@@ -152,7 +152,7 @@ Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regi
 Drei Stimmen, kein Erzähler. Vor dem Bauen vergleiche ich die Gesichter mit den letzten Figuren und mit dem Keller-Film.
 
 ## Geräusche
-**Schon in der Sammlung (nach Name und Beschreibung ausgesucht, noch nicht angehört):** Sturm (`raum-sturmwind`, `turm_sturm`), Klopfen (`klopfen`, `turm_klopfen`), Eisen knarrt (`turm_eisen_knarrt`), Mast ächzt (`mast_aechzt_1`), Ruck (`aufzug_ruck_1` bis `_4`), Seil spannt (`alltag-seil_spannt`), Frost knackt (`holz_frost_1`), Zähneklappern (`mensch-zaehneklappern`), Atem Frau, Funkrauschen (`funk_1` bis `_4`), Papier, Stoff, Schritt auf Metall (`alltag-schuh_metallstufe`), Klappe (`klappe_auf_1`), Stromausfall (`stromausfall_1`), Herzrasen fürs Handy, Spannung, steigende und reißende Geigen, verzerrter Schrei, Schreckschlag.
+**Schon in der Sammlung (nach Name und Beschreibung ausgesucht, noch nicht angehört):** Sturm (`raum-sturmwind`, `turm_sturm`), Klopfen (`klopfen`, `turm_klopfen`), Eisen knarrt (`turm_eisen_knarrt`), Mast ächzt (`mast_aechzt_1`), Ruck (`aufzug_ruck_1` bis `_4`), Seil spannt (`alltag-seil_spannt`), Frost knackt (`holz_frost_1`), Zähneklappern (`mensch-zaehneklappern`), Atem Frau, Funkrauschen (`funk_1` bis `_4`), Papier, Stoff, Schritt auf Metall (`alltag-schuh_metallstufe`), Klappe (`klappe_auf_1`), Herzrasen fürs Handy, Spannung, steigende und reißende Geigen, verzerrter Schrei, Schreckschlag.
 
 **Fehlt, müsste neu gemacht werden (erst nach deinem Okay):**
 1. Knöchel klopfen auf dickes Kabinenglas, drei Schläge, 2 Fassungen. Das Leitgeräusch des Films.
@@ -182,7 +182,7 @@ Sein Gesicht mit Helm groß an der vereisten Scheibe, daneben klein der Zettel N
 `Vorbild: „Wem glaubst du?“ | Muster: zwei Fremde, einer lügt, stille Hinweise, Wahl am schlimmsten Punkt | neu: Thema, Figuren, Ort, Wendung, erster Satz, Titel`
 
 ## Abstand zu anderen Filmen
-- **Keller:** kein Einbruch, keine Fesseln, zwei Seiten statt zwei Stühle. Das Ende ist ähnlich gebaut (Licht aus, Gesicht). Neu ist: Er ist am falschen Fenster.
+- **Keller:** kein Einbruch, keine Fesseln, zwei Seiten statt zwei Stühle. Beim Schluss bleibt das Licht an: Schnee macht alles weiß, danach ist die Tür leer, und er schlägt ans falsche Fenster.
 - **„Er ist seit einem Jahr weg …“:** Auch dort klopft es an eine Scheibe. Hier ist es ein Fremder, kein Heimkehrer, und dass er tot ist, sagt niemand.
 - **„Der andere Bewerber …“:** Die stille Warnerin schüttelt nie den Kopf. Sie schreibt, und sie nickt.
 - **„Wenn der Regen …“:** Dass er auf dem Dach saß, steht nur hier im Buch und kommt nicht im Film vor.
@@ -191,7 +191,7 @@ Sein Gesicht mit Helm groß an der vereisten Scheibe, daneben klein der Zettel N
 ## Echter Tipp
 **Es kommt keiner vor.** Ich habe nach Regeln für eine stehende Gondel gesucht und keine offizielle gefunden. Vier Fachseiten und Berichte zur Gondelbergung waren von hier nicht zu öffnen. Darum behauptet der Film nichts als Rat. In Suchauszügen (nicht im Original gelesen) stand: Echte Retter fahren am Seil zur Gondel, steigen übers Dach zur Tür und seilen die Leute ab. Dazu passt, dass das fehlende Seil auffällt. Hebel, Klappe und Griff „ÖFFNEN“ sind erfunden. „Nicht mehr kalt“ ist nur ein Satz von Jonas, keine Auskunft über Unterkühlung.
 
-**Vorschlag für den ersten Kommentar:** „Erfundene Geschichte. In echt gilt: Auf die Bergrettung hören.“ So lernt keiner das Falsche.
+**Erster Kommentar (vom Boss-Chat bestätigt):** „Erfundene Geschichte. In echt gilt: Auf die Bergrettung hören.“ Der Hinweis „Erfundene Geschichte“ steht auch im Text unter dem Video.
 
 ## Grenzen eingehalten
 Keine Wunde, kein Blut, kein Sturz im Bild. Alle erwachsen. Kein „Teil 2 kommt“. Kein Hotel, kein Vampir.
