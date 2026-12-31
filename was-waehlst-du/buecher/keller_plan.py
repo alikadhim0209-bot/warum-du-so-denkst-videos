@@ -14,7 +14,7 @@ E = [
   'Schräg von vorn, alle drei Gesichter im Bild: links groß die FRAU, rechts der MANN, beide mit Seil um Oberkörper und Lehne. Dahinter steht DU in der Treppenöffnung, ihr Lichtkegel springt von ihm zu ihr. Dazwischen ein Pfeiler mit altem Kirmesplakat.',
   'Beide: Hände hinter der Lehne. Er zerrt, der Stuhl ruckt mit. Sie beugt sich vor.','Er wütend und heiser, sie in Tränen','Stuhl ruckt auf Stein, Seil spannt'),
  (.55,.35,'weit',[('du','Das Haus steht seit vier Monaten leer. Ich soll hier nur das Wasser abstellen.','erschrocken, leise',0)],
-  'Ganzer Raum von hinten durch das Regal: Gewölbe, Rohre, Hauptwasserhahn, Kohlenofen, hinten die Treppe. Die Birne geht an und pendelt leicht.',
+  'Ganzer Raum von vorn: Gewölbe, Rohre, Hauptwasserhahn, Regal, hinten rechts die Treppe. Die Birne flackert an und pendelt leicht.',
   'DU drückt mit links den Schalter neben der Treppenöffnung (Zeigefinger, Kontakt), schaltet rechts die Lampe aus, steckt sie in die Hosentasche.','DU: Schrecksekunde, einen halben Schritt zurück','Schalter, Lampenklick, Tropfen'),
  (.6,.7,'halb',[('frau','Bitte! Ich sitze seit gestern hier. Ich kann kaum noch stehen.','weint, schwach',0)],
   'FRAU von vorn bis zu den Füßen: gefütterte Stiefel mit Schneeresten im Profil **(H2)**. Am Kragen ein kurzes Stück rotes Band **(H7)**. Neben dem Ofen ein sauberes Viereck im Staub, von dort vier frische Striche bis zu ihrem Stuhl **(H3)**.',
@@ -28,7 +28,7 @@ E = [
  (.15,.15,'nah',[('frau','Er hat sich selbst gefesselt! Als er dein Auto gehört hat.','schnell, flehend',0)],
   'FRAU nah und schräg, dahinter unscharf der Ofen.','Kopf nickt zu ihm hinüber.','Angst, Blick springt zwischen DU und MANN','Atem'),
  (.1,.4,'halb',[('mann','Lüge! Das war sie! Eben gerade!','laut',0)],
-  'MANN halb, vorn angeschnitten DUs Jacke. Hinter ihm die Birne, sein Schatten springt an der Wand.','Ruckt nach vorn, der Stuhl kippelt und fällt zurück auf alle vier Beine.','Wut','Stuhl schlägt auf Stein'),
+  'MANN halb von vorn, hinter ihm Wasseruhr und Treppe.','Ruckt nach vorn, der Stuhl kippelt und fällt zurück auf alle vier Beine.','Wut','Stuhl schlägt auf Stein'),
  (1.0,.9,'halb',[('du','Kein Netz. Ich hole oben Hilfe.','entschlossen',0)],
   'DU halb: Handy hoch, das Display beleuchtet ihr Gesicht, man liest „Kein Netz“. Sie dreht sich zur Treppe.',
   'Links Handy mit dem Bildschirm zu ihr, Daumen am Rand. Steckt es in die Jacke, geht zwei Schritte.','DU: Anspannung','Stoff, zwei Schritte'),
@@ -36,13 +36,13 @@ E = [
   '**Weltbild:** Haus von außen im Schnee, Kellerfenster glimmt. DUs Wagen, dahinter hält ein zweites Auto. Zwei alte Spuren zur Tür: DUs Stiefel und eine schmale, halb zugeschneit **(H9)**. Ein Mann mit Schirmmütze steht an der Tür.',
   'Er dreht den Schlüssel, die Hand bleibt daran.','ruhig, ohne Eile','Motor geht aus, Schnee knirscht, Schlüssel dreht'),
  (1.5,.6,'halb',[('du','Ich hab doch abgeschlossen.','flüstert',0)],
-  'Wieder im Keller, von der Treppe aus: Alle drei erstarren. Der MANN reißt den Kopf nach oben. Die FRAU sieht zuerst DU an, ihre Schultern sinken **(H8)**.',
+  'Wieder im Keller, von vorn, DU hinten an der Treppe: Alle drei erstarren. Der MANN reißt den Kopf nach oben. Die FRAU sieht zuerst DU an, ihre Schultern sinken **(H8)**.',
   'DU: Hand an ihrem Schlüssel am Gürtel, ein Fuß schon auf der ersten Stufe, zieht ihn zurück.','Angst bei DU und MANN','Haustür knarrt oben, dumpf. **Ab hier Herzrasen**'),
  (1.5,.8,'weit',[('fremder','Wem gehört das Auto da draußen?','freundlich, von oben, gedämpft',0)],
   '**Weltbild, Haus aufgeschnitten:** oben im Flur gehen Schneestiefel über Dielen, unten im Keller schauen drei Gesichter hoch. Staub rieselt aus der Decke.',
   'Oben stellt er einen Kanister ab. Unten steht DU still, Schultern hoch.','oben ruhig, unten Angst','Dielen dumpf von oben, Putz rieselt'),
  (.2,.15,'nah',[('mann','Das ist ihr Mann.','flüstert',0)],
-  'MANN nah: Gesicht im Halbschatten, Schweiß auf der Stirn, Kratzer an der Wange.','Kinn zeigt zu ihr.','nackte Angst','Atem zittert, Herz'),
+  'MANN nah: Gesicht im Halbschatten, Augen weit.','Kinn zeigt zu ihr.','nackte Angst','Atem zittert, Herz'),
  (.15,.3,'halb',[('frau','Nein. Das ist sein Bruder.','flüstert',0)],
   'FRAU halb, unter ihren Stiefeln jetzt kleine Pfützen **(H2)**.','Schüttelt den Kopf, Hände bleiben hinten.','flehend, Augen ohne neue Tränen','ein Tropfen, Herz'),
  (.4,.8,'weit',[('mann','Die Kohlenluke! Allein kommst du nicht hoch. Ich hebe dich.','drängend, leise',0)],
@@ -58,11 +58,11 @@ E = [
  (.2,.1,'halb',[('mann','Eine Scherbe. Für das Seil.','leise',0),('frau','Für mich!','schreit geflüstert',.1)],
   'Von vorn: beide Gesichter, dazwischen DU, die langsam aufsteht und zurückweicht.','DU: Hände vor der Brust, frei vom Körper.','MANN ertappt, FRAU voller Angst','Stoff, Herz schneller'),
  (3.1,.2,'weit',[],
-  'Kellertreppe von der Seite: Stiefel kommen herunter, Stufe für Stufe, die Hand am Handlauf. Vorn unscharf DU, die sich an den Pfeiler drückt.',
+  'Kellertreppe von der Seite: Stiefel kommen herunter, Stufe für Stufe, die Hand am Handlauf. Man sieht nur Mantel und Hand, kein Gesicht.',
   'Jeder Fuß setzt ganz auf.','ruhig, das macht Angst','schwere Schritte, jede Stufe knarrt anders'),
  (.9,.8,'weit',[('fremder','Drei Schatten? Da unten sollten nur zwei sein.','freundlich, nah hinter der Wand',0)],
   'Blick von der Treppe: gegenüber der Öffnung liegen drei lange Schatten an der Ziegelwand, zwei sitzen, einer steht. Der stehende duckt sich.',
-  'Man sieht nur seine Schulter und die Hand am Handlauf.','fast vergnügt','Schritte halten an, Musik reißt ab'),
+  'Er selbst ist nicht im Bild, nur sein Blick. DU geht in die Knie, ihr Schatten schrumpft.','fast vergnügt','Schritte halten an, Musik reißt ab'),
  (.35,.3,'nah',[('du','Einer von euch gehört zu ihm.','flüstert',0)],
   'DU nah, Rücken am Pfeiler, Augen springen nach links, dann rechts.','Holt mit rechts die Taschenlampe aus der Hosentasche, Finger ganz herum.','Begreifen, Angst','Atem, Herz sehr laut'),
  (.15,.1,'halb',[('mann','Bind mich los!','flüstert',0),('frau','Nein, mich!','flüstert',.15)],
@@ -82,23 +82,27 @@ E = [
   'DUs Lampenhand zittert, der Kegel zittert mit.','DU schreit kurz auf','Schreckschlag, Geigen, verzerrter Schrei übereinander'),
  (.35,.9,'nah',[('fremder','Na? Für wen hast du dich entschieden?','sehr leise, freundlich, ganz nah',0)],
   'Gleiche Einstellung läuft weiter, Kamera fährt langsam heran. Hinter ihm im Dunkeln knarrt ein Stuhl, man sieht nicht, wessen. Unter dem Kinn „A oder B?“. Schluss im Bild, kein Schwarz.',
-  'Er blinzelt nicht. Am Finger pendelt der rote Anhänger.','freundlich, falsch','sein Satz, ein Stuhl knarrt, Seil fällt auf Stein'),
+  'Er blinzelt nicht.','freundlich, falsch','sein Satz, ein Stuhl knarrt, Seil fällt auf Stein'),
 ]
 NAMEN = {'du':'DU','frau':'FRAU','mann':'MANN','fremder':'FREMDER'}
 def laenge(w,i,t): return DAUER.get((w,i), len(t)/TEMPO+LUFT)
+def woerter(s,a,b):  # Pause nach Satzende .28 s, Rest nach Buchstaben
+    W=s.split(); p=[.28 if x[-1] in '.!?' else .10 if x[-1]==',' else 0 for x in W[:-1]]+[0]; g=[len(x)+1.5 for x in W]; k=max(.4,(b-a-sum(p)))/sum(g); q=(b-a)/(k*sum(g)+sum(p)); o=[]; t=a
+    for x,y,z in zip(W,g,p): o.append(dict(t=x,a=round(t,3),b=round(t+y*k*q,3))); t+=(y*k+z)*q
+    return o
 def zeit(s): return f"{int(s//60)}:{s%60:04.1f}".replace('.',',')
 def main():
-    SZ=[]; t=0; n={}; gr={}; voll={}; T=[]; H={}; D=[]; text=[]
+    SZ=[]; ZL={}; t=0; n={}; gr={}; voll={}; T=[]; H={}; D=[]; text=[]
     for k,(vor,nach,g,Z,bild,hand,gef,ton) in enumerate(E,1):
         a=t; t+=vor; sp=[]
         for w,s,regie,ueb in Z:
             i=n.get(w,0); n[w]=i+1; voll.setdefault(w,[]).append((s,regie))
-            t-=ueb; b=t; t+=laenge(w,i,s); sp.append(f"**{NAMEN[w]}** ({regie}): {s}")
+            t-=ueb; b=t; t+=laenge(w,i,s); ZL[f'{w}{i}']=dict(wer=w,text=s,sz=k,a=round(b,3),b=round(t,3),w=woerter(s,b+.05,t-.12)); sp.append(f"**{NAMEN[w]}** ({regie}): {s}")
             D.append(f"- {zeit(b)} **{NAMEN[w]}** ({regie}): {s}")
         t+=nach; SZ.append([k,round(a,3),round(t,3)]); gr[g]=gr.get(g,0)+t-a
         for h in re.findall(r'\(H(\d)\)',bild): H.setdefault(int(h),[]).append(f"{zeit(a)} (E{k})")
         T.append(f"| {k} | {zeit(a)}–{zeit(t)} | {g} | {bild} | {hand} | {gef} | {ton} | {'<br>'.join(sp) or '–'} |")
-    if '--json' in sys.argv: json.dump(dict(fps=30,dauer=round(t,3),szenen=SZ,zeilen={}),open(sys.argv[-1],'w')); return
+    if '--json' in sys.argv: json.dump(dict(fps=30,dauer=round(t,3),szenen=SZ,zeilen=ZL),open(sys.argv[-1],'w')); return
     tab=["| Nr. | Zeit | Größe | Bild | Hände, Körper | Gefühl | Geräusch | Text |","|---|---|---|---|---|---|---|---|"]+T
     ges=sum(len(s) for L in voll.values() for s,_ in L)
     z=["| Rolle | Sätze (Einstellungen mit Text) | Zeichen |","|---|---|---|"]+[f"| {NAMEN[w]} | {len(L)} | {sum(len(s) for s,_ in L)} |" for w,L in voll.items()]+[f"| **zusammen** | {sum(map(len,voll.values()))} | **{ges}** |"]
