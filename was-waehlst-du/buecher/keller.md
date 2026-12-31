@@ -1,7 +1,7 @@
 # Zwei Gefesselte im Keller. Nur einen darfst du losbinden.
 
-Kanal „Was wählst du?“ (8679770), Kurzfilm 9:16, 30 Bilder je Sekunde. Auftrag nachwahl3. Kennwort `keller`.
-**Stand: Drehbuch vom Boss-Chat für die Testbilder freigegeben (30.12.), Änderungen eingebaut.** Noch kein Bild, keine Stimme, kein Geräusch gemacht.
+Kanal **Horror Stories** (8356396, seit 31.12., Ali baut für den früheren Wahl-Kanal nichts mehr), Kurzfilm 9:16, 30 Bilder je Sekunde. Auftrag nachwahl3. Kennwort `keller`.
+**Stand: Drehbuch vom Boss-Chat für die Testbilder freigegeben (30.12.). Testbilder gebaut (31.12.), warten auf Freigabe:** Ordner `was-waehlst-du/testbilder/`. Keine Stimme, kein Geräusch gemacht.
 
 <!--LAENGE-->
 Länge geschätzt: **1:51,4**. Davon weit 41%, halb 43%, nah 17%. Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst.
@@ -97,12 +97,12 @@ Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regi
 <!--TABELLE-->
 | Nr. | Zeit | Größe | Bild | Hände, Körper | Gefühl | Geräusch | Text |
 |---|---|---|---|---|---|---|---|
-| 1 | 0:00,0–0:02,0 | halb | Kellertreppe von unten: DU kommt mitten im Schritt herunter, Gesicht ganz im Bild. Der Lichtkegel läuft über die Stufen, darauf schmale nasse Tritte **(H1)**. An der Hüfte die Werkzeugtasche mit Aufdruck, eine schwere Rohrzange ragt heraus. | Rechts Taschenlampe in der Faust, links am Handlauf. Am Gürtel Schlüssel mit rotem Anhänger. | DU: wachsam, stockt beim Ruf | Holzstufen knarren je Tritt, Wind draußen, Kellerraum | **MANN** (ruft, heiser): Hilfe! Hier unten! |
-| 2 | 0:02,0–0:06,3 | weit | Über DUs Schulter in den Keller: Der Lichtkegel trifft links den MANN, dann rechts die FRAU, beide auf Stühlen, dazwischen ein Pfeiler mit altem Kirmesplakat. | Beide: Hände hinter der Lehne. Er zerrt, der Stuhl ruckt mit. Sie beugt sich vor. | Er wütend und heiser, sie in Tränen | Stuhl ruckt auf Stein, Seil spannt | **MANN** (drängend): Die hat mich entführt!<br>**FRAU** (verzweifelt): Nein! Er war’s! Bind mich los! |
-| 3 | 0:06,3–0:12,8 | weit | Ganzer Raum von hinten durch das Regal: Gewölbe, Rohre, Hauptwasserhahn, Kohlenofen, hinten die Treppe. Die Birne geht an und pendelt leicht. | DU drückt mit links den Schalter neben der Treppenöffnung (Zeigefinger, Kontakt), schaltet rechts die Lampe aus, steckt sie in die Tasche. | DU: Schrecksekunde, einen halben Schritt zurück | Schalter, Lampenklick, Tropfen | **DU** (erschrocken, leise): Das Haus steht seit vier Monaten leer. Ich soll hier nur das Wasser abstellen. |
+| 1 | 0:00,0–0:02,0 | halb | Kellertreppe von unten: DU kommt mitten im Schritt herunter, Gesicht ganz im Bild. Der Lichtkegel läuft über die Stufen, darauf schmale nasse Tritte **(H1)**. Auf dem Latz der Aufdruck, in der Hosenschlaufe eine schwere Rohrzange. | Rechts Taschenlampe in der Faust, links am Handlauf. Am Gürtel Schlüssel mit rotem Anhänger. | DU: wachsam, stockt beim Ruf | Holzstufen knarren je Tritt, Wind draußen, Kellerraum | **MANN** (ruft, heiser): Hilfe! Hier unten! |
+| 2 | 0:02,0–0:06,3 | weit | Über DUs Schulter in den Keller: Der Lichtkegel trifft rechts den MANN, dann links die FRAU, beide auf Stühlen, dazwischen ein Pfeiler mit altem Kirmesplakat. | Beide: Hände hinter der Lehne. Er zerrt, der Stuhl ruckt mit. Sie beugt sich vor. | Er wütend und heiser, sie in Tränen | Stuhl ruckt auf Stein, Seil spannt | **MANN** (drängend): Die hat mich entführt!<br>**FRAU** (verzweifelt): Nein! Er war’s! Bind mich los! |
+| 3 | 0:06,3–0:12,8 | weit | Ganzer Raum von hinten durch das Regal: Gewölbe, Rohre, Hauptwasserhahn, Kohlenofen, hinten die Treppe. Die Birne geht an und pendelt leicht. | DU drückt mit links den Schalter neben der Treppenöffnung (Zeigefinger, Kontakt), schaltet rechts die Lampe aus, steckt sie in die Hosentasche. | DU: Schrecksekunde, einen halben Schritt zurück | Schalter, Lampenklick, Tropfen | **DU** (erschrocken, leise): Das Haus steht seit vier Monaten leer. Ich soll hier nur das Wasser abstellen. |
 | 4 | 0:12,8–0:18,6 | halb | FRAU von vorn bis zu den Füßen: gefütterte Stiefel mit Schneeresten im Profil **(H2)**. Unter dem Mantel ein rotes Band **(H7)**. Neben dem Ofen ein sauberes Viereck im Staub, von dort vier frische Striche bis zu ihrem Stuhl **(H3)**. | Hände hinter der Lehne, Schultern hoch, Knie zusammen. | Trauer, eine Träne läuft und fällt | leises Schluchzen, Stoff | **FRAU** (weint, schwach): Bitte! Ich sitze seit gestern hier. Ich kann kaum noch stehen. |
 | 5 | 0:18,6–0:23,2 | halb | MANN von vorn bis zu den Füßen: staubige, trockene Halbschuhe **(H2)**, Tuch lose um den Hals **(H6)**. Neben ihm eine Decke, ein Blechbecher, ein Teller **(H4)**. | Zerrt einmal, sackt zurück. Füße fest am Boden. | Wut, dann Erschöpfung | Seil spannt, Becher klirrt am Stuhlbein | **MANN** (fassungslos): Seit gestern? Die war vorhin noch oben! |
-| 6 | 0:23,2–0:27,5 | weit | Von der Seite, alle drei im Raum: DU steht in der Mitte, dreht den Kopf von einem zum anderen. Das Plakat genau zwischen den beiden. | DU: eine Hand an der Tasche, die andere offen vor dem Körper, hält Abstand. | DU: Misstrauen | Schritte auf Stein, Stoff | **DU** (misstrauisch): Und warum seid ihr dann beide gefesselt? |
+| 6 | 0:23,2–0:27,5 | weit | Von der Seite, alle drei im Raum: DU steht in der Mitte, dreht den Kopf von einem zum anderen. Das Plakat genau zwischen den beiden. | DU: Hände offen am Körper, hält Abstand. | DU: Misstrauen | Schritte auf Stein, Stoff | **DU** (misstrauisch): Und warum seid ihr dann beide gefesselt? |
 | 7 | 0:27,5–0:32,0 | nah | FRAU nah und schräg, dahinter unscharf der Ofen. | Kopf nickt zu ihm hinüber. | Angst, Blick springt zwischen DU und MANN | Atem | **FRAU** (schnell, flehend): Er hat sich selbst gefesselt! Als er dein Auto gehört hat. |
 | 8 | 0:32,0–0:34,9 | halb | MANN halb, vorn angeschnitten DUs Jacke. Hinter ihm die Birne, sein Schatten springt an der Wand. | Ruckt nach vorn, der Stuhl kippelt und fällt zurück auf alle vier Beine. | Wut | Stuhl schlägt auf Stein | **MANN** (laut): Lüge! Das war sie! Eben gerade! |
 | 9 | 0:34,9–0:39,2 | halb | DU halb: Handy hoch, das Display beleuchtet ihr Gesicht, man liest „Kein Netz“. Sie dreht sich zur Treppe. | Links Handy mit dem Bildschirm zu ihr, Daumen am Rand. Steckt es in die Jacke, geht zwei Schritte. | DU: Anspannung | Stoff, zwei Schritte | **DU** (entschlossen): Kein Netz. Ich hole oben Hilfe. |
@@ -114,29 +114,29 @@ Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regi
 | 15 | 0:55,4–1:00,9 | weit | Weit von unten: hinten der glatte Schacht, oben die schwere Eisenluke, durch den Spalt fällt Schnee. DU rennt hin, reckt sich, es fehlt ein Meter. | DU: beide Handflächen flach auf dem Schachtrand, auf Zehenspitzen, sinkt zurück. | Hoffnung, dann Schreck | Schritte schnell, Hände auf Stein, Wind durch den Spalt | **MANN** (drängend, leise): Die Kohlenluke! Allein kommst du nicht hoch. Ich hebe dich. |
 | 16 | 1:00,9–1:04,4 | nah | FRAU nah, im Hintergrund DU am Schacht. | Beugt sich vor. | Angst mit Schärfe | Stuhl knarrt | **FRAU** (zischt): Woher weiß er das? Weil das sein Keller ist! |
 | 17 | 1:04,4–1:07,4 | halb | MANN halb von der Seite, sein Blick geht genau zum Schacht. DU läuft zu ihm, hinter seinen Stuhl. | DU geht um den Stuhl herum, nicht hindurch. | Verzweiflung | Schritte, oben weiter Dielen | **MANN** (gepresst): Weil ich seit gestern draufstarre! |
-| 18 | 1:07,4–1:12,0 | halb | Hinter den Stühlen: vorn **seine Hände**, viele feste Windungen um Gelenk und Lehne, gerötete Haut **(H6)**, in der Faust blitzt eine Scherbe. Hinten im selben Bild, im Halbdunkel, **ihre Hände**: ein Seil liegt lose darum, das Ende verschwindet in ihrer Faust **(H5)**. | DU hockt, streckt die Hand aus, zieht sie weg. Ihr Blick bleibt auf der Scherbe, nach hinten sieht sie nicht. | DU: Misstrauen, erschrickt | Scherbe schabt am Seil, hört auf | **DU** (erschrocken): Was hast du da in der Hand? |
+| 18 | 1:07,4–1:12,0 | halb | Hinter den Stühlen: vorn **seine Hände**, viele feste Windungen um Gelenk und Lehne, gerötete Haut **(H6)**, in der Faust blitzt eine Scherbe. Hinten im selben Bild, im Halbdunkel, **ihre Hände**: ein Seil liegt lose darum, das Ende verschwindet in ihrer Faust **(H5)**. | Aus DUs Augen: Ihre Hand kommt ins Bild und zuckt zurück. Ihr Blick bleibt auf der Scherbe, nach hinten sieht sie nicht. | DU: Misstrauen, erschrickt | Scherbe schabt am Seil, hört auf | **DU** (erschrocken): Was hast du da in der Hand? |
 | 19 | 1:12,0–1:15,2 | halb | Von vorn: beide Gesichter, dazwischen DU, die langsam aufsteht und zurückweicht. | DU: Hände vor der Brust, frei vom Körper. | MANN ertappt, FRAU voller Angst | Stoff, Herz schneller | **MANN** (leise): Eine Scherbe. Für das Seil.<br>**FRAU** (schreit geflüstert): Für mich! |
 | 20 | 1:15,2–1:18,5 | weit | Kellertreppe von der Seite: Stiefel kommen herunter, Stufe für Stufe, die Hand am Handlauf. Vorn unscharf DU, die sich an den Pfeiler drückt. | Jeder Fuß setzt ganz auf. | ruhig, das macht Angst | schwere Schritte, jede Stufe knarrt anders | – |
 | 21 | 1:18,5–1:23,6 | weit | Blick von der Treppe: gegenüber der Öffnung liegen drei lange Schatten an der Ziegelwand, zwei sitzen, einer steht. Der stehende duckt sich. | Man sieht nur seine Schulter und die Hand am Handlauf. | fast vergnügt | Schritte halten an, Musik reißt ab | **FREMDER** (freundlich, nah hinter der Wand): Drei Schatten? Da unten sollten nur zwei sein. |
-| 22 | 1:23,6–1:26,5 | nah | DU nah, Rücken am Pfeiler, Augen springen nach links, dann rechts. | Holt mit rechts die Taschenlampe aus der Tasche, Finger ganz herum. | Begreifen, Angst | Atem, Herz sehr laut | **DU** (flüstert): Einer von euch gehört zu ihm. |
+| 22 | 1:23,6–1:26,5 | nah | DU nah, Rücken am Pfeiler, Augen springen nach links, dann rechts. | Holt mit rechts die Taschenlampe aus der Hosentasche, Finger ganz herum. | Begreifen, Angst | Atem, Herz sehr laut | **DU** (flüstert): Einer von euch gehört zu ihm. |
 | 23 | 1:26,5–1:28,9 | halb | Beide halb, von DU aus gesehen, beide beugen sich ihr entgegen. Kamera schwenkt weich von ihm zu ihr. | Seile bleiben, wie sie waren. | beide flehen | Seile spannen, Stühle knarren | **MANN** (flüstert): Bind mich los!<br>**FRAU** (flüstert): Nein, mich! |
 | 24 | 1:28,9–1:33,5 | halb | DU halb zwischen den beiden, Blick zum Schacht, dann zur Scherbe. Hinten auf der Treppe rückt der Schatten eine Stufe tiefer. | Lampe in der rechten Hand, noch aus, links am Pfeiler. | Panik, die sie unterdrückt | eine Stufe knarrt | **DU** (flüstert, hastig): Sie ist zu schwach für die Luke. Und er hat eine Scherbe. |
-| 25 | 1:33,5–1:42,1 | weit | **Die Wahl.** Weit von vorn: links MANN, rechts FRAU, Mitte DU und das Plakat, hinten die Treppenöffnung. Kleine Schrift „A die Frau“ über ihrer Seite, „B den Mann“ über seiner. Hände, Füße und Gesichter bleiben frei. | DU: ein Schritt nach rechts, ein Schritt nach links, bleibt stehen. | Zerrissen | Herz rast, Geigen steigen | **DU** (flüstert, drängend): Für beide reicht die Zeit nicht. A, die Frau losbinden? Oder B, den Mann? Schreib es, schnell! |
-| 26 | 1:42,1–1:43,9 | halb | Neben der Treppenöffnung schiebt sich eine Hand um die Ecke und tastet zum Schalter. Am kleinen Finger hängt ein Schlüssel mit rotem Anhänger, gleiches Haus-Zeichen wie bei DU **(H7)**. | Handfläche liegt an der Wand, Zeigefinger drückt. | – | Finger tasten über Putz, Schalter klickt. **Alles bricht ab** | – |
+| 25 | 1:33,5–1:42,1 | weit | **Die Wahl.** Weit von vorn: links FRAU, rechts MANN, Mitte DU, darüber das Plakat, hinten die Treppenöffnung. Kleine Schrift „A die Frau“ über ihrer Seite, „B den Mann“ über seiner. Hände, Füße und Gesichter bleiben frei. | DU: ein Schritt nach links, ein Schritt nach rechts, bleibt stehen. | Zerrissen | Herz rast, Geigen steigen | **DU** (flüstert, drängend): Für beide reicht die Zeit nicht. A, die Frau losbinden? Oder B, den Mann? Schreib es, schnell! |
+| 26 | 1:42,1–1:43,9 | halb | Neben der Treppenöffnung schiebt sich eine Hand um die Ecke und tastet zum Schalter. Am Zeigefinger hängt ein Schlüssel mit rotem Anhänger, gleiches Haus-Zeichen wie bei DU **(H7)**. | Handfläche liegt an der Wand, Zeigefinger drückt. | – | Finger tasten über Putz, Schalter klickt. **Alles bricht ab** | – |
 | 27 | 1:43,9–1:45,7 | halb | Fast dunkel, nur Schneelicht aus dem Lukenspalt: Umrisse von DU und dem Pfeiler. Sie hebt die Lampe. | Daumen sucht den Knopf. | Atem stockt | 1,8 s fast still: nur ihr Atem und eine Stufe | – |
 | 28 | 1:45,7–1:47,4 | nah | **Stärkster Schreck.** Lampe an: Der Lichtkegel streift das Plakat und trifft den FREMDEN, eine Armlänge vor ihr, gepflegt, Lächeln nur mit dem Mund, Schnee auf der Mütze. Er legt den Kopf schief. | DUs Lampenhand zittert, der Kegel zittert mit. | DU schreit kurz auf | Schreckschlag, Geigen, verzerrter Schrei übereinander | – |
 | 29 | 1:47,4–1:51,4 | nah | Gleiche Einstellung läuft weiter, Kamera fährt langsam heran. Hinter ihm im Dunkeln knarrt ein Stuhl, man sieht nicht, wessen. Unter dem Kinn „A oder B?“. Schluss im Bild, kein Schwarz. | Er blinzelt nicht. Am Finger pendelt der rote Anhänger. | freundlich, falsch | sein Satz, ein Stuhl knarrt, Seil fällt auf Stein | **FREMDER** (sehr leise, freundlich, ganz nah): Na? Für wen hast du dich entschieden? |
 <!--/TABELLE-->
 
 ## Der Raum (gilt für jede Einstellung)
-- Ziegelkeller, 5,2 × 4 m, 2,6 m hoch. Von vorn gesehen: links der MANN, rechts die FRAU, 2,2 m Abstand, dazwischen ein Pfeiler. Sie sehen gegenseitig ihre Hände nicht.
+- Ziegelkeller, 5,2 × 4 m, 2,6 m hoch. Von vorn gesehen: links die FRAU, rechts der MANN (so steht A links), 1,8 m Abstand, dazwischen ein Pfeiler. Sie sehen gegenseitig ihre Hände nicht.
 - Treppe hinten rechts hinter einer Wandöffnung, zwölf Holzstufen. Lichtschalter unten an der Wand direkt neben der Öffnung.
 - Kohlenschacht hinten links: glatt, Rand auf 1,9 m, Eisenluke auf 3,2 m.
 - Licht: eine Birne in der Mitte, dazu Taschenlampe, Handy und Schneelicht aus dem Lukenspalt.
 - Kleinkram: Kohlenofen, Regal mit Einmachgläsern, Rohre mit Reif, Wasseruhr, Kartons, Spinnweben, Staub.
 
 ## Anschlüsse, die nie wechseln
-- DU: Taschenlampe rechts bis E3, dann aus in der Tasche, ab E22 wieder rechts. Handy nur in E9. Schlüssel immer am Gürtel links.
+- DU: Taschenlampe rechts bis E3, dann aus in der Hosentasche, ab E22 wieder rechts. Handy nur in E9. Schlüssel immer am Gürtel links.
 - MANN und FRAU: Hände immer hinter der Lehne, Knoten in jedem Bild gleich. Tuch immer um seinen Hals.
 - Pfützen bei ihr: E4 nur Schneereste, E14 kleine Pfützen, E25 größer.
 - Drei Dinge kommen wieder: roter Anhänger, Taschenlampe, Schnee.
@@ -144,27 +144,33 @@ Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regi
 ## Besetzung (alle neu, alle erwachsen)
 | Rolle | Aussehen | Stimme (noch nicht ausgesucht) |
 |---|---|---|
-| **DU**, Frau, 28, Installateurin | ovales Gesicht, dunkle Locken unter grüner Mütze, braune Haut, Grübchen, ockerfarbene Arbeitsjacke | jung, klar, bodenständig, viel geflüstert |
-| **FRAU**, 39 | schmales, schönes Gesicht, hohe Wangen, glattes hellbraunes Haar, heller Wollmantel, gefütterte Stiefel. Wirkt lieb. | weich, warm, etwas tiefer als DU |
-| **MANN**, 46 | breites Gesicht, kräftiger Kiefer, graue Schläfen, Stoppeln, müde Augen, blaues Hemd, dunkle Weste | rau, heiser, laut |
+| **DU**, Frau, 28, Installateurin | ovales Gesicht, dunkle Locken unter grüner Mütze, braune Haut, Grübchen, ockerfarbene Latzhose, grauer Pulli | jung, klar, bodenständig, viel geflüstert |
+| **FRAU**, 39 | schmales, schönes Gesicht, hohe Wangen, glattes hellbraunes Haar, heller kurzer Mantel, gefütterte Stiefel. Wirkt lieb. | weich, warm, etwas tiefer als DU |
+| **MANN**, 46 | breites Gesicht, kräftiger Kiefer, graue Schläfen, Stoppeln, müde Augen, blaues Hemd, dunkle Jacke | rau, heiser, laut |
 | **FREMDER**, 43 | gepflegt, schmale Lippen, sehr ruhige Augen, schwarzer Mantel, Schirmmütze. Lächelt nur mit dem Mund. | sanft, freundlich, ohne Wärme |
 
-Vier Rollen, vier Stimmen, kein Erzähler. Vor dem Bauen vergleiche ich die Gesichter mit den letzten Figuren des Kanals.
+Vier Rollen, vier Stimmen, kein Erzähler. Vor dem Bauen vergleiche ich die Gesichter mit den letzten Figuren.
 
 ## Geräusche
 **Schon in der Sammlung:** knarrende Holzstufen (3), Schritte auf Stein und Schnee, Schlüssel dreht, Tür knarrt, Lichtschalter, Seil spannt, Stuhl rückt, Tropfen, Kellerraum, Stoff, Wind, Motor aus, Atem Frau, Keuchen Mann, Frau schluchzt, Herzrasen fürs Handy, Spannung, Anstieg, steigende und reißende Geigen, verzerrter Schrei, Schreckschlag.
 
-**Fehlt (erst machen, wenn du es erlaubst):**
-1. Klick einer Taschenlampe
-2. Scherbe schabt an einem Seil
-3. Putz rieselt von der Decke
-4. Seil fällt locker auf Stein
-5. Kanister wird auf Dielen abgestellt, von unten gehört
+**Fehlte, dafür gibt es Ähnliches in der Sammlung (nach dem Namen ausgesucht, noch nicht am Bild geprüft):**
+1. Klick der Taschenlampe: `alltag-taste_klick` oder `alltag-klick_trocken`
+2. Putz rieselt: `alltag-sand_schieben`, leise
+3. Seil fällt auf Stein: `alltag-ablegen_weich`
+4. Kanister auf Dielen: `alltag-eimer_abstellen`, dumpf gefiltert
+5. Scherbe schabt am Seil: `kratzen_1`, kurz und leise. Hier am ehesten neu machen, wenn es nicht passt.
 
 **Drei Schrecke:** Schlüssel im Schloss (E10/E11), „Drei Schatten?“ (E21), Gesicht im Lampenlicht (E28, der stärkste, davor 1,8 s fast still).
 
+## Untertitel in den ersten Sekunden
+Jede Person hat ihre Seite und Farbe: FRAU links und hellgelb, MANN rechts und blau, DU Mitte und weiß, FREMDER Mitte und rot. So bleibt es im ganzen Film.
+
+## Vorschaubild
+Beide Gesichter, links sie, rechts er, beide Seile sichtbar, in der Mitte DUs Hand zwischen ihnen. Höchstens vier Wörter: „WEM GLAUBST DU?“ ist schon beim Vorbild vergeben, darum „NUR EINER.“
+
 ## Wasserzeichen
-„Was wählst du?“, darunter 22: auf der Werkzeugtasche (E1, ab der ersten Sekunde) und auf dem alten Kirmesplakat am Pfeiler (E6 in der ersten Hälfte, E25 bei der Wahl, E28 kurz im Lichtkegel). Kein @.
+`@horror.storys_22`, darunter 22 (Bilder `horror-stories-…`): auf DUs Latz (E1, ab der ersten Sekunde) und auf dem alten Kirmesplakat am Pfeiler (E6 in der ersten Hälfte, E25 bei der Wahl, E28 kurz im Lichtkegel). Der Name des früheren Kanals kommt nirgends vor.
 
 ## Vier Sätze vor dem Bauen
 - **Neu:** Beide sind gefesselt, und trotzdem ist einer der Täter.
@@ -180,4 +186,4 @@ Keine Verletzung wird gezeigt, nur rote Haut und ein alter Kratzer. Kein Knoten 
 ## Ehrlich: noch offen
 - Satzlängen und Gesamtlänge sind geschätzt.
 - Am schwierigsten werden die Seile und Hände in E18 und die Hand am Schalter in E26. Die zeige ich zuerst als Testbild.
-- Doppelt? In Metricool liegt bei „Was wählst du?“ nur „Biss oder nur ein Schnitt“. Horror Stories hat laut Boss-Chat das Büro seit 1.11. geprüft, nichts doppelt.
+- Doppelt? Horror Stories hat laut Boss-Chat das Büro seit 1.11. geprüft, nichts doppelt.

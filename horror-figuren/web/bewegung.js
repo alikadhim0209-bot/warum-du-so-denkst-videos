@@ -131,7 +131,7 @@ export class Spieler {
   // o: ort [x,z,grad] | weg, rumpf, blick, emo, zittern, sitz
   koerper(t, o) { this.armT = null;
     this.neu(); const f = this.f, a = this.art, s = this.s; this.o = o; this.t = t; f.obj.visible = true;
-    this.weg = o.weg; const g = this.gang = o.weg ? gang(o.weg, t, this) : null, e = this.gefuehl(t, o.emo); this.e = e; const ort = g ? g.ort : o.ort || [0, 0, 0]; this.gang = g; f.obj.position.set(ort[0], o.y || 0, ort[1]); f.obj.rotation.set(0, ort[2] * G, 0); f.obj.updateMatrixWorld(true);
+    this.weg = o.weg; const g = this.gang = o.weg ? (o.weg.krumm ? o.weg.krumm(gang(o.weg, t, this)) : gang(o.weg, t, this)) : null, e = this.gefuehl(t, o.emo); this.e = e; const ort = g ? g.ort : o.ort || [0, 0, 0]; this.gang = g; f.obj.position.set(ort[0], o.y || 0, ort[1]); f.obj.rotation.set(0, ort[2] * G, 0); f.obj.updateMatrixWorld(true);
     const R = spur(o.rumpf || [[0, [0, 0, 0, 0, 0, 0]]], t, mv, .55 * a.tempo, .045), z = (typeof o.zittern === 'function' ? o.zittern(t) : o.zittern || 0), b = this.betont(t), atm = atemzug(t, a.atem, e.auf, s), ruhe = a.unruhe * (g ? .3 + .7 * (1 - g.k) : 1);
     // Atem (Brustkorb hebt sich, Nacken gleicht aus), Gewicht von Bein zu Bein verlagern (haelt eine Weile), Zittern
     const gew = o.sitz ? 0 : (ns(t * .23, s) * .018 + ns(t * .09, s + 3) * .014 + Math.tanh(2.6 * ns(t * .15, s + 7)) * .018) * ruhe; const br = atm * (.8 + 1.3 * e.auf); let nick = R[0] + e.vor - br * .35 + ns(t * .35, s + 4) * 1.1 * ruhe + b * 1.3 * a.nick + ns(t * 9, s) * z * .35, dreh = R[1] + ns(t * .27, s + 5) * 1.8 * ruhe + ns(t * 11, s + 2) * z * .3, neig = R[2] + ns(t * .31, s + 6) * 1.0 * ruhe - gew * 60; if (g) { dreh += g.dreh; nick += g.nick; }

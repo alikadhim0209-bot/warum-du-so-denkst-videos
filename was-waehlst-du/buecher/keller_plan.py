@@ -1,20 +1,21 @@
 """Plan zu "Zwei Gefesselte im Keller". Zählt Zeichen und Zeiten und schreibt die Tabellen in keller.md neu.
 Aufruf: python3 was-waehlst-du/buecher/keller_plan.py
+Zeitplan für den Film: … --json <build>/plan.json
 Satzlängen sind GESCHÄTZT (14,5 Zeichen je Sekunde + 0,25 s). Nach der echten Aufnahme DAUER je Zeile eintragen."""
-import os, re
+import json, os, re, sys
 TEMPO, LUFT = 14.5, .25
 DAUER = {}  # nach der Aufnahme: {('mann', 0): 1.42, ...}
 # Einstellung: Vorlauf vor dem 1. Satz, Nachlauf, Größe, Zeilen (wer, Text, Regie, Überlappung), Bild, Hände/Körper, Gefühl, Geräusch
 E = [
  (.4,.1,'halb',[('mann','Hilfe! Hier unten!','ruft, heiser',0)],
-  'Kellertreppe von unten: DU kommt mitten im Schritt herunter, Gesicht ganz im Bild. Der Lichtkegel läuft über die Stufen, darauf schmale nasse Tritte **(H1)**. An der Hüfte die Werkzeugtasche mit Aufdruck, eine schwere Rohrzange ragt heraus.',
+  'Kellertreppe von unten: DU kommt mitten im Schritt herunter, Gesicht ganz im Bild. Der Lichtkegel läuft über die Stufen, darauf schmale nasse Tritte **(H1)**. Auf dem Latz der Aufdruck, in der Hosenschlaufe eine schwere Rohrzange.',
   'Rechts Taschenlampe in der Faust, links am Handlauf. Am Gürtel Schlüssel mit rotem Anhänger.','DU: wachsam, stockt beim Ruf','Holzstufen knarren je Tritt, Wind draußen, Kellerraum'),
  (.05,.6,'weit',[('mann','Die hat mich entführt!','drängend',0),('frau','Nein! Er war’s! Bind mich los!','verzweifelt',.45)],
-  'Über DUs Schulter in den Keller: Der Lichtkegel trifft links den MANN, dann rechts die FRAU, beide auf Stühlen, dazwischen ein Pfeiler mit altem Kirmesplakat.',
+  'Über DUs Schulter in den Keller: Der Lichtkegel trifft rechts den MANN, dann links die FRAU, beide auf Stühlen, dazwischen ein Pfeiler mit altem Kirmesplakat.',
   'Beide: Hände hinter der Lehne. Er zerrt, der Stuhl ruckt mit. Sie beugt sich vor.','Er wütend und heiser, sie in Tränen','Stuhl ruckt auf Stein, Seil spannt'),
  (.55,.35,'weit',[('du','Das Haus steht seit vier Monaten leer. Ich soll hier nur das Wasser abstellen.','erschrocken, leise',0)],
   'Ganzer Raum von hinten durch das Regal: Gewölbe, Rohre, Hauptwasserhahn, Kohlenofen, hinten die Treppe. Die Birne geht an und pendelt leicht.',
-  'DU drückt mit links den Schalter neben der Treppenöffnung (Zeigefinger, Kontakt), schaltet rechts die Lampe aus, steckt sie in die Tasche.','DU: Schrecksekunde, einen halben Schritt zurück','Schalter, Lampenklick, Tropfen'),
+  'DU drückt mit links den Schalter neben der Treppenöffnung (Zeigefinger, Kontakt), schaltet rechts die Lampe aus, steckt sie in die Hosentasche.','DU: Schrecksekunde, einen halben Schritt zurück','Schalter, Lampenklick, Tropfen'),
  (.6,.7,'halb',[('frau','Bitte! Ich sitze seit gestern hier. Ich kann kaum noch stehen.','weint, schwach',0)],
   'FRAU von vorn bis zu den Füßen: gefütterte Stiefel mit Schneeresten im Profil **(H2)**. Unter dem Mantel ein rotes Band **(H7)**. Neben dem Ofen ein sauberes Viereck im Staub, von dort vier frische Striche bis zu ihrem Stuhl **(H3)**.',
   'Hände hinter der Lehne, Schultern hoch, Knie zusammen.','Trauer, eine Träne läuft und fällt','leises Schluchzen, Stoff'),
@@ -23,7 +24,7 @@ E = [
   'Zerrt einmal, sackt zurück. Füße fest am Boden.','Wut, dann Erschöpfung','Seil spannt, Becher klirrt am Stuhlbein'),
  (.7,.6,'weit',[('du','Und warum seid ihr dann beide gefesselt?','misstrauisch',0)],
   'Von der Seite, alle drei im Raum: DU steht in der Mitte, dreht den Kopf von einem zum anderen. Das Plakat genau zwischen den beiden.',
-  'DU: eine Hand an der Tasche, die andere offen vor dem Körper, hält Abstand.','DU: Misstrauen','Schritte auf Stein, Stoff'),
+  'DU: Hände offen am Körper, hält Abstand.','DU: Misstrauen','Schritte auf Stein, Stoff'),
  (.15,.15,'nah',[('frau','Er hat sich selbst gefesselt! Als er dein Auto gehört hat.','schnell, flehend',0)],
   'FRAU nah und schräg, dahinter unscharf der Ofen.','Kopf nickt zu ihm hinüber.','Angst, Blick springt zwischen DU und MANN','Atem'),
  (.1,.4,'halb',[('mann','Lüge! Das war sie! Eben gerade!','laut',0)],
@@ -53,7 +54,7 @@ E = [
   'MANN halb von der Seite, sein Blick geht genau zum Schacht. DU läuft zu ihm, hinter seinen Stuhl.','DU geht um den Stuhl herum, nicht hindurch.','Verzweiflung','Schritte, oben weiter Dielen'),
  (2.0,.5,'halb',[('du','Was hast du da in der Hand?','erschrocken',0)],
   'Hinter den Stühlen: vorn **seine Hände**, viele feste Windungen um Gelenk und Lehne, gerötete Haut **(H6)**, in der Faust blitzt eine Scherbe. Hinten im selben Bild, im Halbdunkel, **ihre Hände**: ein Seil liegt lose darum, das Ende verschwindet in ihrer Faust **(H5)**.',
-  'DU hockt, streckt die Hand aus, zieht sie weg. Ihr Blick bleibt auf der Scherbe, nach hinten sieht sie nicht.','DU: Misstrauen, erschrickt','Scherbe schabt am Seil, hört auf'),
+  'Aus DUs Augen: Ihre Hand kommt ins Bild und zuckt zurück. Ihr Blick bleibt auf der Scherbe, nach hinten sieht sie nicht.','DU: Misstrauen, erschrickt','Scherbe schabt am Seil, hört auf'),
  (.2,.1,'halb',[('mann','Eine Scherbe. Für das Seil.','leise',0),('frau','Für mich!','schreit geflüstert',.1)],
   'Von vorn: beide Gesichter, dazwischen DU, die langsam aufsteht und zurückweicht.','DU: Hände vor der Brust, frei vom Körper.','MANN ertappt, FRAU voller Angst','Stoff, Herz schneller'),
  (3.1,.2,'weit',[],
@@ -63,16 +64,16 @@ E = [
   'Blick von der Treppe: gegenüber der Öffnung liegen drei lange Schatten an der Ziegelwand, zwei sitzen, einer steht. Der stehende duckt sich.',
   'Man sieht nur seine Schulter und die Hand am Handlauf.','fast vergnügt','Schritte halten an, Musik reißt ab'),
  (.35,.3,'nah',[('du','Einer von euch gehört zu ihm.','flüstert',0)],
-  'DU nah, Rücken am Pfeiler, Augen springen nach links, dann rechts.','Holt mit rechts die Taschenlampe aus der Tasche, Finger ganz herum.','Begreifen, Angst','Atem, Herz sehr laut'),
+  'DU nah, Rücken am Pfeiler, Augen springen nach links, dann rechts.','Holt mit rechts die Taschenlampe aus der Hosentasche, Finger ganz herum.','Begreifen, Angst','Atem, Herz sehr laut'),
  (.15,.1,'halb',[('mann','Bind mich los!','flüstert',0),('frau','Nein, mich!','flüstert',.15)],
   'Beide halb, von DU aus gesehen, beide beugen sich ihr entgegen. Kamera schwenkt weich von ihm zu ihr.','Seile bleiben, wie sie waren.','beide flehen','Seile spannen, Stühle knarren'),
  (.2,.25,'halb',[('du','Sie ist zu schwach für die Luke. Und er hat eine Scherbe.','flüstert, hastig',0)],
   'DU halb zwischen den beiden, Blick zum Schacht, dann zur Scherbe. Hinten auf der Treppe rückt der Schatten eine Stufe tiefer.','Lampe in der rechten Hand, noch aus, links am Pfeiler.','Panik, die sie unterdrückt','eine Stufe knarrt'),
  (.3,1.6,'weit',[('du','Für beide reicht die Zeit nicht. A, die Frau losbinden? Oder B, den Mann? Schreib es, schnell!','flüstert, drängend',0)],
-  '**Die Wahl.** Weit von vorn: links MANN, rechts FRAU, Mitte DU und das Plakat, hinten die Treppenöffnung. Kleine Schrift „A die Frau“ über ihrer Seite, „B den Mann“ über seiner. Hände, Füße und Gesichter bleiben frei.',
-  'DU: ein Schritt nach rechts, ein Schritt nach links, bleibt stehen.','Zerrissen','Herz rast, Geigen steigen'),
+  '**Die Wahl.** Weit von vorn: links FRAU, rechts MANN, Mitte DU, darüber das Plakat, hinten die Treppenöffnung. Kleine Schrift „A die Frau“ über ihrer Seite, „B den Mann“ über seiner. Hände, Füße und Gesichter bleiben frei.',
+  'DU: ein Schritt nach links, ein Schritt nach rechts, bleibt stehen.','Zerrissen','Herz rast, Geigen steigen'),
  (1.7,.1,'halb',[],
-  'Neben der Treppenöffnung schiebt sich eine Hand um die Ecke und tastet zum Schalter. Am kleinen Finger hängt ein Schlüssel mit rotem Anhänger, gleiches Haus-Zeichen wie bei DU **(H7)**.',
+  'Neben der Treppenöffnung schiebt sich eine Hand um die Ecke und tastet zum Schalter. Am Zeigefinger hängt ein Schlüssel mit rotem Anhänger, gleiches Haus-Zeichen wie bei DU **(H7)**.',
   'Handfläche liegt an der Wand, Zeigefinger drückt.','–','Finger tasten über Putz, Schalter klickt. **Alles bricht ab**'),
  (1.8,0,'halb',[],
   'Fast dunkel, nur Schneelicht aus dem Lukenspalt: Umrisse von DU und dem Pfeiler. Sie hebt die Lampe.','Daumen sucht den Knopf.','Atem stockt','1,8 s fast still: nur ihr Atem und eine Stufe'),
@@ -87,16 +88,17 @@ NAMEN = {'du':'DU','frau':'FRAU','mann':'MANN','fremder':'FREMDER'}
 def laenge(w,i,t): return DAUER.get((w,i), len(t)/TEMPO+LUFT)
 def zeit(s): return f"{int(s//60)}:{s%60:04.1f}".replace('.',',')
 def main():
-    t=0; n={}; gr={}; voll={}; T=[]; H={}; D=[]; text=[]
+    SZ=[]; t=0; n={}; gr={}; voll={}; T=[]; H={}; D=[]; text=[]
     for k,(vor,nach,g,Z,bild,hand,gef,ton) in enumerate(E,1):
         a=t; t+=vor; sp=[]
         for w,s,regie,ueb in Z:
             i=n.get(w,0); n[w]=i+1; voll.setdefault(w,[]).append((s,regie))
             t-=ueb; b=t; t+=laenge(w,i,s); sp.append(f"**{NAMEN[w]}** ({regie}): {s}")
             D.append(f"- {zeit(b)} **{NAMEN[w]}** ({regie}): {s}")
-        t+=nach; gr[g]=gr.get(g,0)+t-a
+        t+=nach; SZ.append([k,round(a,3),round(t,3)]); gr[g]=gr.get(g,0)+t-a
         for h in re.findall(r'\(H(\d)\)',bild): H.setdefault(int(h),[]).append(f"{zeit(a)} (E{k})")
         T.append(f"| {k} | {zeit(a)}–{zeit(t)} | {g} | {bild} | {hand} | {gef} | {ton} | {'<br>'.join(sp) or '–'} |")
+    if '--json' in sys.argv: json.dump(dict(fps=30,dauer=round(t,3),szenen=SZ,zeilen={}),open(sys.argv[-1],'w')); return
     tab=["| Nr. | Zeit | Größe | Bild | Hände, Körper | Gefühl | Geräusch | Text |","|---|---|---|---|---|---|---|---|"]+T
     ges=sum(len(s) for L in voll.values() for s,_ in L)
     z=["| Rolle | Sätze (Einstellungen mit Text) | Zeichen |","|---|---|---|"]+[f"| {NAMEN[w]} | {len(L)} | {sum(len(s) for s,_ in L)} |" for w,L in voll.items()]+[f"| **zusammen** | {sum(map(len,voll.values()))} | **{ges}** |"]
