@@ -203,7 +203,7 @@ Drei Stimmen, drei Menschen, ein Wesen. Vor dem Bauen Register in `bau/koepfe.py
 | Lippen ohne eigene Stimme | Martins und Reuters stumme Sätze nach dem Text in der Zeile „Lippen“, langsam und deutlich, gleiche Lautformen wie sonst |
 
 ## Wasserzeichen „@horror.storys_22“, darunter „22“
-Stofftasche: Bild 2 ({zt(2)}, 2 Sekunden groß und ganz). Plakat im Nebenraum: Bild 19 ({zt(19)}), 41 ({zt(41)}), 61 ({zt(61)}). Getränkeautomat: Bild 40 ({zt(40)}), 70 ({zt(70)}), 72 ({zt(72)}). So steht es in jedem Teil. Nie auf Polizeischildern, nie gespiegelt (in der Spiegelscheibe ist nie eines zu sehen), nie über Gesicht, Untertitel oder Schreckbild.
+Stofftasche: Bild 2 ({zt(2)}, groß und ganz). Plakat im Nebenraum an der Wand über dem Pult: Bild 42 ({zt(42)}), 51 ({zt(51)}), 65 ({zt(65)}). Getränkeautomat: Bild 72 ({zt(72)}), 74 ({zt(74)}), 78 ({zt(78)}), 85 ({zt(85)}); klein und weit hinten auch in 40. So steht es in jedem Teil. Nie auf Polizeischildern, nie gespiegelt (in der Spiegelscheibe ist nie eines zu sehen), nie über Gesicht, Untertitel oder Schreckbild.
 
 ## Ton
 Fast keine Musik. Es tragen: Neonröhre, Wanduhr, das Kratzen des Stuhls, das Gerede. **Das Gerede ist sein Geräusch:** Der Zuschauer lernt in Bild 21, dass es nicht aus Martins Mund kommt, und hört in Bild 73, dass es den Menschen gewechselt hat. Alles vor der Kamera (Bild 11, 67, 91 bis 99) klingt trocken wie eine Aufnahme, ohne ihn. In Bild 100 ist er zum ersten Mal ganz rechts am Ohr, auf dem Handy in der Mitte mitgemischt. Die Stille nach dem getippten Satz (Bild 97) nie kürzen. Herzrasen nur mit `herzrasen_handy` und `herzschlag_handy`.

@@ -42,7 +42,7 @@ export function eigen(o = {}) { const art = o.art || 'haut', m = M.mat('#ffffff'
       #ifdef KOPF
         hoehle=1.-.62*uOk*texture2D(uOhr,u).g; { vec3 T=L-N0*dot(N0,L); float a=dot(sx,sx),b=dot(sx,sy),c=dot(sy,sy),d=dot(T,sx),e=dot(T,sy),q=a*c-b*b; if(q>1e-18){ vec2 uv=((d*c-e*b)*ux+(e*a-d*b)*uy)/q; float ta=max(dot(N0,L),.02), hh=uOk*texture2D(uOhr,u).r; for(int i=1;i<=9;i++){ float w=.0011*float(i); sch=min(sch,1.-smoothstep(0.,.0009,uOk*texture2D(uOhr,u+uv*w).r-hh-w*ta)); } } }
       #endif
-      float ab=pow(min(1.,uLn/ld),1.6), key=pow(smoothstep(-.06,1.02,nl),.85)*smoothstep(-.10,.20,dot(N0,L))*mix(.12,1.,sch); float saum=exp(-pow((nl-.10)/.16,2.))*step(-.2,dot(N0,L));
+      float ab=pow(min(1.,uLn/ld),1.6), key=pow(smoothstep(-.06,1.02,nl),.85)*smoothstep(-.10,.20,dot(N0,L))*mix(.12,1.,sch); ${art === 'stoff' ? 'key*=mix(1.,.30,smoothstep(.54,.60,vColor.g/max(vColor.r,.001)));' : ''} float saum=exp(-pow((nl-.10)/.16,2.))*step(-.2,dot(N0,L));
       ${o.def?.includes('KOPF') ? 'if(!gl_FrontFacing) al*=0.;' : ''} vec3 li=uLc*ab*key*hoehle; ${art === 'haut' ? 'li+=uLc*ab*saum*vec3(.045,.016,.010)*hoehle; float sp=pow(max(dot(N,normalize(L+Vv)),0.),22.)*key; ' : 'float sp=0.;'}
       vec3 Rv=normalize((viewMatrix*vec4(uRp,1.)).xyz-P); float ra=pow(1.-max(dot(N,Vv),0.),2.4)*smoothstep(0.,.5,dot(N,Rv)); li+=uRc*ra; li+=uAm*(.55+.45*N.y)*hoehle;
       outgoingLight=al*li+uLc*ab*sp*.035; }\n#include <opaque_fragment>`);
