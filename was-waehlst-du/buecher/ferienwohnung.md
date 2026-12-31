@@ -1,10 +1,10 @@
 # Ferienwohnung, 2:10 Uhr: Jemand schließt dich ein.
 
 Kanal **Horror Stories** (8356396), Kurzfilm 9:16, 30 Bilder je Sekunde. Auftrag nachwahl3, sechster und letzter Film der Reihe. Kennwort `ferienwohnung`.
-**Stand (31.12.): Drehbuch, zweite Fassung. Der Kern „Zähl die Stühle“ ist vom Büro und vom Boss-Chat frei, das Buch noch nicht.** Kein Bild, keine Stimme, kein Geräusch gemacht.
+**Stand (31.12.): Drehbuch, dritte Fassung. Ja vom Boss-Chat, das Büro liest noch.** Kein Bild, keine Stimme, kein Geräusch gemacht.
 
 <!--LAENGE-->
-Länge geschätzt: **1:25,3**. Davon weit 39%, halb 36%, nah 25%. Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst.
+Länge geschätzt: **1:25,3**. Davon weit 42%, halb 36%, nah 22%. Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst.
 <!--/LAENGE-->
 
 **In einem Satz:** Eine Frau wird nachts in ihrer Ferienwohnung eingeschlossen und will nur hinaus, aber der einzige offene Weg ist der, vor dem der Mann draußen sie warnt.
@@ -36,8 +36,8 @@ Länge geschätzt: **1:25,3**. Davon weit 39%, halb 36%, nah 25%. Satzlängen si
 ## Zeitplan der Nacht
 | Wer | 2:10 | danach |
 |---|---|---|
-| Vermieter | schließt ab, geht ums Haus zum Auto (E1 bis E8) | Licht an (E9), schreibt (E9, E11), stellt die Koffer ab und rennt los (E15), ist an der Haustür (E23) |
-| Balkon | wach, eine Reihe Fliesen innen (E7) | 3 Reihen (E14), 5 (E16), 6 (E17), 8 (E18), schießt durchs Zimmer (E21) |
+| Vermieter | schließt ab, geht ums Haus zum Auto (E1 bis E8) | Licht an (E9), schreibt (E9, E11), stellt die Koffer ab und rennt los (E15), ist an der Haustür (E22) |
+| Balkon | wach, eine Reihe Fliesen innen (E7) | 3 Reihen (E14), 6 (E16), 8 (E17), schießt durchs Zimmer (E20) |
 
 Vom Auto bis zur Haustür hat er im Film rund 25 Sekunden. Er kommt genau dann, wenn man ihn erwartet. Es ist derselbe Mann, kein falscher.
 
@@ -62,7 +62,7 @@ Vom Auto bis zur Haustür hat er im Film rund 25 Sekunden. Er kommt genau dann, 
 | Gegen den Vermieter | Harmlos | Gegen den Balkon | Harmlos |
 |---|---|---|---|
 | Er hat sie eingeschlossen und antwortet nicht (E2, E13) | Er glaubt, er schützt sie, und rennt schon | „Gestern stand da einer“, auf dem Foto keiner (E11, E12) | Er kann sie selbst hingestellt haben, das Foto kann alt sein |
-| Fremde Koffer in seinem Licht (E15) | Er hebt sie auf | Flasche und Bett rutschen dorthin (E8, E17) | Die Flut spült das Haus frei |
+| Fremde Koffer in seinem Licht (E15) | Er hebt sie auf | Flasche und Bett rutschen dorthin (E8, E16) | Die Flut spült das Haus frei |
 
 ## Die stillen Hinweise (keiner im Film erklärt sie)
 **Die vier wichtigen, jeder mindestens 1,5 s ruhig und groß:**
@@ -73,15 +73,15 @@ Vom Auto bis zur Haustür hat er im Film rund 25 Sekunden. Er kommt genau dann, 
 | H3 | Auf dem Foto der Anzeige ist der Balkon leer | Die Stühle hat keiner für Gäste hingestellt | <!--H3-->0:43,7 (E12)<!--/H3--> |
 | H4 | Koffer mit rotem Schal und blauem Hutband im Autolicht | Dieselben zwei Gäste | <!--H4-->0:55,6 (E15)<!--/H4--> |
 
-**Nur nebenbei:** eine Reihe Fliesen diesseits der Schiene (E7) · mehr Fliesen hinter ihr (E16) · die Kante an ihren Zehen (E18) · neben den zwei Stühlen ist genau ein Platz frei (E4) · ein liegengebliebenes cremeweißes Hemd mit blauem Band (E5).
+**Nur nebenbei:** eine Reihe Fliesen diesseits der Schiene (E7) · die Kante der Fliesen genau vor ihren Zehen (E17) · neben den zwei Stühlen ist genau ein Platz frei (E4) · ein liegengebliebenes cremeweißes Hemd mit blauem Band am Haken (E1).
 **Falsch gedeutet:** Kalte Fliese = Zugluft. Boden neigt sich = Flut.
 
 ## Die Uhren
-1. **Die Stühle:** Foto 0 (E12), gestern 1 (E11), heute 2 (E4, E10), am Ende 3 (E22).
+1. **Die Stühle:** Foto 0 (E12), gestern 1 (E11), heute 2 (E4, E10), am Ende 3 (E21).
 2. **Die Fliesen:** Spalte in der Tabelle. Niemand zählt sie laut.
 3. **Er:** Man weiß ab E15, dass er unterwegs ist. Keine Minuten, keine Meter im Bild.
 
-**Steigerung:** eingeschlossen (E2) → zwei verschwunden (E3) → Flut (E5) → Flasche (E8) → Scheinwerfer (E9) → „Gestern stand da einer“ (E11) → keine Antwort (E13) → Tür klemmt (E14) → Koffer (E15) → Boden kippt (E17) → Wahl (E18) → Zuschnappen (E20) → Stäbe (E21) → der dritte Stuhl (E22).
+**Steigerung:** eingeschlossen (E2) → zwei verschwunden (E3) → Flut (E5) → Flasche (E8) → Scheinwerfer (E9) → „Gestern stand da einer“ (E11) → keine Antwort (E13) → Tür klemmt (E14) → Koffer (E15) → Boden kippt (E16) → Wahl (E17) → Zuschnappen (E19) → Stäbe (E20) → der dritte Stuhl (E21).
 
 ## Text am Stück
 <!--DIALOG-->
@@ -102,10 +102,10 @@ Vom Auto bis zur Haustür hat er im Film rund 25 Sekunden. Er kommt genau dann, 
 - 0:49,4 **DU** (flüstert): Er liest es. Er schreibt nicht.
 - 0:53,6 **DU** (ächzt, erschrocken): Die geht nicht mehr zu!
 - 0:57,3 **DU** (flüstert): Was macht der mit den Koffern?
-- 0:59,9 **DU** (kaum hörbar, sehr schnell): Hat ER die Stühle hingestellt?
-- 1:03,7 **DU** (erschrocken, laut geflüstert): Das Haus sackt ab! Ich muss hier raus!
-- 1:07,0 **DU** (flüstert, drängend, direkt zu uns): A: über den Balkon, bevor alles absackt? Fünf Schritte bis zum Strand. Oder B: hier an der Tür warten? Da kommt er. Schreib A oder B, schnell!
-- 1:22,8 **DU** (flüstert, nur ein Hauch): Drei.
+- 0:59,7 **DU** (kaum hörbar, sehr schnell): Hat ER die Stühle hingestellt?
+- 1:03,5 **DU** (erschrocken, laut geflüstert): Das Haus sackt ab! Ich muss hier raus!
+- 1:06,9 **DU** (flüstert, drängend, direkt zu uns): A: über den Balkon, bevor alles absackt? Fünf Schritte bis zum Strand. Oder B: hier an der Tür warten? Da kommt er. Schreib A oder B, schnell!
+- 1:23,3 **DU** (flüstert, nur ein Hauch): Drei.
 <!--/DIALOG-->
 
 **Im Bild steht:** 2:10 · die drei Nachrichten riesig · GELESEN · „Wohnung 4 · Balkon mit Meerblick“ · „A Balkon“, „B Tür“ · A oder B? · dazu die Haken-Schrift.
@@ -129,11 +129,11 @@ Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regi
 <!--TABELLE-->
 | Nr. | Zeit | Fliesen und Stühle | Größe | Bild | Hände, Körper | Gefühl | Geräusch | Text |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0:00,0–0:01,9 | 0 Reihen · 2 Stühle, nicht im Bild | halb | **Bild 1.** Vorn groß das Türschloss von innen, daneben DUs Gesicht, ab der Brust, ganz im Bild. **Sie trägt eine kräftig lila Jacke, die größte Farbe im Bild.** Der Schlüssel dreht sich von außen, innen dreht sich der Knauf des Riegels mit. Neben der Tür leuchtet die Wanduhr: **2:10**. Am Haken hängt ein Badetuch (Wasserzeichen). Oben für 1,7 s die Haken-Schrift **„WER HAT NOCH EINEN SCHLÜSSEL?“**. | Sie steht barfuß an der Tür, eine Hand flach am Türblatt, die andere vor der Brust. | Augen weit, sie hält die Luft an | **Schlüssel dreht in Bild 0,** Riegel schlägt um | **DU** (erschrocken, gepresst): Da kommt jemand rein! |
+| 1 | 0:00,0–0:01,9 | 0 Reihen · 2 Stühle, nicht im Bild | halb | **Bild 1.** Vorn groß das Türschloss von innen, daneben DUs Gesicht, ab der Brust, ganz im Bild. **Sie trägt eine kräftig lila Jacke, die größte Farbe im Bild.** Der Schlüssel dreht sich von außen, innen dreht sich der Knauf des Riegels mit. Neben der Tür leuchtet die Wanduhr: **2:10**. Am Haken hängt ein Badetuch (Wasserzeichen), am Haken daneben ruhig und gut zu sehen **ein liegengebliebenes cremeweißes Hemd mit blauem Band**. Oben für 1,7 s die Haken-Schrift **„WER HAT NOCH EINEN SCHLÜSSEL?“**. | Sie steht barfuß an der Tür, eine Hand flach am Türblatt, die andere vor der Brust. | Augen weit, sie hält die Luft an | **Schlüssel dreht in Bild 0,** Riegel schlägt um | **DU** (erschrocken, gepresst): Da kommt jemand rein! |
 | 2 | 0:01,9–0:07,1 | 0 | nah | Nah: Der Riegel steht jetzt quer im Rahmen. Ihre Hand drückt die Klinke, die Tür bewegt sich nicht. Bei „ein“ ihr Gesicht. Innen steckt kein Schlüssel, der Knauf lässt sich nicht zurückdrehen. | Finger um die Klinke, Daumen oben. Sie drückt zweimal, die Klinke gibt nach, die Tür nicht. | Schreck kippt in Unglauben | Klinke, Tür rüttelt im Rahmen, draußen gehen Schritte weg | **DU** (leise, begreift es): Nein. Der schließt mich ein!<br>**DU** (ruft durch die Tür, hält es für ein Versehen): Hallo? Ich bin noch hier drin! |
 | 3 | 0:07,1–0:14,6 | 0 | halb | Ihr Handy leuchtet auf. Erst groß die **Nachricht 1** im Buchungs-Chat, riesig, darüber nur „VERMIETER“, dann ihr Gesicht im Licht des Displays. Ein kleines Lautsprecher-Zeichen zeigt: Das Handy liest vor. | Handy in der linken Hand, Daumen an der einen Kante, Finger an der anderen. Bildschirm zu ihr. | liest, die Brauen gehen zusammen | Nachrichtenton, dann die Vorlesestimme. Ab hier leise Brandung | **HANDY** (freundlich, ohne Gefühl, liest vor): Ich hab abgeschlossen. Hier sind nachts zwei Gäste verschwunden.<br>**DU** (ungläubig): Das schreibt mein Vermieter? |
 | 4 | 0:14,6–0:18,7 | 0 · **2 Stühle, groß und harmlos** | weit | **Weltbild.** DU dreht sich um: das ganze Zimmer der Länge nach, weiße Wände, grüngrauer Teppich, Bett, Lampe. Am Ende groß die Glastür, dahinter der Balkon wie auf einer Postkarte: rosa Lichterkette, weiße Fliesen, drei Stufen zum Strand. **An der linken Seite stehen zwei Klappstühle nebeneinander, ein roter und ein cremeweißer.** Daneben ist noch Platz. Die Kamera fährt 1,6 s auf die Stühle zu. | Man sieht DU von der Seite, sie atmet aus. Die Schultern sinken. Beim Satz ihr Gesicht, auf dem Tisch neben ihr Fernglas, Strichliste und ihr kleiner silberner Zähler. | Erleichterung: Da geht es hinaus | Brandung, die Lichterkette klickert im Wind | **DU** (leise, zu sich selbst): Hier wohnt sonst keiner. |
-| 5 | 0:18,7–0:25,8 | 0 | halb | DU am zweiten Fenster, dem kleinen neben der Tür. Sie zieht es auf: Davor ist ein Winterladen, von außen verschraubt. Das Handy am Ohr. **Neben dem Fenster hängt etwas Liegengebliebenes: ein cremeweißes Leinenhemd mit blauem Kragenband.** Es ist nicht ihres, sie streift es nur mit dem Blick. Bei „das dauert“ sieht sie über die Schulter zum Balkon. | Rechte Hand am Fenstergriff, linke Hand hält das Handy ans Ohr, Haare dahinter. | Hoffnung, dann ein Entschluss | Freizeichen kurz, Fenster, dumpfer Schlag gegen Holz | **DU** (schnell, leise): Notruf? Ich bin eingesperrt!<br>**NOTRUF** (wach, ruhig, aus dem Handy): Die Straße ist überflutet. Wir schicken ein Boot, das dauert. |
+| 5 | 0:18,7–0:25,8 | 0 | halb | DU am zweiten Fenster, dem kleinen neben der Tür. Sie zieht es auf: Davor ist ein Winterladen, von außen verschraubt. Das Handy am Ohr. Ihr Gesicht ist groß im Bild, sonst nichts Neues. Bei „das dauert“ sieht sie über die Schulter zum Balkon. | Rechte Hand am Fenstergriff, linke Hand hält das Handy ans Ohr, Haare dahinter. | Hoffnung, dann ein Entschluss | Freizeichen kurz, Fenster, dumpfer Schlag gegen Holz | **DU** (schnell, leise): Notruf? Ich bin eingesperrt!<br>**NOTRUF** (wach, ruhig, aus dem Handy): Die Straße ist überflutet. Wir schicken ein Boot, das dauert. |
 | 6 | 0:25,8–0:29,3 | 0 · 2 | weit | Sie zieht den lila Rollkoffer (Aufkleber mit Wasserzeichen) vom Bett zur Glastür. Er hat dieselbe Farbe wie ihre Jacke. Obenauf liegt ihre Wasserflasche, am Griff hängt am Band ihr **kleiner silberner Zähler**. Sie schiebt die Glastür auf. Der Weg liegt ganz offen da: Fliesen, drei Stufen, heller Sand, Meer. | Rechte Hand am Koffergriff, Finger darum. Dann lässt sie los und schiebt mit derselben Hand die Tür. Handy links. | sie hat einen Plan | Kofferrollen auf Teppich, Schiebetür, das Meer wird laut | **DU** (trotzig, tippt es gleichzeitig): Egal. Dann geh ich über den Balkon. |
 | 7 | 0:29,3–0:31,4 | **1 Reihe** innen, ganz am Rand | nah | Nah am Boden: Ihr nackter Fuß tritt über die Schiene auf die erste Fliese. Die Fliese hält. Die Zehen ziehen sich zusammen, der Fuß geht zurück. Dann ihr Gesicht. Die Fliese ist nass, am Fuß des Geländers sitzen ein paar kleine Muscheln. Wer hinsieht: Eine Reihe Fliesen liegt schon diesseits der Schiene. | Fuß setzt mit dem Ballen auf und zieht sich zurück. Hand am Türrahmen. | sie denkt an Zugluft | nackter Fuß auf Fliese, scharfer Atem | **DU** (zieht die Luft ein): Ist das kalt! |
 | 8 | 0:31,4–0:33,8 | 1 · 2 | halb | Ihre Wasserflasche kippt vom Koffer auf den Teppich. **Sie rollt von allein los, zum Balkon hin, und wird dabei schneller (H1).** An der Schiene bleibt sie liegen. DU sieht ihr nach, Gesicht im Bild. | DU bückt sich, die Hand greift ins Leere, sie bleibt in der Hocke. | wundert sich, noch keine Angst | Plastikflasche fällt, rollt, schlägt gegen die Schiene. Danach kurz nichts | – |
@@ -143,29 +143,28 @@ Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regi
 | 12 | 0:43,7–0:45,6 | 2 · auf dem Foto **0 Stühle** | halb | Sie hängt den Zähler zurück an den Koffergriff und wischt im Chat nach oben zum Foto der Anzeige: „Wohnung 4 · Balkon mit Meerblick“. Gleiche Tür, gleiches Geländer, **der Balkon ist leer (H3).** Das Foto füllt das Bild 1,6 s ruhig, ihr Gesicht spiegelt sich schwach darin. | Der rechte Daumen wischt, die linke Hand hält. | sucht nach einer Erklärung | ein Wischen. **Ab hier Herzschlag** | – |
 | 13 | 0:45,6–0:52,9 | 2 | nah | Ihr Gesicht im Licht des Displays, sie tippt. Dann das Display: Unter ihrer Frage steht groß **„GELESEN“**. Kein Punkt bewegt sich, keine Antwort kommt. | Handy in der linken Hand, der rechte Zeigefinger tippt, die Kuppe liegt auf der Taste. | erst Wut, dann wird sie kleiner | Tippen, dann nichts. Herzschlag | **DU** (spricht es beim Tippen mit): Warum sagen Sie das erst jetzt?<br>**DU** (flüstert): Er liest es. Er schreibt nicht. |
 | 14 | 0:52,9–0:55,6 | **3 Reihen,** die Kante liegt in der Schiene | halb | Sie zieht die Glastür zu. Auf halbem Weg schlägt sie an: Eine Fliese steht hoch in der Schiene. Das Bild zeigt erst ihr Gesicht und den Arm, dann kurz unten die Stelle. | Beide Hände am Griff, sie lehnt sich mit dem Körper dagegen, Füße fest. | erste echte Angst | Glastür schlägt gegen Stein, zweimal | **DU** (ächzt, erschrocken): Die geht nicht mehr zu! |
-| 15 | 0:55,6–0:59,8 | 3 | weit | Blick hinaus: Das Auto steht auf dem Strandweg, die Lichter zeigen zu uns. Davor ein Mann als dunkler Umriss. **Neben ihm stehen zwei fremde Koffer, an einem hängt ein roter Schal, am anderen ein blaues Hutband (H4).** 1,7 s ruhig. Dann geht er schnell aus dem Licht, nach links, Richtung Haustür. Vorn am Rand DUs Gesicht im Streiflicht. | Er stellt den zweiten Koffer ab, richtet sich auf, sieht her und geht los. | jetzt fürchtet sie ihn | Kofferraum fällt zu, Schritte im Sand, werden schneller | **DU** (flüstert): Was macht der mit den Koffern? |
-| 16 | 0:59,8–1:02,4 | 5, hinter ihr im Bild | nah | Ihr Gesicht groß, von der Seite im Autolicht. Hinter ihr unscharf das Zimmer. Wo vorhin Teppich war, glänzen schon Fliesen. Niemand sagt etwas dazu. | Sie geht rückwärts ins Zimmer, einen Schritt, die Hände vor dem Bauch. | Kopf rechnet, Augen springen zwischen Tür und Balkon | Herz schneller, Geigen beginnen zu steigen | **DU** (kaum hörbar, sehr schnell): Hat ER die Stühle hingestellt? |
-| 17 | 1:02,4–1:06,9 | 6 | weit | **Das Bett rutscht.** Mit einem Ruck zieht es eine Handbreit zum Balkon hin, die Lampe auf dem Nachttisch kippt und rollt hinterher. Der ganze Boden neigt sich. DU fängt sich an der Wand ab, dann ihr Gesicht. | Sie steht breitbeinig, eine Hand flach an der Wand, das Gewicht auf dem oberen Bein. | sie glaubt, die Flut spült das Haus weg | **3. Schreck:** langes Knirschen, Bettfüße kreischen, die Lampe fällt | **DU** (erschrocken, laut geflüstert): Das Haus sackt ab! Ich muss hier raus! |
-| 18 | 1:06,9–1:17,3 | 8, bis an ihre Zehen | weit | **Die Wahl, und man sieht beide Wege.** Zuerst DU genau in der Mitte zwischen beiden Türen. Bei „A“ der Balkon aus ihrer Sicht: rechts neben den Stühlen ist der Weg frei, Stufen, Sand, kein Mensch. Bei „B“ die Haustür, unter ihr wandert ein Schatten. Dann wieder ihr Gesicht, kurz ihre nackten Zehen: Sie stehen an der Kante der Fliesen. Klein im Bild „A Balkon“ links, „B Tür“ rechts. | Der lila Koffer steht vor der Schiene. Sie hält das Handy vor der Brust. Bei A und B dreht sie Kopf und Schultern mit. | zerrissen | Herz rast, Geigen steigen, Schritte ums Haus | **DU** (flüstert, drängend, direkt zu uns): A: über den Balkon, bevor alles absackt? Fünf Schritte bis zum Strand. Oder B: hier an der Tür warten? Da kommt er. Schreib A oder B, schnell! |
-| 19 | 1:17,3–1:19,2 | 8 | halb | Still. Vorn der lila Koffer, dahinter sie in der lila Jacke, Gesicht im Bild. **Der Koffer rollt von allein an,** langsam über die Schiene, hinaus, auf die Mitte zu. Der kleine Zähler am Griff schaukelt, darauf steht 2. | Zuerst steckt sie das Handy hinten in die Hosentasche. Dann streckt sie die Hand nach dem Koffer aus und lässt sie sinken. Sie geht nicht hinterher. | sieht zu und wagt nicht zu atmen | **Alles weg.** 1,9 s nur die kleinen Rollen auf Fliesen | – |
-| 20 | 1:19,2–1:20,8 | 8 · 2 | weit | **Stärkster Schreck.** Der Koffer rollt über die Mitte. Nach 0,5 s **schlägt das ganze Geländer zusammen wie eine Fliegenfalle:** Links, rechts und vorn klappen die Seiten hoch und nach innen, die Stäbe greifen ineinander. Die Lichterkette peitscht, Sand spritzt, der Koffer ist nicht mehr zu sehen. Der Sog zieht Papier und Staub aus dem Zimmer. DU wirft sich am Bildrand herum und rennt los, zur Haustür. | Der Schlag dauert 0,2 s, danach zittern die Stäbe nach. DU zuckt erst zusammen, dann dreht sie sich und stößt sich ab. Gut zwei Meter bis zur Tür. | reine Wucht | **Einschlag:** Eisen auf Eisen, darunter ein riesiges nasses Zuklappen, reißende Geigen | – |
-| 21 | 1:20,8–1:21,8 | **laufen unter ihr durch, bis 1,2 m vor die Tür** | halb | Dieselbe Bewegung läuft ins Zimmer weiter: Die Fliesen klappern Reihe für Reihe unter ihr durch. **Zwischen ihr und der Haustür schießen Stäbe aus dem Boden,** gleiche Farbe, gleiche Form wie das Geländer. Sie bremst direkt davor. Kein Stab berührt sie. | Sie bremst mit gebeugten Knien, das Gewicht nach hinten, die Hände offen vor sich. Zwischen ihr und den Stäben bleibt ein halber Meter. | Schreck im ganzen Körper | Fliesen wie Dominosteine, sechs Eisenschläge sehr schnell | – |
-| 22 | 1:21,8–1:23,7 | · **3 Stühle** | weit | Draußen geht das Geländer langsam und erst halb wieder auf, die Lichter gehen freundlich an. In der freien Lücke neben den zweien **klappt ein dritter Stuhl auf. Er ist lila. An der Lehne pendelt ihr kleiner Zähler und springt von 2 auf 3.** Der Platz ist leer. Am rechten Rand, im selben Bild, ihr Gesicht und ihre lila Jacke. | Sie steht heil an den Stäben und sieht über die Schulter zurück. | sie versteht, für wen er ist | Holz klappt auf: klack, klack. Der Zähler klickt einmal von selbst | **DU** (flüstert, nur ein Hauch): Drei. |
-| 23 | 1:23,7–1:25,3 | **3 Schatten** | halb | **Gleiches Bild wie Bild 1,** nur stehen jetzt Stäbe zwischen ihr und dem Schloss. Im Autolicht liegen **drei Stuhlschatten** an der Tür, der dritte genau neben ihr. Der Schlüssel dreht sich, der Riegel geht auf. Darüber „A oder B?“. Schluss in der Drehung, dann passt „Da kommt jemand rein!“ genau an. | Finger um zwei Stäbe, Gesicht dazwischen frei. Sie sieht zum Schloss, dann kurz über die Schulter. | hofft und fürchtet zugleich | **Schlüssel wie in Bild 0,** Herz, bricht mitten in der Drehung ab | – |
+| 15 | 0:55,6–1:02,2 | 3 | weit | Blick hinaus: Das Auto steht auf dem Strandweg, die Lichter zeigen zu uns. Davor ein Mann als dunkler Umriss. **Neben ihm stehen zwei fremde Koffer, an einem hängt ein roter Schal, am anderen ein blaues Hutband (H4).** 1,7 s ruhig. Dann geht er schnell aus dem Licht, nach links, Richtung Haustür. Beim zweiten Satz ihr Gesicht groß im Autolicht, sie geht rückwärts ins Zimmer. | Er stellt den zweiten Koffer ab, richtet sich auf, sieht her und geht los. | jetzt fürchtet sie ihn | Kofferraum fällt zu, Schritte im Sand, werden schneller | **DU** (flüstert): Was macht der mit den Koffern?<br>**DU** (kaum hörbar, sehr schnell): Hat ER die Stühle hingestellt? |
+| 16 | 1:02,2–1:06,7 | 6 | weit | **Das Bett rutscht.** Mit einem Ruck zieht es eine Handbreit zum Balkon hin, die Lampe auf dem Nachttisch kippt und rollt hinterher. Der ganze Boden neigt sich. DU fängt sich an der Wand ab, dann ihr Gesicht. | Sie steht breitbeinig, eine Hand flach an der Wand, das Gewicht auf dem oberen Bein. | sie glaubt, die Flut spült das Haus weg | **3. Schreck:** langes Knirschen, Bettfüße kreischen, die Lampe fällt | **DU** (erschrocken, laut geflüstert): Das Haus sackt ab! Ich muss hier raus! |
+| 17 | 1:06,7–1:17,2 | 8, bis an ihre Zehen | weit | **Die Wahl, und man sieht beide Wege.** Zuerst DU genau in der Mitte zwischen beiden Türen. Bei „A“ der Balkon aus ihrer Sicht: rechts neben den Stühlen ist der Weg frei, Stufen, Sand, kein Mensch. Bei „B“ die Haustür, unter ihr wandert ein Schatten. Dann **0,7 s nah und groß ihre nackten Zehen: Die Fliesen reichen bis genau davor.** Dann wieder ihr Gesicht. Klein im Bild „A Balkon“ links, „B Tür“ rechts. | Der lila Koffer steht vor der Schiene. Sie hält das Handy vor der Brust. Bei A und B dreht sie Kopf und Schultern mit. | zerrissen | Herz rast, Geigen steigen, Schritte ums Haus | **DU** (flüstert, drängend, direkt zu uns): A: über den Balkon, bevor alles absackt? Fünf Schritte bis zum Strand. Oder B: hier an der Tür warten? Da kommt er. Schreib A oder B, schnell! |
+| 18 | 1:17,2–1:19,1 | 8 | halb | Still. Vorn der lila Koffer, dahinter sie in der lila Jacke, Gesicht im Bild. **Der Koffer rollt von allein an,** langsam über die Schiene, hinaus, auf die Mitte zu. Der kleine Zähler am Griff schaukelt, darauf steht 2. | Zuerst steckt sie das Handy hinten in die Hosentasche. Dann streckt sie die Hand nach dem Koffer aus und lässt sie sinken. Sie geht nicht hinterher. | sieht zu und wagt nicht zu atmen | **Alles weg.** 1,9 s nur die kleinen Rollen auf Fliesen | – |
+| 19 | 1:19,1–1:20,7 | 8 · 2 | weit | **Stärkster Schreck.** Die Kamera steht im Zimmer etwas erhöht, **Geländer, Koffer und beide Stühle sind ganz im Bild.** Der Koffer rollt genau in die Mitte, einen Moment steht er frei. Nach 0,5 s **schlägt das ganze Geländer zusammen wie eine Fliegenfalle:** Links, rechts und vorn klappen die Seiten hoch und nach innen, die Stäbe greifen ineinander. Die Lichterkette peitscht, Sand spritzt, der Koffer ist nicht mehr zu sehen. Der Sog zieht Papier und Staub aus dem Zimmer. DU wirft sich am Bildrand herum und rennt los, zur Haustür. | Der Schlag dauert 0,2 s, danach zittern die Stäbe nach. DU zuckt erst zusammen, dann dreht sie sich und stößt sich ab. Gut zwei Meter bis zur Tür. | reine Wucht | **Einschlag:** Eisen auf Eisen, darunter ein riesiges nasses Zuklappen, reißende Geigen | – |
+| 20 | 1:20,7–1:21,6 | **laufen unter ihr durch, bis 1,2 m vor die Tür** | halb | Dieselbe Bewegung läuft ins Zimmer weiter: Die Fliesen klappern Reihe für Reihe unter ihr durch. **Zwischen ihr und der Haustür schießen Stäbe aus dem Boden,** gleiche Farbe, gleiche Form wie das Geländer. Sie bremst direkt davor. Kein Stab berührt sie. | Sie bremst mit gebeugten Knien, das Gewicht nach hinten, die Hände offen vor sich. Zwischen ihr und den Stäben bleibt ein halber Meter. | Schreck im ganzen Körper | Fliesen wie Dominosteine, sechs Eisenschläge sehr schnell | – |
+| 21 | 1:21,6–1:24,0 | · **3 Stühle** | weit | Draußen geht das Geländer langsam und erst halb wieder auf, die Lichter gehen freundlich an. In der freien Lücke neben den zweien **klappt ein dritter Stuhl auf. Er ist lila. An der Lehne pendelt ihr kleiner Zähler.** Dann 0,6 s ganz nah nur der Zähler: **Er springt von 2 auf 3.** Dann „Drei.“: links groß der lila Stuhl, rechts groß ihr Gesicht und ihre lila Jacke, beides in einem Bild. | Sie steht heil an den Stäben und sieht über die Schulter zurück. | sie versteht, für wen er ist | Holz klappt auf: klack, klack. Der Zähler klickt einmal von selbst | **DU** (flüstert, nur ein Hauch): Drei. |
+| 22 | 1:24,0–1:25,3 | **3 Schatten** | halb | **Gleiches Bild wie Bild 1,** nur stehen jetzt Stäbe zwischen ihr und dem Schloss. Im Autolicht liegen **drei Stuhlschatten** an der Tür, der dritte genau neben ihr. Der Schlüssel dreht sich, der Riegel geht auf. Darüber „A oder B?“. Schluss in der Drehung, dann passt „Da kommt jemand rein!“ genau an. | Finger um zwei Stäbe, Gesicht dazwischen frei. Sie sieht zum Schloss, dann kurz über die Schulter. | hofft und fürchtet zugleich | **Schlüssel wie in Bild 0,** Herz, bricht mitten in der Drehung ab | – |
 <!--/TABELLE-->
 
 ## Das Ende
 Kein Gesicht nah vor der Kamera, kein Licht aus, keine schwarze Karte, kein gemeinsames Rennen durch einen Flur, keine Türkette, kein Türspion. Der Schreck ist die Bewegung: Ein ganzer Balkon schlägt zu.
 <!--ENDE-->
 
-**Vom Zuschnappen bis zum Schluss sind es 5,6 s:**
+**Vom Zuschnappen bis zum Schluss sind es 5,8 s:**
 
 | Nach dem Schlag | Was man sieht | Was man versteht |
 |---|---|---|
 | 0,0 bis 1,1 s | Balkon ist zu, der Koffer ist weg, sie rennt zur Haustür | Der Balkon war die Falle |
-| 1,1 bis 2,1 s | Stäbe zwischen ihr und der Haustür | Die Tür ist auch nicht mehr frei |
-| 2,1 bis 4,0 s | Geländer geht halb auf, dritter Stuhl, lila, mit ihrem Zähler. „Drei.“ | Der ist für sie |
-| 4,0 bis 5,6 s | Bild 1 kommt wieder, drei Schatten, der Schlüssel dreht sich | Beide Wege sind noch offen |
+| 1,1 bis 2,0 s | Stäbe zwischen ihr und der Haustür | Die Tür ist auch nicht mehr frei |
+| 2,0 bis 4,4 s | Geländer geht halb auf, dritter Stuhl, lila, mit ihrem Zähler. „Drei.“ | Der ist für sie |
+| 4,4 bis 5,8 s | Bild 1 kommt wieder, drei Schatten, der Schlüssel dreht sich | Beide Wege sind noch offen |
 
 <!--/ENDE-->
 „Drei.“ ist das letzte Wort. Dann passt „Da kommt jemand rein!“ genau an.
@@ -179,19 +178,19 @@ Kein Gesicht nah vor der Kamera, kein Licht aus, keine schwarze Karte, kein geme
 - **Boden im Zimmer:** grüngrauer Teppich, die Fliesen sind weiß mit Petrol in den Fugen. Der Unterschied ist am Handy sofort zu sehen.
 - **Farben:** Petrol und Weiß, dazu die rosa Lichterkette. Rot, Cremeweiß und **Lila** gehören nur den drei Gästen. Lila ist sonst nirgends. Kein Orange, kein Gelb, kein Himbeerrot auf der Fläche.
 - **Licht:** Nachttischlampe weich von der Seite, damit die Haut warm bleibt. Das Autolicht geht einmal an und bleibt an, kein Flackern.
-- **Echte Physik:** Die Neigung wächst langsam (E8 etwa 2 Grad, E17 etwa 6 Grad). Flasche und Koffer werden beim Rollen schneller. Der Wind kommt immer vom Meer, nur beim Zuschnappen zieht es kurz hinaus.
+- **Echte Physik:** Die Neigung wächst langsam (E8 etwa 2 Grad, E16 etwa 6 Grad). Flasche und Koffer werden beim Rollen schneller. Der Wind kommt immer vom Meer, nur beim Zuschnappen zieht es kurz hinaus.
 
 ## Anschlüsse, die nie wechseln
 - **DU:** **kräftig lila Jacke von Bild 1 bis zum letzten Bild,** hellgraues Shirt, dunkle Hose, barfuß. Sie war noch wach und hat gearbeitet.
-- **Handy:** linke Hand, ab E16 vor der Brust, in E19 steckt sie es in die hintere Hosentasche.
-- **Zähler:** auf dem Tisch (E4), am Koffergriff (E6), in ihrer Faust (E10 und E11, zeigt 2), ab E12 wieder am Koffergriff, in E22 am Stuhl (springt auf 3).
-- **Koffer:** Bett (E4), an der Schiene ab E6, hinaus in E19, danach weg. Sein Inhalt liegt nirgends.
+- **Handy:** linke Hand, ab E15 vor der Brust, in E18 steckt sie es in die hintere Hosentasche.
+- **Zähler:** auf dem Tisch (E4), am Koffergriff (E6), in ihrer Faust (E10 und E11, zeigt 2), ab E12 wieder am Koffergriff, in E21 am Stuhl (springt auf 3).
+- **Koffer:** Bett (E4), an der Schiene ab E6, hinaus in E18, danach weg. Sein Inhalt liegt nirgends.
 - **Flasche:** ab E8 an der Schiene, schaut in E14 noch unten ins Bild.
-- **Ihr Platz:** in E18 und E19 mitten im Zimmer, gut 2 m vor den Stäben. In E20 rennt sie zur Haustür, ab E21 steht sie an den Stäben.
+- **Ihr Platz:** in E17 und E18 mitten im Zimmer, gut 2 m vor den Stäben. In E19 rennt sie zur Haustür, ab E20 steht sie an den Stäben.
 - **Glastür:** offen ab E6, halb zu und verklemmt ab E14. Der Spalt ist breiter als ein Mensch, sie passt also noch hinaus.
 - **Riegel:** quer ab E1 bis zum letzten Bild. **Autolicht:** an ab E9.
 - **Stühle:** rot außen, cremeweiß in der Mitte, lila am freien Platz. Schal und Hut bleiben immer am selben Stuhl.
-- **Bett und Lampe:** ab E17 verrutscht, die Lampe liegt am Boden und brennt weiter.
+- **Bett und Lampe:** ab E16 verrutscht, die Lampe liegt am Boden und brennt weiter.
 - **Drei Dinge kommen wieder:** Schlüssel, Stühle, Zähler.
 
 ## Besetzung (alle neu, alle erwachsen)
@@ -204,7 +203,7 @@ Kein Gesicht nah vor der Kamera, kein Licht aus, keine schwarze Karte, kein geme
 | **Der Balkon** | sieht aus wie ein Balkon. Beim Zuschnappen sieht man für einen Moment, dass die Stäbe innen wie Muschelschale glänzen | keine Stimme, nur Eisen, Schale und nasser Sog |
 
 Die letzten Hauptfiguren waren 36 mit braunem Bob und 52 mit silbergrauem Haar. Vor dem Bauen vergleiche ich ihr Gesicht mit allen Figuren der Reihe.
-**Ihre Angst wächst:** gepresst (E1), hält es für ein Versehen (E2), Plan (E6), stutzt (E8), kalt (E11), klein (E13), Kampf mit der Tür (E14), Panik (E17), zerrissen (E18), wissend (E22). Mund nicht dauernd offen, keine Zahnreihe.
+**Ihre Angst wächst:** gepresst (E1), hält es für ein Versehen (E2), Plan (E6), stutzt (E8), kalt (E11), klein (E13), Kampf mit der Tür (E14), Panik (E16), zerrissen (E17), wissend (E21). Mund nicht dauernd offen, keine Zahnreihe.
 
 ## Geräusche
 **Schon in der Sammlung (nach Namen ausgesucht, noch nicht angehört):** Schlüssel (`schluessel_dreht`), Riegel (`klassentreffen_schloss_zweimal`, `alltag-schloss_klick`), Klinke (`klinke_1` bis `_4`, `klinke_ruettelt`), Nachricht (`alltag-nachricht_ton`), Tippen (`alltag-tippen_handy`), Brandung (`brandung_1` bis `_4`, `raum-flut`), Wind (`effekt-wind`), Koffer (`alltag-viele_koffer_rollen`, eher zu viele), Fuß auf Fliese (`alltag-barfuss_fliesen`), Glastür (`alltag-waggontuer_schiebt`, eher zu schwer), Kofferraum (`taxi_autotuer_zu`), Boden (`alltag-stein_knirscht`), Zähler (`alltag-stoppuhr_klick`), Atem (`atem_frau`, `mensch-einatmen_schreck_frau`), Herz (`mensch-herzschlag_handy`, `mensch-herzrasen_handy`), Spannung (`drone_dunkel`, `geigen_steigen_2`), Schluss (`schreck_schlag_2`, `geigen_reissen_2`).
@@ -217,7 +216,7 @@ Die letzten Hauptfiguren waren 36 mit braunem Bob und 52 mit silbergrauem Haar. 
 5. Plastikflasche fällt auf Teppich und rollt.
 6. Ein einzelner Rollkoffer rollt langsam über Fliesen.
 
-**Schrecke:** Schlüssel (E1), Scheinwerfer (E9), Bett (E17), Zuschnappen (E20, der stärkste, davor 1,9 s fast still). In E11 zwei Sekunden Stille ohne Schreck.
+**Schrecke:** Schlüssel (E1), Scheinwerfer (E9), Bett (E16), Zuschnappen (E19, der stärkste, davor 1,9 s fast still). In E11 zwei Sekunden Stille ohne Schreck.
 
 ## Untertitel
 DU weiß, HANDY hellrosa wie die Lichterkette, NOTRUF hellgrün. Mitte, Unterkante nie tiefer als 80 %. Die drei Nachrichten stehen schon groß im Bild, darum haben sie **keinen** zweiten Untertitel. In E10 stehen „Eins.“ und „Zwei.“ unter den Stühlen, nie auf Schal oder Hut. In E15 kommt der Satz erst, wenn die Koffer 1,7 s frei zu sehen waren.
@@ -226,7 +225,7 @@ DU weiß, HANDY hellrosa wie die Lichterkette, NOTRUF hellgrün. Mitte, Unterkan
 Ihr Gesicht groß vorn, dahinter der Balkon mit rotem und weißem Stuhl, dazwischen der freie Platz. **Dunkles Petrol und Rosa.** Text, höchstens vier Wörter: **„ZÄHL DIE STÜHLE“**. Der dritte Stuhl ist darauf nicht zu sehen.
 
 ## Wasserzeichen
-`@horror.storys_22`, darunter 22: auf dem **Badetuch** neben der Haustür (E1, E23), groß als **Aufkleber auf dem Koffer** (E6, E8, E19) und auf der **Strichliste** auf dem Tisch (E4). Nie auf Stühlen, Schal, Hut oder den Nachrichten.
+`@horror.storys_22`, darunter 22: auf dem **Badetuch** neben der Haustür (E1, E22), groß als **Aufkleber auf dem Koffer** (E6, E8, E18) und auf der **Strichliste** auf dem Tisch (E4). Nie auf Stühlen, Schal, Hut oder den Nachrichten.
 
 ## Vier Sätze vor dem Bauen
 - **Neu:** Jeder verschwundene Gast ist ein Stuhl, und der freundliche Balkon ist die Falle.
@@ -269,19 +268,23 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 **Erster Kommentar (anpinnen):** Erfundene Geschichte.
 Kein Tipp dazu, weil ich keinen an einer Quelle geprüft habe.
 
+## Was es schon gibt (auf diesem Branch nachgesehen, nur im Programm, nicht als Bild)
+- **Da:** Haustür mit Klinke und Riegel (110-Film), Handy mit Display und Griff (110-Film), Bett (Zimmer 13), feste Holzstühle (Keller, Aula), Schlüsselgriff und Türen, Wasser mit Wellen (Hallenbad), Auto (Waschanlage).
+- **Neu bauen:** Balkon mit klappendem Geländer, Klappstuhl aus Holz und Stoff, Rollkoffer, Glasschiebetür, Lichterkette, Strand, Zähler, Hut, Schal, Flasche.
+- **Gleiche Farbe wie früher:** In der Gondel liegt eine violette Winterjacke auf Jonas. Hier ist es ein kräftigeres Lila, andere Form, und die Figur trägt sie selbst.
+
 ## Reihenfolge der Testbilder nach der Freigabe
-1. **Zuschnappen (E20)** mit kurzer Bewegungsprobe. Daran hängt der ganze Film.
-2. **Bild 1** und sein Gegenstück am Ende (E23) mit Stäben und drei Schatten.
-3. **Der dritte Stuhl (E22)** klappt auf.
-4. Danach E10 (Schal und Hut), E15 (Koffer im Autolicht), E17 (Bett rutscht).
+1. **Zuschnappen (E19)** mit kurzer Bewegungsprobe. Daran hängt der ganze Film.
+2. **Bild 1** und sein Gegenstück am Ende (E22) mit Stäben und drei Schatten.
+3. **Der dritte Stuhl (E21)** klappt auf.
+4. Danach E10 (Schal und Hut), E15 (Koffer im Autolicht), E16 (Bett rutscht).
 
 ## Ehrlich: was ich nicht geprüft habe
 - **Längen:** Alle Sätze sind geschätzt. Echte Stimmen sind oft langsamer. Sprechen sie 10 % langsamer, wird der Film rund 1:31, bei 15 % rund 1:35. Das ist genau die Grenze. Wird es mehr, kürze ich zuerst E13.
 - **Geräusche:** nur nach Namen ausgesucht, keins angehört.
 - **Titel und Themen:** In Metricool habe ich nicht nachgesehen. Vom Rettungswagen, vom Clown-Film und von der Dachluke kenne ich nur, was mir der Boss-Chat geschrieben hat.
 - **Gesichter:** noch nicht mit allen alten Figuren verglichen.
-- **Bausteine:** Ich habe nicht geprüft, welche Möbel, Koffer oder Stühle es im Repository schon fertig gibt.
-- **Gelesen, aber nicht ganz:** die Bücher Keller, Gondel und Hallenbad, die Filmregeln und die Fehlerliste. Der Rest davon kommt vor den Testbildern dran.
-- **Schwer zu bauen:** Geländer, das beim Schließen nirgends durch sich selbst geht, und Finger um zwei Stäbe (E23).
-- **Offene Frage:** Versteht man in rund 2 Sekunden, dass der lila Stuhl für sie ist? Darum trägt sie die lila Jacke ab Bild 1, der Koffer hat dieselbe Farbe, und in E22 sind Stuhl und Jacke zusammen im Bild. Sicher weiß ich es erst an der Vorschau.
+- **Gelesen:** Fehlerliste, Filmregeln und die fünf Bücher jetzt ganz oder bis auf die Einstellungs-Tabellen. Nicht jede Ton-Liste.
+- **Schwer zu bauen:** Geländer, das beim Schließen nirgends durch sich selbst geht, und Finger um zwei Stäbe (E22).
+- **Offene Frage:** Versteht man in rund 2 Sekunden, dass der lila Stuhl für sie ist? Darum trägt sie die lila Jacke ab Bild 1, der Koffer hat dieselbe Farbe, und in E21 sind Stuhl und Jacke zusammen im Bild. Sicher weiß ich es erst an der Vorschau.
 - **Erfunden:** dass ein Vermieter so an ein Schloss kommt, dass innen kein Knauf hilft, und das Boot. Nichts davon ist als Alltag gemeint.
