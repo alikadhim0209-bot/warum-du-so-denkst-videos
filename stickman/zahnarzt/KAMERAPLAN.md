@@ -53,3 +53,11 @@ Die Auflösung liegt auf „Ein Kitzelpinsel!" (Ende 64,6 s). Danach bleiben run
 - Keine Zahl und keine Schrift im Versuch (17 bis 19). Der Unterschied bleibt klein: eine Figur mehr.
 - Gummistiefel beim zweiten Termin, Turnschuhe beim ersten.
 - Alles folgt nur aus t.
+
+## Nachtrag vom Büro (31.12.) – geht vor
+- Look passt, ganzer Film. Text neu: „Ole krallt sich am Zahnarztstuhl fest. Neun Uhr fünfzehn. Nebenan: …“ (Wortzeiten sind schon neu).
+- Hook-Schild: „Welcher Zwilling streikt?“, höchstens 2 s, nicht über Gesicht oder Haar.
+- Nr. 1: Hände frei vom Ring, Finger erkennbar, Untertitel nicht am Ring.
+- Nr. 23 (stärkster Moment): näher an Mia, ihr Gesicht und der Pinsel sind die Hauptsache; Zopf nicht im Haar der Zahnärztin; Hand am Griff ganz im Bild und klar als Hand erkennbar; keine große leere türkise Fläche; Hand auf dem Lätzchen als Hand erkennbar oder weg. Zeichen @die.psyche_22 mit 22 groß auf einem Wandbild, ganz frei.
+- Nr. 17 bis 19: Der Anbau mit warmem Licht kommt ans GRÜNE Haus, das gelbe bleibt wie es ist. Mia schubst auf „anderen“ den Spielzeug-Zahn vom Schrank (es ging dort nicht um Zähne). Rückkehrer: grün sechs, gelb fünf. Zeichen auf der Vorderseite des Praxisschranks.
+- Zeichen zusätzlich in Nr. 13 oder 20 ganz frei auf dem Emailleschild.

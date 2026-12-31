@@ -18,7 +18,7 @@ export function lampenring(R, plan, S) {
     const f = klemm((u + 0.25) / 1.0), sp = ort0.clone().addScaledVector(vor, 0.8 - 0.44 * f).addScaledVector(L0.quer, misch(0.02, 0.17, f)).addScaledVector(hoch, misch(-0.295, -0.11, f)); schuh.lage(sp, flug((u - 0.25) * 5), s * 0.72, 0.003); schuh.g.visible = f < 1; o.zeige(t, cam);
   } };
 }
-export const hookschild = (c, t) => frageschild(c, t, 'Welcher haut ab?');
+export const hookschild = (c, t) => frageschild(c, t, 'Welcher Zwilling streikt?');
 
 // Strasse: zwei gleiche Regenmaentel, einer rast in die Praxis, einer klammert an der Laterne, Papa dazwischen
 export function strassenbild(R, plan, S) {
