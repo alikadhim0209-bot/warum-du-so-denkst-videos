@@ -12,13 +12,13 @@ ZEITEN = {}
 # Einstellung: Vorlauf vor dem 1. Satz, Nachlauf, Größe, Zeilen (wer, Text, Regie, Überlappung), Bild, Hände/Körper, Gefühl, Geräusch
 E = [
  (.35,.1,'halb',[('du','Da unten sitzt jemand.','flüstert, erschrocken',0)],
-  '**Bild 1, halb über, halb unter Wasser:** oben sein Gesicht groß und ganz im Bild, gelbe Badekappe, Schwimmbrille auf der Stirn. Hinter ihm geht das Hallenlicht Reihe für Reihe aus. Unter der Wasserlinie, im Lichtkegel eines Baustrahlers, sitzt weit hinten auf den Fliesen eine blasse Gestalt, die Knie angezogen. Neben ihm treibt das weiße Schwimmbrett mit dem Wasserzeichen.',
+  '**Bild 1, halb über, halb unter Wasser:** oben sein Gesicht groß und ganz im Bild, gelbe Badekappe, Schwimmbrille auf der Stirn. Hinter ihm geht das Hallenlicht Reihe für Reihe aus. Der Körper steht quer zur Kamera, das Gesicht ist ihr zugewandt. Unter der Wasserlinie, im Lichtkegel eines Baustrahlers, sitzt weit hinten auf den Fliesen eine blasse Gestalt, die Knie angezogen. Rechts treibt das weiße Schwimmbrett, man sieht nur die Kante.',
   'Er tritt Wasser, eine Hand liegt auf der Bahnleine. Er sieht nach unten, erst die Augen, dann der Kopf. Die Gestalt sitzt still, beide Hände flach am Boden.','Er begreift es gerade: Brauen hoch, Mund offen','**1. Schreck:** drei schwere Schalter, Schlag auf Schlag, je Lichtreihe einer. Hall'),
  (.2,.25,'halb',[('du','Schwimm ich? Oder bleib ich still?','gehetzt, leise',0)],
   'Über seine Schulter: vorn seine Kappe von hinten (Wasserzeichen), links am Beckenrand die Leiter, ganz im Bild, dazwischen dunkles Wasser. Bei „still“ sieht er wieder nach vorn, wir sehen sein Gesicht von der Seite.',
   'Er macht einen halben Zug zur Leiter, stockt. Eine Welle läuft von ihm weg.','hin- und hergerissen','Wasser schwappt, sein Atem, Tropfen in der leeren Halle'),
- (3.7,0,'weit',[],
-  '**Weltbild, Schnitt durch das Becken:** oben die dunkle Halle, unten das flaschengrüne Wasser. Die Ringe seiner Bewegung laufen oben nach außen, am Boden läuft ein heller Lichtring mit. Er erreicht die Gestalt. **Erst jetzt** setzt sie die Hände vor und zieht sich über die Fliesen, drei Meter auf ihn zu **(H6)**. Das Wasser wird glatt, sie sitzt wieder still, genau wie vorher.',
+ (4.6,0,'weit',[],
+  '**Weltbild, Schnitt durch das Becken:** oben die dunkle Halle, unten das flaschengrüne Wasser. Die Ringe seiner Bewegung laufen oben nach außen, am Boden läuft ein heller Lichtring mit. Er erreicht die Gestalt. **Erst jetzt**, nach gut einer halben Sekunde Ruhe, setzt sie die Hände vor und zieht sich über die Fliesen, drei Meter auf ihn zu **(H6)**. Das Wasser wird glatt, sie sitzt wieder still, genau wie vorher.',
   'Er ist oben klein zu sehen und erstarrt. Sie zieht sich mit langen Armen, die Beine gleiten nach.','oben nackte Angst, unten gar nichts','Ein Ton wie ein nasser Finger auf Glas läuft mit dem Ring mit. Dann Fliese auf Fliese, dumpf unter Wasser'),
  (1.7,.2,'halb',[('du','Heute ist zu, wegen Wartung. Außer mir ist keiner hier.','leise, stockend',0)],
   'Zuerst 1,7 s ruhig und groß: ein altes Foto an der Wand neben der Leiter, „WELLENZEIT 1974“, aufgenommen durch ein Fenster unter Wasser. Dutzende Beine strampeln, und mitten darin sitzt dieselbe Gestalt. Niemand beachtet sie **(H1)**. Dann schwenkt die Kamera weich hinunter zu ihm, sein Gesicht groß, hinter ihm Leiter und Schild „HEUTE GESCHLOSSEN“.',
@@ -74,8 +74,8 @@ E = [
  (1.5,0,'halb',[],
   'Von hinten, dicht über dem Wasser: seine Kappe vorn mit dem Wasserzeichen. **Der Wasserspiegel sinkt.** An der Beckenwand wird ein nasser Streifen frei, alles Wasser zieht lautlos nach vorn zum Loch, und er wird mitgezogen, weg von der Leiter.',
   'Er spreizt die Arme und kann sich nicht halten.','er versteht es zu spät','Der tiefe Ton reißt ab. **1,5 s fast still**, nur Wasser, das abläuft'),
- (3.9,0,'weit',[],
-  '**Stärkster Schreck.** Gleiche Kamera, ohne Schnitt. Vorn richtet sich die erste Welle auf, eine Wand aus grünem Glas, höher als er. Sie schiebt sich vor den Baustrahler, das Licht geht durch sie hindurch: **Darin steht aufrecht die ganze Gestalt**, riesig, die langen Arme weit ausgebreitet, und kommt mit der Welle auf ihn zu. Eine Hand drückt sich vorn aus dem Wasser. Darüber „A oder B?“. Der Kamm kippt über Kappe und Kamera, Schluss mitten in der Bewegung, kein Schwarz. Das nächste Bild wäre wieder Bild 1, halb unter Wasser.',
+ (3.6,0,'weit',[],
+  '**Stärkster Schreck.** Gleiche Kamera, ohne Schnitt. Vorn richtet sich die erste Welle auf, eine Wand aus grünem Glas, höher als er. Sie schiebt sich vor den Baustrahler, das Licht geht durch sie hindurch: **Darin steht aufrecht die ganze Gestalt**, riesig, die langen Arme weit ausgebreitet, und kommt mit der Welle auf ihn zu. Eine Hand drückt sich vorn aus dem Wasser. Darüber „A oder B?“. Der Kamm steht über Kappe und Kamera, Schluss mitten in der Bewegung, bevor sie ihn erreicht, kein Schwarz.',
   'Er zieht einen Arm hoch vors Gesicht. Die Gestalt berührt ihn nicht.','offener Mund, kein Schrei zu hören','Welle steigt brüllend auf. Genau wenn die Gestalt aufleuchtet: Schreckschlag, reißende Geigen, verzerrter Schrei, alles zusammen'),
 ]
 NAMEN = {'du':'DU','ansage':'DURCHSAGE'}
