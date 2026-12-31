@@ -2,7 +2,7 @@
 Aufruf: MH_DATA=<ordner> python3 bau/plakat.py [lea frau fahrer leafrau leafahrer t1 t2 t3 t4 t5]  ->  web/modelle/pl-<name>.glb
 frau und fahrer tragen den Regler 'zulea' (Kopfform wird zu Leas Kopf), dazu die Teile 'fleck' (Leberfleck), 'haarelea' (Leas Haar) und 'haareeigen'.
 leafrau und leafahrer sind Lea selbst in Mantel und Jacke der beiden, zu gross (Stufe 5)."""
-import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sys, os, re; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fundbuero import *
 from fundbuero import auf_flaeche, fuell, hose, schuhe, halstuch
 import fundbuero as _fb, koepfe
@@ -232,7 +232,11 @@ def wesena():
 def wesenb():
     f = Figur(dict(name='Lea', id='plakat.lea', makro=LEAM, kopf=1.10)); leakopf(f); hose(f, '#4a3628', .24, bis=.80, weit=.22); schuhe(f, '#2f2119', '#2c2a2c'); ny = f.g('Neck')[1]; t = fuell(f, lambda V: rumpfmaske(f, V, .5) & (V[:, 1] < ny + .02), .12, '#9a9c9e', glatt=6); glatt_n(t, 4); cordjacke(f, 1., 1); return f
 # ------------------------------------------------------------ fruehere Toechter: nur Bruestbilder
-def tochter(f, pulli): ny = f.g('Neck')[1]; hose(f, '#2a2c38', .1); t = fuell(f, lambda V: rumpfmaske(f, V, .75) & (V[:, 1] < ny + .12) | armteil(f, V, .96), .13, pulli, glatt=6, falten=.025); glatt_n(t, 4); saum(f, t, pulli, .06); return f
+KLEID = ['pulli']
+def tochter(f, pulli):
+    if KLEID[0] == 'frau': hose(f, '#17161b', .05, bis=.95, weit=.0); schuhe(f, '#141317', '#17161b'); frauenmantel(f, .5); return f
+    if KLEID[0] == 'fahrer': hose(f, '#4a3628', .15, bis=.9, weit=.1); schuhe(f, '#2f2119', '#2c2a2c'); cordjacke(f, .5); return f
+    ny = f.g('Neck')[1]; hose(f, '#2a2c38', .1); t = fuell(f, lambda V: rumpfmaske(f, V, .75) & (V[:, 1] < ny + .12) | armteil(f, V, .96), .13, pulli, glatt=6, falten=.025); glatt_n(t, 4); saum(f, t, pulli, .06); return f
 def _t(alter=.44, w=.4, h=.45, kopf=1.10, **o): return dict(makro=dict(gender=.05, age=alter, muscle=.4, weight=w, height=h), kopf=kopf, **o)
 @fp
 def t1(): f = Figur(_t()); f.striche_gesicht(jung=1).augen().mund(); f.haar(dict(stirn=30, pony=16, seite=-4, hinten=-40, lang=1.5, langvorn=1.3, dicke=.08, farbe='#17141a', breite=8, wild=.15, reihen=3, kante=.25)); return tochter(f, '#b8433a')
@@ -252,7 +256,8 @@ def zoepfe(f, farbe):
             u = np.linspace(0, 1, 60); w = u*2*np.pi*4.2 + s_*2.094; P = np.stack([p0[0] + sg*S*(.06*np.sin(u*np.pi) + .10*u) + S*.075*np.cos(w), p0[1] - 1.5*S*u, p0[2] + S*(.55*u) + S*.045*np.sin(2*w)], 1); N = np.tile([sg*.5, 0, .86], (60, 1)); band(f, P, N, .16*S, .06*S, None, farbe, rng, st)
     V = np.vstack(st['V']); h = gs(p0[1] - V[:, 1], .3*S, 1.4*S)[:, None]; f.dazu('zoepfe', Teil(V, np.array(st['T']), np.vstack(st['C']), f.nur('Head')*(1 - h*.8) + f.nur('Spine2')*h*.8, kante=.3))
 
-def baum(n): f = FP[n](); p = AUS + n + '.glb'; f.fertig(p); return n, os.path.getsize(p)//1024
+def baum(n):
+    m = re.match(r'(t\d)(frau|fahrer)$', n); KLEID[0] = m[2] if m else 'pulli'; f = FP[m[1] if m else n](); p = AUS + n + '.glb'; f.fertig(p); return n, os.path.getsize(p)//1024
 if __name__ == '__main__':
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(4) as ex:

@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:Mont;src:url(/schrift/montserrat-latin-800-normal.woff2);font-weight:100 900}body{margin:0;background:#000}</style><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+// rechnet die fuenf Familienfotos (o.k = 1..5) aus den echten Figuren: Mutter in Mantel, Vater in Cordjacke, beide mit dem Gesicht der Tochter
+await document.fonts.load('800 60px Mont'); const R = await import('/regie-plakat.js'), { X } = R, { V, HS, CAR, spiel, cam, fuell, leer, ma } = X, F = X.F;
+window.zelle = async (o) => { const T = 't' + o.k, [a, b] = await Promise.all([F.hole(T + 'frau'), F.hole(T + 'fahrer')]); for (const q of Object.values(F.SP)) { q.f.obj.visible = false; } return R.foto(o.k, F.SP[T], a, b); }; window.bereit = true;
+</script>
