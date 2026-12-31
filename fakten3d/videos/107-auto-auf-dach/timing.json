@@ -1,6 +1,6 @@
 {
  "vorlaeufig": true,
- "dauer": 66.822,
+ "dauer": 66.12,
  "saetze": [
   {
    "nr": 0,
@@ -595,79 +595,79 @@
   {
    "nr": 20,
    "text": "Glückwunsch vom Dekan!",
-   "start": 61.518,
-   "ende": 62.766,
+   "start": 61.268,
+   "ende": 62.516,
    "woerter": [
     {
      "w": "Glückwunsch",
-     "start": 61.518,
-     "ende": 62.11
+     "start": 61.268,
+     "ende": 61.86
     },
     {
      "w": "vom",
-     "start": 62.14,
-     "ende": 62.396
+     "start": 61.89,
+     "ende": 62.146
     },
     {
      "w": "Dekan!",
-     "start": 62.426,
-     "ende": 62.766
+     "start": 62.176,
+     "ende": 62.516
     }
    ]
   },
   {
    "nr": 21,
    "text": "Draußen sagt er:",
-   "start": 63.416,
-   "ende": 64.412,
+   "start": 62.866,
+   "ende": 63.862,
    "woerter": [
     {
      "w": "Draußen",
-     "start": 63.416,
-     "ende": 63.84
+     "start": 62.866,
+     "ende": 63.29
     },
     {
      "w": "sagt",
-     "start": 63.87,
-     "ende": 64.168
+     "start": 63.32,
+     "ende": 63.618
     },
     {
      "w": "er:",
-     "start": 64.198,
-     "ende": 64.412
+     "start": 63.648,
+     "ende": 63.862
     }
    ]
   },
   {
    "nr": 22,
    "text": "Niemand weiß, wer das war!",
-   "start": 64.662,
-   "ende": 66.272,
+   "start": 64.062,
+   "ende": 65.672,
    "woerter": [
     {
      "w": "Niemand",
-     "start": 64.662,
-     "ende": 65.086
+     "start": 64.062,
+     "ende": 64.486
     },
     {
      "w": "weiß,",
-     "start": 65.116,
-     "ende": 65.414
+     "start": 64.516,
+     "ende": 64.814
     },
     {
      "w": "wer",
-     "start": 65.444,
-     "ende": 65.7
+     "start": 64.844,
+     "ende": 65.1
     },
     {
      "w": "das",
-     "start": 65.73,
-     "ende": 65.986
+     "start": 65.13,
+     "ende": 65.386
     },
     {
      "w": "war!",
-     "start": 66.016,
-     "ende": 66.272
+     "start": 65.416,
+     "ende": 65.672
     }
    ]
   }
