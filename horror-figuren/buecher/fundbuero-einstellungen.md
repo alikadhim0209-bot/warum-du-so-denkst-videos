@@ -267,6 +267,8 @@ Neles Schrei am Ende ist kein Geräusch, sondern eine Aufnahme mit ihrer Stimme.
 - Bild 92: Nele wirft den Hut mit einem kleinen Schwung auf das Hutfach, sie reicht nicht ganz hinauf.
 - Bild 96: Der leere Ärmel hebt sich zum Fach und holt sich die Hand. Der Hut kommt ganz zuletzt.
 - Bild 106: keine Zunge. Der Schlund besteht aus nassen Zetteln und kleinen fremden Zahnreihen.
+- Nach Haltepunkt B und C: Bild 1 schwenkt auf ihn, er steht plötzlich nah da. Statt 16 nur noch 4 Seitenansichten (25, 75, 77, 88). Bild 87 beginnt mit dem Schild aus seinem Blick. Bild 91 sieht man von der Hallenseite, danach vier Stempel im Takt der Wörter. In Bild 104 dreht er sich zu uns.
+- Licht in drei Stufen: vor Mitternacht warm, danach kälter, ab Bild 88 am dunkelsten. Hautton überall gleich. Kalender ohne Monat, Anhänger ohne Datum.
 - Zeiten kommen aus `film/fundbuero.py`. Sobald die echten Stimmen da sind, richtet sich jede Einstellung nach den echten Wortzeiten.
 
 ## Schwierigste Stellen, zuerst als Probe bauen

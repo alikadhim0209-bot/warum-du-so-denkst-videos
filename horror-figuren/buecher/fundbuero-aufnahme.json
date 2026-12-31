@@ -1,0 +1,247 @@
+{
+ "modell": "eleven_v4",
+ "stuecke": [
+  {
+   "datei": "fundbuero-erz",
+   "rolle": "erz",
+   "stimme": "Louisa v2",
+   "voice_id": "1iF3vHdwHKuVKSPDK23Z",
+   "zeilen": [
+    "Z1",
+    "Z6",
+    "Z21",
+    "Z30",
+    "Z32",
+    "Z35",
+    "Z64",
+    "Z68",
+    "Z84",
+    "Z86"
+   ],
+   "text": "Ein Mann beschreibt einen Ring. Nele trägt ihn noch am Finger.\n\nNachtschalter im Fundbüro, tief unter dem Hauptbahnhof. In drei Minuten ist morgen.\n\nNele ist ein höflicher Mensch. Das ist ihr Problem.\n\nEiner von beiden lügt, denkt Nele.\n\nVorn wartet ein Fremder auf einen Ring, den Nele noch trägt. Hinten klopft ihre Kollegin.\n\nVierzigtausend Dinge liegen hier unten. Jedes hat jemand verloren.\n\nSeit elf Jahren sitzt dieser Ring fest. Jetzt rutscht er.\n\nVor dem Tresen muss er höflich bitten. Dahinter nicht. Diesmal hat Nele zuerst gebeten.\n\nNele stempelt alles ab. Die Hände, den Hut, den Mantel, die Schuhe.\n\nNull Uhr einundzwanzig. Der Ring ist noch da.",
+   "zeichen": 659
+  },
+  {
+   "datei": "fundbuero-nele-1",
+   "rolle": "nele",
+   "stimme": "Louisa v2",
+   "voice_id": "1iF3vHdwHKuVKSPDK23Z",
+   "zeilen": [
+    "Z3",
+    "Z7",
+    "Z9",
+    "Z12",
+    "Z14",
+    "Z17",
+    "Z19",
+    "Z23",
+    "Z25",
+    "Z29"
+   ],
+   "text": "[hesitant] Und wann haben Sie ihn verloren?\n\n[nervous laugh] Das ist ein Scherz, oder?\n\nDer Ring geht seit elf Jahren nicht ab. Den Kratzer kenne nur ich.\n\n[quietly] Ihre Hände. Die passen nicht zusammen.\n\n[firmly] Ich habe nichts verloren. Und ich unterschreibe nichts.\n\n[calling] Hallo! Ihr Schirm!\n\nIch rufe jetzt den Wachdienst.\n\n[whispers] Ruth? Ich dachte, du bist krank.\n\n[whispers] Er kennt meinen Ring. Sogar den Kratzer.\n\nWo? Hier ist doch keiner.",
+   "zeichen": 457
+  },
+  {
+   "datei": "fundbuero-nele-2",
+   "rolle": "nele",
+   "stimme": "Louisa v2",
+   "voice_id": "1iF3vHdwHKuVKSPDK23Z",
+   "zeilen": [
+    "Z36",
+    "Z41",
+    "Z42",
+    "Z44",
+    "Z47",
+    "Z52",
+    "Z54",
+    "Z56",
+    "Z61",
+    "Z65",
+    "Z67"
+   ],
+   "text": "[whispers] Ruth? Hier ist ja niemand.\n\n[whispers] Seine linke Hand. Das ist deine.\n\nUnd was will er mit meinem Ring?\n\n[horrified] Da steht mein Name.\n\nWo komm ich hier raus?\n\n[quietly] Was wollen Sie noch von mir?\n\n[whispers] Meine Stimme?\n\nUnd was wird dann aus mir?\n\n[automatic, friendly] Bitte …\n\n[calmly] Gelten Ihre Regeln auch für Sie?\n\n[politely] Dann geben Sie mir bitte Ihre Hand.",
+   "zeichen": 389
+  },
+  {
+   "datei": "fundbuero-nele-3",
+   "rolle": "nele",
+   "stimme": "Louisa v2",
+   "voice_id": "1iF3vHdwHKuVKSPDK23Z",
+   "zeilen": [
+    "Z69",
+    "Z71",
+    "Z72",
+    "Z74",
+    "Z76",
+    "Z79",
+    "Z80",
+    "Z82",
+    "Z85",
+    "Z87",
+    "Z89"
+   ],
+   "text": "[shaky] Gehört die Ihnen?\n\n[firmly] Dann ist sie eine Fundsache.\n\nUnd die andere?\n\nDas braune Auge?\n\nDas blaue?\n\n[coldly] Das ist mein Beruf.\n\n[quietly] Was an Ihnen gehört eigentlich Ihnen?\n\nDann sind Sie eine Fundsache. Geben Sie sich bitte ab.\n\n[softly] Die kriegst du zurück, Ruth.\n\n[exhales, relieved] So. Abgegeben.\n\n[relieved] Besser. Er hängt hier im Regal. Alles beschriftet.",
+   "zeichen": 384
+  },
+  {
+   "datei": "fundbuero-fremder-1",
+   "rolle": "fremder",
+   "stimme": "Thomas Schendel",
+   "voice_id": "Fghah4fztZORbiKfIGAs",
+   "zeilen": [
+    "Z2",
+    "Z4",
+    "Z5",
+    "Z8",
+    "Z10",
+    "Z11",
+    "Z13",
+    "Z15",
+    "Z16",
+    "Z18",
+    "Z20",
+    "Z28",
+    "Z31"
+   ],
+   "text": "[politely] Silber, mit einem blauen Stein. Innen ein Kratzer, klein wie ein Reiskorn.\n\n[politely] Ich? Gar nicht.\n\nSie. Morgen früh, um null Uhr zweiundzwanzig.\n\nIch scherze nie. Ich hole nur ab.\n\n[softly] Noch sitzt er fest.\n\nIch habe alles schon ausgefüllt. Es fehlt nur Ihre Unterschrift.\n\n[pleased] Nein. Die linke ist noch fast neu.\n\n[politely] Was verloren ist, darf ich nehmen. Den Rest muss man mir geben.\n\n[calmly] Sie glauben mir nicht. Dort drüben verliert gleich jemand einen Schirm.\n\n[politely] Auf die Sekunde.\n\n[politely] Nur zu. Aber man sagt sich doch erst Guten Abend.\n\nDa hinten steht niemand. Frau Adler ist hier vorn.\n\n[softly] Jetzt ist morgen.",
+   "zeichen": 666
+  },
+  {
+   "datei": "fundbuero-fremder-2",
+   "rolle": "fremder",
+   "stimme": "Thomas Schendel",
+   "voice_id": "Fghah4fztZORbiKfIGAs",
+   "zeilen": [
+    "Z34",
+    "Z50",
+    "Z51",
+    "Z53",
+    "Z55",
+    "Z57",
+    "Z58",
+    "Z59",
+    "Z60",
+    "Z63",
+    "Z66"
+   ],
+   "text": "[politely] Gehen Sie ruhig. Ich darf ja nicht hinter den Tresen.\n\n[calling politely] Frau Winter? Ich hätte noch eine Bitte.\n\n[hoarse] Verzeihung. Diese Stimme ist fast aufgebraucht. Sie hat einem Schaffner gehört.\n\n[softly] Ihre Stimme.\n\nEinen Ring kann man verlieren. Eine Stimme muss man mir geben.\n\n[gently] Sie werden ruhiger.\n\n[admiring] Ihre ist so freundlich. Damit macht mir jeder die Tür auf.\n\n[friendly] Sagen Sie einfach: Bitte schön. Das sagen Sie doch hundertmal am Tag.\n\n[warmly] Nun gut. Dann danke für Ihre Geduld.\n\n[hoarse, delighted] Fast.\n\nSelbstverständlich. Regeln gelten für alle.",
+   "zeichen": 603
+  },
+  {
+   "datei": "fundbuero-fremder-3",
+   "rolle": "fremder",
+   "stimme": "Thomas Schendel",
+   "voice_id": "Fghah4fztZORbiKfIGAs",
+   "zeilen": [
+    "Z70",
+    "Z73",
+    "Z75",
+    "Z77",
+    "Z78",
+    "Z81",
+    "Z83",
+    "Z92"
+   ],
+   "text": "Nein. Die gehört Frau Adler.\n\nDie gehörte einem Uhrmacher.\n\nEinem Lokführer.\n\nAuch Frau Adler.\n\n[politely] Sie sind sehr gründlich.\n\n[very quietly] Nichts.\n\n[warmly] Sehr gern.\n\n[politely] Null Uhr zweiundzwanzig. Sie haben da etwas verloren.",
+   "zeichen": 242
+  },
+  {
+   "datei": "fundbuero-ruth-1",
+   "rolle": "ruth",
+   "stimme": "Ramona - Calm & Soothing Voice",
+   "voice_id": "yUy9CCX9brt8aPVvIWy3",
+   "zeilen": [
+    "Z22",
+    "Z24",
+    "Z26",
+    "Z27"
+   ],
+   "text": "[whispers] Nele. Gib ihm nicht die Hand.\n\n[urgent] Ich bin nicht krank. Ich bin hinten im Lager.\n\nEr weiß immer vorher, was wir verlieren.\n\nEr bittet nur. Aber was du ihm gibst, das behält er.",
+   "zeichen": 192
+  },
+  {
+   "datei": "fundbuero-ruth-2",
+   "rolle": "ruth",
+   "stimme": "Ramona - Calm & Soothing Voice",
+   "voice_id": "yUy9CCX9brt8aPVvIWy3",
+   "zeilen": [
+    "Z33",
+    "Z37",
+    "Z38",
+    "Z39",
+    "Z40",
+    "Z43",
+    "Z45",
+    "Z46",
+    "Z48",
+    "Z49"
+   ],
+   "text": "[urgent] Das bin ich! Komm nach hinten, Nele!\n\n[softly] Doch. Mehr ist von mir nicht übrig.\n\nErst wollte er nur meine Brille. Ich war höflich.\n\nAm nächsten Abend sah er mich mit meinem eigenen Auge an.\n\nDann gab ich ihm die Handschuhe. Er behält nur, was dazugehört.\n\nDeine Hand.\n\n[ashamed] Das Schild hab ich geschrieben. Er hat so nett gefragt.\n\nEr holt uns ab, Nele. Stück für Stück. Nur meine Stimme hab ich ihm nicht gegeben.\n\nNur vorn. An ihm vorbei.\n\n[slowly] Vor dem Tresen muss er bitten. Dahinter nicht mehr. Lass ihn niemals rein.",
+   "zeichen": 541
+  },
+  {
+   "datei": "fundbuero-ruth-3",
+   "rolle": "ruth",
+   "stimme": "Ramona - Calm & Soothing Voice",
+   "voice_id": "yUy9CCX9brt8aPVvIWy3",
+   "zeilen": [
+    "Z88",
+    "Z90",
+    "Z91"
+   ],
+   "text": "[whispers] Ist er weg?\n\n[very quietly] Nele.\n\nAuf welcher Seite vom Tresen?",
+   "zeichen": 75
+  },
+  {
+   "datei": "fundbuero-fremder-nele",
+   "rolle": "fremder-nele",
+   "stimme": "Louisa v2",
+   "voice_id": "1iF3vHdwHKuVKSPDK23Z",
+   "zeilen": [
+    "Z62",
+    "Z93",
+    "Z94"
+   ],
+   "text": "[friendly] … schön.\n\n[calm, friendly] Meine neue Stimme kennen Sie schon. Sie hat Ihnen alles erzählt.\n\n[softly] Nur geschrien habe ich damit noch nicht.",
+   "zeichen": 153
+  }
+ ],
+ "schrei": {
+  "datei": "fundbuero-schrei",
+  "voice_id": "1iF3vHdwHKuVKSPDK23Z",
+  "text": "[screams in terror] Aaaaaaah! Neeeeein!",
+  "bild": 106
+ },
+ "geraeusche": [
+  {
+   "datei": "uhr_einzeln",
+   "bild": "Bild 7, 34, 73, 102",
+   "sekunden": 0.8,
+   "text": "Single split-flap station clock digit flipping over once, dry plastic flap clack with a tiny metal hinge click, very close, dry room, no music, no voices"
+  },
+  {
+   "datei": "uhr_ratternd",
+   "bild": "Bild 34",
+   "sekunden": 2,
+   "text": "Old railway split-flap display changing four digits one after the other, fast rattling plastic flaps, last flap lands with a clear clack, close, slight tiled hall echo, no music, no voices"
+  },
+  {
+   "datei": "ring_rollt",
+   "bild": "Bild 101",
+   "sekunden": 3.5,
+   "text": "Small thin silver ring dropped on a stone tile floor from waist height, one bright ping, three quick smaller bounces, then rolls away on its edge with a fine thin ringing and tips over against leather with a soft tick, extremely quiet room, very close, no music, no voices"
+  },
+  {
+   "datei": "zettel_laut",
+   "bild": "Bild 88, 96, 105, 106",
+   "sekunden": 4,
+   "text": "Hundreds of small dry stiff paper tags rustling at once like a swarm of insects, starting suddenly, moving around the listener, brittle and sharp, no wind, no music, no voices"
+  },
+  {
+   "datei": "zettel_atem",
+   "bild": "ganzer Film, leise",
+   "sekunden": 6,
+   "text": "Very quiet slow breathing made only of dry paper tags rustling, in and out, inside a heavy coat, very close, no voice, no wind, no music"
+  }
+ ]
+}
