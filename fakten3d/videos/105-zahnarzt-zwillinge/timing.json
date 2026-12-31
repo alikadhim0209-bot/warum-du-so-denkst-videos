@@ -4,61 +4,61 @@
  "saetze": [
   {
    "nr": 0,
-   "text": "Neun Uhr fünfzehn:",
+   "text": "Ole krallt sich am Zahnarztstuhl fest.",
    "start": 0.12,
-   "ende": 1.2,
+   "ende": 2.394,
    "woerter": [
     {
-     "w": "Neun",
+     "w": "Ole",
      "start": 0.12,
-     "ende": 0.418
+     "ende": 0.376
     },
     {
-     "w": "Uhr",
-     "start": 0.448,
-     "ende": 0.704
+     "w": "krallt",
+     "start": 0.406,
+     "ende": 0.788
     },
     {
-     "w": "fünfzehn:",
-     "start": 0.734,
-     "ende": 1.2
+     "w": "sich",
+     "start": 0.818,
+     "ende": 1.116
+    },
+    {
+     "w": "am",
+     "start": 1.146,
+     "ende": 1.36
+    },
+    {
+     "w": "Zahnarztstuhl",
+     "start": 1.39,
+     "ende": 2.066
+    },
+    {
+     "w": "fest.",
+     "start": 2.096,
+     "ende": 2.394
     }
    ]
   },
   {
    "nr": 1,
-   "text": "Ole krallt sich am Zahnarztstuhl fest.",
-   "start": 1.45,
+   "text": "Neun Uhr fünfzehn.",
+   "start": 2.644,
    "ende": 3.724,
    "woerter": [
     {
-     "w": "Ole",
-     "start": 1.45,
-     "ende": 1.706
+     "w": "Neun",
+     "start": 2.644,
+     "ende": 2.942
     },
     {
-     "w": "krallt",
-     "start": 1.736,
-     "ende": 2.118
+     "w": "Uhr",
+     "start": 2.972,
+     "ende": 3.228
     },
     {
-     "w": "sich",
-     "start": 2.148,
-     "ende": 2.446
-    },
-    {
-     "w": "am",
-     "start": 2.476,
-     "ende": 2.69
-    },
-    {
-     "w": "Zahnarztstuhl",
-     "start": 2.72,
-     "ende": 3.396
-    },
-    {
-     "w": "fest.",
-     "start": 3.426,
+     "w": "fünfzehn.",
+     "start": 3.258,
      "ende": 3.724
     }
    ]
