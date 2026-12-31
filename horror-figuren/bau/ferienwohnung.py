@@ -55,4 +55,10 @@ def du():
     ny, hy = f.g('Neck')[1], f.g('Hips')[1]; be = region(f, 'Hips', 'UpLeg', 'Leg', ab=.45); fy = f.g('LeftFoot')[1]
     f.huelle(lambda V: be & (V[:, 1] > fy + .25) & (V[:, 1] < hy + .95), lambda P: .10 + .05*np.clip((hy - P[:, 1])/3, 0, 1), '#2b303b', falten=.030, glatt=5)
     jacke(f, LILA, .25); glaette(f, f.teile['kleidung'][-1], hy + .5, ny - .95); hs = region(f, 'Neck', 'Shoulder', 'Spine2', ab=.5); f.huelle(lambda V: hs & (V[:, 1] > ny - .95) & (V[:, 1] < ny + .10), .19, LILA, glatt=3, weg=False, kante=.3); f.teile['kragen'].pop(); kragenring(f, LILA, .40, 1.5, .46, .60); reissverschluss(f, ny + .20, hy - .58); f.fertig(AUS + 'du.glb')
-if __name__ == '__main__': du(); print('fertig')
+K['ferien.mann'] = k(dict(kopf=[('lang', .4), ('eckig', .3)], kiefer=[('breit', .3)], augen=[('mittel', .6)], nase=[('gross', .3)], mund=[('normal', .8)], ohr=('gross', .3), koerper=[('v', .3)]), dict(schoen=1, form='gerade', brauen=.06, braue='#8b8784', nase='fluegel', falten=1, ecken=0, kinn=0), dict(haut='#c79f86', lippe='#92645a'), augen=dict(rp=.14, ri=.4, iris='#55645f'))
+def mann():   # Vermieter, etwa 60: Regenjacke mit Kapuze im Nacken, man sieht ihn nur im Gegenlicht
+    f = Figur(dict(id='ferien.mann', name='Mann', kopf=1.03, makro=dict(gender=1, age=.74, muscle=.5, weight=.5, height=.60), farben=dict(ringstark=0))); f.striche_gesicht().augen(weiss='#ece8e2', licht=.08); mund(f); f.haar(dict(weich=1, stirn=36, pony=32, seite=-6, hinten=-24, dicke=.08, farbe='#a5a3a0', reihen=3, breite=9, wild=.5, kante=.4)); hy, ny = f.g('Hips')[1], f.g('Neck')[1]; be = region(f, 'Hips', 'UpLeg', 'Leg', 'Foot', 'Toe', ab=.45)
+    f.huelle(lambda V: be & (V[:, 1] < hy + .95), .16, '#23282c', falten=.03, glatt=5); jacke(f, '#3d4f45', .34); f.teile['kragen'].pop(); hs = region(f, 'Neck', 'Shoulder', 'Spine2', ab=.5); f.huelle(lambda V: hs & (V[:, 1] > ny - .95) & (V[:, 1] < ny + .10), .28, '#3d4f45', glatt=3, weg=False); kragenring(f, '#33443b', .75, 8, .62, 1.05); f.fertig(AUS + 'mann.glb')
+FN = dict(du=du, mann=mann)
+if __name__ == '__main__':
+    for n in sys.argv[1:] or FN: FN[n](); print('fertig', n)
