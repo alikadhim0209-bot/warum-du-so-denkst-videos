@@ -50,6 +50,8 @@ Am Wort hängen Untertitel, Lippen und die Bildwechsel in E2, E3, E5, E9, E10, E
 - E17: „A Balkon“ und „B Tür“ nicht auf ihrem Haar.
 - E14: Hände am Türrahmen prüfen.
 - E19, E20, E21 neu rechnen: Zähne und Stäbe sind nach der Vorschau geändert. Alle Einstellungen mit Balkon mitprüfen, das Geländer hat ein neues Material.
+- E19: Das lila Rad ist schon gebaut (Probe 6). Es soll sichtbar zwischen den Zähnen herauskommen.
+- E20: Kamera etwas näher, ihr erschrockenes Gesicht größer. Stäbe so dick und so nah an der Tür wie in E22.
 - Jacke: Taille wirkt abgeschnürt, dunkler Fleck auf der Brust (rund 19 s und 77 s). Gerade und locker fallen lassen, Schatten weich.
 - Gesicht: Ab „Gestern stand da einer“ wächst die Angst sichtbar. Augen größer, Atem schneller, Blick springt zum Balkon.
 - 6,7 bis 11,5 s ist fast nur das Handy zu sehen. Bei „zwei Gäste verschwunden“ kurz zum Hemd oder Balkon schneiden, dann zurück.
