@@ -73,7 +73,7 @@ Fest ab Beginn der Einstellung laufen fast alle Bewegungen. Am Wort hängen die 
 | E15 | 1:04,8 | Altes Holz biegt sich (neu) | – | rückwärts, das Holz geht zurück |
 | E15 | 1:08,0 | Dünne Türkette (neu) | – | klappert draußen, fern |
 | E16 | 1:10,4 | `mensch-herzrasen_handy` | Sammlung | laut, dazu `geigen_steigen_1` (Horror) bis zum Schluss der Wahl |
-| E16 | 1:13,0 | `schritt_stein_1` | Horror | vier Schuhe, aber **ein einziger** Schritt |
+| E16 | 1:13,0 | Köpfe drehen (neu) | – | die zwei drehen zugleich die Köpfe, ein Knacken |
 | E17 | 1:20,1 | Dünne Türkette (neu) | – | spannt sich. **Danach fast still**, nur Neonröhre und Atem |
 | E18 | 1:21,8 | `schritt_stein_2` | Horror | Rennen, beide als ein Donnern, wird lauter |
 | E18 | 1:23,3 | Dünne Türkette (neu) | – | **4. und stärkster Schreck:** Kette knallt straff. Dazu `effekt-holz_treffer`, `geigen_reissen_1` und `schrei_verzerrt_1` |
