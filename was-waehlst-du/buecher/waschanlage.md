@@ -1,7 +1,7 @@
 # Waschanlage: Der Handabdruck geht nicht ab. Er ist innen.
 
 Kanal **Horror Stories** (8356396), Kurzfilm 9:16, 30 Bilder je Sekunde. Auftrag nachwahl3. Kennwort `waschanlage`.
-**Stand (31.12.): Drehbuch und Testbilder freigegeben, alle 21 Einstellungen gebaut. Die stumme Vorschau wird gerechnet und einmal geprüft.** Keine Stimme, kein Geräusch gemacht.
+**Stand (31.12.): Stumme Vorschau fertig und einmal geprüft, `was-waehlst-du/vorschau/waschanlage-vorschau.mp4`. Sie wartet auf Freigabe durch den Boss.** Keine Stimme, kein Geräusch gemacht.
 
 <!--LAENGE-->
 Länge geschätzt: **1:35,2**. Davon weit 32%, halb 54%, nah 13%. Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst.
