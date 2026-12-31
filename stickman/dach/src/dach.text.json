@@ -1,0 +1,78 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "hinweis": "Echte Stimme kommt spaeter (ElevenLabs, Enno). Zeiten vorlaeufig geschaetzt aus fakten3d/videos/107-auto-auf-dach/timing.json",
+ "held": {},
+ "saetze": [
+  {
+   "text": "Zwanzig Meter über der Straße steht ein Auto!"
+  },
+  {
+   "text": "Auf dem Dach einer Universität!"
+  },
+  {
+   "text": "Wer war das?"
+  },
+  {
+   "text": "Niemand weiß es, sagt der strenge Dekan."
+  },
+  {
+   "text": "Warum sind die zwei so müde?"
+  },
+  {
+   "text": "Oh nein, seine Mütze liegt noch oben!"
+  },
+  {
+   "text": "Polizei!"
+  },
+  {
+   "text": "Feuerwehr!"
+  },
+  {
+   "text": "Runter kommt nur die Mütze."
+  },
+  {
+   "text": "Das Auto stand wirklich da, in Cambridge!"
+  },
+  {
+   "text": "Das Ende glaubt dir keiner!"
+  },
+  {
+   "text": "Der Dekan schaut genau zu ihnen."
+  },
+  {
+   "text": "Er ahnt etwas!"
+  },
+  {
+   "text": "Drei Tage kämpfen die Profis."
+  },
+  {
+   "text": "Fliegen sie jetzt von der Uni?"
+  },
+  {
+   "text": "Nachts:"
+  },
+  {
+   "text": "Schritte auf der Treppe!"
+  },
+  {
+   "text": "Keiner da?"
+  },
+  {
+   "text": "Nur eine Kiste."
+  },
+  {
+   "text": "Champagner!"
+  },
+  {
+   "text": "Glückwunsch vom Dekan!"
+  },
+  {
+   "text": "Draußen sagt er:"
+  },
+  {
+   "text": "Niemand weiß, wer das war!"
+  }
+ ],
+ "enno": "[excited] Zwanzig Meter über der Straße steht … ein Auto! Auf dem Dach einer Universität! [curious] Wer war das? [serious] Niemand weiß es, sagt der strenge Dekan. [mischievously] Warum sind die zwei … so müde? [surprised] Oh nein, … seine Mütze liegt noch oben! [excited] Polizei! Feuerwehr! [amused] Runter kommt nur … die Mütze. [excited] Das Auto stand wirklich da, in Cambridge! [mischievously] Das Ende … glaubt dir keiner! [serious] Der Dekan schaut … genau zu ihnen. [nervous] Er ahnt etwas! [excited] Drei Tage kämpfen die Profis. [nervous] Fliegen sie jetzt … von der Uni? [whispers] Nachts: Schritte … auf der Treppe! [surprised] Keiner da? [curious] Nur eine … Kiste. [excited] Champagner! Glückwunsch … vom Dekan! [mischievously] Draußen sagt er: Niemand weiß, … wer das war!",
+ "hook": "Wer parkt da oben?"
+}
