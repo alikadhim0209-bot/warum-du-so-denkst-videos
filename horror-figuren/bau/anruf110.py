@@ -43,7 +43,7 @@ def glatt(f, farbe, linie, dick=.085):   # glatt anliegendes Haar mit sauberem A
         for j in range(ne): p, q = i*(ne+1)+j, ((i+1) % na)*(ne+1)+j; T += [(p, q, p+1), (p+1, q, q+1)]
     f.dazu('haare', Teil(np.array(V), T, np.array(C), np.tile(f.nur('Head'), (len(V), 1)), art='stoff', kante=.4))
 def muetze(f):   # schlichte Einsatzkappe mit Schirm, kein Zeichen
-    hut(f, [(1.10, -.20), (1.12, .02), (1.13, .10), (1.13, .26), (1.08, .42), (.95, .57), (.72, .68), (.40, .745), (.08, .765), (0, .78)], [DKL, DKL, BLAU, BLAU, BLAU, BLAU, BLAU, BLAU, DKL], e=28, n=64); schirm(f, DKL, e=25, l=.62, breit=50, tief=-.20); return f
+    hut(f, [(1.08, -.16), (1.09, .02), (1.095, .10), (1.10, .30), (1.07, .46), (.95, .60), (.72, .68), (.40, .745), (.08, .765), (0, .78)], [DKL, DKL, BLAU, BLAU, BLAU, BLAU, BLAU, BLAU, DKL], e=28, n=64); schirm(f, DKL, e=25, l=.85, breit=36, tief=-.16); return f
 def uniform(f, r1=.62):
     f.hautfarbe[region(f, 'Spine2', 'Spine1', 'Shoulder', ab=.55)] = hexc(BLAU)   # nichts Helles im Halsausschnitt
     f.hautfarbe[region(f, 'Hips', 'UpLeg', 'Leg', 'Foot', ab=.5)] = hexc('#1b2540')
@@ -54,7 +54,7 @@ def du():
     f.kleid('toigo_wool_pants', ['#3b4350']).kleid('toigo_flats', ['#8d8a86']).kleid('toigo_fisherman_sweater', ['#a8761f', '#a8761f'], teilung=HEMDTEIL(f), nur=[0], weg=False); kragenring(f, '#a8761f', .22, 0, .42, .50); jacke(f, '#d9a02c', .20); kragen(f, '#d9a02c', .28, .48, .66); f.fertig(AUS + 'du.glb')
 def uf():
     f = Figur(dict(id='anruf.uf', name='UF', kopf=1.05, makro=dict(gender=0, age=.46, muscle=.48, weight=.36, height=.615), farben=dict(ringstark=0)))
-    f.striche_gesicht().augen(weiss='#efece8', licht=.07).mund(zahn='#f2ede2'); f.haar(dict(weich=1, stirn=27, pony=24, seite=-9, hinten=-26, langvorn=.45, dicke=.13, farbe='#b8964e', breite=9, wild=0, reihen=0, kante=.4, scheitel=12)); dutt(f, '#a98745', .42, 0); glatt(f, '#b8964e', [(0, 26), (36, 24), (50, 17), (60, 6), (68, -3), (78, -7), (86, 1), (98, 2), (108, -12), (128, -27), (180, -33)]); uniform(f); f.fertig(AUS + 'uf.glb')
+    f.striche_gesicht().augen(weiss='#efece8', licht=.07).mund(zahn='#f2ede2'); f.haar(dict(weich=1, stirn=27, pony=24, seite=-9, hinten=-26, langvorn=.45, dicke=.13, farbe='#b8964e', breite=9, wild=0, reihen=0, kante=.4, scheitel=12)); dutt(f, '#a98745', .30, 4); glatt(f, '#b8964e', [(0, 26), (36, 24), (50, 17), (60, 6), (68, -3), (78, -7), (86, 1), (98, 2), (108, -12), (128, -27), (180, -33)]); uniform(f); f.fertig(AUS + 'uf.glb')
 def um():
     f = Figur(dict(id='anruf.um', name='UM', kopf=1.03, makro=dict(gender=1, age=.63, muscle=.58, weight=.48, height=.462), farben=dict(ringstark=0)))
     f.striche_gesicht().augen(weiss='#ece8e2', licht=.06).mund(zahn='#eee8da'); f.haar(dict(weich=1, stirn=28, pony=26, seite=-8, hinten=-24, langvorn=.40, dicke=.11, farbe='#7d7c7c', breite=9, wild=0, reihen=0, kante=.4)); glatt(f, '#7d7c7c', [(0, 28), (40, 25), (54, 16), (61, 5), (66, -9), (80, -11), (86, 2), (100, 3), (109, -12), (128, -24), (180, -29)], .06); uniform(f, .76); f.fertig(AUS + 'um.glb')
