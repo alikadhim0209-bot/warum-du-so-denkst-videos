@@ -15,10 +15,10 @@ export function steh(k, P, d, t, o = {}) {
   const s = k.s, a = Math.sin(t * 2.3 + (k.look.saat || 0)) * 0.006, B = k.look.breit || 1, p = steht3(s, P, d, { breit: 0.14, ...o, ab: (o.ab || 0) - a, hand: {} }), sw = Math.sin(t * 1.5 + (k.look.saat || 0)) * 0.012;
   p.hand = { l: o.hand?.l || punkt(p, ...(o.l || [0.33 * B + sw, -0.04, 0.08]), s), r: o.hand?.r || punkt(p, ...(o.r || [-0.33 * B + sw, -0.04, 0.08]), s) }; for (const q of ['finger', 'griff', 'handnormale', 'daumen', 'daumenquer', 'stange']) if (o[q]) p[q] = o[q]; return p;
 }
-// Kind klebt an einem Bein und sitzt auf dem Schuh. F = Fuss des Erwachsenen, u = Richtung vom Bein zum Kind, blick = Weltpunkt
-export function amBein(s, F, u, { blick, wackel = 0, y = 0.2, ab = 0.13 } = {}) {
-  const m = v3(F.x, 0, F.z), w = Math.atan2(u.x, u.z), p = klammert3(s, m, { r: 0.09, y, w, blick, schwung: wackel }), x = seite(u.clone().negate()), P = (a, b, h) => m.clone().addScaledVector(u, a).addScaledVector(x, b).setY(h);
-  const v = u.clone().multiplyScalar(ab); p.h.add(v); p.kopf.add(v); p.hand = { l: P(-0.13, -0.05, y + 0.27), r: P(-0.14, 0.05, y + 0.2) }; p.fuss = { l: P(0.02, 0.21, 0.075), r: P(0.02, -0.21, 0.075) }; p.zehe = { l: u.clone().negate().addScaledVector(x, 0.35), r: u.clone().negate().addScaledVector(x, -0.35) }; p.pol.bl = x.clone().addScaledVector(u, 0.5).add(v3(0, 0.8, 0)); p.pol.br = x.clone().negate().addScaledVector(u, 0.5).add(v3(0, 0.8, 0)); p.ohnefleck = true; return p;
+// Kind sitzt auf dem Schuh und umarmt das Bein: Huefte dicht am Schienbein, Knie nach aussen, Stiefel vorn neben dem Schuh. F = Fuss des Erwachsenen (hebt er ihn, faehrt das Kind mit), u = Richtung vom Bein zum Kind, blick = Weltpunkt, dreh = Oberkoerper zur Seite (rad)
+export function amBein(s, F, u, { blick, wackel = 0, y = 0.2, ab = 0.27, dreh = 0 } = {}) {
+  const hb = Math.max(0, F.y - 0.072), m = v3(F.x, hb, F.z), x = seite(u.clone().negate()), P = (a, b, h) => m.clone().addScaledVector(u, a).addScaledVector(x, b).add(v3(0, h, 0));
+  const p = haltung(s, { h: P(ab, 0, y), ax: UP.clone().addScaledVector(u, 0.1 + 0.05 * wackel).addScaledVector(x, 0.03 * wackel), vorn: u.clone().negate().applyAxisAngle(UP, dreh).add(v3(0, 0.001, 0)), blick, kopfvor: 0.03, hand: { l: P(-0.11, -0.05, y + 0.29), r: P(-0.12, 0.05, y + 0.21) }, fuss: { l: P(-0.1, 0.19, 0.06), r: P(-0.1, -0.19, 0.06) }, zehe: { l: u.clone().multiplyScalar(-0.45).addScaledVector(x, 0.4).add(UP), r: u.clone().multiplyScalar(-0.45).addScaledVector(x, -0.4).add(UP) }, pol: { al: x.clone().addScaledVector(u, 0.3).add(v3(0, -0.5, 0)), ar: x.clone().negate().addScaledVector(u, 0.3).add(v3(0, -0.5, 0)), bl: x.clone().add(v3(0, 0.55, 0)), br: x.clone().negate().add(v3(0, 0.55, 0)) } }); p.ohnefleck = true; return p;
 }
 // Ole im gelben Mantel: zeige(pose, q) mit q 0 = Kapuze oben, 1 = unten (rutscht nach hinten, Schopf springt hoch)
 export class MantelOle {
