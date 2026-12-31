@@ -1,0 +1,75 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "hinweis": "Echte Stimme kommt spaeter (ElevenLabs, Enno). Zeiten vorlaeufig geschaetzt aus fakten3d/videos/105-zahnarzt-zwillinge/timing.json",
+ "held": {},
+ "saetze": [
+  {
+   "text": "Neun Uhr fünfzehn:"
+  },
+  {
+   "text": "Ole krallt sich am Zahnarztstuhl fest."
+  },
+  {
+   "text": "Nebenan:"
+  },
+  {
+   "text": "Zwillingsschwester Mia."
+  },
+  {
+   "text": "Derselbe Zahn."
+  },
+  {
+   "text": "Ole?"
+  },
+  {
+   "text": "Zack, fertig, raus!"
+  },
+  {
+   "text": "Und Mia?"
+  },
+  {
+   "text": "Sitzt und sitzt."
+  },
+  {
+   "text": "„Die will nie wieder hin!“ Ein halbes Jahr später streikt ein Zwilling."
+  },
+  {
+   "text": "Welcher?"
+  },
+  {
+   "text": "„Komm, Mia!“ Drinnen winkt Mia!"
+  },
+  {
+   "text": "Am Bein klebt Ole!"
+  },
+  {
+   "text": "Warum ausgerechnet der Schnelle?"
+  },
+  {
+   "text": "Forscher hängten bei einer anderen Untersuchung ein milderes Ende dran."
+  },
+  {
+   "text": "Und die Leute hatten sie etwas weniger schlimm in Erinnerung."
+  },
+  {
+   "text": "Ein paar mehr kamen sogar wieder."
+  },
+  {
+   "text": "Wie lange es dauert, merkt sich der Kopf kaum."
+  },
+  {
+   "text": "Er merkt sich vor allem das Schlimmste und den Schluss."
+  },
+  {
+   "text": "Mias Schluss?"
+  },
+  {
+   "text": "Ein Kitzelpinsel!"
+  },
+  {
+   "text": "„Und wo ist mein Pinsel?“"
+  }
+ ],
+ "enno": "[excited] Neun Uhr fünfzehn: Ole krallt sich am … Zahnarztstuhl fest. [curious] Nebenan: Zwillingsschwester … Mia. Derselbe Zahn. [excited] Ole? Zack, fertig, raus! [curious] Und Mia? Sitzt … und sitzt. [whispers] „Die will nie wieder hin!“ [mischievously] Ein halbes Jahr später … streikt ein Zwilling. Welcher? [warmly] „Komm, Mia!“ [surprised] Drinnen winkt … Mia! Am Bein klebt … Ole! [curious] Warum ausgerechnet der Schnelle? [calm] Forscher hängten bei einer … anderen Untersuchung ein milderes Ende dran. Und die Leute hatten sie etwas weniger schlimm in Erinnerung. Ein paar mehr kamen sogar wieder. [softly] Wie lange es dauert, merkt sich der Kopf kaum. Er merkt sich vor allem das Schlimmste … und den Schluss. [playfully] Mias Schluss? Ein … Kitzelpinsel! [nervous] „Und wo ist … mein Pinsel?“",
+ "hook": "Welcher haut ab?"
+}
