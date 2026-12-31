@@ -1,7 +1,7 @@
 # Licht aus im Hallenbad. Unten am Grund sitzt jemand.
 
 Kanal **Horror Stories** (8356396), Kurzfilm 9:16, 30 Bilder je Sekunde. Auftrag nachwahl3. Kennwort `hallenbad`.
-**Stand (31.12.): Buch und Wasser freigegeben. Testbilder in `was-waehlst-du/testbilder/hallenbad/`.** Keine Stimme, kein Geräusch gemacht.
+**Stand (31.12.): Buch, Wasser, Figuren und Schluss freigegeben. Stumme Vorschau und Prüferbericht in `was-waehlst-du/vorschau/`.** Keine Stimme, kein Geräusch gemacht.
 
 <!--LAENGE-->
 Länge geschätzt: **1:47,7**. Davon weit 34%, halb 48%, nah 18%. Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst.
