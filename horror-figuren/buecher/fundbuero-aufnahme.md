@@ -1,5 +1,10 @@
 # Aufnahmeliste `fundbuero`
 
+## ZUERST LESEN: Neue erste Sätze (31.12.2026, vom Büro bestätigt)
+Vor der Aufnahme eintragen in: Buch, diese Liste samt JSON, Untertitel. Zeichenzahl neu zählen. Sonst wird der alte Satz aufgenommen. Grund: Watchtime-Regel 29.
+- Bild 2, Erzählstimme. Alt: „Ein Mann beschreibt einen Ring. Nele trägt ihn noch am Finger.“
+- **Neu: „Ein Mann will einen Ring abholen. Nele trägt ihn noch am Finger.“**
+
 **Noch nichts aufgenommen, nichts erzeugt. Erst nach der Freigabe.** Alles steht genauso maschinenlesbar in `fundbuero-aufnahme.json`.
 
 ## Stimmen (Vorschlag, nur nach der Beschreibung ausgesucht, nicht angehört)
