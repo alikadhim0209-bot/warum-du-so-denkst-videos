@@ -162,11 +162,11 @@ Der Film läuft in Echtzeit, von 23:52 Uhr bis kurz vor Mitternacht. Zu lesen is
   - Ton: Herzrasen (Handy) setzt ein
 - **29** · 2:00 · halbweit · 6.0 s · *Jonas stolpert zum Spiegel über dem Waschbecken und zieht die Lippe zur Seite. Hinten ist nichts mehr. Der Zahn sitzt jetzt weiter vorn. Im Spiegel steht der Mann hinter ihm und lächelt.*
   - Ton: Schritte, Hahn tropft, Herzrasen (Handy)
-- **30** · 2:06 · halbweit · 4.2 s · *Jonas weicht zurück bis an den Stuhl und sinkt auf die Kante. Der Mann rückt ihm das Papiertuch um den Hals zurecht, sehr sorgfältig.*
+- **30** · 2:06 · halbweit · 4.2 s · *Jonas weicht zurück bis an den Stuhl und sinkt auf die Kante. Der Mann zieht ihm die Kapuze gerade, sehr sorgfältig.*
   - **Jonas:** [scared] Zweimal was?
   - **Der Arzt:** [gently] Einmal fehlt noch.
   - *(danach stumm 0.8 s)*
-  - Ton: Papier, Herzrasen (Handy)
+  - Ton: Stoff, Herzrasen (Handy)
 
 ### 4. Heute hat keiner Dienst, 2:10
 - **31** · 2:10 · halbweit · 1.9 s · *Jonas’ Handy leuchtet auf und schrillt auf der Metallablage. Beide fahren zusammen.*
@@ -243,7 +243,7 @@ Der Film läuft in Echtzeit, von 23:52 Uhr bis kurz vor Mitternacht. Zu lesen is
   - Ton: SCHRECK: Zähne schnappen, Schreckschlag, verzerrter Schrei, Haut spannt nass
 - **54** · 3:40 · halbweit · 2.8 s · *Jonas stolpert rückwärts in die Stuhlreihe und hält sich den Kiefer. Es klackt weiter, ganz ruhig.*
   - Ton: Stühle, Klack, Klack, Herzrasen (Handy)
-- **55** · 3:43 · halbweit · 5.2 s · *Gummischuhe kommen den Flur herunter, langsam. Jonas kriecht hinter das Aquarium und macht sich klein. Durch das Wasser sieht man den hellen Bogen.*
+- **55** · 3:43 · halbweit · 5.2 s · *Gummischuhe kommen den Flur herunter, langsam. Jonas hockt sich neben das Aquarium und macht sich klein. Durch das Wasser sieht man den hellen Bogen.*
   - Ton: Schritte in Gummischuhen, Schlüssel klirren im Takt, Herzrasen (Handy)
 - **56** · 3:48 · weit · 3.6 s · *Der Schatten des Mannes schiebt sich über den Boden des Wartezimmers, bleibt stehen und geht weiter.*
   - Ton: Schritte, Stille, Schritte
@@ -251,7 +251,7 @@ Der Film läuft in Echtzeit, von 23:52 Uhr bis kurz vor Mitternacht. Zu lesen is
   - Ton: Klack, sehr laut in der Stille. Herzrasen (Handy) reißt ab
 - **58** · 3:55 · halbweit · 2.8 s · *Die blauen Gummischuhe bleiben stehen. Dann drehen sie sich um.*
   - Ton: Sohlen quietschen auf nassem Boden
-- **59** · 3:58 · weit · 5.8 s · *Der Mann steht im Bogen zum Flur, die Hände gefaltet. Er kommt nicht näher. Hinter dem Aquarium richtet Jonas sich auf.*
+- **59** · 3:58 · weit · 5.8 s · *Der Mann steht im Bogen zum Flur, die Hände gefaltet. Er kommt nicht näher. Neben dem Aquarium richtet Jonas sich auf.*
   - **Der Arzt:** [soothing] Keine Angst. Er probiert nur, ob er schon durchpasst.
   - *(danach stumm 1.2 s)*
   - Ton: Aquarium
@@ -262,7 +262,7 @@ Der Film läuft in Echtzeit, von 23:52 Uhr bis kurz vor Mitternacht. Zu lesen is
   - **Der Arzt:** [quietly] Der erste. Von jemand anderem.
   - *(danach stumm 1.6 s)*
   - Ton: Tiefer Schlag nach dem Satz
-- **61** · 4:10 · halbweit · 4.5 s · *Der Mann setzt sich zwei Stühle weiter, wie ein Patient, der wartet.*
+- **61** · 4:10 · halbweit · 4.5 s · *Der Mann setzt sich in die Stuhlreihe, wie ein Patient, der wartet.*
   - **Der Arzt:** Wer neben ihm die Zahl sagt, zu dem kommt er.
   - *(danach stumm 0.5 s)*
   - Ton: Stuhl knarrt
@@ -315,7 +315,7 @@ Der Film läuft in Echtzeit, von 23:52 Uhr bis kurz vor Mitternacht. Zu lesen is
 - **72** · 5:10 · ab Hüfte · 2.6 s · ***SCHRECK 5:** Jonas drängt sich an ihm vorbei und rennt los. Eine rissige Hand schießt in seine Kapuze und reißt ihn zurück, sein Gesicht schnellt auf uns zu. Der Mund sagt freundlich die nächste Zahl.*
   - **Jonas:** [flat] Vier.
   - Ton: SCHRECK: Stoff reißt straff, Schreckschlag, Geigen reißen, Einatmen. Danach trocken das Wort
-- **73** · 5:13 · weit · 8.8 s · *Jonas reißt sich los und wirft den Putzwagen um. Eimer krachen zwischen die beiden, Wasser läuft über den Boden.*
+- **73** · 5:13 · weit · 8.8 s · *Jonas reißt sich los. Der Mann versperrt den Weg zur Haustür. Jonas wirft den Putzwagen um. Eimer krachen zwischen die beiden, Wasser läuft über den Boden.*
   - **Jonas (erzählt):** Wer die Zahl dreimal sagt, ist verloren. Zweimal habe ich sie gesagt. Und jetzt zählt mein Mund von allein.
   - Ton: Blecheimer krachen, Wasser, Schritte
 - **74** · 5:22 · halbweit · 3.4 s · *Jonas zieht die Schiebetür zu und klemmt den Hocker davor.*
@@ -485,7 +485,7 @@ Keine Tafel, kein Schwarz, kein Hinweis „Teil 2 folgt“ am Ende. Teil 2 und 3
 ## Figuren (alle neu)
 Drei Stimmen, zwei handelnde Figuren. Vor dem Bauen Register in `bau/koepfe.py` und `film/vergleich.py`.
 
-1. **Jonas, 26.** Jung und hübsch: ovales Gesicht mit klarem, eher schmalem Kiefer und Grübchen im Kinn, große dunkelbraune Augen mit klarem Lichtpunkt, dichte, leicht geschwungene Brauen, gerade Nase, volle Unterlippe, zwei kleine Leberflecke am rechten Hals. Warme, hellbraune Haut, überall derselbe Ton. Dunkelbraunes, dichtes, welliges Haar, das in die Stirn fällt, an den Seiten kürzer. Mittelgroß, schlank. **Rostoranger Kapuzenpullover**, weißes T-Shirt am Kragen, dunkelblaue Jeans, helle Turnschuhe. Bis Teil 2 ein Papiertuch um den Hals. Keine Augenringe, keine Stoppeln. Glatte Wangen sind wichtig, damit man die Erhebung unter der Haut sieht.
+1. **Jonas, 26.** Jung und hübsch: ovales Gesicht mit klarem, eher schmalem Kiefer und Grübchen im Kinn, große dunkelbraune Augen mit klarem Lichtpunkt, dichte, leicht geschwungene Brauen, gerade Nase, volle Unterlippe, zwei kleine Leberflecke am rechten Hals. Warme, hellbraune Haut, überall derselbe Ton. Dunkelbraunes, dichtes, welliges Haar, das in die Stirn fällt, an den Seiten kürzer. Mittelgroß, schlank. **Rostoranger Kapuzenpullover**, weißes T-Shirt am Kragen, dunkelblaue Jeans, helle Turnschuhe. Keine Augenringe, keine Stoppeln. Glatte Wangen sind wichtig, damit man die Erhebung unter der Haut sieht.
    *Stimme:* junger Mann, warm, wach. Drei Arten: Gespräch, ruhiges Erzählen, und **das Zählen: leer, freundlich, ohne Gefühl**, während die Augen Angst haben.
 2. **Der falsche Zahnarzt, R. Kolbe, wirkt wie 48.** Nicht hässlich, aber etwas stimmt nicht: zu ruhig, zu nah, lächelt nur mit dem Mund. Groß und schwer, breite, hängende Schultern, **langer, kräftiger Hals** (wichtig für den Schluss). Breites, flaches Gesicht, runde Stirn, helle Haut mit vielen Sommersprossen, kleine hellgraue Augen mit schweren Lidern und Schatten darunter, helle Wimpern, breite kurze Nase, schmaler Mund, glatt rasiert. Rotblondes, dünnes Haar, sauber gescheitelt. **Lupenbrille mit Lämpchen: Dahinter sind seine Augen riesig, ohne sie klein und müde.** Weißer Arztkittel, zu eng, Ärmel zu kurz, fremdes Schild „DR. ILMRATH“, darunter dunkelgrünes Hemd mit offenem Kragen, graue Hose, blaue Gummischuhe. Hellblaue Handschuhe bis Bild 64, darunter rote, rissige Hände vom Putzen.
    *Stimme:* Mann um 50, weich, leise, höflich, erschöpft. Nur beim Verbessern scharf und blitzschnell.

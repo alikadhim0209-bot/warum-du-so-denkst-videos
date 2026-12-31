@@ -31,7 +31,7 @@ Vor dem Rechnen je Ort ein Testbild, dazu Probebilder: Jonas’ Gesicht und Hand
 | Was | Teil 1 | Teil 2 | Teil 3 |
 |---|---|---|---|
 | Zahn | bei Jonas, erst hinten, ab Bild 27 vorn am Kinn | bei Jonas, ab Bild 70 zählt der Mund | bis Bild 88 bei Jonas, ab Bild 89 bei Kolbe. Danach sind Jonas’ Wangen glatt |
-| Papiertuch um Jonas’ Hals | da | reißt in Bild 40 ab, liegt am Stuhl | liegt dort |
+| Ablage | steht südlich am Stuhl | umgekippt ab Bild 40, liegt an der Südwand | liegt dort |
 | Lupenbrille | unten, auf der Stirn ab Bild 6, unten ab Bild 11, auf der Stirn ab Bild 16, unten ab Bild 36 | unten, ab Bild 64 liegt sie auf dem Stuhl im Wartezimmer | liegt dort, Kolbe ohne Brille |
 | Handschuhe | an | aus ab Bild 64 | keine, rissige Hände |
 | Handy | auf der Ablage, ab Bild 33 rechte Hand | ab Bild 37 unter dem Schrank | ab Bild 75 rechts, ab Bild 79 auf dem Schrank, bleibt dort |
@@ -58,7 +58,7 @@ Vor dem Rechnen je Ort ein Testbild, dazu Probebilder: Jonas’ Gesicht und Hand
 | 5 | 0:17 | 3.4 | ab Hüfte | Jonas hebt den Kopf von der Stütze. | **Über den Arzt auf Jonas:** Über die Schulter des Arztes. | Kopf und Schultern heben sich zusammen, Hände bleiben auf den Lehnen | 4, 5, 12 | 21, 22 |
 | 6 | 0:20 | 3.0 | ab Hüfte | Der Mann schiebt die Lupenbrille auf die Stirn. Dahinter sind seine Augen klein, hellgrau und müde. Auf seinem Kittel das Schild „DR. ILMRATH“. | **Über Jonas auf den Arzt:** Über Jonas’ Schulter, leicht von unten. | Daumen und Zeigefinger am Brillengestell, Glas bleibt frei | 4, 5, 12 | 2, 22, 58, 92 |
 | 7 | 0:23 | 5.5 | weit | Der Mann geht zur Tür, dreht den Schlüssel um und steckt den dicken Schlüsselbund an seinen Gürtel. Jonas sieht vom Stuhl aus zu. | **Tür zum Flur:** Weit, Tür links im Bild, Jonas vorn angeschnitten. | Schlüsselkopf flach zwischen Daumen und Zeigefinger, dreht mit der Hand. Bund hängt am Karabiner | 4, 5, 12 | 10, 12, 14, 42 |
-| 8 | 0:28 | 4.9 | weit | Die Straße im Regen. Ein altes Haus, alle Fenster dunkel, nur eines im Erdgeschoss hinter Gittern hell. Neben der Glastür ein Schild „ZAHNARZT DR. ILMRATH“, darunter ein Zettel von Hand: „NOTDIENST“. | **Haus von außen:** Weit über die nasse Straße (Weltbild), ganz langsam heran. | Keine Figur außer zwei Schatten hinter dem Vorhang | 4, 5, 8, 13, 14, 15, 16 | 35, 36, 62, 69 |
+| 8 | 0:28 | 4.9 | weit | Die Straße im Regen. Ein altes Haus, alle Fenster dunkel, nur eines im Erdgeschoss hinter Gittern hell. Neben der Glastür ein Schild „ZAHNARZT DR. ILMRATH“, darunter ein Zettel von Hand: „NOTDIENST“. | **Haus von außen:** Weit über die nasse Straße (Weltbild), ganz langsam heran. | Keine Figur zu sehen | 4, 5, 8, 13, 14, 15, 16 | 35, 36, 62, 69 |
 
 ### 2. Er bewegt sich
 
@@ -71,7 +71,7 @@ Vor dem Rechnen je Ort ein Testbild, dazu Probebilder: Jonas’ Gesicht und Hand
 | 13 | 0:50 | 4.4 | ab Hüfte | Jonas fährt hoch, die Hand am Kiefer. | **Von vorn auf Jonas:** Halbnah von vorn, Lampe am oberen Rand. | Hand liegt außen am Unterkiefer | 4, 5, 12 | 1, 16, 40 |
 | 14 | 0:54 | 4.9 | halbweit | An der Wand leuchtet groß ein Röntgenbild. Beide stehen im blauen Schein, Jonas sitzt auf der Kante des Stuhls. | **Bildschirm:** Halbweit, Bildschirm hinten in der Mitte, die beiden davor. | Arme locker, Atmen, Blinzeln | 4, 5, 12, 13 | 19, 32, 57 |
 | 15 | 0:59 | 2.6 | nah | Das Röntgenbild: zwei saubere Zahnreihen. Darunter, quer im Kiefer, ein fremder kleiner Zahn. Seine Wurzeln sind eingerollt wie Finger. | **Röntgenbild:** Gerade von vorn, langsam auf den einen Zahn zu. | Keine Hand, kein Untertitel | 4, 13 | 38, 41, 57 |
-| 16 | 1:02 | 4.2 | halbweit | Der Mann schiebt die Brille auf die Stirn, steht vor dem leuchtenden Bild und legt einen Finger auf den fremden Zahn, fast zärtlich. Genau da klackt es in Jonas’ Mund. | **Bildschirm:** Halbweit, langsam an ihm vorbei auf Jonas zu. | Fingerkuppe liegt flach auf dem Glas | 4, 5, 12, 13 | 8, 19, 74 |
+| 16 | 1:02 | 4.2 | halbweit | Der Mann schiebt die Brille auf die Stirn, steht vor dem leuchtenden Bild und legt einen Finger auf den fremden Zahn, fast zärtlich. Genau da klackt es in Jonas’ Mund. | **Bildschirm:** Halbweit vom Fenster aus, Jonas vorn auf der Kante, der Mann hinten am Bild. | Fingerkuppe liegt flach auf dem Glas | 4, 5, 12, 13 | 8, 19, 74 |
 | 17 | 1:06 | 4.0 | ab Hüfte | Jonas sieht vom Bild zu ihm. Der Mann antwortet nicht, er schaut nur weg. | **Von vorn auf Jonas:** Halbnah von vorn, blaues Licht auf der einen Gesichtshälfte. | Arme locker, Atmen, Blinzeln | 4, 5, 12 | 21, 22 |
 | 18 | 1:10 | 6.3 | halbweit | Der Mann rollt mit dem Hocker ganz nah heran. Vorn unscharf Becher und Gläser. | **Vom Schrank aus:** Zwischen den Dingen auf dem Schrank hindurch. **Danach neu:** Bei Jonas’ Frage hört er auf zu rollen. | Arme locker, Atmen, Blinzeln | 4, 5, 12 | 35, 21 |
 | 19 | 1:16 | 3.4 | ab Hüfte | Er lächelt nur mit dem Mund. | **Über Jonas auf den Arzt:** Über Jonas’ Schulter. | Arme locker, Atmen, Blinzeln | 4, 5, 12 | 22, 58 |
@@ -90,7 +90,7 @@ Vor dem Rechnen je Ort ein Testbild, dazu Probebilder: Jonas’ Gesicht und Hand
 | 27 | 1:54 | 2.4 | nah | SCHRECK 2: KLACK. Jonas’ Kiefer schlägt zu. Unter der Haut gleitet etwas Hartes vom Ohr nach vorn bis zum Kinn. | **Wange:** Nah von der Seite, Kamera zuckt. | Haut bleibt heil, eine kleine runde Erhebung mit weichem Schatten. Kein Blut | 4, 5, 12 | 22, 24, 41, 100 |
 | 28 | 1:57 | 3.2 | ab Hüfte | Jonas keucht und tastet nach der Stelle. Hinter ihm atmet der Mann auf. | **Von vorn auf Jonas:** Halbnah von vorn, der Mann unscharf dahinter. | Finger liegen außen am Kiefer | 4, 5, 12 | 1, 16, 40 |
 | 29 | 2:00 | 6.0 | halbweit | Jonas stolpert zum Spiegel über dem Waschbecken und zieht die Lippe zur Seite. Hinten ist nichts mehr. Der Zahn sitzt jetzt weiter vorn. Im Spiegel steht der Mann hinter ihm und lächelt. | **Waschbecken:** Halbweit schräg auf den Spiegel, echt aus der Szene gerechnet. | Linke Hand stützt sich flach auf den Beckenrand, rechter Zeigefinger an der Lippe | 4, 5, 8, 12, 13 | 1, 8, 12, 29 |
-| 30 | 2:06 | 4.2 | halbweit | Jonas weicht zurück bis an den Stuhl und sinkt auf die Kante. Der Mann rückt ihm das Papiertuch um den Hals zurecht, sehr sorgfältig. | **Vom Schrank aus:** Wie zuvor zwischen den Gläsern hindurch. Der Spülbecher mit Wasserzeichen steht vorn. | Zwei Finger am Rand des Papiertuchs, berühren den Hals nicht | 4, 5, 12 | 1, 74, 109 |
+| 30 | 2:06 | 4.2 | halbweit | Jonas weicht zurück bis an den Stuhl und sinkt auf die Kante. Der Mann zieht ihm die Kapuze gerade, sehr sorgfältig. | **Vom Schrank aus:** Wie zuvor zwischen den Gläsern hindurch. Der Spülbecher mit Wasserzeichen steht vorn. | Zwei Finger je Hand am Rand der Kapuze | 4, 5, 12 | 1, 74, 109 |
 
 ### 4. Heute hat keiner Dienst
 
@@ -111,7 +111,7 @@ Vor dem Rechnen je Ort ein Testbild, dazu Probebilder: Jonas’ Gesicht und Hand
 |---|---|---|---|---|---|---|---|---|
 | 37 | 2:35 | 2.3 | ab Hüfte | SCHRECK 3: Der Stuhl kracht nach hinten. Jonas kippt mit, das Handy fliegt aus seiner Hand unter den Schrank. Der Mann hat den Fuß auf dem Pedal. | **Kopfende:** Halbnah am Kopfende, die Kamera kippt mit. | Kopf bleibt auf der Stütze, Hände greifen in die Lehnen. Handy fliegt im Bogen | 4, 5, 12 | 16, 18, 41, 91 |
 | 38 | 2:37 | 6.4 | halbweit | Jonas liegt fast waagerecht. Der Mann steht ruhig daneben. | **Vom Fußende:** Seitlich, ruhige Fahrt um das Fußende. **Danach neu:** Bei „Zahn“ wandert die Erhebung unter der Haut ein Stück. | Arme locker, Atmen, Blinzeln | 4, 5, 12 | 40, 56 |
-| 39 | 2:44 | 4.1 | ab Hüfte | Er bittet, er droht nicht. | **Aus der Lampe heraus:** Halbnah von vorn, Lampe im Rücken. | Arme locker, Atmen, Blinzeln | 4, 5, 12 | 22, 58 |
+| 39 | 2:44 | 4.1 | ab Hüfte | Er bittet, er droht nicht. | **Jonas’ Blick nach oben:** Halbnah von unten, so wie Jonas ihn liegend sieht. | Arme locker, Atmen, Blinzeln | 4, 5, 12 | 22, 58 |
 | 40 | 2:48 | 3.6 | weit | Jonas rollt sich vom Stuhl. Die Ablage kippt, Metall scheppert über den Boden. Er rennt zur Tür und reißt an der Klinke. | **Raum aus der Ecke:** Weit, schwenkt mit. | Beine zuerst vom Stuhl, dann Gewicht auf die Füße. Hand um die Klinke, sie bewegt sich mit | 4, 5, 7, 12, 13 | 12, 13, 14, 95, 96 |
 | 41 | 2:51 | 2.9 | halbweit | Der Mann bleibt am Stuhl stehen und klopft leicht auf den Schlüsselbund an seinem Gürtel. | **Tür zum Flur:** Von der Tür aus, Jonas vorn, der Mann hinten im Licht. | Flache Hand am Bund | 4, 5, 12 | 8, 21 |
 | 42 | 2:54 | 3.8 | weit | Jonas zieht die Schiebetür aus Milchglas auf und rennt durch den kleinen Röntgenraum. Der Mann geht ihm nicht nach. | **Milchglastür:** Weit durch beide Räume, seitliche Mitfahrt. | Hand in der Griffmulde, bis die Tür offen ist | 4, 5, 12 | 12, 14, 104 |
@@ -132,18 +132,18 @@ Vor dem Rechnen je Ort ein Testbild, dazu Probebilder: Jonas’ Gesicht und Hand
 | 52 | 3:33 | 4.0 | halbweit | Jonas tritt ans Aquarium. In der dunklen Scheibe sieht er sich selbst. Langsam dreht er die Wange zum Glas. | **Aquarium:** Halbweit von der Seite, Jonas und sein Spiegelbild. | Eine Hand flach auf dem Schrank unter dem Aquarium | 4, 5, 8, 12, 13 | 8, 29, 41 |
 | 53 | 3:37 | 2.5 | nah | SCHRECK 4: Von innen drückt sich ein ganzes Gebiss gegen seine Wange. Jeder Zahn zeichnet sich unter der Haut ab. Es beißt zu. Die Fische schießen auseinander. | **Spiegelung:** Nah auf die Spiegelung in der Scheibe, echt aus der Szene gerechnet. | Haut spannt wie Stoff über den Zähnen, bleibt heil. Kein Blut | 4, 5, 8, 12 | 24, 29, 41, 100 |
 | 54 | 3:40 | 2.8 | halbweit | Jonas stolpert rückwärts in die Stuhlreihe und hält sich den Kiefer. Es klackt weiter, ganz ruhig. | **Stuhlreihe:** Halbweit, Stühle rutschen. | Er fällt auf einen Stuhl, Gewicht sackt nach | 4, 5, 12 | 1, 15, 40 |
-| 55 | 3:43 | 5.2 | halbweit | Gummischuhe kommen den Flur herunter, langsam. Jonas kriecht hinter das Aquarium und macht sich klein. Durch das Wasser sieht man den hellen Bogen. | **Hinter dem Aquarium:** Halbweit durch das Aquarium, Fische vorn. | Hocke mit Gewicht am Boden, eine Hand am Teppich | 4, 5, 8, 12, 13 | 12, 15, 40, 42 |
+| 55 | 3:43 | 5.2 | halbweit | Gummischuhe kommen den Flur herunter, langsam. Jonas hockt sich neben das Aquarium und macht sich klein. Durch das Wasser sieht man den hellen Bogen. | **Hinter dem Aquarium:** Halbweit durch das Aquarium, Fische vorn. | Hocke mit Gewicht am Boden, eine Hand am Teppich | 4, 5, 8, 12, 13 | 12, 15, 40, 42 |
 | 56 | 3:48 | 3.6 | weit | Der Schatten des Mannes schiebt sich über den Boden des Wartezimmers, bleibt stehen und geht weiter. | **Bogen:** Weit und tief vom Boden aus. | Schatten hat dieselbe Form wie der Mann | 4, 5, 12, 13, 15 | 35, 37 |
 | 57 | 3:51 | 3.6 | ab Hüfte | Jonas hält die Luft an. In seinem Mund klackt es. Er beißt in seinen Ärmel. Klack. | **Hinter dem Aquarium:** Halbnah durch das grüne Wasser. | Unterarm vor dem Mund, Stoff zwischen den Zähnen | 4, 5, 8, 12, 13 | 1, 21, 40, 41 |
 | 58 | 3:55 | 2.8 | halbweit | Die blauen Gummischuhe bleiben stehen. Dann drehen sie sich um. | **Flur, Schuhe:** Tief im Flur, Beine ab dem Knie, dahinter der Bogen. | Erst dreht die Hüfte, dann der Fuß | 4, 5, 12 | 12, 74, 103 |
-| 59 | 3:58 | 5.8 | weit | Der Mann steht im Bogen zum Flur, die Hände gefaltet. Er kommt nicht näher. Hinter dem Aquarium richtet Jonas sich auf. | **Wartezimmer weit:** Weit, Jonas links im Dunkeln, der Mann rechts gegen das Flurlicht. | Finger liegen locker übereinander | 4, 5, 7, 8, 13 | 19, 35, 89 |
+| 59 | 3:58 | 5.8 | weit | Der Mann steht im Bogen zum Flur, die Hände gefaltet. Er kommt nicht näher. Neben dem Aquarium richtet Jonas sich auf. | **Bogen:** Weit vom Flur aus, der Mann von hinten, Jonas klein dahinter. | Finger liegen locker übereinander | 4, 5, 7, 8, 13 | 19, 35, 89 |
 
 ### 7. Dreimal
 
 | Bild | Zeit | s | Größe | Was | Kamera | Griff und Anschluss | Technik | Fehlerliste |
 |---|---|---|---|---|---|---|---|---|
 | 60 | 4:04 | 6.9 | ab Hüfte | Jonas lehnt an der Wand. Er flüstert, um den Zahn nicht zu wecken. | **Jonas im Wartezimmer:** Halbnah, Aquarium hinter ihm. **Danach neu:** Bei der Antwort geht das Aquariumlicht einen Hauch dunkler. | Arme locker, Atmen, Blinzeln | 4, 5, 12 | 21, 22 |
-| 61 | 4:10 | 4.5 | halbweit | Der Mann setzt sich zwei Stühle weiter, wie ein Patient, der wartet. | **Stuhlreihe:** Halbweit gerade auf die Stuhlreihe, beide im Bild. | Er setzt sich mit Gewicht, Hände auf die Knie | 4, 5, 12 | 8, 15 |
+| 61 | 4:10 | 4.5 | halbweit | Der Mann setzt sich in die Stuhlreihe, wie ein Patient, der wartet. | **Über Jonas im Wartezimmer:** Halbweit mit Jonas’ Augen auf den Mann. | Er setzt sich mit Gewicht, Hände auf die Knie | 4, 5, 12 | 8, 15 |
 | 62 | 4:15 | 7.9 | ab Hüfte | Er hebt für jedes Mal einen Finger. | **Arzt im Wartezimmer:** Halbnah, die drei Finger groß und frei vor dunklem Grund, Gesicht dahinter. Nach „Dreimal“ bleiben alle drei kurz stehen. **Danach neu:** Bei jedem Finger klackt Jonas’ Kiefer, er zuckt am Bildrand. | Daumen, Zeigefinger, Mittelfinger, Handgelenk gerade | 4, 5, 12 | 3, 7, 57, 113 |
 | 63 | 4:23 | 5.2 | halbweit | Jonas schiebt sich langsam an der Wand entlang, weg von ihm. | **Teamfoto:** Halbweit, Foto der echten Ärztin zwischen beiden. | Arme locker, Atmen, Blinzeln | 4, 5, 12 | 17, 21, 103 |
 | 64 | 4:28 | 5.9 | ab Hüfte | Er zieht die Handschuhe aus. Darunter rote, rissige Hände vom Putzen. Die Lupenbrille nimmt er ab. | **Arzt im Wartezimmer:** Halbnah, ruhig. **Danach neu:** Bei „Zweimal“ legt er die Handschuhe auf den Nachbarstuhl. | Finger der linken Hand ziehen den rechten Handschuh am Bund, dann umgekehrt | 4, 5, 12 | 1, 7, 92 |
@@ -162,7 +162,7 @@ Vor dem Rechnen je Ort ein Testbild, dazu Probebilder: Jonas’ Gesicht und Hand
 | Bild | Zeit | s | Größe | Was | Kamera | Griff und Anschluss | Technik | Fehlerliste |
 |---|---|---|---|---|---|---|---|---|
 | 72 | 5:10 | 2.6 | ab Hüfte | SCHRECK 5: Jonas drängt sich an ihm vorbei und rennt los. Eine rissige Hand schießt in seine Kapuze und reißt ihn zurück, sein Gesicht schnellt auf uns zu. Der Mund sagt freundlich die nächste Zahl. | **Kapuze:** Halbnah von vorn im Flur, das Gesicht kommt der Kamera entgegen. | Faust fest im Stoff der Kapuze, der Kragen spannt an der Brust, nicht am Hals | 4, 5, 12 | 1, 16, 41, 91, 113 |
-| 73 | 5:13 | 8.8 | weit | Jonas reißt sich los und wirft den Putzwagen um. Eimer krachen zwischen die beiden, Wasser läuft über den Boden. | **Flur lang:** Weit und tief, das Wasser kommt auf die Kamera zu. **Danach neu:** Der Mann steigt vorsichtig über die Eimer, Jonas verschwindet im Röntgenraum. | Beide Hände flach am Wagen, Körper lehnt sich hinein | 4, 5, 8, 12, 13, 15 | 12, 18, 34, 72 |
+| 73 | 5:13 | 8.8 | weit | Jonas reißt sich los. Der Mann versperrt den Weg zur Haustür. Jonas wirft den Putzwagen um. Eimer krachen zwischen die beiden, Wasser läuft über den Boden. | **Flur lang:** Weit und tief, das Wasser kommt auf die Kamera zu. **Danach neu:** Der Mann steigt vorsichtig über die Eimer, Jonas verschwindet im Röntgenraum. | Beide Hände flach am Wagen, Körper lehnt sich hinein | 4, 5, 8, 12, 13, 15 | 12, 18, 34, 72 |
 | 74 | 5:22 | 3.4 | halbweit | Jonas zieht die Schiebetür zu und klemmt den Hocker davor. | **Milchglastür:** Halbweit im Behandlungsraum. | Hand in der Griffmulde bis zum Anschlag, dann beide Hände am Sitz | 4, 5, 12 | 12, 14, 95 |
 | 75 | 5:25 | 3.2 | halbweit | Er kniet sich hin und zieht das Handy unter dem Schrank hervor. Der Bildschirm ist gesprungen, aber hell. | **Unter dem Schrank:** Tief am Boden, Hand vorn, Gesicht dahinter. | Eine Hand stützt sich flach auf, die andere legt vier Finger obenauf und zieht | 4, 5, 12 | 8, 11, 71, 88 |
 | 76 | 5:28 | 7.5 | ab Hüfte | Das Handy am Ohr, auf dem gesprungenen Display steht nur kurz „110“. Jemand hebt ab. Jonas will um Hilfe bitten und kann nur zählen. Dann wird das Display schwarz. | **Jonas am Handy:** Halbnah von vorn, Schiebetür hinter ihm. Ernst gespielt, kein Witz. **Danach neu:** Bei „Zahlen“ löst sich eine Träne, nach „Elf“ wird das Display schwarz. | Handy rechts, Daumen und Finger an den Kanten | 4, 5, 12 | 2, 23, 75, 94 |
@@ -219,6 +219,7 @@ Vor dem Rechnen je Ort ein Testbild, dazu Probebilder: Jonas’ Gesicht und Hand
 | Vom Fußende (3) | 4, 23, 38 |
 | Tür zum Flur (3) | 7, 41, 95 |
 | Haustür von außen (3) | 44, 100, 101 |
+| Bogen (3) | 56, 59, 67 |
 | Kopfende (2) | 1, 37 |
 | Über den Arzt auf Jonas (2) | 5, 9 |
 | Bildschirm (2) | 14, 16 |
@@ -227,21 +228,19 @@ Vor dem Rechnen je Ort ein Testbild, dazu Probebilder: Jonas’ Gesicht und Hand
 | Beide hintereinander (2) | 25, 87 |
 | Vom Fenster aus (2) | 26, 83 |
 | Milchglastür (2) | 42, 74 |
-| Wartezimmer weit (2) | 46, 59 |
 | Teamfoto (2) | 47, 63 |
 | Automat (2) | 48, 50 |
 | Jonas im Wartezimmer (2) | 51, 60 |
 | Aquarium (2) | 52, 69 |
-| Stuhlreihe (2) | 54, 61 |
 | Hinter dem Aquarium (2) | 55, 57 |
-| Bogen (2) | 56, 67 |
+| Über Jonas im Wartezimmer (2) | 61, 66 |
 | Arzt im Wartezimmer (2) | 62, 64 |
 | Durch das Gitterfenster (2) | 65, 84 |
 | Von der Seite auf Jonas (2) | 78, 85 |
 | Haustür von innen (2) | 99, 103 |
 | Jonas hinter Glas (2) | 104, 105 |
 
-Nur einmal kommen vor: 8, 12, 15, 20, 27, 29, 31, 32, 39, 45, 49, 53, 58, 66, 68, 70, 71, 72, 75, 76, 77, 80, 88, 91, 92, 93, 94, 96, 98, 102, 106.
+Nur einmal kommen vor: 8, 12, 15, 20, 27, 29, 31, 32, 39, 45, 46, 49, 53, 54, 58, 68, 70, 71, 72, 75, 76, 77, 80, 88, 91, 92, 93, 94, 96, 98, 102, 106.
 
 ## Geräusche
 Geprüft gegen beide Listen im privaten Repo (`klaenge/` auf `claude/affectionate-gates-2uiy6z`, `zentrale/sounds` auf `claude/bold-cerf-z1u105`). Nur nach Namen geprüft, noch nicht angehört.
@@ -264,7 +263,7 @@ Geprüft gegen beide Listen im privaten Repo (`klaenge/` auf `claude/affectionat
 | Schläge gegen Glas | `alltag-hand_nasses_blech`, `faust_tuer_1` leise |
 | Aquarium | `alltag-suppe_blubbert` und `raum-brunnen_plaetschert`, beide sehr leise |
 | Nummernstreifen | `foto_druck_1`, `papier`, `alltag-papier_zerreissen` |
-| Handschuhe, Papiertuch, Kapuze | `alltag-luftballon_quietscht_1` kurz, `alltag-papier_leicht`, `alltag-naht_reissen`, `stoff` |
+| Handschuhe, Kapuze | `alltag-luftballon_quietscht_1` kurz, `alltag-papier_leicht`, `alltag-naht_reissen`, `stoff` |
 | Haut spannt über Zähnen | `gesicht_verformt_1`, `effekt-schlamm_loest` |
 | Gebiss schnappt | `monster-zaehne_schnappen`, `maul_schnappen_1`, `effekt-kiefer_krachen` |
 | Hals knackt | `knochen_brechen_1`, `knochen_brechen_2` |

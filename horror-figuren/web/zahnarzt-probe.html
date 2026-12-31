@@ -3,5 +3,5 @@
 <script type=module>
 await document.fonts.load('800 60px Mont'); const R = await import('/regie-zahnarzt.js');
 // Pruefseite: zelle({ n:'Name der Einstellung oder Probe', t:Sekunden, w, h })
-window.zelle = (o) => R.bild(o); window.namen = () => R.namen(); window.bereit = true;
+window.R = R; window.zelle = (o) => R.bild(o); window.namen = () => R.namen(); window.bereit = true;
 </script>

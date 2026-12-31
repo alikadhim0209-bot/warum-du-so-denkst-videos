@@ -133,12 +133,12 @@ Davor jeweils 0,5 bis 2,6 Sekunden fast still, nie ganz tot. Ausnahme Nr. 1: Der
 | 2 | {mz(te[1])} bis {mz(te[2])} | {mz(tl[1])} | Stuhl kracht nach hinten | Jonas’ Mund zählt von allein. Wie hält er ihn auf? |
 | 3 | {mz(te[2])} bis {mz(te[3])} | {mz(tl[2])} | Hand in der Kapuze | keine, Schluss auf dem Schrei |
 
-Keine Tafel, kein Schwarz, kein Hinweis „Teil 2 folgt“ am Ende. Teil 2 und 3 erklären sich in ihrem ersten Erzählsatz selbst (Bild {n('Er ist kein Arzt')} und {n('Wer die Zahl dreimal sagt')}). Zeiten gerechnet mit 13 Zeichen je Sekunde, 0,55 Sekunden je Zeile und kleinen Pausen zwischen den Zahlen, nach der Aufnahme neu messen. Erlaubt sind 2:30 bis 2:58. **Reserve:** In Teil 1 und 2 dürfen diese stummen Stellen nach der Aufnahme zusammen um je rund 6 Sekunden wachsen: Teil 1 Bild {n('füllt den Spülbecher')} (+1,5), {n('stolpert zum Spiegel')} (+1,5), {n('Blick: das Schild')} (+1,5), {n('Er hat jedes Wort')} (+1,5). Teil 2 Bild {n('weicht rückwärts hinein')} (+1), {n('kriecht hinter')} (+2), {n('Der Schatten des Mannes')} (+1,5), {n('hält die Luft an')} (+1,5).
+Keine Tafel, kein Schwarz, kein Hinweis „Teil 2 folgt“ am Ende. Teil 2 und 3 erklären sich in ihrem ersten Erzählsatz selbst (Bild {n('Er ist kein Arzt')} und {n('Wer die Zahl dreimal sagt')}). Zeiten gerechnet mit 13 Zeichen je Sekunde, 0,55 Sekunden je Zeile und kleinen Pausen zwischen den Zahlen, nach der Aufnahme neu messen. Erlaubt sind 2:30 bis 2:58. **Reserve:** In Teil 1 und 2 dürfen diese stummen Stellen nach der Aufnahme zusammen um je rund 6 Sekunden wachsen: Teil 1 Bild {n('füllt den Spülbecher')} (+1,5), {n('stolpert zum Spiegel')} (+1,5), {n('Blick: das Schild')} (+1,5), {n('Er hat jedes Wort')} (+1,5). Teil 2 Bild {n('weicht rückwärts hinein')} (+1), {n('hockt sich neben')} (+2), {n('Der Schatten des Mannes')} (+1,5), {n('hält die Luft an')} (+1,5).
 
 ## Figuren (alle neu)
 Drei Stimmen, zwei handelnde Figuren. Vor dem Bauen Register in `bau/koepfe.py` und `film/vergleich.py`.
 
-1. **Jonas, 26.** Jung und hübsch: ovales Gesicht mit klarem, eher schmalem Kiefer und Grübchen im Kinn, große dunkelbraune Augen mit klarem Lichtpunkt, dichte, leicht geschwungene Brauen, gerade Nase, volle Unterlippe, zwei kleine Leberflecke am rechten Hals. Warme, hellbraune Haut, überall derselbe Ton. Dunkelbraunes, dichtes, welliges Haar, das in die Stirn fällt, an den Seiten kürzer. Mittelgroß, schlank. **Rostoranger Kapuzenpullover**, weißes T-Shirt am Kragen, dunkelblaue Jeans, helle Turnschuhe. Bis Teil 2 ein Papiertuch um den Hals. Keine Augenringe, keine Stoppeln. Glatte Wangen sind wichtig, damit man die Erhebung unter der Haut sieht.
+1. **Jonas, 26.** Jung und hübsch: ovales Gesicht mit klarem, eher schmalem Kiefer und Grübchen im Kinn, große dunkelbraune Augen mit klarem Lichtpunkt, dichte, leicht geschwungene Brauen, gerade Nase, volle Unterlippe, zwei kleine Leberflecke am rechten Hals. Warme, hellbraune Haut, überall derselbe Ton. Dunkelbraunes, dichtes, welliges Haar, das in die Stirn fällt, an den Seiten kürzer. Mittelgroß, schlank. **Rostoranger Kapuzenpullover**, weißes T-Shirt am Kragen, dunkelblaue Jeans, helle Turnschuhe. Keine Augenringe, keine Stoppeln. Glatte Wangen sind wichtig, damit man die Erhebung unter der Haut sieht.
    *Stimme:* junger Mann, warm, wach. Drei Arten: Gespräch, ruhiges Erzählen, und **das Zählen: leer, freundlich, ohne Gefühl**, während die Augen Angst haben.
 2. **Der falsche Zahnarzt, R. Kolbe, wirkt wie 48.** Nicht hässlich, aber etwas stimmt nicht: zu ruhig, zu nah, lächelt nur mit dem Mund. Groß und schwer, breite, hängende Schultern, **langer, kräftiger Hals** (wichtig für den Schluss). Breites, flaches Gesicht, runde Stirn, helle Haut mit vielen Sommersprossen, kleine hellgraue Augen mit schweren Lidern und Schatten darunter, helle Wimpern, breite kurze Nase, schmaler Mund, glatt rasiert. Rotblondes, dünnes Haar, sauber gescheitelt. **Lupenbrille mit Lämpchen: Dahinter sind seine Augen riesig, ohne sie klein und müde.** Weißer Arztkittel, zu eng, Ärmel zu kurz, fremdes Schild „DR. ILMRATH“, darunter dunkelgrünes Hemd mit offenem Kragen, graue Hose, blaue Gummischuhe. Hellblaue Handschuhe bis Bild {n('Er zieht die Handschuhe aus')}, darunter rote, rissige Hände vom Putzen.
    *Stimme:* Mann um 50, weich, leise, höflich, erschöpft. Nur beim Verbessern scharf und blitzschnell.
@@ -242,7 +242,7 @@ Vor dem Rechnen je Ort ein Testbild, dazu Probebilder: Jonas’ Gesicht und Hand
 | Was | Teil 1 | Teil 2 | Teil 3 |
 |---|---|---|---|
 | Zahn | bei Jonas, erst hinten, ab Bild {sch[1]['n']} vorn am Kinn | bei Jonas, ab Bild {n('Die Stimme ist ganz ruhig')} zählt der Mund | bis Bild {n('Jonas’ Kiefer zittert')} bei Jonas, ab Bild {n('Es kommt sofort')} bei Kolbe. Danach sind Jonas’ Wangen glatt |
-| Papiertuch um Jonas’ Hals | da | reißt in Bild {n('rollt sich vom Stuhl')} ab, liegt am Stuhl | liegt dort |
+| Ablage | steht südlich am Stuhl | umgekippt ab Bild {n('rollt sich vom Stuhl')}, liegt an der Südwand | liegt dort |
 | Lupenbrille | unten, auf der Stirn ab Bild {n('Da ist einer zu viel')}, unten ab Bild {n('setzt die Lupenbrille wieder auf')}, auf der Stirn ab Bild {n('steht vor dem leuchtenden Bild')}, unten ab Bild {n('Er zieht die Lupenbrille herunter')} | unten, ab Bild {n('Er zieht die Handschuhe aus')} liegt sie auf dem Stuhl im Wartezimmer | liegt dort, Kolbe ohne Brille |
 | Handschuhe | an | aus ab Bild {n('Er zieht die Handschuhe aus')} | keine, rissige Hände |
 | Handy | auf der Ablage, ab Bild {n('Jonas nimmt ab')} rechte Hand | ab Bild {sch[2]['n']} unter dem Schrank | ab Bild {n('Er kniet sich hin')} rechts, ab Bild {n('Freiwillig')} auf dem Schrank, bleibt dort |
@@ -285,7 +285,7 @@ Geprüft gegen beide Listen im privaten Repo (`klaenge/` auf `claude/affectionat
 | Schläge gegen Glas | `alltag-hand_nasses_blech`, `faust_tuer_1` leise |
 | Aquarium | `alltag-suppe_blubbert` und `raum-brunnen_plaetschert`, beide sehr leise |
 | Nummernstreifen | `foto_druck_1`, `papier`, `alltag-papier_zerreissen` |
-| Handschuhe, Papiertuch, Kapuze | `alltag-luftballon_quietscht_1` kurz, `alltag-papier_leicht`, `alltag-naht_reissen`, `stoff` |
+| Handschuhe, Kapuze | `alltag-luftballon_quietscht_1` kurz, `alltag-papier_leicht`, `alltag-naht_reissen`, `stoff` |
 | Haut spannt über Zähnen | `gesicht_verformt_1`, `effekt-schlamm_loest` |
 | Gebiss schnappt | `monster-zaehne_schnappen`, `maul_schnappen_1`, `effekt-kiefer_krachen` |
 | Hals knackt | `knochen_brechen_1`, `knochen_brechen_2` |
