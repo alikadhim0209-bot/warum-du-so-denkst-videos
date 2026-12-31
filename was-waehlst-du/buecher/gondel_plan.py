@@ -66,7 +66,7 @@ E = [
   'Sie legt die Finger um den roten Hebel. Sie zieht noch nicht.','zerrissen','Metall klickt am Hebel, Herz, Geigen'),
  (.25,1.7,'weit',[('du','Mach ich A und öffne die Tür? Oder B, und wir warten und frieren weiter? Schreib es, schnell!','flüstert, drängend',0)],
 '**Die Wahl.** Blick quer durch die Kabine, von der Fensterseite: links DU mit der Hand am Hebel, hinter ihr an der Tür der RETTER, rechts JONAS. Bei „A“ näher zu Hebel und Tür, bei „B“ näher zu JONAS, dann wieder weit. Kleine Schrift „A Tür auf“ links, „B Tür zu“ rechts. Die FRAU ist hier nicht im Bild.',
-  'Hand bleibt am Hebel. Er bewegt sich einen Fingerbreit, dann hält sie inne.','sie weiß es nicht','Herz rast, Klopfen wird schneller, ein Ton steigt an'),
+  'Sie hat sich zur Kabine umgedreht und umgegriffen: Hier liegt die rechte Hand am Hebel, in E19 und E21 die linke. Er bewegt sich einen Fingerbreit, dann hält sie inne.','sie weiß es nicht','Herz rast, Klopfen wird schneller, ein Ton steigt an'),
  (2.6,0,'halb',[],
   'Das Licht bleibt an. Eine Böe drückt Schnee gegen alle Scheiben, alles draußen wird weiß, auch sein Gesicht verschwindet darin. Das Klopfen hört auf. Der Schnee rutscht an der Türscheibe herunter: **Dort steht niemand mehr.** Nur der Abdruck seiner Hand im Eis.',
   'DU beugt sich langsam zur Türscheibe vor, die Hand noch am Hebel. Die Gondel schwingt aus.','hofft kurz, atmet aus. Ihre Wolke steht im Licht','Böe wie eine Wand, dann Klopfen **weg**. 1,5 s fast still: nur ihr Atem, Schnee rutscht über Glas'),
