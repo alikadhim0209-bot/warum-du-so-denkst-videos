@@ -50,6 +50,9 @@ Am Wort hängen Untertitel, Lippen und die Bildwechsel in E2, E3, E5, E9, E10, E
 - E17: „A Balkon“ und „B Tür“ nicht auf ihrem Haar.
 - E14: Hände am Türrahmen prüfen.
 - E19, E20, E21 neu rechnen: Zähne und Stäbe sind nach der Vorschau geändert. Alle Einstellungen mit Balkon mitprüfen, das Geländer hat ein neues Material.
+- Jacke: Taille wirkt abgeschnürt, dunkler Fleck auf der Brust (rund 19 s und 77 s). Gerade und locker fallen lassen, Schatten weich.
+- Gesicht: Ab „Gestern stand da einer“ wächst die Angst sichtbar. Augen größer, Atem schneller, Blick springt zum Balkon.
+- 6,7 bis 11,5 s ist fast nur das Handy zu sehen. Bei „zwei Gäste verschwunden“ kurz zum Hemd oder Balkon schneiden, dann zurück.
 
 ## Geräusche
 „Sammlung“ = `zentrale/sounds` im privaten Repo, „Horror“ = `klaenge` dort. Nur nach Namen ausgesucht, **noch nichts angehört**. Klangdateien nie in dieses öffentliche Repo legen. „(neu)“ steht in der Liste der fehlenden Geräusche im Buch.
@@ -80,6 +83,7 @@ Am Wort hängen Untertitel, Lippen und die Bildwechsel in E2, E3, E5, E9, E10, E
 | E18 | 1:13,7 | Ein Koffer rollt über Fliesen (neu) | – | 1,9 s, sonst nichts |
 | E19 | 1:16,0 | Das Geländer schlägt zu (neu) | – | **Stärkster Schreck,** 0,2 s bis zum Aufschlag. Dazu `schreck_schlag_2` und `geigen_reissen_2` (Horror) |
 | E19 | 1:16,4 | Das Geländer schlägt zu (neu) | – | zweiter Teil: nasses Schlucken, die Birnen klirren |
+| E19 | 1:16,0 | – | – | Koffer splittert bei 0,7 s, ein kleines Rad springt heraus und rollt ab 1,0 s. Geräusch noch nicht ausgesucht |
 | E20 | 1:17,1 | Fliesen klappern (neu) | – | läuft unter ihr durch, bis 0,45 s |
 | E20 | 1:17,3 | Eisenstäbe schießen aus Stein (neu) | – | sehr schnell nacheinander |
 | E21 | 1:18,1 | Klappstuhl aus Holz (neu) | – | klack, klack bei etwa 0,4 und 0,75 s |
