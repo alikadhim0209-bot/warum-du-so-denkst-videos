@@ -1,0 +1,868 @@
+[
+{
+"wort": "Anton",
+"nr": 1,
+"versatz": 0,
+"name": "alltag-amb_wohnung",
+"laut": -30,
+"dauer": 3.1,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Und",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-amb_buero",
+"laut": -28,
+"dauer": 2.6,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Du",
+"nr": 1,
+"versatz": -0.1,
+"name": "raum-voegel_garten",
+"laut": -27,
+"dauer": 11.38,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Anton",
+"nr": 2,
+"versatz": -0.1,
+"name": "alltag-amb_wohnung",
+"laut": -30,
+"dauer": 11.3,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Dann",
+"nr": 1,
+"versatz": -0.1,
+"name": "raum-einkaufsstrasse",
+"laut": -28,
+"dauer": 2.59,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "In",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-amb_buero",
+"laut": -27,
+"dauer": 5.94,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Und",
+"nr": 3,
+"versatz": -0.1,
+"name": "alltag-amb_wohnung",
+"laut": -30,
+"dauer": 4.41,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Dann",
+"nr": 2,
+"versatz": -0.1,
+"name": "raum-einkaufsstrasse",
+"laut": -28,
+"dauer": 8.8,
+"optionen": {
+"a": 8
+},
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Vor",
+"nr": 1,
+"versatz": -0.1,
+"name": "raum-klasse_still",
+"laut": -28,
+"dauer": 27.41,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Später",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-amb_wohnung",
+"laut": -30,
+"bis": "ende",
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Anton",
+"nr": 1,
+"versatz": 0,
+"name": "musik-schleich",
+"laut": -22,
+"dauer": 5.31,
+"optionen": {
+"a": 0.1
+},
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Du",
+"nr": 1,
+"versatz": -0.1,
+"name": "musik-verspielt_1",
+"laut": -23,
+"dauer": 11.38,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Anton",
+"nr": 2,
+"versatz": -0.1,
+"name": "musik-schleich",
+"laut": -22,
+"dauer": 13.5,
+"optionen": {
+"a": 8
+},
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "In",
+"nr": 1,
+"versatz": -0.1,
+"name": "musik-froehlich_ukulele",
+"laut": -22,
+"dauer": 9.95,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Dann",
+"nr": 2,
+"versatz": -0.1,
+"name": "musik-spannung_1",
+"laut": -22,
+"dauer": 13.12,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Die",
+"nr": 5,
+"versatz": -0.1,
+"name": "musik-schleich",
+"laut": -23,
+"dauer": 5.8,
+"optionen": {
+"a": 14
+},
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Der",
+"nr": 5,
+"versatz": -0.1,
+"name": "musik-spannung_1",
+"laut": -24,
+"dauer": 4.56,
+"optionen": {
+"a": 12
+},
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Anton",
+"nr": 5,
+"versatz": -0.1,
+"name": "musik-verspielt_1",
+"laut": -23,
+"dauer": 6.71,
+"optionen": {
+"a": 10
+},
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Später",
+"nr": 1,
+"versatz": -0.1,
+"name": "musik-warm_1",
+"laut": -21,
+"bis": "ende",
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Anton",
+"nr": 1,
+"versatz": 0.03,
+"name": "alltag-papier_schieben",
+"laut": -7
+},
+{
+"wort": "heimlich",
+"nr": 1,
+"versatz": 0.15,
+"name": "effekt-plopp",
+"laut": -13
+},
+{
+"wort": "Vertrag",
+"nr": 1,
+"versatz": 0,
+"name": "alltag-papier_leicht",
+"laut": -11
+},
+{
+"wort": "Und",
+"nr": 1,
+"versatz": 0.3,
+"name": "effekt-swish",
+"laut": -14
+},
+{
+"wort": "unterschreibt",
+"nr": 1,
+"versatz": 0.12,
+"name": "effekt-stempel",
+"laut": -4,
+"vorn": true
+},
+{
+"wort": "unterschreibt",
+"nr": 1,
+"versatz": 0.12,
+"name": "effekt-thud",
+"laut": -12
+},
+{
+"wort": "Du",
+"nr": 1,
+"versatz": -0.05,
+"name": "alltag-tuerklingel",
+"laut": -12
+},
+{
+"wort": "Briefe",
+"nr": 1,
+"versatz": 0,
+"name": "alltag-papier_schwer",
+"laut": -9
+},
+{
+"wort": "Kreditkarte",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-ding",
+"laut": -12
+},
+{
+"wort": "unterschreiben",
+"nr": 1,
+"versatz": 0.1,
+"name": "alltag-papier_leicht",
+"laut": -12
+},
+{
+"wort": "Und",
+"nr": 2,
+"versatz": -0.05,
+"name": "effekt-whoosh2",
+"laut": -14
+},
+{
+"wort": "klein",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-squeak",
+"laut": -12
+},
+{
+"wort": "kostet",
+"nr": 1,
+"versatz": 0.15,
+"name": "alltag-stoff_jacke",
+"laut": -9
+},
+{
+"wort": "kostet",
+"nr": 1,
+"versatz": 0.45,
+"name": "effekt-plopp_2",
+"laut": -11
+},
+{
+"wort": "Eben",
+"nr": 1,
+"versatz": 0.1,
+"name": "mensch-lachen_leise_mann",
+"laut": -11
+},
+{
+"wort": "Mit",
+"nr": 1,
+"versatz": -0.45,
+"name": "effekt-swish",
+"laut": -12
+},
+{
+"wort": "Lupe",
+"nr": 1,
+"versatz": 0.05,
+"name": "effekt-glitzer",
+"laut": -13
+},
+{
+"wort": "tippt",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-tippen_tastatur",
+"laut": -8
+},
+{
+"wort": "ab",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-tippen_tastatur",
+"laut": -10
+},
+{
+"wort": "Gleiche",
+"nr": 1,
+"versatz": 0,
+"name": "alltag-papier_leicht",
+"laut": -10
+},
+{
+"wort": "Größe",
+"nr": 1,
+"versatz": 0.15,
+"name": "alltag-papier_schieben",
+"laut": -10
+},
+{
+"wort": "Nur",
+"nr": 2,
+"versatz": 0.05,
+"name": "alltag-papier_schwer",
+"laut": -11
+},
+{
+"wort": "null",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-plopp",
+"laut": -9
+},
+{
+"wort": "Keine",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-plopp_2",
+"laut": -9
+},
+{
+"wort": "zurück",
+"nr": 1,
+"versatz": 0.15,
+"name": "alltag-briefschlitz",
+"laut": -7
+},
+{
+"wort": "In",
+"nr": 1,
+"versatz": 0,
+"name": "rascheln",
+"laut": -11
+},
+{
+"wort": "stempelt",
+"nr": 1,
+"versatz": 0.15,
+"name": "effekt-stempel",
+"laut": -9
+},
+{
+"wort": "einer",
+"nr": 1,
+"versatz": 0.15,
+"name": "effekt-stempel",
+"laut": -9
+},
+{
+"wort": "Zack",
+"nr": 1,
+"versatz": 0.12,
+"name": "effekt-stempel",
+"laut": -3,
+"vorn": true
+},
+{
+"wort": "Zack",
+"nr": 1,
+"versatz": 0.12,
+"name": "effekt-thud",
+"laut": -13
+},
+{
+"wort": "Zack",
+"nr": 1,
+"versatz": 0.3,
+"name": "alltag-papier_schieben",
+"laut": -13
+},
+{
+"wort": "Zack",
+"nr": 2,
+"versatz": 0.12,
+"name": "effekt-stempel",
+"laut": -3,
+"vorn": true
+},
+{
+"wort": "Zack",
+"nr": 2,
+"versatz": 0.12,
+"name": "effekt-thud",
+"laut": -13
+},
+{
+"wort": "Zack",
+"nr": 2,
+"versatz": 0.3,
+"name": "alltag-papier_schieben",
+"laut": -13
+},
+{
+"wort": "Zack",
+"nr": 3,
+"versatz": 0.12,
+"name": "effekt-stempel",
+"laut": -3,
+"vorn": true
+},
+{
+"wort": "Zack",
+"nr": 3,
+"versatz": 0.12,
+"name": "effekt-thud",
+"laut": -13
+},
+{
+"wort": "Zack",
+"nr": 3,
+"versatz": 0.3,
+"name": "alltag-papier_schieben",
+"laut": -13
+},
+{
+"wort": "Ohne",
+"nr": 1,
+"versatz": 0.2,
+"name": "mensch-schnarchen_zelt",
+"laut": -13,
+"dauer": 1.25,
+"aus": 0.3
+},
+{
+"wort": "hinzusehen",
+"nr": 1,
+"versatz": 0.3,
+"name": "effekt-stempel",
+"laut": -9
+},
+{
+"wort": "Und",
+"nr": 3,
+"versatz": 0,
+"name": "effekt-swish",
+"laut": -13
+},
+{
+"wort": "Karte",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-glitzer",
+"laut": -8
+},
+{
+"wort": "geht",
+"nr": 1,
+"versatz": 0.05,
+"name": "alltag-buchseite",
+"laut": -8,
+"dauer": 1.0,
+"aus": 0.3
+},
+{
+"wort": "gut",
+"nr": 1,
+"versatz": 0,
+"name": "mensch-mann_pfeift_unschuldig",
+"laut": -14
+},
+{
+"wort": "wirft",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-tuer_auf",
+"laut": -6
+},
+{
+"wort": "wirft",
+"nr": 1,
+"versatz": 0.08,
+"name": "effekt-whoosh2",
+"laut": -9
+},
+{
+"wort": "wirft",
+"nr": 1,
+"versatz": 0.77,
+"name": "effekt-landung",
+"laut": -4,
+"vorn": true
+},
+{
+"wort": "Zinsen",
+"nr": 2,
+"versatz": 0.03,
+"name": "alltag-papier_schwer",
+"laut": -6
+},
+{
+"wort": "Zinsen",
+"nr": 2,
+"versatz": 0.05,
+"name": "effekt-thud",
+"laut": -11
+},
+{
+"wort": "Gebühren",
+"nr": 2,
+"versatz": 0.03,
+"name": "alltag-papier_schwer",
+"laut": -6
+},
+{
+"wort": "Gebühren",
+"nr": 2,
+"versatz": 0.05,
+"name": "effekt-thud",
+"laut": -11
+},
+{
+"wort": "Strafe",
+"nr": 1,
+"versatz": 0.03,
+"name": "alltag-papier_schwer",
+"laut": -6
+},
+{
+"wort": "Strafe",
+"nr": 1,
+"versatz": 0.05,
+"name": "effekt-thud",
+"laut": -11
+},
+{
+"wort": "Geld",
+"nr": 1,
+"versatz": 0,
+"name": "mensch-schlucken",
+"laut": -12
+},
+{
+"wort": "Fünfundvierzigtausend",
+"nr": 1,
+"versatz": -0.05,
+"name": "effekt-wucht",
+"laut": -8
+},
+{
+"wort": "Rubel",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-gasp",
+"laut": -12,
+"dauer": 1.0,
+"aus": 0.3
+},
+{
+"wort": "Gericht",
+"nr": 1,
+"versatz": 0,
+"name": "mensch-klasse_murmelt",
+"laut": -18,
+"dauer": 2.0,
+"aus": 0.5
+},
+{
+"wort": "Vor",
+"nr": 1,
+"versatz": 0,
+"name": "alltag-auktion_hammer",
+"laut": -12
+},
+{
+"wort": "Er",
+"nr": 3,
+"versatz": 0,
+"name": "alltag-papier_schwer",
+"laut": -11
+},
+{
+"wort": "unterschrieben",
+"nr": 1,
+"versatz": 0.2,
+"name": "effekt-plopp_2",
+"laut": -12
+},
+{
+"wort": "holt",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-stoff_jacke",
+"laut": -8
+},
+{
+"wort": "ganz",
+"nr": 3,
+"versatz": 0.3,
+"name": "alltag-stoff_jacke",
+"laut": -9
+},
+{
+"wort": "Lupe",
+"nr": 2,
+"versatz": 0.05,
+"name": "alltag-stoff_jacke",
+"laut": -9
+},
+{
+"wort": "Anton",
+"nr": 4,
+"versatz": 0,
+"name": "effekt-anstieg",
+"laut": -13,
+"dauer": 2.56,
+"aus": 0.05
+},
+{
+"wort": "Sie",
+"nr": 2,
+"versatz": 0,
+"name": "effekt-wucht",
+"laut": -6,
+"vorn": true
+},
+{
+"wort": "auch",
+"nr": 2,
+"versatz": 0.35,
+"name": "mensch-klasse_murmelt",
+"laut": -19,
+"dauer": 0.9,
+"aus": 0.4
+},
+{
+"wort": "Die",
+"nr": 5,
+"versatz": 0.1,
+"name": "effekt-swish",
+"laut": -13
+},
+{
+"wort": "liest",
+"nr": 2,
+"versatz": 0,
+"name": "mensch-frau_hm",
+"laut": -12
+},
+{
+"wort": "Null",
+"nr": 2,
+"versatz": 0,
+"name": "effekt-ding",
+"laut": -12
+},
+{
+"wort": "Keine",
+"nr": 2,
+"versatz": 0,
+"name": "effekt-ding",
+"laut": -12
+},
+{
+"wort": "Stempel",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-stempel",
+"laut": -7
+},
+{
+"wort": "Haben",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-stuhl_knarrt",
+"laut": -11
+},
+{
+"wort": "immer",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-luftballon_quietscht_1",
+"laut": -7
+},
+{
+"wort": "kleiner",
+"nr": 1,
+"versatz": 0.1,
+"name": "effekt-squeak",
+"laut": -9
+},
+{
+"wort": "keiner",
+"nr": 1,
+"versatz": 0.25,
+"name": "mensch-schlucken",
+"laut": -11
+},
+{
+"wort": "zahlen",
+"nr": 1,
+"versatz": 0.1,
+"name": "alltag-geldstapel",
+"laut": -5
+},
+{
+"wort": "zahlen",
+"nr": 1,
+"versatz": 0.25,
+"name": "effekt-kasse",
+"laut": -14,
+"dauer": 1.2,
+"aus": 0.4
+},
+{
+"wort": "Neunzehntausend",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-papier_schwer",
+"laut": -8
+},
+{
+"wort": "Zinsen",
+"nr": 3,
+"versatz": 0,
+"name": "alltag-papier_leicht",
+"laut": -10
+},
+{
+"wort": "Strafe",
+"nr": 2,
+"versatz": 0,
+"name": "alltag-papier_leicht",
+"laut": -10
+},
+{
+"wort": "Weg",
+"nr": 1,
+"versatz": 0.06,
+"name": "alltag-auktion_hammer",
+"laut": -3,
+"vorn": true
+},
+{
+"wort": "Weg",
+"nr": 1,
+"versatz": 0.1,
+"name": "effekt-whoosh2",
+"laut": -9
+},
+{
+"wort": "Weg",
+"nr": 1,
+"versatz": 0.2,
+"name": "rascheln",
+"laut": -10
+},
+{
+"wort": "Frieden",
+"nr": 1,
+"versatz": 0,
+"name": "alltag-stoff_jacke",
+"laut": -12
+},
+{
+"wort": "neue",
+"nr": 1,
+"versatz": 0.1,
+"name": "effekt-glitzer",
+"laut": -9
+},
+{
+"wort": "Aber",
+"nr": 1,
+"versatz": 0.05,
+"name": "effekt-swish",
+"laut": -14
+},
+{
+"wort": "liest",
+"nr": 4,
+"versatz": 0,
+"name": "mensch-mann_mhm",
+"laut": -14
+},
+{
+"wort": "Vertrag",
+"nr": 2,
+"versatz": 0,
+"name": "alltag-papier_schieben",
+"laut": -10
+},
+{
+"wort": "Jede",
+"nr": 1,
+"versatz": 0,
+"name": "alltag-papier_schieben",
+"laut": -12
+},
+{
+"wort": "Zeile",
+"nr": 1,
+"versatz": 0.2,
+"name": "alltag-papier_schieben",
+"laut": -12
+},
+{
+"wort": "Antons",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-plopp",
+"laut": -12
+},
+{
+"wort": "Lupe",
+"nr": 3,
+"versatz": 0.15,
+"name": "effekt-ding",
+"laut": -10
+}
+]

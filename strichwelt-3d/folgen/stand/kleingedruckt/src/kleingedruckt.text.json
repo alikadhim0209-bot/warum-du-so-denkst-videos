@@ -1,0 +1,42 @@
+{
+ "stimme": "de-DE-nur-elevenlabs-enno",
+ "nachlauf": 1.1,
+ "saetze": [
+  {
+   "text": "Anton ändert heimlich den Vertrag der Bank. Und die Bank unterschreibt!",
+   "enno": "[mischievously] Anton ändert HEIMLICH den Vertrag der Bank. [amazed] Und die Bank UNTERSCHREIBT!"
+  },
+  {
+   "text": "Du kriegst die Briefe auch. Kreditkarte! Nur noch unterschreiben! Und ganz unten steht, ganz klein, was es wirklich kostet. Liest du das? Eben. Anton schon. Mit Lupe.",
+   "enno": "[friendly] DU kriegst die Briefe auch. [salesman voice] KREDITKARTE! Nur noch UNTERSCHREIBEN! [whispers] Und ganz unten steht, GANZ klein, was es WIRKLICH kostet. [curious] LIEST du das? [deadpan] EBEN. [proud] Anton SCHON. [playfully] Mit LUPE."
+  },
+  {
+   "text": "Er tippt alles neu ab. Gleiche Schrift. Gleiche Größe. Nur steht da jetzt: null Prozent Zinsen. Keine Gebühren. Dann schickt er es zurück.",
+   "enno": "[sneaky] Er tippt alles NEU ab. [calm] GLEICHE Schrift. GLEICHE Größe. [excited] Nur steht da jetzt: NULL Prozent Zinsen. KEINE Gebühren. [innocently] Dann schickt er es ZURÜCK."
+  },
+  {
+   "text": "In der Bank stempelt einer. Zack. Zack. Zack. Ohne hinzusehen. Und Anton hat seine Karte.",
+   "enno": "[matter-of-fact] In der Bank STEMPELT einer. [fast] ZACK. ZACK. ZACK. [dryly] OHNE hinzusehen. [triumphantly] Und Anton HAT seine Karte."
+  },
+  {
+   "text": "Zwei Jahre geht das gut. Dann wirft die Bank ihn raus. Und sie will Geld. Zinsen! Gebühren! Strafe! Fünfundvierzigtausend Rubel!",
+   "enno": "[relaxed] ZWEI Jahre geht das gut. [serious] Dann WIRFT die Bank ihn raus. [angry] Und sie will GELD. ZINSEN! GEBÜHREN! STRAFE! [shocked] FÜNFUNDVIERZIGTAUSEND Rubel!"
+  },
+  {
+   "text": "Vor Gericht grinst der Bankdirektor. „Er hat doch unterschrieben!“ Anton holt ganz langsam die Lupe raus. „Sie auch.“",
+   "enno": "[dramatic] Vor Gericht GRINST der Bankdirektor. [smug] „Er hat doch UNTERSCHRIEBEN!“ [slowly] Anton holt GANZ langsam die LUPE raus. [calm, triumphant] „SIE auch.“"
+  },
+  {
+   "text": "Die Richterin liest. Null Prozent. Keine Gebühren. Stempel der Bank. „Haben Sie das nicht gelesen?“ Der Direktor wird immer kleiner. „Das liest doch keiner.“",
+   "enno": "[tense] Die Richterin LIEST. NULL Prozent. KEINE Gebühren. STEMPEL der Bank. [stern] „Haben Sie das nicht GELESEN?“ [amused] Der Direktor wird immer KLEINER. [sheepishly] „Das liest doch KEINER.“"
+  },
+  {
+   "text": "Anton muss nur zahlen, was noch offen ist. Neunzehntausend. Die Zinsen und die Strafe? Weg!",
+   "enno": "[relieved] Anton muss nur zahlen, was noch OFFEN ist. NEUNZEHNTAUSEND. [curious] Die Zinsen und die Strafe? [excited] WEG!"
+  },
+  {
+   "text": "Später schließen sie Frieden. Anton bekommt eine neue Karte. Aber diesmal liest der Direktor den Vertrag. Jede Zeile. Mit Antons Lupe.",
+   "enno": "[warm] Später schließen sie FRIEDEN. Anton bekommt eine NEUE Karte. [mischievously] Aber DIESMAL liest der DIREKTOR den Vertrag. [slowly] JEDE Zeile. [amused] Mit Antons LUPE."
+  }
+ ]
+}
