@@ -20,19 +20,19 @@
 {
 "name": "r_grillen",
 "von": 36.669,
-"bis": 41.899,
+"bis": 42.679,
 "laut": -17
 },
 {
 "name": "r_bach",
 "von": 36.669,
-"bis": 41.999,
+"bis": 42.699,
 "laut": -22,
 "seed": 1
 },
 {
 "name": "r_voegel",
-"von": 41.899,
+"von": 42.679,
 "bis": 71.833,
 "laut": -20,
 "seed": 1
@@ -136,12 +136,25 @@
 {
 "name": "papierschwer",
 "laut": -5,
-"t": 0.5
+"t": 0.38
+},
+{
+"name": "holzhit",
+"laut": -5,
+"t": 0.63,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"name": "knarz",
+"laut": -7,
+"t": 0.85
 },
 {
 "name": "einschlag",
 "laut": -4,
-"t": 1.45,
+"t": 1.51,
 "optionen": {
 "art": "tief"
 },
@@ -150,12 +163,12 @@
 {
 "name": "holzhit",
 "laut": -3,
-"t": 1.45
+"t": 1.51
 },
 {
 "name": "bass",
 "laut": -7,
-"t": 1.45
+"t": 1.51
 },
 {
 "name": "plopp1",
@@ -781,31 +794,63 @@
 "t": 41.338
 },
 {
-"name": "splash",
-"laut": -1,
-"t": 41.668,
-"optionen": {
-"hoehe": 1.35
+"name": "blubb",
+"laut": -8,
+"t": 41.458,
+"dauer": 0.35
 },
+{
+"name": "wusch",
+"laut": -7,
+"t": 41.798
+},
+{
+"name": "holzhit",
+"laut": -3,
+"t": 41.958,
+"optionen": {
+"hoehe": 0.8
+},
+"vorn": 1
+},
+{
+"name": "splash",
+"laut": 1,
+"t": 41.958,
+"optionen": {
+"hoehe": 1.25
+},
+"vorn": 1
+},
+{
+"name": "platsch2",
+"laut": -3,
+"t": 41.968
+},
+{
+"name": "glitzer",
+"laut": -7,
+"t": 42.338,
+"dauer": 0.4,
 "vorn": 1
 },
 {
 "name": "wusch",
 "laut": -5,
-"t": 41.879
+"t": 42.579
 },
 {
 "name": "kapelle",
 "laut": -10,
-"t": 42.049,
-"dauer": 3.269,
+"t": 42.719,
+"dauer": 2.599,
 "ein": 0.1,
 "aus": 0.06
 },
 {
 "name": "laub1",
 "laut": -7,
-"t": 42.099,
+"t": 42.779,
 "optionen": {
 "hoehe": 0.88
 }
@@ -813,7 +858,7 @@
 {
 "name": "laub1",
 "laut": -6,
-"t": 42.519,
+"t": 43.199,
 "optionen": {
 "hoehe": 1.0
 }
@@ -821,17 +866,9 @@
 {
 "name": "laub1",
 "laut": -5,
-"t": 42.939,
+"t": 43.619,
 "optionen": {
 "hoehe": 1.12
-}
-},
-{
-"name": "laub1",
-"laut": -7,
-"t": 43.359,
-"optionen": {
-"hoehe": 0.94
 }
 },
 {
@@ -922,6 +959,12 @@
 "name": "papierschwer",
 "laut": -7,
 "t": 49.656
+},
+{
+"name": "erschrickt",
+"laut": -5,
+"t": 49.856,
+"vorn": 1
 },
 {
 "name": "schlamm",
