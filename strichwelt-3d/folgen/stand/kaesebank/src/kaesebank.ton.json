@@ -1,0 +1,1230 @@
+[
+{
+"wort": "Gino",
+"nr": 1,
+"versatz": 0,
+"dauer": 6.6,
+"name": "alltag-amb_flur",
+"laut": -27,
+"seed": 0,
+"ein": 0.02,
+"aus": 0.3,
+"optionen": {
+"a": 0,
+"b": 6.9
+}
+},
+{
+"wort": "Gino",
+"nr": 1,
+"versatz": 0,
+"dauer": 4.7,
+"name": "raum-menge_murmelt",
+"laut": -31,
+"seed": 0,
+"ein": 0.02,
+"aus": 0.3,
+"optionen": {
+"a": 0,
+"b": 5.0
+}
+},
+{
+"wort": "Sein",
+"nr": 1,
+"versatz": -0.1,
+"dauer": 5.4,
+"name": "raum-voegel_garten",
+"laut": -27,
+"seed": 0,
+"ein": 0.15,
+"aus": 0.3,
+"optionen": {
+"a": 0,
+"b": 5.7
+}
+},
+{
+"wort": "Nachbar",
+"nr": 1,
+"versatz": -0.1,
+"dauer": 3.9,
+"name": "raum-menge_murmelt",
+"laut": -29,
+"seed": 0,
+"ein": 0.15,
+"aus": 0.3,
+"optionen": {
+"a": 2,
+"b": 6.2
+}
+},
+{
+"wort": "Nur",
+"nr": 1,
+"versatz": -0.1,
+"dauer": 11.5,
+"name": "alltag-amb_flur",
+"laut": -28,
+"seed": 0,
+"ein": 0.15,
+"aus": 0.3,
+"optionen": {
+"a": 0,
+"b": 11.8
+}
+},
+{
+"wort": "Und",
+"nr": 4,
+"versatz": -0.1,
+"dauer": 6.0,
+"name": "alltag-amb_flur",
+"laut": -29,
+"seed": 0,
+"ein": 0.15,
+"aus": 0.3,
+"optionen": {
+"a": 3,
+"b": 9.3
+}
+},
+{
+"wort": "Käse",
+"nr": 4,
+"versatz": -0.1,
+"dauer": 12.5,
+"name": "alltag-amb_flur",
+"laut": -32,
+"seed": 0,
+"ein": 0.15,
+"aus": 0.3,
+"optionen": {
+"a": 0,
+"b": 12.8
+}
+},
+{
+"wort": "Diese",
+"nr": 1,
+"versatz": -0.1,
+"dauer": 5.4,
+"name": "alltag-amb_altstadt",
+"laut": -23,
+"seed": 0,
+"ein": 0.15,
+"aus": 0.3,
+"optionen": {
+"a": 3,
+"b": 8.7
+}
+},
+{
+"wort": "Diese",
+"nr": 1,
+"versatz": -0.1,
+"dauer": 5.4,
+"name": "raum-brunnen",
+"laut": -30,
+"seed": 0,
+"ein": 0.15,
+"aus": 0.3,
+"optionen": {
+"a": 0,
+"b": 5.7
+}
+},
+{
+"wort": "Ein",
+"nr": 2,
+"versatz": -0.1,
+"dauer": 10.7,
+"name": "alltag-amb_flur",
+"laut": -27,
+"seed": 0,
+"ein": 0.15,
+"aus": 0.3,
+"optionen": {
+"a": 0,
+"b": 11.0
+}
+},
+{
+"wort": "und",
+"nr": 7,
+"versatz": -0.1,
+"dauer": 8.4,
+"name": "raum-menge_murmelt",
+"laut": -31,
+"seed": 0,
+"ein": 0.15,
+"aus": 0.3,
+"optionen": {
+"a": 0,
+"b": 8.7
+}
+},
+{
+"wort": "Gino",
+"nr": 1,
+"versatz": 0,
+"dauer": 13.7,
+"name": "musik-verspielt_1",
+"laut": -23,
+"seed": 0,
+"ein": 0.02,
+"aus": 0.3,
+"optionen": {
+"a": 0,
+"b": 14.0
+}
+},
+{
+"wort": "Nachbar",
+"nr": 1,
+"versatz": -0.1,
+"dauer": 4.0,
+"name": "musik-verspielt_1",
+"laut": -25,
+"seed": 0,
+"ein": 0.15,
+"aus": 0.3,
+"optionen": {
+"a": 15,
+"b": 19.3
+}
+},
+{
+"wort": "Nur",
+"nr": 1,
+"versatz": -0.1,
+"dauer": 7.5,
+"name": "musik-schleich",
+"laut": -23,
+"seed": 0,
+"ein": 0.15,
+"aus": 0.3,
+"optionen": {
+"a": 0,
+"b": 7.8
+}
+},
+{
+"wort": "Gino",
+"nr": 3,
+"versatz": -0.1,
+"dauer": 5.4,
+"name": "musik-froehlich_ukulele",
+"laut": -24,
+"seed": 0,
+"ein": 0.15,
+"aus": 0.3,
+"optionen": {
+"a": 0,
+"b": 5.7
+}
+},
+{
+"wort": "Aldo",
+"nr": 2,
+"versatz": -0.1,
+"dauer": 3.0,
+"name": "musik-spannung_1",
+"laut": -23,
+"seed": 0,
+"ein": 0.15,
+"aus": 0.3,
+"optionen": {
+"a": 0,
+"b": 3.3
+}
+},
+{
+"wort": "Käse",
+"nr": 4,
+"versatz": 0,
+"dauer": 4.2,
+"name": "musik-warm_1",
+"laut": -20,
+"seed": 0,
+"ein": 0.15,
+"aus": 0.3,
+"optionen": {
+"a": 0,
+"b": 4.5
+}
+},
+{
+"wort": "Aldo",
+"nr": 3,
+"versatz": 0,
+"dauer": 8.9,
+"name": "musik-schleich",
+"laut": -25,
+"seed": 0,
+"ein": 0.15,
+"aus": 0.3,
+"optionen": {
+"a": 12,
+"b": 21.2
+}
+},
+{
+"wort": "Diese",
+"nr": 1,
+"versatz": -0.1,
+"dauer": 7.7,
+"name": "musik-warm_1",
+"laut": -23,
+"seed": 0,
+"ein": 0.15,
+"aus": 0.3,
+"optionen": {
+"a": 8,
+"b": 16.0
+}
+},
+{
+"wort": "und",
+"nr": 7,
+"versatz": 0,
+"dauer": 5.4,
+"name": "musik-verspielt_1",
+"laut": -23,
+"seed": 0,
+"ein": 0.15,
+"aus": 0.3,
+"optionen": {
+"a": 7,
+"b": 12.7
+}
+},
+{
+"wort": "Gino",
+"nr": 1,
+"versatz": 0.02,
+"name": "alltag-rad_rollt_allein",
+"laut": -5,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 1.6,
+"b": 3.9
+},
+"vorn": true
+},
+{
+"wort": "Gino",
+"nr": 1,
+"versatz": 0.04,
+"name": "alltag-ladenglocke",
+"laut": -12,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9
+}
+},
+{
+"wort": "in",
+"nr": 1,
+"versatz": -0.08,
+"name": "alltag-schritte_stein",
+"laut": -12,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 1.3
+}
+},
+{
+"wort": "Bank",
+"nr": 1,
+"versatz": -0.04,
+"name": "effekt-gasp",
+"laut": -13,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0.5,
+"b": 1.4
+}
+},
+{
+"wort": "Und",
+"nr": 1,
+"versatz": 0.42,
+"name": "alltag-karotte_knackt",
+"laut": -5,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 0.4
+}
+},
+{
+"wort": "dreihundert",
+"nr": 1,
+"versatz": -0.05,
+"name": "effekt-ding",
+"laut": -10,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9
+}
+},
+{
+"wort": "lacht",
+"nr": 1,
+"versatz": -0.59,
+"name": "mensch-gelaechter",
+"laut": -5,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 3.2
+},
+"vorn": true
+},
+{
+"wort": "lacht",
+"nr": 1,
+"versatz": -0.11,
+"name": "mensch-mann_lacht_tief",
+"laut": -5,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0.3,
+"b": 2.2
+}
+},
+{
+"wort": "ist",
+"nr": 1,
+"versatz": -0.19,
+"name": "alltag-stoff_jacke",
+"laut": -9,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9
+}
+},
+{
+"wort": "pleite",
+"nr": 1,
+"versatz": -0.27,
+"name": "alltag-gefieder",
+"laut": -9,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9
+}
+},
+{
+"wort": "pleite",
+"nr": 1,
+"versatz": 0.15,
+"name": "musik-tuba",
+"laut": -12,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 1.0
+}
+},
+{
+"wort": "muss",
+"nr": 1,
+"versatz": 0.05,
+"name": "alltag-papier_leicht",
+"laut": -8,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0.15,
+"b": 0.7
+}
+},
+{
+"wort": "viele",
+"nr": 1,
+"versatz": -0.05,
+"name": "alltag-papier_leicht",
+"laut": -8,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0.15,
+"b": 0.7
+}
+},
+{
+"wort": "Monate",
+"nr": 1,
+"versatz": -0.05,
+"name": "alltag-papier_leicht",
+"laut": -8,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0.15,
+"b": 0.7
+}
+},
+{
+"wort": "reifen",
+"nr": 1,
+"versatz": -0.05,
+"name": "alltag-papier_leicht",
+"laut": -8,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0.15,
+"b": 0.7
+}
+},
+{
+"wort": "Aber",
+"nr": 1,
+"versatz": -0.17,
+"name": "alltag-kuh_muh_mehrere",
+"laut": -5,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0.1,
+"b": 1.98
+},
+"vorn": true
+},
+{
+"wort": "heute",
+"nr": 1,
+"versatz": -0.04,
+"name": "alltag-kuh_schnaubt",
+"laut": -9,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9
+}
+},
+{
+"wort": "fressen",
+"nr": 1,
+"versatz": -0.11,
+"name": "effekt-munch",
+"laut": -4,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0.4,
+"b": 2.2
+},
+"vorn": true
+},
+{
+"wort": "fressen",
+"nr": 1,
+"versatz": 0.22,
+"name": "alltag-kuh_muh_fragend",
+"laut": -11,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0.2,
+"b": 9
+}
+},
+{
+"wort": "ruft",
+"nr": 1,
+"versatz": -0.03,
+"name": "mensch-tuscheln",
+"laut": -17,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0.3,
+"b": 1.6
+}
+},
+{
+"wort": "morgen",
+"nr": 1,
+"versatz": -0.16,
+"name": "effekt-swish",
+"laut": -13,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0.2,
+"b": 0.9
+}
+},
+{
+"wort": "Tomate",
+"nr": 1,
+"versatz": 0.18,
+"name": "mensch-dorf_lacht",
+"laut": -4,
+"seed": 0,
+"aus": 0.25,
+"optionen": {
+"a": 0,
+"b": 1.4
+},
+"vorn": true
+},
+{
+"wort": "lacht",
+"nr": 2,
+"versatz": 0.0,
+"name": "alltag-uhr_tickt",
+"laut": -9,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 2.4
+}
+},
+{
+"wort": "holt",
+"nr": 1,
+"versatz": -0.19,
+"name": "alltag-stoff_jacke",
+"laut": -11,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9
+}
+},
+{
+"wort": "Hämmerchen",
+"nr": 1,
+"versatz": 0.03,
+"name": "effekt-glitzer",
+"laut": -9,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 1.2
+}
+},
+{
+"wort": "klopft",
+"nr": 1,
+"versatz": -0.08,
+"name": "alltag-schritte_stein",
+"laut": -11,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 1.3
+}
+},
+{
+"wort": "Einmal",
+"nr": 1,
+"versatz": -0.02,
+"name": "alltag-holz_klopf",
+"laut": 2,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9
+},
+"vorn": true
+},
+{
+"wort": "Zweimal",
+"nr": 1,
+"versatz": -0.02,
+"name": "alltag-holz_klopf",
+"laut": 2,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9
+},
+"vorn": true
+},
+{
+"wort": "Einmal",
+"nr": 1,
+"versatz": 0.02,
+"name": "alltag-treffer_tief",
+"laut": -10,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 0.6
+}
+},
+{
+"wort": "Zweimal",
+"nr": 1,
+"versatz": 0.02,
+"name": "alltag-treffer_tief",
+"laut": -10,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 0.6
+}
+},
+{
+"wort": "nickt",
+"nr": 1,
+"versatz": -0.02,
+"name": "mensch-frau_hm",
+"laut": -3,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9
+},
+"vorn": true
+},
+{
+"wort": "sie",
+"nr": 2,
+"versatz": 0.12,
+"name": "mensch-aufatmen_mann",
+"laut": -9,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9
+}
+},
+{
+"wort": "dreihundert",
+"nr": 2,
+"versatz": -0.15,
+"name": "alltag-schein",
+"laut": -5,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9
+}
+},
+{
+"wort": "dreihundert",
+"nr": 2,
+"versatz": 0.17,
+"name": "alltag-schein",
+"laut": -5,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9
+}
+},
+{
+"wort": "dreihundert",
+"nr": 2,
+"versatz": 0.49,
+"name": "alltag-schein",
+"laut": -4,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9
+}
+},
+{
+"wort": "Euro",
+"nr": 2,
+"versatz": 0.15,
+"name": "effekt-tada",
+"laut": -9,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 1.3
+}
+},
+{
+"wort": "Und",
+"nr": 4,
+"versatz": -0.13,
+"name": "alltag-kiste_rollt",
+"laut": -7,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 1.0,
+"b": 3.9
+}
+},
+{
+"wort": "Kommt",
+"nr": 1,
+"versatz": -0.08,
+"name": "alltag-schritte_stein",
+"laut": -12,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 2
+}
+},
+{
+"wort": "will",
+"nr": 2,
+"versatz": 0.07,
+"name": "effekt-creak",
+"laut": -9,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0.3,
+"b": 9
+}
+},
+{
+"wort": "sehen",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-rad_quietscht_1",
+"laut": -12,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9
+}
+},
+{
+"wort": "Tür",
+"nr": 1,
+"versatz": -0.14,
+"name": "alltag-tresor",
+"laut": -4,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 2.6
+}
+},
+{
+"wort": "geht",
+"nr": 1,
+"versatz": -0.1,
+"name": "effekt-eisenriegel_1",
+"laut": -3,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0.45,
+"b": 1.6
+},
+"vorn": true
+},
+{
+"wort": "Käse",
+"nr": 4,
+"versatz": -1.3,
+"dauer": 1.24,
+"name": "effekt-anstieg",
+"laut": -9,
+"seed": 0,
+"ein": 0.1,
+"aus": 0.04,
+"optionen": {
+"a": 0.55,
+"b": 1.9
+}
+},
+{
+"wort": "Käse",
+"nr": 4,
+"versatz": -0.1,
+"name": "effekt-thud",
+"laut": 0,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0.64,
+"b": 2
+},
+"vorn": true
+},
+{
+"wort": "Käse",
+"nr": 4,
+"versatz": -0.09,
+"name": "effekt-glitzer",
+"laut": -7,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9
+}
+},
+{
+"wort": "Decke",
+"nr": 1,
+"versatz": -0.08,
+"name": "alltag-schritte_stein",
+"laut": -10,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 1.3
+},
+"fern": 0.4
+},
+{
+"wort": "Hunderttausende",
+"nr": 1,
+"versatz": -0.14,
+"name": "effekt-gasp",
+"laut": -9,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0.5,
+"b": 1.6
+}
+},
+{
+"wort": "flüstert",
+"nr": 1,
+"versatz": -0.23,
+"name": "mensch-tuscheln",
+"laut": -9,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0.3,
+"b": 1.3
+}
+},
+{
+"wort": "lächelt",
+"nr": 1,
+"versatz": 0.1,
+"name": "effekt-ding",
+"laut": -7,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9
+}
+},
+{
+"wort": "verkaufen",
+"nr": 1,
+"versatz": -0.07,
+"name": "alltag-papierkugel",
+"laut": -7,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9
+}
+},
+{
+"wort": "Warten",
+"nr": 1,
+"versatz": -0.09,
+"name": "effekt-glitzer",
+"laut": -11,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9
+}
+},
+{
+"wort": "besser",
+"nr": 1,
+"versatz": -0.369,
+"name": "effekt-glitzer",
+"laut": -7,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9,
+"hoehe": 1.3
+}
+},
+{
+"wort": "schluckt",
+"nr": 1,
+"versatz": 0.06,
+"name": "mensch-schlucken",
+"laut": 3,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9
+},
+"vorn": true
+},
+{
+"wort": "schluckt",
+"nr": 1,
+"versatz": 0.37,
+"name": "effekt-boing",
+"laut": -11,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9
+}
+},
+{
+"wort": "Diese",
+"nr": 1,
+"versatz": -0.07,
+"name": "effekt-kirchenglocke",
+"laut": -9,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 3.2
+},
+"fern": 0.3
+},
+{
+"wort": "Norditalien",
+"nr": 1,
+"versatz": -0.13,
+"name": "alltag-kiste_rollt",
+"laut": -13,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 1,
+"b": 3
+}
+},
+{
+"wort": "1953",
+"nr": 1,
+"versatz": -0.36,
+"name": "effekt-plopp",
+"laut": -8,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9
+}
+},
+{
+"wort": "Käse",
+"nr": 5,
+"versatz": -0.16,
+"name": "alltag-rad_rollt_allein",
+"laut": -10,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 1.6,
+"b": 3
+}
+},
+{
+"wort": "Jahr",
+"nr": 1,
+"versatz": 0.0,
+"name": "alltag-laub_rascheln",
+"laut": -9,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9
+}
+},
+{
+"wort": "später",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-scheine_zaehlen",
+"laut": -8,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 0.9
+}
+},
+{
+"wort": "bezahlt",
+"nr": 1,
+"versatz": 0.0,
+"name": "effekt-stempel",
+"laut": 1,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9
+},
+"vorn": true
+},
+{
+"wort": "und",
+"nr": 7,
+"versatz": 0.05,
+"name": "alltag-rad_rollt_allein",
+"laut": -7,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 1.6,
+"b": 4.2
+}
+},
+{
+"wort": "nach",
+"nr": 1,
+"versatz": -0.08,
+"name": "alltag-schritte_stein",
+"laut": -11,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 1.3
+}
+},
+{
+"wort": "Hause",
+"nr": 1,
+"versatz": 0.1,
+"name": "alltag-laub_rascheln",
+"laut": -9,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9
+}
+},
+{
+"wort": "steht",
+"nr": 1,
+"versatz": -0.08,
+"name": "alltag-schritte_stein",
+"laut": -13,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 1.3
+}
+},
+{
+"wort": "hinten",
+"nr": 1,
+"versatz": -0.13,
+"name": "mensch-tuscheln",
+"laut": -13,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0.3,
+"b": 2
+}
+},
+{
+"wort": "Aldo",
+"nr": 5,
+"versatz": -0.21,
+"name": "effekt-swish",
+"laut": -11,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0.2,
+"b": 0.9
+}
+},
+{
+"wort": "Aldo",
+"nr": 5,
+"versatz": 0.21,
+"name": "alltag-seufzer_mann",
+"laut": -11,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 0.6
+}
+},
+{
+"wort": "Tomate",
+"nr": 2,
+"versatz": -0.03,
+"name": "effekt-plopp",
+"laut": 0,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 9
+},
+"vorn": true
+},
+{
+"wort": "Tomate",
+"nr": 2,
+"versatz": 0.5,
+"name": "musik-tuba",
+"laut": -9,
+"seed": 0,
+"aus": 0.05,
+"optionen": {
+"a": 0,
+"b": 1.0
+}
+}
+]

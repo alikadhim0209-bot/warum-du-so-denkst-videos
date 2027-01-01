@@ -1,0 +1,42 @@
+{
+ "stimme": "de-DE-nur-elevenlabs-enno",
+ "nachlauf": 1.1,
+ "saetze": [
+  {
+   "text": "Gino rollt einen Käse in die Bank. Und will dafür dreihundert Euro!",
+   "enno": "[amazed] GINO rollt einen KÄSE in die Bank. [excited] Und will dafür DREIHUNDERT Euro!"
+  },
+  {
+   "text": "Die ganze Schlange lacht. Denn Gino ist pleite. Sein Parmesan muss noch viele Monate reifen. Aber die Kühe wollen heute fressen.",
+   "enno": "[laughing] Die GANZE Schlange lacht. [dryly] Denn Gino ist PLEITE. [matter-of-fact] Sein Parmesan muss noch viele MONATE reifen. [worried] Aber die Kühe wollen HEUTE fressen."
+  },
+  {
+   "text": "Nachbar Aldo ruft: „Und morgen bringst du eine Tomate?“",
+   "enno": "[amused] Nachbar Aldo ruft: [mocking] „Und morgen bringst du eine TOMATE?“"
+  },
+  {
+   "text": "Nur die Bankchefin lacht nicht. Sie holt ein Hämmerchen. Und klopft auf den Käse. Einmal. Zweimal. Dann nickt sie.",
+   "enno": "[seriously] Nur die BANKCHEFIN lacht nicht. [curious] Sie holt ein HÄMMERCHEN. Und KLOPFT auf den Käse. [whispers] EINMAL. ZWEIMAL. [relieved] Dann NICKT sie."
+  },
+  {
+   "text": "Gino bekommt seine dreihundert Euro. Und der Käse? Kommt in den Tresor!",
+   "enno": "[happily] Gino bekommt seine DREIHUNDERT Euro. [curious] Und der KÄSE? [excited] Kommt in den TRESOR!"
+  },
+  {
+   "text": "Aldo will das sehen. Die Tür geht auf. Käse! Bis unter die Decke! Hunderttausende Laibe!",
+   "enno": "[curious] Aldo will das SEHEN. [mysteriously] Die Tür geht AUF. [amazed] KÄSE! Bis unter die DECKE! [shouting] HUNDERTTAUSENDE Laibe!"
+  },
+  {
+   "text": "Aldo flüstert: „Und wenn er nicht zurückzahlt?“ Die Chefin lächelt. „Dann verkaufen wir ihn. Und beim Warten wird er sogar besser.“ Aldo schluckt.",
+   "enno": "[calmly] Aldo flüstert: [whispers] „Und wenn er NICHT zurückzahlt?“ [amused] Die Chefin LÄCHELT. [mischievously] „Dann VERKAUFEN wir ihn. Und beim Warten wird er sogar BESSER.“ [dryly] Aldo SCHLUCKT."
+  },
+  {
+   "text": "Diese Bank gibt es in Norditalien wirklich. Seit 1953 nimmt sie Käse als Pfand.",
+   "enno": "[matter-of-fact] Diese Bank gibt es in Norditalien WIRKLICH. Seit 1953 nimmt sie KÄSE als Pfand."
+  },
+  {
+   "text": "Ein Jahr später ist alles bezahlt, und Gino rollt seinen Käse nach Hause. Und wer steht jetzt ganz hinten in der Schlange? Aldo. Mit einer Tomate.",
+   "enno": "[warmly] Ein Jahr später ist alles BEZAHLT, und Gino rollt seinen Käse nach HAUSE. [mischievously] Und WER steht jetzt ganz HINTEN in der Schlange? [amused] ALDO. [laughing] Mit einer TOMATE."
+  }
+ ]
+}
