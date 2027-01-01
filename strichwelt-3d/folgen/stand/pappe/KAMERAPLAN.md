@@ -48,3 +48,7 @@ Zusätzliche ElevenLabs-Geräusche aus Claude-AI `zentrale/sounds` (nicht im Rep
 - Wegtragen: Pappmann waagerecht an der Hüfte, Edes Arm mit hellem Rand davor, vier Finger unten um die Kante.
 - Boston: heranfahren, bremsen, absteigen, Rad in den Ständer, pfeifend weg.
 - Neue Klänge (Claude-AI, zentrale/sounds): alltag-taube_landet, alltag-tauben_auf, alltag-bienen_summen (Fliege), alltag-schuh_bremst, mensch-mann_schluchzer, effekt-zurueckspulen. Großdrucker: weiter Ersatz.
+
+## Dritte Runde
+- Wegtragen: Ede im Profil, Arm ab der Schulter am Pulli, Ellbogen hinten, Hand liegt auf der Pappe, vier Finger um die untere Kante, Pappmann tiefer an der Hüfte, Untertitel unter der Hand.
+- Boston: Dieb ab dem ersten Bild zu sehen, Schnitt noch beim Weggehen.
