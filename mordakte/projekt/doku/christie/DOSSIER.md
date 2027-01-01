@@ -38,7 +38,7 @@ Im Film stehen an diesen Stellen graue Platzhalter. Ohne echte Fotos wird er nic
 | `doyle.jpg` | File:Sir A. Conan Doyle LCCN2014715846.jpg | Bain News Service, LoC, keine bekannten Einschränkungen | 20.5–22.4 s |
 | `hotel.jpg` | File:The Old Swan Hotel, Harrogate - geograph.org.uk - 1197866.jpg | CC BY-SA 2.0, Keith Edkins, 2009 | 34.1–35.9 s |
 
-Holen: genau ein Versuch je halbe Stunde mit `python3 -I christie/hol_einmal.py` (bricht bei 429 ab), legt Originale und Lizenzdaten in `christie/roh/`. Danach ansehen, unter 3 MB als `christie/bilder/<name>.jpg` ablegen, Ausschnitt (`x`, `y`, `z0`, `z1`) in `christie/plan.py` prüfen und den Befehl aus `skript.txt` starten.
+Holen: genau ein Versuch je halbe Stunde mit `python3 -I christie/hol_ruhig.py` (25 s Abstand, hört beim ersten Fehler auf), legt Originale und Lizenzdaten in `christie/roh/`. Danach ansehen, unter 3 MB als `christie/bilder/<name>.jpg` ablegen, Ausschnitt (`x`, `y`, `z0`, `z1`) in `christie/plan.py` prüfen und den Befehl aus `skript.txt` starten.
 
 **Nicht verwendet, weil die Rechte unklar sind:** `Christie at Hydro.jpg` (Daily Herald, 15.12.1926) und `Agatha Christie with her daughter Rosalind.jpg` (Christie Archive Trust, Fotograf unbekannt). Beide wären stärker als das Foto von 1964.
 
