@@ -2,6 +2,8 @@
 
 Ein Chat = ein Film. KURZ steht in deinem Auftrag, das Drehbuch in `neue_geschichten/KURZ.text.json` (Text, Sprechfassung „enno“, Bildidee je Satz, geprüfte Fakten). Text nicht ändern; ist etwas falsch, den Boss fragen.
 
+**Immer eine Geschichte, nie ein Erklärfilm** (Ali, 1.1.2027: „Mach lieber nur Geschichten, keine Erklärvideos mehr“): ein Mensch, ein Problem, eine Wendung. Der echte Kern kommt höchstens in ein, zwei Sätzen vor und bleibt Teil der Handlung: kein Lehrbild, keine Tafel, die Figuren sind auch dort im Bild oder einen Schnitt entfernt.
+
 ## Zuerst lesen (nur das)
 `KIT.md`, `REGIE.md`, `KAMERA.md` (Absatz vom 29.12. geht vor), `BEWEGUNG.md`, `PHYSIK.md`, `stand/pudding/KAMERAPLAN.md` und `stand/pudding/src/pudding_2.js` als Muster. Die `doc_*.md` nur nach Stichwort. Im Repo Claude-AI, Branch `claude/bold-cerf-z1u105` (per `gh api`): `zentrale/vorbild/stickman-kino.md`, `zentrale/watchtime.md`, `zentrale/lernen.md`. Ist das nicht erreichbar, weiter mit dem, was hier steht.
 
@@ -16,7 +18,7 @@ Ein Chat = ein Film. KURZ steht in deinem Auftrag, das Drehbuch in `neue_geschic
 - Bild 1: Figur mit Gesicht mitten in der Handlung, sofort Ton und Stimme, kein schwarzes Bild. Haken-Schrift höchstens 2 s, nicht über dem Gesicht.
 - In jeder Einstellung bewegt sich immer etwas. Keine Standbilder, alle 3 Sekunden etwas Neues.
 - Einmal im Film darf die Zeit anhalten, während die Kamera um den stärksten Moment fährt (Teilchen treiben weiter).
-- Aufgeschnitten erklären: ein Zug in die Erde, ins Schiff oder in den Schlauch.
+- Ein Blick ins Innere (Erde, Schiff, Schlauch) nur kurz, höchstens 4 s, und mitten in der Handlung.
 - Hände greifen richtig, nichts geht durch Gegenstände, Füße rutschen nicht, Mund bewegt sich zur Stimme, Gesichter zeigen Gefühl. Wasser, Feuer, Rauch nach `PHYSIK.md`. Tiere haben ein eigenes Skelett und laufen richtig.
 - Untertitel verdecken nie Zahlen, Schilder, Hände. Zahl im Bild = gesprochene Zahl, im selben Moment. Die Handlung passiert genau auf ihrem Wort.
 - Anschluss: Kleidung, Ort, Licht, Gegenstände bleiben von Einstellung zu Einstellung gleich.
