@@ -36,7 +36,7 @@ def lidschlag(shot,t):
 def blick(shot,t):
     """kleine Spruenge der Augen, danach ruhig"""
     r=np.random.RandomState(sum(map(ord,shot))); p=np.zeros(2); q=p.copy(); x=0.
-    while x<40:
+    while x<100:
         x+=.28+r.rand()*.75; q=np.array([r.uniform(-.0085,.0085),r.uniform(-.0028,.0032)])
         if t<x: return tuple(p)
         if t<x+.045: k=(t-x)/.045; return tuple(p*(1-k)+q*k)

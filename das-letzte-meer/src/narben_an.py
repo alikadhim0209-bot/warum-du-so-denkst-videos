@@ -8,8 +8,9 @@ def leucht(m,im,vec_fn):
     n=NT(m.node_tree); out=[q for q in n.n if q.type=='OUTPUT_MATERIAL'][0]; l=out.inputs[0].links[0]; ziel=out.inputs[0]; sh=l.from_socket
     if sh.node.type=='MIX_SHADER': ziel=sh.node.inputs[1]; sh=ziel.links[0].from_socket
     v,maske=vec_fn(n); t=tex(n,bpy.data.images[im],v); k=n.math('MULTIPLY',n.math('MULTIPLY',t.outputs[1],maske),STARK); wert=n.add('ShaderNodeValue'); wert.name='NarbeGlut'; wert.outputs[0].default_value=1.; e=n.add('ShaderNodeEmission',i={'Color':t.outputs[0]}); n.l.new(n.math('MULTIPLY',k,wert.outputs[0]),e.inputs[1]); a=n.add('ShaderNodeAddShader',i={0:sh,1:e.outputs[0]}); n.l.new(a.outputs[0],ziel)
+EXTRA=[]      # weitere Zeichnungen auf dem Gesicht (Blut, Wasser)
 def gesicht(nr,luecke=True,**k):
-    F0=N.Blatt(); g=N.neu(F0); x=[y for y in N.GES if y[0]==nr]; zeichne({**SP,'nachher':[lambda F: x[0][3](F)] if x else []},**k); bild('GesichtGlut',g.c,g.a,False)
+    F0=N.Blatt(); g=N.neu(F0); x=[y for y in N.GES if y[0]==nr]; zeichne({**SP,'nachher':([lambda F: x[0][3](F)] if x else [])+list(EXTRA)},**k); bild('GesichtGlut',g.c,g.a,False)
     if not _B.get('leucht'): leucht(bpy.data.objects['Kopf'].data.materials[0],'GesichtGlut',uv); _B['leucht']=1
     if luecke: bart_luecke([c for y in x for c in y[4]])
 def bart_luecke(K,w=.021):

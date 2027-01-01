@@ -50,7 +50,7 @@ def auge(F,E,loch,A,q,o=1.0,hoch=0.0,blick=(0,0)):
     if o>.12:
         r,m=Blatt.maske(M(np.concatenate([auf,ab[::-1]]))); loch[r]=np.maximum(loch[r],m)
     # Augapfel
-    big=[(A['xi']-.03,.33),(A['xo']+.04,.33),(A['xo']+.04,.54),(A['xi']-.03,.54)]; E.poly(M(big),A['weiss'])
+    zu_=min(.33,min(A['zi'],A['zo'])-A['hl']-.02); big=[(A['xi']-.03,zu_),(A['xo']+.04,zu_),(A['xo']+.04,.54),(A['xi']-.03,.54)]; E.poly(M(big),A['weiss'])
     to=np.concatenate([auf+[0,.03],(auf-np.stack([0*t,A['hu']*(.16+.30*np.sin(np.pi*t))],1))[::-1]]); 
     cx=A['xi']+w*A['ix']+blick[0]*q; cz=(A['zi']+A['zo'])/2+(A['hu']-A['hl'])/2+A['iz']+blick[1]; rx,rz=A['iris']; d,mi,h=A['farbe']; I=lambda k,dx=0,dz=0: ell(cx+dx,cz+dz,rx*k,rz*k)
     r,irm=Blatt.maske(M(I(1.0)))
