@@ -1,0 +1,51 @@
+{
+ "stimme": "de-DE-nur-elevenlabs-enno",
+ "nachlauf": 1.1,
+ "saetze": [
+  {
+   "text": "„Wir teilen einfach durch sechs!“ Alle nicken. Nur du hast bloß eine Suppe gegessen.",
+   "enno": "[excited] „Wir TEILEN einfach durch SECHS!“ [dryly] Alle nicken. Nur DU hast bloß eine SUPPE gegessen."
+  },
+  {
+   "text": "Deine Suppe kostet sechs Euro. Auf der Rechnung stehen dreihundert. Also fünfzig Euro. Für jeden!",
+   "enno": "[calmly] Deine Suppe kostet SECHS Euro. [amazed] Auf der Rechnung stehen DREIHUNDERT. [nervous] Also FÜNFZIG Euro. Für JEDEN!"
+  },
+  {
+   "text": "Gegenüber knackt Ronny die letzte Hummerschere. „Jetzt sei doch nicht so kleinlich.“ Neben ihm liegt noch ein Steak. Und der dritte Nachtisch.",
+   "enno": "[mischievously] Gegenüber KNACKT Ronny die letzte HUMMERSCHERE. [amused] „Jetzt sei doch nicht so KLEINLICH.“ [dryly] Neben ihm liegt noch ein STEAK. Und der DRITTE Nachtisch."
+  },
+  {
+   "text": "Dabei wollte Ronny heute nur einen Salat. Bis jemand gesagt hat: „Wir teilen!“ Da hatte er plötzlich riesigen Hunger.",
+   "enno": "[calmly] Dabei wollte Ronny heute nur einen SALAT. [suspenseful] Bis jemand gesagt hat: [excited] „Wir TEILEN!“ [amused] Da hatte er plötzlich RIESIGEN Hunger."
+  },
+  {
+   "text": "Und das ist kein Zufall. Forscher haben es im Restaurant ausprobiert. Wird die Rechnung geteilt, bestellen die Leute mehr. Über ein Drittel mehr!",
+   "enno": "[curious] Und das ist KEIN Zufall. [calmly] FORSCHER haben es im Restaurant AUSPROBIERT. Wird die Rechnung GETEILT, bestellen die Leute MEHR. [amazed] Über ein DRITTEL mehr!"
+  },
+  {
+   "text": "Du machst dein Portemonnaie auf. Ein einziger Schein. Fünfzig Euro. Der sollte eigentlich bis Freitag reichen.",
+   "enno": "[nervous] Du machst dein PORTEMONNAIE auf. Ein EINZIGER Schein. FÜNFZIG Euro. [sad] Der sollte eigentlich bis FREITAG reichen."
+  },
+  {
+   "text": "Da stupst dich jemand unter dem Tisch an. Lena. Sie dreht ganz leise ihren Teller zu dir. Nur ein Brötchen. Und Tom neben ihr? Nur kleine Pommes.",
+   "enno": "[suspenseful] Da STUPST dich jemand unter dem Tisch an. [whispers] LENA. Sie dreht ganz LEISE ihren Teller zu dir. Nur ein BRÖTCHEN. Und TOM neben ihr? Nur kleine POMMES."
+  },
+  {
+   "text": "Drei von sechs. Und keiner sagt was.",
+   "enno": "[amazed] DREI von sechs. [whispers] Und KEINER sagt was."
+  },
+  {
+   "text": "Jetzt steht der Kellner neben dir. „Zusammen oder getrennt?“ Alle schauen dich an. Ronny hört auf zu kauen.",
+   "enno": "[suspenseful] Jetzt steht der KELLNER neben dir. [calmly] „ZUSAMMEN oder GETRENNT?“ [nervous] ALLE schauen dich an. [whispers] Ronny hört auf zu KAUEN.",
+   "pause": 2.0
+  },
+  {
+   "text": "A: Du legst die fünfzig hin. Und der Abend bleibt nett. B: Du sagst „getrennt“. Und es wird sehr, sehr still.",
+   "enno": "[calmly] A: Du LEGST die fünfzig hin. Und der Abend bleibt NETT. [suspenseful] B: Du sagst „GETRENNT“. Und es wird sehr, SEHR still."
+  },
+  {
+   "text": "Was würdest du machen?",
+   "enno": "[curious] Was würdest DU machen?"
+  }
+ ]
+}
