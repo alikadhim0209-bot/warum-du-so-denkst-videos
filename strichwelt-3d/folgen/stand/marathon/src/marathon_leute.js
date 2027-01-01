@@ -96,7 +96,7 @@ export function schritte({ weg, s, art = 'rennt', lang, auf, hub, ph = 0, gr = 1
   // Fuss nicht unter die Figurenebene rutschen lassen (Blick von vorn), dann die Huefthoehe herausrechnen
   const hand = {}, bd0 = typeof boden === 'function' ? boden(p0[0], p0[1]) : boden, dk = Math.atan2(fR, fW), cd = Math.abs(Math.cos(dk)), sd = S_(dk);
   for (const k of ['r', 'l']) { const f = fuss[k], n0 = (c.x - p0[0]) * W.x + (c.z - p0[1]) * W.z, n1 = (c.x - f.x) * W.x + (c.z - f.z) * W.z, kk = n0 / (n1 || 1), py = c.y + (f.y - c.y) * kk; if (py < bd0) f.y = c.y + (bd0 - c.y) / kk; f.y -= dy;
-    const u = fuss[k + 'u'] * 2 * PI, w = art === 'rennt' ? 1 : 0.5, vor = (0.06 - 0.25 * w * Math.cos(u)) , e = k === 'r' ? 1 : -1; hand[k] = [(e * (0.1 + 0.25 * cd) + vor * sd) * gr, (art === 'rennt' ? 0.98 - 0.13 * Math.cos(u) * (0.4 + 0.6 * Math.abs(sd)) - 0.1 * Math.cos(u) * cd : 0.74 - 0.03 * Math.cos(u)) * gr]; }
+    const u = fuss[k + 'u'] * 2 * PI, w = art === 'rennt' ? 1 : 0.5, vor = (0.06 - 0.25 * w * Math.cos(u)) , e = k === 'r' ? 1 : -1; hand[k] = [(e * (0.1 + 0.25 * cd) + vor * sd) * gr, (art === 'rennt' ? 0.87 - 0.1 * Math.cos(u) * (0.4 + 0.6 * Math.abs(sd)) - 0.07 * Math.cos(u) * cd : 0.74 - 0.03 * Math.cos(u)) * gr]; }
   return { x: p0[0], z: p0[1], r: ri, pose: { haltung: art === 'rennt' ? 'rennt' : 'geht', laufphase: ph1, nach: ri, hand: { r: hand.r, l: hand.l }, fuss: { r: fuss.r, l: fuss.l }, versatz: [0, dy] }, auftritt: lauf };
 }
 export const gerade = (x0, z0, r = 0) => { const c = Math.cos(r), s = -Math.sin(r); return (w) => [x0 + c * w, z0 + s * w]; };
