@@ -6,8 +6,8 @@ import { rng } from './engine.js';
 const V = THREE.Vector3, M4 = THREE.Matrix4;
 const RU = 0, HA = 1, KO = 2, KI = 3, OL = 4, OR = 5, SW = 6, BR = 7; // 8..15 Beine: vl, vr, hl, hr je oben/unten
 // Gelenke in Ruhe (Blick nach +x, links = -z)
-const G = { rumpf: [0, 0.58, 0], brust: [0.0, 0.6, 0], hals: [0.32, 0.66, 0], kopf: [0.52, 0.985, 0], kiefer: [0.57, 0.945, 0], schwanz: [-0.45, 0.72, 0] };
-const BEIN = [[0.27, 0.5, 0.28, 0.27, 0.285, 0, -1], [0.27, 0.5, 0.28, 0.27, 0.285, 0, 1], [-0.27, 0.54, -0.4, 0.26, -0.335, 0, -1], [-0.27, 0.54, -0.4, 0.26, -0.335, 0, 1]], BZ = 0.105;
+const G = { rumpf: [0, 0.58, 0], brust: [0.0, 0.46, 0], hals: [0.32, 0.5, 0], kopf: [0.5, 0.67, 0], kiefer: [0.5725, 0.612, 0], schwanz: [-0.45, 0.58, 0] };
+const BEIN = [[0.27, 0.36, 0.28, 0.1944, 0.285, 0, -1], [0.27, 0.36, 0.28, 0.1944, 0.285, 0, 1], [-0.27, 0.3888, -0.4, 0.1872, -0.335, 0, -1], [-0.27, 0.3888, -0.4, 0.1872, -0.335, 0, 1]], BZ = 0.105;
 const TEIL = { fell: 0, horn: 1, huf: 2, rosa: 3, weiss: 4, schwarz: 5, bart: 6, ohr: 7 };
 
 // ---------- Geometrie ----------
@@ -31,10 +31,10 @@ function ziegenGeo(fein) {
   let R = [[-0.475, 0.665, 0, 0.03, 0.03], [-0.455, 0.66, 0, 0.105, 0.08], [-0.41, 0.648, 0, 0.155, 0.118], [-0.33, 0.628, 0, 0.178, 0.142], [-0.2, 0.605, 0, 0.192, 0.165], [-0.06, 0.585, 0, 0.212, 0.184], [0.08, 0.588, 0, 0.21, 0.178], [0.2, 0.605, 0, 0.198, 0.158], [0.3, 0.625, 0, 0.172, 0.134], [0.37, 0.64, 0, 0.125, 0.1], [0.41, 0.645, 0, 0.05, 0.045]]; if (!fein) R = R.filter((_, i) => i % 2 === 0 || i === 1);
   L.push(schlauch(R, n, (i, p) => [BR, RU, ss(-0.15, 0.15, p[0])], TEIL.fell, { rau: fein ? 0.035 : 0, seed: 4 }));
   // Hals
-  let N = [[0.22, 0.6, 0, 0.15, 0.098], [0.3, 0.68, 0, 0.128, 0.086], [0.38, 0.775, 0, 0.102, 0.074], [0.45, 0.875, 0, 0.084, 0.066], [0.505, 0.965, 0, 0.074, 0.06], [0.53, 1.01, 0, 0.045, 0.045]]; if (!fein) N = N.filter((_, i) => i !== 2 && i !== 4);
-  L.push(schlauch(N, n, (i, p) => (p[1] < 0.775 ? [HA, BR, ss(0.62, 0.76, p[1])] : [KO, HA, ss(0.88, 1.02, p[1])]), TEIL.fell, { rau: fein ? 0.03 : 0, seed: 9 }));
+  let N = [[0.2, 0.6, 0, 0.17, 0.125], [0.28, 0.65, 0, 0.158, 0.125], [0.36, 0.7, 0, 0.142, 0.118], [0.43, 0.75, 0, 0.125, 0.11], [0.48, 0.79, 0, 0.11, 0.1], [0.52, 0.82, 0, 0.06, 0.06]]; if (!fein) N = N.filter((_, i) => i !== 2 && i !== 4);
+  L.push(schlauch(N, n, (i, p) => (p[1] < 0.72 ? [HA, BR, ss(0.6, 0.71, p[1])] : [KO, HA, ss(0.73, 0.83, p[1])]), TEIL.fell, { rau: fein ? 0.03 : 0, seed: 9 }));
   // Kopf mit Schnauze, Kiefer
-  let K = [[0.455, 1.02, 0, 0.03, 0.03], [0.475, 1.018, 0, 0.062, 0.056], [0.52, 1.005, 0, 0.08, 0.07], [0.57, 0.985, 0, 0.078, 0.066], [0.63, 0.955, 0, 0.062, 0.058], [0.69, 0.925, 0, 0.052, 0.054], [0.74, 0.9, 0, 0.05, 0.054], [0.775, 0.885, 0, 0.042, 0.048], [0.792, 0.878, 0, 0.014, 0.02]]; if (!fein) K = K.filter((_, i) => [1, 2, 4, 6, 8].includes(i));
+  let K = [[0.455, 1.02, 0, 0.03, 0.03], [0.475, 1.018, 0, 0.062, 0.056], [0.52, 1.005, 0, 0.08, 0.07], [0.57, 0.985, 0, 0.078, 0.066], [0.63, 0.955, 0, 0.062, 0.058], [0.69, 0.925, 0, 0.06, 0.06], [0.74, 0.91, 0, 0.06, 0.062], [0.775, 0.9, 0, 0.05, 0.054], [0.792, 0.878, 0, 0.014, 0.02]]; if (!fein) K = K.filter((_, i) => [1, 2, 4, 6, 8].includes(i));
   L.push(schlauch(K, n, () => [KO, KO, 1], TEIL.fell));
   let J = [[0.545, 0.93, 0, 0.02, 0.03], [0.575, 0.915, 0, 0.036, 0.046], [0.64, 0.887, 0, 0.028, 0.038], [0.7, 0.861, 0, 0.022, 0.032], [0.738, 0.846, 0, 0.019, 0.028], [0.752, 0.84, 0, 0.008, 0.012]]; if (!fein) J = [J[1], J[3], J[5]];
   L.push(schlauch(J, nb, () => [KI, KI, 1], TEIL.fell));
@@ -55,11 +55,13 @@ function ziegenGeo(fein) {
     const z = b[6] * BZ, o = 8 + k * 2, hi = k > 1, kn = (i, p) => (p[1] > 0.5 ? [o, hi ? RU : BR, 0.6] : [o + 1, o, 1 - ss(b[3] - 0.05, b[3] + 0.05, p[1])]);
     let P = hi ? [[-0.24, 0.66, z * 0.8, 0.09, 0.03], [-0.26, 0.6, z, 0.12, 0.055], [-0.29, 0.5, z, 0.108, 0.058], [-0.335, 0.39, z, 0.07, 0.046], [-0.38, 0.305, z, 0.045, 0.036], [-0.4, 0.26, z, 0.038, 0.032], [-0.388, 0.21, z, 0.029, 0.027], [-0.365, 0.13, z, 0.023, 0.023], [-0.345, 0.07, z, 0.028, 0.027], [-0.338, 0.04, z, 0.029, 0.028]]
       : [[0.23, 0.63, z * 0.8, 0.07, 0.025], [0.25, 0.56, z, 0.085, 0.048], [0.268, 0.47, z, 0.066, 0.046], [0.278, 0.37, z, 0.044, 0.037], [0.28, 0.3, z, 0.036, 0.033], [0.28, 0.265, z, 0.037, 0.034], [0.28, 0.21, z, 0.027, 0.026], [0.28, 0.13, z, 0.022, 0.022], [0.282, 0.07, z, 0.028, 0.027], [0.285, 0.04, z, 0.029, 0.028]];
-    if (!fein) P = P.filter((_, i) => [1, 3, 5, 7, 9].includes(i)); L.push(schlauch(P, nb, kn, TEIL.fell));
+    P = P.map((q) => [q[0], q[1], q[2], q[3] * 1.3, q[4] * 1.45]); if (!fein) P = P.filter((_, i) => [1, 3, 5, 7, 9].includes(i)); L.push(schlauch(P, nb, kn, TEIL.fell));
     const fx = b[4]; for (const q of fein ? [-1, 1] : [0]) L.push(schlauch([[fx - 0.002, 0.06, z + q * 0.012, 0.03, fein ? 0.02 : 0.03], [fx + 0.012, 0.03, z + q * 0.016, 0.046, fein ? 0.024 : 0.036], [fx + 0.018, 0.0, z + q * 0.017, 0.05, fein ? 0.025 : 0.038]], fein ? 7 : 4, () => [o + 1, o + 1, 1], TEIL.fell));
   });
   // Zottel an Bauch, Brust und Schenkel brechen den Umriss auf
   if (fein) { const Z = rng(31); for (let i = 0; i < 0; i++) { const s = i % 2 ? 1 : -1, x = -0.3 + 0.44 * Z(), w = 0.5 + Z() * 0.75, y0 = 0.6 - Math.cos(w) * 0.2, z0 = s * Math.sin(w) * 0.155, l = 0.03 + Z() * 0.035; L.push(schlauch([[x + 0.01, y0 + 0.035, z0 * 0.93, 0.014, 0.036], [x, y0, z0 * 1.02, 0.012, 0.03], [x - 0.018, y0 - l, z0 * 1.02, 0.001, 0.002]], 4, () => (x > 0 ? [BR, BR, 1] : [RU, RU, 1]), TEIL.fell)); } }
+  // Umbau zum Hund: kurzer Hals, grosser Kopf (1.5), kurze dicke Beine, tiefer Rumpf
+  for (const g of L) { const a = g.attributes.position, k = g.attributes.bk.getX(0), oh = k === OL || k === OR; for (let i = 0; i < a.count; i++) { const x = a.getX(i), y = a.getY(i), z = a.getZ(i); if (k >= 8) a.setXYZ(i, x, y * 0.72, z); else if (k >= 2 && k <= 5) a.setXYZ(i, 0.5 + 1.5 * (x - 0.52) * (oh ? 1.15 : 1), 0.67 + 1.5 * (y - 0.985) * (oh && y < 1.02 ? 1.2 : 1), z * 1.72); else a.setXYZ(i, x, y - 0.14, z * 1.08); } g.computeVertexNormals(); }
   return mergeGeometries(L);
 }
 
@@ -75,8 +77,8 @@ const FELL = `
    if(vM.x>.5&&vM.x<1.5) c=mix(vC1,vC2,smoothstep(.13,.15,p.x+w+ (p.y-.6)*.25));            // vorn andere Farbe (Schwarzhals)
    else if(vM.x<2.5&&vM.x>1.5) c=mix(vC1,vC2,smoothstep(.5,.53,rz(p*vec3(4.2,4.2,5.)+s)+w*.4)); // gescheckt
    else if(vM.x>2.5){ float st=smoothstep(.016,.01,abs(abs(p.z)-.034)-.002)*step(.57,p.x)*step(.9,p.y); c=mix(c,vC2,max(st,smoothstep(.33,.3,p.y+w*.3))); c=mix(c,vC2,step(.7,p.x)*step(.8,p.y)); } // Gesichtsstreifen und helle Beine
-   else c=mix(c,vC2,smoothstep(.5,.42,p.y+w)*smoothstep(.2,.36,p.y)*.7);
-   float str=rz(vec3(p.x*26.+p.y*9.,p.y*11.,p.z*26.)+s)*.6+rz(vec3(p.x*70.+p.y*24.,p.y*22.,p.z*70.))*.4; c*=.74+.5*str; c*=mix(.74,1.06,max(smoothstep(.36,.72,p.y),1.-smoothstep(.25,.42,p.y)));
+   else c=mix(c,vC2,smoothstep(.36,.28,p.y+w)*smoothstep(.12,.25,p.y)*.7);
+   float str=rz(vec3(p.x*26.+p.y*9.,p.y*11.,p.z*26.)+s)*.6+rz(vec3(p.x*70.+p.y*24.,p.y*22.,p.z*70.))*.4; c*=.74+.5*str; c*=mix(.74,1.06,max(smoothstep(.2,.56,p.y),1.-smoothstep(.16,.3,p.y)));
    if(oh) c=vC1*.55; }
   else if(vT<1.5) c=vec3(.33,.27,.21)*(.7+.6*rz(p*60.)); else if(vT<2.5) c=vec3(.045,.038,.04); else if(vT<3.5) c=vec3(.72,.34,.32); else if(vT<4.5) c=vec3(.95,.68,.16); else c=vec3(.012); return c; }`;
 function stoff(kn) {
@@ -97,7 +99,7 @@ const DZ = (x, y, a) => { const c = Math.cos(a), s = Math.sin(a); return new M4(
 const DY = (x, z, a) => { const c = Math.cos(a), s = Math.sin(a); return new M4().set(c, 0, s, x - c * x - s * z, 0, 1, 0, 0, -s, 0, c, z + s * x - c * z, 0, 0, 0, 1); };
 const DX = (y, z, a) => { const c = Math.cos(a), s = Math.sin(a); return new M4().set(1, 0, 0, 0, 0, c, -s, y - c * y + s * z, 0, s, c, z - s * y - c * z, 0, 0, 0, 1); };
 // Gangarten: Anteil am Boden, Versatz je Bein (vl, vr, hl, hr), Hub, Schrittlaenge (Koerpermass 1)
-export const GANG = { geht: { auf: 0.64, ph: [0.25, 0.75, 0, 0.5], hub: 0.075, lang: 0.78 }, trabt: { auf: 0.45, ph: [0, 0.5, 0.5, 0], hub: 0.11, lang: 1.15 }, rennt: { auf: 0.32, ph: [0.5, 0.62, 0, 0.12], hub: 0.17, lang: 1.9 } };
+export const GANG = { geht: { auf: 0.64, ph: [0.25, 0.75, 0, 0.5], hub: 0.055, lang: 0.56 }, trabt: { auf: 0.45, ph: [0, 0.5, 0.5, 0], hub: 0.11, lang: 1.15 }, rennt: { auf: 0.32, ph: [0.5, 0.62, 0, 0.12], hub: 0.12, lang: 1.35 } };
 const ein = (a) => a - Math.floor(a);
 export class Herde {
   constructor(n = 60, { nah = 26, hoehe = () => 0, schatten = true, ab = 9 } = {}) {
@@ -107,7 +109,7 @@ export class Herde {
   }
   // eine Pose -> 16 Matrizen. Felder: x, z, y (Zuschlag), r (0 = Blick nach +x, wie Autos), s Groesse, gang, weg (m), fress 0..1 (Kopf am Boden), kopf (rad, + = hoch), dreh (Kopf zur Seite), nick, kau 0..1 (Zeit), ohr, maul 0..1, schwanz, sprung {u} usw.
   knochen(p, t = 0) {
-    const s = p.s ?? 1, gr = p.ground ?? this.hoehe(p.x, p.z), ga = GANG[p.gang], f = p.fress || 0, W = new M4().makeTranslation(p.x, gr + (p.y || 0), p.z).multiply(new M4().makeRotationY(p.r || 0)).multiply(new M4().makeScale(s, s, s)), c = Math.cos(p.r || 0), sn = Math.sin(p.r || 0), sd = p.saat ?? 0;
+    const s = (p.s ?? 1) * 1.22, gr = p.ground ?? this.hoehe(p.x, p.z), ga = GANG[p.gang], f = p.fress || 0, W = new M4().makeTranslation(p.x, gr + (p.y || 0), p.z).multiply(new M4().makeRotationY(p.r || 0)).multiply(new M4().makeScale(s, s, s)), c = Math.cos(p.r || 0), sn = Math.sin(p.r || 0), sd = p.saat ?? 0;
     let ph = 0, hub = 0, nick = p.nick || 0; if (ga) { ph = ein((p.weg || 0) / (ga.lang * s)); hub = p.gang === 'rennt' ? 0.05 * Math.sin((ph + 0.05) * 6.283) : 0.012 * Math.cos(ph * 12.566); if (p.gang === 'rennt') nick += 0.13 * Math.sin((ph - 0.18) * 6.283); else nick += 0.014 * Math.sin(ph * 12.566 + 1); }
     // Gelaende: Rumpf neigt sich mit dem Hang
     if (p.hang !== false && !p.y) { const a = this.hoehe(p.x + c * 0.35 * s, p.z - sn * 0.35 * s), b = this.hoehe(p.x - c * 0.35 * s, p.z + sn * 0.35 * s); nick += Math.atan2(a - b, 0.7 * s) * 0.85; }
@@ -115,14 +117,14 @@ export class Herde {
     const gehn = ga ? (p.gang === 'rennt' ? 0.1 : 0.05) * Math.sin(ph * 12.566 + 0.6) : 0, hw = -2.0 * f + (p.kopf || 0) * 0.55 + gehn * (1 - f) + 0.02 * Math.sin(t * 1.1 + sd * 3), kw = 1.32 * f + (p.kopf || 0) * 0.55 - gehn * 0.8 * (1 - f), d = p.dreh || 0;
     const Ha = Br.clone().multiply(DZ(...G.hals.slice(0, 2), hw)).multiply(DY(G.hals[0], 0, d * 0.45)), Ko = Ha.clone().multiply(DZ(...G.kopf.slice(0, 2), kw)).multiply(DY(G.kopf[0], 0, d * 0.55)).multiply(DX(G.kopf[1], 0, p.neig || 0)); L[HA] = Ha; L[KO] = Ko;
     const k = p.kau || 0, kp = t * 11 + sd * 7, mo = Math.max(p.maul || 0, k * (0.35 + 0.35 * Math.sin(kp))); L[KI] = Ko.clone().multiply(DZ(...G.kiefer.slice(0, 2), -0.42 * mo)).multiply(DY(G.kiefer[0], 0, 0.14 * k * Math.cos(kp)));
-    const zuck = (q) => 0.5 * Math.max(0, Math.sin(t * 1.3 + sd * 9 + q)) ** 24 * Math.sin(t * 30), oh = p.ohr || 0; L[OL] = Ko.clone().multiply(DX(1.012, -0.05, -oh * 0.6 + zuck(0) + gehn)).multiply(DY(0.495, -0.05, oh * 0.5)); L[OR] = Ko.clone().multiply(DX(1.012, 0.05, oh * 0.6 - zuck(2) - gehn)).multiply(DY(0.495, 0.05, -oh * 0.5));
-    L[SW] = R.clone().multiply(DX(0.72, 0, (p.schwanz ?? 0.5) * 0.9 * Math.sin(t * 15 + sd * 11)));
+    const zuck = (q) => 0.5 * Math.max(0, Math.sin(t * 1.3 + sd * 9 + q)) ** 24 * Math.sin(t * 30), oh = p.ohr || 0; L[OL] = Ko.clone().multiply(DX(0.71, -0.086, -oh * 0.6 + zuck(0) + gehn)).multiply(DY(0.4625, -0.086, oh * 0.5)); L[OR] = Ko.clone().multiply(DX(0.71, 0.086, oh * 0.6 - zuck(2) - gehn)).multiply(DY(0.4625, 0.086, -oh * 0.5));
+    L[SW] = R.clone().multiply(DX(0.58, 0, (p.schwanz ?? 0.5) * 0.9 * Math.sin(t * 15 + sd * 11)));
     BEIN.forEach(([hx, hy, kx, ky, fx0, fy0], i) => {
       let fx = fx0 + 0.0, fy = 0, flach = 0; const vorn = i < 2, B = vorn ? Br : R;
       if (ga) { const q = ein(ph + ga.ph[i]), l = ga.lang; if (q < ga.auf) fx = fx0 + l * (ga.auf / 2 - q); else { const u = (q - ga.auf) / (1 - ga.auf), w = u * u * (3 - 2 * u); fx = fx0 - (l * ga.auf) / 2 + l * ga.auf * w; fy = ga.hub * Math.sin(Math.PI * Math.min(1, u * 1.05)) * (1 - 0.25 * u); flach = -Math.sin(Math.PI * u) * 0.9; } }
       if (p.bein?.[i]) { fx = fx0 + p.bein[i][0]; fy = p.bein[i][1]; flach = p.bein[i][2] || 0; } else if (f && vorn) fx += (i ? 0.1 : -0.07) * f;
       if (!p.y && p.hang !== false) { const lz = BEIN[i][6] * BZ * s, wx = p.x + c * fx * s + sn * lz, wz = p.z - sn * fx * s + c * lz; fy += (this.hoehe(wx, wz) - gr) / s; }
-      const F = new V(fx, fy, 0).applyMatrix4(B.clone().invert()), l1 = Math.hypot(kx - hx, ky - hy), l2 = Math.hypot(fx0 - kx, fy0 - ky), dx = F.x - hx, dy = F.y - hy, D = Math.min(l1 + l2 - 0.0015, Math.max(0.12, Math.hypot(dx, dy))), a = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + D * D - l2 * l2) / (2 * l1 * D)))), w1 = Math.atan2(dy, dx) + (vorn ? a : -a), kx1 = hx + Math.cos(w1) * l1, ky1 = hy + Math.sin(w1) * l1, e = Math.hypot(dx, dy) || 1, zx = hx + (dx / e) * D, zy = hy + (dy / e) * D, w2 = Math.atan2(zy - ky1, zx - kx1);
+      const F = new V(fx, fy, 0).applyMatrix4(B.clone().invert()), l1 = Math.hypot(kx - hx, ky - hy), l2 = Math.hypot(fx0 - kx, fy0 - ky), dx = F.x - hx, dy = F.y - hy, D = Math.min(l1 + l2 - 0.0015, Math.max(0.09, Math.hypot(dx, dy))), a = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + D * D - l2 * l2) / (2 * l1 * D)))), w1 = Math.atan2(dy, dx) + (vorn ? a : -a), kx1 = hx + Math.cos(w1) * l1, ky1 = hy + Math.sin(w1) * l1, e = Math.hypot(dx, dy) || 1, zx = hx + (dx / e) * D, zy = hy + (dy / e) * D, w2 = Math.atan2(zy - ky1, zx - kx1);
       L[8 + 2 * i] = B.clone().multiply(DZ(hx, hy, w1 - Math.atan2(ky - hy, kx - hx))); L[9 + 2 * i] = B.clone().multiply(new M4().makeTranslation(kx1 - kx, ky1 - ky, 0)).multiply(DZ(kx, ky, w2 - Math.atan2(fy0 - ky, fx0 - kx)));
     });
     return L.map((m) => W.clone().multiply(m));
