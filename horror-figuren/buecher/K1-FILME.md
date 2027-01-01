@@ -140,3 +140,89 @@ In Arbeit: `supermarkt`, `geldautomat`, `souffleuse` (lang). Danach der Reihe na
 6. Schluss: Die Regel umdrehen. Sie sagt absichtlich den falschen Text und gibt der Souffleuse deren eigenen letzten Satz zurück, den sie im Kasten gelesen hat: „Ich darf jetzt gehen.“ Stille. Die Tücher fallen leer zusammen. Der Ausgang ist offen. Sie tritt auf die Straße. Dort hängt das Plakat mit dem Stück von heute Abend, ihr Bild, darunter: „Letzte Vorstellung“. Sie will etwas sagen und hat ihren Satz vergessen. **Letzter Schreck:** Aus dem Gully zu ihren Füßen flüstert es ihn.
 **Gegenstand von Anfang an:** ein Nagel mit rotem Faden, der aus dem Kasten ragt, und das Plakat, das am Anfang im Foyer noch ohne Gesicht hängt.
 **Vorschaubild:** 1280 x 720, Rot und Blau: Mara groß, aus dem Bühnenboden greifen Finger nach dem Textbuch. Höchstens 4 Wörter.
+
+# Zweite Runde (Zentrale, 1.1.2027): 6 kurze, 1 langer
+Kurze Filme jetzt **100 bis 130 Sekunden** (Horror läuft mit 100 bis 200 Sekunden am besten), lang 6:30 bis 8:30. Nur Einzelgeschichten. Abgeglichen mit allen alten Büchern: Schlüsseldienst und Flugzeug gab es schon bei Dunkle.Akte, darum nicht dabei. Keine Doppelgänger mehr, die hatten wir zweimal. Reihenfolge: `briefschlitz`, `hoergeraet`, `narkose`, `umzug`, `dolmetscherin` (lang), `radio`, `tankstelle`.
+
+| Kennwort | Titel | Art | Wasserzeichen |
+|---|---|---|---|
+| `briefschlitz` | Bitte keine Post mehr. Es lernt gerade lesen. | geschlossen, heller Tag | Posttasche |
+| `hoergeraet` | Das Hörgerät ist aus. Wer flüstert da? | geschlossen | Schachtel auf dem Tisch |
+| `narkose` | Zähl rückwärts. Aber sag NICHT die Drei! | Wahl, Ich-Perspektive | Klemmbrett |
+| `umzug` | „Das Zimmer hinterm Schrank, soll das mit?“ | geschlossen | Umzugskarton |
+| `radio` | „Ihre Sendung hab ich gestern schon gehört.“ | geschlossen | Mikrofon |
+| `tankstelle` | „Ihre Begleitung hat schon bezahlt.“ Ich bin allein. | Wahl, Ich-Perspektive | Schild an der Kasse |
+| `dolmetscherin` | Nur ich verstehe, was er sagt. Ich muss lügen. | lang, geschlossen | Rettungsweste, Tafel |
+
+## briefschlitz (geschlossen)
+**Ort:** Vorgarten in der Morgensonne, ein Zaun, zwei Häuser. Das rechte ist zugewachsen, in der Tür ein Briefschlitz aus Messing. Hell und freundlich, kein Nebel. **Jonas**, 28, neuer Zusteller, erste Woche, rote Jacke, Sommersprossen, redet gern. Keine echte Postfirma, kein echtes Zeichen. **Die Nachbarin**, 66, am Zaun, Strickjacke, Gartenhandschuhe, sehr freundlich.
+**Erster Satz:** Jonas schiebt gerade einen Prospekt in den Schlitz. Sie: „Bitte keine Post mehr. Es lernt gerade lesen.“ Der Prospekt wird von innen weggezogen.
+**Ablauf:** Er lacht. Sie nicht. Zwölf Jahre steht das Haus leer. Am Montag kam aus dem Schlitz ein Blatt mit Strichen, am Dienstag mit Buchstaben, gestern mit einem Wort, aus Werbung geschnitten: HUNGER. Sie gibt ihm die Blätter, er liest sie ihr vor. Dann begreift er: Gestern hat er eine Karte eingeworfen, mit seinem Vornamen darauf. Klapp, neues Blatt: LIEBER JONAS. Sie fragt: „Und was steht da?“ Er liest es ihr vor. Sie spricht es ihm nach, langsam, wie ein Kind.
+**Wendung:** Sie hat kein einziges Mal selbst gelesen. Sie hält die Zeitung falsch herum. Hinter dem Schlitz sitzt nicht das Wesen. Hinter dem Schlitz sitzt die echte Nachbarin, und sie hat die ganze Woche Hilferufe geschrieben. Das Wesen steht am Zaun und lässt sich vorlesen. Sie, freundlich: „Jetzt kann ich Ihren Namen. Wie schreibt man den anderen?“
+**Letzter Schreck:** Aus dem Schlitz schieben sich alte, zitternde Finger und ein letztes Blatt: LAUF. Ihr Gesicht ist schon ganz nah bei seinem, der Mund spricht das Wort eine Sekunde später nach, als der Ton kommt.
+**Stille Hinweise:** Zeitung falsch herum · auf ihrem eigenen Briefkasten klebt „Bitte laut vorlesen“ · die Gartenhandschuhe haben je einen Finger zu viel · HUNGER ist aus Werbung für Hundefutter, und die Hundehütte daneben ist leer.
+**Nicht:** keine Witze über Menschen, die nicht lesen können. Die alte Frau hinter der Tür ist eine ernste Figur.
+
+## hoergeraet (geschlossen)
+**Ort:** kleiner Laden für Hörgeräte am frühen Abend, ein Tisch, zwei Stühle, Wand mit Ohrmodellen, Regenfenster. **Herr Aydın**, 72, Schnurrbart, graue Weste, würdevoll und witzig. **Die Akustikerin**, 33, kurze blaue Haare, Kittel.
+**Erster Satz:** Sie setzt ihm das Gerät ein. Er hebt die Hand: „Wer flüstert da?“ Sie: „Das ist noch gar nicht an.“
+**Ablauf:** Sie prüft: keine Batterie drin. Er hört trotzdem zwei Stimmen, ganz nah, und sie reden über die beiden im Raum. Er sagt ihr nach, was sie sagen: dass sie morgens die Kette abgelegt hat. Dass sie heute allein abschließt. Er begreift: Sie reden nicht mit ihm, sie wählen aus. „Den Alten oder die Junge?“ Und dann: „Der hier hört uns.“
+**Regel:** Sie nehmen nur, wer sie hört. Darum war er sein halbes Leben lang sicher. Er war der Einzige im Ort, den sie nie bekommen haben.
+**Wendung:** Er nimmt das Gerät heraus und spielt den Schwerhörigen, laut und fröhlich: „Ich versteh Sie nicht, junge Frau!“ Es wirkt. Stille. Beide atmen auf, er zwinkert, er hat gewonnen. Er hat nur vergessen, dass es zwei Geräte sind. Das zweite liegt noch auf dem Tisch, sie hebt es auf und hält es prüfend an ihr Ohr. „Sehen Sie, da ist …“ Sie hört auf zu sprechen.
+**Letzter Schreck:** Alle Ohrmodelle an der Wand haben sich zu ihr gedreht. Hinter ihrem Ohr bewegen sich zwei Lippen.
+**Stille Hinweise:** die Ohrmodelle drehen sich von Bild zu Bild ein kleines Stück · am Anfang liegen zwei Geräte in der Schachtel · an der Scheibe sind zwei beschlagene Flecken, innen · sie fasst sich an den Hals, wo die Kette fehlt.
+**Nicht:** keine Witze über Schwerhörigkeit, er ist der Klügste im Raum. Abstand zur Souffleuse: Hier sagt niemand etwas vor.
+
+## narkose (Wahl, Ich-Perspektive)
+**Ort:** ein Saal im Krankenhaus, blaugrün, große Wanduhr. **Du** liegst auf dem Tisch, sichtbar nur Decke, Füße, eine Hand mit Armband ohne Namen. **Der Arzt**, 50, buschige Brauen über der Maske, ruhig. **Die Schwester**, 35, braune Augen, schnell.
+**Erster Satz:** Der Arzt beugt sich über dich, genau in die Kamera: „Zählen Sie rückwärts von zehn.“ Die Schwester von der anderen Seite, ganz leise: „Aber sagen Sie nicht die Drei.“
+**Ablauf:** Zähler groß im Bild: 10, 9, 8. Zwischen den Zahlen streiten die beiden mit Blicken. Sie: Gestern hat einer die Drei gesagt, da waren wir plötzlich zu dritt am Tisch. Er: Hören Sie nicht auf sie, sie arbeitet hier nicht. Beide haben recht mit dem, was sie über den anderen sagen: Auf seinem Schild fehlt das Foto, ihre Schuhe sind nass und voller Erde. Bei 5 wird das Bild weich, die Augen fallen kurz zu, beim Aufgehen stehen beide anders. Bei 4 halten beide den Atem an und sehen nicht dich an, sondern unter den Tisch.
+**Wendung:** Keiner von beiden ist die Gefahr. Sie streiten nur, wer schuld ist, wenn er kommt. Sie warten auf den Dritten.
+**Wahl:** „Was machen Sie?“ A: gleich bei Zwei weiterzählen. B: Maske weg und runter vom Tisch. **Letzter Schreck:** Du schweigst. Unter dem Tisch sagt eine Stimme ganz freundlich: „Drei.“ Und eine Hand legt sich von unten um dein Handgelenk.
+**Mitmachen:** Der Zuschauer zählt mit. Genau darum kommt die Drei nie aus dem Film heraus, bis zum Schluss.
+**Stille Hinweise:** Auf der Uhr fehlt die Drei · es stehen drei Paar Schuhe an der Tür · das Tuch unter dem Tisch bewegt sich im Atemtakt · auf dem Klemmbrett ist die dritte Zeile durchgestrichen.
+**Nicht:** keine Spritze im Fleisch, kein Blut, kein Schnitt, keine echte Angst vor Operationen schüren: Es ist klar eine Gruselgeschichte. Abstand zum Zahnarzt: andere Farben, nichts spiegelt sich in einer Lampe.
+
+## umzug (geschlossen)
+**Ort:** fast leere Altbauwohnung am Nachmittag, helle Flecken, wo Bilder hingen. **Nele**, 31, Latzhose, Bandana, müde und froh. **Der Möbelpacker**, 48, Bart, breite Schultern, trocken, gutmütig.
+**Erster Satz:** Er hat gerade den großen Schrank weggerückt: „Das Zimmer hier hinten, soll das auch mit?“ Sie: „Welches Zimmer?“ Hinter dem Schrank ist eine schmale Tür. Sie wohnt hier seit sechs Jahren.
+**Ablauf:** Ein Raum, so breit wie ein Bett. Sauber. Auf einem Regal ihre verlorenen Sachen der letzten sechs Jahre, nach Jahr geordnet: Ohrring, Schlüssel, eine Socke, ihr Kalender. Ein Loch in der Wand, genau auf Höhe ihres Sofas. Das Bett ist gemacht. Der Packer legt die Hand darauf: kalt. Sie atmet auf: Er ist weg. Der Packer, langsam: „Nee. Das ist abgezogen. Der ist ausgezogen.“ Auf dem Boden ein Abreißblock mit Umzugsaufklebern, alle bis auf einen abgerissen.
+**Wendung:** Auf dem letzten steht in sauberer Schrift ihre neue Adresse. Und darunter: „Karton 23, oben offen lassen.“ Sie hat 22 Kartons gepackt. Unten im Wagen zählt der Kollege durch: „Dreiundzwanzig, passt genau!“ Die Klappe fällt zu, der Wagen fährt los.
+**Letzter Schreck:** Der Packer wählt hastig den Kollegen an. Es klingelt, und zwar nicht im Wagen, sondern hinter ihnen, im Bett. Die Matratze hebt sich. Der Kollege liegt darunter, heil und gefesselt, und reißt die Augen auf. Wer also fährt gerade?
+**Stille Hinweise:** am Anfang steht auf dem Türrahmen ein Strich mit Datum von heute · ein Karton im Flur hat Luftlöcher · der „Kollege“ trägt am Fenster unten ihre alte Mütze · das Radio im Zimmer spielt dasselbe Lied wie ihres.
+**Nicht:** keine nackte Haut, keine anzüglichen Sachen im Regal. Der Kollege lebt.
+
+## radio (geschlossen)
+**Ort:** kleines Funkhaus, nachts, warmes Studio mit Glasscheibe zum dunklen Regieraum. **Rafael**, 39, Moderator, Locken, Strickmütze, warme Stimme. **Die Anruferin**, etwa 60, nur Stimme, freundlich.
+**Erster Satz:** Rotes Licht ON AIR, sie ist in der Leitung: „Ihre Sendung hab ich gestern schon gehört. Sie hört um 2:14 auf.“ Die Uhr zeigt 2:09.
+**Ablauf:** Er lacht, spielt mit. Sie sagt ihm Wort für Wort, was er gleich sagt, und was dann passiert: Die Tasse kippt, das Licht im Regieraum geht an. 2:11. Was hört man um 2:14? Sie: „Sie schreien nicht. Es wird einfach still.“ 2:12. Er hat eine Idee: Wenn er selbst vorher abschaltet, kann um 2:14 nichts mehr aufhören. Um 2:13 zieht er den Regler. Das rote Licht geht aus. Stille. Nichts passiert. Er lacht vor Erleichterung, sieht auf die Uhr: Sie springt auf 2:14.
+**Wendung:** Genau das war das Ende, das sie gehört hat. Er hat es selbst gemacht. Das Telefon blinkt noch, sie ist noch dran und ihre Stimme kommt jetzt nicht mehr aus dem Hörer, sondern aus dem Regieraum: „Danke. Solange das rote Licht brennt, darf keiner von uns rein.“
+**Letzter Schreck:** Auf der Glasscheibe steht von innen ON AIR, spiegelverkehrt. Die Studiotür, auf der groß „Bei Rot nicht eintreten“ steht, geht auf.
+**Stille Hinweise:** das Schild an der Tür ist schon im ersten Bild zu sehen · im dunklen Regieraum werden die Stühle von Bild zu Bild voller · das Telefonkabel ist nicht eingesteckt · alle alten Bandkisten im Regal enden mit „2:14“.
+
+## tankstelle (Wahl, Ich-Perspektive)
+**Ort:** Tankstelle an der Landstraße, nachts, grelles Licht, Kasse mit Bildschirm der Außenkamera. **Du** stehst an der Kasse, sichtbar nur Hände, Autoschlüssel. **Der Kassierer**, 45, müde Augen, Namensschild „Uwe“. Keine echte Marke.
+**Erster Satz:** Er schaut dir in die Augen: „Ihre Begleitung hat schon bezahlt.“ Du bist allein gekommen. Auf dem Bildschirm sitzt jemand auf deinem Beifahrersitz und winkt in die Kamera.
+**Ablauf:** Er redet leise weiter, ohne die Lippen viel zu bewegen: Nicht umdrehen, kaufen Sie einen Kaffee, ich rufe an. Er schiebt dir das Geld hin, mit dem bezahlt wurde. Auf dem Schein steht mit Stift: „Uwe liegt unter der Theke. Komm sofort raus.“ Jetzt gibt es zwei, und einer lügt. Für beide gibt es Hinweise. Der Kassierer wartet auf deine Antwort und lächelt das erste Mal.
+**Uhr:** Die Tür schließt um 0:00 von selbst. Es ist 23:59, die Sekunden laufen.
+**Wendung:** Auf dem Bildschirm steigt die Gestalt aus deinem Auto und klopft an die Scheibe. Es ist ein Mann im Kittel, auf dem Schild steht „Uwe“, und er zeigt nicht auf den Kassierer. Er zeigt auf dich, oder hinter dich.
+**Wahl:** „Was machen Sie?“ A: raus zum Auto. B: drin bei ihm bleiben. **Letzter Schreck:** Die Tür verriegelt sich, und der Bildschirm zeigt jetzt das Innere des Ladens: dich als dunklen Umriss, und dicht hinter dir das, worauf beide die ganze Zeit gestarrt haben.
+**Stille Hinweise:** Das Namensschild ist am Kittel nicht angesteckt, sondern liegt schief darüber · der Mann draußen hat trockene Schuhe, obwohl es regnet · beide schauen nie in deine Augen, sondern knapp daneben, über deine Schulter · die Glocke über der Tür hat bei dir zweimal geklingelt.
+**Nicht:** Waffen, Überfall, echte Marken. Abstand zum Geldautomaten: dort schreibt eine Maschine, hier lügen zwei Menschen vielleicht beide nicht.
+
+## dolmetscherin (lang, 6:30 bis 8:30, quer)
+**Ort:** ein Forschungsschiff im Nachtmeer: Deck, Krankenzimmer, Messe, Gang, Laderaum mit einem rostigen Eisenkasten, so groß wie ein Zimmer. Alles Teile eines Schiffs, gut wiederverwendbar. **Figuren:** **Ilka**, 42, Dolmetscherin, petrolfarbener Mantel, kurze graue Haare, trocken, klug. **Kapitän Brandt**, 55, gepflegt, höflich, ungeduldig. **Der Gerettete**, etwa 70, ausgemergelt, sanfte Augen. **Pia**, 29, Schiffsärztin. Seine Sprache ist frei erfunden, nicht nach einem echten Volk gemacht.
+**Haken:** Ein Mann trieb neben einem Eisenkasten im Meer. Keiner kennt seine Sprache. Nur Ilka, denn es ist die aus dem Schlaflied ihrer Großmutter. Sein erster Satz: „Übersetz das nicht.“ Und gleich danach will der Kapitän wissen, was er gesagt hat.
+**Große Frage:** Was ist in dem Kasten, und wer im Raum darf es nicht erfahren?
+**Aufbau:**
+1. bis 1:00: Erster Satz, erste Lüge. Ilka sagt: „Er hat Durst.“ Der Gerettete nickt ihr dankbar zu. Klopfen aus dem Laderaum, dreimal.
+2. bis 3:00: Der Kapitän fragt immer nur eins: das Wort, das den Kasten öffnet. Der Gerettete sagt zu Ilka: Frag ihn, warum er kein Wasser trinkt. Sie muss zwei Gespräche zugleich führen, eins laut, eins versteckt. Der Zuschauer liest beide im Untertitel, weiß also mehr als die anderen.
+3. **Minute 3, Überraschung:** Ilka lügt wieder, und der Kapitän antwortet in der fremden Sprache: „Das hat er nicht gesagt.“ Er hat alles verstanden, von Anfang an.
+4. bis 6:00: Warum braucht er sie dann? Weil das Wort nur gilt, wenn ein Mensch es freiwillig ausspricht, der das Lied kennt. Es gibt nur noch zwei. Pia hilft Ilka in den Laderaum. Im Kasten: kein Monster, sondern ein leerer Stuhl, ein Bett, Strichlisten über vierzig Jahre. Hier hat der Alte gewohnt. Freiwillig.
+5. **Minute 6, Überraschung:** Der Kasten ist kein Gefängnis für das Ding. Er hat die Wächter vor ihm geschützt. Das Ding ist längst draußen, und es trägt seit elf Tagen die Uniform des Kapitäns. Es braucht das Wort nicht, um etwas herauszulassen. Es will, dass niemand es mehr einsperren kann.
+6. Schluss: Ilka hat gelernt, wie man falsch übersetzt. Sie gibt ihm ein Wort und schwört, es sei das richtige. Er spricht es im Kasten selbst laut aus, stolz. Es heißt nicht „offen“. Es heißt „schlaf“. Die letzte Zeile des Schlaflieds. Die Tür fällt zu. Der Alte weint vor Erleichterung. Morgen, ruhige See, Rettungsboot zum Hafen.
+7. Ilka summt im Taxi das Lied. An der letzten Zeile bleibt sie hängen, sie hat das Wort weggegeben und weiß es nicht mehr. **Letzter Schreck:** Der Fahrer dreht sich nicht um. Er summt die Zeile zu Ende, falsch, und trinkt das Wasser nicht, das neben ihm steht.
+**Gegenstand von Anfang an:** ein volles Glas Wasser. Der Kapitän fasst nie eins an.
+**Stille Hinweise:** seine Uhr steht · er wirft beim Fragen keinen Atem an die kalte Scheibe · die Mannschaft sitzt beim Essen immer weiter von ihm weg · das Foto im Gang zeigt den Kapitän mit Brille, der Mann trägt keine.
+**Vorschaubild:** 1280 x 720, Petrol und Orange: Ilka groß, hinter ihr der Kapitän mit Finger am Mund. Höchstens 4 Wörter: „Übersetz das NICHT!“
+**Abstand:** zur Souffleuse (dort gilt Nachsprechen, hier das falsche Übersetzen), zum Leuchtturm und zum Stausee (kein Licht, kein Tauchen).
