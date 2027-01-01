@@ -5,13 +5,13 @@ import { haus } from './aussen_haus.js';
 import * as H from './schlauch_hilfe.js';
 import { V, THREE, klemm, weich, stoss, misch, effekt, schnitte, licht, RASEN, VOLL, ZV, Bau } from './schlauch_hilfe.js';
 
-const schnittwelt = (R) => { const o = H.strasse(R, 'morgen', { mitte: [0, 4], dicht: [0.5, 2] }), cam = new Kamera(46), B = new H.Schnittbild(o), hz = H.treibholz(o, 18, 21, [-14, 1.8, -4, 6.6]), li = licht(o, 'morgen'), tom = new Figur(H.TOM, { licht: li }); o.scene.add(tom.g); return { o, cam, B, hz, tom }; };
+const schnittwelt = (R) => { const o = H.strasse(R, 'regennacht', { mitte: [0, 4], dicht: [0.5, 2] }), cam = new Kamera(46), B = new H.Schnittbild(o), hz = H.treibholz(o, 18, 21, [-14, 1.8, -4, 6.6]), li = licht(o, 'regennacht'), tom = new Figur(H.TOM, { licht: li }); o.scene.add(tom.g); o.licht([5.2, 3.2, 9.8], { k: 20, weite: 12, farbe: 0xffe0b4 }); o.licht([1.5, 3.4, 12.6], { k: 12, weite: 10, farbe: 0xffc88a }); return { o, cam, B, hz, tom }; };
 const wie = (plan) => ({ id: 'wie', ab: plan.an('Wie geht') - 0.06, bau(R, plan, S) {
   const { o, cam, B, hz, tom } = schnittwelt(R), tW = plan.an('Wasser ist');
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     schnitte(cam, [[0, [[S.ab, [10.2, 3.2, 4.6], [2.2, 0.7, 9.6], 48], [misch(S.ab, S.bis, 0.55), [8.6, 1.7, 7.5], [2.6, 0.55, 9.2], 46], [S.bis, [7.2, 0.95, 8.95], [3, 0.4, 9.1], 47]]]], t);
     o.ring.zeige({ bis: H.LANG - 14 }, t); o.flut.zeige(VOLL, t, { cut: H.SX }); hz(o.flut, t, 0.25); B.zeige(o.flut, t, { pulsend: weich(tW, tW + 0.2, t) * 0.6 });
-    tom.g.position.set(2.2, RASEN, 11.7); tom.zeige({ haltung: 'denkt', schaut: t < tW ? cam : [3, 0.5, 9.1], gesicht: 'staunt', kopfneig: 0.06 * Math.sin(t * 3) }, cam, t); o.zeige(t, cam);
+    tom.g.position.set(2.0, 0.79, 9.15); tom.zeige({ haltung: 'kniet', arme: t < tW ? 'inhueften' : 'zeigt', schaut: t < tW + 0.5 ? cam : [3.3, 0.5, 9.1], gesicht: t < tW ? 'staunt' : 'freude', nass: 0.8, kopfneig: 0.06 * Math.sin(t * 3) }, cam, t); o.zeige(t, cam);
   } };
 } });
 const zwei = (plan) => ({ id: 'zwei', ab: plan.an('Und innen') - 0.06, bau(R, plan, S) {
@@ -23,7 +23,7 @@ const zwei = (plan) => ({ id: 'zwei', ab: plan.an('Und innen') - 0.06, bau(R, pl
     const roll = 0.85 * weich(tW + 0.2, tH, t), zur = 0.75 * weich(tH, tH + 0.28, t), rk = weich(tH - 0.05, tH + 0.12, t), zk = rk * 0.05 * Math.sin(t * 31) * Math.exp(-Math.max(0, t - tH) * 1.2);
     const a1 = -(roll - zur) - zk, a2 = -0.5 * weich(tH + 0.25, tH + 0.7, t) * (1 - weich(tF - 0.25, tF, t)) - zk;
     B.zeige(o.flut, t, { dreh: [a1, a2], pfeil: [weich(tW, tW + 0.25, t) * (1 - 0.35 * rk), weich(tH, tH + 0.25, t)], druck: weich(tW, tW + 0.3, t), klemme: rk * (0.75 + 0.25 * weich(tF, tF + 0.1, t)), pulsend: t < tW ? weich(tZ - 0.05, tZ + 0.1, t) * (1 - weich(tZ + 1, tZ + 1.4, t)) * 1.4 : 0 });
-    tom.g.position.set(2.0, RASEN, 11.3); tom.zeige({ haltung: 'zeigt', arme: { l: 'zeigt', r: 'inhueften' }, schaut: t < tZ ? cam : [3, 0.5, 9.1], gesicht: 'freude', kopfneig: 0.06 * Math.sin(t * 3) }, cam, t); o.zeige(t, cam);
+    tom.g.position.set(2.0, 0.79 + 0.05 * Math.abs(Math.sin((t - tH) * 12)) * weich(tH - 0.02, tH, t) * Math.exp(-Math.max(0, t - tH) * 4), 9.15); tom.zeige({ haltung: 'kniet', arme: t < tW ? { l: 'zeigt', r: 'inhueften' } : t < tH ? 'haendehoch' : 'jubelt', schaut: t < tZ || t > tH + 0.3 ? cam : [3.3, 0.5, 9.1], nass: 0.8, gesicht: t < tW ? 'freude' : t < tH ? 'schreck' : 'freude', kopfneig: 0.06 * Math.sin(t * 3) }, cam, t); o.zeige(t, cam);
   } };
 } });
 
@@ -32,7 +32,7 @@ function weite(R, st, { baeume = true, gras = [[-26, 26, -22, 12]] } = {}) {
   const o = new H.Ort(R, { stimmung: st, sonne: [-15, 9, -11], schatten: 24 }); o.B.boden('wiese', 900, 900, [0, 0, 0], { c: 0x86c044 }); if (baeume) { const L = [], Z = H.rng(5); for (let i = 0; i < 90; i++) { const a = Z() * 6.283, r = 48 + Z() * 60; L.push({ typ: Z() < 0.7 ? 'kugel' : 'hoch', x: Math.cos(a) * r, z: Math.sin(a) * r, s: 1 + Z() * 0.5, nr: i }); } o.pflanze(L.filter((q) => q.z > 8)); } o.dazu(o.B.fertig()); if (gras) o.wiese(gras.map(([x0, x1, z0, z1]) => ({ x0, x1, z0, z1, y: 0 }))); return o;
 }
 const waage = (plan) => ({ id: 'waage', ab: plan.an('Der volle') - 0.06, bau(R, plan, S) {
-  const o = weite(R, 'morgen'), cam = new Kamera(50), B = new Bau(o.W); H.fernwelt(o, { ort: 'vorstadt', skyline: false }); o.fokus = new V(0, 0, -2); o.K.sun.shadow.camera.left = -30; o.K.sun.shadow.camera.right = 30; o.K.sun.shadow.camera.top = 30; o.K.sun.shadow.camera.bottom = -30; o.K.sun.shadow.camera.updateProjectionMatrix();
+  const o = weite(R, 'morgen'), cam = new Kamera(50), B = new Bau(o.W); H.fernwelt(o, { ort: 'vorstadt', skyline: false }); o.fokus = new V(0, 0, -2); const kal = new Figur(H.KALLE, { licht: licht(o, 'morgen') }); o.scene.add(kal.g); o.K.sun.shadow.camera.left = -30; o.K.sun.shadow.camera.right = 30; o.K.sun.shadow.camera.top = 30; o.K.sun.shadow.camera.bottom = -30; o.K.sun.shadow.camera.updateProjectionMatrix();
   const YB = 14.5, AR = 8.6, HT = 9.6; B.kasten('beton', [5, 0.5, 5], [0, 0.25, 0], { c: 0xd8cdbb }); B.rohr('metall', 0.7, 0.35, YB, [0, YB / 2, 0], { c: 0xc8962a, n: 24 }); B.geo('metall', new THREE.SphereGeometry(0.62, 24, 16), { p: [0, YB, 0], c: 0xffc94a }); o.dazu(B.fertig());
   const balken = new THREE.Group(); { const b = new Bau(o.W); b.kasten('metall', [AR * 2 + 0.6, 0.55, 0.5], [0, 0, 0], { c: 0xe0a82e }); for (const s of [-1, 1]) b.geo('metall', new THREE.SphereGeometry(0.42, 18, 12), { p: [s * AR, 0, 0], c: 0xffd060 }); b.stange('metall', 0.07, [0, 0, -0.4], [0, -2.6, -0.4], { c: 0xd8102a }); balken.add(b.fertig()); } balken.position.y = YB; o.scene.add(balken);
   const schale = (s) => { const g = new THREE.Group(), b = new Bau(o.W), by = s > 0 ? 6.5 : 6; b.rohr('metall', by, by, 0.3, [0, -HT, 0], { c: 0xe0a82e, n: 48 }); for (let i = 0; i < 4; i++) { const a = i * 1.5708 + 0.785; b.stange('metall', 0.05, [0, 0, 0], [Math.cos(a) * (by - 0.2), -HT, Math.sin(a) * (by - 0.2)], { c: 0xb07e1e }); } if (s < 0) for (let k = 0; k < 4; k++) b.kasten('schalung', [10.6, 1.25 * (k + 1), 2.3], [0, -HT + 0.15 + 0.625 * (k + 1), -3.45 + k * 2.3], { c: [0xe4c088, 0xd8b074, 0xe4c088, 0xd8b074][k] }); g.add(b.fertig()); o.scene.add(g); return g; }; const SL = schale(1), ER = schale(-1); // Blick nach +z: +x liegt links im Bild
@@ -42,8 +42,8 @@ const waage = (plan) => ({ id: 'waage', ab: plan.an('Der volle') - 0.06, bau(R, 
   const tV = plan.an('mehr als'), tH = plan.an('hundert');
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const k = 0.2 * (1 - weich(S.ab + 0.3, tH, t)) + (t > tH ? 0.018 * Math.exp(-(t - tH) * 2.2) * Math.sin((t - tH) * 6) : 0); balken.rotation.z = -k; const y = (s) => YB - s * Math.sin(k) * AR, x = Math.cos(k) * AR; SL.position.set(x, y(1), 0); ER.position.set(-x, y(-1), 0); const sw = 0.012 * Math.sin(t * 1.6); SL.rotation.z = sw; ER.rotation.z = -sw;
-    schnitte(cam, [[0, [[S.ab, [11, 8.5, -19], [8.2, 5.2, 0], 50], [misch(S.ab, tH, 0.45), [2, 9.5, -23], [1.5, 6.6, 0], 52], [tH - 0.1, [-7, 10, -25], [-5.5, 7.4, 0], 52], [S.bis, [-0.5, 10.5, -54], [0, 6.0, 0], 60]]]], t);
-    E.forEach((e, i) => e.zeige(t, i * 1.3, t > tH ? 0.5 * weich(tH + (i % 5) * 0.06, tH + 0.35 + (i % 5) * 0.06, t) : 0)); o.zeige(t, cam);
+    schnitte(cam, [[0, [[S.ab, [11, 8.5, -19], [8.2, 5.2, 0], 50], [misch(S.ab, tH, 0.45), [2, 9.5, -23], [1.5, 6.6, 0], 52], [tH - 0.1, [-7, 10, -25], [-5.5, 7.4, 0], 52], [S.bis - 0.35, [1.4, 1.2, -50], [0, 7.2, 0], 62], [S.bis, [1.5, 1.15, -51], [0, 7.2, 0], 62]]]], t);
+    kal.g.position.set(0.6, 0, -44.6); kal.zeige({ haltung: 'steht', arme: 'haendehoch', schaut: cam, gesicht: 'schreck', kopfneig: 0.06 * Math.sin(t * 9) }, cam, t); E.forEach((e, i) => e.zeige(t, i * 1.3, t > tH ? 0.5 * weich(tH + (i % 5) * 0.06, tH + 0.35 + (i % 5) * 0.06, t) : 0)); o.zeige(t, cam);
   } };
 } });
 
