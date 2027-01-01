@@ -12,6 +12,6 @@ python3 $BU/gondel_plan.py --json $B/plan.neu
 if ! cmp -s $B/plan.neu $B/plan.json; then [ -d $B/bilder ] && mv $B/bilder $B/bilder-alt-$(date +%s); mv $B/plan.neu $B/plan.json; fi   # Zeiten geaendert: alle Bilder neu
 python3 film/ton-gondel.py $B $ST $PRIV/zentrale/sounds $KL
 node film/gondel-film.js $B $B/bilder $FPS                                            # macht nach einem Abbruch weiter
-ffmpeg -v error -y -framerate $FPS -i $B/bilder/%05d.jpg -i $B/mix.wav -c:v libx264 -preset slow -crf $CRF -pix_fmt yuv420p -af aresample=192000,alimiter=limit=0.56:attack=3:release=80:level=false,aresample=48000 -c:a aac -aac_coder fast -b:a 320k -ar 48000 -movflags +faststart $O/gondel-$ART.mp4
+ffmpeg -v error -y -framerate $FPS -i $B/bilder/%05d.jpg -i $B/mix.wav -c:v libx264 -preset slow -crf $CRF -pix_fmt yuv420p -af volume=-0.8dB -c:a aac -aac_coder fast -b:a 320k -ar 48000 -movflags +faststart $O/gondel-$ART.mp4
 ffprobe -v error -show_entries format=duration,size:stream=codec_type,width,height,duration -of compact $O/gondel-$ART.mp4
 python3 film/schreckton.py pruefe $O/gondel-$ART.mp4 $(cut -d' ' -f2- $B/schreck.txt)   # der erste Schlag bei 0,0 s hat kein Davor und ist nicht messbar
