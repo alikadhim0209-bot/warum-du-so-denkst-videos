@@ -204,7 +204,7 @@ class Film:
         b=bpy.context.scene.world.node_tree.nodes['Background']; am=m('#3a3c66','#4a2440','#1c2040'); am=tuple(x*(1-.7*z-.5*v)+y*(.7*z+.5*v) for x,y in zip(am,rgb('#1f5a66'))); b.inputs[0].default_value=(*am,1); b.inputs[1].default_value=mix(.42,.40,fin)*(1+.5*z)
     # ---- Effekte bauen
     def bau(s):
-        D=s.H.D; s.sm=Spur('SpM',MONDF,44); s.ss=Spur('SpS',SONNEF,44); st=staub_stoff('StaubS','#d2b8a8','#9c8088','#665268'); fe=ball_stoff('Feuer',FEUERB); wa=ball_stoff('WasserB',(('#1c7f8e',1.),('#4fd0c6',1.2),('#f2fffc',1.45)),rauch=('#2b7482','#184a5a')); gi=staub_stoff('GischtS','#f6fffd','#b4e2e0','#6aa8b4',.94,1.9)
+        D=s.H.D; s.sm=Spur('SpM',MONDF,44); s.ss=Spur('SpS',SONNEF,44); st=staub_stoff('StaubS','#d2b8a8','#9c8088','#665268'); fe=ball_stoff('Feuer',FEUERB); wa=ball_stoff('WasserB',(('#1c7f8e',1.),('#4fd0c6',1.2),('#f2fffc',1.45)),rauch=('#2b7482','#184a5a')); gi=staub_stoff('GischtS','#f6fffd','#b4e2e0','#6aa8b4',.94,1.9); TON.pop().default_value=(.90,.96,1.,1)
         s.st_=Strom('Staub',st,110,-.6,1); s.fe=Strom('Feuerb',fe,70,1.6,2); s.wa=Strom('WasserT',wa,150,-9.,3); s.gi=Strom('Gischt',gi,90,-4.5,4); q=random.Random(5); d=lambda T,*a: s.st_.dazu(h(T),*a); B=lambda x,y,z=0.: V(x,y,boden(x,y)+z)
         for w in 'lr':
             for z in s.A.P[w]:
@@ -241,8 +241,8 @@ class Film:
         while T<70.6:
             t=h(T); a=T-TSP; y0=9.+min(1.,a/1.0)*26; n=5 if a<1. else 3
             for _ in range(n):
-                y=q.uniform(9.,y0); ho=(9.5 if a<.9 else 6.5)*q.uniform(.45,1.); s.wa.dazu(t,V(.3+q.uniform(-1.2,1.2),y,2.5),(q.uniform(-4,4),q.uniform(-.5,5.),ho),q.uniform(.10,.42),q.uniform(.9,1.5))
-            for _ in range(3): y=q.uniform(9.,y0); s.gi.dazu(t,V(.3+q.uniform(-1.5,1.5),y,2.8),(q.uniform(-3,3),q.uniform(0,4.),q.uniform(2.,8.)),q.uniform(.5,1.25),q.uniform(.7,1.2))
+                y=q.uniform(9.,min(y0,24. if a>.9 else 99.)); ho=(9.5 if a<.9 else 6.5)*q.uniform(.45,1.); s.wa.dazu(t,V(.3+q.uniform(-1.2,1.2),y,2.5),(q.uniform(-4,4),q.uniform(-.5,5.),ho),q.uniform(.10,.42),q.uniform(.9,1.5))
+            for _ in range(3): y=q.uniform(9.,min(y0,23. if a>.55 else 99.)); s.gi.dazu(t,V(.3+q.uniform(-1.5,1.5),y,2.8),(q.uniform(-3,3),q.uniform(0,4.),q.uniform(2.,8.)),q.uniform(.5,1.25),q.uniform(.7,1.2))
             T+=.022
         T=70.2
         while T<DF+.2:                                                             # Gischt am Kamm und am Boden der Welle
@@ -353,6 +353,33 @@ class Film:
         for a,p,f,e,d in((1.5,s.ort(h(1.5))+V(0,0,2.9),'#ffe0a0',60,.25),(20.98,V(0,-4.,2.5),'#ffe0a0',600,.25),(24.90,U+V(.7,-.5,.2),'#ffb050',700,.35),(27.94,U+V(1.2,-.4,.4),'#7ff0e4',420,.5),(42.05,s.ort(h(42.05))+V(0,-.5,1.5),'#ffe0a0',260,.25),(56.27,EBBE+V(0,.5,.8),'#cdd6ff',160,.3),(67.2,s.ort(h(67.2))+V(0,1.,1.5),'#ffc060',300,.2),(67.5,V(.5,20,7.),'#a8fff0',9000,1.3),(71.56,s.ort(h(TE))+V(.5,1,1.),'#a8fff0',200,.4)):
             if a<=T<a+d: s.LX.location=p; s.LX.data.color=rgb(f); s.LX.data.energy=e*nach(T,a,d)
         if 69.6<T<71.35: P_=s.ort(t)+V(0,0,1.2); s.LX.location=P_+(c-P_).normalized()*2.0+V(0,0,.7); s.LX.data.color=rgb('#ffcf9a'); s.LX.data.energy=190*th(T,69.6,69.9)*(1-th(T,71.1,71.35))      # damit er sich von der schwarzen Sonne abhebt
+    def sparen_bau(s):
+        """Rechenzeit: Koepfe der Leute gibt es auch grob (fuer die Ferne); was weder selbst noch mit Schatten im Bild ist, wird je Bild ausgeblendet"""
+        s.kopf_fein={}; s.kopf_grob={}
+        for (a,b),*_ in s.leute:
+            n=b.name.split('.')[0]
+            if n not in s.kopf_grob:
+                q=b.copy(); q.data=b.data.copy(); bpy.context.collection.objects.link(q); q.modifiers.clear(); m=q.modifiers.new('d','DECIMATE'); m.ratio=.10; bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); s.kopf_grob[n]=bpy.data.meshes.new_from_object(q.evaluated_get(dg)); bpy.data.objects.remove(q)
+            s.kopf_fein[b.name]=b.data
+        s.stein=[(o,o.matrix_world.translation.copy(),max(o.dimensions)*.6+.1) for o in bpy.data.objects if o.type=='MESH' and o.name.startswith('Fels')]; s.weg_=[]
+    def sparen(s,c,b,li):
+        for o in s.weg_: o.hide_render=False
+        s.weg_=[]; M=(b-c).to_track_quat('-Z','Y').to_matrix(); r_,u_,f_=M.col[0],M.col[1],-M.col[2]; th_=18/li*1.10; tw=th_*.60; L=[-(l.matrix_world.to_3x3().col[2]).normalized() for l in(s.ha,s.so)]
+        def draussen(p,r):
+            P=[p-c]+[p-c+d*k for d in L for k in(6.,18.)]; v=[(q.dot(f_),q.dot(r_),q.dot(u_)) for q in P]
+            return all(z<-r for z,_,_ in v) or all(x>tw*max(z,0)+r*1.25 for z,x,_ in v) or all(x<-tw*max(z,0)-r*1.25 for z,x,_ in v) or all(y>th_*max(z,0)+r*1.25 for z,_,y in v) or all(y<-th_*max(z,0)-r*1.25 for z,_,y in v)
+        def aus(o):
+            if not o.hide_render: o.hide_render=True; s.weg_.append(o)
+        for (a,b_),p,*_ in s.leute:
+            d=(p+V(0,0,1.5)-c).length; n=b_.name.split('.')[0]; D_=s.kopf_grob[n] if d>5.5 else s.kopf_fein[b_.name]
+            if b_.data!=D_: b_.data=D_
+            if draussen(p+V(0,0,1.),1.5): aus(a); aus(b_)
+        for o,p,r in s.stein:
+            if draussen(p,r): aus(o)
+        for o in bpy.data.objects:
+            if o.name.startswith(('Kind','Brunnen','Gefallen','Gerippe')) and o.type=='MESH' and not o.hide_render:
+                q=[o.matrix_world@Vector(x) for x in o.bound_box]; m=sum(q,V(0,0,0))/8
+                if draussen(m,max((x-m).length for x in q)+.3): aus(o)
     def leute_setzen(s,T):
         for (a,_),co in zip(s.leib_,s.leibco): z=np.clip(.92-co[:,2],0,1)**1.4; V_=co.copy(); V_[:,0]+=z*(.055*np.sin(T*3.1+co[:,1]*6)+.025*np.sin(T*5.3+co[:,0]*9)); V_[:,1]+=z*(-.05+.055*np.sin(T*2.6+co[:,0]*7)); netz(a,V_)
         angst=th(T,38.3,38.9) if 38<T<41 else 0.
@@ -408,7 +435,7 @@ def grob(ts,ziel,res=(216,384)):
         f=f'/dev/shm/mg{T:.3f}_{os.getpid()}.jpg'; sc.render.filepath=f; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); q=cv2.imread(f); os.remove(f); cv2.putText(q,f'{T:.2f}',(4,16),0,.5,(255,255,255),1); R.append(q)
     k=min(10,len(R)); R+=[np.zeros_like(R[0])]*((-len(R))%k); cv2.imwrite(ziel,np.vstack([np.hstack(R[j:j+k]) for j in range(0,len(R),k)]),[1,88]); print('GROB',len(ts),f'{time.time()-t0:.0f}s',flush=True)
 def render(idx,res=RES,smp=SMP,out=None):
-    s=Film(); sc=render_setup(res,smp); sc.eevee.shadow_step_count=2; C=dict(np.load(STOFF)) if os.path.exists(STOFF) else None; LB.kiefer_bauen(); bpy.data.objects['Boden'].visible_shadow=False; s.ge.data.use_shadow=False; import narben_an as NA; print('BAU',flush=True)
+    s=Film(); s.sparen_bau(); sc=render_setup(res,smp); sc.eevee.shadow_step_count=2; C=dict(np.load(STOFF)) if os.path.exists(STOFF) else None; LB.kiefer_bauen(); bpy.data.objects['Boden'].visible_shadow=False; s.ge.data.use_shadow=False; import narben_an as NA; print('BAU',flush=True)
     if C is not None and (len(C['_F'])!=NB or abs(C['_F']-F).max()>.02): print('STOFF PASST NICHT',flush=True)
     for i in idx:
         dst=f'{out or EX}/{i:04d}'
@@ -420,7 +447,7 @@ def render(idx,res=RES,smp=SMP,out=None):
             s.H.seil_zeigen(C['_seil'][i]+p)
         w,kf=miene(T,a); s.H.gesicht(a,T,.7,.35); NA.EXTRA=rinnsale(T); NA.gesicht(s.H.wahl['g'],luecke=False,**w)
         for nm in('Kopf','Bart'): bpy.data.objects[nm].data.shape_keys.key_blocks['Kiefer'].value=kf
-        s.licht_setzen(T); s.fx(i); t1=time.time(); sc.render.filepath=dst+'.exr'; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); (R,f),cp=cam_info(sc.camera,sc)
+        s.licht_setzen(T); s.fx(i); bpy.context.view_layer.update(); s.sparen(o,b,li); t1=time.time(); sc.render.filepath=dst+'.exr'; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); (R,f),cp=cam_info(sc.camera,sc)
         json.dump(dict(R=R.tolist(),f=f/res[1],p=cp.tolist(),t=T,tau=t,i=i,held=list(p)),open(dst+'.json','w')); print(f'R {i} T{T:.2f} {time.time()-t0:.1f}s bau {t1-t0:.1f} speicher {int(open("/proc/self/statm").read().split()[1])*4096/1e9:.2f}',flush=True)
         if not out and int(open('/proc/self/statm').read().split()[1])*4096>5.8e9: print('NEUSTART wegen Speicher',flush=True); break
 if __name__=='__main__':
