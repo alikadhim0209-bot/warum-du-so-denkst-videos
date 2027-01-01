@@ -42,7 +42,7 @@ class Riss:
         P = V.copy(); m = (s.hd > .2) & (g > .002); P[m, 0] = (np.sign(V[:, 0])*np.sin(a2)*rn)[m]; P[m, 1] = y2[m]; P[m, 2] = (s.c[2] + np.cos(a2)*rn)[m]; P[m & hin, 1] += 0
         unten = y < s.ly - .002*k_; u = np.where(hin, weich((s.ly - y)/(.10*k_) + .5), unten*1.)   # Ober- und Unterlippe trennen sich hart
         hals = weich((P[:, 2] - (s.gel[2] + .02*k_))/(.34*k_))*weich((P[:, 1] - (s.ly - 1.02*k_))/(.34*k_)); q = u*np.where(y < s.ly - .30*k_, hals, weich((P[:, 2] - s.gel[2])/(.16*k_)))*(s.hd > .2)*(1 - ohr)
-        for n, w in (('riss1', W1), ('riss2', W2)): D = s.dreh(P, w) - P; f.M[n] = (P - V)*(1 if n == 'riss2' else .72) + D*q[:, None]
+        for n, w in (('riss1', W1), ('riss2', W2)): D = s.dreh(P, w) - P; f.M[n] = (P - V) + D*q[:, None]
         s.P = P
     def teil(s, V, T, C, unten, name, kante=.3, N=None):   # starr am Oberkopf oder am Kiefer
         f = s.f; V = np.asarray(V, float); M = {n: s.dreh(V, w) - V for n, w in (('riss1', W1), ('riss2', W2))} if unten else {}; f.dazu(name, Teil(V, np.array(T), np.clip(np.array(C), 0, 1), np.tile(f.nur('Head'), (len(V), 1)), M, N, kante=kante))
