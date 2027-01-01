@@ -1,5 +1,5 @@
 # Kameraplan „bushund“
-Ein Hund fährt jeden Tag allein Bus. Heute steigt er NICHT aus. Länge 71,2 s (Platzhalter-Stimme), 29 harte Schnitte (etwa 25 je Minute). Alles hängt an den Wörtern, mit der echten Stimme verschiebt sich das Bild von selbst.
+Ein Hund fährt jeden Tag allein Bus. Heute steigt er NICHT aus. Länge 71,2 s (Platzhalter-Stimme), 30 harte Schnitte (etwa 25 je Minute). Alles hängt an den Wörtern, mit der echten Stimme verschiebt sich das Bild von selbst.
 
 | Zeit | Bild | Kamera |
 |---|---|---|
