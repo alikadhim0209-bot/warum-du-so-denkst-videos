@@ -5,7 +5,7 @@ import sys, os, cv2, numpy as np, subprocess, math, json, re
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); sys.path.insert(1,os.path.dirname(os.path.abspath(__file__))+'/../hilf/ft'); cv2.setNumThreads(1)
 from titel import zeile,setz,FA,W,H,ez
 from m_ton import STIMME,stimmen,STI,DF
-WD=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); FR=WD+'/fr_m'; FE=WD+'/fertig_m'; NB=int(round(DF*30))
+WD=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); FR=WD+'/fr_m'; FE=WD+'/fertig_m'; TON='m_ton'; VORN='m'; NB=int(round(DF*30))
 HAKEN=('WÜRDEST DU','REINSPRINGEN?'); HAKEN_Y=300; HAKEN_ENDE=1.9
 WEISS=(246,250,252); SONNE=(70,176,255); MOND=(255,232,178)          # BGR: Sonnengold, Mondsilber
 WORTE={SONNE:('glut','sonne','sechzig','sekunden','dreißig','zwanzig','zehn','brennt','drei','zwei','schnitt'),MOND:('ebbe','meer','salzwasser','mond','wasser','brunnen')}
@@ -16,7 +16,7 @@ def stuecke():
     """[(Beginn, Ende, [(Wort, Farbe)..])], hoechstens 4 Woerter / 21 Zeichen, Satzzeichen trennen"""
     da={i:(a,d) for i,a,d,_ in stimmen()}; O=[]
     for i,(a,b,t) in enumerate(STIMME):
-        w=t.split(); g=[]; p=f'{STI}/m_{i+1:02d}.json'
+        w=t.split(); g=[]; p=f'{STI}/{VORN}_{i+1:02d}.json'
         if os.path.exists(p): z=json.load(open(p)); zt=[(x[1],x[2]) for x in z]; assert len(zt)==len([x for x in w if x!='…']),(i,len(zt),len(w)); it=iter(zt); ze=[None if x=='…' else next(it) for x in w]
         else:
             d=da[i][1] if i in da else min(b-a-.15,len(t)/14.2); L=np.array([2.5 if x=='…' else len(x)+1+(5 if x[-1] in '.?!' else 2 if x[-1]==',' else 0) for x in w],float); e=np.concatenate([[0],np.cumsum(L)])*d/L.sum(); ze=[(e[k],e[k+1]) for k in range(len(w))]
@@ -55,7 +55,7 @@ def bild(im,i):
     for a,b,g in ST:
         if a<=T<b: im=malen(im,g,next((y for p,q,y in LAGE if p<=T<q),Y0),GR,T-a,b-a)
     return im
-if __name__=='__main__':
+def lauf():
     m=sys.argv[1]; os.makedirs(FE,exist_ok=True)
     if m=='liste': [print(f'{a:6.2f} {b:6.2f}',' '.join(w for w,_ in g)) for a,b,g in stuecke()]
     if m=='bild':
@@ -66,5 +66,7 @@ if __name__=='__main__':
         k,n=int(sys.argv[2]),int(sys.argv[3]); q=sys.argv[4] if len(sys.argv)>4 else FR
         for i in range(k,NB,n): cv2.imwrite(f'{FE}/{i:04d}.jpg',bild(cv2.imread(f'{q}/{i:04d}.jpg'),i),[1,96])
     if m=='film':
-        ton=WD+('/m_ton_ohne.wav' if 'ohne' in sys.argv or not stimmen() else '/m_ton.wav')
+        ton=WD+(f'/{TON}_ohne.wav' if 'ohne' in sys.argv or not stimmen() else f'/{TON}.wav')
         subprocess.run(f"ffmpeg -y -hide_banner -loglevel error -framerate 30 -i {FE}/%04d.jpg -i {ton} -c:v libx264 -preset medium -crf 19 -maxrate 18M -bufsize 32M -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -vf scale=1080:1920:out_color_matrix=bt709:out_range=tv -af loudnorm=I=-14:TP=-1.3:LRA=11,aresample=48000 -frames:v {NB} -t {NB/30:.4f} -c:a aac -b:a 256k -movflags +faststart {sys.argv[2]}",shell=True,check=True)
+
+if __name__=='__main__': lauf()

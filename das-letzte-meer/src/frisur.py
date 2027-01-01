@@ -114,14 +114,14 @@ def f_dreads(f):
     for i in range(22): a=i*2*math.pi/22; r=1 if i%2 else .55; f.str(180+math.cos(a)*11*r,40+math.sin(a)*9*r,vv(math.cos(a)*.7,.8,.35+math.sin(a)*.4),.98+.18*math.sin(i*1.9),.085,(.1,.25,-1.35),auf=.06,ab=.18,**kw)
     f.ring((180,41),.085,.034)
     for az,L in((-40,.62),(-50,.78),(44,.70)): f.str(az,26,(.55,.9,0),L,.075,(sn(az)*.35,-.05,-2.2),auf=.05,ab=.07,**kw)
-def f_zurueck(f):
+def f_zurueck(f,lose=True):
     """7: grau meliert, streng zurueck, volle Tolle"""
     for az in range(-70,71,7): zug(f,az,rand(f,az,2),(180-az*.8,-4),.105,hoch=.10*max(.22,cs(az*1.15)),auf=.012,ab=.025,flach=.36,bogen=.20,tip=4,seg=18,zacken=0,mitte=(sn(az)*.95,.10,1.05))
     for az in range(-60,61,15): zug(f,az,rand(f,az,18),(180-az*.8,-12),.13,hoch=.085*max(.3,cs(az*1.1)),auf=.035,ab=.03,flach=.36,bogen=.2,tip=3.5,seg=18,zacken=0,mitte=(sn(az)*.9,.2,1.05))
     for q in(1,-1):
         for az in(78,90,104,120,138,158): zug(f,q*az,rand(f,q*az,3),(q*(150+az*.18),-24),.11,auf=.010,ab=.018,flach=.24,tip=4,zacken=0); zug(f,q*az,rand(f,q*az,20),(q*(150+az*.18),-22),.13,auf=.016,ab=.022,flach=.26,tip=4,zacken=0)
     f.reihe(-22,140,220,6,(.2,1,0),.16,.12,(0,.2,-.7),flach=.25,auf=.012)
-    f.str(12,24,vv(-.05,-.85,.45),.38,.050,(-.50,0,-1.7),auf=.07,ab=.05,jit=.02); f.str(18,24,vv(.05,-.85,.45),.26,.035,(-.40,0,-1.7),auf=.07,ab=.05,jit=.02)
+    if lose: f.str(12,24,vv(-.05,-.85,.45),.38,.050,(-.50,0,-1.7),auf=.07,ab=.05,jit=.02); f.str(18,24,vv(.05,-.85,.45),.26,.035,(-.40,0,-1.7),auf=.07,ab=.05,jit=.02)
 def f_lang(f):
     """8: glatt und sehr lang"""
     for el,n,L in((2,10,1.30),(16,10,1.42),(32,10,1.50),(50,9,1.58)): f.reihe(el,92,268,n,(.15,1,0),L,.19,(0,.16,-1.4),seg=20,auf=.012,ab=.05,flach=.28,jit=.03,tip=4)
@@ -262,7 +262,7 @@ def f_geltflach(f): f_gelt(f,False,.13,.42)
 def f_geltflachkurz(f): f_gelt(f,True,.13,.70)
 def f_geltmittel(f): f_gelt(f,False,.38,.55)
 def f_geltkurz(f): f_gelt(f,True)
-STIL=dict(geltflach=f_geltflach,geltflachkurz=f_geltflachkurz,geltmittel=f_geltmittel,gelt=f_gelt,geltkurz=f_geltkurz,wild=f_wild,samurai=f_samurai,kurz=f_kurz,maehne=f_maehne,scheitel=f_scheitel,dreads=f_dreads,zurueck=f_zurueck,lang=f_lang,iro=f_iro,jung=f_jung,dreadslang=f_dreadslang,flamme=f_flamme,dutt=f_dutt,zoepfe=f_zoepfe,seite=f_seite,dreadshoch=f_dreadshoch,wiking=f_wiking,locken=f_locken,glatze=f_glatze,halb=f_halb)
+STIL=dict(geltflach=f_geltflach,geltflachkurz=f_geltflachkurz,geltmittel=f_geltmittel,gelt=f_gelt,geltkurz=f_geltkurz,wild=f_wild,samurai=f_samurai,kurz=f_kurz,maehne=f_maehne,scheitel=f_scheitel,dreads=f_dreads,zurueck=f_zurueck,zurueckglatt=lambda f:f_zurueck(f,False),lang=f_lang,iro=f_iro,jung=f_jung,dreadslang=f_dreadslang,flamme=f_flamme,dutt=f_dutt,zoepfe=f_zoepfe,seite=f_seite,dreadshoch=f_dreadshoch,wiking=f_wiking,locken=f_locken,glatze=f_glatze,halb=f_halb)
 def haar_mat(name,c,st=.35,glanz=0.0):
     """grosse ruhige Flaechen, ein weicher Glanzbogen in fester Hoehe, kein Glitzern"""
     def fn(n):
