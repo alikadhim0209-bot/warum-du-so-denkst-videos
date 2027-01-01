@@ -74,7 +74,7 @@ S = Sammlung `zentrale/sounds` im privaten Repo, H = Horror-Sammlung `klaenge/` 
 | E8 | 0:35,0 | `alltag-wusch_leise` oder `alltag-stoff_wolle` | S | 25 % | die Kamera fährt am Regal weiter |
 | E9 | 0:39,0 | `schlag_tief` | H | 40 % | das leere Fach |
 | E11 | 0:43,6 | `mensch-herzschlag_handy` | S | 30 % | das Auge im Loch |
-| E11 | 0:46,1 | `alltag-kiste_rollt` ganz leise, von rechts nach links wandernd | S | 30 % | **der Schatten mit Mütze und Sackkarre**, keiner im Film hört es |
+| E11 | 0:46,1 | `alltag-kiste_rollt` ganz leise, von links nach rechts wandernd | S | 30 % | **der Schatten mit Mütze und Sackkarre**, keiner im Film hört es |
 | E12 | 0:47,8 | `effekt-klaps_stoff` weich | S | 45 % | seine Hand auf der Matratze |
 | E13 | 0:50,6 | `alltag-atem` (Ausatmen) | S | 35 % | wir atmen mit auf |
 | E14 | 0:54,9 | **Stille**, dann `schlag_tief` nach „ausgezogen“ | H | 50 % | der Satz muss allein stehen |
