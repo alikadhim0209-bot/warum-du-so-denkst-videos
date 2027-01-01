@@ -92,10 +92,10 @@ E = [
   '**0:00:00.** Der Riegel in der Tür fährt zu, die Lampe daran springt von Grün auf Rot. Draußen sinkt die Hand des Mannes vom Glas.',
   '–','–','**Klack.** Alles andere reißt ab'),
  (.0,3.60,'nah',[],
-  'Der Bildschirm springt um: **Kamera 2, der Laden.** Ein dunkler Umriss von hinten, das bist du. **Dicht hinter dir steht etwas, lang und weiß, und beugt sich über deine Schulter.** Sein Kopf sitzt verkehrt herum. Langsam dreht er sich zur Kamera.',
-  'Lange Finger liegen links und rechts neben deinem Kopf in der Luft.','–','**völlige Stille**, dann reißt etwas Feuchtes'),
+  'Der Bildschirm springt um: **Kamera 2, der Laden.** Ein dunkler Umriss von hinten, das bist du. **Dicht hinter dir steht etwas, lang und weiß wie Wachs, und beugt sich über deine Schulter.** Sein Kopf liegt quer auf dem Hals. Langsam dreht er sich zur Kamera.',
+  'Lange Finger schweben links und rechts neben deinem Kopf.','–','**völlige Stille**, dann reißt etwas Feuchtes'),
  (.0,1.45,'nah',[],
-  '**Stärkster Schreck.** Von oben schiebt sich das Gesicht vor deine Augen, **kopfüber**, größer als das Bild. Der zugewachsene Mund reißt auf, die Hautfäden spannen und platzen. Harter Schnitt.',
+  '**Stärkster Schreck.** Du drehst dich um. Das Gesicht ist schon da, **quer**, größer als das Bild, zwei schwarze Augen. Wo der Mund war, ist Haut. Sie spannt sich, sie reißt, dahinter Zähne. Hinter ihm die verriegelte Tür mit dem roten Licht. Harter Schnitt.',
   'Seine Finger schließen sich von beiden Seiten.','–','**der lauteste Moment:** Schrei, Schlag, sofort Schluss'),
 ]
 RIEGEL = next(i for i,e in enumerate(E,1) if '**0:00:00.**' in e[4])   # Einstellung, in der es genau 0:00:00 ist; die Uhr im Bild zählt von dort rückwärts (plan.json: null)

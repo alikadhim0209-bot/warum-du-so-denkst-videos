@@ -30,7 +30,7 @@ Vorbild: Pizza-Notruf (Horror Stories, YouTube 179.000) und Taxi (Instagram 63.0
 - **DU:** der Zuschauer. Kein Name, kein Alter, kein Geschlecht, du sagst nie etwas. Man sieht Ärmel, Hände, Autoschlüssel und einmal auf dem Kamerabild einen dunklen Umriss von hinten.
 - **DER KASSIERER:** 45, müde Augen, Bartstoppeln, rostrotes Hemd. Auf seinem Schild steht „Uwe“. Es ist nicht seins.
 - **DER MANN DRAUSSEN:** um die 55, schmal, grauer Schnauzbart, graublauer Kittel, auf seinem Schild steht „Uwe“.
-- **DAS, WAS MIT DIR HEREINKAM:** lang, weiß wie Kerzenwachs, der Kopf sitzt verkehrt herum auf dem Hals, der Mund ist mit Haut zugewachsen.
+- **DAS, WAS MIT DIR HEREINKAM:** lang, weiß wie Kerzenwachs, der Kopf liegt quer auf einem viel zu langen Hals, die Augen sind ganz schwarz, der Mund ist mit Haut zugewachsen. Es trägt nichts, seine eigene Haut hängt wie ein Mantel an ihm.
 
 Klar eine Gruselgeschichte: keine Waffe, kein Überfall, keine echte Marke, kein echter Ort, kein nachgemachtes Geld.
 
@@ -65,7 +65,7 @@ Klar eine Gruselgeschichte: keine Waffe, kein Überfall, keine echte Marke, kein
 Schild an der Kasse: das Zeichen von @horror.storys_22, darunter „SÄULE 22“ (E1, E5, E8).
 
 ## Abstand zu den anderen K1-Filmen
-`geldautomat`: dort schreibt eine Maschine, hier warnen zwei Menschen. `haltestelle`: dort warnt eine, hier widersprechen sich zwei. Das Wesen ist trocken, weiß und kopfüber: keine Erde (`narkose`), kein Hut und kein Gesicht im Mund (`haltestelle`), kein aufgeklappter Kiefer (`zahnarzt`).
+`geldautomat`: dort schreibt eine Maschine, hier warnen zwei Menschen. `haltestelle`: dort warnt eine, hier widersprechen sich zwei. Das Wesen ist trocken, wachsweiß und liegt quer: keine Erde (`narkose`), kein Hut und kein Gesicht im Mund (`haltestelle`), kein aufgeklappter Kiefer (`zahnarzt`), nicht kopfüber von oben (`schlaffoto`). Es kommt genau von dort, wohin beide die ganze Zeit schauen.
 
 ## Watchtime-Test (Ziel 6 von 6)
 1. Sekunde 0 Figur in Aktion: ja, der Kassierer redet, deine Hand legt den Schlüssel hin.
