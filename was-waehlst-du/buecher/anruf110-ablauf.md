@@ -36,4 +36,5 @@ Bricht das Rechnen ab, denselben Befehl ohne `neu` noch einmal: fertige Bilder b
 ## 4. Vor der großen Rechnung entscheiden
 - Die Stimmen werden mit dem bezahlten Konto neu aufgenommen, darauf warten. Im ersten Schnitt war `stimme2` beschädigt: Der Anfang fehlt („Sie“ ist praktisch weg, „sehen“ angeschnitten). Weniger schlimm, aber hart angeschnitten: `du3`, `notruf3`, `du9`, `notruf1` („Von“ fast verschluckt).
 - Die Stimmen stammen aus einem kostenlosen Zugang. Vor einer Veröffentlichung muss Ali das entscheiden.
-- Aus der Ton-Liste noch offen: E13 rotes Dreieck am Mann weg, innerer Mundrand glatter; E3 Zeigefinger deutlicher gestreckt.
+- Zusammen mit den neuen Stimmen beheben (Zeiten der Vorschau vom 01.01.): Mützenschirme der zwei stecken bei 57,2 s ineinander (E14), innere Arme und Schultern berühren sich bei 58,7 s (E14) und 66,7 s (E16): Figuren etwas auseinanderrücken.
+- Ebenfalls dann: E13 rotes Dreieck am Mann weg, innerer Mundrand glatter; E3 Zeigefinger deutlicher gestreckt.
