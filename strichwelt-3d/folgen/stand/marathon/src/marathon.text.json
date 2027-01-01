@@ -1,0 +1,195 @@
+{
+ "titel": "Der verrückteste MARATHON der Welt. Einer fährt AUTO",
+ "thema": "Langer Film, Querformat. Felix, ein fröhlicher Briefträger aus Kuba, läuft 1904 den verrücktesten Marathon aller Zeiten. Dazu Fred (frech, steigt ins Auto), Tom (läuft bis zum Umfallen), zwei Hunde und ein Apfelbaum.",
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+18%",
+ "hoehe": "+22Hz",
+ "nachlauf": 1.0,
+ "quer": 1,
+ "held": {
+  "besetzung": {
+   "held": {
+    "krawatte": null,
+    "fliege": null,
+    "bart": "schnauzer",
+    "brille": null,
+    "haar": "zottel",
+    "haarfarbe": "#1f1714",
+    "kleidung": "hemd",
+    "farbe": "#f4efe2",
+    "hose": "#6b5638",
+    "hut": {
+     "art": "stroh"
+    }
+   }
+  }
+ },
+ "fakten": "Nach einer wahren Geschichte: olympischer Marathon St. Louis, 30. August 1904. Belegt (olympics.com, olympedia.org, Wikipedia, smithsonianmag.com): 32 Starter, 14 im Ziel. Felix (Briefträger aus Kuba) sammelte das Reisegeld mit Läufen auf der Insel, kam in Straßenkleidung, ein Werfer schnitt ihm die Hose ab, er wurde Vierter. Fred gab nach rund 14 Kilometern auf, fuhr Auto, der Wagen ging kaputt, er lief als Erster ins Ziel, flog auf, sagte, es sei Spaß gewesen, wurde gesperrt und gewann 1905 in Boston. Ein Läufer wurde von zwei großen Hunden durch ein Maisfeld gejagt und wurde Neunter. Der Sieger bekam Ei, Schnaps und Strychnin, siegte in 3:28:53 und war sehr geschwächt. Es gab fast kein Wasser. Oft erzählt, aber nicht sicher belegt: das Würfelspiel, die Pfirsiche, die Äpfel, das Schläfchen und dass er fast zwei Tage nichts gegessen hatte. So in die Beschreibung. Erfunden: Wortwechsel, Gags, Felix auf den Schultern. Nur Vornamen. Wasserzeichen nicht an historische Orte mit falscher Aussage, sondern auf Plakate und Fässer. In die Beschreibung: nie ohne Wasser laufen, nie etwas davon nachmachen.",
+ "saetze": [
+  {
+   "kapitel": "Kalt auf",
+   "text": "Dieser Mann rennt den verrücktesten Marathon der Welt. In Straßenschuhen, mit abgeschnittener Hose und leerem Bauch. Und gerade überholt ihn ein anderer Läufer. Im Auto!",
+   "enno": "[excited] Dieser Mann rennt den VERRÜCKTESTEN Marathon der Welt. In STRASSENSCHUHEN, mit abgeschnittener Hose und LEEREM Bauch. [shocked] Und gerade überholt ihn ein anderer LÄUFER. Im AUTO!",
+   "bild": "Bild 1: Felix mit Gesicht nah, rennt auf uns zu, staubige Landstraße. Neben ihm schiebt sich ein offenes altes Auto ins Bild, darin Fred mit Startnummer, winkt. Felix schaut zweimal hin."
+  },
+  {
+   "kapitel": "Kalt auf",
+   "text": "Zweiunddreißig Männer laufen los. Achtzehn kommen nie an. Einer wird von Hunden gejagt. Einer trinkt Schnaps statt Wasser. Und einer legt sich mitten im Rennen schlafen. Und das Beste: Das ist wirklich passiert.",
+   "enno": "[suspenseful] ZWEIUNDDREISSIG Männer laufen los. ACHTZEHN kommen nie an. Einer wird von HUNDEN gejagt. Einer trinkt SCHNAPS statt Wasser. [amused] Und einer legt sich mitten im Rennen SCHLAFEN. [amazed] Und das Beste: Das ist WIRKLICH passiert.",
+   "bild": "Kurze Blitzbilder nach vorn ohne Auflösung, jedes auf sein Wort: 32 Startnummern, leere Plätze, Hunde, Flasche, zwei Füße unter einem Baum."
+  },
+  {
+   "kapitel": "1 Der Briefträger",
+   "text": "Das ist Felix. Er ist Briefträger auf Kuba. Und er rennt gern. Zur Post, von der Post, um die Post herum. Da hört er: In Amerika gibt es einen Marathon. Bei Olympia!",
+   "enno": "[calmly] Das ist FELIX. Er ist Briefträger auf KUBA. Und er RENNT gern. Zur Post, von der Post, um die Post HERUM. [excited] Da hört er: In Amerika gibt es einen MARATHON. Bei OLYMPIA!",
+   "bild": "Bunte Häuser, Palmen, Morgensonne. Felix stellt Briefe im Laufen zu, Hühner fliegen auf, ein Plakat klatscht ihm vor die Füße."
+  },
+  {
+   "kapitel": "1 Der Briefträger",
+   "text": "Nur die Reise ist teuer. Also rennt Felix über die ganze Insel und sammelt Geld. Münze für Münze. Und dann winkt die ganze Stadt seinem Schiff hinterher.",
+   "enno": "[compassionately] Nur die Reise ist TEUER. [mischievously] Also rennt Felix über die GANZE Insel und sammelt Geld. Münze für MÜNZE. Und dann winkt die ganze Stadt seinem SCHIFF hinterher.",
+   "bild": "Große Weltfahrt über die Insel, Felix als kleiner Punkt, der Strohhut füllt sich, Dampfer, hundert winkende Tücher."
+  },
+  {
+   "kapitel": "1 Der Briefträger",
+   "text": "In Amerika trifft er ein paar nette Herren mit Würfeln. „Nur ein Spiel!“ Fünf Minuten später hat Felix nichts mehr. Keinen Cent. Und bis zum Rennen sind es noch über tausend Kilometer.",
+   "enno": "[suspenseful] In Amerika trifft er ein paar nette HERREN mit Würfeln. „Nur EIN Spiel!“ [dryly] Fünf Minuten später hat Felix NICHTS mehr. Keinen CENT. Und bis zum Rennen sind es noch über TAUSEND Kilometer.",
+   "bild": "Schummriges Hafenlokal, Würfel rollen in Zeitlupe, Hut wird umgedreht, eine Motte fliegt heraus. Wegweiser, endlose Straße."
+  },
+  {
+   "kapitel": "1 Der Briefträger",
+   "text": "Was würdest du tun? Nach Hause fahren? Felix läuft los. Und wenn ein Wagen hält, steigt er auf. Mit knurrendem Bauch.",
+   "enno": "[curious] Was würdest DU tun? Nach Hause fahren? [excited] Felix läuft LOS. Und wenn ein Wagen hält, steigt er auf. Mit KNURRENDEM Bauch.",
+   "bild": "Felix in jedem Licht des Tages: zu Fuß, auf einem Heuwagen zwischen Schweinen, im Regen unter einem Blatt. Der Bauch gibt den Takt."
+  },
+  {
+   "kapitel": "2 Der Start",
+   "text": "Er kommt an. In letzter Minute! Alle tragen Sportsachen. Felix trägt lange Hose und schwere Schuhe. Ein Werfer hat Mitleid und holt eine Schere. Ratsch, ratsch. Kurze Hose!",
+   "enno": "[relieved] Er kommt an. In LETZTER Minute! Alle tragen SPORTSACHEN. Felix trägt lange Hose und schwere SCHUHE. [compassionately] Ein Werfer hat MITLEID und holt eine Schere. [amused] RATSCH, ratsch. Kurze HOSE!",
+   "bild": "Stadion 1904, 31 sportliche Männer schauen an ihm herunter. Ein riesiger Werfer mit winziger Schere, Zunge im Mundwinkel. Zwei Hosenbeine fallen."
+  },
+  {
+   "kapitel": "2 Der Start",
+   "text": "Peng! Alle rennen los! Es ist über dreißig Grad heiß. Vor ihnen fahren Autos und wirbeln Staub auf. Man sieht nichts. Man hört nur Husten.",
+   "enno": "[shouting] PENG! [excited] Alle rennen los! Es ist über DREISSIG Grad heiß. Vor ihnen fahren AUTOS und wirbeln Staub auf. [dryly] Man sieht NICHTS. Man hört nur HUSTEN.",
+   "bild": "Startschuss als Rauchwölkchen aus dem Bild. Großer Weltmoment: das ganze Feld zieht aus dem Stadion, verschwindet in einer Staubwand, Startnummern tauchen auf und weg."
+  },
+  {
+   "kapitel": "2 Der Start",
+   "text": "Und Wasser? Gibt es fast nirgends. Der Chef vom Rennen will nämlich testen, was Durst mit Läufern macht. Kein Witz.",
+   "enno": "[shocked] Und WASSER? Gibt es fast NIRGENDS. Der Chef vom Rennen will nämlich TESTEN, was Durst mit Läufern macht. [dryly] KEIN Witz.",
+   "bild": "Ein dicker Mann mit Zylinder auf schattigem Stuhl, Notizbuch, trinkt selbst ein großes Glas mit Eis, 32 Augenpaare folgen dem Glas."
+  },
+  {
+   "kapitel": "3 Einer fährt Auto",
+   "text": "Ganz vorn läuft Fred. Nach vierzehn Kilometern hat er Krämpfe. Fred bleibt stehen. Fred überlegt. Und dann steigt er in ein Auto.",
+   "enno": "[mischievously] Ganz vorn läuft FRED. Nach vierzehn Kilometern hat er KRÄMPFE. Fred bleibt stehen. Fred ÜBERLEGT. [amused] Und dann steigt er in ein AUTO.",
+   "bild": "Fred hüpft auf einem Bein, schaut links, schaut rechts, schaut in die Kamera. Autotür, sehr langsam, quietscht."
+  },
+  {
+   "kapitel": "3 Einer fährt Auto",
+   "text": "Und jetzt winkt er auch noch! Er fährt an den anderen vorbei wie ein König. Die rennen. Er sitzt.",
+   "enno": "[laughing] Und jetzt WINKT er auch noch! Er fährt an den anderen vorbei wie ein KÖNIG. [dryly] Die RENNEN. Er SITZT.",
+   "bild": "Lange Fahrt neben dem Auto, ein Läufer nach dem anderen, jeder mit anderem Gesicht. Dann Felix: Anschluss an Bild 1."
+  },
+  {
+   "kapitel": "3 Einer fährt Auto",
+   "text": "Ein anderer Läufer hat zwei Probleme. Große. Mit Zähnen. Hunde! Sie jagen ihn quer durch ein Maisfeld. So schnell rennt heute keiner. Nur leider in die falsche Richtung.",
+   "enno": "[tense] Ein anderer Läufer hat ZWEI Probleme. Große. Mit ZÄHNEN. [shouting] HUNDE! Sie jagen ihn quer durch ein MAISFELD. [amused] So schnell rennt heute KEINER. Nur leider in die FALSCHE Richtung.",
+   "bild": "Maisfeld von oben: eine Spur im Mais, zwei Spuren dahinter, Kreise, eine Acht. Genau zwei große Hunde, lustig, niemand wird gebissen."
+  },
+  {
+   "kapitel": "4 Die Äpfel",
+   "text": "Und Felix? Der hat seit fast zwei Tagen nichts gegessen. Aber beste Laune! Er bleibt stehen und redet mit den Zuschauern. Er stibitzt zwei Pfirsiche. Und rennt weiter.",
+   "enno": "[curious] Und FELIX? Der hat seit fast zwei Tagen nichts GEGESSEN. Aber beste LAUNE! [amused] Er bleibt stehen und redet mit den ZUSCHAUERN. Er stibitzt zwei PFIRSICHE. Und rennt weiter.",
+   "bild": "Felix verbeugt sich vor einer Oma, erzählt mit Händen und Füßen, zwei Pfirsiche wandern ins Hemd, Leute lachen und winken."
+  },
+  {
+   "kapitel": "4 Die Äpfel",
+   "text": "Dann riecht er etwas. Äpfel! Ein ganzer Garten voll. Felix isst einen. Felix isst fünf. Die letzten waren nicht mehr ganz frisch.",
+   "enno": "[excited] Dann RIECHT er etwas. ÄPFEL! Ein ganzer GARTEN voll. Felix isst einen. Felix isst FÜNF. [whispers] Die letzten waren nicht mehr ganz FRISCH.",
+   "bild": "Duftfaden zieht ihn von der Straße. Goldenes Licht, Bäume voller Äpfel, genau fünf Kerngehäuse, aus dem letzten winkt ein Wurm."
+  },
+  {
+   "kapitel": "4 Die Äpfel",
+   "text": "Sein Bauch klingt jetzt wie ein alter Bus. Und Felix tut, was noch kein Läufer getan hat. Er legt sich unter den Baum. Und schläft ein. Mitten im Rennen!",
+   "enno": "[dryly] Sein Bauch klingt jetzt wie ein alter BUS. [softly] Und Felix tut, was noch KEIN Läufer getan hat. Er legt sich unter den BAUM. [whispers] Und SCHLÄFT ein. Mitten im RENNEN!",
+   "bild": "Große Überraschung um Minute 3. Hektische Musik bricht ab, Grillen. Hut übers Gesicht, hinter dem Zaun rennen die anderen vorbei. Kamera steigt auf: winziger Schläfer, riesiges Rennen."
+  },
+  {
+   "kapitel": "5 Der falsche Sieger",
+   "text": "Zur selben Zeit macht Freds Auto ein Geräusch. Peng. Kaputt. Jetzt steht Fred da. Gut ausgeruht, ein paar Kilometer vor dem Ziel. „Na ja“, denkt er. „Dann laufe ich den Rest eben.“",
+   "enno": "[suspenseful] Zur selben Zeit macht Freds AUTO ein Geräusch. PENG. KAPUTT. [mischievously] Jetzt steht Fred da. Gut AUSGERUHT, ein paar Kilometer vor dem Ziel. „Na ja“, denkt er. „Dann LAUFE ich den Rest eben.“",
+   "bild": "Auto dampft, Rad rollt davon. Fred streckt sich, gähnt, macht zwei Kniebeugen, trabt frisch los."
+  },
+  {
+   "kapitel": "5 Der falsche Sieger",
+   "text": "Er läuft ins Stadion. Ganz allein. Als Erster! Die Leute springen auf. Die Musik spielt. Die Tochter vom Präsidenten hebt schon den Kranz.",
+   "enno": "[excited] Er läuft ins STADION. Ganz allein. Als ERSTER! Die Leute springen AUF. Die Musik SPIELT. Die Tochter vom PRÄSIDENTEN hebt schon den KRANZ.",
+   "bild": "Volles Stadion, Fähnchen, Blaskapelle. Fred reißt die Arme hoch. Kranz kommt langsam auf seinen Kopf zu."
+  },
+  {
+   "kapitel": "5 Der falsche Sieger",
+   "text": "Da ruft einer: „Der ist Auto gefahren!“ Es wird still. Fred schaut nach links. Fred schaut nach rechts. „War doch nur Spaß“, sagt er.",
+   "enno": "[suspenseful] Da ruft einer: [shouting] „Der ist AUTO gefahren!“ [whispers] Es wird STILL. Fred schaut nach links. Fred schaut nach RECHTS. [amused] „War doch nur SPASS“, sagt er.",
+   "bild": "Die Kapelle verstummt mit einem schiefen Ton. Zeit hält an, Kamera um Fred, der Kranz schwebt einen Zentimeter über ihm. Dann zieht sie ihn weg."
+  },
+  {
+   "kapitel": "6 Der echte Sieger",
+   "text": "Aber wer gewinnt dann? Da hinten kommt Tom. In Schlangenlinien. Wasser geben ihm seine Helfer nicht. Sie geben ihm rohes Ei. Und Schnaps. Und eine Medizin, die heute als Rattengift bekannt ist!",
+   "enno": "[curious] Aber wer gewinnt DANN? [suspenseful] Da hinten kommt TOM. In SCHLANGENLINIEN. Wasser geben ihm seine Helfer nicht. [shocked] Sie geben ihm rohes EI. Und SCHNAPS. Und eine Medizin, die heute als RATTENGIFT bekannt ist!",
+   "bild": "Flimmernde Hitze, Toms Spur als Schlange im Staub. Zwei Helfer mit Tablett: Ei, Flasche, kleines Fläschchen. Kein Vorbild, die Zuschauer am Rand schlagen die Hände über dem Kopf zusammen."
+  },
+  {
+   "kapitel": "6 Der echte Sieger",
+   "text": "Tom sieht ein Ziel, wo gar keins ist. Er will sich hinlegen. Er will essen. Am Ende halten ihn zwei Männer fest, und seine Beine laufen in der Luft weiter.",
+   "enno": "[compassionately] Tom sieht ein ZIEL, wo gar keins ist. Er will sich HINLEGEN. Er will ESSEN. [amazed] Am Ende halten ihn zwei Männer FEST, und seine Beine laufen in der LUFT weiter.",
+   "bild": "Alles wird weich und bunt, das Ziel wird zum gedeckten Tisch. Dann zwei Helfer, Tom zwischen ihnen, Füße rudern eine Handbreit über dem Boden."
+  },
+  {
+   "kapitel": "6 Der echte Sieger",
+   "text": "Und so gewinnt er! Der langsamste Sieger, den es bei Olympia je gab. Er ist so fertig, dass er seinen Pokal nicht abholen kann.",
+   "enno": "[excited] Und SO gewinnt er! [dryly] Der LANGSAMSTE Sieger, den es bei Olympia je gab. [amused] Er ist so FERTIG, dass er seinen Pokal nicht abholen kann.",
+   "bild": "Zielband, Jubel zögert, dann bricht er los. Tom schläft im Stehen, der Pokal wird ihm neben die Liege gestellt. Tom lächelt, es geht ihm gut."
+  },
+  {
+   "kapitel": "7 Felix wacht auf",
+   "text": "Und unter dem Apfelbaum? Da geht ein Auge auf. Felix gähnt. Felix streckt sich. Ach ja. Da war ja noch ein Rennen!",
+   "enno": "[whispers] Und unter dem APFELBAUM? Da geht ein Auge AUF. [calmly] Felix GÄHNT. Felix STRECKT sich. [shocked] Ach ja. Da war ja noch ein RENNEN!",
+   "bild": "Zurück in den Obstgarten, langes Nachmittagslicht, Hut rutscht, ein Auge, Vogel auf dem Bauch. Sitzt kerzengerade."
+  },
+  {
+   "kapitel": "7 Felix wacht auf",
+   "text": "Und jetzt rennt er! In Straßenschuhen! Vorbei an einem, der hustet. Vorbei an einem, der sitzt. Vorbei an einem, der immer noch vor den Hunden wegläuft!",
+   "enno": "[excited] Und jetzt RENNT er! In Straßenschuhen! Vorbei an einem, der HUSTET. Vorbei an einem, der SITZT. [laughing] Vorbei an einem, der immer noch vor den HUNDEN wegläuft!",
+   "bild": "Die schnellste, längste Fahrt des Films, flach über der Straße, Felix holt auf, jeder Überholte mit eigenem Gag, Musik kommt Schicht für Schicht zurück."
+  },
+  {
+   "kapitel": "7 Felix wacht auf",
+   "text": "Felix kommt ins Stadion. Ohne Training, ohne Geld, mit Bauchweh und nach einem Mittagsschlaf. Und er wird Vierter! Von zweiunddreißig!",
+   "enno": "[amazed] Felix kommt ins STADION. Ohne Training, ohne GELD, mit Bauchweh und nach einem MITTAGSSCHLAF. [shouting] Und er wird VIERTER! Von ZWEIUNDDREISSIG!",
+   "bild": "Stärkster Moment, 6 bis 7 s: Zielbogen, Gegenlicht, Zeit hält an, Kamera um Felix, Staub und Hüte in der Luft, ein Apfel fällt aus dem Hemd. Dann bricht der Jubel los."
+  },
+  {
+   "kapitel": "7 Felix wacht auf",
+   "text": "Kein Kranz. Keine Medaille. Aber rate mal, wen die Leute auf die Schultern heben.",
+   "enno": "[softly] Kein Kranz. Keine MEDAILLE. [mischievously] Aber rate mal, WEN die Leute auf die SCHULTERN heben.",
+   "bild": "Das vollste Bild des Films: ganzes Stadion, Felix oben, Werfer mit Schere, die Oma, sogar die zwei Hunde wedeln."
+  },
+  {
+   "kapitel": "7 Felix wacht auf",
+   "text": "Und Fred, der mit dem Auto? Der wurde gesperrt. Ein Jahr später gewann er wieder einen Marathon. Diesmal ganz zu Fuß. Ehrenwort!",
+   "enno": "[curious] Und FRED, der mit dem Auto? Der wurde GESPERRT. [calmly] Ein Jahr später gewann er wieder einen MARATHON. Diesmal ganz zu FUSS. [amused] EHRENWORT!",
+   "bild": "Anderes Stadtbild, Fred rennt verschwitzt und ehrlich. Ein Auto rollt neben ihn, die Tür geht einladend auf. Fred schaut lange hin, schüttelt den Kopf, rennt weiter ins Zielband. Letztes Bild: Freds Gesicht, er zwinkert und winkt wie in Bild 1, das leere Auto rollt hinter ihm aus. Nichts andeuten, was ihm wieder Betrug unterstellt."
+  }
+ ],
+ "pruefung": {
+  "beweis": "lang: Am besten lief ein verrückter Titel mit einer einzigen Idee (was-funktioniert.md). Ali.Clips-Muster: Trickser fliegt auf, Außenseiter gewinnt die Herzen",
+  "ein_satz": "Ein Marathon, bei dem einer Auto fährt und einer einschläft",
+  "sekunde_0_bis_3": "Dieser Mann rennt den verrücktesten Marathon der Welt. In Straßenschuhen! Und gerade überholt ihn ein anderer Läufer. Im Auto.",
+  "wendung": "Felix schläft mitten im Rennen ein und wird trotzdem Vierter",
+  "allein_stark": "ja, kein Teil davor oder danach",
+  "blickwinkel": "Man muss nicht gewinnen, damit alle deinen Namen rufen",
+  "ausloeser": "Klar werden und Verstanden fühlen"
+ }
+}
