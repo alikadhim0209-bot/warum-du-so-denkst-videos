@@ -22,7 +22,7 @@ const zwei = (plan) => ({ id: 'zwei', ab: plan.an('Und innen') - 0.06, bau(R, pl
     // aussen will rollen, stoesst an innen, beide klemmen
     const roll = 0.85 * weich(tW + 0.2, tH, t), zur = 0.75 * weich(tH, tH + 0.28, t), rk = weich(tH - 0.05, tH + 0.12, t), zk = rk * 0.05 * Math.sin(t * 31) * Math.exp(-Math.max(0, t - tH) * 1.2);
     const a1 = -(roll - zur) - zk, a2 = -0.5 * weich(tH + 0.25, tH + 0.7, t) * (1 - weich(tF - 0.25, tF, t)) - zk;
-    B.zeige(o.flut, t, { dreh: [a1, a2], pfeil: [weich(tW, tW + 0.25, t) * (1 - 0.35 * rk), weich(tH, tH + 0.25, t)], druck: weich(tW, tW + 0.3, t), klemme: rk * (0.75 + 0.25 * weich(tF, tF + 0.1, t)), pulsend: t < tW ? weich(tZ - 0.05, tZ + 0.1, t) * (1 - weich(tZ + 1, tZ + 1.4, t)) * 1.4 : 0 });
+    B.zeige(o.flut, t, { dreh: [a1, a2], pfeil: [weich(tW, tW + 0.25, t) * (1 - 0.35 * rk), weich(tH, tH + 0.25, t)], druck: 0, klemme: rk * (0.75 + 0.25 * weich(tF, tF + 0.1, t)), pulsend: t < tW ? weich(tZ - 0.05, tZ + 0.1, t) * (1 - weich(tZ + 1, tZ + 1.4, t)) * 1.4 : 0 });
     tom.g.position.set(2.0, 0.79 + 0.05 * Math.abs(Math.sin((t - tH) * 12)) * weich(tH - 0.02, tH, t) * Math.exp(-Math.max(0, t - tH) * 4), 9.15); tom.zeige({ haltung: 'kniet', arme: t < tW ? { l: 'zeigt', r: 'inhueften' } : t < tH ? 'haendehoch' : 'jubelt', schaut: t < tZ || t > tH + 0.3 ? cam : [3.3, 0.5, 9.1], nass: 0.8, gesicht: t < tW ? 'freude' : t < tH ? 'schreck' : 'freude', kopfneig: 0.06 * Math.sin(t * 3) }, cam, t); o.zeige(t, cam);
   } };
 } });
