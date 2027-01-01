@@ -1,6 +1,7 @@
 // Alle 3D-Orte der Doku „Anna Anderson“. Alles hängt nur an t. Frei nachgebaut, Gesichter erfunden, keine Gewalt.
-import{FIGUREN}from'./gemein.js';
+import{FIGUREN,zeichenLaden}from'./gemein.js';
 export const FIG=FIGUREN;
+export const vor=zeichenLaden;
 export*from'./o_schau.js';
 export*from'./o_kanal.js';
 export*from'./o_klinik.js';
