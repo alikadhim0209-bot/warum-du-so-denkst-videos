@@ -12,7 +12,7 @@ cd horror-figuren && python3 bau/hol_daten_paket.py /tmp/mhdata
 (cd web && npm i three@0.170.0 --no-save --silent)
 export MH_DATA=/tmp/mhdata NODE_PATH=$(npm root -g)
 ```
-Die MakeHuman-Seite ist gesperrt, darum holt `hol_daten_paket.py` die Daten aus Paketen. Die `toigo_`-Kleider gibt es hier nicht: `kleid('toigo_…')` baut von selbst einen Ersatz (`ersatz()` in `bau/figur.py`). Jacken, Kleider und Mäntel mit `huelle`, `rock`, `jacke` aus `bau/gondel.py`. Eine Figurendatei (`*.glb`) nie ins Repo legen.
+Die MakeHuman-Seite ist gesperrt, darum holt `hol_daten_paket.py` die Daten aus Paketen. Die `toigo_`-Kleider gibt es hier nicht: `kleid('toigo_…')` baut von selbst einen Ersatz (`ersatz()` in `bau/figur.py`). Jacken, Kleider und Mäntel mit `huelle`, `rock`, `jacke` aus `bau/gondel.py`. Eine Figurendatei (`*.glb`) nie ins Repo legen: Namen mit `k1-` beginnen lassen (`k1-<name>-frau.glb`), dann lässt Git sie von selbst aus.
 
 ## Dateien je Film (nur eigene anlegen, `<name>` = Kennwort)
 `buecher/k1-<name>.md` Drehbuch · `buecher/k1-<name>-ton.md` Ton-Liste · `buecher/k1-<name>-texte.md` Titel, Beschreibung, Hashtags, erster Kommentar · `buecher/k1_<name>_plan.py` Zeitplan · `bau/k1_<name>.py` Figuren · `web/ort-<name>.js` · `web/film-<name>.js`. Gemeinsame Bausteine (`figur.py`, `bewegung.js` …) nur für echte Fehler ändern, kurz halten, sofort pushen.

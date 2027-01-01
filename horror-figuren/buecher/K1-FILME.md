@@ -1,9 +1,10 @@
-# Neun neue Filme für Horror Stories über Konto 1 (1.1.2027)
+# Zehn neue Filme für Horror Stories über Konto 1 (1.1.2027)
 
-Alle erfunden. Kurzfilme 40 bis 90 Sekunden, 9:16. Der lange Film 6 bis 10 Minuten, 16:9, wird nie geteilt. Titel unter 60 Zeichen. Hier steht der Kern. Der Helfer schreibt daraus das Drehbuch `buecher/k1-<name>.md` im Aufbau von `was-waehlst-du/buecher/waschanlage.md` und darf Einzelheiten verbessern, nicht aber Kniff, Regel und Ende.
+Neun sind selbst erfunden, `supermarkt` ist ein Reel, das Ali geschickt hat. Kurzfilme 40 bis 90 Sekunden, 9:16. Der lange Film 6 bis 10 Minuten, 16:9, wird nie geteilt. Titel unter 60 Zeichen. Hier steht der Kern. Der Helfer schreibt daraus das Drehbuch `buecher/k1-<name>.md` im Aufbau von `was-waehlst-du/buecher/waschanlage.md` und darf Einzelheiten verbessern, nicht aber Kniff, Regel und Ende.
 
 | Kennwort | Titel | Art | Wasserzeichen (@horror.storys_22 und 22) |
 |---|---|---|---|
+| `supermarkt` | Fuß NICHT auf den Boden! | Wahl, 1 zu 1 nach Alis Reel | Preisschild oder Tüte |
 | `geldautomat` | Der Geldautomat schreibt: Drehen Sie sich nicht um. | Wahl | Aufkleber am Automaten |
 | `waage` | Die Waage zeigt 140 Kilo. Ich wiege 71. | geschlossen, Sage | Stoffbeutel an der Garderobe |
 | `haltestelle` | Die Blinde grüßt jemanden neben mir. Da sitzt keiner. | Wahl | Plakat im Wartehaus |
@@ -13,6 +14,11 @@ Alle erfunden. Kurzfilme 40 bis 90 Sekunden, 9:16. Der lange Film 6 bis 10 Minut
 | `waschsalon` | Atme nur, wenn die Maschine schleudert. | Wahl | T-Shirt |
 | `staub` | Das Monster unter meinem Bett hat Stauballergie. | geschlossen, lustig | Poster |
 | `souffleuse` | Die Stimme unter der Bühne kennt meinen nächsten Satz | lang, geschlossen | Theaterplakat, Textbuch |
+
+## supermarkt (Wahl, Reel von Ali)
+**Hier gilt eine andere Regel:** Ali will Videos, die er schickt, 1 zu 1 (Regel 17 in `zentrale/README.md`). Ablauf, Reihenfolge, Länge (rund 71 Sekunden), Wendung und Ende genau nach dem achten Vorbild in `zentrale/vorbild/wahl-regeln.md`. Nicht umerfinden.
+**Unser Eigenes:** deutsche Sätze neu geschrieben, deutscher Supermarkt ohne echte Marke, eigene Figuren, Namen und Titelbild, eigenes blindes Wesen. Bild, Ton, Musik und Gesichter nie aus dem Vorbild.
+**Kind:** Die Tochter steht draußen hinter der Glastür und klopft. Ihr passiert im Bild nichts.
 
 ## geldautomat (Wahl)
 **Ort:** kleiner Vorraum einer Bank, 23:47, Regen. Ein Automat, Glastür, Spiegelkugel in der Ecke, Papierkorb voller Belege. Kein echter Bankname. **Du:** Frau, 29, gelber Regenmantel, nass.
