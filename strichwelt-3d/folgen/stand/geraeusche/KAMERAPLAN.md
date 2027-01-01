@@ -25,3 +25,9 @@ Echte Stimme: `neue_folge.sh geraeusche enno AUFNAHME.mp3 14.4`, danach Schritt 
 ## Platzhalter (Claude-AI `zentrale/sounds/`, Quelle ElevenLabs, nur gemischt)
 gehauchter-ruf: mensch-hauch · knochen-knack: alltag-karotte_knackt (erste 0,62 s) · wumms: reel-bass_einschlag · unheimlich: musik-spannung_2 (ab 1,55 s) · geld-ist-da: effekt-ding · fehler: reel-falsch · schlag: eigene-haki-faust · richtig: reel-richtig
 Bett und kleine Handgeräusche: im Baukasten berechnet.
+
+## Fertiger Film (Boss, 1.1.2027)
+Mit echter Stimme und echten Geräuschen gerechnet: 15,1 s, −14,1 LUFS, Spitze −1,3, keine Standbilder. Die Tondateien liegen mit Absicht nicht hier, erst wird die Nutzung geklärt. So geht es in 5 Minuten noch einmal:
+1. Aus Claude-AI (Branch `claude/bold-cerf-z1u105`) `zentrale/sounds/jeder-*.mp3` und `reel-richtig.mp3` nach `ton/geraeusche_klaenge/` mit den Namen aus der Tabelle. Aus `zentrale/sounds/stimmen/ali-geraeusche/` die `geraeusche_enno.mp3` als `ton/geraeusche.enno.mp3` und das Feld `words` der `.json` als eigene Datei `w.json`.
+2. In `ton/`: `python3 geraeusche_stimme_el.py ../src/geraeusche.text.json geraeusche.enno.mp3 --tempo 1.2 --woerter w.json` (kürzere Pause im Satz als im Baukasten), dann `python3 geraeusche_ton.py`.
+3. `ablegen`, `stand/geraeusche/ton/geraeusche.py` löschen, `render_folge.sh geraeusche fertig de`.

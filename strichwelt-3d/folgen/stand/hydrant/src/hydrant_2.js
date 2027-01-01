@@ -1,0 +1,38 @@
+// Folge "hydrant", Teil 2: Pommes, Telefon, Brand, Balkon, Feuerwehr
+import * as H from './hydrant_hilfe.js';
+import { THREE, V, GH, klemm, weich, misch, stoss, schnitte } from './hydrant_hilfe.js';
+import { abend, TR } from './hydrant_buehne.js';
+import { kueche, TOPF } from './hydrant_kueche.js';
+// Pfannenwender, Ursprung Faust, Einheit cm, y nach unten
+export const wender = (c) => { c.lineCap = 'round'; c.lineJoin = 'round'; for (const [f, b] of [['#1c1420', 5], ['#8a4a2a', 2.8]]) { c.strokeStyle = f; c.lineWidth = b; c.beginPath(); c.moveTo(0, 7); c.lineTo(0, -12); c.stroke(); } for (const [f, b] of [['#1c1420', 3.6], ['#c8d0dc', 1.8]]) { c.strokeStyle = f; c.lineWidth = b; c.beginPath(); c.moveTo(0, -12); c.lineTo(0, -23); c.stroke(); } c.fillStyle = '#d6dde8'; c.strokeStyle = '#1c1420'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-5.5, -22); c.lineTo(5.5, -22); c.lineTo(6.5, -38); c.lineTo(-6.5, -38); c.closePath(); c.fill(); c.stroke(); c.lineWidth = 1.7; for (const x of [-2.8, 0, 2.8]) { c.beginPath(); c.moveTo(x, -26); c.lineTo(x, -34.5); c.stroke(); } };
+const essen = (plan) => ({ id: 'kueche', ab: plan.an('Am Abend') - 0.1, rein: { art: 'reiss', dauer: 0.3 }, bau(R, plan, S) {
+  const k = kueche(R), cam = new H.Kamera(46), li0 = { ton: '#fff0e0', seite: -1, stufe: k.look }, m = new H.Figur(H.MARKO, { licht: li0 }), F = new H.Flammen(40); F.l.distance = 7; const q1 = H.effekt.rauch({ ort: TOPF, t0: S.ab + 1.2, art: 'grau', groesse: 0.32, hoehe: 1.3, dichte: 0.7 }), q2 = H.effekt.rauch({ ort: [TOPF[0], 2.2, TOPF[2] + 0.2], t0: plan.an('ziemlich'), art: 'schwarz', groesse: 0.8, hoehe: 0.8, dichte: 0.55 }); k.scene.add(m.g, F.g, q1.g, q2.g);
+  const t1 = plan.an('Das Handy') - 0.1, t2 = plan.an('Er redet') - 0.1, t3 = plan.an('Hinter ihm') - 0.1, t4 = plan.an('Flammen') - 0.1, tK = plan.an('klingelt'), tW = plan.an('warm') - 0.35;
+  return { scene: k.scene, look: k.look, cam, zeige(t) {
+    const i = schnitte(cam, [[0, [[S.ab, [-0.35, 1.45, 2.45], [0.18, 1.18, -0.7], 46], [t1, [-0.15, 1.42, 2.0], [0.2, 1.2, -0.7], 46]]], [t1, [[t1, [-0.25, 1.38, 1.75], [-0.1, 1.28, 0.1], 46], [t2, [-0.2, 1.38, 1.6], [-0.1, 1.3, 0.1], 46]]], [t2, [[t2, [0.35, 1.42, 2.9], [0.14, 1.28, 0], 46], [t3, [0.25, 1.42, 2.45], [0.16, 1.3, 0], 44]]], [t3, [[t3, [-0.55, 1.38, 1.65], [0.12, 1.34, -0.2], 48], [t4, [-0.5, 1.38, 1.95], [0.16, 1.38, -0.2], 50]]], [t4, [[t4, [-0.35, 1.25, 2.6], [0.16, 1.42, -0.6], 52], [S.bis, [-0.4, 1.2, 3.1], [0.16, 1.45, -0.6], 54]], { schlag: 0.6 * stoss(t, t4 + 0.1, 0.6, 8) }]], t);
+    const f = t < t3 - 0.7 ? 0 : t < t4 ? 0.12 + 0.5 * weich(t3 - 0.5, t4, t) : 0.62 + 1.0 * weich(t4, t4 + 0.35, t), L = []; if (f > 0) { const n = t < t4 ? 7 : 26; for (let j = 0; j < n; j++) { const u = (j * 0.618) % 1, v = (j * 0.382) % 1, br = t < t4 ? 0.22 : 0.22 + 1.5 * weich(t4, t4 + 0.6, t) * (j > 8 ? 1 : 0.2); L.push([TOPF[0] + (u - 0.5) * br, j > 8 ? 0.95 : TOPF[1], TOPF[2] + 0.1 * (v - 0.5) + (j > 8 ? 0.05 : 0), (0.5 + 0.75 * v) * f * (t < t4 ? 1.15 : 0.72) * (0.93 + 0.07 * Math.sin(t * 13 + j)), u, 0.6 + 0.4 * f]); } for (let j = 0; j < 10 && t > t4; j++) { const u = (j * 0.618) % 1; L.push([TOPF[0] + (u - 0.5) * 2.2 * weich(t4 + 0.1, t4 + 0.8, t), 2.0, TOPF[2] + 0.1, 0.55 * weich(t4 + 0.1, t4 + 0.5, t), u, 0.9]); } }
+    F.zeige(L, t, cam, { wind: [0, 0.05], licht: 5 + 9 * f }); F.l.position.z += 0.55; const w = klemm(f * 1.15), kf = new THREE.Color('#fff0e0').lerp(new THREE.Color('#ffb070'), 0.55 * w); k.L.sonne.intensity = 2.5 * (1 - 0.55 * w); k.L.hemi.intensity = 1.25 * (1 - 0.35 * w); const li = { ...li0, ton: '#' + kf.getHexString(), rand: w > 0.12 ? '#ff8a2c' : undefined, seite: 1 };
+    q1.zeige(t, cam); q2.zeige(t, cam); m.g.position.set(i === 0 ? 0.08 : i === 4 ? -0.15 : -0.1, 0, i === 0 ? -0.62 : 0.05);
+    const P = (i === 0) ? { nach: new V(0.6, 1, -1.05), koerper: 0.5, gier: 0.45, hand: { r: { ziel: new V(0.42 + 0.05 * Math.sin(t * 7), 1.0, -0.75), vor: true } }, haelt: { r: wender_ab }, arme: { l: 'inhueften' }, gesicht: { augen: 'strahlend', brauen: 'hoch', mund: 'grinsen' }, kopfneig: 0.1 * Math.sin(t * 6), stoss: 0.2 * Math.sin(t * 12) }
+      : i === 1 ? (t < tK + 0.12 ? { hand: { r: { ziel: new V(0.28, 1.12 + 0.01 * Math.sin(t * 90), 0.3), vor: true } }, haelt: { r: { was: 'telefon', gross: 1.25, winkel: 0.08 * Math.sin(t * 80) }, l: wender }, hand_: 0, schaut: new V(0.3, 1.0, 0.6), gesicht: { augen: 'gross', brauen: 'hoch', mund: 'o' } } : { haltung: 'telefoniert', haelt: { r: 'telefon', l: wender }, schaut: cam, gesicht: { augen: 'strahlend', brauen: 'hoch', mund: 'grinsen' } })
+      : i < 4 ? { haltung: 'telefoniert', haelt: { r: 'telefon', l: wender }, gier: i === 3 ? -0.35 : 0.1 + 0.2 * Math.sin(t * 2.3), gesicht: t < tW ? { augen: 'halb', brauen: 'frech', mund: 'laecheln' } : { augen: 'offen', brauen: 'skeptisch', mund: 'o' }, sprechen: t < tW ? H_plapper(t) : 0.15, schweiss: i === 3 ? weich(t3 + 0.5, tW, t) : 0, kopfneig: 0.09 * Math.sin(t * 5) }
+      : { haltung: 'fassungslos', haelt: { l: wender }, schaut: t < t4 + 0.7 ? new V(0.62, 1.9, -1) : cam, richtung: 0.5, gesicht: 'panik', sprechen: 0.6 + 0.4 * Math.sin(t * 22), schweiss: 1, neigung: -0.14, versatz: [0, 0.05 * Math.abs(Math.sin(t * 11))] };
+    m.zeige({ ...P, licht: li }, cam, t);
+  } };
+} });
+const wender_ab = (c, z) => { c.save(); c.rotate(2.1); wender(c, z); c.restore(); };
+const H_plapper = (t) => klemm(0.45 + 0.45 * Math.sin(t * 17) + 0.25 * Math.sin(t * 27.3));
+// Weg des Loeschwagens: aus der Querstrasse x=40 um die Ecke, s = Restweg bis zum Standplatz
+const fahrweg = (r) => { const g = 32 - TR.x, b = 12.566; if (r <= g) return [TR.x + r, TR.z, Math.PI]; if (r <= g + b) { const w = (r - g) / 8; return [32 + 8 * Math.sin(w), TR.z - 8 + 8 * Math.cos(w), Math.PI + w]; } return [40, TR.z - 8 - (r - g - b), Math.PI * 1.5]; };
+const brand = (plan) => ({ id: 'brand', ab: plan.an('Marko rettet') - 0.1, bau(R, plan, S) {
+  const s = abend(R), t1 = plan.an('Und unten') - 0.1, t2 = plan.an('um die') - 0.05, tS = S.bis - 0.35, { x: bx, y: by, z: bz } = H.BK;
+  const rest = (t) => { const u = klemm((tS - t) / (tS - t1 + 0.3)); return 47 * u ** 1.45; };
+  return { scene: s.scene, look: s.look, cam: s.cam, zeige(t) {
+    s.ruhe(t, { lkw: t < t1 ? false : 1, blau: true }); const r = rest(t), [x, z, w] = fahrweg(r), hl = stoss(t, tS, 0.5, 2.4);
+    if (t >= t1) { s.lkw.g.position.set(x, 0, z); s.lkw.g.rotation.y = w; const br = t > tS - 1.1 && t < tS; s.lkw.zeige({ strecke: -r, licht: 2, blaulicht: true, nick: br ? -0.022 : 0.02 * hl, roll: r > 24.8 && r < 37.4 ? 0.045 : 0, bremslicht: br ? 1 : 0, lenk: r > 24 && r < 37 ? -0.3 : 0 }, t); }
+    const i = schnitte(s.cam, [[0, [[S.ab, [-1.5, 4.6, 3.9], [-0.62, 5.95, 8.9], 47], [t1, [-1.4, 5.0, 4.7], [-0.62, 5.95, 8.9], 47]]], [t1, [[t1, [-2.95, 7.14, 9.42], [15, 1.8, 0.5], 50], [t2, [-2.75, 7.0, 9.25], [13, 1.5, 0.3], 50]]], [t2, [[t2, [0.6, 0.72, 1.15], [13, 1.5, -1.7], 44], [S.bis, [0.25, 0.85, 1.3], [7, 1.5, -1.6], 46]], { schlag: 0.4 * hl }]], t);
+    const au = weich(S.ab - 0.2, S.ab + 0.45, t); s.figur(s.marko, i === 1 ? -0.55 : misch(-0.7, -1.02, au), by, i === 1 ? 8.75 : 8.62, i === 0 ? { haltung: t < S.ab + 0.9 ? 'haendehoch' : 'haelthoch', haelt: { r: wender }, schaut: t > S.ab + 1.1 ? new V(3, 0, 0) : s.cam, gesicht: 'panik', sprechen: 0.6 + 0.4 * Math.sin(t * 23), schweiss: 1, kopfneig: 0.1 * Math.sin(t * 14), versatz: [0, 0.04 * Math.abs(Math.sin(t * 12))] } : { nach: new V(20, 0, 0), arme: { r: 'winkt', l: 'winkt' }, haelt: { r: wender }, gesicht: { augen: 'gross', brauen: 'hoch', mund: 'schrei' }, versatz: [0, 0.05 * Math.abs(Math.sin(t * 12))] }, t);
+    s.ende(t);
+  } };
+} });
+export const teil = (plan) => [essen(plan), brand(plan)];
