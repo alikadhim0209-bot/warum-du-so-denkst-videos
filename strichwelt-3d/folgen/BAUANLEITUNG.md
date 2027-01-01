@@ -91,3 +91,4 @@ render_folge.sh macht bei `vorschau` zwei Dateien: arbeit/KURZ_gut.mp4 (gut, zum
 - Gleiches Wort mehrmals im Text: immer das Vorkommen angeben. Teppichhoehe bei Fuessen einrechnen.
 - Handy, Knopf, Schloss: Ziel unter Kinnhoehe oder neben den Kopf (telefonieren: r [0.385, 1.3], ellbogen -1), dann ist das Gesicht frei.
 - Hand unsichtbar am Stiel: Figur steht dahinter. Figur vor den Gegenstand oder Arme mit 'lr' davor zeichnen.
+- Umfallen: um die Fuesse drehen, nicht um die Mitte. Wachsen die Haare im Film, `raum` mitwachsen lassen.
