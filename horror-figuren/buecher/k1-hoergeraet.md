@@ -113,3 +113,7 @@ Herr Aydın, 72, lässt sich ein Hörgerät anpassen. Die Akustikerin, 33, setzt
 
 Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regie-Wörter. Dazu kommen beim Aufnehmen kurze Regie-Angaben und Pausen.
 <!--/ZEICHEN-->
+
+## Beim Neurechnen mit echten Stimmen mit beheben (Abnahme vom 1.1.2027)
+- Der letzte Schreck ist im Bild zu ruhig: Die Lippen bleiben klein und lächeln nur. Nach „Also die Junge.“ eine halbe Sekunde Stille, dann springt der Mund in höchstens vier Bildern riesig vor die Kamera und reißt auf, mit dem lautesten Ton des Films. Direkt darauf Ende. Ohne Blut.
+- Einstellungen 17, 18, 23, 24, 25 und 27 mit längeren Sätzen noch einmal ansehen.
