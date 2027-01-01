@@ -1,0 +1,83 @@
+{
+ "titel": "Die Polizei stellt einen POLIZISTEN aus PAPPE auf. Dann ist er WEG",
+ "thema": "Fahrraddieb Ede (frech) gegen Wachtmeisterin Kim (ruhig) und einen Polizisten aus Pappe.",
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 0.9,
+ "held": {
+  "besetzung": {
+   "held": {
+    "krawatte": null,
+    "fliege": null,
+    "bart": null,
+    "brille": null,
+    "haar": "zottel",
+    "haarfarbe": "#6b4a2f",
+    "kleidung": "hoodie",
+    "farbe": "#3c6e47",
+    "innen": "#ffffff",
+    "hose": "#3a3a44",
+    "hut": {
+     "art": "zipfel",
+     "farbe": "#22262f"
+    }
+   }
+  }
+ },
+ "fakten": "Echt: Pappfigur eines Polizisten am Fahrradkäfig der Station Alewife bei Boston, 2013, zusammen mit Kameras und neuem Schloss 67 % weniger Diebstähle (wbur.org, cbsnews.com). In Green Bay wurde so eine Figur sogar gestohlen (npr.org). Gemalte Augen: Übersichtsarbeit Dear, Dutton, Fox 2019: 35 % weniger unsoziales Verhalten in 15 Versuchen; andere Arbeiten sehen den Effekt schwächer, deshalb nur „können reichen“. In die Beschreibung: Dort halfen auch Kameras und ein neues Schloss. Ede und Kim sind erfunden. Am Anfang NICHT zeigen, dass auch Kim eine Pappfigur hat.",
+ "saetze": [
+  {
+   "text": "Dieser Dieb hebt die Hände. Er gesteht alles! Dabei ist der Polizist aus Pappe.",
+   "enno": "[shocked] Dieser DIEB hebt die HÄNDE. Er GESTEHT alles! [laughs] Dabei ist der POLIZIST aus PAPPE.",
+   "bild": "Bild 1: Ede mit Gesicht nah, Hände hoch, zittert, Bolzenschneider fällt. Die Kamera fährt am strengen Polizisten vorbei, bis man sieht: flach wie Papier. Haken-Schrift 2 s: ER MERKT ES NICHT."
+  },
+  {
+   "text": "Am Bahnhof verschwinden jeden Tag Fahrräder. Meistens ist es Ede. Zack, in zehn Sekunden weg.",
+   "enno": "[annoyed] Am BAHNHOF verschwinden JEDEN Tag Fahrräder. Meistens ist es EDE. [mischievously] ZACK, in ZEHN Sekunden weg!",
+   "bild": "Zeitraffer: volle Fahrradständer leeren sich, Ede fährt jedes Mal auf einem anderen Rad vorbei, zuletzt auf einem Kinderrad."
+  },
+  {
+   "text": "Ein echter Polizist, Tag und Nacht? Viel zu teuer. Also druckt Kim sich einen Kollegen aus. Die ganze Wache lacht.",
+   "enno": "[dryly] Ein ECHTER Polizist, Tag und Nacht? VIEL zu teuer. [calmly] Also DRUCKT Kim sich einen Kollegen aus. [laughing] Die GANZE Wache lacht.",
+   "bild": "Wache, Riesendrucker schiebt den Pappmann Stück für Stück heraus, erst Schuhe, dann Gesicht. Kim ruhig mit Tasse."
+  },
+  {
+   "text": "Ede kommt um die Ecke. Und erstarrt. Drei Fahrräder gibt er zu. Ein Moped. Und einen Kuchen.",
+   "enno": "[suspenseful] EDE kommt um die Ecke. [whispers] Und ERSTARRT. [compassionately] DREI Fahrräder gibt er zu. Ein MOPED. [amused] Und einen KUCHEN.",
+   "bild": "Abendlicht, langer Schatten des Pappmanns fällt auf Ede. Über seinem Kopf ploppen genau drei Räder, ein Moped, ein Kuchen auf."
+  },
+  {
+   "text": "Der Polizist sagt nichts. Eine Minute. Zehn Minuten. Dann kommt der Wind. Und der Polizist fällt um.",
+   "enno": "[softly] Der Polizist sagt NICHTS. Eine Minute. ZEHN Minuten. [suspenseful] Dann kommt der WIND. [dryly] Und der Polizist FÄLLT UM.",
+   "bild": "Stärkster Moment, 4 bis 5 s: Ede schwitzt, ein Blatt weht, der Pappmann wackelt, kippt langsam und klatscht flach auf den Boden. Kurz ganz still. Edes Gesicht."
+  },
+  {
+   "text": "Ede lacht sich schlapp. Er klemmt sich den Pappmann unter den Arm und stellt ihn zu Hause neben das Sofa.",
+   "enno": "[laughing] Ede lacht sich SCHLAPP! [mischievously] Er KLEMMT sich den Pappmann unter den Arm und stellt ihn zu Hause neben das SOFA.",
+   "bild": "Ede radelt durch die Nacht, der Pappmann flattert wie ein Segel. Wohnzimmer voller Räder."
+  },
+  {
+   "text": "Aber in der Nacht kann er nicht schlafen. Der Polizist schaut ihn an. Ede dreht ihn um. Er schaut immer noch!",
+   "enno": "[whispers] Aber in der NACHT kann er nicht SCHLAFEN. [tense] Der Polizist SCHAUT ihn an. Ede DREHT ihn um. [shocked] Er schaut IMMER noch!",
+   "bild": "Mondlicht, Augen glänzen. Ede dreht ihn, auf der Rückseite ist dasselbe Gesicht gedruckt."
+  },
+  {
+   "text": "Denn schon gemalte Augen können reichen, und dein Kopf meldet: Da guckt einer! In Boston stand so ein Pappmann wirklich am Fahrradkäfig. Es wurde viel weniger geklaut.",
+   "enno": "[curious] Denn schon GEMALTE Augen können reichen, und dein KOPF meldet: [whispers] Da GUCKT einer! [amazed] In BOSTON stand so ein Pappmann WIRKLICH am Fahrradkäfig. [excited] Es wurde VIEL weniger geklaut!",
+   "bild": "Aufgeschnittener Kopf in einem Zug: Alarmlampe geht an. Dann der Fahrradkäfig, voll mit Rädern, davor der Pappmann."
+  },
+  {
+   "text": "Morgens um fünf steht Ede vor der Wache. „Nehmen Sie ihn zurück! Und mich gleich mit!“ Kim sagt nichts. Sie blinzelt nicht mal. Moment. Ist die auch aus Pappe?",
+   "enno": "[tense] Morgens um FÜNF steht Ede vor der WACHE. [shouting] „Nehmen Sie ihn ZURÜCK! Und mich GLEICH mit!“ [calmly] Kim sagt NICHTS. Sie BLINZELT nicht mal. [whispers] Moment. [laughs] Ist die AUCH aus Pappe?",
+   "bild": "Ede mit Augenringen, Pappmann unter dem Arm. Kamera fährt um den Tresen herum: Kim ist flach. Hinten in der Tür lehnt die echte Kim mit ihrer Tasse und lächelt. Letztes Bild: Edes Gesicht, Hände hoch wie am Anfang."
+  }
+ ],
+ "pruefung": {
+  "beweis": "Bürgermeister-Straße (YT 361.000): alle lachen über eine, dann hat sie recht",
+  "ein_satz": "Ein Dieb gesteht einem Polizisten aus Pappe alles",
+  "sekunde_0_bis_3": "Dieser Dieb hebt die Hände. Er gesteht alles! Dabei ist der Polizist aus Pappe.",
+  "wendung": "Der Dieb klaut die Pappe und stellt sich deshalb selbst",
+  "allein_stark": "ja, kein Teil davor oder danach"
+ }
+}

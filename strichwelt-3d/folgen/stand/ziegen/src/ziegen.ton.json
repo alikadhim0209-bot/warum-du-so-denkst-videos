@@ -1,0 +1,839 @@
+[
+{
+"name": "vogelzwitschern",
+"von": 0,
+"bis": 29.3,
+"laut": -17
+},
+{
+"name": "wind",
+"von": 29.1,
+"bis": 57.6,
+"laut": -12,
+"ein": 1.2
+},
+{
+"name": "wind",
+"von": 33.3,
+"bis": 46.2,
+"laut": -9,
+"ein": 0.3,
+"seed": 5
+},
+{
+"name": "wind",
+"von": 57.6,
+"bis": 62.5,
+"laut": -15
+},
+{
+"name": "grillen",
+"von": 14.3,
+"bis": 29.1,
+"laut": -20
+},
+{
+"name": "vogelzwitschern",
+"von": 57.7,
+"bis": 70.63,
+"laut": -20,
+"seed": 3
+},
+{
+"name": "klangteppich",
+"von": 0,
+"bis": 29.1,
+"laut": -21,
+"optionen": {
+"art": "verspielt"
+},
+"aus": 0.3
+},
+{
+"name": "klangteppich",
+"von": 30.0,
+"bis": 33.3,
+"laut": -21,
+"optionen": {
+"art": "spannung"
+},
+"ein": 0.8
+},
+{
+"name": "klangteppich",
+"von": 33.3,
+"bis": 46.3,
+"laut": -18,
+"optionen": {
+"art": "treibend"
+},
+"aus": 0.08
+},
+{
+"name": "klangteppich",
+"von": 50.3,
+"bis": 62.4,
+"laut": -21,
+"optionen": {
+"art": "ruhig"
+},
+"ein": 0.6
+},
+{
+"name": "klangteppich",
+"von": 62.5,
+"bis": 70.63,
+"laut": -21,
+"optionen": {
+"art": "verspielt"
+},
+"aus": 0.3,
+"seed": 4
+},
+{
+"name": "motor",
+"laut": -9,
+"t": 0,
+"dauer": 2.2,
+"optionen": {
+"art": "lkw"
+},
+"aus": 0.8
+},
+{
+"name": "schritte",
+"laut": -5,
+"t": 0.02,
+"optionen": {
+"art": "stein"
+}
+},
+{
+"name": "kinderlachen",
+"laut": -5,
+"t": 0.1,
+"dauer": 1.0,
+"vorn": 1
+},
+{
+"name": "metall",
+"laut": -9,
+"wort": "bestellt",
+"nr": 1,
+"versatz": 0
+},
+{
+"name": "wusch",
+"laut": -3,
+"wort": "fünfhundert",
+"nr": 1,
+"versatz": 0.05
+},
+{
+"name": "wusch",
+"laut": -4,
+"wort": "Ziegen",
+"nr": 1,
+"versatz": 0.1,
+"seed": 1
+},
+{
+"name": "boing",
+"laut": -7,
+"wort": "Ziegen",
+"nr": 1,
+"versatz": 0.25
+},
+{
+"name": "kauen",
+"laut": -5,
+"wort": "fressen",
+"nr": 1,
+"versatz": 0
+},
+{
+"name": "rascheln",
+"laut": -5,
+"wort": "ganzen",
+"nr": 1,
+"versatz": -0.2
+},
+{
+"name": "kauen",
+"laut": -6,
+"wort": "Garten",
+"nr": 1,
+"versatz": 0,
+"seed": 1
+},
+{
+"name": "schnappen",
+"laut": -1,
+"wort": "weg",
+"nr": 1,
+"versatz": 0
+},
+{
+"name": "plopp",
+"laut": -5,
+"wort": "weg",
+"nr": 1,
+"versatz": 0.1
+},
+{
+"name": "lachen",
+"laut": -3,
+"wort": "Lachen",
+"nr": 1,
+"versatz": 0,
+"optionen": {
+"art": "mann"
+}
+},
+{
+"name": "platschen",
+"laut": -4,
+"wort": "Pool",
+"nr": 1,
+"versatz": 0
+},
+{
+"name": "klick",
+"laut": -7,
+"wort": "Rufst",
+"nr": 1,
+"versatz": 0
+},
+{
+"name": "oma_hm",
+"laut": -7,
+"wort": "Mira",
+"nr": 1,
+"versatz": -0.1
+},
+{
+"name": "kauen",
+"laut": -7,
+"t": 12.3
+},
+{
+"name": "tropfen",
+"laut": -6,
+"wort": "satt",
+"nr": 1,
+"versatz": 0
+},
+{
+"name": "wusch",
+"laut": -4,
+"wort": "Drei",
+"nr": 1,
+"versatz": 0
+},
+{
+"name": "stoppuhr",
+"laut": -11,
+"t": 14.5,
+"dauer": 1.9
+},
+{
+"name": "rascheln",
+"laut": -7,
+"t": 15.1,
+"dauer": 0.9
+},
+{
+"name": "kauen",
+"laut": -8,
+"wort": "gefressen",
+"nr": 1,
+"versatz": 0
+},
+{
+"name": "kauen",
+"laut": -5,
+"wort": "Gras",
+"nr": 1,
+"versatz": 0
+},
+{
+"name": "holzbruch",
+"laut": -7,
+"wort": "Büsche",
+"nr": 1,
+"versatz": 0,
+"dauer": 0.5
+},
+{
+"name": "rascheln",
+"laut": -5,
+"wort": "Büsche",
+"nr": 1,
+"versatz": -0.1
+},
+{
+"name": "wusch",
+"laut": -5,
+"wort": "Dann",
+"nr": 2,
+"versatz": 0
+},
+{
+"name": "schnappen",
+"laut": -3,
+"wort": "Unterhose",
+"nr": 1,
+"versatz": 0.1
+},
+{
+"name": "schirm",
+"laut": -4,
+"wort": "Unterhose",
+"nr": 1,
+"versatz": 0.55,
+"dauer": 0.6
+},
+{
+"name": "boing",
+"laut": -3,
+"wort": "Leine",
+"nr": 1,
+"versatz": 0.1
+},
+{
+"name": "schnappen",
+"laut": 0,
+"wort": "Halm",
+"nr": 1,
+"versatz": 0.1
+},
+{
+"name": "kauen",
+"laut": -5,
+"wort": "Halm",
+"nr": 1,
+"versatz": 0.35
+},
+{
+"name": "knirschen",
+"laut": -6,
+"wort": "knistert",
+"nr": 1,
+"versatz": 0
+},
+{
+"name": "ding",
+"laut": -7,
+"wort": "Sonne",
+"nr": 1,
+"versatz": 0
+},
+{
+"name": "aufatmen",
+"laut": -5,
+"wort": "pur",
+"nr": 1,
+"versatz": 0.35
+},
+{
+"name": "wusch",
+"laut": 0,
+"wort": "dreht",
+"nr": 1,
+"versatz": 0.12,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"name": "metall",
+"laut": -5,
+"wort": "dreht",
+"nr": 1,
+"versatz": 0.1
+},
+{
+"name": "knarzen",
+"laut": -9,
+"wort": "Wind",
+"nr": 1,
+"versatz": 0.1
+},
+{
+"name": "schirm",
+"laut": -5,
+"wort": "Wind",
+"nr": 1,
+"versatz": 0,
+"dauer": 0.8
+},
+{
+"name": "schreck",
+"laut": -7,
+"wort": "Berg",
+"nr": 1,
+"versatz": 0.15
+},
+{
+"name": "einschlag",
+"laut": -4,
+"wort": "orange",
+"nr": 1,
+"versatz": 0,
+"optionen": {
+"art": "tief",
+"hoehe": 0.7
+}
+},
+{
+"name": "wusch",
+"laut": -1,
+"wort": "springt",
+"nr": 1,
+"versatz": 0.12,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"name": "zischen",
+"laut": -8,
+"t": 33.4,
+"dauer": 2.4
+},
+{
+"name": "holzbruch",
+"laut": -4,
+"wort": "Busch",
+"nr": 1,
+"versatz": 0,
+"dauer": 0.5
+},
+{
+"name": "wusch",
+"laut": -1,
+"wort": "Busch",
+"nr": 1,
+"versatz": 0.1,
+"optionen": {
+"hoehe": 0.7
+},
+"seed": 1
+},
+{
+"name": "holzbruch",
+"laut": -3,
+"wort": "Busch",
+"nr": 2,
+"versatz": 0,
+"dauer": 0.5,
+"seed": 1
+},
+{
+"name": "wusch",
+"laut": 0,
+"wort": "Busch",
+"nr": 2,
+"versatz": 0.12,
+"optionen": {
+"hoehe": 0.65
+}
+},
+{
+"name": "donner",
+"laut": -7,
+"wort": "Hang",
+"nr": 1,
+"versatz": 0,
+"dauer": 1.8,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"name": "zischen",
+"laut": -9,
+"t": 36.0,
+"dauer": 1.6
+},
+{
+"name": "schritte",
+"laut": -6,
+"wort": "Bodo",
+"nr": 3,
+"versatz": 0,
+"optionen": {
+"art": "stein"
+}
+},
+{
+"name": "metall",
+"laut": -6,
+"wort": "hält",
+"nr": 1,
+"versatz": 0
+},
+{
+"name": "dampf",
+"laut": -8,
+"wort": "Gartenschlauch",
+"nr": 1,
+"versatz": 0,
+"dauer": 1.1
+},
+{
+"name": "knarzen",
+"laut": -10,
+"wort": "Heraus",
+"nr": 1,
+"versatz": 0
+},
+{
+"name": "glibber",
+"laut": -6,
+"wort": "Heraus",
+"nr": 1,
+"versatz": 0.3,
+"dauer": 0.5,
+"optionen": {
+"art": "druck"
+}
+},
+{
+"name": "plopp",
+"laut": 0,
+"wort": "drei",
+"nr": 2,
+"versatz": 0.24,
+"optionen": {
+"hoehe": 1.12
+},
+"vorn": 1
+},
+{
+"name": "plopp",
+"laut": 0,
+"wort": "drei",
+"nr": 2,
+"versatz": 0.48,
+"optionen": {
+"hoehe": 1.24
+},
+"vorn": 1
+},
+{
+"name": "plopp",
+"laut": 0,
+"wort": "drei",
+"nr": 2,
+"versatz": 0.72,
+"optionen": {
+"hoehe": 1.3599999999999999
+},
+"vorn": 1
+},
+{
+"name": "seufzer",
+"laut": -6,
+"wort": "Tropfen",
+"nr": 1,
+"versatz": 0.5
+},
+{
+"name": "donner",
+"laut": -5,
+"wort": "rollen",
+"nr": 1,
+"versatz": 0,
+"dauer": 1.9,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"name": "wusch",
+"laut": -3,
+"wort": "Haus",
+"nr": 1,
+"versatz": 0,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"name": "zischen",
+"laut": -8,
+"wort": "Haus",
+"nr": 1,
+"versatz": 0,
+"dauer": 1.2
+},
+{
+"name": "herz",
+"laut": -5,
+"t": 44.1,
+"dauer": 2.1
+},
+{
+"name": "einschlag",
+"laut": -3,
+"wort": "Zehn",
+"nr": 1,
+"versatz": 0,
+"optionen": {
+"art": "tief"
+}
+},
+{
+"name": "einschlag",
+"laut": -1,
+"wort": "Fünf",
+"nr": 1,
+"versatz": 0,
+"optionen": {
+"art": "tief"
+}
+},
+{
+"name": "wusch",
+"laut": -1,
+"wort": "plötzlich",
+"nr": 1,
+"versatz": 0,
+"optionen": {
+"hoehe": 0.6
+}
+},
+{
+"name": "einschlag",
+"laut": 3,
+"wort": "plötzlich",
+"nr": 1,
+"versatz": 0.14,
+"optionen": {
+"art": "tief",
+"hoehe": 0.7
+},
+"vorn": 1
+},
+{
+"name": "aufprall",
+"laut": 2,
+"wort": "plötzlich",
+"nr": 1,
+"versatz": 0.14,
+"optionen": {
+"art": "dumpf"
+},
+"vorn": 1
+},
+{
+"name": "donner",
+"laut": 0,
+"wort": "plötzlich",
+"nr": 1,
+"versatz": 0.16,
+"dauer": 2.4,
+"optionen": {
+"hoehe": 0.75
+}
+},
+{
+"name": "glitzer",
+"laut": -7,
+"wort": "stehen",
+"nr": 1,
+"versatz": 0,
+"dauer": 1.6
+},
+{
+"name": "luftholen",
+"laut": -5,
+"wort": "stehen",
+"nr": 1,
+"versatz": 0.5
+},
+{
+"name": "wusch",
+"laut": -4,
+"wort": "Futter",
+"nr": 1,
+"versatz": 0.35
+},
+{
+"name": "kauen",
+"laut": -5,
+"t": 50.4
+},
+{
+"name": "zischen",
+"laut": -8,
+"wort": "Trockenes",
+"nr": 1,
+"versatz": 0,
+"dauer": 0.9
+},
+{
+"name": "papier",
+"laut": -3,
+"wort": "Papier",
+"nr": 1,
+"versatz": 0
+},
+{
+"name": "wusch",
+"laut": -5,
+"wort": "Papier",
+"nr": 1,
+"versatz": 0.2,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"name": "kauen",
+"laut": -3,
+"wort": "Kahle",
+"nr": 1,
+"versatz": 0,
+"seed": 1
+},
+{
+"name": "dampf",
+"laut": -2,
+"wort": "nicht",
+"nr": 1,
+"versatz": -0.05,
+"dauer": 1.0
+},
+{
+"name": "schritte",
+"laut": -5,
+"wort": "Ziegen",
+"nr": 2,
+"versatz": 0,
+"optionen": {
+"art": "stein"
+}
+},
+{
+"name": "kauen",
+"laut": -5,
+"wort": "Essen",
+"nr": 1,
+"versatz": -0.35
+},
+{
+"name": "schnappen",
+"laut": 0,
+"wort": "weggefressen",
+"nr": 1,
+"versatz": 0
+},
+{
+"name": "dampf",
+"laut": -5,
+"wort": "weggefressen",
+"nr": 1,
+"versatz": 0.1,
+"dauer": 0.8
+},
+{
+"name": "tada",
+"laut": -7,
+"wort": "weggefressen",
+"nr": 1,
+"versatz": 0.3,
+"dauer": 0.9
+},
+{
+"name": "hubschrauber",
+"laut": -9,
+"t": 57.8,
+"dauer": 2.6,
+"ein": 0.5,
+"aus": 0.8
+},
+{
+"name": "wusch",
+"laut": -5,
+"wort": "Museum",
+"nr": 1,
+"versatz": -0.2
+},
+{
+"name": "applaus",
+"laut": -9,
+"wort": "Museum",
+"nr": 1,
+"versatz": 0.1,
+"dauer": 1.7
+},
+{
+"name": "ding",
+"laut": -7,
+"wort": "retten",
+"nr": 1,
+"versatz": 0
+},
+{
+"name": "platschen",
+"laut": -3,
+"wort": "Bodo",
+"nr": 4,
+"versatz": -0.1
+},
+{
+"name": "tropfen",
+"laut": -4,
+"wort": "Pool",
+"nr": 2,
+"versatz": 0.1
+},
+{
+"name": "dampf",
+"laut": -5,
+"wort": "schwarz",
+"nr": 1,
+"versatz": 0,
+"dauer": 0.7
+},
+{
+"name": "tropfen",
+"laut": -5,
+"wort": "Gesicht",
+"nr": 1,
+"versatz": 0.35,
+"seed": 1
+},
+{
+"name": "schritte",
+"laut": -5,
+"wort": "Neben",
+"nr": 1,
+"versatz": 0,
+"optionen": {
+"art": "stein"
+}
+},
+{
+"name": "kauen",
+"laut": -4,
+"wort": "Ziege",
+"nr": 1,
+"versatz": 0.3
+},
+{
+"name": "boing",
+"laut": -2,
+"wort": "Unterhose",
+"nr": 2,
+"versatz": 0.1
+},
+{
+"name": "seufzer",
+"laut": -3,
+"t": 69.75,
+"vorn": 1
+}
+]

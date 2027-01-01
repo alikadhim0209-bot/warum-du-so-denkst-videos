@@ -1,0 +1,87 @@
+{
+ "titel": "Er parkt vor dem HYDRANTEN. Die Feuerwehr fährt nicht drumherum",
+ "thema": "Marko (frech, roter Sportwagen) gegen Feuerwehrfrau Jule (ruhig). Schlauch quer durchs Auto.",
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 0.9,
+ "held": {
+  "besetzung": {
+   "held": {
+    "krawatte": null,
+    "fliege": null,
+    "bart": null,
+    "brille": {
+     "art": "sonne"
+    },
+    "haar": "slick",
+    "haarfarbe": "#2b1c18",
+    "kleidung": "hemd",
+    "farbe": "#ffffff",
+    "hose": "#22262f",
+    "goldkette": true,
+    "brillensitz": "hoch"
+   }
+  }
+ },
+ "fakten": "Echt: In den USA und Kanada schlagen Feuerwehren bei Autos vor Hydranten die Scheiben ein und legen den Schlauch hindurch, oft samt Strafzettel (Anaheim 2019, Halifax 2019, New York 2023; cbc.ca, cbsnews.com, auto-motor-und-sport.de). Begründung dort: Drüber oder drumherum knickt der Schlauch, darunter passt er nicht. Marko und Jule sind erfunden. Jule ist die Hauptfigur der Gegenseite: Uniform dunkelblau mit gelben Streifen, Helm.",
+ "saetze": [
+  {
+   "text": "Diese Feuerwehrfrau schlägt ihm die Autoscheiben ein. Und gleich wird er sich dafür bedanken!",
+   "enno": "[shocked] Diese FEUERWEHRFRAU schlägt ihm die AUTOSCHEIBEN ein! [mischievously] Und gleich wird er sich dafür BEDANKEN!",
+   "bild": "Bild 1: Jule mit Gesicht nah holt aus, Scheibe zerspringt auf uns zu, Marko kreischt dahinter. Haken-Schrift 2 s: UND ER SAGT DANKE?"
+  },
+  {
+   "text": "Das ist Marko. Nagelneuer Sportwagen, weißes Leder. Und er parkt jeden Tag am selben Platz: direkt vor dem Hydranten.",
+   "enno": "[dryly] Das ist MARKO. NAGELNEUER Sportwagen, WEISSES Leder. [annoyed] Und er parkt JEDEN Tag am selben Platz: [amused] direkt vor dem HYDRANTEN.",
+   "bild": "Rückblende klar machen (Sonne, Scheiben heil). Roter Wagen rollt Zentimeter vor den roten Hydranten, Marko poliert die Haube mit dem Ärmel."
+  },
+  {
+   "text": "Jule klopft ans Fenster. „Hier muss unser Schlauch ran.“ Marko grinst. „Dann nehmt doch einen längeren!“",
+   "enno": "[calmly] JULE klopft ans Fenster. „Hier muss unser SCHLAUCH ran.“ [mischievously] Marko GRINST. [laughing] „Dann nehmt doch einen LÄNGEREN!“",
+   "bild": "Jule in Uniform ruhig, Marko lässt die Scheibe hochfahren."
+  },
+  {
+   "text": "Am Abend macht er sich Pommes. Das Handy klingelt. Er redet. Und redet. Hinter ihm wird es ziemlich warm.",
+   "enno": "[softly] Am Abend macht er sich POMMES. Das HANDY klingelt. Er REDET. Und redet. [suspenseful] Hinter ihm wird es ziemlich WARM.",
+   "bild": "Küche, Topf raucht, Marko telefoniert mit dem Rücken dazu, Licht hinter ihm wird orange. Kein Nachmachen: Topf brennt nur im Hintergrund."
+  },
+  {
+   "text": "Flammen bis zur Decke! Marko rettet sich auf den Balkon. Und unten biegt schon die Feuerwehr um die Ecke.",
+   "enno": "[shouting] FLAMMEN bis zur DECKE! [tense] Marko rettet sich auf den BALKON. [excited] Und unten biegt schon die FEUERWEHR um die Ecke!",
+   "bild": "Haus von außen, Rauch aus dem Fenster, Marko mit Pfannenwender auf dem Balkon, Blaulicht fegt über die Fassaden."
+  },
+  {
+   "text": "Jule braucht Wasser. Sofort! Aber vor dem Hydranten steht ein rotes Auto. Drüber? Da knickt der Schlauch. Drunter? Passt er nicht.",
+   "enno": "[tense] Jule braucht WASSER. SOFORT! Aber vor dem Hydranten steht ein ROTES Auto. [curious] DRÜBER? Da KNICKT der Schlauch. DRUNTER? Passt er NICHT.",
+   "bild": "Jule schaut, legt den Schlauch in Gedanken als gestrichelte Linie drüber und drunter, beides mit Kreuz. Oben winkt Marko."
+  },
+  {
+   "text": "Also: klirr! Linke Scheibe. Klirr! Rechte Scheibe. Der Schlauch geht quer durchs Auto. Wasser marsch!",
+   "enno": "[suspenseful] Also: [shouting] KLIRR! LINKE Scheibe. KLIRR! RECHTE Scheibe. [excited] Der Schlauch geht QUER durchs Auto. WASSER MARSCH!",
+   "bild": "Stärkster Moment, 5 bis 6 s: zwei Schläge genau auf „Klirr“, einmal Zeit anhalten und um die fliegenden Scherben fahren, dann schießt der Schlauch durch beide Fenster und wird prall."
+  },
+  {
+   "text": "Es spritzt aus der Kupplung, genau auf das weiße Leder. Und oben geht das Feuer aus.",
+   "enno": "[amused] Es SPRITZT aus der Kupplung, genau auf das WEISSE Leder. [excited] Und oben geht das FEUER AUS!",
+   "bild": "Innenraum läuft voll, Duftbaum schwimmt. Schnitt: dicker Strahl ins Fenster, Dampf."
+  },
+  {
+   "text": "In Amerika macht die Feuerwehr das wirklich so. Denn ein einziger Knick, und vorne kommt kaum noch Wasser.",
+   "enno": "[amazed] In AMERIKA macht die Feuerwehr das WIRKLICH so! [curious] Denn ein EINZIGER Knick, und vorne kommt KAUM noch Wasser.",
+   "bild": "Aufgeschnittener Schlauch in einem Zug: glatt strömt es voll, am Knick staut es sich, vorne nur ein Rinnsal."
+  },
+  {
+   "text": "Marko steht klatschnass vor seinem Auto. „Danke“, flüstert er. Jule klebt ihm etwas an die Scheibe. Na ja, an den Rahmen. Einen Strafzettel.",
+   "enno": "[softly] Marko steht KLATSCHNASS vor seinem Auto. [whispers] „DANKE“, flüstert er. [calmly] Jule klebt ihm etwas an die SCHEIBE. [amused] Na ja, an den RAHMEN. [laughs] Einen STRAFZETTEL!",
+   "bild": "Dampfendes Haus, Pfütze mit Blaulicht. Hand geht durch das fehlende Glas, klebt dann am Rahmen. Letztes Bild: Markos Gesicht."
+  }
+ ],
+ "pruefung": {
+  "beweis": "Parkkralle und Dashcam (YT 325.000): frecher Autofahrer gegen ruhigen Gegner",
+  "ein_satz": "Die Feuerwehr legt den Schlauch quer durch sein Auto",
+  "sekunde_0_bis_3": "Diese Feuerwehrfrau schlägt ihm die Autoscheiben ein. Und gleich wird er sich dafür bedanken!",
+  "wendung": "Er bedankt sich für die kaputten Scheiben, denn es brannte bei ihm",
+  "allein_stark": "ja, kein Teil davor oder danach"
+ }
+}
