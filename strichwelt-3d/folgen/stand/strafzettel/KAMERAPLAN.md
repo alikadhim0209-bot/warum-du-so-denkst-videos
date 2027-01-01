@@ -1,0 +1,46 @@
+# Kameraplan „strafzettel“
+Er LACHT über den Strafzettel. Dann sieht er die ZAHL. Länge 73 s (Platzhalter-Stimme). Alles hängt an den Wörtern, mit der echten Stimme verschiebt sich das Bild von selbst.
+
+| Zeit | Bild | Kamera |
+|---|---|---|
+| 0,0 | Henrik küsst den Strafzettel und lacht, goldener Wagen dahinter. Schrift WIE VIEL?! (2 s) | halbnah, langsam heran |
+| 3,0 | Er zeigt seinen Fächer aus Strafzetteln | nah |
+| 4,2 | Er dreht den zweiten Zettel um, das Lachen friert ein (die Zahl bleibt geheim) | ganz nah |
+| 6,1 | Wohnzimmer voller gerahmter Strafzettel, Hand in der Sofaritze, 50 € | weit, dann nah |
+| 11,3 | Der goldene Wagen schießt aus der Garage | tief |
+| 13,5 | Finnland: See, Birken, rotes Holzhaus, der Wagen rast durch | hoch aus der Luft |
+| 15,0 | Henrik am Steuer, Tempolinien | neben der Tür, mitfahrend |
+| 16,8 | Anzeige 82 neben seinem Lachen | innen |
+| 18,1 | Schild 50, der Wagen donnert vorbei, das Schild wackelt | am Straßenrand |
+| 19,7 | Der Elch nimmt Anlauf, springt, landet im Gras | seitlich, schwenkt mit |
+| 21,7 | Empörtes Elchgesicht | ganz nah |
+| 22,8 | Aino mit der Kelle, der Wagen kommt mit Staub zum Stehen | halbweit |
+| 24,8 | Ihr ruhiges Gesicht | nah |
+| 26,4 | Henrik wedelt mit dem Fünfziger, dann beide im Bild | Fenster, halbweit |
+| 29,6 | „Was verdienen Sie denn?“ | nah |
+| 32,6 | Henrik wirft sich in die Brust | halbnah |
+| 34,2 | Villa, Jacht, zweite Jacht klappen auf ihr Wort hoch und wippen nach | weit, Stoß bei jedem Aufschlag |
+| 37,3 | Aino schreibt „2. Jacht“, der Stift berührt das Papier | über ihre Hand |
+| 39,2 | Der Drucker rattert, der Streifen läuft über die Haube | halbnah, dann tief an der Haube |
+| 42,0 | Henrik liest, das Grinsen wird zweimal kleiner | langsam ganz heran |
+| 46,2 | **121.000 €** schlägt Ziffer für Ziffer ein, der Wagen federt, Vögel fliegen auf, die Brille fällt | von vorn über die Haube |
+| 49,1 | Die Zeit steht 1,45 s, die Kamera fährt um Henrik, dann fällt die Brille auf die Haube | Fahrt zur Seite |
+| 51,4 | Aino erklärt, Henrik schluckt | nah, Gegenschuss |
+| 55,8 | Zwei Finger für zwei Jachten, der Abschleppwagen zieht eine Jacht vorbei | halbweit, dann nah |
+| 59,1 | Zusteller im Schnee wirft die Zeitung auf die Matte (ohne Namen, ohne echtes Gesicht) | von der Haustür |
+| 64,6 | Henrik hängt den Zettel im Goldrahmen auf | halbnah |
+| 67,6 | Der goldene Wagen schleicht, dahinter Elch, Fahrrad, Traktor und Autos | weit von vorn |
+| 69,2 | Anzeige 30 | innen wie bei 82 |
+| 70,3 | Der Elch hupt im Kleinwagen | nah |
+| 71,7 | Henriks Gesicht, darüber der Elch, Schluss | durch die Frontscheibe |
+
+Wasserzeichen `@alis.clips_22` mit `22`: Kennzeichen des goldenen Wagens (ab Bild 1 und bei 30 s), Kopf des Papierstreifens (46 bis 52 s).
+
+Pausen: in `strafzettel.text.json` steht `pause` 0,75 s nach Satz 6 und 2,3 s nach Satz 7 (Stille vor der Zahl, Zeit für die Zahl). Der Text ist unverändert. Mit der echten Stimme die Pausen beibehalten.
+
+Stimme: Platzhalter. Nach echter Aufnahme: `python3 strafzettel_untertitel.py` (in src, Lage der Untertitel), `python3 strafzettel_ton.py` (in ton), dann ablegen und rendern.
+
+Ton: `ton/strafzettel_ton.py`. Geräusche aus Claude-AI `zentrale/sounds` (alle ElevenLabs, nur im Mix, nicht im Repo):
+alltag-auto_vorbei, alltag-autohupe_kurz, alltag-autohupe_lang, alltag-fahrradklingel, alltag-kuh_schnaubt, alltag-laub_rascheln, alltag-lochzange, alltag-papier_leicht, alltag-papier_schieben, alltag-platte_schieben, alltag-schein, alltag-sportwagen_kommt, alltag-stift_schreibt, alltag-tasse_laut, alltag-tauben_auf, alltag-telegraf_tickt, alltag-tuer_faellt_um, effekt-creak, effekt-flap, effekt-landung, effekt-skid, effekt-wucht, jeder-geld_ist_da, mensch-erschrecken_mann, mensch-erschrecken_mann_2, mensch-herzschlag_laut, mensch-kuss, mensch-lachen_leise_mann, mensch-lachen_leise_mann_2, mensch-mann_lacht_tief, mensch-schlucken, mensch-schnauben_wut, musik-froehlich_ukulele, musik-schleich, musik-spannung_2, raum-meer_moewen, reel-bass_einschlag, reel-bumm_witz, reel-falsch, reel-metall_anstieg. Die übrigen kommen aus `ton/sounds`.
+
+Fehlende Geräusche (Ersatz steht im Mix): Bondrucker (Telegraf), röhrender Elch (Kuhschnauben), Brille fällt auf Blech (Tasse), Schritte und Aufprall im Schnee, Traktor.
