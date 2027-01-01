@@ -1,0 +1,75 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 2.0,
+ "held": {
+  "besetzung": {}
+ },
+ "saetze": [
+  {
+   "text": "Papa zählt bis tausend. Und danach ist seine Tochter wirklich weg!",
+   "enno": "[amazed] Papa zählt bis TAUSEND. [nervous] Und danach ist seine Tochter wirklich WEG!"
+  },
+  {
+   "text": "Schau genau hin. Vielleicht findest du sie vor ihm.",
+   "enno": "[mischievously] Schau genau hin. Vielleicht findest DU sie vor ihm."
+  },
+  {
+   "text": "Romy will Verstecken spielen. Papa will schlafen. „Ich zähle bis tausend“, sagt er. Schlau, oder?",
+   "enno": "[calm] Romy will Verstecken spielen. Papa will SCHLAFEN. [smug] „Ich zähle bis tausend“, sagt er. Schlau, oder?"
+  },
+  {
+   "text": "Eins. Zwei. Drei. Schnarch.",
+   "enno": "[sleepily] Eins. Zwei. Drei. [amused] SCHNARCH."
+  },
+  {
+   "text": "Eine Stunde später wacht er auf. Es ist still. Viel zu still. „Romy?“",
+   "enno": "[surprised] Eine Stunde später wacht er auf. Es ist STILL. Viel zu still. „Romy?“"
+  },
+  {
+   "text": "Er guckt in den Schrank. Unter das Bett. In die Waschmaschine.",
+   "enno": "[nervous] Er guckt in den Schrank. Unter das Bett. In die WASCHMASCHINE."
+  },
+  {
+   "text": "„Du hast gewonnen! Komm raus!“ Nichts.",
+   "enno": "[urgent] „Du hast GEWONNEN! Komm raus!“ Nichts."
+  },
+  {
+   "text": "Mama sucht im Keller. Oma sucht im Kühlschrank. Der Nachbar sucht auf dem Dach.",
+   "enno": "[excited] Mama sucht im Keller. Oma sucht im KÜHLSCHRANK. Der Nachbar sucht auf dem Dach."
+  },
+  {
+   "text": "Dann kommt die Polizei. Mit Spürhund. Der schnüffelt durch das ganze Haus.",
+   "enno": "[tense] Dann kommt die POLIZEI. Mit Spürhund. Der schnüffelt durch das ganze Haus."
+  },
+  {
+   "text": "Und setzt sich vor das Sofa.",
+   "enno": "[slowly] Und setzt sich vor das SOFA."
+  },
+  {
+   "text": "Papa hebt das Polster hoch. Da liegt Romy. Im Sofa. Mit Keksen!",
+   "enno": "[amazed] Papa hebt das Polster hoch. Da liegt Romy. IM Sofa. Mit Keksen!"
+  },
+  {
+   "text": "„Du hast auf mir geschnarcht“, sagt sie. „Eine Stunde!“",
+   "enno": "[annoyed] „Du hast auf mir GESCHNARCHT“, sagt sie. „Eine Stunde!“"
+  },
+  {
+   "text": "Papa weint. Papa lacht. Beides auf einmal.",
+   "enno": "[moved] Papa weint. Papa lacht. BEIDES auf einmal."
+  },
+  {
+   "text": "„Jetzt zähle ich“, sagt Romy. „Bis eine Million.“",
+   "enno": "[mischievously] „Jetzt zähle ICH“, sagt Romy. „Bis eine MILLION.“"
+  },
+  {
+   "text": "Und Papa? Der versteckt sich sofort. Im Bett.",
+   "enno": "[amused] Und Papa? Der versteckt sich sofort. Im BETT."
+  },
+  {
+   "text": "Und? Hast du ihren Fuß gesehen? Er war die ganze Zeit im Bild.",
+   "enno": "[curious] Und? Hast du ihren FUSS gesehen? [whispers] Er war die ganze Zeit im Bild."
+  }
+ ]
+}

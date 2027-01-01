@@ -87,3 +87,5 @@ render_folge.sh macht bei `vorschau` zwei Dateien: arbeit/KURZ_gut.mp4 (gut, zum
 - Leere Kleidung: Buegel, Futter, offene Aermel. Keine haarfarbene Kopfstuetze unter dem Hut.
 - Farbstimmung wechseln: Licht allein reicht nicht, zusaetzlich einen warmen Schleier in `ueber` legen. `malflaeche` immer mit `o.add` einhaengen.
 - `teil_neu.sh` immer im Hintergrund starten (wartet sonst ins Zeitlimit). Einzelbilder erst nach dem Pruefer loeschen.
+- Suchspiel im Bild (Fuss im Sofa) ist ein starker Haken: in jeder Einstellung fair sichtbar, am Ende mit gelbem Kreis zeigen.
+- Gleiches Wort mehrmals im Text: immer das Vorkommen angeben. Teppichhoehe bei Fuessen einrechnen.
