@@ -69,3 +69,4 @@ render_folge.sh macht bei `vorschau` zwei Dateien: arbeit/KURZ_gut.mp4 (gut, zum
 - Echte Stille: `mischen.py KURZ --sprache de --bild --ohne_grund` statt `neue_folge.sh KURZ ton`, sonst liegt immer leiser Raumton darunter.
 - Zwei Wasserzeichen zugleich gross: einen Gegenstand aus der Geschichte davor halten.
 - Aufklappender Deckel verdeckt das Gesicht: wegfliegen lassen. Untertitel auf einem Schild: Kameraziel tiefer, Schild ins mittlere Drittel.
+- Bart „voll“ verdeckt den Mund: Schnauzer plus gezeichneter Kinnbart. Blatt oder Karte halten: Hand dahinter, Finger als eigene Teile vorn.

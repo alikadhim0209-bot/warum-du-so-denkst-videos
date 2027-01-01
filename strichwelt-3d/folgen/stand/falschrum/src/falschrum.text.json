@@ -1,0 +1,75 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 2.0,
+ "held": {
+  "besetzung": {}
+ },
+ "saetze": [
+  {
+   "text": "Siehst du, was hier nicht stimmt? Papa liest vor. Und das Buch steht auf dem Kopf!",
+   "enno": "[curious] Siehst du, was hier nicht STIMMT? [amazed] Papa liest vor. Und das Buch steht auf dem KOPF!"
+  },
+  {
+   "text": "Emil ist sieben. Und er merkt es als Einziger.",
+   "enno": "[softly] Emil ist sieben. Und er merkt es als Einziger."
+  },
+  {
+   "text": "Bisher hatte Papa immer eine Ausrede. „Ich habe meine Brille vergessen.“",
+   "enno": "[calm] Bisher hatte Papa immer eine Ausrede. [casually] „Ich habe meine BRILLE vergessen.“"
+  },
+  {
+   "text": "Abends im Bett. Im Restaurant. Sogar beim Elternabend.",
+   "enno": "[amused] Abends im Bett. Im Restaurant. Sogar beim ELTERNABEND."
+  },
+  {
+   "text": "Also spart Emil. Drei Wochen lang. Dann kauft er ihm eine Brille. Eine riesige rote!",
+   "enno": "[excited] Also spart Emil. Drei Wochen lang. Dann kauft er ihm eine BRILLE. [laughs] Eine riesige rote!"
+  },
+  {
+   "text": "Papa schluckt. Er setzt sie auf. Und er liest! Von einem gefährlichen Drachen.",
+   "enno": "[nervous] Papa schluckt. Er setzt sie auf. Und er LIEST! [dramatically] Von einem gefährlichen Drachen."
+  },
+  {
+   "text": "Nur: In dem Buch geht es um einen Hasen.",
+   "enno": "[whispers] Nur: In dem Buch geht es um einen HASEN."
+  },
+  {
+   "text": "Emil dreht das Buch um. Ganz langsam. Papa wird rot.",
+   "enno": "[softly] Emil dreht das Buch um. Ganz langsam. Papa wird rot."
+  },
+  {
+   "text": "„Ich kann nicht lesen“, flüstert er. „Das weiß keiner.“",
+   "enno": "[sad] „Ich kann nicht LESEN“, flüstert er. „Das weiß keiner.“"
+  },
+  {
+   "text": "Was würdest du jetzt sagen?",
+   "enno": "[serious] Was würdest DU jetzt sagen?"
+  },
+  {
+   "text": "Emil rutscht rüber. „Macht nichts. Wir sind in der Schule gerade beim M. Soll ich dir das zeigen?“",
+   "enno": "[warmly] Emil rutscht rüber. „Macht nichts. Wir sind in der Schule gerade beim M. [cheerful] Soll ich dir das zeigen?“"
+  },
+  {
+   "text": "Ab da sitzen abends zwei am Tisch. Emil ist streng. Papa bekommt sogar einen Stern ins Heft.",
+   "enno": "[happy] Ab da sitzen abends zwei am Tisch. [amused] Emil ist streng. Papa bekommt sogar einen STERN ins Heft."
+  },
+  {
+   "text": "An Emils Geburtstag liegt ein Zettel auf dem Teller. Krumm. Mit drei Fehlern.",
+   "enno": "[softly] An Emils Geburtstag liegt ein Zettel auf dem Teller. Krumm. Mit drei Fehlern."
+  },
+  {
+   "text": "Es ist der erste Brief, den Papa je geschrieben hat. Danke, Herr Lehrer.",
+   "enno": "[moved] Es ist der ERSTE Brief, den Papa je geschrieben hat. Danke, Herr LEHRER."
+  },
+  {
+   "text": "Und abends liest Papa vor. Langsam. Aber jedes Wort.",
+   "enno": "[warmly] Und abends liest Papa vor. Langsam. Aber jedes WORT."
+  },
+  {
+   "text": "„Papa? Das Buch ist wieder falsch herum.“ „Weiß ich. Ich bin jetzt Profi.“",
+   "enno": "[curious] „Papa? Das Buch ist wieder FALSCH herum.“ [smug] „Weiß ich. Ich bin jetzt PROFI.“"
+  }
+ ]
+}
