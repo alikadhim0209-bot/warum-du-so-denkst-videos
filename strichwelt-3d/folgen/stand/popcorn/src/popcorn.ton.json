@@ -1,0 +1,762 @@
+[
+ {
+  "wort": "Ben",
+  "nr": 1,
+  "versatz": 0,
+  "name": "alltag-amb_cafe",
+  "laut": -30,
+  "dauer": 38.4
+ },
+ {
+  "wort": "Null",
+  "nr": 1,
+  "versatz": 0,
+  "name": "alltag-amb_cafe",
+  "laut": -30,
+  "dauer": 25.1
+ },
+ {
+  "wort": "Kino",
+  "nr": 1,
+  "versatz": -0.3,
+  "name": "alltag-projektor",
+  "laut": -27,
+  "dauer": 4.7
+ },
+ {
+  "wort": "Ben",
+  "nr": 1,
+  "versatz": 0,
+  "name": "musik-spiel_energie",
+  "laut": -21,
+  "dauer": 7.1
+ },
+ {
+  "wort": "Dabei",
+  "nr": 1,
+  "versatz": 0,
+  "name": "musik-verspielt_1",
+  "laut": -24,
+  "dauer": 14.9
+ },
+ {
+  "wort": "Und",
+  "nr": 1,
+  "versatz": 0,
+  "name": "musik-tuba",
+  "laut": -22,
+  "dauer": 2.0
+ },
+ {
+  "wort": "Eimer",
+  "nr": 2,
+  "versatz": -0.1,
+  "name": "musik-spiel_energie",
+  "laut": -20,
+  "dauer": 4.8
+ },
+ {
+  "wort": "Dann",
+  "nr": 1,
+  "versatz": 0,
+  "name": "musik-schleich",
+  "laut": -23,
+  "dauer": 6.7
+ },
+ {
+  "wort": "Und",
+  "nr": 3,
+  "versatz": 0,
+  "name": "musik-spannung_1",
+  "laut": -25,
+  "dauer": 5.9
+ },
+ {
+  "wort": "Mia",
+  "nr": 2,
+  "versatz": 0,
+  "name": "musik-schleich",
+  "laut": -24,
+  "dauer": 5.9
+ },
+ {
+  "wort": "Klein",
+  "nr": 2,
+  "versatz": 0,
+  "name": "musik-froehlich_ukulele",
+  "laut": -19,
+  "dauer": 12.4
+ },
+ {
+  "wort": "Ben",
+  "nr": 1,
+  "versatz": -0.03,
+  "name": "alltag-trippeln_matte",
+  "laut": -11,
+  "dauer": 3.0,
+  "optionen": {
+   "a": 0.2
+  }
+ },
+ {
+  "wort": "will",
+  "nr": 1,
+  "versatz": -0.34,
+  "name": "mensch-held_kraft",
+  "laut": -14,
+  "dauer": 1.1
+ },
+ {
+  "wort": "kleines",
+  "nr": 1,
+  "versatz": -0.38,
+  "name": "alltag-mais_rascheln",
+  "laut": -10,
+  "dauer": 1.5
+ },
+ {
+  "wort": "Minute",
+  "nr": 1,
+  "versatz": -0.21,
+  "name": "alltag-karotten_lawine",
+  "laut": -19,
+  "dauer": 1.6,
+  "optionen": {
+   "a": 0.4
+  }
+ },
+ {
+  "wort": "der",
+  "nr": 1,
+  "versatz": -0.23,
+  "name": "effekt-wucht",
+  "laut": -7,
+  "dauer": 1.5
+ },
+ {
+  "wort": "der",
+  "nr": 1,
+  "versatz": -0.39,
+  "name": "alltag-eimer_abstellen",
+  "laut": -5,
+  "dauer": 1.0,
+  "optionen": {
+   "a": 0.5
+  }
+ },
+ {
+  "wort": "der",
+  "nr": 1,
+  "versatz": -0.11,
+  "name": "alltag-karotten_lawine",
+  "laut": -12,
+  "dauer": 1.8,
+  "optionen": {
+   "a": 0.4
+  }
+ },
+ {
+  "wort": "als",
+  "nr": 1,
+  "versatz": -0.18,
+  "name": "effekt-gasp",
+  "laut": -15,
+  "dauer": 1.3,
+  "optionen": {
+   "a": 0.5
+  }
+ },
+ {
+  "wort": "Klein",
+  "nr": 1,
+  "versatz": -0.21,
+  "name": "effekt-plopp_2",
+  "laut": -9,
+  "dauer": 0.4
+ },
+ {
+  "wort": "Groß",
+  "nr": 1,
+  "versatz": -0.11,
+  "name": "effekt-plopp",
+  "laut": -7,
+  "dauer": 0.45
+ },
+ {
+  "wort": "teuer",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "alltag-seufzer_mann",
+  "laut": -13,
+  "dauer": 1.1
+ },
+ {
+  "wort": "schiebt",
+  "nr": 1,
+  "versatz": 0.14,
+  "name": "alltag-platte_schieben",
+  "laut": -8,
+  "dauer": 1.4,
+  "optionen": {
+   "a": 0.4
+  }
+ },
+ {
+  "wort": "dazu",
+  "nr": 1,
+  "versatz": 0.01,
+  "name": "effekt-thud",
+  "laut": -9,
+  "dauer": 0.8,
+  "optionen": {
+   "a": 0.5
+  }
+ },
+ {
+  "wort": "Mittel",
+  "nr": 1,
+  "versatz": 0.0,
+  "name": "effekt-ding",
+  "laut": -12,
+  "dauer": 1.3
+ },
+ {
+  "wort": "Sechs",
+  "nr": 1,
+  "versatz": -0.11,
+  "name": "effekt-plopp",
+  "laut": -9,
+  "dauer": 0.45
+ },
+ {
+  "wort": "Was",
+  "nr": 1,
+  "versatz": -0.33,
+  "name": "effekt-gasp",
+  "laut": -12,
+  "dauer": 1.2,
+  "optionen": {
+   "a": 0.5
+  }
+ },
+ {
+  "wort": "Riesen",
+  "nr": 1,
+  "versatz": 0.1,
+  "name": "effekt-muenze_hell",
+  "laut": -10,
+  "dauer": 0.9
+ },
+ {
+  "wort": "Zack",
+  "nr": 1,
+  "versatz": -0.03,
+  "name": "effekt-wucht",
+  "laut": -6,
+  "dauer": 1.3
+ },
+ {
+  "wort": "Zack",
+  "nr": 1,
+  "versatz": -0.03,
+  "name": "alltag-schein",
+  "laut": -6,
+  "dauer": 0.45
+ },
+ {
+  "wort": "Zack",
+  "nr": 1,
+  "versatz": 0.07,
+  "name": "alltag-muenze",
+  "laut": -7
+ },
+ {
+  "wort": "weg",
+  "nr": 1,
+  "versatz": -0.35,
+  "name": "alltag-papier_schieben",
+  "laut": -7,
+  "dauer": 0.7
+ },
+ {
+  "wort": "weg",
+  "nr": 1,
+  "versatz": 0.25,
+  "name": "effekt-kasse",
+  "laut": -11,
+  "dauer": 1.0
+ },
+ {
+  "wort": "Eimer",
+  "nr": 2,
+  "versatz": -0.11,
+  "name": "effekt-plopp",
+  "laut": -9,
+  "dauer": 0.45
+ },
+ {
+  "wort": "Eimer",
+  "nr": 2,
+  "versatz": -0.15,
+  "name": "alltag-eimer_abstellen",
+  "laut": -9,
+  "dauer": 0.8,
+  "optionen": {
+   "a": 0.5
+  }
+ },
+ {
+  "wort": "Eimer",
+  "nr": 2,
+  "versatz": -0.28,
+  "name": "alltag-mais_rascheln",
+  "laut": -11,
+  "dauer": 1.1
+ },
+ {
+  "wort": "Eimer",
+  "nr": 3,
+  "versatz": -0.11,
+  "name": "effekt-plopp",
+  "laut": -7,
+  "dauer": 0.45
+ },
+ {
+  "wort": "Eimer",
+  "nr": 3,
+  "versatz": -0.15,
+  "name": "alltag-eimer_abstellen",
+  "laut": -7,
+  "dauer": 0.8,
+  "optionen": {
+   "a": 0.5
+  }
+ },
+ {
+  "wort": "Eimer",
+  "nr": 3,
+  "versatz": -0.28,
+  "name": "alltag-mais_rascheln",
+  "laut": -9,
+  "dauer": 1.1
+ },
+ {
+  "wort": "Eimer",
+  "nr": 4,
+  "versatz": -0.11,
+  "name": "effekt-plopp",
+  "laut": -4,
+  "dauer": 0.45
+ },
+ {
+  "wort": "Eimer",
+  "nr": 4,
+  "versatz": -0.15,
+  "name": "alltag-eimer_abstellen",
+  "laut": -4,
+  "dauer": 0.8,
+  "optionen": {
+   "a": 0.5
+  }
+ },
+ {
+  "wort": "Eimer",
+  "nr": 4,
+  "versatz": -0.28,
+  "name": "alltag-mais_rascheln",
+  "laut": -6,
+  "dauer": 1.1
+ },
+ {
+  "wort": "reibt",
+  "nr": 1,
+  "versatz": -0.31,
+  "name": "mensch-haende_abklopfen",
+  "laut": -10,
+  "dauer": 1.2,
+  "optionen": {
+   "a": 0.5
+  }
+ },
+ {
+  "wort": "Hände",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "mensch-lachen_leise_mann",
+  "laut": -11,
+  "dauer": 1.2
+ },
+ {
+  "wort": "Mia",
+  "nr": 1,
+  "versatz": -0.58,
+  "name": "alltag-trippeln_matte",
+  "laut": -12,
+  "dauer": 1.3,
+  "optionen": {
+   "a": 0.2
+  }
+ },
+ {
+  "wort": "acht",
+  "nr": 1,
+  "versatz": -0.05,
+  "name": "effekt-ding",
+  "laut": -13,
+  "dauer": 1.1
+ },
+ {
+  "wort": "fragt",
+  "nr": 1,
+  "versatz": -0.21,
+  "name": "effekt-plopp_2",
+  "laut": -13,
+  "dauer": 0.4
+ },
+ {
+  "wort": "verkauft",
+  "nr": 1,
+  "versatz": -0.05,
+  "name": "mensch-dorf_erschrickt",
+  "laut": -15,
+  "dauer": 1.3
+ },
+ {
+  "wort": "Popcorn",
+  "nr": 2,
+  "versatz": -0.01,
+  "name": "effekt-plopp",
+  "laut": -3,
+  "dauer": 0.45,
+  "vorn": true
+ },
+ {
+  "wort": "Popcorn",
+  "nr": 2,
+  "versatz": 0.25,
+  "name": "effekt-plopp",
+  "laut": -10,
+  "dauer": 0.45
+ },
+ {
+  "wort": "Popcorn",
+  "nr": 2,
+  "versatz": 0.51,
+  "name": "effekt-plopp",
+  "laut": -16,
+  "dauer": 0.45
+ },
+ {
+  "wort": "Popcorn",
+  "nr": 2,
+  "versatz": 0.77,
+  "name": "effekt-plopp",
+  "laut": -22,
+  "dauer": 0.45
+ },
+ {
+  "wort": "Popcorn",
+  "nr": 2,
+  "versatz": -0.17,
+  "name": "effekt-laterne_bong",
+  "laut": -22,
+  "dauer": 1.4
+ },
+ {
+  "wort": "Null",
+  "nr": 1,
+  "versatz": 0.38,
+  "name": "mensch-schlucken",
+  "laut": -7,
+  "dauer": 0.4
+ },
+ {
+  "wort": "steht",
+  "nr": 1,
+  "versatz": -0.08,
+  "name": "alltag-loeffel_ab",
+  "laut": -14,
+  "dauer": 0.5,
+  "optionen": {
+   "a": 0.2
+  }
+ },
+ {
+  "wort": "knallrot",
+  "nr": 1,
+  "versatz": -1.1,
+  "name": "effekt-anstieg",
+  "laut": -13,
+  "dauer": 2.0,
+  "optionen": {
+   "a": 0.7
+  }
+ },
+ {
+  "wort": "knallrot",
+  "nr": 1,
+  "versatz": 0.05,
+  "name": "effekt-hiss",
+  "laut": -10,
+  "dauer": 2.4
+ },
+ {
+  "wort": "billig",
+  "nr": 1,
+  "versatz": -0.07,
+  "name": "mensch-schlucken",
+  "laut": -9,
+  "dauer": 0.4
+ },
+ {
+  "wort": "dreht",
+  "nr": 1,
+  "versatz": -0.12,
+  "name": "effekt-wisch_schnell",
+  "laut": -6,
+  "dauer": 0.7
+ },
+ {
+  "wort": "dreht",
+  "nr": 1,
+  "versatz": 0.05,
+  "name": "mensch-menge_dreht",
+  "laut": -11,
+  "dauer": 1.4
+ },
+ {
+  "wort": "dreht",
+  "nr": 1,
+  "versatz": -0.09,
+  "name": "effekt-thud",
+  "laut": -10,
+  "dauer": 0.8,
+  "optionen": {
+   "a": 0.5
+  }
+ },
+ {
+  "wort": "schaut",
+  "nr": 1,
+  "versatz": -0.33,
+  "name": "alltag-stuhl_knarrt",
+  "laut": -9,
+  "dauer": 0.8,
+  "optionen": {
+   "a": 0.2
+  }
+ },
+ {
+  "wort": "Eimer",
+  "nr": 5,
+  "versatz": -0.38,
+  "name": "alltag-mais_rascheln",
+  "laut": -9,
+  "dauer": 1.1
+ },
+ {
+  "wort": "Hand",
+  "nr": 1,
+  "versatz": -0.27,
+  "name": "effekt-wisch_schnell",
+  "laut": -9,
+  "dauer": 0.7
+ },
+ {
+  "wort": "Hand",
+  "nr": 1,
+  "versatz": -0.07,
+  "name": "effekt-thud",
+  "laut": -9,
+  "dauer": 0.8,
+  "optionen": {
+   "a": 0.5
+  }
+ },
+ {
+  "wort": "jetzt",
+  "nr": 1,
+  "versatz": 0.1,
+  "name": "effekt-ding",
+  "laut": -14,
+  "dauer": 1.1
+ },
+ {
+  "wort": "Drei",
+  "nr": 2,
+  "versatz": -0.21,
+  "name": "effekt-plopp_2",
+  "laut": -9,
+  "dauer": 0.4
+ },
+ {
+  "wort": "sieben",
+  "nr": 3,
+  "versatz": -0.11,
+  "name": "effekt-plopp",
+  "laut": -7,
+  "dauer": 0.45
+ },
+ {
+  "wort": "Klein",
+  "nr": 2,
+  "versatz": -1.8,
+  "name": "effekt-anstieg",
+  "laut": -11,
+  "dauer": 2.2,
+  "optionen": {
+   "a": 0.1,
+   "b": 1.9
+  }
+ },
+ {
+  "wort": "Klein",
+  "nr": 2,
+  "versatz": -0.05,
+  "name": "effekt-wucht",
+  "laut": -7,
+  "dauer": 1.4
+ },
+ {
+  "wort": "Klein",
+  "nr": 2,
+  "versatz": -0.17,
+  "name": "mensch-familie_jubelt",
+  "laut": -7,
+  "dauer": 2.4,
+  "optionen": {
+   "a": 0.4
+  }
+ },
+ {
+  "wort": "fällt",
+  "nr": 2,
+  "versatz": -0.02,
+  "name": "effekt-wisch_schnell",
+  "laut": -10,
+  "dauer": 0.8
+ },
+ {
+  "wort": "fällt",
+  "nr": 2,
+  "versatz": 0.7,
+  "name": "effekt-metal",
+  "laut": -5,
+  "dauer": 0.8,
+  "vorn": true
+ },
+ {
+  "wort": "fällt",
+  "nr": 2,
+  "versatz": 0.75,
+  "name": "effekt-thud",
+  "laut": -9,
+  "dauer": 0.8,
+  "optionen": {
+   "a": 0.5
+  }
+ },
+ {
+  "wort": "fällt",
+  "nr": 2,
+  "versatz": 0.97,
+  "name": "alltag-loeffel_ab",
+  "laut": -10,
+  "dauer": 0.5,
+  "optionen": {
+   "a": 0.2
+  }
+ },
+ {
+  "wort": "kleines",
+  "nr": 2,
+  "versatz": -0.38,
+  "name": "alltag-mais_rascheln",
+  "laut": -8,
+  "dauer": 1.1
+ },
+ {
+  "wort": "kleines",
+  "nr": 2,
+  "versatz": 0.93,
+  "name": "alltag-muenze",
+  "laut": -7
+ },
+ {
+  "wort": "kleines",
+  "nr": 2,
+  "versatz": 1.09,
+  "name": "alltag-muenze",
+  "laut": -7
+ },
+ {
+  "wort": "kleines",
+  "nr": 2,
+  "versatz": 1.25,
+  "name": "alltag-muenze",
+  "laut": -7
+ },
+ {
+  "wort": "setzt",
+  "nr": 1,
+  "versatz": -0.23,
+  "name": "alltag-stuhl_knarrt",
+  "laut": -9,
+  "dauer": 0.9,
+  "optionen": {
+   "a": 0.2
+  }
+ },
+ {
+  "wort": "isst",
+  "nr": 1,
+  "versatz": -0.48,
+  "name": "alltag-mais_rascheln",
+  "laut": -9,
+  "dauer": 0.9
+ },
+ {
+  "wort": "ihm",
+  "nr": 1,
+  "versatz": -0.11,
+  "name": "effekt-munch",
+  "laut": -8,
+  "dauer": 0.8,
+  "optionen": {
+   "a": 0.3
+  }
+ },
+ {
+  "wort": "mit",
+  "nr": 1,
+  "versatz": 0.16,
+  "name": "mensch-held_kraft",
+  "laut": -11,
+  "dauer": 1.1,
+  "optionen": {
+   "a": 0.2
+  }
+ },
+ {
+  "wort": "mit",
+  "nr": 1,
+  "versatz": 0.34,
+  "name": "alltag-karotten_lawine",
+  "laut": -9,
+  "dauer": 1.0,
+  "optionen": {
+   "a": 0.5
+  }
+ },
+ {
+  "wort": "mit",
+  "nr": 1,
+  "versatz": 0.19,
+  "name": "mensch-kinder_lachen",
+  "laut": -17,
+  "dauer": 1.0,
+  "optionen": {
+   "a": 0.6
+  }
+ }
+]

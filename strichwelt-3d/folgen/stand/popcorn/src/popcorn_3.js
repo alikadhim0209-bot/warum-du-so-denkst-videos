@@ -1,0 +1,58 @@
+// Folge "popcorn", Teil 3: knallrot und die Hand vor dem Schild (16 bis 23), Kinosaal (24)
+import * as H from './popcorn_hilfe.js';
+import { V, THREE, BEN, CHEF, MIA, LICHT, LICHT_K, BP, CP, CT, SX, SZ, MP, ST, SITZ, klemm, weich, stoss, misch, effekt, schnitte, Figur, Kamera, redet, umarmt, schraeg } from './popcorn_hilfe.js';
+
+const foyer2 = (plan) => ({ id: 'rot', ab: plan.an('Der Chef wird') - 0.12, bau(R, plan, S) {
+  const o = H.foyer(R), cam = new Kamera(46), L = new H.Leute(o, 'nach'), m = new Figur(MIA, { licht: LICHT }), ben = new Figur(BEN, { licht: LICHT }), chef = new Figur({ ...CHEF }, { licht: LICHT }), e = new H.Eimer(o.W), hd = new H.IchHaende({ licht: LICHT, dick: 0.1 }), sf = H.schaufel(o.W), mz = [0, 1, 2].map(() => H.muenze(o.W, '1')), M = o.S[1]; o.scene.add(m.g, ben.g, chef.g, e.g, hd.g, sf, ...mz);
+  const t0 = S.ab, tR = plan.an('knallrot'), tDam = plan.an('Damit das große'), tD = plan.an('Die ganze Schlange') - 0.14, tU = plan.an('dreht sich um') + 0.05, tB = plan.an('Ben schaut in') - 0.14, tH = plan.an('Mia hält die') - 0.14, tHa = plan.an('die Hand vor'), tJ = plan.an('Und jetzt'), tP = plan.an('Drei Euro. Oder') - 0.14, tO = plan.an('Oder sieben'), tK = plan.an('Klein ruft') - 0.1, tF = plan.an('Dem Chef fällt') - 0.14, tLos = plan.an('fällt die Schaufel') + 0.1, tN = plan.an('Mia nimmt ein') - 0.14, tG = plan.an('kleines Drei Euro'), tM = plan.an('kleines Drei') + 0.75, TE = S.bis;
+  const dp = [-1, 1].map((s) => effekt.dampf ? effekt.dampf({ ort: [CP[0] + s * 0.34, 1.78, CP[2] + 0.02], t0: tR, t1: tD, groesse: 0.35, n: 14, hoch: 0.7 }) : null).filter(Boolean); dp.forEach((d) => o.scene.add(d.g));
+  const st = effekt.staub({ ort: [-0.35, 0.04, 1.1], t0: tLos + 0.84, n: 12, groesse: 0.45, dauer: 0.5 }); o.scene.add(st.g);
+  return { scene: o.scene, look: o.look, cam, zeige(t) {
+    const fall = klemm((t - tLos) / 0.84), i = schnitte(cam, [
+      [t0, [[t0, [0.75, 2.2, 1.5], [0.12, 1.55, -1.2], 46], [tD, [0.3, 2.05, 0.75], [0.12, 1.62, -1.2], 46]]],
+      [tD, [[tD, [-4.1, 1.8, 7.9], [-3.55, 1.28, 1.6], 46], [tB, [-4.15, 1.72, 7.1], [-3.55, 1.28, 1.6], 46]], { schlag: 0.7 * stoss(t, tU, 0.35, 8) }],
+      [tB, [[tB, [-1.15, 2.25, 9.0], [-1.42, 1.16, 4.7], 46], [tH, [-1.2, 2.35, 8.3], [-1.38, 1.24, 4.7], 46]]],
+      [tH, [[tH, [0.6, 1.5, 3.7], [0.28, 1.14, 0], 44], [tP, [0.35, 1.38, 2.9], [0.24, 1.14, 0], 44]]],
+      [tP, [[tP, [0.0, 1.55, 6.0], [0, 1.3, SZ], 44], [tK, [0.0, 1.5, 5.65], [0, 1.3, SZ], 44]]],
+      [tK, [[tK, [-0.1, 1.7, 4.4], [-2.95, 1.35, 1.4], 48], [tF, [-0.35, 1.5, 4.0], [-2.95, 1.35, 1.4], 48]], { schlag: 0.9 * stoss(t, tK + 0.1, 0.5, 6) }],
+      [tF, [[tF, [-0.5, 1.75, 3.9], [0.0, 1.5, -0.8], 46], [tLos + 0.2, [-0.5, 1.7, 3.9], [-0.05, 1.5, -0.6], 46], [tLos + 0.95, [-0.35, 1.45, 4.1], [-0.2, 0.55, 0.6], 46], [tN, [-0.3, 1.4, 3.9], [-0.2, 0.5, 0.7], 46]], { schlag: 0.8 * stoss(t, tLos + 0.84, 0.35, 9) }],
+      [tN, [[tN, [-0.35, 1.66, 3.75], [0.2, 1.16, -0.05], 44], [TE, [-0.15, 1.58, 3.25], [0.24, 1.14, -0.05], 44]]]], t);
+    const u = weich(tR - 0.25, tR + 0.5, t) * (i < 3 ? 1 : 0.75), flach = i === 7 ? 1 : 0; chef.look = H.rot(u);
+    M.g.rotation.x = -1.5 * flach; M.g.position.set(0, CT + 0.02 * flach, SZ + 0.1 * flach); const hu = (a) => (t > a ? Math.exp(-(t - a) * 4) * Math.abs(Math.cos((t - a) * 9)) : 0); o.S[0].huepf(i === 4 ? hu(tP + 0.14) : 0); o.S[2].huepf(i === 4 ? hu(tO + 0.3) : 0);
+    // Chef
+    const los = t > tLos, hat = !los && i !== 4, ph = i === 6;
+    chef.g.position.set(CP[0], CP[1], CP[2]); chef.zeige({ haltung: 'steht', bodenschatten: false, schaut: i === 0 ? (t < tDam + 0.6 ? m.g : cam) : i === 6 ? (los ? new V(-0.35, 0.3, 1.1) : cam) : i === 7 ? m.g : cam, ...(i === 7 ? { arme: 'haengt' } : ph ? { hand: { l: [-0.5, los ? 1.5 : 1.25], r: [0.5, los ? 1.5 : 1.25] }, handform: 'offen' } : { arme: { l: i === 4 ? 'aufbauch' : 'haengt' }, hand: i === 4 ? undefined : { r: [0.52, 1.14] } }), haelt: hat && i !== 7 ? { r: H.schaufelHand(i === 6 ? 0 : 1) } : undefined, gesicht: i === 0 ? { augen: t > tR ? 'weit' : 'offen', brauen: 'sorge', mund: t > tDam ? 'wellig' : 'zaehne' } : i === 7 ? { augen: 'muede', brauen: 'traurig', mund: 'traurig' } : { augen: 'weit', brauen: 'sorge', mund: i === 6 ? 'o' : 'zaehne' }, sprechen: redet(plan, t, tDam - 0.05, tD - 0.05), roetung: u, schweiss: 1, kopfneig: 0.05 * Math.sin(t * (i === 0 ? 17 : 3)), stoss: i === 0 ? 0.03 * Math.sin(t * 31) * u : 0 }, cam, t);
+    dp.forEach((d) => d.zeige(t, cam));
+    // Mia
+    const cov = weich(tHa - 0.35, tHa + 0.1, t), zi = new V(misch(0.25, 0.1, cov), misch(0.95, CT + 0.16, cov), 0.05), kauf = i === 7, hb = weich(tG - 0.35, tG + 0.1, t);
+    m.g.position.set(MP[0], ST, MP[1]); m.zeige({ sichtbar: [3, 6, 7].includes(i), haltung: 'steht', schaut: i === 6 ? chef.g : cam, ...(i === 3 ? { arme: { r: 'inhueften' }, hand: { l: { ziel: zi, vor: true, form: 'faust' } }, haelt: cov > 0.05 ? { l: H.grosseHand(3.9) } : undefined } : kauf ? { arme: { l: 'inhueften' }, hand: { r: [0.34, misch(0.5, 0.78, hb)] }, haelt: hb > 0.02 ? { r: H.tuete(1.9) } : undefined } : { haltung: 'verschraenkt' }), gesicht: i === 3 ? { augen: 'halb', brauen: 'frech', mund: t > tJ - 0.3 ? 'grinsen' : 'schief' } : { augen: 'strahlend', brauen: 'hoch', mund: 'grinsen' }, sprechen: i === 3 ? redet(plan, t, tJ - 0.05, tP) : 0, kopfneig: 0.08 * Math.sin(t * 2.7), vorne: kauf ? H.luecke(1) : undefined }, cam, t);
+    // Mias Hand aus ihrer Sicht
+    hd.g.visible = i === 4; if (i === 4) hd.zeige({ r: { ziel: new V(0, CT + 0.24 + 0.01 * Math.sin(t * 3), SZ), form: 'offen', zeig: 1.57, von: [0.35, -1.25] } }, cam, t);
+    // Schlange, Kunden
+    const ge = t > tU, ru = plan && t > tK + 0.02;
+    L.zeige(cam, t, { schlange: i === 1 || i === 5 || i === 6, kunden: i === 4 || i === 6, fn: (k) => i === 1 ? { haltung: 'steht', nach: ge ? cam : new V(0, 1.2, -1.2), schaut: ge ? cam : new V(0, 1.2, -1.2), gesicht: { augen: 'weit', brauen: 'hoch', mund: 'o' }, stoss: 0.35 * stoss(t, tU, 0.5, 5), kopfneig: 0.02 * Math.sin(t * 2 + k) } : i === 5 ? { haltung: k % 2 ? 'haendehoch' : 'jubelt', nach: cam, schaut: cam, gesicht: { augen: k % 2 ? 'strahlend' : 'weit', brauen: 'hoch', mund: 'schrei' }, versatz: [0, 0.1 * Math.abs(Math.sin(t * 8 + k * 1.1))], stoss: 0.2 * Math.sin(t * 16 + k * 2) } : {} });
+    // Ben schaut in den Eimer
+    const ki = 0.4 * weich(tB - 0.1, tB + 0.5, t); e.g.visible = i === 1 || i === 2; schraeg(e, BP[0] + 0.46, BP[1], i === 2 ? ki : 0); ben.g.position.set(BP[0] + 1.52, 0, BP[1] - 0.1); ben.zeige({ sichtbar: i === 2, haltung: 'steht', hand: { l: { ziel: e.ort(e.ro * 0.96, e.h * 0.93, 0.25), vor: true, form: 'faust' } }, arme: { r: 'haengt' }, schaut: t < tH - 0.75 ? e.ort(0.3, e.h * 0.9, 0) : cam, blick: t < tH - 0.75 ? [-0.5, 0.7] : [0, 0], gesicht: { augen: 'muede', brauen: 'traurig', mund: 'traurig' }, neigung: 0.06, kopfneig: 0.1 + 0.03 * Math.sin(t * 2) }, cam, t);
+    // Schaufel faellt ueber die Theke auf den Teppich
+    const s = Math.max(0, t - tLos), w = H.wurf(s, 1.55, [-0.62, 2.25, 2.45], { boden: 0.02, prall: 0.3, reib: 0.3 }), sp = Math.min(s, 1.1); sf.visible = (i === 6 && los); sf.position.set(0.3 + w.x, w.y, -0.95 + w.z); sf.rotation.set(sp < 0.84 ? sp * 7.5 : 6.28 + 0.25 * Math.exp(-(s - 0.84) * 7) * Math.cos(s * 30), 0.5 + sp * 1.2, 0); st.zeige(t, cam);
+    mz.forEach((q, k) => { const a = tM + k * 0.16, v = klemm((t - a) / 0.18); q.visible = i === 7 && v > 0; q.position.set(-0.45 + k * 0.17, CT + 0.005 + 0.35 * (1 - v * v), -0.01 - 0.03 * (k % 2)); q.scale.setScalar(1.5); });
+    o.zeige(t, { tempo: i === 5 ? 4 : 2.2 });
+  } };
+} });
+
+// ---------- 24: Kinosaal ----------
+const kino = (plan) => ({ id: 'kino', ab: plan.an('Im Kino setzt') - 0.14, bau(R, plan, S) {
+  const o = H.saal(R), cam = new Kamera(46), ben = new Figur(BEN, { licht: LICHT_K }), m = new Figur(MIA, { licht: LICHT_K }), e = new H.Eimer(o.W); o.scene.add(ben.g, m.g, e.g);
+  const G = [[-2, 1], [-1, 1], [0, 1], [1, 1], [-1, 2], [0, 2], [1, 2], [2, 2]].map(([x, r], i) => { const f = new Figur([...H.PASSANTEN][(i * 3 + 1) % 10], { licht: LICHT_K, guete: 1.2 }); f.g.position.set((x + (r % 2 ? 0.5 : 0)) * SITZ, H.sitzY(r), H.sitzZ(r)); o.scene.add(f.g); return f; });
+  const t0 = S.ab, tS = plan.an('setzt sie sich'), tI = plan.an('Und isst bei'), tG = plan.an('isst bei ihm'), tE = plan.ende('bei ihm mit'), TE = S.bis, BX = -SITZ, MX = SITZ, tH = tE - 0.05;
+  const r1 = new H.Riesel(o.W, () => { const p = e.ort(0.45, e.h + 0.15, 0.2); return [p.x, p.y, p.z]; }, { n: 50, takt: 1.1, streu: 0.5, r: 0.05, t0: tH + 0.2 }); o.scene.add(r1.g); const korn = H.einKorn(o.W, 0.05); o.scene.add(korn);
+  return { scene: o.scene, look: o.look, cam, zeige(t) {
+    schnitte(cam, [[t0, [[t0, [-0.7, 1.55, 6.2], [0.0, 1.25, 0], 44], [tH, [-0.5, 1.5, 5.5], [0, 1.2, 0], 44], [tH + 0.5, [-0.2, 1.5, 6.9], [-0.35, 1.62, 0], 44], [Math.max(TE, tH + 0.9) + 0.01, [-0.3, 1.5, 6.6], [-0.42, 1.62, 0], 44]]]], t);
+    const h = weich(tH, tH + 0.4, t), a = 0.3 * (1 - h); e.g.scale.setScalar(misch(0.85, 1, h)); schraeg(e, -0.1, 0.5, a); if (h > 0) { const p = e.g.position; e.g.position.set(misch(p.x, BX, h), misch(p.y, 1.62 + 0.02 * Math.sin(t * 11), h), misch(p.z, 0.2, h)); e.g.rotation.z = misch(-0.3, 0.1 * Math.sin(t * 5), h); } e.g.updateMatrixWorld(true);
+    ben.g.position.set(BX, 0, 0.02); ben.zeige({ haltung: 'sitzt', sitzhoehe: 0.45, ...(h > 0.25 ? { hand: { l: { ziel: e.ort(-0.34, -0.02, 0), vor: true, form: 'offen', zeig: 1.9 }, r: { ziel: e.ort(0.34, -0.02, 0), vor: true, form: 'offen', zeig: 1.25 } } } : { hand: { r: { ziel: e.ort(-e.ro * 0.86, e.h * 0.62, 0.1), vor: true, form: 'offen', zeig: 0.3 } } }), schaut: h > 0.25 ? cam : t < tS + 0.5 ? cam : new V(0.4, 1.3, 4), blick: h > 0.25 ? [0, 0] : t > tS + 0.3 ? [0.9, 0.1] : [0, 0], gesicht: h > 0.25 ? { augen: 'weit', brauen: 'hoch', mund: 'zaehne' } : t > tG ? { augen: 'weit', brauen: 'hoch', mund: 'o' } : { augen: 'muede', brauen: 'traurig', mund: 'wellig' }, schweiss: h > 0.25 ? 0.9 : 0.3, kopfneig: 0.05 * Math.sin(t * 3) }, cam, t);
+    const si = weich(tS - 0.35, tS + 0.25, t), gx = misch(2.1, MX, weich(t0 - 0.3, tS - 0.1, t)), gr = weich(tI - 0.45, tI + 0.1, t), zu = weich(tG + 0.12, tG + 0.45, t), ka = zu > 0.9, ein = e.ort(e.ro * 0.72, e.h + 0.1, 0.3), zg = new V(MX - 0.1, 0.98, 0.3), hr = zu > 0 ? ein.clone().lerp(zg, zu) : ein;
+    m.g.position.set(gx, 0.12 * si, misch(0.5, 0.03, si)); m.zeige({ tiefe: 0.95 * gr * (1 - weich(0.2, 1, zu)), haltung: si > 0.4 ? 'sitzt' : 'geht', sitzhoehe: 0.36, laufphase: (2.1 - gx) * 1.7, haelt: { r: H.tuete(1.4) }, hand: { r: si > 0.4 ? [0.3, 0.56] : [0.3, 0.74], ...(gr > 0 && h < 0.5 ? { l: { ziel: new V(misch(MX - 0.25, hr.x, gr), misch(0.75, hr.y, gr), misch(0.3, hr.z, gr)), vor: true, form: 'faust' } } : {}) }, schaut: t < tI - 0.45 ? (si < 0.6 ? ben.g : cam) : t < tG + 0.2 ? e.ort(0.4, e.h, 0) : cam, gesicht: { augen: ka ? 'strahlend' : 'offen', brauen: 'frech', mund: ka ? 'laecheln' : 'grinsen' }, sprechen: ka ? 0.5 + 0.5 * Math.sin(t * 19) : 0, kopfneig: 0.07 * Math.sin(t * 3.1), vorne: undefined }, cam, t);
+    korn.visible = zu > 0 && zu < 0.97; korn.position.set(hr.x, hr.y + 0.04, hr.z + 0.06); G.forEach((f, i) => f.zeige({ haltung: 'sitzt', sitzhoehe: 0.45, haelt: { r: H.tuete(1.1) }, hand: { r: [0.3, 1.0] }, schaut: h > 0.3 ? ben.g : new V(0, 2.6, 9), gesicht: h > 0.3 ? { augen: 'weit', brauen: 'hoch', mund: 'o' } : { augen: 'offen', mund: i % 2 ? 'laecheln' : 'klein' }, kopfneig: 0.05 * Math.sin(t * 1.5 + i * 2) }, cam, t)); r1.zeige(t); o.zeige(t);
+  } };
+} });
+export const teil3 = (plan) => [foyer2(plan), kino(plan)];

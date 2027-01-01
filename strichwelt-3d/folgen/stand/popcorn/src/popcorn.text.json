@@ -1,0 +1,62 @@
+{
+ "stimme": "de-DE-nur-elevenlabs-enno",
+ "nachlauf": 1.1,
+ "saetze": [
+  {
+   "text": "Ben will nur ein kleines Popcorn. Eine Minute später schleppt er einen Eimer, der größer ist als er selbst!",
+   "enno": "[amused] Ben will nur ein KLEINES Popcorn. [excited] Eine MINUTE später schleppt er einen EIMER, der GRÖSSER ist als er SELBST!"
+  },
+  {
+   "text": "Dabei war alles klar. Klein kostet drei Euro. Groß kostet sieben. Viel zu teuer!",
+   "enno": "[calmly] Dabei war ALLES klar. Klein kostet DREI Euro. Groß kostet SIEBEN. [annoyed] VIEL zu teuer!"
+  },
+  {
+   "text": "Da schiebt der Kinochef noch ein Schild dazu. Mittel. Sechs Euro fünfzig. „Was? Nur fünfzig Cent mehr für den Riesen?“ Zack! Sieben Euro weg.",
+   "enno": "[mischievously] Da schiebt der KINOCHEF noch ein Schild dazu. MITTEL. SECHS Euro FÜNFZIG. [amazed] „WAS? Nur fünfzig CENT mehr für den RIESEN?“ [shouting] ZACK! [dryly] SIEBEN Euro weg."
+  },
+  {
+   "text": "Und hinter ihm passiert dasselbe. Eimer! Eimer! Eimer! Der Chef reibt sich die Hände.",
+   "enno": "[amused] Und HINTER ihm passiert DASSELBE. [excited] Eimer! EIMER! [shouting] EIMER! [mischievously] Der Chef reibt sich die HÄNDE."
+  },
+  {
+   "text": "Dann kommt Mia. Sie ist acht. Und sie fragt: „Wie viele mittlere haben Sie heute verkauft?“",
+   "enno": "[curious] Dann kommt MIA. Sie ist ACHT. Und sie FRAGT: [innocently] „Wie viele MITTLERE haben Sie heute VERKAUFT?“"
+  },
+  {
+   "text": "Stille. Irgendwo fällt ein Popcorn runter. „Null.“",
+   "enno": "[suspenseful] STILLE. [whispers] Irgendwo fällt ein POPCORN runter. [nervous] „NULL.“"
+  },
+  {
+   "text": "„Und warum steht es dann da?“ Der Chef wird knallrot. „Damit das große billig aussieht.“ Die ganze Schlange dreht sich um. Ben schaut in seinen Eimer.",
+   "enno": "[innocently] „Und WARUM steht es dann DA?“ [amused] Der Chef wird KNALLROT. [nervous] „Damit das GROSSE BILLIG aussieht.“ [suspenseful] Die GANZE Schlange dreht sich um. [dryly] Ben schaut in seinen EIMER."
+  },
+  {
+   "text": "Mia hält die Hand vor das mittlere Schild. „Und jetzt?“ Drei Euro. Oder sieben. „Klein!“, ruft die ganze Schlange. Dem Chef fällt die Schaufel runter.",
+   "enno": "[mischievously] Mia hält die HAND vor das mittlere Schild. „Und JETZT?“ [calmly] DREI Euro. Oder SIEBEN. [shouting] „KLEIN!“, ruft die GANZE Schlange. [amused] Dem Chef fällt die SCHAUFEL runter."
+  },
+  {
+   "text": "Mia nimmt ein kleines. Drei Euro. Im Kino setzt sie sich neben Ben. Und isst bei ihm mit.",
+   "enno": "[calmly] Mia nimmt ein KLEINES. DREI Euro. [mischievously] Im KINO setzt sie sich NEBEN Ben. [amused] Und isst bei IHM mit."
+  }
+ ],
+ "held": {
+  "besetzung": {
+   "held": {
+    "haar": "lockig",
+    "haarfarbe": "#a5541f",
+    "kleidung": "hoodie",
+    "farbe": "#2456b8",
+    "innen": "#ffffff",
+    "hose": "#2b3350",
+    "krawatte": null,
+    "schlips": null,
+    "fliege": null,
+    "bart": null,
+    "brille": null,
+    "brillensitz": "weg",
+    "guertel": null,
+    "saat": 1.1
+   }
+  }
+ }
+}
