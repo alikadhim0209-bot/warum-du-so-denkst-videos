@@ -8,26 +8,26 @@
 {
 "name": "brise",
 "von": 31.138,
-"bis": 53.923,
+"bis": 53.06,
 "laut": -19
 },
 {
 "name": "meer",
 "von": 31.138,
-"bis": 53.923,
+"bis": 53.06,
 "laut": -25,
 "seed": 2
 },
 {
 "name": "brise",
-"von": 53.923,
+"von": 53.06,
 "bis": 59.599,
 "laut": -15,
 "seed": 3
 },
 {
 "name": "meer",
-"von": 53.923,
+"von": 53.06,
 "bis": 59.599,
 "laut": -22,
 "seed": 4
@@ -70,16 +70,16 @@
 {
 "name": "m_frech",
 "laut": -17,
-"t": 53.072,
-"dauer": 0.901,
+"t": 51.922,
+"dauer": 1.188,
 "aus": 0.25,
 "seed": 1
 },
 {
 "name": "m_spiel",
 "laut": -21,
-"t": 53.923,
-"dauer": 5.676,
+"t": 53.06,
+"dauer": 6.539,
 "aus": 0.2,
 "seed": 1
 },
@@ -107,19 +107,25 @@
 {
 "name": "schnapp",
 "laut": 0,
-"t": 0.1,
+"t": 0,
 "vorn": 1
+},
+{
+"name": "rascheln",
+"laut": -7,
+"t": 0.03,
+"dauer": 0.3
 },
 {
 "name": "flap",
 "laut": -2,
-"t": 0.16,
+"t": 0.32,
 "vorn": 1
 },
 {
 "name": "bass",
 "laut": -7,
-"t": 0.12
+"t": 0.3
 },
 {
 "name": "mannschrei",
@@ -178,26 +184,44 @@
 {
 "name": "plopp2",
 "laut": -3,
-"t": 11.785,
+"t": 11.043,
 "optionen": {
 "hoehe": 1.0
 }
 },
 {
+"name": "abstellen",
+"laut": -12,
+"t": 11.063,
+"dauer": 0.3
+},
+{
 "name": "plopp2",
 "laut": -3,
-"t": 12.025,
+"t": 11.775,
 "optionen": {
 "hoehe": 1.12
 }
 },
 {
+"name": "abstellen",
+"laut": -12,
+"t": 11.795,
+"dauer": 0.3
+},
+{
 "name": "plopp2",
 "laut": -3,
-"t": 12.265,
+"t": 12.095,
 "optionen": {
 "hoehe": 1.24
 }
+},
+{
+"name": "abstellen",
+"laut": -12,
+"t": 12.115,
+"dauer": 0.3
 },
 {
 "name": "glibber",
@@ -602,27 +626,6 @@
 "vorn": 1
 },
 {
-"name": "watschel2",
-"laut": -2,
-"t": 52.975,
-"seed": 6,
-"vorn": 1
-},
-{
-"name": "watschel",
-"laut": -2,
-"t": 53.255,
-"seed": 7,
-"vorn": 1
-},
-{
-"name": "watschel2",
-"laut": -2,
-"t": 53.535,
-"seed": 8,
-"vorn": 1
-},
-{
 "name": "moewenruf2",
 "laut": -8,
 "t": 51.195,
@@ -633,20 +636,21 @@
 {
 "name": "applausm",
 "laut": -4,
-"t": 53.042,
-"dauer": 1.001,
+"t": 51.902,
+"dauer": 1.238,
 "aus": 0.25
 },
 {
 "name": "jubel",
 "laut": -3,
-"t": 53.172
+"t": 52.022,
+"dauer": 1.038
 },
 {
 "name": "motor",
 "laut": -26,
 "t": 49.113,
-"dauer": 4.71,
+"dauer": 3.847,
 "optionen": {
 "art": "alt"
 }
@@ -654,18 +658,18 @@
 {
 "name": "wusch",
 "laut": -4,
-"t": 53.873
+"t": 53.01
 },
 {
 "name": "klick",
 "laut": -3,
-"t": 54.273,
+"t": 53.41,
 "vorn": 1
 },
 {
 "name": "uhr",
 "laut": -9,
-"t": 54.423,
+"t": 53.56,
 "dauer": 3.2
 },
 {
@@ -734,12 +738,11 @@
 "t": 64.73
 },
 {
-"name": "flap",
-"laut": -9,
-"t": 66.954,
-"optionen": {
-"hoehe": 0.8
-}
+"name": "wirbel",
+"laut": -17,
+"t": 66.058,
+"dauer": 1.5,
+"aus": 0.1
 },
 {
 "name": "bumm",
