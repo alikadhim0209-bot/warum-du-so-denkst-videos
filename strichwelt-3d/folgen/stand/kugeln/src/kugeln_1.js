@@ -4,7 +4,7 @@ import * as H from './kugeln_hilfe.js';
 import { V, THREE, NILS, BRACK, MAEDCHEN, KAI, SZ, GRUND, klemm, weich, stoss, schnitte, licht, Figur, redet, rng, tafel, Bau, newId } from './kugeln_hilfe.js';
 
 // ---------- 1: Kuegelchen auf uns zu, Tauchfahrt zum Wrack, Nils, eine Kugel ganz nah ----------
-const auftakt = (plan) => ({ id: 'auftakt', ab: 0, ueber: H.haken('DAMIT?!', 0, 1.42, 0.1, 190), bau(R, plan, S) {
+const auftakt = (plan) => ({ id: 'auftakt', ab: 0, ueber: H.haken('DAMIT?!', 0, 1.42, 0.1, 185), bau(R, plan, S) {
   const h = new H.Hafen(R, { schiff: {}, kran: true, schatten: 30 }), li = licht(h.o), cam = new Kamera(46), nils = new Figur(NILS, { licht: li }), sa = H.sack(h.W, { h: 0.78, r: 0.31 }), sb = H.sack(h.W, { h: 0.8, r: 0.32 }), sc = H.sack(h.W, { h: 0.8, r: 0.33, offen: false }); h.scene.add(nils.g, sa, sb, sc);
   const tT = 1.42, tM = plan.an('Und dieser') - 0.08, tH = plan.an('hochholen'), tK = plan.an('Mit') - 0.06, N = 1500, K = new H.Kugeln(N, { r: 0.042, fein: 2, linie: 'ja' }), F = new H.Kugeln(560, { r: 0.036, fein: 2, linie: 'ja' }), E = new H.Kugeln(1, { r: 0.046, fein: 6, linie: 'ja' }), bl = new H.Punkte(260, { art: 'blase' }), gi = new H.Punkte(60, { art: 'gischt' }); h.scene.add(K.g, F.g, E.g, bl.g, gi.g);
   const B = new Bau(h.W); B.stange('farbe', 0.05, [1.02, KAI, -1.25], [1.02, KAI + 1.75, -1.25], { c: 0xe8e0d0 }); B.kasten('farbe', [0.7, 0.07, 0.3], [1.02, KAI + 1.78, -1.2], { c: 0xb34a32 }); const pfahl = B.fertig(); h.scene.add(pfahl); const ring = H.rettungsring(h.W, 0.4); ring.position.set(1.02, KAI + 1.28, -1.12); h.scene.add(ring); h.kran.lage([-9, 0, 50]);

@@ -61,7 +61,7 @@ const raum = (plan) => ({ id: 'raum', ab: plan.an('Kügelchen', 2) + 0.12, bau(R
   const h = new H.Hafen(R, { schiff: { schnitt: true }, kran: false, stadt: false }), cam = new Kamera(54), F = new H.Fuellung(h.schiff), sl = new H.Schlauch(0.15), L = new THREE.PointLight(0xe8fff4, 7, 26, 1.3); h.scene.add(sl.g, L);
   return { scene: h.scene, look: h.look, cam, zeige(t) {
     const g = h.schiff.g; h.schiff.lage([0, GRUND, SZ], { roll: 0.0, kipp: 0.0 }); const w = (x, y, z) => g.localToWorld(new V(x, y, z)); schnitte(cam, [[S.ab, [[S.ab, [-1.6, -13.9, 28.2], [0.9, -11.3, 23], 60], [S.bis, [-0.4, -13.6, 27.2], [1.2, -11.1, 23], 58]], { boden: -99 }]], t); L.position.set(1, -13, 27);
-    sl.zeige([w(0.9, 9.5, 0.6), w(0.7, 7.6, 0.1), w(0.5, 5.6, -0.5), w(...H.MUND)], t, { tempo: 8, dicht: 0.15 }); F.zeige(t, 0.05 + 0.2 * (t - S.ab) / (S.bis - S.ab), 0.045); h.schiff.zeige(t); h.zeige(t, cam, { fokus: [1, 0, 24] });
+    sl.zeige([w(0.9, 9.5, 0.6), w(0.7, 7.6, 0.1), w(0.5, 5.6, -0.5), w(...H.MUND)], t, { tempo: 8, dicht: 0.15 }); F.zeige(t, 0.1 + 0.09 * (t - S.ab) / (S.bis - S.ab), 0.07); h.schiff.zeige(t); h.zeige(t, cam, { fokus: [1, 0, 24] });
   } };
 } });
 // ---------- 6: Brack gaehnt und wettet seine Muetze ----------

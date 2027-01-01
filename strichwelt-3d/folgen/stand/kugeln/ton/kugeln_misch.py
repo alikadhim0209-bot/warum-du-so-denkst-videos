@@ -12,4 +12,4 @@ S.T.update({
 S.BETT |= {'see', 'flut', 'sprudeln'}
 sys.argv[0] = os.path.join(H, 'mischen.py')
 import numpy as np
-q = open(sys.argv[0], encoding='utf8').read().replace("BETTEN = {", "BETTEN = {'see', 'flut', "); exec(compile(q, sys.argv[0], 'exec'), {'__name__': '__main__', '__file__': sys.argv[0]})
+q = open(sys.argv[0], encoding='utf8').read().replace("BETTEN = {", "BETTEN = {'see', 'flut', ").replace("decke=-1.4", "decke=-2.2"); exec(compile(q, sys.argv[0], 'exec'), {'__name__': '__main__', '__file__': sys.argv[0]})
