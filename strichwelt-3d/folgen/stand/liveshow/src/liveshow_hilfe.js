@@ -1,0 +1,32 @@
+// Folge "liveshow": Besetzung, Licht, Kopfbewegung, Blinzeln, Hakentext, Zeichnungen fuer Kopfhoerer
+import { spur, klemm, weich, zitter, stoss } from './folge.js';
+import { LOOKS, variante } from './figur.js';
+export const stufe = { sat: 1.18, con: 1.07, lift: [0.01, 0.004, 0.026] };
+export const LOOK = { ...stufe, expo: 1, vig: 0.2, bloom: 0.5, ink: 0x120a14 };
+export const LICHTF = { ton: '#fff1de', seite: 1, stufe }, LICHTB = { ton: '#fbeee6', seite: -1, rand: '#ffc27a', stufe };
+// Studiolicht: u 0 = Arbeitslicht, 1 = Sendung, rot = Alarm
+export const studiolicht = (u, rot = 0) => { const h = (a) => Math.round(klemm(a, 0, 255)).toString(16).padStart(2, '0'), k = 0.56 + 0.44 * u; return { ton: '#' + h(255 * k) + h((248 - 46 * rot) * k) + h((238 - 62 * rot + 14 * (1 - u)) * k), seite: 1, rand: rot > 0.3 ? '#ff6a4a' : '#9fd4ff', stufe }; };
+export const WER = {
+  leiterin: variante(LOOKS.kaeuferin, { haarfarbe: '#c8632a', kleidung: 'hoodie', farbe: '#1fa79a', hose: '#33416e', innen: null, wimpern: true, saat: 1.0, gesicht: { augen: 'gross', brauen: 'hoch', mund: 'offen' } }),
+  moderator: variante(LOOKS.chef, { haar: 'grau', haarfarbe: '#d9d5d3', farbe: '#4a3d78', hose: '#3b3160', innen: '#fbf9fb', krawatte: '#e0a52c', nadel: null, saat: 0.4, gesicht: { augen: 'halb', brauen: 'streng', mund: 'klein' } }),
+  professor: variante(LOOKS.ruhiger, { haar: 'zottel', haarfarbe: '#8d8790', bart: 'voll', bartfarbe: '#a39da6', kleidung: 'strickjacke', farbe: '#8c5a2f', innen: '#f2e8d2', hose: '#5c5148', schuhe: null, brille: { art: 'rund', farbe: '#2a1c22', glas: null }, brillensitz: 'auf', krawatte: '#3f7a6a', gesicht: { augen: 'gross', brauen: 'hoch', mund: 'offen' } }),
+  puder: variante(LOOKS.passant3, { haar: 'slick', haarfarbe: '#e8c25a', kleidung: 'hemd', farbe: '#e7668f', knoepfe: 3, schuerze: '#fdf6f0', wimpern: false, bart: 'schnauzer', bartfarbe: '#3a2622', gesicht: { augen: 'strahlend', brauen: 'hoch', mund: 'laecheln' } }),
+  tontechnik: variante(LOOKS.passant6, { haar: 'kurz', haarfarbe: '#2c2024', kleidung: 'tshirt', farbe: '#e08a2c', hose: '#33384c', bart: 'stoppel', gesicht: { augen: 'offen', brauen: 'normal', mund: 'klein' } }),
+  zauberer: variante(LOOKS.geiger, { hut: { art: 'zylinder', farbe: '#2b2636' }, bart: 'schnauzer', bartfarbe: '#2a2126', fliege: '#d8d0e8', gesicht: { augen: 'halb', brauen: 'skeptisch', mund: 'zu' } }),
+  kam1: variante(LOOKS.passant2, { farbe: '#4b5f86', hose: '#2f3550', hut: { art: 'kappe', farbe: '#3a4668' } }),
+  kam2: variante(LOOKS.passant5, { kleidung: 'tshirt', farbe: '#5a6f5a', hose: '#2f3550' }),
+  kam3: variante(LOOKS.passant9, { farbe: '#6a5a8a', hose: '#2f3550' }),
+};
+// Kopfhoerer mit Mikrofonbuegel, liegt auf dem Kopf (Einheit Kopfradius)
+export const hoerer = (f = '#2b2a38', mik = 1) => (c, S) => { c.save(); c.translate(S.kopf[0], -S.kopf[1]); c.rotate(S.kopfneig || 0); c.lineCap = 'round'; for (const [q, b] of [['#1c1218', 0.2], [f, 0.1]]) { c.strokeStyle = q; c.lineWidth = b; c.beginPath(); c.arc(0, 0.02, 1.06, -2.95, -0.19); c.stroke(); } for (const s of [-1, 1]) { c.fillStyle = f; c.strokeStyle = '#1c1218'; c.lineWidth = 0.07; c.beginPath(); c.roundRect(s * 1.05 - 0.14, -0.26, 0.28, 0.56, 0.12); c.fill(); c.stroke(); } if (mik) { c.strokeStyle = '#1c1218'; c.lineWidth = 0.07; c.beginPath(); c.moveTo(mik * 1.05, 0.28); c.quadraticCurveTo(mik * 1.0, 0.86, mik * 0.5, 0.9); c.stroke(); c.fillStyle = '#1c1218'; c.beginPath(); c.ellipse(mik * 0.48, 0.9, 0.13, 0.08, 0, 0, 7); c.fill(); } c.restore(); };
+// Blickrichtung aus Winkeln: 0 = +x, 90 = +z. hoch > 0 schaut nach oben
+export const richtung = (dreh, hoch) => { const a = (dreh * Math.PI) / 180, b = (hoch * Math.PI) / 180; return [Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b)]; };
+export const puls = (t, t0, auf = 0.05, ab = 0.16) => (t < t0 ? 0 : t < t0 + auf ? weich(t0, t0 + auf, t) : Math.exp(-(t - t0 - auf) / ab));
+// Kopfbahn: K [Zeit, [x, Augenhoehe, z], Dreh, Hoch, Weite, Kurve]; gang [[von, bis, Schritte je s, Hub]], stoesse [[Zeit, Staerke]]
+export function kopfbahn(K, { gang = [], stoesse = [], atem = () => 1 } = {}) { K.sort((p, q) => p[0] - q[0]); const S = (i) => K.map((q) => [q[0], q[i], q[5]]), P = S(1), D = S(2), H = S(3), W = S(4);
+  return (t) => { const p = spur(P, t).slice(); let d = spur(D, t), ho = spur(H, t), ro = 0; for (const [x, y, f, hub = 0.02] of gang) { const q = weich(x, x + 0.25, t) * (1 - weich(y - 0.25, y, t)), s = (t - x) * f * Math.PI; p[1] += q * hub * (Math.abs(Math.sin(s)) - 0.6); ro += q * 0.008 * Math.sin(s); ho += q * 0.35 * Math.sin(s * 2); d += q * 0.5 * Math.sin(s); }
+    const a = atem(t); p[1] += 0.005 * a * Math.sin(t * 2.3); ho += 0.25 * a * Math.sin(t * 2.3 + 0.8); d += 0.45 * zitter(t, 2, 0.55); ho += 0.38 * zitter(t, 5, 0.5); ro += 0.005 * zitter(t, 7, 0.6); for (const [q, g] of stoesse) { const s = stoss(t, q, 0.5, 7) * g; ho += s * 1.3; ro += s * 0.012; } return { p, d, ho, ro, w: spur(W, t) }; }; }
+// Lider: dunkle Ober- und Unterlider, zusammen hoechstens 0,15 s
+export const lider = (Z) => (x, t, B, H) => { let u = 0; for (const z of Z) u = Math.max(u, 1 - Math.abs(t - z) / 0.075); if (u <= 0) return; u = Math.min(1, u * 1.5); x.save(); x.fillStyle = '#1a0f16'; const o = H * 0.56 * u, k = H * 0.06; x.beginPath(); x.moveTo(-9, -9); x.lineTo(B + 9, -9); x.lineTo(B + 9, o - k); x.quadraticCurveTo(B / 2, o + k, -9, o - k); x.fill(); const q = H - H * 0.46 * u; x.beginPath(); x.moveTo(-9, H + 9); x.lineTo(B + 9, H + 9); x.lineTo(B + 9, q + k * 0.6); x.quadraticCurveTo(B / 2, q - k * 0.6, -9, q + k * 0.6); x.fill(); x.restore(); };
+export const haken = (Z, von, bis) => (x, t, B, H) => { if (t < von || t > bis) return; const u = klemm((t - von) / 0.16), a = klemm((bis - t) / 0.12), k = B / 1080, s = von < 0.1 ? 1 : 0.7 + 0.3 * u; x.save(); x.globalAlpha = a; x.translate(B / 2, H * 0.1); x.scale(s * k, s * k); x.rotate(-0.02); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; Z.forEach((z, i) => { x.font = `900 ${z[1]}px "Libre Franklin"`; const y = (i - (Z.length - 1) / 2) * 136; x.lineWidth = 30; x.strokeStyle = '#1a0f16'; x.strokeText(z[0], 0, y); x.fillStyle = i ? '#ffd23f' : '#ffffff'; x.fillText(z[0], 0, y); }); x.restore(); };
+export const marke = (c, x, y, g, f = '#fff') => { c.fillStyle = f; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `800 ${g}px "Libre Franklin"`; c.fillText('@alis.clips_22', x, y); c.font = `900 ${g * 1.9}px "Libre Franklin"`; c.fillText('22', x, y + g * 1.65); };

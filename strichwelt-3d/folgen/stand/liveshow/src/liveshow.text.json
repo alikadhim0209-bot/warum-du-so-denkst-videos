@@ -1,0 +1,124 @@
+{
+ "titel": "Du willst nur einen JOB. Plötzlich bist du LIVE im TV",
+ "thema": "Ich-Perspektive, der Zuschauer ist „du“. Aufnahmeleiterin (rennt immer), Moderator (ernst), echter Professor (außer Atem). Ein Fernsehstudio.",
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 0.6,
+ "held": {
+  "besetzung": {
+   "held": {
+    "krawatte": "#c8453a",
+    "fliege": null,
+    "bart": null,
+    "brille": null,
+    "haar": "slick",
+    "haarfarbe": "#2b1c18",
+    "kleidung": "anzug",
+    "farbe": "#27406b",
+    "hose": "#27406b"
+   }
+  }
+ },
+ "fakten": "Erfunden, angelehnt an einen echten Fall: London, Mai 2006. Ein Mann kam zum Vorstellungsgespräch beim Fernsehen, wurde verwechselt und live als Fachmann befragt (npr.org, irishtimes.com). Im Film keine Einblendung dazu, nur in der Beschreibung, ohne Namen und ohne Sendernamen. Kein echter Vulkan, kein echtes Land.",
+ "saetze": [
+  {
+   "text": "„In drei Sekunden sind wir live!“",
+   "enno": "[shouting] „In DREI Sekunden sind wir LIVE!“",
+   "bild": "Bild 1: Aufnahmeleiterin ganz nah, schaut in die Kamera, zählt mit den Fingern herunter, hinter ihr Scheinwerfer und Kameras. Haken-Schrift 2 s: DU BIST DER FALSCHE.",
+   "pause": 0.22
+  },
+  {
+   "text": "Drei. Zwei. Und du hast keine Ahnung, wer diese Leute sind.",
+   "enno": "[tense] DREI. ZWEI. [whispers] Und du hast KEINE Ahnung, wer diese Leute sind.",
+   "bild": "Bild 1: Aufnahmeleiterin ganz nah, schaut in die Kamera, zählt mit den Fingern herunter, hinter ihr Scheinwerfer und Kameras. Haken-Schrift 2 s: DU BIST DER FALSCHE.",
+   "pause": 0.3
+  },
+  {
+   "text": "Fünf Minuten vorher. Du sitzt im Flur und wartest auf dein Bewerbungsgespräch. Als Hausmeister.",
+   "enno": "[calmly] Fünf Minuten vorher. Du sitzt im Flur und wartest auf dein BEWERBUNGSGESPRÄCH. Als HAUSMEISTER.",
+   "bild": "Unsere Knie, Mappe auf dem Schoß, ein Schraubenschlüssel schaut aus der Jackentasche. Eine Lampe flackert, wir greifen schon nach ihr.",
+   "pause": 0.3
+  },
+  {
+   "text": "Da rennt eine Frau auf dich zu. „Sind Sie Peter?“",
+   "enno": "[excited] Da rennt eine Frau auf dich zu. „Sind Sie PETER?“",
+   "bild": "Sie kommt den Gang herunter, bremst mit quietschenden Schuhen direkt vor uns. Blick nickt zweimal.",
+   "pause": 1.15
+  },
+  {
+   "text": "Du heißt Peter. Also nickst du. Großer Fehler.",
+   "enno": "[calmly] Du HEISST Peter. Also nickst du. [dryly] GROSSER Fehler.",
+   "bild": "Sie kommt den Gang herunter, bremst mit quietschenden Schuhen direkt vor uns. Blick nickt zweimal.",
+   "pause": 0.25
+  },
+  {
+   "text": "Sie zieht dich durch den Gang. Einer pudert dir die Nase. Einer klemmt dir ein Mikrofon an. Komisches Bewerbungsgespräch.",
+   "enno": "[tense] Sie ZIEHT dich durch den Gang. Einer pudert dir die NASE. Einer klemmt dir ein MIKROFON an. [amused] KOMISCHES Bewerbungsgespräch.",
+   "bild": "Rasende Fahrt durch Kulissen, Puderquaste kommt auf uns zu, Hände am Kragen, ein Dinosaurier aus der Kindersendung grüßt.",
+   "pause": 0.35
+  },
+  {
+   "text": "Licht an! „Bei uns im Studio: Professor Peter Pfeil, der größte Vulkan-Forscher der Welt!“ Alle schauen dich an.",
+   "enno": "[suspenseful] Licht AN! [excited] „Bei uns im Studio: Professor PETER PFEIL, der größte VULKAN-Forscher der Welt!“ [whispers] Alle schauen DICH an.",
+   "bild": "Licht blendet, dann der Moderator, drei Kameras mit roten Lampen, unsere Hände auf dem Tisch, der Schraubenschlüssel liegt dazwischen.",
+   "pause": 0.5
+  },
+  {
+   "text": "„Herr Professor. Bricht der Vulkan heute aus?“",
+   "enno": "[calmly] „Herr Professor. Bricht der Vulkan HEUTE aus?“",
+   "bild": "Stärkster Moment, 5 s: Moderator beugt sich vor, Ton fast weg, nur Herzschlag und Scheinwerfersummen. Blick huscht zum Ausgang, zurück.",
+   "pause": 0.9
+  },
+  {
+   "text": "Stille. Millionen sehen zu. Was sagst du?",
+   "enno": "[whispers] STILLE. Millionen sehen ZU. Was sagst DU?",
+   "bild": "Stärkster Moment, 5 s: Moderator beugt sich vor, Ton fast weg, nur Herzschlag und Scheinwerfersummen. Blick huscht zum Ausgang, zurück.",
+   "pause": 3.3
+  },
+  {
+   "text": "„Na ja … heiß ist er schon.“ Der Moderator nickt. Er schreibt sogar mit!",
+   "enno": "[softly] „Na ja … HEISS ist er schon.“ [amazed] Der Moderator NICKT. Er schreibt sogar MIT!",
+   "bild": "Er schreibt eifrig, im Hintergrund schreibt die ganze Regie hinter der Scheibe mit.",
+   "pause": 0.35
+  },
+  {
+   "text": "„Und was sollen die Leute tun?“",
+   "enno": "[tense] „Und was sollen die Leute TUN?“",
+   "bild": "Monitore an der Wand: überall gehen Fenster auf, Leute rennen mit Koffern, einer trägt seinen Kühlschrank.",
+   "pause": 1.1
+  },
+  {
+   "text": "Du denkst an deinen Beruf. „Erst mal lüften. Und dann alle raus.“ Im ganzen Land packen sie die Koffer!",
+   "enno": "[calmly] Du denkst an deinen BERUF. „Erst mal LÜFTEN. Und dann alle RAUS.“ [excited] Im GANZEN Land packen sie die Koffer!",
+   "bild": "Monitore an der Wand: überall gehen Fenster auf, Leute rennen mit Koffern, einer trägt seinen Kühlschrank.",
+   "pause": 0.3
+  },
+  {
+   "text": "Da fliegt hinten die Tür auf. Ein Mann mit Bart, außer Atem. „Ich bin Professor Pfeil!“ Er zeigt auf dich. „Und wer ist das?“",
+   "enno": "[shocked] Da fliegt hinten die TÜR auf. Ein Mann mit Bart, außer Atem. „ICH bin Professor Pfeil!“ [whispers] Er zeigt auf DICH. „Und wer ist DAS?“",
+   "bild": "Schneller Blick zur Tür, er stolpert über ein Kabel, Papier fliegt. Alle Köpfe drehen sich langsam zu uns.",
+   "pause": 1.5
+  },
+  {
+   "text": "Da wackelt der Tisch. Der Monitor wird rot. Rumms! Der Vulkan bricht aus! Alle starren dich an. „Woher wussten Sie das?“",
+   "enno": "[suspenseful] Da wackelt der TISCH. Der Monitor wird ROT. [shocked] RUMMS! Der Vulkan bricht AUS! [whispers] Alle starren dich an. „WOHER wussten Sie das?“",
+   "bild": "Studio bebt, Lampen schwingen, Vulkan auf dem Großbild, im Vordergrund die leere Insel, alle sind in Sicherheit. Moderator links, Professor rechts, beide genau in die Kamera.",
+   "pause": 1.35
+  },
+  {
+   "text": "A: Du sagst die Wahrheit. B: Du bleibst Professor. Was machst du?",
+   "enno": "[tense] A: Du sagst die WAHRHEIT. B: Du BLEIBST Professor. Was machst DU?",
+   "bild": "Studio bebt, Lampen schwingen, Vulkan auf dem Großbild, im Vordergrund die leere Insel, alle sind in Sicherheit. Moderator links, Professor rechts, beide genau in die Kamera."
+  }
+ ],
+ "pruefung": {
+  "beweis": "Ich-Perspektive von Ali ab 1.1.2027 gewünscht, Muster: falscher Platz zur falschen Zeit, Schluss A oder B",
+  "ein_satz": "Du willst dich bewerben und wirst live als Professor befragt",
+  "sekunde_0_bis_3": "In drei Sekunden sind wir live! Und du hast keine Ahnung, wer diese Leute sind.",
+  "wendung": "Dein geratener Satz stimmt: Der Vulkan bricht wirklich aus",
+  "allein_stark": "ja, kein Teil davor oder danach",
+  "blickwinkel": "Wer sicher klingt, dem glauben alle",
+  "ausloeser": "Reizen: man will mitentscheiden"
+ }
+}
