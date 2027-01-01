@@ -20,9 +20,17 @@ const antwort = (plan) => ({ id: 'antwort', ab: plan.an('In Finnland zählt') - 
     s.ende(t);
   } };
 } });
+// Henrik zeigt fassungslos auf die Zahl
+const diese = (plan) => ({ id: 'diese', ab: plan.an('Genau diese') - 0.08, rein: { art: 'schnitt' }, bau(R, plan, Sz) {
+  const s = H.buehne(R), { cam } = s; streifenBau(s); const tz = plan.an('diese') - 0.05;
+  return { scene: s.scene, look: s.look, cam, zeige(t) {
+    schnitte(cam, [[0, [[Sz.ab, [2.0, 2.0, 3.5], [1.66, 0.75, 6.3], 43], [Sz.bis, [1.9, 1.95, 3.75], [1.66, 0.77, 6.3], 43]]]], t); s.ruhe(t, { px: null }); s.str.g.visible = s.zif.g.visible = true; s.str.zeige(9); s.zif.zeige(t, [0, 0, 0, 0, 0, 0, 0, 0]);
+    const u = weich(tz - 0.15, tz + 0.05, t); s.figur(s.hen, 1.6, 0, 6.95, { schaut: cam, brille: null, blinzeln: false, schweiss: 0.8, gesicht: { augen: 'gross', brauen: 'traurig', mund: 'wellig' }, kopfneig: 0.05 * S(t * 6), arme: { l: 'inhueften' }, hand: { r: { ziel: [misch(0.44, 0.5, u), misch(0.78, 0.84, u) + 0.025 * u * S(t * 15)], form: 'finger', zeig: 3.0 } } }, t); s.ende(t);
+  } };
+} });
 // Zeitung im Schnee: Zusteller wirft, die Zeitung klatscht auf die Matte
-const wahrheit = (plan) => ({ id: 'wahrheit', ab: plan.an('Genau diese') - 0.08, rein: { art: 'schnitt' }, bau(R, plan, Sz) {
-  const o = new Ort(R, { stimmung: 'finntag', schatten: 9, sonne: [-6, 14, 5], seed: 2 }), W = o.W, cam = new H.Kamera(50), B = new H.Bau(W), tw = plan.an('Strafe', 2) - 0.1, tK = plan.an('bekam') + 0.3, li = { ton: '#eef4ff', seite: 1, stufe: { sat: o.look.sat, con: o.look.con, lift: o.look.lift } };
+const wahrheit = (plan) => ({ id: 'wahrheit', ab: plan.an('bekam') - 0.05, rein: { art: 'schnitt' }, bau(R, plan, Sz) {
+  const o = new Ort(R, { stimmung: 'finntag', schatten: 9, sonne: [-6, 14, 5], seed: 2 }), W = o.W, cam = new H.Kamera(50), B = new H.Bau(W), tw = plan.an('bekam') + 0.32, tK = tw + 0.75, li = { ton: '#eef4ff', seite: 1, stufe: { sat: o.look.sat, con: o.look.con, lift: o.look.lift } };
   const sn = H.mesh(new H.THREE.PlaneGeometry(160, 160, 80, 80).rotateX(-PI / 2), new H.THREE.MeshStandardMaterial({ color: 0xf2f7ff, roughness: 0.95 }), { oid: H.newId() }), A = sn.geometry.attributes.position; for (let i = 0; i < A.count; i++) { const x = A.getX(i), z = A.getZ(i); A.setY(i, -0.02 + (Math.abs(x) > 1.6 || z > 6 ? 0.16 * (1 + S(x * 0.8) * S(z * 0.7)) : 0)); } sn.geometry.computeVertexNormals(); sn.userData.soft = true; o.dazu(sn);
   B.kasten('schalung', [9, 4.2, 0.2], [0, 2.1, -0.3], { c: 0xb3261c }); B.kasten('farbe', [1.5, 2.5, 0.12], [0, 1.25, -0.2], { c: 0xfbf6ea }); B.kasten('farbe', [1.2, 2.2, 0.1], [0, 1.15, -0.14], { c: 0x2f5d8a }); B.kasten('metall', [0.04, 0.2, 0.06], [0.45, 1.05, -0.06], { c: 0xe8b830 }); B.kasten('farbe', [2.8, 0.12, 2.5], [0.3, 0.04, 1.0], { c: 0x9a7652 }); B.fertig({ ziel: o.scene });
   const ma = H.tafel(1.35, 0.8, ['KOTI'], { grund: '#7a5234', farbe: '#e8cfa8' }); ma.rotation.x = -PI / 2; ma.position.set(0.5, 0.11, 1.6); o.scene.add(ma); for (const [x, z, k] of [[-5, 13, 1], [4.5, 15, 1.3], [-9, 18, 1.5], [9, 12, 1.1], [1, 22, 1.5], [-3, 25, 1.4]]) o.pflanze([{ typ: 'kiefer', x, z, y: 0, s: k }]);
@@ -59,4 +67,4 @@ const schluss = (plan) => ({ id: 'schluss', ab: plan.an('Und nach') - 0.08, rein
     s.ende(t);
   } };
 } });
-export const teil = (plan) => [antwort(plan), wahrheit(plan), rahmen(plan), schluss(plan)];
+export const teil = (plan) => [antwort(plan), diese(plan), wahrheit(plan), rahmen(plan), schluss(plan)];
