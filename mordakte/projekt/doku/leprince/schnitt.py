@@ -2,11 +2,11 @@ ECHT='ECHTE AUFNAHME · Louis Le Prince, 1888 · gemeinfrei' if os.path.exists(H
 PL=lambda z,g,**k:dict(ort='platz',m='',von=0,dauer=4,p=dict(z=z,g=g,**k))
 FI=lambda ab,m,dauer,t=None,**p:dict(ab=ab,ort='film',m=m,von=0,dauer=dauer,o=ECHT,amb='projektor',hell=1.0,z0=1,z1=1,p=p,**({'t':t,'tz':84} if t else {}))
 SHOTS=[
- FI('Der Mann','garten',2.4,rahmen=1,z0=1.0,z1=1.06,br=900,cy=945),
+ FI('Der Mann','garten',2.4,rahmen=1,z0=1.0,z1=1.03,br=820,cy=962),
  FI('verschwand','garten',1.6,start=.6,x=[.45,.5],y=[.5,.5],z0=1.0,z1=1.14),
  FO('Leeds','leprince',ers=PL(['PLATZHALTER: PORTRÄT','Louis Le Prince, um 1889'],[3,4]),t='LOUIS LE PRINCE',tz=84,ty=1150),
  FI('filmt seine','garten',2,start=.2,x=[.62,.5],z0=1.15,z1=1.0),
- FI('VOR Edison','bruecke',3.2,t='LEEDS BRIDGE, 1888',rahmen=1,z0=1,z1=1.12,br=1010),
+ FI('VOR Edison','bruecke',3.2,t='LEEDS BRIDGE, 1888',rahmen=1,z0=1,z1=1.05,br=950),
  D3('Zwei Jahre','bahnsteig','gehen',1.0,7,amb='bahnhof',snd=[['schritte',0,.5]]),
  FO('Vorher besucht','dijon',ers=PL(['PLATZHALTER: FOTO','Bahnhof Dijon, alte Postkarte'],[3,2],rahmen=1),voll=False,t='DIJON, FRANKREICH',tz=84),
  D3('Am 16.','bahnsteig','seite',1,6,amb='bahnhof',snd=[['schritte',0,.6]],t='16. SEPTEMBER 1890',tz=88),
@@ -23,4 +23,4 @@ SHOTS=[
  D3('Ist Louis','bahnsteig','frage',.2,4.6,amb='bahnhof',p=dict(weg=2.55),snd=[['herz',0,.7],['zisch','JE',.8]]),
 ]
 # Kreis: die letzten 0,75 s zeigen wieder die echte Aufnahme, sie gehen in das erste Bild über
-SCHLUSS=dict(ort='film',m='garten',von=0,dauer=2.4,o=ECHT,amb='projektor',hell=1.0,z0=1,z1=1,p=dict(rahmen=1,z0=.97,z1=1.0,br=900,cy=945),snd=[])
+SCHLUSS=dict(ort='film',m='garten',von=0,dauer=2.4,o=ECHT,amb='projektor',hell=1.0,z0=1,z1=1,p=dict(rahmen=1,z0=.97,z1=1.0,br=820,cy=962),snd=[])
