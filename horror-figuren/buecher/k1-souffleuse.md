@@ -159,3 +159,9 @@ Länge geschätzt: **7:00,1**, 81 Einstellungen. Davon weit 19%, halb 25%, nah 5
 | 80 | 6:55,4–6:58,1 | nah | Straße | Zu ihren Füßen ein Gully. Aus dem Schwarz darunter flüstert es ihr das fehlende Wort zu. | – | – | Tropfen im Schacht, Flüstern | **FRAU LENZ:** … ich. |
 | 81 | 6:58,1–7:00,1 | nah | Straße | Halbe Sekunde nichts. Dann schlagen Finger durch das Gitter, und dahinter ist ein Gesicht. **Es ist Maras.** | Finger krallen sich um die Gitterstäbe | Panik | **0,6 s Stille, stärkster Schreck:** Gitter kracht, Schrei, Schnitt | – |
 <!--/TABELLE-->
+
+## Beim Neurechnen mit echten Stimmen mit beheben (Abnahme Boss, 1.1.2027)
+- 1:27,6 bis 1:28,3 und 6:09,9 bis 6:10,4 steht das Bild rund eine halbe Sekunde still: etwas bewegen lassen (Staub, Atem, Kamera).
+- Namenwand (rund 4:28 bis 4:32): Untertitel liegt auf den Namen und ist schwer lesbar, Kamera höher oder Schrift mit dunklem Grund.
+- Plakat am Schluss („Das bin ja …“): Untertitel liegt auf der Plakatschrift, gleiches Mittel.
+- 6:28: Tücher fallen unter den Bühnenrand und sind danach weg, sichtbar liegen lassen.
