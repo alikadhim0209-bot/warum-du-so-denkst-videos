@@ -102,3 +102,11 @@ Weggelassen: der zweite Teil der Zweihundert-Stunden-Erklärung, die Studie zum 
 **Beschreibung:** Papa sichert seinen Roboter mit Absperrband, Kamera und Sirene. Sein Gegner ist fünf. Dann kommt Oma, räumt alles weg und sagt nur leise: „Lass den lieber stehen.“ Warum das oft besser klappt als jede Drohung, siehst du hier. (Die Geschichte ist erfunden. Echt sind die Versuche: Elliot Aronson und Merrill Carlsmith zeigten 1963, dass Kinder ein verbotenes Spielzeug nach einer milden Warnung oft weniger toll finden. Jonathan Freedman nahm 1965 einen Roboter: Wochen später ließen ihn die mild gewarnten Kinder viel öfter stehen.)
 **Erster Kommentar:** Was war bei euch zu Hause streng verboten und genau deshalb so spannend? 🤖 Schreib es in die Kommentare! Lass ein Like da, teile das Video mit deinen Eltern und abonniere den Kanal.
 **Titelbild:** Bild aus dem Film (Sekunde 0,45). Text: „GEGEN EIN KIND?!“
+
+---
+
+## abwasch (01.01.2027, Hochformat, 1:04, für Die Psyche, Stimme fehlt noch)
+**Titel:** Sie essen Suppe aus der GIESSKANNE. Wegen Papa
+**Beschreibung:** „Ach, das bisschen Abwasch!“ Ein einziger Satz, und Mama legt den Schwamm hin. Fünf Tage später gibt es Nudeln vom Schraubenzieher, Ei vom Frisbee, und der Topf hat geblinzelt. Nur Mama hat nie Hunger. Warum bloß? (Die Geschichte ist erfunden.)
+**Erster Kommentar:** Welche Arbeit sieht bei euch zu Hause keiner? 🧽 Schreib sie in die Kommentare! Lass ein Like da, teile das Video mit dem, der nie abspült, und abonniere den Kanal.
+**Titelbild:** Bild aus dem Film (Sekunde 4,9). Text: „MAMA STREIKT!“
