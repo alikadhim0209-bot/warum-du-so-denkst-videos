@@ -36,10 +36,10 @@ export function teil(plan) {
       if (t < m) { k = Math.min(n - 1, i); const q = t - s1 - k * D; for (let j = 0; j < 7; j++) o.raeder[j].g.visible = j > k || (j === k && q < 0.06); r = s.fahr[k]; const x0 = SX[k] + 0.2; x = x0 + 2.4 * q + 1.5 * q * q; r.g.position.set(x, 0, -0.75 + 0.5 * q); r.g.visible = ede.g.visible = rl.g.visible = q >= 0.03; r.zeige({ strecke: x }); o.uhr.stelle(480 + (t - s1) * 190, t * 60); o.mische('afternoon', 0.5 - 0.5 * Math.cos((t - s1) * 3.6)); pose.schaut = undefined; }
       else if (t < z) { for (let j = 0; j < 7; j++) o.raeder[j].g.visible = j > 3; r = s.fahr[5]; x = -6.5 + 3.6 * (t - m); r.g.position.set(x, 0, 1.0); r.zeige({ strecke: x, lenk: 0.05 * Math.sin(t * 5), lehn: 0.03 * Math.sin(t * 5) }); o.uhr.stelle(960, t * 10); pose = { gesicht: { augen: 'halb', brauen: 'frech', mund: 'grinsen' }, schaut: t > m + 0.35 ? cam : undefined, wind: -0.5 }; }
       else { for (let j = 0; j < 7; j++) o.raeder[j].g.visible = false; r = s.kind; x = -7.6 + 1.9 * (t - z) + 0.12 * Math.sin(t * 9); r.g.position.set(x, 0, 0.2); r.zeige({ strecke: x, lenk: 0.18 * Math.sin(t * 7), lehn: 0.07 * Math.sin(t * 7 + 1) }); o.uhr.stelle(1020, t * 10); pose = { gesicht: { augen: 'halb', brauen: 'frech', mund: 'schief' }, kopfneig: 0.05 * Math.sin(t * 7) }; }
-      r.g.visible = r === s.fahr[k] ? r.g.visible : true; H.schnitte(cam, [
+      r.g.visible = r === s.fahr[k] ? r.g.visible : true; const mx = -7.93 + 1.9 * (t - z); H.schnitte(cam, [
         [s1, [[s1, [-6.6, 1.35, 3.6], [-4.6, 1.5, -2.2], 50], [m, [-3.9, 1.8, 4.4], [-3.9, 1.6, -2.2], 50]]],
         [m, [[m, [-4.4, 1.35, 2.9], [-6.1, 1.2, 1.0], 44], [z, [1.7, 1.5, 3.1], [-0.4, 1.22, 1.0], 44]]],
-        [z, [[z, [-5.6, 0.62, 3.0], [-6.9, 0.95, -0.4], 50], [ende, [-2.9, 0.75, 3.2], [-3.8, 1.02, -0.4], 46]]]], t);
+        [z, [[z, [mx + 0.9, 0.62, 3.2], [mx + 0.22, 1.0, 0.0], 48], [ende, [mx + 0.35, 0.72, 3.0], [mx + 0.16, 1.04, 0.0], 46]]]], t);
       rl.r = r; if (rl.g.visible = ede.g.visible = r.g.visible) rl.zeige(pose, cam, t); o.zeige(t, cam);
     } }; } },
   // ---------- echter Polizist, Tag und Nacht ----------

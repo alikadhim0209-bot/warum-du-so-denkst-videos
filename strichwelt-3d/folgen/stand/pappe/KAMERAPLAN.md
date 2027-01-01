@@ -41,3 +41,10 @@ Die Polizei stellt einen POLIZISTEN aus PAPPE auf. Dann ist er WEG. Länge 72,2 
 Wasserzeichen: Schild GLEIS 22 und Bahnhofsuhr (0–5 s, Sturz), Uhr und Schild in der Wache, Bild in Edes Zimmer.
 
 Zusätzliche ElevenLabs-Geräusche aus Claude-AI `zentrale/sounds` (nicht im Repo, in `ton/zusatz/` legen, dann `python3 pappe_ton.py`): alltag-rad_rollt_allein, alltag-rad_quietscht_1, effekt-kette, alltag-fahrradklingel_2, alltag-laub_rascheln, alltag-papier_schwer, alltag-platte_schieben, mensch-schluck_tasse, mensch-gelaechter, mensch-lachen_leise_mann, mensch-lachen_leise_mann_2, mensch-lachen_leise_frau, mensch-erschrecken_mann, mensch-erschrecken_mann_2, mensch-herzrasen_angst, mensch-schlucken, mensch-gaehnen_mann, mensch-mann_pfeift_unschuldig, effekt-wind, raum-sturmwind, raum-grillen_nacht, alltag-amb_altstadt, alltag-amb_buero, alltag-waesche_flattert, effekt-flap, effekt-creak, effekt-thud, effekt-wucht, alltag-tuer_faellt_um, alltag-handtuch_klatsch, effekt-plopp, effekt-plopp_2, effekt-metal, alltag-werkzeugkasten, alltag-uhr_tickt, alltag-diele_knarrt, reel-metall_anstieg, reel-bumm_witz, musik-tuba, musik-schleich, musik-verspielt_1, musik-verspielt_2, musik-spannung_1.
+
+## Zweite Runde (Wünsche vom Boss)
+- 11 s: Kamera fährt mit Ede mit. 25–29 s: drei Ausschnitte, drei Gesichter (kleinlaut, Hand aufs Herz, den Tränen nahe mit Krümeln), Schild GLEIS 22 dort ausgeblendet.
+- „Zehn Minuten“: Uhrzeiger wirbeln, Sonne dreht weiter (Licht bleibt so bis zum Wegtragen), Taube landet auf der Mütze und fliegt im Wind weg, Edes Arme zittern und sinken etwas.
+- Wegtragen: Pappmann waagerecht an der Hüfte, Edes Arm mit hellem Rand davor, vier Finger unten um die Kante.
+- Boston: heranfahren, bremsen, absteigen, Rad in den Ständer, pfeifend weg.
+- Neue Klänge (Claude-AI, zentrale/sounds): alltag-taube_landet, alltag-tauben_auf, alltag-bienen_summen (Fliege), alltag-schuh_bremst, mensch-mann_schluchzer, effekt-zurueckspulen. Großdrucker: weiter Ersatz.

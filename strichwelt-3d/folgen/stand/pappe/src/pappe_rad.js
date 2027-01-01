@@ -4,9 +4,9 @@ import { THREE, V, PI, klemm, newId } from './pappe_hilfe.js';
 import { Bau } from './aussen_bau.js';
 const SCHWARZ = new THREE.MeshBasicMaterial({ color: new THREE.Color('#1d1019') });
 export const idAus = new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexShader: 'varying float z; void main(){ vec4 p=modelViewMatrix*vec4(position,1.); z=-p.z; gl_Position=projectionMatrix*p; }', fragmentShader: 'varying float z; void main(){ gl_FragColor=vec4(0.,0.,-1.,z); }' });
-const schwarz = (g) => { const m = new THREE.Mesh(g, SCHWARZ); m.userData.kind = 'figure'; m.userData.idm = idAus; m.castShadow = true; m.frustumCulled = false; return m; };
-const glied = () => schwarz(new THREE.CylinderGeometry(0.019, 0.019, 1, 10).translate(0, 0.5, 0));
-const lege = (m, a, b) => { const d = b.clone().sub(a), l = d.length(); m.position.copy(a); m.scale.set(1, l, 1); m.quaternion.setFromUnitVectors(new V(0, 1, 0), d.divideScalar(l || 1)); };
+export const schwarz = (g) => { const m = new THREE.Mesh(g, SCHWARZ); m.userData.kind = 'figure'; m.userData.idm = idAus; m.castShadow = true; m.frustumCulled = false; return m; };
+export const glied = () => schwarz(new THREE.CylinderGeometry(0.019, 0.019, 1, 10).translate(0, 0.5, 0));
+export const lege = (m, a, b) => { const d = b.clone().sub(a), l = d.length(); m.position.copy(a); m.scale.set(1, l, 1); m.quaternion.setFromUnitVectors(new V(0, 1, 0), d.divideScalar(l || 1)); };
 export const faust = (r = 0.045) => schwarz(new THREE.SphereGeometry(r, 16, 12));
 // art: 'herren' | 'damen' | 'kind'
 export class Rad {

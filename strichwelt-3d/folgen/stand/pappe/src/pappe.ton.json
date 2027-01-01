@@ -486,6 +486,13 @@
 "dauer": 0.4
 },
 {
+"name": "schluchzt",
+"laut": -7,
+"t": 28.922,
+"dauer": 0.9,
+"aus": 0.2
+},
+{
 "name": "knarzt",
 "laut": -9,
 "t": 29.85
@@ -503,15 +510,27 @@
 "vorn": 1
 },
 {
-"name": "klick",
-"laut": -2,
+"name": "spulen",
+"laut": -5,
 "t": 32.527,
 "vorn": 1
 },
 {
-"name": "klick",
+"name": "wusch",
+"laut": -8,
+"t": 32.577
+},
+{
+"name": "taube",
+"laut": -3,
+"t": 32.677,
+"dauer": 1.1,
+"aus": 0.3
+},
+{
+"name": "taubeauf",
 "laut": -5,
-"t": 32.647
+"t": 34.493
 },
 {
 "name": "schlucken",
@@ -750,27 +769,41 @@
 "t": 53.241
 },
 {
+"name": "radroll",
+"von": 53.261,
+"bis": 54.011,
+"laut": -10
+},
+{
 "name": "klingel",
-"laut": -8,
-"t": 53.761
+"laut": -9,
+"t": 53.381
+},
+{
+"name": "schuhbremst",
+"laut": -4,
+"t": 53.811,
+"dauer": 0.6,
+"aus": 0.1
 },
 {
 "name": "schreck",
-"laut": -7,
-"t": 54.411
+"laut": -6,
+"t": 53.981
 },
 {
 "name": "schritte",
-"laut": -6,
-"t": 55.361,
+"laut": -7,
+"t": 54.661,
 "optionen": {
 "art": "stein"
-}
+},
+"seed": 0
 },
 {
 "name": "schritte",
-"laut": -6,
-"t": 55.611,
+"laut": -7,
+"t": 54.881,
 "optionen": {
 "art": "stein"
 },
@@ -778,18 +811,58 @@
 },
 {
 "name": "schritte",
-"laut": -6,
-"t": 55.861,
+"laut": -7,
+"t": 55.101,
 "optionen": {
 "art": "stein"
 },
 "seed": 2
 },
 {
-"name": "vibriert",
-"laut": -16,
-"t": 54.461,
-"dauer": 0.8
+"name": "abstellen",
+"laut": -3,
+"t": 55.241
+},
+{
+"name": "pfeift",
+"laut": -4,
+"t": 55.761
+},
+{
+"name": "schritte",
+"laut": -7,
+"t": 55.761,
+"optionen": {
+"art": "stein"
+},
+"seed": 3
+},
+{
+"name": "schritte",
+"laut": -7,
+"t": 56.061,
+"optionen": {
+"art": "stein"
+},
+"seed": 4
+},
+{
+"name": "schritte",
+"laut": -7,
+"t": 56.361,
+"optionen": {
+"art": "stein"
+},
+"seed": 5
+},
+{
+"name": "schritte",
+"laut": -7,
+"t": 56.661,
+"optionen": {
+"art": "stein"
+},
+"seed": 6
 },
 {
 "name": "quietsch",
@@ -860,13 +933,14 @@
 "seed": 2
 },
 {
-"name": "vibriert",
-"laut": -10,
+"name": "fliege",
+"laut": -7,
 "t": 67.065,
 "dauer": 0.78,
 "optionen": {
-"hoehe": 2.1
-}
+"hoehe": 1.15
+},
+"aus": 0.05
 },
 {
 "name": "tropfen",
