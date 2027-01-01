@@ -20,7 +20,7 @@ dict(ab='Diesels Sohn',ort='tisch',m='sohn',von=.15,dauer=3.2,amb='innen',snd=[[
 dict(ab='die Sachen aus',ort='tisch',m='sachen',von=0,dauer=3,snd=[['ablegen',.1,.6]],amb='innen'),
 dict(ab='Aber die Leiche',ort='meer',m='tag',von=0,dauer=4,amb='see'),
 dict(ab='Zu Hause',ort='tisch',m='tasche',von=0,dauer=3.2,amb='zimmer',snd=[['ablegen',.15,.7]]),
-dict(ab='Erst in einer',foto='diesel2',x=[.5],y=[.35],z0=1.02,z1=1.12),
+dict(ab='Erst nächste Woche',foto='diesel2',x=[.5],y=[.35],z0=1.02,z1=1.12),
 dict(ab='Darin',ort='tisch',m='geld',von=0,dauer=2.4,amb='zimmer',snd=[['tasche',.0,.6]]),
 dict(ab='Unfall',ort='deck',m='leer',von=0,dauer=2.5,amb='nacht',t='UNFALL?'),
 dict(ab='Selbsttötung',foto='diesel1913',x=[.5],y=[.2],z0=1.02,z1=1.08,t='SELBSTTÖTUNG?'),
