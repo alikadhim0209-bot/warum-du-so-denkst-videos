@@ -35,7 +35,7 @@ In Arbeit: `supermarkt`, `geldautomat`, `souffleuse` (lang). Danach der Reihe na
 **Ort:** kleiner Friseursalon kurz vor Ladenschluss, zwei Spiegel, Glastür mit Glocke. **Du:** Mann, 36, rotbraune Haare, Umhang. **Die Friseurin:** 45, platinblonder Kurzhaarschnitt, trocken, freundlich.
 **Erster Satz:** „Sie waren doch heute Morgen schon hier.“ Die Schere bleibt in der Luft stehen.
 **Ablauf:** Er lacht, war er nicht. Sie: gleicher Name, gleiches Hemd, derselbe Platz. Nur die kleine Narbe am Hinterkopf hatte er nicht. Er wollte exakt diesen Schnitt und hatte ein Foto dabei. Sie zeigt es: Er selbst, von hinten, schlafend. Gestern aufgenommen. Sie hat ihm heute Morgen die Narbe nachgefragt, da hat er gelächelt und sich eine gekratzt. Dazu sein Auftrag: „Wenn der andere kommt, lassen Sie sich Zeit. Ich habe heute Abend Familie.“
-**Wendung:** Sein Handy vibriert. Seine Frau: „Schöne Frisur! Kommst du ins Bett?“ Sie hat ihn also schon zu Hause. **Letzter Schreck:** Das Selfie dazu lädt Zeile für Zeile: sie lacht, hinter ihr er, das Lächeln viel zu breit, und er schaut nicht in die Kamera, sondern aus dem Bild heraus zu ihm.
+**Wendung:** Sein Handy vibriert. Seine Frau: „Schöne Frisur! Kommst du essen?“ Sie hat ihn also schon zu Hause. **Letzter Schreck:** Das Selfie dazu lädt Zeile für Zeile: sie lacht, hinter ihr er, das Lächeln viel zu breit, und er schaut nicht in die Kamera, sondern aus dem Bild heraus zu ihm.
 **Stille Hinweise:** im Abfalleimer liegen schon rotbraune Haare · auf dem Terminblatt steht sein Name zweimal · der zweite Spiegel zeigt den Stuhl leer und noch warm eingedrückt · die Friseurin hat die Tür schon abgeschlossen, zu seinem Schutz.
 
 ## schlaffoto (Wahl, Ich-Perspektive, 60 bis 100 Sekunden)
