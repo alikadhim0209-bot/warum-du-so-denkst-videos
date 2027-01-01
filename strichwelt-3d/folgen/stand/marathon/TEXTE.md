@@ -27,4 +27,5 @@ Bitte nichts davon nachmachen: Lauf nie ohne Wasser. Schnaps, rohes Ei und fremd
 **Erster Kommentar (anheften):**
 Was wäre dir passiert: Hunde, Äpfel oder Auto? 🐕🍎🚗
 
-**Vorschaubild:** 1280 x 720, „MIT DEM AUTO?!“, Felix fassungslos, Fred winkt aus dem Wagen. Gebaut mit `src/marathon_titel.js` und `ton/marathon_titel.py`.
+**Vorschaubild:** 1280 x 720, „MIT DEM AUTO?!“, Felix fassungslos, Fred winkt aus dem Wagen. Szene `marathon_titel`, Zeit 3 s. Nachbauen (nach `werkzeug/neue_folge.sh marathon`, in `arbeit/marathon/src`):
+`python3 bild.py . marathon_titel 3 ../titel_roh.jpg --w 1280 --hoch 720 --q "quer=1&lang=de"`, dann `python3 ../ton/marathon_titel.py ../titel_roh.jpg ../titel.jpg`
