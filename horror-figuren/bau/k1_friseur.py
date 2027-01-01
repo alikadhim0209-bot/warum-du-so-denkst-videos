@@ -4,7 +4,7 @@ import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from melden import *
 from gondel import schuerze, sprossen
 AUS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../web/modelle/k1-friseur-')
-ROTBRAUN = '#7d3a1c'
+ROTBRAUN = '#5b2a14'
 K['k1_friseur.mann'] = k(dict(kopf=[('oval', .45), ('eckig', .25)], kiefer=[('kantig', .45), ('weich', .15)], augen=[('mittel', .55), ('mandel', .3)], nase=[('gerade', .45), ('kurz', .15)], mund=[('normal', .8), ('breit', .15)], ohr=('normal', 1), stirn=('hoch', .15), wange=('hoch', .35), koerper=[('v', .35)]),
     dict(jung=1, schoen=1, lidform='normal', form='gerade', brauen=.060, braue='#5f2c17', nase='fluegel', ringe=1, ecken=0, kinn=0), dict(haut='#e6bea3', lippe='#a9665c', wange='#d98f79', wangestark=.14, rosig=.5, ring='#8a6268', ringstark=.34, nagel='#d8a896'), augen=dict(rp=.16, ri=.44, iris='#4e6f86'))
 K['k1_friseur.friseurin'] = k(dict(kopf=[('raute', .35), ('lang', .25)], kiefer=[('spitz', .25), ('kantig', .25)], augen=[('mandel', .5), ('mittel', .4)], nase=[('schmal', .45), ('gerade', .3)], mund=[('normal', .7), ('duenn', .15)], ohr=('klein', .4), wange=('hoch', .75), koerper=[('schmal', .25)]),
@@ -17,9 +17,9 @@ def kopfform(f):
     if not hasattr(f, 'kf'): f.kf = F_.Kopfform(f.V, f.J, f.kopf*f.masst())
     return f.kf
 def narbe_hinten(f):   # alte, helle Narbe unten am Hinterkopf: haarloser Streifen mit feinem Wulst in der Mitte
-    Kf = kopfform(f); n = 26; u = np.linspace(0, 1, n); a = np.pi - .10 - .34*u; e = np.radians(-17 - 10*u + 2.5*np.sin(u*5)); w0 = np.sin(np.pi*np.clip(u, .02, .98))**.6; haut = hexc('#e9bda3'); wulst = hexc('#f7dccb'); V = []; C = []; T = []
+    Kf = kopfform(f); n = 26; u = np.linspace(0, 1, n); a = np.pi - .02 - .27*u; e = np.radians(-17 - 10*u + 2.5*np.sin(u*5)); w0 = np.sin(np.pi*np.clip(u, .02, .98))**.6; haut = hexc('#e9bda3'); wulst = hexc('#f7dccb'); V = []; C = []; T = []
     for i in range(n):
-        for q, off, c in ((-1, .06, haut*.80), (-.55, .115, haut), (-.16, .125, haut*.93), (0, .150, wulst), (.16, .125, haut*.93), (.55, .115, haut), (1, .06, haut*.80)): V.append(Kf.p(a[i], e[i] + q*w0[i]*np.radians(3.4), off)); C.append(c)
+        for q, off, c in ((-1, .06, haut*.80), (-.55, .115, haut), (-.16, .125, haut*.93), (0, .150, wulst), (.16, .125, haut*.93), (.55, .115, haut), (1, .06, haut*.80)): V.append(Kf.p(a[i], e[i] + q*w0[i]*np.radians(2.1), off)); C.append(c)
     for i in range(n - 1):
         for j in range(6): p = i*7 + j; T += [(p, p + 7, p + 1), (p + 1, p + 7, p + 8)]
     f.dazu('narbe', Teil(np.array(V), np.array(T), np.clip(np.array(C), 0, 1), np.tile(f.nur('Head'), (len(V), 1)), kante=.25)); return f
@@ -30,7 +30,7 @@ def hemdkragen(f, farbe, sk=1.):   # umgelegter Hemdkragen mit zwei Spitzen
         for r, y in ((.60, .02 - .22*v), (.655, .37 - .30*v), (.71, .36 - .30*v), (.86 + .05*sp, .03 - .24*v - .34*sp**1.5)): V.append(c + np.array([np.sin(a)*r, y, np.cos(a)*r*.98 + .06*v])*s_)
     for i in range(n):
         for j in range(3): a, b = i*4 + j, (i + 1)*4 + j; T += [(a, b, a + 1), (a + 1, b, b + 1)]
-    f.dazu('kragen', Teil(np.array(V), np.array(T), hexc(farbe), np.tile(f.nur('Spine2')*.6 + f.nur('Neck')*.4, (len(V), 1)), kante=.8)); f.teile['kragen'][-1].mu = ['karo', '#d9c48e', 4.6]; return f
+    f.dazu('stoff', Teil(np.array(V), np.array(T), hexc(farbe), np.tile(f.nur('Spine2')*.6 + f.nur('Neck')*.4, (len(V), 1)), kante=.8)); f.teile['stoff'][-1].mu = ['karo', '#d9c48e', 5.5]; return f
 def mann():
     f = Figur(dict(id='k1_friseur.mann', name='Niklas', kopf=1.04, makro=dict(gender=1, age=.53, muscle=.50, weight=.44, height=.58), farben=dict(ringstark=0)))
     f.striche_gesicht().augen(weiss='#f3eee9', licht=.10).mund(zahn='#f4efe6'); f.haar(dict(weich=1, welle=.03, schwung=.5, stirn=38, pony=30, seite=6, hinten=-10, dicke=.15, farbe=ROTBRAUN, reihen=4, breite=8, wild=.8, kante=.4, scheitel=-20))
