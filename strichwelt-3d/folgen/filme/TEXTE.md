@@ -126,3 +126,11 @@ Weggelassen: der zweite Teil der Zweihundert-Stunden-Erklärung, die Studie zum 
 **Beschreibung:** Bens Papa bringt einen Kronleuchter mit. Zum Zelten! Dazu Beamer, Kühlschrank und ein Klo mit Sitzheizung. Leas Papa hat zwei Stöcke und eine Plane. Ben fragt: „Papa, spielst du mit?“ Und dann kommt die Nacht mit dem Sturm. (Die Geschichte ist erfunden.)
 **Erster Kommentar:** Was war dein schönster Urlaub, und hat er viel gekostet? ⛺ Schreib es in die Kommentare! Lass ein Like da, teile das Video mit deinem Papa und abonniere den Kanal.
 **Titelbild:** Bild aus dem Film. Text: „ZUM ZELTEN?!“
+
+---
+
+## vase (01.01.2027, Hochformat, 1:03, für Die Psyche, Testfilm Ich-Perspektive, Stimme fehlt noch)
+**Titel:** Dein Bruder zeigt auf DICH. Verrätst du ihn?
+**Beschreibung:** Abendessen. Mamas Vase ist kaputt, und dein Bruder zeigt auf dich. Alle schauen dich an. Du weißt genau, wer es war. Aber dann schiebt er dir unter dem Tisch einen Zettel zu. Verraten oder schweigen? (Die Geschichte ist erfunden.)
+**Erster Kommentar:** A verraten oder B schweigen? 🏺 Schreib A oder B in die Kommentare! Lass ein Like da, teile das Video mit deinem Bruder oder deiner Schwester und abonniere den Kanal.
+**Titelbild:** Bild aus dem Film (Sekunde 0,1). Text: „ER LÜGT!“
