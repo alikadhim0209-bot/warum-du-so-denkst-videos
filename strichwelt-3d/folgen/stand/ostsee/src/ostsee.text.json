@@ -1,0 +1,55 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 2.0,
+ "held": {
+  "besetzung": {}
+ },
+ "saetze": [
+  {
+   "text": "Diese Familie wollte an die Ostsee. Das hier ist Venedig! Weil Papa nie nach dem Weg fragt. Nie!",
+   "enno": "[deadpan] Diese Familie wollte an die OSTSEE. [laughs] Das hier ist VENEDIG! [exasperated] Weil Papa nie nach dem Weg fragt. NIE!"
+  },
+  {
+   "text": "Sechs Uhr früh. Mama hält das Navi hoch. Papa wirft es nach hinten. „Das hab ich im Gefühl!“",
+   "enno": "[cheerfully] Sechs Uhr früh. Mama hält das Navi hoch. [amused] Papa wirft es nach HINTEN. [cocky] „Das hab ich im GEFÜHL!“"
+  },
+  {
+   "text": "Erste Kreuzung. Links geht es zur Ostsee. Papa fährt rechts. „Abkürzung!“",
+   "enno": "[tense] Erste Kreuzung. LINKS geht es zur Ostsee. [deadpan] Papa fährt RECHTS. [proudly] „ABKÜRZUNG!“"
+  },
+  {
+   "text": "Stunde drei. Mia fragt: „Warum sind da Berge?“ „Das sind Dünen!“",
+   "enno": "[amused] Stunde DREI. Mia fragt: [innocently] „Warum sind da BERGE?“ [annoyed] „Das sind DÜNEN!“"
+  },
+  {
+   "text": "Stunde fünf. Eine Kuh mit Glocke. Ein Mann in Lederhose. „Ein Fischer!“, sagt Papa.",
+   "enno": "[laughs] Stunde FÜNF. Eine Kuh mit GLOCKE. Ein Mann in LEDERHOSE. [confidently] „Ein FISCHER!“, sagt Papa."
+  },
+  {
+   "text": "Stunde neun. An der Tankstelle ruft einer: „Buongiorno!“ Mia flüstert: „Frag ihn doch!“ Papa schwitzt. Eher isst er die Landkarte.",
+   "enno": "[building] Stunde NEUN. An der Tankstelle ruft einer: [cheerfully] „BUONGIORNO!“ [whispers] Mia flüstert: „Frag ihn doch!“ [nervous] Papa schwitzt. [laughs] Eher ISST er die Landkarte."
+  },
+  {
+   "text": "Dann: Wasser! Papa jubelt. „Seht ihr? Ostsee! Ich habe immer recht!“ Da fährt eine Gondel vorbei.",
+   "enno": "[excited] Dann: WASSER! Papa jubelt. [triumphant] „Seht ihr? OSTSEE! Ich habe IMMER recht!“ [deadpan] Da fährt eine GONDEL vorbei."
+  },
+  {
+   "text": "Stille. Und dann, ganz klein: „Ich hab mich verfahren.“ Zum ersten Mal in seinem Leben.",
+   "enno": "[softly] Stille. Und dann, ganz klein: [ashamed] „Ich hab mich verfahren.“ [amazed] Zum ERSTEN Mal in seinem Leben."
+  },
+  {
+   "text": "Und Mama? Schimpft nicht. Sie macht den Kofferraum auf. Sonnenhut. Italienischbuch. Und das Hotel. Gebucht! Vor drei Monaten.",
+   "enno": "[curious] Und Mama? [mysterious] Schimpft NICHT. Sie macht den Kofferraum auf. Sonnenhut. ITALIENISCHBUCH. [amazed] Und das Hotel. GEBUCHT! [laughs] Vor DREI Monaten."
+  },
+  {
+   "text": "Mia reißt die Augen auf. „Mama! Du wusstest, dass er nicht fragt!“",
+   "enno": "[gasps] Mia reißt die Augen auf. [amazed] „Mama! Du WUSSTEST, dass er nicht fragt!“"
+  },
+  {
+   "text": "„Nächstes Jahr fahren wir an die Nordsee“, sagt Mama. Papa strahlt: „Den Weg kenne ich!“ Und Mama? Bucht Paris.",
+   "enno": "[sweetly] „Nächstes Jahr fahren wir an die NORDSEE“, sagt Mama. [proudly] Papa strahlt: „DEN Weg kenne ich!“ [whispers] Und Mama? [mischievously] Bucht PARIS."
+  }
+ ]
+}
