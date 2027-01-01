@@ -90,7 +90,7 @@
 {
 "name": "klangteppich",
 "von": 49.113,
-"bis": 53.562,
+"bis": 54.456,
 "laut": -19,
 "optionen": {
 "art": "verspielt"
@@ -580,9 +580,16 @@
 "vorn": 1
 },
 {
-"name": "tupf",
-"laut": 3,
-"t": 20.845
+"name": "luftholen",
+"laut": -8,
+"t": 20.825,
+"dauer": 0.25
+},
+{
+"name": "niesen",
+"laut": 0,
+"t": 21.015,
+"vorn": 1
 },
 {
 "name": "wusch",
@@ -845,15 +852,25 @@
 "t": 51.675
 },
 {
+"name": "dumpf",
+"laut": -4,
+"t": 53.632
+},
+{
+"name": "dumpf",
+"laut": -3,
+"t": 54.082
+},
+{
 "name": "tuerkrach",
 "laut": 0,
-"t": 53.632,
+"t": 54.506,
 "vorn": 1
 },
 {
 "name": "wusch",
 "laut": -4,
-"t": 53.612,
+"t": 54.506,
 "optionen": {
 "hoehe": 0.8
 }
@@ -861,7 +878,7 @@
 {
 "name": "rennen",
 "laut": -7,
-"t": 53.812,
+"t": 54.706,
 "dauer": 1.0
 },
 {
@@ -875,12 +892,12 @@
 {
 "name": "dumpf",
 "laut": -3,
-"t": 55.435
+"t": 55.505
 },
 {
 "name": "blaetter",
 "laut": -3,
-"t": 55.435,
+"t": 55.505,
 "dauer": 1.2
 },
 {
@@ -1143,9 +1160,57 @@
 "dauer": 2.05
 },
 {
+"name": "wusch",
+"laut": -10,
+"t": 69.635
+},
+{
+"name": "wusch",
+"laut": -10,
+"t": 71.419,
+"seed": 1
+},
+{
 "name": "stahl",
-"laut": -3,
-"t": 74.267
+"laut": -9,
+"t": 70.075
+},
+{
+"name": "stahl",
+"laut": -9,
+"t": 71.799,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"name": "wusch",
+"laut": -8,
+"t": 73.2,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"name": "stahl",
+"laut": -5,
+"t": 73.8
+},
+{
+"name": "stahl",
+"laut": -9,
+"t": 74.01,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"name": "stahl",
+"laut": -4,
+"t": 74.3,
+"optionen": {
+"hoehe": 0.95
+}
 },
 {
 "name": "bumm",

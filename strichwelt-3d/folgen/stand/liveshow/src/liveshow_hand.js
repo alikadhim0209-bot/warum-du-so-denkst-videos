@@ -53,7 +53,7 @@ export class Hand {
   }
   // G Griffmitte, a Achse, u Seite, auf der der Handruecken liegt (Finger laufen von dort ueber w = a x u), rh Griffdicke, zu 0..1 (offen .. geschlossen), von Schulter,
   // ab Winkel der Knoechel um den Griff (Grad ab u), vorn Richtung Handgelenk -> Knoechel (sonst aus Griff und Arm), heb Abstand vom Griff
-  zeige({ G, a, u, rh = 0.014, zu = 1, von, knick = [0, -0.03, 0], heb = 0, sichtbar = true, vorn, dick = 1, spreiz = 0, ab = 28, end }) {
+  zeige({ G, a, u, rh = 0.014, zu = 1, von, knick = [0, -0.03, 0], heb = 0, sichtbar = true, vorn, dick = 1, spreiz = 0, ab = 28, end, reib = 0 }) {
     this.g.visible = sichtbar; if (!sichtbar) return this;
     const m = this.m, rf = 0.0148 * m, A = a.clone().normalize(), U = u.clone().addScaledVector(A, -u.dot(A)).normalize(), W = new V().crossVectors(A, U), c0 = G.clone().addScaledVector(U, heb), s = this.seite, gr = PI / 180;
     const ro = (phi) => huelle(rh, phi), pol = (phi, rad, q) => c0.clone().addScaledVector(A, q).addScaledVector(U, Math.cos(phi) * rad).addScaledVector(W, Math.sin(phi) * rad);
@@ -70,7 +70,7 @@ export class Hand {
       f.setze(P, (v) => rf * (1.05 - 0.13 * v));
     });
     { // Daumen: gegenueber, auf der Seite des Handrueckens am Griff entlang
-      const st = KN.clone().addScaledVector(X, -s * 0.034 * m).addScaledVector(Fw, -0.05 * m), zug = kl(zu), Z = [[ab - 62, 0.012, 0.066], [ab - 72, 0.003, 0.076], [ab - 84, 0.001, 0.082], [ab - 104, 0.0005, 0.083]].map(([g, mehr, l]) => { const phi = g * gr; return pol(phi, ro(phi) + rf * 1.08 + mehr * m, -s * l * m); }), ri = X.clone().multiplyScalar(-s * 0.72).addScaledVector(Fw, 0.66).normalize(), O = [1, 2, 3, 4].map((k) => st.clone().addScaledVector(ri, k * 0.0195 * m));
+      const st = KN.clone().addScaledVector(X, -s * 0.034 * m).addScaledVector(Fw, -0.05 * m), zug = kl(zu), Z = [[ab - 62, 0.012, 0.066], [ab - 72, 0.003, 0.076], [ab - 84, 0.001, 0.082], [ab - 104, 0.0005, 0.083]].map(([g, mehr, l]) => { const phi = g * gr; return pol(phi, ro(phi) + rf * 1.08 + mehr * m, -s * (l + reib) * m); }), ri = X.clone().multiplyScalar(-s * 0.72).addScaledVector(Fw, 0.66).normalize(), O = [1, 2, 3, 4].map((k) => st.clone().addScaledVector(ri, k * 0.0195 * m));
       this.D.setze([st, ...Z.map((z, k) => O[k].lerp(z, zug))], (v) => rf * (1.14 - 0.14 * v)); }
     const ar = this.armr * dick; if (von) { const l = HG.distanceTo(von), v1 = HG.clone().addScaledVector(Fw, -Math.min(0.1 * m, l * 0.3)), mi = v1.clone().lerp(von, 0.5).add(new V(...knick)); this.A.setze(this.S ? [HG.clone().addScaledVector(Fw, 0.02 * m), HG.clone().addScaledVector(Fw, -0.02 * m), HG.clone().addScaledVector(Fw, -0.06 * m)] : [HG.clone().addScaledVector(Fw, 0.02 * m), HG.clone().addScaledVector(Fw, -0.02 * m), v1, mi, von], () => ar);
       if (this.S) { const q = this.weit, a0 = HG.clone().addScaledVector(Fw, -0.035 * m), a1 = HG.clone().addScaledVector(Fw, -0.065 * m), nk = new V(...knick); this.B.setze([a0, a1], 0.034 * q); this.S.setze([a1, v1.clone().lerp(von, 0.12).addScaledVector(nk, 0.35), mi, von], (w) => (0.034 + 0.03 * Math.min(1, w * 1.3)) * q); } }

@@ -12,3 +12,5 @@ Echt: 2006 wurde in London ein Mann, der zu einem Bewerbungsgespräch kam, mit e
 
 **Erster Kommentar (anheften):**
 A oder B? Und wer hat den Dinosaurier überall gesehen?
+
+**Titelbild** (in `arbeit/liveshow/src`, 1080 x 1920): `W=1080 node render.js liveshow_titel ORDNER 30 31`

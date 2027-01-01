@@ -8,7 +8,7 @@ while not os.path.isdir(W+'/film3d/fakten/sfx'): W=os.path.dirname(W)
 F=os.path.relpath(W+'/film3d/fakten/sfx',SA.O); A=os.path.relpath(W+'/film3d/audio/sfx',SA.O); C=os.path.relpath(os.environ.get('LIVESHOW_SOUNDS','/home/user/ref/sounds'),SA.O)
 c=lambda n,a,z: (C+'/'+n,a,z)
 Q={'herzschlag':[c('mensch-herzschlag_laut',.1,11.9)],'summen':[c('raum-trafo_brummen',.1,5.8)],'grollen':[c('effekt-beben',.3,3.9)],'explosion':[c('effekt-explosion_riesig',0,5)],'geschirr':[c('alltag-geschirr_bebt',0,.9),c('alltag-geschirr_bebt',1.1,2)],'birnen':[c('alltag-gluehbirnen_klirren',.1,.9)],
- 'sohle':[c('alltag-schuh_bremst',.2,.75)],'kritzel':[c('alltag-stift_schreibt',0,2.5)],'tupf':[c('alltag-pinsel_tupft_fell',0,.6)],'hauch':[c('mensch-hauch',0,.9)],'klett':[c('alltag-klettverschluss',.1,.7)],'hebel':[c('alltag-hebelschalter',0,.4)],'lampenauf':[c('effekt-leuchten',.5,4)],'kofferrollen':[c('alltag-viele_koffer_rollen',.1,2.6)],'rennen':[c('mensch-alle_rennen_raus',.1,1.2)],
+ 'sohle':[c('alltag-schuh_bremst',.2,.75)],'kritzel':[c('alltag-stift_schreibt',0,2.5)],'tupf':[c('alltag-pinsel_tupft_fell',0,.6)],'niesen':[c('mensch-niesen',0,.6)],'hauch':[c('mensch-hauch',0,.9)],'klett':[c('alltag-klettverschluss',.1,.7)],'hebel':[c('alltag-hebelschalter',0,.4)],'lampenauf':[c('effekt-leuchten',.5,4)],'kofferrollen':[c('alltag-viele_koffer_rollen',.1,2.6)],'rennen':[c('mensch-alle_rennen_raus',.1,1.2)],
  'tuerkrach':[c('effekt-tuerkrach',0,1)],'blaetter':[c('alltag-papier_schwer',0,1.3)],'keuchen':[c('mensch-held_atem',0,1.1),c('mensch-held_atem',1.6,2.8)],'murmelbett':[c('raum-menge_murmelt',0,9.9)],'flurbett':[c('alltag-amb_flur',0,12.8)],'werkzeug':[c('alltag-werkzeugkasten',.55,1.2)],'jacke':[c('alltag-stoff_jacke_2',.05,1),c('alltag-stoff_jacke_3',.05,1)],'klaps':[c('effekt-klaps_stoff',0,.3)],'funk':[c('alltag-funk',.3,.95)],'tuscheln':[c('mensch-tuscheln',.3,2.6)],
  'anstieg':[c('reel-metall_anstieg',.9,2.9)],'bass':[c('reel-bass_einschlag',.3,2.2)],'bumm':[c('reel-bumm_witz',0,1.3)],'streicher':[c('reel-klang_anstieg_am',.9,3.3)],
  'stahl':[(F+'/stahl_schlag',0,.28)],'dumpf':[(F+'/dumpf_weich',0,.22)],'gong':[(F+'/kabine_gong',0,1.3)],'knistern':[(F+'/strom_knistern',0,1.2)],'quietschend':[(F+'/quietschen',0,.35)],'ticken':[(A+'/uhr_tickt',0,2)],'tasse':[(A+'/tasse_laut',0,.5)]}
@@ -31,7 +31,7 @@ def b(name,von,bis,laut,art=None,**o):
     x={'name':name,'von':round(von,3),'bis':round(bis,3),'laut':laut}
     if art: x['optionen']={'art':art}
     x.update(o); L.append(x)
-fuenf=w('Fünf'); rennt=w('rennt'); sind=w('Sind',1); sind=nach('sind',rennt); peterE=nachE('Peter',sind); nickst=w('nickst'); gross=w('Großer'); fehlerE=e('Fehler'); zieht=w('zieht'); puder=w('Nase')-.12; mik=w('Mikrofon')-.42; licht=w('Licht'); an=nach('an',licht); peter=nach('Peter',an); forsch=w('Vulkan-Forscher'); herr=w('Herr'); ausE=nachE('aus',herr); stille=w('Stille'); mill=w('Millionen'); duE=nachE('du',nach('sagst',mill)); naja=w('Na'); schreibt=w('schreibt'); sogar=w('sogar'); tunE=e('tun'); beruf=w('Beruf'); erst=w('Erst'); ganzen=w('ganzen')-.08; fliegt=w('fliegt'); mann=w('Mann'); ich=nach('ich',mann); zeigt=w('zeigt'); wer=nach('wer',zeigt); dasE=nachE('das',wer); wack=w('wackelt'); rot=w('rot'); rumms=w('Rumms'); starren=w('starren')-.1; woher=w('Woher'); woherE=nachE('das',woher); a_=nach('a',woherE); b_=nach('b',a_); was=nach('was',b_)
+fuenf=w('Fünf'); rennt=w('rennt'); sind=w('Sind',1); sind=nach('sind',rennt); peterE=nachE('Peter',sind); nickst=w('nickst'); gross=w('Großer'); fehlerE=e('Fehler'); zieht=w('zieht'); puder=w('Nase')-.12; mik=w('Mikrofon')-.42; licht=w('Licht'); an=nach('an',licht); peter=nach('Peter',an); forsch=w('Vulkan-Forscher'); herr=w('Herr'); ausE=nachE('aus',herr); stille=w('Stille'); mill=w('Millionen'); duE=nachE('du',nach('sagst',mill)); naja=w('Na'); schreibt=w('schreibt'); sogar=w('sogar'); tunE=e('tun'); beruf=w('Beruf'); erst=w('Erst'); ganzen=w('ganzen')-.08; rappel=w('fliegt'); fliegt=nach('Tür',rappel)-.06; mann=w('Mann'); ich=nach('ich',mann); zeigt=w('zeigt'); wer=nach('wer',zeigt); dasE=nachE('das',wer); wack=w('wackelt'); rot=w('rot'); rumms=w('Rumms'); starren=w('starren')-.1; woher=w('Woher'); woherE=nachE('das',woher); a_=nach('a',woherE); b_=nach('b',a_); was=nach('was',b_)
 # Betten
 b('murmelbett',0,fuenf-.05,-26,aus=.1); b('klangteppich',0,fuenf-.05,-20,'spannung',aus=.1)
 b('flurbett',fuenf,zieht+1.2,-25,aus=.8); b('klangteppich',fuenf,rennt-.1,-24,'ruhig',aus=.2)
@@ -50,7 +50,7 @@ k('sohle',-2,w('zu')-.3); k('keuchen',-9,peterE+.25,.9); k('funk',-14,peterE+.7,
 k('wusch',-1,zieht,h=.75); k('jacke',-5,zieht+.05,.7)
 t=zieht+.35; i=0
 while t<licht-.15: k('schritte',-8-(i%2)*1.5,t,art='stein',seed=i); t+=.244; i+=1
-k('kofferrollen',-13,zieht+1.0,2.2); k('wusch',-8,w('Einer')-.15); k('tupf',5,puder-.03,vorn=1); k('hauch',-3,puder+.02,vorn=1); k('tupf',3,w('Nase')+.1); k('wusch',-8,w('Einer',2)-.2,seed=1); k('wusch',-7,mik-.25,h=1.3); k('klett',0,mik+.36,vorn=1); k('klick',-3,mik+.5); k('boing',-9,w('Komisches')-.05,h=.8); k('kinderlachen',-17,w('Komisches')+.3,1.0); k('jacke',-2,licht-.22,.6,seed=1); k('wusch',-4,licht-.2,h=.65)
+k('kofferrollen',-13,zieht+1.0,2.2); k('wusch',-8,w('Einer')-.15); k('tupf',5,puder-.03,vorn=1); k('hauch',-3,puder+.02,vorn=1); k('luftholen',-8,w('Nase')+.08,.25); k('niesen',0,w('Nase')+.27,vorn=1); k('wusch',-8,w('Einer',2)-.2,seed=1); k('wusch',-7,mik-.25,h=1.3); k('klett',0,mik+.36,vorn=1); k('klick',-3,mik+.5); k('boing',-9,w('Komisches')-.05,h=.8); k('kinderlachen',-17,w('Komisches')+.3,1.0); k('jacke',-2,licht-.22,.6,seed=1); k('wusch',-4,licht-.2,h=.65)
 # 5 Live
 for i,d in enumerate((.1,.24,.36,.46,.54)): k('hebel',-2+i*.4,licht+d,h=.9+.05*i)
 k('lampenauf',-12,licht+.1,1.6); k('gong',-7,an+.25); k('wusch',-9,peter-.05); k('ding',-9,peter+.02,h=1.2); k('jacke',-7,forsch-.15,.5); k('stahl',-3,forsch+.42,vorn=1); k('dumpf',-4,forsch+.42); k('stuhl',-10,w('Alle')+.1); k('bass',-7,nach('an',w('Alle'))+.02,1.4)
@@ -61,14 +61,14 @@ k('stuhl',-10,naja+.1); k('kritzel',-4,schreibt,1.3); k('wusch',-8,sogar+.05); k
 # 8 Lueften
 k('werkzeug',-5,beruf+.02); k('jacke',-9,beruf+.1,.5); k('stahl',-10,w('lüften'),h=1.3); k('dumpf',-7,w('raus')); k('stahl',-5,ganzen+.33); k('wusch',-5,ganzen+.05); k('kofferrollen',-4,ganzen+.35,1.9); k('menge_erschrickt',-12,ganzen+.4)
 # 9 Der echte Professor
-k('tuerkrach',0,fliegt+.02,vorn=1); k('wusch',-4,fliegt,h=.8); k('rennen',-7,fliegt+.2,1.0); k('sohle',-5,mann-.05,h=1.1); k('dumpf',-3,mann+.05); k('blaetter',-3,mann+.05,1.2); k('keuchen',-5,mann+.9,.9); k('schreck',-10,w('Atem')-.1); k('keuchen',-9,ich+1.0,.5,seed=1); k('wusch',-8,zeigt+.1); k('wusch',-9,wer+.1,h=.8,seed=1); k('bumm',-5,dasE+.1); k('tropfen',-9,dasE+.85)
+k('dumpf',-4,rappel+.02); k('dumpf',-3,rappel+.47); k('tuerkrach',0,fliegt,vorn=1); k('wusch',-4,fliegt,h=.8); k('rennen',-7,fliegt+.2,1.0); k('sohle',-5,mann-.05,h=1.1); k('dumpf',-3,mann+.12); k('blaetter',-3,mann+.12,1.2); k('keuchen',-5,mann+.9,.9); k('schreck',-10,w('Atem')-.1); k('keuchen',-9,ich+1.0,.5,seed=1); k('wusch',-8,zeigt+.1); k('wusch',-9,wer+.1,h=.8,seed=1); k('bumm',-5,dasE+.1); k('tropfen',-9,dasE+.85)
 # 10 Beben
 t=wack+.05; i=0
 while t<rumms-.1: k('stahl',-11+1.2*i*.6,t,h=1.3+.1*(i%3)); t+=.155+.03*(i%3); i+=1
 k('geschirr',-4,wack+.1,.9); k('birnen',-6,wack+.5); k('geschirr',-4,rot-1.0,.8,seed=1); k('anstieg',-6,rumms-1.75,1.7,aus=.04)
 k('explosion',1,rumms,2.6,vorn=1,aus=1.2); k('bass',0,rumms,1.9); k('birnen',-3,rumms+.1); k('stahl',0,rumms+.4,h=.9); k('stahl',-4,rumms+.64); k('stahl',-8,rumms+.8); k('menge_erschrickt',-7,rumms+.3); k('geschirr',-7,rumms+.5,.9)
 k('wusch',-9,starren+.1); k('tropfen',-10,starren+.9); k('stahl',-11,woher+.2); k('herzschlag',-9,woherE+.1,1.3,ein=.1,aus=.2); k('ticken',-10,woherE+.2,1.1)
-k('gong',-7,a_-.08); k('gong',-7,b_-.08,h=.84); k('streicher',-9,E-2.15,2.05); k('stahl',-3,E-.5); k('bumm',-3,E-.5,.5)
+k('gong',-7,a_-.08); k('gong',-7,b_-.08,h=.84); k('streicher',-9,E-2.15,2.05); k('wusch',-10,a_-.3); k('wusch',-10,b_-.24,seed=1); k('stahl',-9,a_+.14); k('stahl',-9,b_+.14,h=1.1); k('wusch',-8,was-.1,h=.8); k('stahl',-5,was+.5); k('stahl',-9,was+.71,h=1.1); k('stahl',-4,was+1.0,h=.95); k('bumm',-3,E-.5,.5)
 json.dump(L,open('../src/liveshow.ton.json','w'),ensure_ascii=False,indent=0)
 sys.argv=['mischen.py','liveshow','--sprache','de','--bild']; runpy.run_path('mischen.py',run_name='__main__')
 M='liveshow.de.mix.wav'
