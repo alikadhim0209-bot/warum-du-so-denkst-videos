@@ -57,8 +57,8 @@ S = Sammlung `zentrale/sounds` im privaten Repo, H = Horror-Sammlung `klaenge/` 
 | E3 | 0:08,0 | `alltag-atem`, nur rechts | S | 20 % | der dritte Atem beginnt, kaum zu merken |
 | E4 | 0:11,5 | `effekt-summen` | S | 15 % | Brummen der Anzeige |
 | E5 | 0:14,4 | **Stille**, `herz_schneller` ganz leise | H | 25 % | du hältst die Luft an, fünf Schläge, genau auf den Zahlen |
-| E5 | 0:16,5 | `alltag-atem`, nur rechts | S | 55 % | eine Atemwolke über dem leeren Platz |
-| E5 | 0:18,3 | `alltag-atem`, nur rechts | S | 70 % | noch eine |
+| E5 | 0:17,6 | `alltag-atem`, nur rechts | S | 55 % | eine Atemwolke über dem leeren Platz |
+| E5 | 0:18,4 | `alltag-atem`, nur rechts | S | 70 % | noch eine |
 | E7 | 0:21,5 | **Stille** | – | – | 0,5 s vor dem Schlag, auch das Herz ist weg |
 | E7 | 0:22,2 | `reel-bass_einschlag`, `schreck_schlag_1`, `geigen_reissen_1` | S, H | **115 %** | **1. Schreck:** in der Scheibe sitzt er neben dir |
 | E8 | 0:24,5 | `alltag-wassertropfen`, `alltag-tropfen_blecheimer` | S | 60 % | Wasser prasselt auf etwas, das nicht zu sehen ist |
