@@ -1,0 +1,115 @@
+{
+ "stimme": "de-DE-nur-elevenlabs-enno",
+ "nachlauf": 1.1,
+ "quer": 1,
+ "saetze": [
+  {
+   "text": "Ein Mann bezahlt sein Mittagessen mit einem Bierdeckel. Und die Wirtin sagt: „Danke, stimmt so!“",
+   "enno": "[excited] Ein Mann BEZAHLT sein Mittagessen mit einem BIERDECKEL. [amused] Und die Wirtin sagt: „Danke, STIMMT SO!“"
+  },
+  {
+   "text": "Hinter ihr hängen Hunderte davon. Bierdeckel. Briefumschläge. Sogar eine alte Keksschachtel. Und alles ist Geld. Wie konnte das passieren?",
+   "enno": "[amazed] Hinter ihr hängen HUNDERTE davon. Bierdeckel. Briefumschläge. Sogar eine alte KEKSSCHACHTEL. [mysterious] Und alles ist GELD. [curious] Wie konnte DAS passieren?"
+  },
+  {
+   "text": "Irland, neunzehnhundertsiebzig. Ein ganz normaler Freitag. Da hängt an der Bank ein Zettel. Geschlossen! Die Angestellten streiken. Sie wollen mehr Lohn. Und zwar im ganzen Land.",
+   "enno": "[storytelling] IRLAND, neunzehnhundertsiebzig. Ein ganz normaler FREITAG. [curious] Da hängt an der Bank ein ZETTEL. [shocked] GESCHLOSSEN! [matter-of-fact] Die Angestellten STREIKEN. Sie wollen mehr LOHN. [surprised] Und zwar im GANZEN Land."
+  },
+  {
+   "text": "Jetzt stell dir das mal vor. Dein Lohn, dein Erspartes, alles liegt hinter dieser Tür. Wie lange reicht das, was du gerade in der Tasche hast?",
+   "enno": "[serious] Jetzt stell DIR das mal vor. Dein LOHN, dein ERSPARTES, alles liegt hinter DIESER Tür. [quietly] Wie LANGE reicht das, was du GERADE in der Tasche hast?"
+  },
+  {
+   "text": "Die Leute lachen noch. „Ach was. Das dauert höchstens eine Woche.“ Nach einer Woche ist die Tür zu. Nach einem Monat auch. Und in den Taschen klimpert es immer weniger.",
+   "enno": "[cheerful] Die Leute LACHEN noch. [dismissive] „Ach was. Das dauert höchstens eine WOCHE.“ [deadpan] Nach einer Woche ist die Tür ZU. Nach einem Monat AUCH. [worried] Und in den Taschen klimpert es immer WENIGER."
+  },
+  {
+   "text": "Nora hat eine kleine Kneipe im Dorf. Bei ihr gibt es Suppe, Limo und den neuesten Klatsch. Nora weiß alles. Wer fleißig ist. Wer flunkert. Und wer seiner Schwiegermutter noch einen Kuchen schuldet.",
+   "enno": "[warm] NORA hat eine kleine Kneipe im Dorf. Bei ihr gibt es Suppe, Limo und den neuesten KLATSCH. [mischievous] Nora weiß ALLES. Wer FLEISSIG ist. Wer FLUNKERT. [amused] Und wer seiner SCHWIEGERMUTTER noch einen KUCHEN schuldet."
+  },
+  {
+   "text": "Eines Abends kommt Liam, der Dachdecker. Fünf Kinder. Sein Chef hat ihm den Lohn gegeben. Aber nur als Scheck. Ein Zettel, für den es gerade nirgends Geld gibt. „Nora, ich kann heute nicht bezahlen.“",
+   "enno": "[storytelling] Eines Abends kommt LIAM, der Dachdecker. FÜNF Kinder. Sein Chef hat ihm den LOHN gegeben. [disappointed] Aber nur als SCHECK. Ein Zettel, für den es gerade NIRGENDS Geld gibt. [sad] „Nora, ich kann heute nicht BEZAHLEN.“"
+  },
+  {
+   "text": "Nora dreht den Scheck um. Sie kennt Liam, seit er laufen kann. Sie macht die Kasse auf. Und gibt ihm echtes Geld dafür.",
+   "enno": "[curious] Nora dreht den Scheck UM. [warm] Sie kennt Liam, seit er LAUFEN kann. [excited] Sie macht die KASSE auf. Und gibt ihm ECHTES Geld dafür."
+  },
+  {
+   "text": "Die ganze Kneipe wird still. „Und wenn der Scheck nichts wert ist?“, fragt einer. Nora zuckt mit den Schultern. „Dann weiß ich, wo er wohnt.“",
+   "enno": "[quietly] Die ganze Kneipe wird STILL. [skeptical] „Und wenn der Scheck NICHTS wert ist?“, fragt einer. [calm] Nora zuckt mit den Schultern. [dry] „Dann weiß ich, wo er WOHNT.“"
+  },
+  {
+   "text": "Am nächsten Tag ist die Schlange vor der Kneipe länger als früher vor der Bank.",
+   "enno": "[excited] Am nächsten Tag ist die SCHLANGE vor der KNEIPE länger als früher vor der BANK."
+  },
+  {
+   "text": "Aber jetzt hat Nora ein Problem. Die Kasse ist leer. Und der Bäcker will sein Geld. Also gibt sie ihm einfach Liams Scheck.",
+   "enno": "[serious] Aber jetzt hat Nora ein PROBLEM. Die Kasse ist LEER. Und der BÄCKER will sein Geld. [mischievous] Also gibt sie ihm einfach LIAMS SCHECK."
+  },
+  {
+   "text": "Der Bäcker gibt ihn dem Bauern. Für Mehl. Der Bauer gibt ihn der Tierärztin. Für seine kranke Kuh. Und die Tierärztin? Die braucht ein neues Dach. Und wer deckt im Dorf die Dächer? Liam!",
+   "enno": "[fast] Der BÄCKER gibt ihn dem BAUERN. Für MEHL. Der Bauer gibt ihn der TIERÄRZTIN. Für seine kranke KUH. [curious] Und die TIERÄRZTIN? Die braucht ein neues DACH. Und WER deckt im Dorf die Dächer? [excited] LIAM!"
+  },
+  {
+   "text": "Da hält Liam seinen eigenen Scheck wieder in der Hand. Einmal durchs ganze Dorf. Und alle sind bezahlt.",
+   "enno": "[amazed] Da hält Liam seinen EIGENEN Scheck wieder in der Hand. Einmal durchs GANZE Dorf. [happy] Und ALLE sind BEZAHLT."
+  },
+  {
+   "text": "Dann sind die Scheckhefte leer. Na und? Die Leute schreiben auf alles, was flach ist. Auf Umschläge. Auf Schachteln. Auf Bierdeckel. „Ich schulde dir zwei Pfund.“ Unterschrift. Fertig ist das Geld!",
+   "enno": "[disappointed] Dann sind die Scheckhefte LEER. [cheerful] Na UND? Die Leute schreiben auf ALLES, was FLACH ist. Auf UMSCHLÄGE. Auf SCHACHTELN. Auf BIERDECKEL. [slowly] „Ich schulde dir ZWEI Pfund.“ UNTERSCHRIFT. [excited] Fertig ist das GELD!"
+  },
+  {
+   "text": "Moment mal. Da kann doch jeder schummeln! Genau das denkt sich auch einer. Ein Fremder im feinen Anzug. Er legt einen Scheck auf den Tresen. Fünfzig Pfund! „Ich nehme es in bar, gnädige Frau.“",
+   "enno": "[skeptical] MOMENT mal. Da kann doch jeder SCHUMMELN! [mysterious] Genau DAS denkt sich auch einer. Ein FREMDER im feinen Anzug. Er legt einen SCHECK auf den Tresen. [amazed] FÜNFZIG Pfund! [smug] „Ich nehme es in BAR, gnädige Frau.“"
+  },
+  {
+   "text": "Nora lächelt. „Schöner Anzug. Und wer sind Sie?“ „Ein guter Freund vom Pfarrer.“ „Ach, wie schön!“, sagt Nora. „Der sitzt genau hinter Ihnen.“",
+   "enno": "[calm] Nora LÄCHELT. [sweetly] „SCHÖNER Anzug. Und WER sind SIE?“ [smug] „Ein guter Freund vom PFARRER.“ [delighted] „Ach, wie SCHÖN!“, sagt Nora. [dry] „Der sitzt genau HINTER Ihnen.“"
+  },
+  {
+   "text": "Der Fremde dreht sich um. Der Pfarrer winkt. So schnell ist noch keiner aus der Kneipe gerannt.",
+   "enno": "[slowly] Der Fremde dreht sich UM. [cheerful] Der Pfarrer WINKT. [laughing] So SCHNELL ist noch KEINER aus der Kneipe GERANNT."
+  },
+  {
+   "text": "Und genau das ist das Geheimnis. Die Bank kennt deine Zahlen. Aber Nora kennt dich.",
+   "enno": "[warm] Und genau DAS ist das GEHEIMNIS. Die Bank kennt deine ZAHLEN. [tender] Aber NORA kennt DICH."
+  },
+  {
+   "text": "Im ganzen Land machen sie es jetzt so. Rund elftausend Kneipen. Und zwölftausend Läden. Der Sommer geht vorbei. Die Kinder bekommen neue Schuhe. Die Kuh ist wieder gesund. Und keiner hat eine Bank gesehen.",
+   "enno": "[excited] Im GANZEN Land machen sie es jetzt so. Rund ELFTAUSEND Kneipen. Und ZWÖLFTAUSEND Läden. [storytelling] Der Sommer geht VORBEI. Die Kinder bekommen neue SCHUHE. Die Kuh ist wieder GESUND. [amused] Und KEINER hat eine BANK gesehen."
+  },
+  {
+   "text": "Nur einer sitzt jeden Abend ganz still in der Ecke. Declan. Sehr höflich. Sehr hungrig. Er bezahlt immer mit Bierdeckeln. Mit vielen Bierdeckeln. „Was arbeitest du eigentlich?“, fragt Nora. Declan wird knallrot. „Gerade … nichts.“",
+   "enno": "[mysterious] Nur EINER sitzt jeden Abend ganz STILL in der Ecke. DECLAN. Sehr HÖFLICH. Sehr HUNGRIG. Er bezahlt IMMER mit Bierdeckeln. [amused] Mit VIELEN Bierdeckeln. [curious] „Was ARBEITEST du eigentlich?“, fragt Nora. Declan wird KNALLROT. [nervous] „Gerade … NICHTS.“"
+  },
+  {
+   "text": "Im November hängt an der Bank ein neuer Zettel. Geöffnet! Nach mehr als sechs Monaten! Das ganze Dorf rennt los. Mit Körben. Mit Schubkarren. Und Nora schleppt einen riesigen Sack.",
+   "enno": "[storytelling] Im NOVEMBER hängt an der Bank ein NEUER Zettel. [excited] GEÖFFNET! Nach mehr als SECHS MONATEN! Das GANZE Dorf rennt los. Mit KÖRBEN. Mit SCHUBKARREN. [amused] Und Nora schleppt einen RIESIGEN Sack."
+  },
+  {
+   "text": "Sie kippt ihn auf den Schalter. Es raschelt. Es staubt. Und hinter dem Berg taucht ganz langsam ein Kopf auf.",
+   "enno": "[excited] Sie KIPPT ihn auf den Schalter. Es RASCHELT. Es STAUBT. [mysterious] Und hinter dem Berg taucht GANZ LANGSAM ein KOPF auf."
+  },
+  {
+   "text": "Declan!",
+   "enno": "[shocked] DECLAN!"
+  },
+  {
+   "text": "„Du? Du arbeitest in der Bank?“ Declan schluckt. Jeden einzelnen Zettel muss er jetzt nachrechnen. Und ganz oben liegt ein Bierdeckel. Mit seiner eigenen Unterschrift.",
+   "enno": "[stunned] „DU? DU arbeitest in der BANK?“ [amused] Declan SCHLUCKT. JEDEN einzelnen Zettel muss ER jetzt nachrechnen. [mischievous] Und ganz OBEN liegt ein BIERDECKEL. Mit seiner EIGENEN Unterschrift."
+  },
+  {
+   "text": "Es dauert Monate, bis alles sortiert ist. Manche Zettel sind wirklich nichts wert. Aber die allermeisten Leute bezahlen ihre Schulden. Bis zum letzten Bierdeckel.",
+   "enno": "[calm] Es dauert MONATE, bis alles sortiert ist. [serious] MANCHE Zettel sind wirklich NICHTS wert. [warm] Aber die ALLERMEISTEN Leute BEZAHLEN ihre Schulden. Bis zum LETZTEN Bierdeckel."
+  },
+  {
+   "text": "Und jetzt du. Stell dir vor, morgen machen alle Banken zu. Wer würde von dir einen Bierdeckel nehmen?",
+   "enno": "[warm] Und jetzt DU. [curious] Stell dir vor, MORGEN machen ALLE Banken zu. [slowly] WER würde von DIR einen Bierdeckel nehmen?"
+  },
+  {
+   "text": "Abends sitzt Declan wieder in der Ecke. Vor ihm dampft die Suppe. Stolz holt er einen nagelneuen Geldschein raus. Nora hält ihn gegen das Licht. Sie guckt ganz lange. „Hast du’s auch als Bierdeckel?“",
+   "enno": "[storytelling] Abends sitzt Declan WIEDER in der Ecke. Vor ihm dampft die SUPPE. [proud] STOLZ holt er einen NAGELNEUEN Geldschein raus. [curious] Nora hält ihn gegen das LICHT. Sie guckt GANZ lange. [deadpan] „Hast du’s auch als BIERDECKEL?“"
+  }
+ ]
+}
