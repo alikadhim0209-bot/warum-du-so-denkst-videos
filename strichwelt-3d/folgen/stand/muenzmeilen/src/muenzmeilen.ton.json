@@ -126,10 +126,10 @@
  {
   "wort": "Für",
   "nr": 1,
-  "versatz": 0.1,
+  "versatz": 0.88,
   "name": "alltag-scheine_zaehlen",
-  "laut": -15,
-  "dauer": 0.9
+  "laut": -14,
+  "dauer": 0.6
  },
  {
   "wort": "Und",
@@ -139,21 +139,21 @@
   "laut": -15
  },
  {
-  "wort": "Und",
+  "wort": "Für",
   "nr": 1,
-  "versatz": 0.11,
+  "versatz": 0.69,
   "name": "effekt-thud",
-  "laut": -4,
+  "laut": -6,
   "optionen": {
    "a": 0.65
   }
  },
  {
-  "wort": "Und",
+  "wort": "Für",
   "nr": 1,
-  "versatz": 0.15,
+  "versatz": 0.73,
   "name": "alltag-karton_muenzen_2",
-  "laut": -6
+  "laut": -8
  },
  {
   "wort": "dabei",
@@ -555,7 +555,7 @@
  {
   "wort": "Was",
   "nr": 1,
-  "versatz": 0.01,
+  "versatz": 0.055,
   "name": "effekt-thud",
   "laut": -5,
   "optionen": {
@@ -565,7 +565,7 @@
  {
   "wort": "Was",
   "nr": 1,
-  "versatz": 0.05,
+  "versatz": 0.095,
   "name": "alltag-karton_muenzen_2",
   "laut": -7
  },
@@ -812,13 +812,23 @@
  {
   "wort": "auf",
   "nr": 3,
-  "versatz": 0.35,
+  "versatz": 0.41,
   "name": "mensch-schmerzensschrei_alter_mann",
   "laut": -12,
   "optionen": {
    "a": 0.07
   },
   "dauer": 1.2
+ },
+ {
+  "wort": "auf",
+  "nr": 3,
+  "versatz": 0.86,
+  "name": "effekt-thud",
+  "laut": -12,
+  "optionen": {
+   "a": 0.65
+  }
  },
  {
   "wort": "Das",

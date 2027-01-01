@@ -103,8 +103,10 @@ export function zacken(sc, n = 6, weit = 4.4) { const M = new THREE.MeshBasicMat
 
 // ---------- Strasse ----------
 export function strasse(R, { autos = false } = {}) {
-  const o = vorstadt(R, { stimmung: 'tag', schatten: 22 }); fernwelt(o, { ort: 'vorstadt' }); leben(o, { ort: 'vorstadt', dichte: 0.55, autos: 0, raeder: 0, sperre: [[-14, 16, -7.9, 20]] }); o.punkte.schildKlein.zeige(false); kistenStoff(); muenzenStoff(); return o;
+  const o = vorstadt(R, { stimmung: 'tag', schatten: 22 }); fernwelt(o, { ort: 'vorstadt' }); leben(o, { ort: 'vorstadt', dichte: 0.55, autos: 0, raeder: 0, sperre: [[-14, 16, -7.9, 20]] }); o.punkte.schildKlein.zeige(false); kistenStoff(); muenzenStoff();
+  { const B = new Bau(o.W); for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) B.kasten('farbe', [0.86, GY, 0.64], [-0.1 + i * 0.89, GY / 2, 12.0 + j * 0.67], { c: (i + j) % 2 ? 0xd9d2c6 : 0xcac3b8 }); o.scene.add(B.fertig()); } return o; // Gehwegplatten im Rasen, damit Fuesse und Kisten ueber den Halmen stehen
 }
+export const GY = 0.17;
 export const EY = 0.34; // Verandaboden
 export function wagen(o, x = 3.4, z = 3.35) { const a = new Fahrzeug('lieferwagen', { farbe: 0xf4f1ea, text: 'PAKETE', schild: 'KISTE 1' }); a.g.position.set(x, 0, z); o.scene.add(a.g); return a; }
 // Gartenfahne mit Wasserzeichen
@@ -115,6 +117,8 @@ export function halte(f, k, cam, { h = 0.86, dx = 0, tiefe = 0.2, kipp = 0, dreh
   k.position.set(p.x, p.y + h, p.z).addScaledVector(d, tiefe).addScaledVector(re, dx); k.rotation.set(0, Math.atan2(d.x, d.z) + dreh, kipp, 'YXZ'); k.scale.set(1, 1, 1); k.visible = true; k.updateMatrixWorld(true);
   return { r: { ziel: k.localToWorld(new V(KB / 2 + 0.02, griff, 0.02)), form: 'faust', vor: true }, l: { ziel: k.localToWorld(new V(-KB / 2 - 0.02, griff, 0.02)), form: 'faust', vor: true } };
 }
+// Haende an eine schon gestellte Kiste
+export const halteNur = (k, form = 'faust') => { k.updateMatrixWorld(true); return { r: { ziel: k.localToWorld(new V(KB / 2 + 0.02, 0.16, 0.02)), form, vor: true }, l: { ziel: k.localToWorld(new V(-KB / 2 - 0.02, 0.16, 0.02)), form, vor: true } }; };
 // krumm: q 0..1, s = Blickseite im Bild (-1 links, 1 rechts, 0 frontal)
 export const krumm = (q, s = 0) => (s ? { neigung: s * 0.62 * q, kopfversatz: [s * 0.1 * q, -0.07 * q] } : { stoss: -0.34 * q, kopfversatz: [0, -0.1 * q] });
 
