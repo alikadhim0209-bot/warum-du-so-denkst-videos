@@ -89,8 +89,7 @@ def nelem():
 def rolf():
     f = Figur(dict(id='k1_umzug.rolf', name='Rolf', kopf=1.05, makro=dict(gender=1, age=.61, muscle=.70, weight=.66, height=.66), farben=dict()))
     f.striche_gesicht(); vollbart(f, ['#6b4c36', '#8a6c52', '#57402f', '#a99682']); f.augen(weiss='#f4eee6', licht=.10).mund(zahn='#efe8d8'); f.haar(dict(glatze=True, stirn=50, dicke=.02, farbe='#c99a7c', weich=1, kante=.1)); f.teile.pop('haare', None)
-    f.kleid('toigo_wool_pants', ['#4a5560']).kleid('toigo_ankle_boots_male', ['#4b3427']); tshirt(f, ORANGE, .02); hemdkr(f); f.fertig(AUS + 'rolf.glb')
-def hemdkr(f): kragenring(f, '#33404c', .24, 9, .66, .94); knopfleiste(f, '#33404c') if 0 else None
+    f.kleid('toigo_wool_pants', ['#4a5560']).kleid('toigo_ankle_boots_male', ['#4b3427']); tshirt(f, ORANGE, .02); f.fertig(AUS + 'rolf.glb')
 def timo():
     f = Figur(dict(id='k1_umzug.timo', name='Timo', kopf=1.05, makro=dict(gender=1, age=.45, muscle=.52, weight=.38, height=.62), farben=dict()))
     f.striche_gesicht().augen(weiss='#faf6ee', licht=.16).mund(zahn='#faf6ec'); f.haar(dict(weich=1, welle=.22, schwung=.1, stirn=34, pony=30, seite=6, hinten=-22, dicke=.20, farbe='#1d1512', reihen=5, breite=7, wild=1.5, kante=.4, scheitel=4, bausch=.3))
