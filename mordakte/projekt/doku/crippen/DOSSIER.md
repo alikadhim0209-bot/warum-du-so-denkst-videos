@@ -59,6 +59,9 @@ Einsetzen: Foto ansehen, Lizenz auf der Dateiseite bestätigen, unter dem Namen 
 
 Dann prüfen, dass kein Titel über einem Gesicht steht.
 
+## Prüfer (1.1.2027, eine Runde)
+Behoben: Arm am Anfang verrenkt (grob), „LAURENTIC“ angeschnitten. Offen und klein: Finger des Kapitäns an der Zeitung (fällt mit den Fotos 1 und 4 weg), der Lotse steht im Boot, statt hochzusteigen. Schild im Funkraum ist das vorgegebene Wasserzeichen.
+
 ## Anschluss-Liste
 Mann (cr1): dunkelgrauer Anzug, Melone, kein Bart. „Junge“ (cr2): brauner Anzug, karierte Mütze, kurze Haare. Kapitän (cr3): dunkelblaue Jacke, Kapitänsmütze, Schnurrbart. Funker (cr4): graublaue Uniformjacke, Kopfhörer. Lotse/Dew (cr5): dunkler Überzieher, Lotsenmütze, Schnurrbart. Gesichter frei erfunden.
 Licht: Tag, kühl, leichte Wolken; Funkraum Lampe warm; letzter Tag heller Morgen mit Dunst.
