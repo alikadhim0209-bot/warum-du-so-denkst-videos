@@ -21,6 +21,6 @@ enc() { ffmpeg -v error -y -framerate 30 -i $A/bilder/f_%05d.jpg -i $Z/stand/$K/
 if [ $ART = vorschau ]; then AUS=$Z/filme/${KL}_vorschau.mp4; GUT=$Z/arbeit/${K}_gut.mp4
   enc -preset medium -crf 27 -maxrate 3M -bufsize 6M -c:a copy $GUT
   MB=4.6; [ $N -gt 3000 ] && MB=14; VB=$(python3 -c "print(max(150,int($MB*8000/($N/30)-100)))")
-  ffmpeg -v error -y -i $GUT -vf "scale='if(gt(iw,ih),960,540)':-2" -c:v libx264 -preset slow -b:v ${VB}k -maxrate $((VB*2))k -bufsize $((VB*3))k -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart $AUS
+  ffmpeg -v error -y -i $GUT -vf "scale='if(gt(iw,ih),960,540)':-2" -c:v libx264 -preset slow -b:v ${VB}k -maxrate $((VB*2))k -bufsize $((VB*3))k -pix_fmt yuv420p -af volume=-1.5dB -c:a aac -b:a 96k -movflags +faststart $AUS
 else AUS=$Z/filme/$KL.mp4; enc -preset medium -crf 17 -maxrate 10M -bufsize 20M -c:a copy $AUS; fi
 [ -s $AUS ] && ffprobe -v error -show_entries format=duration,size:stream=width,height,nb_frames -of csv=p=0 $AUS && echo FERTIG
