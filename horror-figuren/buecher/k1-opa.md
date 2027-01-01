@@ -110,3 +110,7 @@ Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regi
 
 ## Nie im Bild
 Kein Blut, keine Waffe, keine Gewalt gegen Opa, kein Witz über Alter oder Vergessen. Kein Name und kein Zeichen eines echten Heims. Die Nummer stammt aus dem Bereich, der in Deutschland für Filme frei ist, und hat eine Ziffer zu viel. Kein Autozeichen, kein lesbares Kennzeichen. Das Auto steht die ganze Zeit, beide sind angeschnallt.
+
+## Beim Neurechnen mit echten Stimmen mit beheben (Abnahme Boss, 1.1.2027)
+- 0:22: Bei „Frag“ geht Opas Mund schon auf, während der Finger noch davor ist. Erst Finger weg, dann sprechen.
+- Ab 1:04: Die Haare der Doppelgängerin wirken im Rückspiegel rotbraun, bei der echten fast schwarz. Gleicher Ton, damit man sie sofort als dieselbe Frau erkennt.
