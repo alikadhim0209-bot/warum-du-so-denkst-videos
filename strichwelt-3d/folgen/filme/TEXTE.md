@@ -110,3 +110,11 @@ Weggelassen: der zweite Teil der Zweihundert-Stunden-Erklärung, die Studie zum 
 **Beschreibung:** „Ach, das bisschen Abwasch!“ Ein einziger Satz, und Mama legt den Schwamm hin. Fünf Tage später gibt es Nudeln vom Schraubenzieher, Ei vom Frisbee, und der Topf hat geblinzelt. Nur Mama hat nie Hunger. Warum bloß? (Die Geschichte ist erfunden.)
 **Erster Kommentar:** Welche Arbeit sieht bei euch zu Hause keiner? 🧽 Schreib sie in die Kommentare! Lass ein Like da, teile das Video mit dem, der nie abspült, und abonniere den Kanal.
 **Titelbild:** Bild aus dem Film (Sekunde 4,9). Text: „MAMA STREIKT!“
+
+---
+
+## ostsee (01.01.2027, Hochformat, 1:05, für Die Psyche, Stimme fehlt noch)
+**Titel:** Papa fragt NIE nach dem Weg. Dann kommt das Meer
+**Beschreibung:** „Das hab ich im Gefühl!“, sagt Papa und wirft das Navi nach hinten. Neun Stunden später steht die Familie am Wasser. Nur ist das nicht die Ostsee. Und warum hat Mama einen Sonnenhut und ein Italienischbuch dabei? (Die Geschichte ist erfunden.)
+**Erster Kommentar:** Wer fragt bei euch nie nach dem Weg? 🚗 Schreib es in die Kommentare! Lass ein Like da, teile das Video mit genau dieser Person und abonniere den Kanal.
+**Titelbild:** Bild aus dem Film (Sekunde 3,7). Text: „FALSCHES MEER!“

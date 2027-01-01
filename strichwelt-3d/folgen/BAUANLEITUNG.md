@@ -50,5 +50,7 @@ Kein git, kein Netz, kein ElevenLabs, nichts veroeffentlichen. Nur eigene Progra
 - Alle schauen genau in die Kameramitte. Nach einer Frage ein bis zwei Sekunden warten.
 - Nichts, was wie ein echter Anruf, eine Warnung oder ein Bedienfeld vom eigenen Handy des Zuschauers aussieht.
 
+- Testskripte und Testbilder immer in einen eigenen Unterordner des Scratchpads legen (Name = Kuerzel), nie direkt hinein: andere Helfer arbeiten gleichzeitig.
+
 ## Bericht an mich (kurz, hoechstens 200 Woerter)
 Dateien, Laenge, Messwerte, Wasserzeichen mit Sekunden, was nicht perfekt ist (ehrlich), `Gelernt: Fehler -> so von Anfang an` (hoechstens 3).

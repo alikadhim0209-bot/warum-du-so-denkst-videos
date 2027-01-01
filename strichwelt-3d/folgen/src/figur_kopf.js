@@ -880,7 +880,7 @@ export function malKopf(c, K, look) {
       }
   }
   // Fahrtwindspitzen: spitz auslaufende Straehnen auf der Leeseite, eine gemeinsame Kontur, darauf die Farbe
-  if (H && S.wind && F.art !== 'kranz' && F.art !== 'stoppel') {
+  if (H && Math.abs(S.wind) > 0.4 && F.art !== 'kranz' && F.art !== 'stoppel') {
     const s = Math.sign(S.wind), k = Math.abs(S.wind), Z = [], R = (w, q) => [Math.cos(w) * q, Math.sin(w) * q];
     for (let i = 0; i < 6; i++) {
       // Straehne: breit am Kopf, nach Lee geschwungen, spitz; die unteren sind kuerzer
