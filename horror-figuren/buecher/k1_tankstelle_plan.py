@@ -38,7 +38,7 @@ E = [
   'Auf seiner Brust das Schild **„UWE“. Es liegt schief über einem anderen Schild (H1).** Dein Blick geht hoch zu seinem Gesicht. **Er lächelt zum ersten Mal.**',
   'Er hält still.','falsches Lächeln','Stille nach der Frage'),
  (.55,1.15,'halb',[('uwe','Suchen Sie etwas?','das Lächeln bleibt in der Stimme',0)],
-  'Dein Blick sinkt neben die Theke. Hinter der Klapptür liegt **ein nasser Straßenschuh** auf der Seite, daneben die Spitze vom zweiten.',
+  'Dein Blick sinkt neben die Theke. Hinter der Klapptür liegt **ein Paar nasse Straßenschuhe**, einer davon umgekippt.',
   '–','–','ein Tropfen, tiefer Ton'),
  (.95,.70,'nah',[('uwe','Jetzt ist er ausgestiegen.','ohne Betonung',0)],
   'Der Bildschirm: Der Beifahrersitz ist **leer**, die Autotür steht offen. Die Uhr im Bild: {uhr}.',
