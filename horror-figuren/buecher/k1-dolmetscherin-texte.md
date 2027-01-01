@@ -32,4 +32,5 @@ Das Wasserglas steht von Anfang an da. Bei welchem Glas ist es dir aufgefallen?
 - Keinen zweiten Teil versprechen.
 
 ## Dateien
-- Der stumme Film und das Titelbild folgen (Repo `fertige-videos`, Ordner `horror-k1/`).
+- Stummer Film (7:02,9): https://raw.githubusercontent.com/alikadhim0209-bot/fertige-videos/959a4afec06bb9bb0ec3c5aeb8639b4a9a87d181/horror-k1/dolmetscherin-stumm.mp4
+- Titelbild: https://raw.githubusercontent.com/alikadhim0209-bot/fertige-videos/959a4afec06bb9bb0ec3c5aeb8639b4a9a87d181/horror-k1/dolmetscherin-titelbild.jpg
