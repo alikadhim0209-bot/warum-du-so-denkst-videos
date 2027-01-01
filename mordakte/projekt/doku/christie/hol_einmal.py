@@ -13,5 +13,6 @@ if not all(v['datei'] in I for v in L):
     for k,v in I.items():print(k,'|',v.get('LicenseShortName'),'|',v.get('Artist'),'|',v['w'],v['h'],'|',v.get('DateTimeOriginal'),'|',v.get('ImageDescription','')[:150])
 for v in L:
     f=f"christie/roh/{v['name']}.jpg";x=I.get(v['datei'])
+    if x and not os.path.exists(f) and not x['url'].startswith('https://upload.wikimedia.org/'):print('übersprungen, Host hier gesperrt:',f);continue
     if x and not os.path.exists(f):time.sleep(8);b=get(x['url']);open(f,'wb').write(b);print(f,len(b))
-print('ALLE DA')
+print('FERTIG')
