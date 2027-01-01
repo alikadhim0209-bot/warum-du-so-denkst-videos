@@ -49,7 +49,7 @@ Kanal Horror Stories (@horror.storys_22). **Es gibt noch keinen Ton, der Film is
 2. `python3 buecher/k1_supermarkt_plan.py` und `… --json <ordner>/plan.json`.
 3. Danach alle Einstellungen neu rechnen.
 
-@@TEST@@
+Geprüft mit einer erfundenen Zeitendatei (jeder Satz 15 % länger): Film 1:18,9 statt 1:10,8, kein Satz läuft aus seiner Einstellung, von jeder Einstellung ein Bild kurz vor Schluss angesehen, Zahlen und Untertitel passen.
 
 ## Geräusche
 „Sammlung“ = `zentrale/sounds` im privaten Repo. Nach Namen ausgesucht, **noch nichts angehört**. Klangdateien nie in dieses öffentliche Repo legen. Stärke: 100 % = so laut wie Birtes Sprechstimme. Keine Musik, das Grollen und die Stille tragen den Film.
