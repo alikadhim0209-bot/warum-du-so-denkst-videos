@@ -33,10 +33,10 @@ const pool = (plan) => ({ id: 'pool', ab: plan.an('Und Bodo') - 0.07, bau(R, pla
   return { scene: b.scene, look: b.look, cam, zeige(t) {
     const i = schnitte(cam, [[S.ab, [[S.ab, [12.9, 2.5, 4.6], [12.25, 0.05, -0.2], 52], [tS, [12.6, 1.2, 3.9], [12.3, 0.1, 0.3], 46], [t2, [12.45, 0.95, 3.1], [12.3, 0.2, 0.45], 42]]], [t2, [[t2, [12.25, 1.0, 4.7], [11.85, 0.5, 1.0], 54], [tT, [12.2, 1.0, 4.55], [11.85, 0.5, 1.0], 52], [tU + 0.5, [12.25, 0.95, 4.4], [11.9, 0.45, 1.0], 50], [S.bis, [12.35, 0.85, 3.5], [12.2, 0.22, 0.3], 46]]]], t);
     h.stand({ fress: 1, busch: 1, front: 60, glut: 0.15 });
-    const wip = 0.025 * Math.sin(t * 2.1), z = t - tU, erk = weich(tU - 0.05, tU + 0.2, t), kipp = weich(tU + 0.5, tU + 0.9, t); b.setz(bodo, BX, i ? 0.25 : BZ, -1.17 + wip);
+    const wip = 0.045 * Math.sin(t * 2.6), z = t - tU, erk = weich(tU - 0.05, tU + 0.2, t), kipp = weich(tU + 0.5, tU + 0.9, t); b.setz(bodo, BX, i ? 0.25 : BZ, -1.17 + wip);
     bodo.zeige({ haltung: 'steht', arme: 'haengt', gesicht: i === 0 ? { augen: t > tS - 0.1 && t < tS + 0.25 ? 'zu' : 'offen', brauen: 'traurig', mund: 'klein' } : erk < 0.5 ? { augen: 'offen', brauen: 'traurig', mund: 'klein' } : { augen: 'halb', brauen: 'normal', mund: 'wellig' }, gier: i ? -0.6 * weich(tT - 0.1, tT + 0.2, t) * (1 - kipp) : 0, blick: i ? [-0.8 * weich(t2 + 0.3, t2 + 0.6, t) * (1 - kipp), 0.1] : [0, 0], brille: null, vorne: russ, raum: 0.7, bodenschatten: false, blinzeln: i === 0 }, cam, t);
-    const P = [{ x: GX, z: GZ - 0.5, r: -0.5, ground: 0.12, hang: false, s: 1.14, fell: 0, saat: 3, name: 'dieb', fein: 1, kau: 1, kopf: 0.12 + 0.05 * Math.sin(t * 1.7), dreh: -0.45 + 0.5 * weich(tT, tT + 0.3, t) - 0.35 * kipp, schwanz: 1, ohr: 0.3 }]; b.H.zeige(i ? P : [], cam, t);
-    if (i) hose.zeige({ M: H.aufKopf(b.H, 'dieb'), ...H.KOPFHOSE(1) }, t); else hose.zeige({ an: false }, t); h.ringe.value.set(BX - 13.7, (i ? 0.25 : BZ) + 1, 0, 0.3); h.zeige(t, cam);
+    const P = [{ x: GX, z: GZ - 0.5, r: -0.5, ground: 0.12, hang: false, s: 1.14, fell: 0, saat: 3, name: 'dieb', fein: 1, kau: 1, kopf: 0.12 + 0.1 * Math.sin(t * 2.6), neig: 0.08 * Math.sin(t * 1.9), dreh: -0.45 + 0.5 * weich(tT, tT + 0.3, t) - 0.35 * kipp, schwanz: 1, ohr: 0.3 }]; b.H.zeige(i ? P : [], cam, t);
+    if (i) hose.zeige({ M: H.aufKopf(b.H, 'dieb'), ...H.KOPFHOSE(1), weh: 0.02 }, t); else hose.zeige({ an: false }, t); h.ringe.value.set(BX - 13.7, (i ? 0.25 : BZ) + 1, 0, 0.3); h.zeige(t, cam);
   } };
 } });
 export const teil3 = (plan) => [museum(plan), pool(plan)];
