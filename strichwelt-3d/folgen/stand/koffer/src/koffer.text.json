@@ -1,0 +1,114 @@
+{
+ "titel": "Ein FREMDER gibt dir seinen KOFFER. Dann KLOPFT es von innen",
+ "thema": "Ich-Perspektive, der Zuschauer ist „du“. Fremder (hektisch), Oma mit Strickzeug, Schaffner (ruhig, streng). Ein Zugwagen.",
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 0.9,
+ "held": {
+  "besetzung": {
+   "held": {
+    "krawatte": null,
+    "fliege": null,
+    "bart": null,
+    "brille": {
+     "art": "rund"
+    },
+    "haar": "zottel",
+    "haarfarbe": "#4a3526",
+    "kleidung": "anzug",
+    "farbe": "#8a6a45",
+    "hose": "#5a4630"
+   }
+  }
+ },
+ "fakten": "Alles erfunden. Keine Anspielung auf Bomben: kein Ticken, keine Drähte, kein Alarm. Der stille Hinweis ist die bunte Feder (Papagei), er steht nicht im Text und nicht in der Beschreibung. In den ersten Kommentar: „A oder B? Und wer hat gesehen, was aus dem Koffer fiel?“ Ein zweiter Film zeigt die häufigste Antwort, nur wenn der Test gut läuft.",
+ "saetze": [
+  {
+   "text": "„Hier! Nur zwei Minuten. Lass ihn nicht los!“ Und schon hast du einen fremden Koffer in der Hand.",
+   "enno": "[tense] „HIER! Nur ZWEI Minuten. Lass ihn NICHT los!“ [shocked] Und schon hast DU einen FREMDEN Koffer in der Hand.",
+   "bild": "Bild 1: Fremder ganz nah, schaut genau in die Kamera, drückt uns den alten Koffer entgegen. Unsere Hand greift den Griff. Haken-Schrift 2 s: LASS IHN NICHT LOS.",
+   "pause": 0.25
+  },
+  {
+   "text": "Der Mann springt aus dem Zug. Die Türen gehen zu. Der Zug fährt los. Mit dir. Und mit seinem Koffer.",
+   "enno": "[excited] Der Mann SPRINGT aus dem Zug. Die TÜREN gehen zu. Der ZUG fährt los. [dryly] Mit DIR. Und mit SEINEM Koffer.",
+   "bild": "Schneller Blick zur Tür, sie schließt vor der Nase, Ruck beim Anfahren, Blick hinunter auf den Koffer in unserer Hand."
+  },
+  {
+   "text": "Draußen rennt er neben dem Fenster her und ruft. Du verstehst nur ein Wort: „Nicht!“",
+   "enno": "[tense] Draußen RENNT er neben dem Fenster her und RUFT. [whispers] Du verstehst nur EIN Wort: [shouting] „NICHT!“",
+   "bild": "Blick durchs Fenster, er rennt, Scheibe beschlägt, Bahnsteig endet, er verschwindet hinter einem Pfeiler.",
+   "pause": 0.3
+  },
+  {
+   "text": "Nicht was? Nicht loslassen? Nicht aufmachen? Da bewegt sich der Koffer.",
+   "enno": "[curious] Nicht WAS? Nicht LOSLASSEN? Nicht AUFMACHEN? [suspenseful] Da BEWEGT sich der Koffer.",
+   "bild": "Langsam hinunter zum Koffer auf unseren Knien. Stille, nur Schienen. Ein kleiner Ruck.",
+   "pause": 0.55
+  },
+  {
+   "text": "Erst ein Ruck. Dann ein Klopfen. Von innen! Die Oma gegenüber lässt das Strickzeug sinken. „Ist das Ihrer?“",
+   "enno": "[whispers] Erst ein RUCK. Dann ein KLOPFEN. [shocked] Von INNEN! [suspenseful] Die OMA gegenüber lässt das STRICKZEUG sinken. [curious] „Ist das IHRER?“",
+   "bild": "Delle im Leder von innen, genau auf „Klopfen“. Hoch zur Oma, sie schaut genau in die Kamera.",
+   "pause": 1.3
+  },
+  {
+   "text": "Alle schauen dich an. Du sagst nichts?",
+   "enno": "[whispers] ALLE schauen DICH an. [curious] Du sagst NICHTS?",
+   "bild": "Der ganze Wagen dreht sich zu uns. 1,5 s Blick und Stille nach „Du sagst nichts?“. Oma rutscht genau zwei Plätze.",
+   "pause": 1.5
+  },
+  {
+   "text": "„Aha“, sagt die Oma und rutscht zwei Plätze weiter.",
+   "enno": "[dryly] „AHA“, sagt die Oma [amused] und rutscht ZWEI Plätze weiter.",
+   "bild": "(gehoert zum Satz davor)",
+   "pause": 0.3
+  },
+  {
+   "text": "Jetzt zieht der Koffer an deiner Hand. Richtung Tür! Du hältst fest. Er zieht stärker.",
+   "enno": "[tense] Jetzt ZIEHT der Koffer an DEINER Hand. [shocked] Richtung TÜR! [tense] Du hältst FEST. Er zieht STÄRKER!",
+   "bild": "Stärkster Moment, 5 bis 6 s: Koffer schleift uns durch den Gang, beide Hände am Griff, Füße rutschen, Leute ziehen die Beine ein. Aus dem Spalt fällt eine bunte Feder (nicht erwähnen).",
+   "pause": 0.35
+  },
+  {
+   "text": "„Die Fahrkarten, bitte!“ Der Schaffner. Er schaut auf dich. Er schaut auf den Koffer. „Und was ist da drin?“",
+   "enno": "[annoyed] „Die FAHRKARTEN, bitte!“ [suspenseful] Der SCHAFFNER. Er schaut auf DICH. Er schaut auf den KOFFER. [curious] „Und WAS ist da DRIN?“",
+   "bild": "Koffer stoppt an zwei blank geputzten Schuhen, Blick wandert hoch, sehr großer Schaffner, schaut genau in die Kamera.",
+   "pause": 1.3
+  },
+  {
+   "text": "Da klingelt es in deiner Jacke. Das ist nicht dein Handy. Der Fremde keucht: „Egal, was er sagt, mach nicht auf!“",
+   "enno": "[suspenseful] Da KLINGELT es in deiner JACKE. [whispers] Das ist NICHT dein Handy. [tense] Der Fremde KEUCHT: „EGAL, was er SAGT, mach NICHT auf!“",
+   "bild": "Hand zieht ein altes Klapphandy mit Aufkleber heraus, klappt es auf, hält es ans Ohr (am Bildrand). Kein nachgemachter Anruf-Bildschirm.",
+   "pause": 0.35
+  },
+  {
+   "text": "Was wer sagt? Da flüstert es aus dem Koffer: „Ist der Verrückte weg? Dann mach auf. Schnell!“",
+   "enno": "[curious] Was WER sagt? [whispers] Da FLÜSTERT es aus dem KOFFER: [whispers] „Ist der VERRÜCKTE weg? Dann mach AUF. SCHNELL!“",
+   "bild": "Alles still. Ganz nah an den dunklen Spalt des Koffers, zwei Augen blinken auf. Nicht zeigen, wer es ist.",
+   "pause": 0.35
+  },
+  {
+   "text": "Der Schaffner greift nach dem Griff. Gleich hält der Zug. A: Du machst auf. B: Du gibst ihn ab. Was machst du?",
+   "enno": "[tense] Der SCHAFFNER greift nach dem GRIFF. Gleich HÄLT der Zug. [curious] A: Du machst AUF. B: Du gibst ihn AB. [whispers] Was machst DU?",
+   "bild": "Schaffner, Oma, Koffer, alle schauen in die Kamera. A und B als zwei Schilder der Welt (Haltestellen-Anzeige), genau auf dem Wort. Sofort Ende, Koffer ruckt noch einmal. Schließt an Bild 1 an: eine Hand streckt sich uns entgegen."
+  }
+ ],
+ "pruefung": {
+  "beweis": "Ich-Perspektive mit Wahl am Ende: lief bei Vorbildern von Ali stark (viral.md, signalost0), bei uns „Spiel mit“ (IG 137.000). Test für Ali.Clips, Auftrag vom 1.1.2027",
+  "ein_satz": "Ein Fremder gibt dir seinen Koffer, und darin klopft es",
+  "sekunde_0_bis_3": "„Hier! Nur zwei Minuten. Lass ihn nicht los!“ Und schon hast du einen fremden Koffer in der Hand.",
+  "wendung": "Nicht der Koffer ist das Rätsel, sondern wem du glaubst: dem Mann oder der Stimme darin",
+  "allein_stark": "ja"
+ },
+ "plan": {
+  "thema": "Fremder Koffer im Zug",
+  "blickwinkel": "Wenn zwei dich warnen, weißt du erst recht nicht, wem du glaubst",
+  "ort": "ein Zugwagen",
+  "form": "Ich-Perspektive, Zeit läuft",
+  "geschichte": "Du willst nur ankommen, der Koffer will raus",
+  "was_bleibt": "A oder B?",
+  "ausloeser": "Reizen: man will mitstreiten"
+ }
+}
