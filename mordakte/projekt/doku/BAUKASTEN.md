@@ -135,3 +135,11 @@ Neue Titel und Schlagwörter: `TITEL_NEU.md`. `thumb/bau.mjs` kann jetzt `halb` 
 - `anfang/bau.py` schreibt `<film>_a/plan.json` mit neuen Schnitten bis zu einem alten Schnitt (dort sitzt ein Schlüsselbild), `render.mjs <film>_a` rechnet nur diese Sekunden, `anfang/kleb.sh <film> <ende> <bilder>` klebt sie verlustfrei vor den alten Film und mischt Schlag und leises Wischen dazu. Stimme, Länge und Kapitelzeiten bleiben gleich.
 - Haken-Schrift: Einblendung `typ:'haken'` (Zeilen `z`, ab Bild 0 sichtbar, nie über ein Gesicht legen).
 - Näher heran ohne neue Szene: `zo:[zoom,mitteX,mitteY,tempo]` bei einer 3D-Szene.
+
+## Notiz 1.1.2027 (über die Videozentrale ausgerichtet, nicht direkt von Ali)
+- Lange Videos nicht mehr in kleine Teile oder Shorts schneiden, auf allen Kanälen. Eigene Kurzfilme zu einem Fall bleiben erlaubt. Die 38 alten Ausschnitte bleiben Entwürfe.
+- Ein zweiter Mordakte-Chat (Konto 1) arbeitet mit. Vor jedem neuen Fall in `zentrale/tausch/produktion-k1.md` (Repo Claude-AI) nachsehen. Hier bleiben: Rebecca, Lizzie Borden, Flight 19, Mary Celeste, Schwarze Dahlie, Isdal-Frau, Ötzi, Rafah, Geiseln.
+- Nur Geschichten, keine Erklärvideos (echte Fälle zählen als Geschichten). Ich-Perspektive gilt nicht für Mordakte.
+- Vor jedem neuen Film die Fünf-Punkte-Prüfung in `zentrale/viral.md`, Titel höchstens 55 Zeichen. Uhrzeiten legt die Zentrale fest.
+- Videos, die Ali selbst schickt: 1zu1 mit deutschem Skript und seinem Stil, Fakten echt und belegt.
+- Konto 1 baut: Anna Anderson, Rudolf Diesel, Crippen.
