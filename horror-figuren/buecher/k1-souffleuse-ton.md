@@ -8,6 +8,8 @@
 - **Flüstern** immer dicht am Ohr, ohne Hall. Bruno über Lautsprecher: schmal, mit Saalhall.
 - **Es fehlt in der Sammlung:** ein einzelnes trockenes Händeklatschen (30) und ein Nagel, der auf Holz fällt (74). Notlösung für 30: ein Schlag aus `effekt-applause` herausschneiden.
 - Musik ist nicht ausgesucht.
+- **Fünf Klänge aus `zentrale/sounds/reel-….mp3`:** `kamerablitz` beim Wechsel unter die Bühne (49), `metall_anstieg` vor der Stille zum 5. Schreck (63), `bass_einschlag` direkt vor der Auflösung (72), `klang_uebergang_am` und `klang_klavier_a` beim Freikommen (75, 76). Kein Witz-Klang.
+- **Titelkarten** (Sekunde 0, Einstellung 13, 36, 49, 62) bleiben ohne eigenen Klang, damit sie die Stimmen nicht stören.
 
 <!--BILDER-->
 | Nr. | ab | Was man hört | Sekunde · Klang · Stärke |
@@ -60,7 +62,7 @@
 | 46 | 4:04,7 | Tür, dann nichts | 4:05,0 · tuer_knarrt · 3<br>4:05,9 · (Stille) · 0 |
 | 47 | 4:09,6 | Herz wird ruhig und schwer | 4:09,6 · herzschlag · 3 |
 | 48 | 4:17,0 | Seile ächzen, ihre Schritte weit weg | 4:17,0 · mast_aechzt_1 · 2<br>4:19,4 · alltag-leiter_klappert · 2 |
-| 49 | 4:21,4 | Sprossen knarren, Staub rieselt | 4:21,4 · turm_schritt_holz · 3<br>4:22,9 · atem_schacht_2 · 2 |
+| 49 | 4:21,4 | Sprossen knarren, Staub rieselt | 4:21,4 · reel-kamerablitz · 3<br>4:21,4 · turm_schritt_holz · 3<br>4:22,9 · atem_schacht_2 · 2 |
 | 50 | 4:26,2 | Kissen atmet auf | 4:26,7 · stoff · 2 |
 | 51 | 4:30,2 | Finger auf Holz, Flüstern schwillt an | 4:30,2 · fluestern_1, schwillt an · 3 |
 | 52 | 4:38,4 | ihr Atem | 4:38,4 · atem_frau · 2 |
@@ -74,7 +76,7 @@
 | 60 | 5:23,2 | Chor, darunter ihr Herz | 5:23,2 · fluestern_4 · 5<br>5:23,2 · herzrasen_handy · 3 |
 | 61 | 5:27,3 | Tür kracht auf, Chor reißt ab | 5:27,3 · tuer_knallt (alles andere reißt ab) · 5 |
 | 62 | 5:33,0 | Schritte, Schluchzen | 5:33,0 · schritt_holz_1, mehrmals · 3 |
-| 63 | 5:36,6 | Faden knarzt, Haut | 5:37,1 · alltag-seil_spannt · 3 |
+| 63 | 5:36,6 | Faden knarzt, Haut | 5:37,6 · reel-metall_anstieg (bricht mit dem Schnitt ab) · 3<br>5:37,1 · alltag-seil_spannt · 3 |
 | 64 | 5:40,1 | **erst Stille, dann 5. Schreck:** Lautsprecher knackt, tiefer Schlag | 5:40,1 · (Stille) · 0<br>5:41,0 · sprechanlage_1 + schlag_tief · 5 |
 | 65 | 5:44,6 | nur ihr Atem | 5:44,6 · atem_frau · 2 |
 | 66 | 5:47,6 | Flüstern und Männeratem übereinander | 5:47,6 · atem_mann · 3 |
@@ -83,11 +85,11 @@
 | 69 | 6:00,9 | alles verstummt auf ihren Satz | 6:00,9 · (Stille) · 0 |
 | 70 | 6:06,2 | Tropfen, Papier weicht auf | 6:06,2 · wassertropfen_1 · 3<br>6:06,7 · kehle_gurgeln_1 · 4 |
 | 71 | 6:10,6 | fast still | 6:10,6 · spannung_steigt · 2 |
-| 72 | 6:18,2 | **Stille**, dann nur diese Stimme | 6:18,4 · alltag-messbrett_klack · 4<br>6:19,5 · alltag-holzklotz · 4 |
+| 72 | 6:18,2 | **Stille**, dann nur diese Stimme | 6:18,2 · reel-bass_einschlag · 4<br>6:18,4 · alltag-messbrett_klack · 4<br>6:19,5 · alltag-holzklotz · 4 |
 | 73 | 6:25,0 | Stoff fällt, weich, neunmal | 6:25,5 · stromausfall_1 + schlag_tief · 5<br>6:26,5 · vorhang_3, sieben Mal nacheinander · 3 |
 | 74 | 6:30,4 | Nagel klimpert, rollt, bleibt liegen | 6:30,8 · FEHLT: Nagel fällt auf Holz, klein und hell · 3 |
-| 75 | 6:36,4 | Saal klingt wieder normal | 6:36,4 · (Saal, ruhig) · 1 |
-| 76 | 6:42,5 | Regen ist vorbei, Tropfen, Stadt weit weg | 6:42,5 · tuer_knarrt + wald_nacht_tropfen_1 · 3 |
+| 75 | 6:36,4 | Saal klingt wieder normal | 6:37,0 · reel-klang_uebergang_am · 2<br>6:36,4 · (Saal, ruhig) · 1 |
+| 76 | 6:42,5 | Regen ist vorbei, Tropfen, Stadt weit weg | 6:43,7 · reel-klang_klavier_a · 2<br>6:42,5 · tuer_knarrt + wald_nacht_tropfen_1 · 3 |
 | 77 | 6:46,4 | Atem, Leuchtröhre surrt | 6:46,4 · schritt_stein_1 · 2 |
 | 78 | 6:48,8 | Leuchtröhre flackert | 6:48,8 · neonroehre · 2 |
 | 79 | 6:52,3 | alles verstummt | 6:52,3 · (Stille) · 0 |

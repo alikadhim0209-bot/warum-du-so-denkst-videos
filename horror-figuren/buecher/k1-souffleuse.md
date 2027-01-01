@@ -8,6 +8,15 @@ Länge geschätzt: **7:00,1**, 81 Einstellungen. Davon weit 19%, halb 25%, nah 5
 
 **In einem Satz:** Eine Schauspielerin probt nachts allein, da flüstert ihr jemand den vergessenen Text zu. Der Kasten, aus dem es kommt, ist seit dreißig Jahren zugenagelt.
 
+## Plan vor dem Drehbuch
+- **Thema:** Eine Stimme flüstert vor
+- **Blickwinkel:** Wer nachspricht, was ihm andere vorsagen, spielt irgendwann nicht mehr sein eigenes Stück.
+- **Ort:** ein altes Theater, nachts
+- **Form:** eine einzige Nacht, Theaterstück in Akten
+- **Geschichte:** Mara will nur ihren Text können. Jeder Satz, den sie nachspricht, wird wahr, und der letzte sperrt sie für immer ein.
+- **Was bleibt:** Sag nicht nach, was dir einer ins Ohr flüstert.
+- **Auslöser:** „Klar werden“. In der ersten Sekunde flüstert jemand aus einem zugenagelten Kasten, verstanden wird es erst am Ende.
+
 **Die eine feste Regel:** Was die Souffleuse vorsagt, wird wahr, **sobald man es ausspricht**. Nur das. Was sich Mara selbst ausdenkt, passiert nicht (17). Was sie hört und für sich behält, passiert auch nicht (20).
 
 **Der Kniff:** Das Textbuch sieht aus wie eine Vorhersage. Es ist ein Drehbuch für Mara, und ihr letzter Satz steht schon fest: „Ich bleibe hier.“ Retten kann sie nur, was eine Schauspielerin nie darf: den Text vergessen. Dann dreht sie die Regel um und sagt selbst vor.
