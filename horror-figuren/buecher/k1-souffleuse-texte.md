@@ -30,3 +30,8 @@ Der rote Faden taucht viermal auf. Wo hast du ihn zuerst gesehen?
 ## Nicht schreiben
 - Nicht verraten, dass es einen zweiten Bruno gibt und wie Mara herauskommt.
 - Keinen zweiten Teil versprechen.
+
+## Dateien
+- Stummer Film (7:00, 1920 × 1080, 90 MB, nicht einplanen, Ton fehlt): https://raw.githubusercontent.com/alikadhim0209-bot/fertige-videos/2e1a335f5f115f4a12fbb8cbca1cea8c905d71ca/horror-k1/souffleuse-stumm.mp4
+- Titelbild: https://raw.githubusercontent.com/alikadhim0209-bot/fertige-videos/2e1a335f5f115f4a12fbb8cbca1cea8c905d71ca/horror-k1/souffleuse-titelbild.jpg
+- Nach dem Vertonen: neue Zeiten in den Plan, `film/szenen-film.js`, danach `film/k1_souffleuse_titelkarten.py` für die Titel. Zum Verkleinern unter 95 MB vorher leicht entrauschen (hqdn3d=2.5:2:5:4, zwei Durchgänge, 1710k).
