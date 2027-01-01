@@ -11,6 +11,6 @@ Woran hättest du gemerkt, wer der Echte ist?
 **Erster Kommentar (anheften):**
 Wer hat die Hausschuhe im ersten Bild gesehen? Und zählt mal die Ziffern der Nummer.
 
-**Titelbild (1080 x 1920, Schrift DM Serif Display, frei nach OFL):** @@BILD@@
+**Titelbild (1080 x 1920, Schrift DM Serif Display, frei nach OFL):** https://raw.githubusercontent.com/alikadhim0209-bot/fertige-videos/587ec6267de65dcae2dbda073fb014a3d900c13e/horror-k1/opa-titelbild.jpg
 
-**Stummer Film:** @@FILM@@
+**Stummer Film:** https://raw.githubusercontent.com/alikadhim0209-bot/fertige-videos/587ec6267de65dcae2dbda073fb014a3d900c13e/horror-k1/opa-stumm.mp4
