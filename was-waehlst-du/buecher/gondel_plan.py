@@ -10,7 +10,7 @@ DAUER = {}  # nur Längen, falls es keine Wortzeiten gibt: {('retter', 0): 1.42,
 ZEITEN = {}
 # Einstellung: Vorlauf vor dem 1. Satz, Nachlauf, Größe, Zeilen (wer, Text, Regie, Überlappung), Bild, Hände/Körper, Gefühl, Geräusch
 E = [
- (.35,.15,'halb',[('retter','Bergrettung! Mach die Tür auf!','ruft, gedämpft durchs Glas',0)],
+ (.35,.30,'halb',[('retter','Bergrettung! Mach die Tür auf!','ruft, gedämpft durchs Glas',0)],
   '**Bild 1:** beide Gesichter groß und ganz im Bild, dazwischen nur die Türscheibe. Links DU von der Seite, vor ihrem Mund eine deutliche Atemwolke, die unter seinem Gesicht bleibt. Rechts draußen der RETTER halb von vorn, Helm, Schnee im Bart. Vor seinem Mund ist nichts, das Glas bleibt klar **(H1)**.',
   'Er klopft mit den Knöcheln der linken Hand, sie ist der Kamera näher. Die rechte hält sich hinten an der Fensterkante fest. DU zuckt zurück, eine Hand an der gelben Haltestange, dort hängt der rote Türhebel.','DU erschrickt. Er freundlich und dringend','Drei harte Schläge auf Glas, Sturm draußen dumpf'),
  (.7,.5,'halb',[('du','Nicht aufmachen? Das ist doch die Bergrettung!','erschrocken, liest vor',0)],
@@ -49,7 +49,7 @@ E = [
  (.3,.3,'halb',[('retter','Die Klemme rutscht! Zieh den roten Hebel!','laut, drängend',0)],
   'Innen, von vorn: DU rappelt sich hoch. Neben der Tür an der gelben Stange der rote Hebel, darauf „TÜR, NUR AUF ANWEISUNG“. Gegenüber steht die andere Gondel jetzt ein Stück höher.',
   'DU zieht sich an der Haltestange hoch, schaut zuerst zu JONAS, dann zum Hebel.','Panik','Kabine schwingt nach, Hebel klappert'),
- (.2,.3,'halb',[('du','Machen Sie doch von außen auf!','fordernd',0),('retter','Das geht nur von innen.','einen Tick zu schnell',-.3)],
+ (.2,.7,'halb',[('du','Machen Sie doch von außen auf!','fordernd',0),('retter','Das geht nur von innen.','einen Tick zu schnell',-.3)],
 'Von innen durch die Scheibe, von vorn: sein Gesicht, seine Hand und links daneben außen der Griff **ÖFFNEN**, blank und ohne Eis, alles zusammen im Bild. Er sieht rund eine Sekunde zum Griff, nimmt die Hand weg und fasst ihn nicht an **(H9)**. Der Griff bleibt die ganze Einstellung groß im Bild, der Untertitel liegt tief darunter.',
   'Seine rechte Hand rückt ein Stück vom Griff weg.','Er wird kurz nervös, dann lächelt er weiter','Klopfen setzt wieder ein, langsamer'),
  (1.8,.7,'halb',[('du','Kommt in zehn Minuten? Wer denn?','verzweifelt',0)],

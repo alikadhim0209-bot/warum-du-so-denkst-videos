@@ -1,9 +1,18 @@
 # Leitfaden für einen Film auf Konto 1
 
+Pfade gelten ab dem Ordner `horror-figuren`. Vor dem Drehbuch die fünf Punkte oben in `zentrale/viral.md` prüfen, fehlt einer, das Drehbuch schärfen. In die Fertig-Meldung kommt die Zeile `Vorbild … | Muster … | neu …`.
+
 Ein Helfer, ein Film. Geschichte: `buecher/K1-FILME.md`. Zweig: `claude/k1-horror`, sonst keiner.
 
 ## Vorher lesen, in dieser Reihenfolge
-`REGELN-NATUERLICH.md`, `FILMREGELN.md`, `was-waehlst-du/REGELN.md`, `was-waehlst-du/buecher/waschanlage.md` samt `waschanlage_plan.py` und `waschanlage-ton.md`, dann `web/film-waschanlage.js`, `web/ort-waschanlage.js`, `bau/waschanlage.py`. Aus dem privaten Repo Claude-AI (Zweig `claude/bold-cerf-z1u105`, nur lesen) `zentrale/`: `watchtime.md`, `schnitt.md`, `lernen.md`, `figuren.md`, `physik.md`, `pruefer.md`, `vorschaubilder.md`, `was-funktioniert.md` (oben und Horror Stories), `README.md` Regel 17 und das passende `vorbild/`. **Widerspruch: Die neueren Regeln der Zentrale gehen vor.** Lange Filme werden nie geteilt.
+`REGELN-NATUERLICH.md`, `FILMREGELN.md`, `../was-waehlst-du/REGELN.md`, `../was-waehlst-du/buecher/waschanlage.md` samt `waschanlage_plan.py` und `waschanlage-ton.md`, dann `web/film-waschanlage.js`, `web/ort-waschanlage.js`, `bau/waschanlage.py`. Aus dem privaten Repo Claude-AI (Zweig `claude/bold-cerf-z1u105`, nur lesen) `zentrale/`: `watchtime.md`, `schnitt.md`, `lernen.md`, `figuren.md`, `physik.md`, `pruefer.md`, `vorschaubilder.md`, `was-funktioniert.md` (oben und Horror Stories), `README.md` Regel 17 und das passende `vorbild/`. **Widerspruch: Die neueren Regeln der Zentrale gehen vor.** Lange Filme werden nie geteilt.
+
+## Neu seit 1.1.2027 (Ali, über die Zentrale)
+- Oben im Drehbuch sechs Zeilen: Thema, Blickwinkel, Ort, Form, Geschichte, Was bleibt (`zentrale/viral.md`, „Plan vor dem Drehbuch“). Mindestens ein Auslöser, der stärkste in der ersten Sekunde.
+- Titel höchstens 55 Zeichen, Wörter für die 4. Klasse. Titelbild: ein Gesicht, ein Ding, höchstens 3 Wörter, 3 Entwürfe klein vergleichen.
+- Große Titel nie in Büro-Schrift (Arial, Helvetica, Times). Nur freie Schrift mit OFL-Lizenz, auf Horror Stories immer **DM Serif Display**. Untertitel bleiben wie bisher.
+- Ton-Liste: 3 bis 5 Klänge aus `zentrale/sounds/reel-….mp3` nach der Tabelle in `viral.md`, kein Witz-Klang.
+- Ich-Perspektive nur, wo es in `K1-FILME.md` steht, dann `zentrale/vorbild/ich-perspektive.md` lesen.
 
 ## Einrichten (rund 1 Minute)
 ```
@@ -31,8 +40,19 @@ Die MakeHuman-Seite ist gesperrt, darum holt `hol_daten_paket.py` die Daten aus 
 - Alle Zeiten hängen an den Sätzen, nie an festen Sekunden. `k1_<name>_plan.py` liest später `k1-<name>-zeiten.json` mit den echten Wortzeiten, dann rechnen sich Mund, Untertitel und Schnitt neu. Das einmal mit einer erfundenen Zeitendatei prüfen (Sätze 15 % länger) und dabei Testbilder ansehen.
 
 ## Abgeben
+- **Jeder Film braucht ein eigenes Titelbild** (kurz: 1080 x 1920, lang: 1280 x 720, JPG unter 400 KB) als `horror-k1/<name>-titelbild.jpg` neben dem Film. Link in die Texte-Datei.
 - Stummer Film ins öffentliche Repo `alikadhim0209-bot/fertige-videos` (mit `add_repo`, push), Ordner `horror-k1/<name>-stumm.mp4`, unter 95 MB. Name trägt „stumm“, damit ihn niemand einplant. Link mit Commit: `https://raw.githubusercontent.com/alikadhim0209-bot/fertige-videos/<commit>/horror-k1/<name>-stumm.mp4`.
 - Hier keine Videos und keine Bilder über 300 KB, das Repo ist fast voll.
 - Nach jedem Schritt committen und pushen: `git push origin claude/k1-horror`. Wird er abgelehnt: `git fetch origin claude/k1-horror && git merge --no-edit FETCH_HEAD`, nie mit Gewalt.
 - **Nichts einplanen, nichts veröffentlichen.** Ali nicht anschreiben, Fragen gehen an den Boss.
 - Am Ende eine kurze Nachricht an den Boss (`send_message`, `@parent`): Link, Länge, was nicht geprüft ist, stille Hinweise, `Watchtime: x von 6`, `Gelernt: Fehler -> so von Anfang an` (höchstens 3).
+
+## Gelernt aus den ersten Filmen (von Anfang an so)
+- **Kriechende Wesen nie von hinten zwischen die Beine filmen.** Kamera höher und seitlich hinter die Schulter, Kopf und Rücken füllen das Bild. Nichts darf im Schritt hängen oder durch die Hose stechen, erst recht nicht, wenn ein Kind im Bild ist. Diese Stelle bei jeder Figur einmal von hinten ansehen.
+- Weste über Hemd auf das Hemd malen statt als zweite Schicht bauen, dann sticht nichts durch.
+- Untertitel und Zahlen am Schnitt hart beenden, sonst ragen sie in das nächste Bild.
+- Greift eine Hand ins Bild, muss der Arm mit zu sehen sein.
+- Hochladen in `fertige-videos` auf einem eigenen Zweig `claude/k1-<name>` (die README dort verlangt einen je Chat).
+- Hände, die aus einem Schlitz oder Rand kommen, von Anfang an mit Unterarm bauen.
+- Farben von Augen, Haut und Kleidung gleich im Alarmlicht testen, rotes Licht färbt alles um.
+- Die Laufprüfung meldet auch bei 0 Schritten „bestanden“: immer auf die Schrittzahl sehen. `window.szenen` braucht Sekunden, keine Bildnummern.

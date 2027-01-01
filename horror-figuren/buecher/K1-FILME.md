@@ -1,10 +1,14 @@
-# Zehn neue Filme für Horror Stories über Konto 1 (1.1.2027)
+# Neue Filme für Horror Stories über Konto 1 (1.1.2027)
 
-Neun sind selbst erfunden, `supermarkt` ist ein Reel, das Ali geschickt hat. Kurzfilme 100 bis 130 Sekunden (neue Zahlen vom 1.1.: Horror läuft mit 100 bis 200 Sekunden am besten, unter 180 bleibt es ein Short), `supermarkt` rund 71 Sekunden, 9:16. Länger heißt: mehr Wendungen, keine längeren Pausen. In Sekunde 0 passiert schon etwas. Der lange Film 6 bis 10 Minuten, 16:9, wird nie geteilt. Titel unter 60 Zeichen. Hier steht der Kern. Der Helfer schreibt daraus das Drehbuch `buecher/k1-<name>.md` im Aufbau von `was-waehlst-du/buecher/waschanlage.md` und darf Einzelheiten verbessern, nicht aber Kniff, Regel und Ende.
+Neun sind selbst erfunden, `supermarkt` ist ein Reel, das Ali geschickt hat. Kurzfilme 100 bis 130 Sekunden (neue Zahlen vom 1.1.: Horror läuft mit 100 bis 200 Sekunden am besten, unter 180 bleibt es ein Short), `supermarkt` rund 71 Sekunden, 9:16. Länger heißt: mehr Wendungen, keine längeren Pausen. In Sekunde 0 passiert schon etwas. Der lange Film 6 bis 10 Minuten, 16:9, wird nie geteilt. Titel höchstens 55 Zeichen. Hier steht der Kern. Der Helfer schreibt daraus das Drehbuch `buecher/k1-<name>.md` im Aufbau von `was-waehlst-du/buecher/waschanlage.md` und darf Einzelheiten verbessern, nicht aber Kniff, Regel und Ende.
 
 | Kennwort | Titel | Art | Wasserzeichen (@horror.storys_22 und 22) |
 |---|---|---|---|
 | `supermarkt` | Fuß NICHT auf den Boden! | Wahl, 1 zu 1 nach Alis Reel | Preisschild oder Tüte |
+| `friseur` | „Sie waren doch heute Morgen schon hier.“ | geschlossen | Spiegelaufkleber |
+| `schlaffoto` | Dein Handy zeigt dich. Schlafend. Gerade eben. | Wahl, Ich-Perspektive | Ladestation am Nachttisch |
+| `opa` | Das Heim ruft an: „Ihr Opa wartet noch hier.“ | geschlossen | Duftbaum im Auto |
+| `zahnarzt` | „Dieser Zahn gehört nicht Ihnen.“ | geschlossen | Becher am Becken |
 | `geldautomat` | Der Geldautomat schreibt: Drehen Sie sich nicht um. | Wahl | Aufkleber am Automaten |
 | `waage` | Die Waage zeigt 140 Kilo. Ich wiege 71. | geschlossen, Sage | Stoffbeutel an der Garderobe |
 | `haltestelle` | Die Blinde grüßt jemanden neben mir. Da sitzt keiner. | Wahl | Plakat im Wartehaus |
@@ -19,6 +23,46 @@ Neun sind selbst erfunden, `supermarkt` ist ein Reel, das Ali geschickt hat. Kur
 **Hier gilt eine andere Regel:** Ali will Videos, die er schickt, 1 zu 1 (Regel 17 in `zentrale/README.md`). Ablauf, Reihenfolge, Länge (rund 71 Sekunden), Wendung und Ende genau nach dem achten Vorbild in `zentrale/vorbild/wahl-regeln.md`. Nicht umerfinden.
 **Unser Eigenes:** deutsche Sätze neu geschrieben, deutscher Supermarkt ohne echte Marke, eigene Figuren, Namen und Titelbild, eigenes blindes Wesen. Bild, Ton, Musik und Gesichter nie aus dem Vorbild.
 **Kind:** Die Tochter steht draußen hinter der Glastür und klopft. Ihr passiert im Bild nichts.
+
+## Reihenfolge (Zentrale, 1.1.2027)
+In Arbeit: `supermarkt`, `geldautomat`, `souffleuse` (lang). Danach der Reihe nach: `friseur`, `schlaffoto` (Ich-Perspektive), `opa`, `zahnarzt`, `haltestelle` (Ich-Perspektive), `schneekugel`. **Reserve, nicht bauen ohne Ansage vom Boss:** `drohne`, `gemaelde`, `staub`, `waschsalon` (zu nah an Hallenbad und Supermarkt), `waage` (alte Sagen laufen bei uns schlecht).
+
+**Ich-Perspektive (Ali, 1.1.2027, `zentrale/vorbild/ich-perspektive.md`):** jeder dritte neue Film. Der Held ist „du“, ohne Name, Alter und Geschlecht, nie von außen zu sehen, auch nicht im Spiegel oder auf dem Titelbild: nur Hände, Knie, Schatten, Handy. Figuren schauen genau in die Kameramitte und warten ein bis zwei Sekunden auf dich. Letzter Satz: „Was machst du?“, kurz A und B, sofort Ende. Nie so tun, als wüssten wir etwas über den echten Zuschauer.
+
+**Muster der drei (Beweis: Pizza-Notruf, „Spiel mit“, Rettungswagen, Taxi, Zahlen in `zentrale/viral.md`):** Ein Fremder oder Vertrauter sagt einen Satz, der nicht stimmen kann. Zwei Leute, ein Ort, 60 bis 100 Sekunden. Der Widerspruch ist der erste Satz und schon im ersten Bild, kein Wetter, keine Vorstellung davor. Die Wendung ändert, was man vorher geglaubt hat. Der Film steht allein, ohne Teil davor oder danach.
+
+## friseur (geschlossen)
+**Ort:** kleiner Friseursalon kurz vor Ladenschluss, zwei Spiegel, Glastür mit Glocke. **Du:** Mann, 36, rotbraune Haare, Umhang. **Die Friseurin:** 45, platinblonder Kurzhaarschnitt, trocken, freundlich.
+**Erster Satz:** „Sie waren doch heute Morgen schon hier.“ Die Schere bleibt in der Luft stehen.
+**Ablauf:** Er lacht, war er nicht. Sie: gleicher Name, gleiches Hemd, derselbe Platz. Nur die kleine Narbe am Hinterkopf hatte er nicht. Er wollte exakt diesen Schnitt und hatte ein Foto dabei. Sie zeigt es: Er selbst, von hinten, schlafend. Gestern aufgenommen. Sie hat ihm heute Morgen die Narbe nachgefragt, da hat er gelächelt und sich eine gekratzt. Dazu sein Auftrag: „Wenn der andere kommt, lassen Sie sich Zeit. Ich habe heute Abend Familie.“
+**Wendung:** Sein Handy vibriert. Seine Frau: „Schöne Frisur! Kommst du essen?“ Sie hat ihn also schon zu Hause. **Letzter Schreck:** Das Selfie dazu lädt Zeile für Zeile: sie lacht, hinter ihr er, das Lächeln viel zu breit, und er schaut nicht in die Kamera, sondern aus dem Bild heraus zu ihm.
+**Stille Hinweise:** im Abfalleimer liegen schon rotbraune Haare · auf dem Terminblatt steht sein Name zweimal · der zweite Spiegel zeigt den Stuhl leer und noch warm eingedrückt · die Friseurin hat die Tür schon abgeschlossen, zu seinem Schutz.
+
+## schlaffoto (Wahl, Ich-Perspektive, 60 bis 100 Sekunden)
+**Startidee von der Zentrale.** **Ort:** ein Schlafzimmer, 3:12 Uhr, nur Handylicht. **Du:** liegst im Bett, sichtbar sind nur Hände, Decke und Knie. Auf den Fotos sieht man dich nie mit Gesicht: nur die Decke, ein Arm, der Umriss im Dunkeln. **Zweite Person:** Lea aus der Wohnung unter dir, Mitte 30, per Videoanruf, schaut genau in die Kamera.
+**Erstes Bild:** Das Handy in deiner Hand, darauf das neue Foto: dein Bett, du darin, von oben. Aufnahme: „gerade eben“.
+**Ablauf:** Lea ruft an und flüstert: „Warum läufst du seit einer Stunde hin und her? Ich hör dich durch die Decke.“ Du liegst aber seit Stunden. Sie wartet auf deine Antwort. „Du sagst nichts? Dann bist das nicht du.“ Das nächste Foto kommt, näher dran. Und noch eins. Lea begreift zuerst: „Halt das Handy still. Guck dir an, von wo das Foto ist.“ Alle Fotos sind von oben. Oben ist nur die Zimmerdecke.
+**Zähler:** Der Abstand auf den Fotos schrumpft: 1, 2, 3, 4.
+**Wendung:** Das vierte Foto zeigt nicht dich, sondern Lea in ihrer Küche, von oben. Die Schritte, die sie hört, sind nicht in deiner Wohnung. Sie sind zwischen euch.
+**Wahl:** A Licht an. Dann siehst du es, und es sieht dich. B Still liegen bleiben. Dann geht es zu ihr. „Was machst du?“ **Letzter Schreck:** Das fünfte Foto lädt, und im Blitzlicht hängen lange Finger schon vor deiner Hand.
+**Stille Hinweise:** An der Zimmerdecke sind Abdrücke von Händen, keine Füße · Staub rieselt im Handylicht, immer vor einem neuen Foto · das Foto-Geräusch kommt von oben, nicht aus dem Handy · Leas Lampe schwingt schon, bevor sie etwas merkt.
+**Echt bleiben:** Handy und Nachrichten klar als Teil der Geschichte, eigene Oberfläche, nichts, was nach einer echten Meldung auf dem Handy des Zuschauers aussieht. Nichts Anzügliches: Decke bis zum Hals, langer Ärmel.
+
+## opa (geschlossen)
+**Ort:** ein Auto am Straßenrand, abends. **Du:** Frau, 27, dunkler Zopf, senfgelber Mantel. **Opa:** 79, Schiebermütze, wach und liebevoll, sitzt neben ihr. Das Heim ist nur eine freundliche Stimme aus dem Lautsprecher.
+**Erster Satz:** „Ihr Opa wartet noch hier. Wann holen Sie ihn ab?“ Im selben Bild sitzt Opa neben ihr und isst ein Bonbon.
+**Ablauf:** Sie lacht, er sitze doch hier. Pause. Die Pflegerin: „Dann fahren Sie jetzt bitte ganz ruhig weiter und sehen ihn nicht an.“ Opa legt den Finger auf den Mund: „Frag ihn, wie er dich früher genannt hat.“ Im Heim antwortet Opas Stimme richtig. Der neben ihr nickt nur: „Das hab ich ihm erzählt. Er fragt jede Nacht.“ Beide haben recht, keiner lässt sich beweisen.
+**Wendung:** Im Hintergrund des Anrufs hört sie eine junge Frau sagen: „Komm, Opa, wir fahren.“ Es ist ihre eigene Stimme. Opa leise: „Jetzt brauchen sie nur noch dich.“ Sie begreift: Der neben ihr ist der Echte, er ist geflohen. **Letzter Schreck:** Die Pflegerin: „Hat sich erledigt. Sie sind ja schon da.“ Im Rückspiegel geht die hintere Tür auf, und sie selbst steigt ein.
+**Stille Hinweise:** Opa trägt Hausschuhe · am Handgelenk ein durchgeschnittenes Heimband · die Nummer auf dem Display hat eine Ziffer zu viel · der Kindersitz-Warnton für die Rückbank leuchtet schon auf, bevor jemand einsteigt.
+**Nicht:** keine Witze über Demenz, Opa ist klar im Kopf und hat recht.
+
+## zahnarzt (geschlossen)
+**Ort:** Behandlungszimmer, ein Stuhl, runde Lampe mit spiegelndem Rand. **Du:** Mann, 44, halbe Gesichtshälfte betäubt, kann nur lallen. **Die Zahnärztin:** 39, grüne Haube, ruhig, schnell im Kopf.
+**Erster Satz:** „Dieser Zahn gehört nicht Ihnen.“ Die Zange hält einen sauberen Zahn ins Licht, kein Blut.
+**Ablauf:** Sie vergleicht mit dem Röntgenbild vom letzten Jahr: gleicher Name, aber ein anderer Kiefer. Er kann nicht antworten, nur die Augen sprechen. Sie fragt mit Ja und Nein, einmal blinzeln, zweimal blinzeln. Weiß er, wo er vor drei Wochen war? Nein. Hat er seitdem gegessen? Nein. Sie macht ein neues Bild: Hinter der Zahnreihe steht eine zweite, und dahinter eine dritte.
+**Wendung:** Sie dreht den Bildschirm weg und schreibt unter dem Tisch der Polizei. In der spiegelnden Lampe liest er es: „Herr Berger wird seit drei Wochen vermisst. Etwas sitzt in seinem Gesicht auf meinem Stuhl.“ Er hatte Angst vor einem Wesen, und es ist er selbst, und er wusste es nicht. **Letzter Schreck:** Er will sagen, dass er Angst hat. Der Kiefer geht auf, immer weiter, bis hinter die Ohren, und die Lampe spiegelt es.
+**Stille Hinweise:** der Ehering sitzt auf dem falschen Finger und viel zu locker · das Mundwasser im Becher bleibt unberührt · sein Atem beschlägt den kleinen Spiegel nicht · am Ohr ist ein feiner Rand wie bei einer Maske.
+**Ekel nur aus der Gestalt:** kein Blut, keine Wunde.
 
 ## geldautomat (Wahl)
 **Ort:** kleiner Vorraum einer Bank, 23:47, Regen. Ein Automat, Glastür, Spiegelkugel in der Ecke, Papierkorb voller Belege. Kein echter Bankname. **Du:** Frau, 29, gelber Regenmantel, nass.
@@ -37,7 +81,8 @@ Neun sind selbst erfunden, `supermarkt` ist ein Reel, das Ali geschickt hat. Kur
 **Wendung:** Opa hat die Uhr selbst zugebunden. Solange das Ding auf einem aus der Familie sitzt, geht es nicht ins Dorf. Auf dem Zettel im Uhrkasten: „Einer muss ihn tragen. Verzeih.“ Er reißt den Stoff ab, die Uhr schlägt, der Zeiger fällt auf 71. Erleichterung. **Letzter Schreck:** Die kleine Schwester im Türrahmen sinkt langsam in die Knie. „Du … warum bin ich so schwer?“ Über ihr richtet sich etwas auf. (Die Schwester ist 19, damit kein Kind gequält wird.)
 **Eigenes Geräusch:** feuchtes, zufriedenes Ausatmen dicht am Ohr, bei jeder Zahl einmal.
 
-## haltestelle (Wahl)
+## haltestelle (Wahl, Ich-Perspektive)
+**Blick:** Alles aus deinen Augen. Die Frau mit den Locken und der rosa Jacke kommt nicht vor, du bist nie zu sehen. Wo unten „sie“ oder ihr Gesicht steht, ist es dein Blick, deine Hand, dein Knie. In der Spiegelung bist du nur ein dunkler Umriss. Die Blinde wendet dir das Gesicht zu, wartet auf deine Antwort und sagt „Sie“. Am Ende: „Was machen Sie?“
 **Ort:** Wartehaus aus Glas an einer Landstraße, Nacht, Regen, eine Laterne, Anzeige „Nachtbus 3 Min.“ **Du:** Frau, 34, rosa Steppjacke, kurze schwarze Locken. **Die Blinde:** 70, elegant, weißer Stock, kluge und warme Frau, nie unheimlich wegen ihrer Blindheit.
 **Ablauf:** Bild 1: Die Blinde nickt freundlich an dir vorbei: „Guten Abend, Sie beide.“ Du bist allein. Sie erklärt es ruhig: Sie hört drei Leute atmen. Du hältst die Luft an (Mitmachen, 5 Sekunden gezählt), sie auch. Einer atmet weiter. Im nassen Glas spiegeln sich drei auf der Bank. Sie nennt zwei Regeln: nicht ansprechen, nicht sagen, dass er da ist.
 **Uhr:** Die Anzeige: 3, 2, 1 Minute. Bei 1 springt sie auf 2 zurück.
