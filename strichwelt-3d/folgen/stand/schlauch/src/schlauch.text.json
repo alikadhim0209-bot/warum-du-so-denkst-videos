@@ -1,0 +1,77 @@
+{
+ "titel": "Er stoppt HOCHWASSER mit WASSER. Alle lachen ihn aus",
+ "thema": "Wassergefüllter Schlauchdamm. Tom (ruhig) und Kalle (frech, verkauft Sandsäcke).",
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 0.9,
+ "held": {
+  "besetzung": {
+   "held": {
+    "krawatte": null,
+    "fliege": null,
+    "bart": null,
+    "brille": null,
+    "haar": "kurz",
+    "haarfarbe": "#c9822b",
+    "kleidung": "hoodie",
+    "farbe": "#1f8f8a",
+    "innen": "#ffffff",
+    "hose": "#4a4a55"
+   }
+  }
+ },
+ "fakten": "Echt: Randy Wagner, Rosharon (Texas), Juni 2016, Schlauchdamm rund 120 m lang und 75 cm hoch, Wasser stand etwa 68 cm hoch, 8.300 Dollar, Leute lachten beim Aufbau. Quellen: jlconline.com, digitaltrends.com, gizmodo.com. Zwei Innenschläuche in einer Hülle bremsen sich gegenseitig (Bauart laut Hersteller). Gewicht gerechnet: 120 m mal etwa 1,1 Quadratmeter Querschnitt sind rund 130 Kubikmeter, also etwa 130 Tonnen; 20 Elefanten zu 6 t sind 120 t. Geschichte, Tom und Kalle sind erfunden. Keine Marke nennen.",
+ "saetze": [
+  {
+   "text": "Das Hochwasser kommt. Und dieser Mann holt noch mehr Wasser! Er pumpt es in einen Riesenschlauch, einmal rund um sein Haus.",
+   "enno": "[tense] Das HOCHWASSER kommt. [amazed] Und dieser Mann holt noch MEHR Wasser! [excited] Er pumpt es in einen RIESENSCHLAUCH, einmal RUND um sein Haus!",
+   "bild": "Bild 1: Tom mit Gesicht nah, reißt den Pumpenhebel, der schwarze Riesenschlauch bläht sich neben ihm auf und rollt auf die Kamera zu. Haken-Schrift 2 s: WASSER GEGEN WASSER? Dann Kran hoch: Ring ums Haus, dahinter grauer Fluss."
+  },
+  {
+   "text": "Die halbe Straße filmt ihn. Kalle lacht am lautesten. Der verkauft nämlich Sandsäcke, zwanzig Euro das Stück.",
+   "enno": "[annoyed] Die HALBE Straße filmt ihn. [mischievously] KALLE lacht am LAUTESTEN. Der verkauft nämlich SANDSÄCKE, [dryly] ZWANZIG Euro das Stück!",
+   "bild": "Nachbarn mit Handys am Zaun. Kalle mit Goldkette vor seinem Stand, Schild „20 €“, Autoaufkleber."
+  },
+  {
+   "text": "„Wasser gegen Wasser? Löschst du Feuer auch mit Feuer?“ Tom pumpt einfach weiter.",
+   "enno": "[laughing] „WASSER gegen WASSER? Löschst du Feuer auch mit FEUER?“ [calmly] Tom pumpt EINFACH weiter.",
+   "bild": "Kalle nah, Goldzahn blitzt. Gegenschnitt Tom, wischt sich Regen aus dem Gesicht, pumpt."
+  },
+  {
+   "text": "In der Nacht kommt der Fluss. Die Mülltonnen schwimmen los. Dann der Grill. Dann Kalles Auto.",
+   "enno": "[suspenseful] In der NACHT kommt der FLUSS. Die MÜLLTONNEN schwimmen los. Dann der GRILL. [amused] Dann KALLES AUTO!",
+   "bild": "Nacht, Regen, Laternenlicht auf dem Wasser. Wasser kriecht um die Ecke, hebt die Tonnen an, der Grill dreht sich, Kalles Auto treibt mit blinkendem Warnlicht vorbei."
+  },
+  {
+   "text": "Kalles Sandsäcke halten bis Mitternacht. Dann drückt sich das Wasser durch jede Ritze.",
+   "enno": "[dryly] Kalles Sandsäcke halten bis MITTERNACHT. [tense] Dann drückt sich das Wasser durch JEDE Ritze!",
+   "bild": "Ganz nah: Strahl durch eine Lücke, Kalle hält den Finger drauf, daneben zwei neue, Fuß, Knie, dann gibt die Mauer nach."
+  },
+  {
+   "text": "Auch bei Tom steigt es. Bis zum Knie. Bis zur Hüfte. Nur noch eine Handbreit! Der Schlauch ächzt. Und bewegt sich keinen Zentimeter!",
+   "enno": "[tense] Auch bei TOM steigt es. Bis zum KNIE. Bis zur HÜFTE. Nur noch eine HANDBREIT! [whispers] Der Schlauch ÄCHZT. [excited] Und bewegt sich KEINEN Zentimeter!",
+   "bild": "Stärkster Moment, 5 bis 6 s: Blick genau auf Wasserhöhe, außen braune Flut mit Treibholz, innen trockener Rasen. Ein Baumstamm rammt den Schlauch, er beult ein, federt zurück, hält. Einmal Zeit anhalten und um die Kante fahren."
+  },
+  {
+   "text": "Wie geht das? Wasser ist schwer! Der volle Schlauch wiegt mehr als hundert Tonnen.",
+   "enno": "[curious] Wie GEHT das? Wasser ist SCHWER! [amazed] Der volle Schlauch wiegt mehr als HUNDERT Tonnen!",
+   "bild": "Aufgeschnitten: Querschnitt durch den Schlauch, Waage mit zwanzig Elefanten auf der anderen Seite, genau im Gleichgewicht."
+  },
+  {
+   "text": "Und innen stecken zwei Schläuche nebeneinander. Will der eine wegrollen, hält ihn der andere fest.",
+   "enno": "[curious] Und INNEN stecken ZWEI Schläuche nebeneinander. Will der eine WEGROLLEN, [excited] hält ihn der andere FEST!",
+   "bild": "Querschnitt weiter: zwei runde Schläuche mit Pfeilen, beide wollen sich drehen, reiben gegeneinander und blockieren."
+  },
+  {
+   "text": "In Texas hat ein Mann so wirklich sein Haus gerettet. Auch ihn haben alle ausgelacht.",
+   "enno": "[amazed] In TEXAS hat ein Mann so WIRKLICH sein Haus gerettet! [dryly] Auch ihn haben ALLE ausgelacht.",
+   "bild": "Aus der Luft: brauner See bis zum Horizont, mittendrin ein Haus auf einer grünen trockenen Insel. Eigenes Haus, kein Nachbau."
+  },
+  {
+   "text": "Am Morgen ist die Straße ein See. Nur Toms Rasen ist trocken. Da paddelt Kalle vorbei, in der Badewanne. „Hast du noch so einen Schlauch?“ Tom grinst. „Klar. Zwanzig Euro. Der Zentimeter.“",
+   "enno": "[calmly] Am Morgen ist die Straße ein SEE. Nur Toms Rasen ist TROCKEN. [amused] Da paddelt KALLE vorbei, in der BADEWANNE. [compassionately] „Hast du noch SO einen Schlauch?“ [mischievously] Tom GRINST. [calmly] „Klar. ZWANZIG Euro. [laughs] Der ZENTIMETER!“",
+   "bild": "Morgensonne, Spiegelung. Tom im Liegestuhl, Füße hoch. Kalle paddelt mit einer Bratpfanne. Letztes Bild: Kalles Gesicht."
+  }
+ ]
+}
