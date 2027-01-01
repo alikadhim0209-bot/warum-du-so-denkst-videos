@@ -7,8 +7,8 @@ import { fliege, umkreise, schwung } from './fahrten.js';
 import { Figur, LOOKS, variante, redet, mische, posenspur, SCHRITT } from './figur.js';
 import { TUSCHE, flaeche, linie, kreis, verlauf, dunkler, heller } from './figur_mal.js';
 import { Bau, tafel, tusche, werkstoffe } from './aussen_bau.js';
-import { Bahn, Traube, stuhl, stuhlmatrix, ANZAHL, BALLONS, ANKER } from './gartenstuhl_ballon.js';
-export { THREE, mergeGeometries, canvasTex, newId, mesh, mat, rng, klemm, weich, stoss, misch, Kamera, fliege, umkreise, schwung, Figur, LOOKS, variante, redet, mische, posenspur, SCHRITT, flaeche, linie, kreis, verlauf, dunkler, heller, TUSCHE, Bau, tafel, tusche, werkstoffe, Bahn, Traube, stuhl, stuhlmatrix, ANZAHL, BALLONS, ANKER };
+import { Bahn, Fahrt, Traube, stuhl, stuhlmatrix, ANZAHL, BALLONS, ANKER } from './gartenstuhl_ballon.js';
+export { THREE, mergeGeometries, canvasTex, newId, mesh, mat, rng, klemm, weich, stoss, misch, Kamera, fliege, umkreise, schwung, Figur, LOOKS, variante, redet, mische, posenspur, SCHRITT, flaeche, linie, kreis, verlauf, dunkler, heller, TUSCHE, Bau, tafel, tusche, werkstoffe, Bahn, Fahrt, Traube, stuhl, stuhlmatrix, ANZAHL, BALLONS, ANKER };
 export const V = THREE.Vector3, MARKE = '@alis.clips_22', PI = Math.PI, S = Math.sin, C = Math.cos;
 export const licht = (look, x = {}) => ({ ton: '#ffffff', seite: 1, stufe: { sat: look.sat, con: look.con, lift: look.lift }, ...x });
 export const schnitte = (cam, L, t, o = { wackeln: 0.006 }) => { let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; fliege(cam, L[i][1], t, { ...o, ...(L[i][2] || {}) }); return i; };
@@ -88,3 +88,11 @@ export class Flieger {
 // Brot in der Hand k: Ziel in Metern der Figur; seite: wohin das Brot zeigt (+1 rechts)
 export const mitBrot = (k, ziel, { seite = k === 'r' ? 1 : -1, biss = 0, eis = 0, winkel = 0, ellbogen, vor = true, gross } = {}) => ({ haelt: { [k]: brotgriff(seite, biss, eis, gross) }, hand: { [k]: { ziel, winkel, vor, ellbogen } } });
 export const wind = (t, k = 1) => k * (0.75 + 0.25 * S(t * 3.1) * C(t * 1.7));
+
+// Volle Backen beim Kauen (Pose-Feld vorne), dazu knackende Eissplitter s Sekunden nach dem Biss
+export const backen = (t, s = 9) => (c, St, L) => { const w = (L?.lw ?? 0.05) * 0.8, k = 0.5 + 0.5 * S(t * 12), x = St.kopf[0], y = -St.kopf[1]; c.save(); c.translate(x, y + 0.36); if (s > 0.34) for (const q of [-1, 1]) { const r = 0.27 + 0.05 * (q > 0 ? k : 1 - k); c.fillStyle = 'rgba(255,150,140,.55)'; c.beginPath(); c.ellipse(q * 0.5, 0.02, r * 0.9, r * 0.8, 0, 0, 7); c.fill(); c.strokeStyle = TUSCHE; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.ellipse(q * 0.5, 0, r, r * 0.95, 0, q > 0 ? -0.9 : PI - 0.9 + 0.55, q > 0 ? 1.25 : PI + 0.9 + 0.55); c.stroke(); }
+  if (s >= 0 && s < 0.5) for (let i = 0; i < 9; i++) { const a = -0.9 + i * 0.28, d = 0.35 + 2.6 * s * (0.6 + 0.08 * ((i * 5) % 7)), px = 1.0 + C(a) * d, py = S(a) * d + 3.2 * s * s, g = 0.13 * (1 - s); c.save(); c.translate(px, py); c.rotate(i + s * 9); c.fillStyle = '#d4f1ff'; c.strokeStyle = TUSCHE; c.lineWidth = w * 0.6; c.beginPath(); c.moveTo(-g, g * 0.5); c.lineTo(0, -g); c.lineTo(g * 0.8, g * 0.7); c.closePath(); c.fill(); c.stroke(); c.restore(); } c.restore(); };
+// Brot, das auf dem Schoss liegt
+export const schossbrot = (biss = 3) => { const t = canvasTex(320, 320, (c) => { c.clearRect(0, 0, 320, 320); c.translate(80, 165); c.scale(9.2, 9.2); brotbild(biss, 0.6)(c, { w: 0.8 }); }), m = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.46), new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.3 })); m.userData.kind = 'noink'; m.renderOrder = 5; return m; };
+// Zeitungsseite in der Fingerhand: haengt rechts von der Hand
+const ZG = {}; export const zeitungsgriff = (bild) => (ZG.g ??= Object.assign(griff((c) => { c.save(); c.translate(-1, -4); c.fillStyle = TUSCHE; c.fillRect(-0.8, -0.8, 48.6, 60.4); c.drawImage(bild, 0, 0, 47, 58.8); c.restore(); }, { seite: 1, kante: 3.2, dreh: 0, tief: 7.5 }), { raum: 120 }));

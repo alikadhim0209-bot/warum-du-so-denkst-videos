@@ -257,26 +257,67 @@
 "vorn": 1
 },
 {
-"name": "knarzen",
-"laut": -5,
-"t": 9.412,
-"dauer": 0.5
+"name": "wusch",
+"laut": -9,
+"t": 9.322,
+"dauer": 0.35,
+"optionen": {
+"hoehe": 1.0
+}
 },
 {
-"name": "hammer",
-"laut": -6,
-"t": 10.032
+"name": "platschen",
+"laut": -3,
+"t": 9.832,
+"seed": 0,
+"vorn": 1
 },
 {
-"name": "knarzen",
-"laut": -5,
-"t": 10.212,
-"dauer": 0.5
+"name": "wusch",
+"laut": -9,
+"t": 9.902,
+"dauer": 0.35,
+"optionen": {
+"hoehe": 1.1
+}
 },
 {
-"name": "hammer",
-"laut": -6,
-"t": 10.832
+"name": "platschen",
+"laut": -2,
+"t": 10.412,
+"seed": 1,
+"vorn": 1
+},
+{
+"name": "wusch",
+"laut": -9,
+"t": 10.462,
+"dauer": 0.35,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"name": "platschen",
+"laut": -1,
+"t": 10.972,
+"seed": 0,
+"vorn": 1
+},
+{
+"name": "kichern",
+"laut": -4,
+"t": 9.912,
+"vorn": 1
+},
+{
+"name": "kichern",
+"laut": -3,
+"t": 10.642,
+"optionen": {
+"hoehe": 0.85
+},
+"vorn": 1
 },
 {
 "name": "malen",
@@ -711,16 +752,27 @@
 },
 {
 "name": "knirschen",
-"laut": -4,
-"t": 40.834,
-"dauer": 0.35,
+"laut": 1,
+"t": 40.844,
+"dauer": 0.4,
+"vorn": 1
+},
+{
+"name": "knirschen",
+"laut": -3,
+"t": 40.964,
+"dauer": 0.3,
+"optionen": {
+"hoehe": 1.3
+},
+"seed": 1,
 "vorn": 1
 },
 {
 "name": "kauen",
 "laut": 0,
-"t": 41.034,
-"dauer": 1.0,
+"t": 41.194,
+"dauer": 0.9,
 "vorn": 1
 },
 {
@@ -843,6 +895,127 @@
 "vorn": 1
 },
 {
+"name": "plopp",
+"laut": -2.0,
+"t": 46.344,
+"optionen": {
+"hoehe": 1.2
+},
+"seed": 0
+},
+{
+"name": "plopp",
+"laut": -2.8,
+"t": 46.544,
+"optionen": {
+"hoehe": 1.3
+},
+"seed": 0
+},
+{
+"name": "plopp",
+"laut": -3.6,
+"t": 46.744,
+"optionen": {
+"hoehe": 1.4
+},
+"seed": 0
+},
+{
+"name": "plopp",
+"laut": -4.4,
+"t": 46.944,
+"optionen": {
+"hoehe": 1.25
+},
+"seed": 0
+},
+{
+"name": "plopp",
+"laut": -5.2,
+"t": 47.144,
+"optionen": {
+"hoehe": 1.35
+},
+"seed": 0
+},
+{
+"name": "plopp",
+"laut": -6.0,
+"t": 47.344,
+"optionen": {
+"hoehe": 1.2
+},
+"seed": 0
+},
+{
+"name": "plopp",
+"laut": -6.800000000000001,
+"t": 47.544,
+"optionen": {
+"hoehe": 1.3
+},
+"seed": 0
+},
+{
+"name": "plopp",
+"laut": -7.6000000000000005,
+"t": 47.744,
+"optionen": {
+"hoehe": 1.4
+},
+"seed": 0
+},
+{
+"name": "plopp",
+"laut": -8.4,
+"t": 47.944,
+"optionen": {
+"hoehe": 1.25
+},
+"seed": 0
+},
+{
+"name": "klatsch",
+"laut": -5,
+"t": 46.344,
+"optionen": {
+"hoehe": 1.6
+}
+},
+{
+"name": "klatsch",
+"laut": -5,
+"t": 46.684,
+"optionen": {
+"hoehe": 1.6
+}
+},
+{
+"name": "klatsch",
+"laut": -5,
+"t": 47.024,
+"optionen": {
+"hoehe": 1.6
+}
+},
+{
+"name": "klatsch",
+"laut": -5,
+"t": 47.364,
+"optionen": {
+"hoehe": 1.6
+}
+},
+{
+"name": "klatsch",
+"laut": -5,
+"t": 47.704,
+"optionen": {
+"hoehe": 1.6
+}
+},
+{
 "name": "wusch",
 "laut": -4,
 "t": 48.151
@@ -866,16 +1039,27 @@
 "aus": 0.5
 },
 {
-"name": "kameraverschluss",
+"name": "flattert",
 "laut": -3,
-"t": 53.184,
+"t": 53.134,
+"dauer": 0.65,
 "vorn": 1
 },
 {
 "name": "papier",
-"laut": -2,
-"t": 53.234,
+"laut": 0,
+"t": 53.734,
 "vorn": 1
+},
+{
+"name": "mhm",
+"laut": -7,
+"t": 54.534
+},
+{
+"name": "stuhl",
+"laut": -7,
+"t": 55.805
 },
 {
 "name": "sturzpfeifen",
@@ -946,75 +1130,125 @@
 },
 {
 "name": "schritte",
-"laut": -3,
+"laut": -1,
 "t": 62.801,
 "seed": 0
 },
 {
 "name": "schritte",
-"laut": -2,
-"t": 63.001,
+"laut": 0,
+"t": 62.931,
 "seed": 1
 },
 {
 "name": "schritte",
-"laut": -1,
-"t": 63.201,
+"laut": 1,
+"t": 63.061,
 "seed": 2
 },
 {
 "name": "schritte",
-"laut": -3,
-"t": 63.401,
+"laut": -1,
+"t": 63.191,
 "seed": 3
 },
 {
 "name": "schritte",
-"laut": -2,
-"t": 63.601,
+"laut": 0,
+"t": 63.321,
 "seed": 4
 },
 {
 "name": "schritte",
-"laut": -1,
-"t": 63.801,
+"laut": 1,
+"t": 63.451,
 "seed": 5
 },
 {
 "name": "schritte",
-"laut": -3,
-"t": 64.001,
+"laut": -1,
+"t": 63.581,
 "seed": 6
 },
 {
 "name": "schritte",
-"laut": -2,
-"t": 64.201,
+"laut": 0,
+"t": 63.711,
 "seed": 7
 },
 {
 "name": "schritte",
-"laut": -1,
-"t": 64.401,
+"laut": 1,
+"t": 63.841,
 "seed": 8
 },
 {
 "name": "schritte",
-"laut": -3,
-"t": 64.601,
+"laut": -1,
+"t": 63.971,
 "seed": 9
 },
 {
 "name": "schritte",
-"laut": -2,
-"t": 64.801,
+"laut": 0,
+"t": 64.101,
 "seed": 10
 },
 {
 "name": "schritte",
-"laut": -1,
-"t": 65.001,
+"laut": 1,
+"t": 64.231,
 "seed": 11
+},
+{
+"name": "schritte",
+"laut": -1,
+"t": 64.361,
+"seed": 12
+},
+{
+"name": "schritte",
+"laut": 0,
+"t": 64.491,
+"seed": 13
+},
+{
+"name": "schritte",
+"laut": 1,
+"t": 64.621,
+"seed": 14
+},
+{
+"name": "schritte",
+"laut": -1,
+"t": 64.751,
+"seed": 15
+},
+{
+"name": "schritte",
+"laut": 0,
+"t": 64.881,
+"seed": 16
+},
+{
+"name": "schritte",
+"laut": 1,
+"t": 65.011,
+"seed": 17
+},
+{
+"name": "rascheln",
+"laut": -4,
+"t": 64.239,
+"dauer": 0.4
+},
+{
+"name": "schreck",
+"laut": -4,
+"t": 64.279,
+"optionen": {
+"hoehe": 1.1
+}
 },
 {
 "name": "kameraverschluss",
