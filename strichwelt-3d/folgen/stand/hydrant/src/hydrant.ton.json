@@ -213,17 +213,14 @@
 "dauer": 0.5
 },
 {
-"name": "wisch",
-"laut": -5,
-"t": 11.729
+"name": "tuerauf",
+"laut": -4,
+"t": 11.024
 },
 {
-"name": "wisch",
-"laut": -6,
-"t": 12.179,
-"optionen": {
-"hoehe": 1.1
-}
+"name": "rascheln",
+"laut": -9,
+"t": 11.979
 },
 {
 "name": "boing",
@@ -542,6 +539,11 @@
 "laut": -5,
 "t": 51.504,
 "dauer": 2
+},
+{
+"name": "platschen",
+"laut": -4,
+"t": 51.354
 },
 {
 "name": "schwapp",
