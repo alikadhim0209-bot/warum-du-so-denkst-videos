@@ -661,10 +661,9 @@
 "versatz": 0.35
 },
 {
-"name": "stein",
-"laut": -7,
-"t": 50.3,
-"dauer": 1.2
+"name": "kauen",
+"laut": -5,
+"t": 50.4
 },
 {
 "name": "zischen",
@@ -692,15 +691,12 @@
 }
 },
 {
-"name": "stein",
-"laut": -5,
+"name": "kauen",
+"laut": -3,
 "wort": "Kahle",
 "nr": 1,
 "versatz": 0,
-"dauer": 0.6,
-"optionen": {
-"art": "hart"
-}
+"seed": 1
 },
 {
 "name": "dampf",
