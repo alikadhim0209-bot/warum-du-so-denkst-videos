@@ -1,0 +1,1322 @@
+[
+{
+"name": "raumton",
+"von": 0,
+"bis": 66.167,
+"laut": -35
+},
+{
+"name": "vogelzwitschern",
+"von": 0,
+"bis": 40.589,
+"laut": -31
+},
+{
+"name": "klangteppich",
+"von": 0,
+"bis": 4.923,
+"laut": -22,
+"ein": 0.05,
+"optionen": {
+"art": "verspielt"
+}
+},
+{
+"t": 0,
+"name": "schlurf",
+"laut": -5,
+"dauer": 1.1
+},
+{
+"t": 0.05,
+"name": "glibber",
+"laut": -10,
+"dauer": 1.6,
+"optionen": {
+"art": "giessen",
+"hoehe": 1.3
+}
+},
+{
+"t": 0.75,
+"name": "kichern",
+"laut": -10,
+"dauer": 0.9
+},
+{
+"t": 1.55,
+"name": "plopp",
+"laut": -9
+},
+{
+"t": 2.221,
+"name": "wusch",
+"laut": -9
+},
+{
+"t": 2.331,
+"name": "schlurf",
+"laut": -7,
+"dauer": 0.7,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"t": 2.628,
+"name": "schlurf",
+"laut": -7,
+"dauer": 0.6,
+"optionen": {
+"hoehe": 1.25
+}
+},
+{
+"t": 3.039,
+"name": "abstellen",
+"laut": -9
+},
+{
+"t": 4.406,
+"name": "ding",
+"laut": -8
+},
+{
+"t": 4.506,
+"name": "kinderlachen",
+"laut": -10,
+"dauer": 0.9
+},
+{
+"name": "klangteppich",
+"von": 4.923,
+"bis": 12.338,
+"laut": -23,
+"optionen": {
+"art": "spannung"
+}
+},
+{
+"t": 6.113,
+"name": "glitzer",
+"laut": -13,
+"dauer": 0.7
+},
+{
+"t": 6.426,
+"name": "loeffel",
+"laut": -8
+},
+{
+"t": 7.79,
+"name": "wusch",
+"laut": -10,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 7.84,
+"name": "ding",
+"laut": -9,
+"optionen": {
+"hoehe": 1.25
+}
+},
+{
+"t": 8.574,
+"name": "kinderlachen",
+"laut": -13,
+"dauer": 0.6
+},
+{
+"t": 9.053,
+"name": "wusch",
+"laut": -12
+},
+{
+"t": 9.913,
+"name": "loeffel",
+"laut": -6,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"t": 10.397,
+"name": "glibber",
+"laut": -7,
+"dauer": 1.821,
+"optionen": {
+"art": "giessen",
+"hoehe": 1.25
+}
+},
+{
+"t": 10.894,
+"name": "plopp",
+"laut": -9
+},
+{
+"t": 12.118,
+"name": "ding",
+"laut": -8
+},
+{
+"name": "klangteppich",
+"von": 12.338,
+"bis": 29.085,
+"laut": -22,
+"optionen": {
+"art": "verspielt"
+}
+},
+{
+"t": 12.438,
+"name": "wusch",
+"laut": -10
+},
+{
+"t": 14.263,
+"name": "loeffel",
+"laut": -9
+},
+{
+"t": 14.94,
+"name": "loeffel",
+"laut": -9,
+"optionen": {
+"hoehe": 0.9
+}
+},
+{
+"t": 15.24,
+"name": "plopp",
+"laut": -9
+},
+{
+"t": 15.731,
+"name": "einschlag",
+"laut": -7,
+"dauer": 0.7,
+"optionen": {
+"art": "tief"
+}
+},
+{
+"t": 15.751,
+"name": "loeffel",
+"laut": -5,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"t": 15.831,
+"name": "seufzer",
+"laut": -12,
+"dauer": 0.5
+},
+{
+"t": 16.384,
+"name": "wusch",
+"laut": -11
+},
+{
+"t": 17.896,
+"name": "knarzen",
+"laut": -11,
+"dauer": 0.5,
+"optionen": {
+"hoehe": 1.4
+}
+},
+{
+"t": 18.416,
+"name": "holzbruch",
+"laut": -1,
+"dauer": 0.5,
+"optionen": {
+"hoehe": 1.3
+},
+"vorn": true
+},
+{
+"t": 18.416,
+"name": "knirschen",
+"laut": -4
+},
+{
+"t": 18.536,
+"name": "rascheln",
+"laut": -11,
+"dauer": 0.5
+},
+{
+"t": 18.973,
+"name": "loeffel",
+"laut": -9
+},
+{
+"t": 19.47,
+"name": "wusch",
+"laut": -14
+},
+{
+"t": 20.352,
+"name": "plopp",
+"laut": -9
+},
+{
+"t": 20.602,
+"name": "plopp",
+"laut": -9,
+"optionen": {
+"hoehe": 1.25
+}
+},
+{
+"t": 21.156,
+"name": "tada",
+"laut": -10,
+"dauer": 1.3
+},
+{
+"t": 21.67,
+"name": "kinderlachen",
+"laut": -8,
+"dauer": 0.9
+},
+{
+"t": 21.77,
+"name": "glitzer",
+"laut": -12,
+"dauer": 0.8
+},
+{
+"t": 22.32,
+"name": "glitzer",
+"laut": -9,
+"dauer": 1.0
+},
+{
+"t": 22.67,
+"name": "muenze",
+"laut": -9
+},
+{
+"t": 22.92,
+"name": "schritte",
+"laut": -10,
+"dauer": 0.5
+},
+{
+"t": 23.952,
+"name": "kichern",
+"laut": -8,
+"dauer": 0.8
+},
+{
+"t": 24.052,
+"name": "kasse",
+"laut": -11
+},
+{
+"t": 24.671,
+"name": "muenze",
+"laut": -7
+},
+{
+"t": 24.821,
+"name": "schlurf",
+"laut": -10,
+"dauer": 0.4
+},
+{
+"t": 25.221,
+"name": "muenze",
+"laut": -6,
+"optionen": {
+"hoehe": 1.0
+}
+},
+{
+"t": 25.509,
+"name": "muenze",
+"laut": -6,
+"optionen": {
+"hoehe": 1.09
+}
+},
+{
+"t": 25.798,
+"name": "muenze",
+"laut": -6,
+"optionen": {
+"hoehe": 1.18
+}
+},
+{
+"t": 26.087,
+"name": "muenze",
+"laut": -6,
+"optionen": {
+"hoehe": 1.27
+}
+},
+{
+"t": 26.375,
+"name": "muenze",
+"laut": -6,
+"optionen": {
+"hoehe": 1.3599999999999999
+}
+},
+{
+"t": 26.721,
+"name": "plopp",
+"laut": -10,
+"optionen": {
+"hoehe": 0.9
+}
+},
+{
+"t": 26.856,
+"name": "plopp",
+"laut": -10,
+"optionen": {
+"hoehe": 1.04
+}
+},
+{
+"t": 26.992,
+"name": "plopp",
+"laut": -10,
+"optionen": {
+"hoehe": 1.1800000000000002
+}
+},
+{
+"t": 27.127,
+"name": "plopp",
+"laut": -10,
+"optionen": {
+"hoehe": 1.32
+}
+},
+{
+"t": 27.263,
+"name": "plopp",
+"laut": -10,
+"optionen": {
+"hoehe": 1.46
+}
+},
+{
+"t": 27.348,
+"name": "ding",
+"laut": -9
+},
+{
+"t": 27.597,
+"name": "kasse",
+"laut": -9,
+"dauer": 1.2
+},
+{
+"t": 27.647,
+"name": "muenzen",
+"laut": -7,
+"dauer": 1.3
+},
+{
+"t": 28.543,
+"name": "tada",
+"laut": -7,
+"dauer": 1.2
+},
+{
+"t": 28.793,
+"name": "kichern",
+"laut": -11,
+"dauer": 0.6
+},
+{
+"name": "klangteppich",
+"von": 29.085,
+"bis": 32.495,
+"laut": -20,
+"aus": 0.1,
+"optionen": {
+"art": "spannung"
+}
+},
+{
+"t": 29.085,
+"name": "wusch",
+"laut": -9,
+"optionen": {
+"hoehe": 0.6
+}
+},
+{
+"t": 29.135,
+"name": "knarzen",
+"laut": -6,
+"dauer": 1.0
+},
+{
+"t": 29.185,
+"name": "muenze",
+"laut": -10
+},
+{
+"t": 29.805,
+"name": "muenze",
+"laut": -10
+},
+{
+"t": 30.207,
+"name": "schreck",
+"laut": -9,
+"optionen": {
+"hoehe": 0.9
+}
+},
+{
+"t": 30.425,
+"name": "muenze",
+"laut": -10
+},
+{
+"t": 30.877,
+"name": "einschlag",
+"laut": -6,
+"dauer": 1.0,
+"optionen": {
+"art": "tief"
+},
+"vorn": true
+},
+{
+"t": 31.627,
+"name": "oma_hm",
+"laut": -9
+},
+{
+"t": 31.827,
+"name": "herz",
+"laut": -10,
+"dauer": 0.9
+},
+{
+"t": 32.176,
+"name": "glitzer",
+"laut": -14,
+"dauer": 0.5
+},
+{
+"name": "klangteppich",
+"von": 32.495,
+"bis": 40.589,
+"laut": -24,
+"optionen": {
+"art": "ruhig"
+}
+},
+{
+"t": 32.495,
+"name": "loeffel",
+"laut": -10
+},
+{
+"t": 33.339,
+"name": "wusch",
+"laut": -12,
+"dauer": 1.097,
+"optionen": {
+"hoehe": 1.5
+}
+},
+{
+"t": 34.436,
+"name": "ding",
+"laut": -7,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 35.101,
+"name": "boing",
+"laut": -10,
+"optionen": {
+"hoehe": 1.0
+}
+},
+{
+"t": 35.34,
+"name": "boing",
+"laut": -10,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 35.64,
+"name": "plopp",
+"laut": -10,
+"optionen": {
+"hoehe": 1.4
+}
+},
+{
+"t": 35.64,
+"name": "ding",
+"laut": -8
+},
+{
+"t": 36.013,
+"name": "schlurf",
+"laut": -12,
+"dauer": 0.3
+},
+{
+"t": 36.313,
+"name": "loeffel",
+"laut": -8
+},
+{
+"t": 36.785,
+"name": "kichern",
+"laut": -10,
+"dauer": 0.7
+},
+{
+"t": 37.215,
+"name": "wusch",
+"laut": -11
+},
+{
+"t": 37.765,
+"name": "tada",
+"laut": -9,
+"dauer": 1.0
+},
+{
+"t": 38.296,
+"name": "lachen",
+"laut": -13,
+"dauer": 0.8,
+"optionen": {
+"art": "mann"
+}
+},
+{
+"t": 39.244,
+"name": "klick",
+"laut": -12
+},
+{
+"t": 39.86,
+"name": "papier",
+"laut": -7
+},
+{
+"t": 39.96,
+"name": "einschlag",
+"laut": -9,
+"dauer": 0.8,
+"optionen": {
+"art": "tief"
+}
+},
+{
+"t": 40.21,
+"name": "oma_hm",
+"laut": -13
+},
+{
+"name": "stadtbett",
+"von": 40.589,
+"bis": 48.949,
+"laut": -22,
+"optionen": {
+"art": "cafe"
+}
+},
+{
+"name": "gemurmel",
+"von": 40.589,
+"bis": 48.949,
+"laut": -27
+},
+{
+"name": "klangteppich",
+"von": 40.589,
+"bis": 48.949,
+"laut": -21,
+"ein": 0.05,
+"optionen": {
+"art": "treibend"
+}
+},
+{
+"t": 40.589,
+"name": "applaus",
+"laut": -15,
+"dauer": 1.0
+},
+{
+"t": 40.689,
+"name": "klingeln",
+"laut": -13,
+"dauer": 0.5
+},
+{
+"t": 41.27,
+"name": "tada",
+"laut": -9,
+"dauer": 1.1
+},
+{
+"t": 41.37,
+"name": "kinderlachen",
+"laut": -11,
+"dauer": 0.9
+},
+{
+"t": 41.761,
+"name": "rascheln",
+"laut": -6,
+"dauer": 0.8
+},
+{
+"t": 41.811,
+"name": "wusch",
+"laut": -8,
+"dauer": 0.8,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"t": 42.011,
+"name": "plopp",
+"laut": -14,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"t": 42.181,
+"name": "plopp",
+"laut": -14,
+"optionen": {
+"hoehe": 1.4300000000000002
+}
+},
+{
+"t": 42.351,
+"name": "plopp",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2100000000000002
+}
+},
+{
+"t": 42.521,
+"name": "plopp",
+"laut": -14,
+"optionen": {
+"hoehe": 1.54
+}
+},
+{
+"t": 42.642,
+"name": "glitzer",
+"laut": -9,
+"dauer": 0.9
+},
+{
+"t": 42.691,
+"name": "plopp",
+"laut": -14,
+"optionen": {
+"hoehe": 1.32
+}
+},
+{
+"t": 42.861,
+"name": "plopp",
+"laut": -14,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"t": 43.031,
+"name": "plopp",
+"laut": -14,
+"optionen": {
+"hoehe": 1.4300000000000002
+}
+},
+{
+"t": 43.602,
+"name": "kasse",
+"laut": -6
+},
+{
+"t": 44.405,
+"name": "wusch",
+"laut": -12,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"t": 45.655,
+"name": "rascheln",
+"laut": -9,
+"dauer": 0.6
+},
+{
+"t": 46.336,
+"name": "kasse",
+"laut": -9,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 46.776,
+"name": "wusch",
+"laut": -12
+},
+{
+"t": 47.326,
+"name": "kichern",
+"laut": -9,
+"dauer": 0.9
+},
+{
+"t": 48.232,
+"name": "boing",
+"laut": -11
+},
+{
+"t": 48.482,
+"name": "kichern",
+"laut": -6,
+"dauer": 1.0,
+"optionen": {
+"hoehe": 0.9
+}
+},
+{
+"name": "gemurmel",
+"von": 48.949,
+"bis": 56.165,
+"laut": -32
+},
+{
+"name": "klangteppich",
+"von": 48.949,
+"bis": 51.175,
+"laut": -21,
+"aus": 0.1,
+"optionen": {
+"art": "spannung"
+}
+},
+{
+"t": 48.949,
+"name": "zischen",
+"laut": -15,
+"dauer": 0.8
+},
+{
+"t": 49.049,
+"name": "gemurmel",
+"laut": -20,
+"dauer": 1.6
+},
+{
+"t": 49.655,
+"name": "rascheln",
+"laut": -10,
+"dauer": 0.6
+},
+{
+"t": 50.481,
+"name": "metall",
+"laut": -10,
+"dauer": 0.5,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 50.581,
+"name": "plopp",
+"laut": -9,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"t": 50.871,
+"name": "schnappen",
+"laut": -7
+},
+{
+"t": 50.931,
+"name": "wusch",
+"laut": -5,
+"dauer": 0.5
+},
+{
+"t": 51.325,
+"name": "oma_schreck",
+"laut": -8,
+"optionen": {
+"hoehe": 1.35
+}
+},
+{
+"name": "klangteppich",
+"von": 51.525,
+"bis": 56.165,
+"laut": -20,
+"ein": 0.1,
+"optionen": {
+"art": "treibend"
+}
+},
+{
+"t": 51.555,
+"name": "platschen",
+"laut": -5,
+"dauer": 0.8,
+"vorn": true
+},
+{
+"t": 51.575,
+"name": "rascheln",
+"laut": -2,
+"dauer": 2.351,
+"vorn": true
+},
+{
+"t": 51.625,
+"name": "regen",
+"laut": -9,
+"dauer": 2.451
+},
+{
+"t": 51.725,
+"name": "plopp",
+"laut": -12,
+"optionen": {
+"hoehe": 0.9
+}
+},
+{
+"t": 51.856,
+"name": "plopp",
+"laut": -11,
+"optionen": {
+"hoehe": 1.55
+}
+},
+{
+"t": 51.986,
+"name": "plopp",
+"laut": -10,
+"optionen": {
+"hoehe": 1.42
+}
+},
+{
+"t": 52.117,
+"name": "plopp",
+"laut": -12,
+"optionen": {
+"hoehe": 1.29
+}
+},
+{
+"t": 52.247,
+"name": "plopp",
+"laut": -11,
+"optionen": {
+"hoehe": 1.1600000000000001
+}
+},
+{
+"t": 52.378,
+"name": "plopp",
+"laut": -10,
+"optionen": {
+"hoehe": 1.03
+}
+},
+{
+"t": 52.509,
+"name": "plopp",
+"laut": -12,
+"optionen": {
+"hoehe": 0.9
+}
+},
+{
+"t": 52.639,
+"name": "plopp",
+"laut": -11,
+"optionen": {
+"hoehe": 1.55
+}
+},
+{
+"t": 52.77,
+"name": "plopp",
+"laut": -10,
+"optionen": {
+"hoehe": 1.42
+}
+},
+{
+"t": 52.901,
+"name": "plopp",
+"laut": -12,
+"optionen": {
+"hoehe": 1.29
+}
+},
+{
+"t": 52.916,
+"name": "schreck",
+"laut": -8,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 53.031,
+"name": "plopp",
+"laut": -11,
+"optionen": {
+"hoehe": 1.1600000000000001
+}
+},
+{
+"t": 53.162,
+"name": "plopp",
+"laut": -10,
+"optionen": {
+"hoehe": 1.03
+}
+},
+{
+"t": 53.292,
+"name": "plopp",
+"laut": -12,
+"optionen": {
+"hoehe": 0.9
+}
+},
+{
+"t": 53.423,
+"name": "plopp",
+"laut": -11,
+"optionen": {
+"hoehe": 1.55
+}
+},
+{
+"t": 53.554,
+"name": "plopp",
+"laut": -10,
+"optionen": {
+"hoehe": 1.42
+}
+},
+{
+"t": 53.684,
+"name": "plopp",
+"laut": -12,
+"optionen": {
+"hoehe": 1.29
+}
+},
+{
+"t": 53.815,
+"name": "plopp",
+"laut": -11,
+"optionen": {
+"hoehe": 1.1600000000000001
+}
+},
+{
+"t": 53.945,
+"name": "plopp",
+"laut": -10,
+"optionen": {
+"hoehe": 1.03
+}
+},
+{
+"t": 53.99,
+"name": "rascheln",
+"laut": -10,
+"dauer": 0.4
+},
+{
+"t": 54.026,
+"name": "klick",
+"laut": -8
+},
+{
+"t": 55.135,
+"name": "ding",
+"laut": -10,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"t": 55.658,
+"name": "einschlag",
+"laut": -4,
+"dauer": 0.9,
+"optionen": {
+"art": "tief"
+},
+"vorn": true
+},
+{
+"t": 55.808,
+"name": "seufzer",
+"laut": -8,
+"dauer": 0.6
+},
+{
+"t": 55.858,
+"name": "kichern",
+"laut": -12,
+"dauer": 0.5,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"name": "klangteppich",
+"von": 56.165,
+"bis": 59.388,
+"laut": -24,
+"optionen": {
+"art": "ruhig"
+}
+},
+{
+"t": 56.165,
+"name": "wusch",
+"laut": -11
+},
+{
+"t": 56.315,
+"name": "papier",
+"laut": -13,
+"optionen": {
+"art": "blatt"
+}
+},
+{
+"t": 56.665,
+"name": "tropfen",
+"laut": -10
+},
+{
+"t": 57.435,
+"name": "loeffel",
+"laut": -9
+},
+{
+"t": 57.635,
+"name": "oma_hm",
+"laut": -12
+},
+{
+"t": 58.214,
+"name": "ding",
+"laut": -8,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 58.583,
+"name": "menge_erschrickt",
+"laut": -16,
+"dauer": 0.8
+},
+{
+"t": 58.949,
+"name": "boing",
+"laut": -8
+},
+{
+"name": "gemurmel",
+"von": 59.388,
+"bis": 66.167,
+"laut": -32
+},
+{
+"name": "klangteppich",
+"von": 59.388,
+"bis": 61.798,
+"laut": -20,
+"aus": 0.15,
+"optionen": {
+"art": "traurig"
+}
+},
+{
+"t": 59.388,
+"name": "rascheln",
+"laut": -7,
+"dauer": 0.6
+},
+{
+"t": 59.838,
+"name": "wusch",
+"laut": -10
+},
+{
+"t": 60.318,
+"name": "rascheln",
+"laut": -7,
+"dauer": 0.2
+},
+{
+"t": 60.468,
+"name": "hammer",
+"laut": -14,
+"dauer": 0.2
+},
+{
+"t": 60.538,
+"name": "rascheln",
+"laut": -7,
+"dauer": 0.2
+},
+{
+"t": 60.758,
+"name": "rascheln",
+"laut": -7,
+"dauer": 0.2
+},
+{
+"t": 61.252,
+"name": "plopp",
+"laut": -3,
+"optionen": {
+"hoehe": 0.9
+},
+"vorn": true
+},
+{
+"t": 61.522,
+"name": "seufzer",
+"laut": -9,
+"dauer": 0.7
+},
+{
+"t": 61.848,
+"name": "schnappen",
+"laut": -8
+},
+{
+"t": 61.998,
+"name": "kinderlachen",
+"laut": -12,
+"dauer": 0.6
+},
+{
+"t": 62.377,
+"name": "knarzen",
+"laut": -9,
+"dauer": 0.4,
+"optionen": {
+"hoehe": 1.5
+}
+},
+{
+"t": 62.777,
+"name": "holzbruch",
+"laut": 0,
+"dauer": 0.5,
+"optionen": {
+"hoehe": 1.5
+},
+"vorn": true
+},
+{
+"t": 62.777,
+"name": "knirschen",
+"laut": -4,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"name": "klangteppich",
+"von": 63.257,
+"bis": 65.817,
+"laut": -22,
+"optionen": {
+"art": "verspielt"
+}
+},
+{
+"t": 63.307,
+"name": "wusch",
+"laut": -12
+},
+{
+"t": 63.727,
+"name": "plopp",
+"laut": -8
+},
+{
+"t": 63.927,
+"name": "plopp",
+"laut": -8,
+"optionen": {
+"hoehe": 1.25
+}
+},
+{
+"t": 64.736,
+"name": "einschlag",
+"laut": -3,
+"dauer": 1.1,
+"optionen": {
+"art": "tief"
+},
+"vorn": true
+},
+{
+"t": 64.966,
+"name": "kauen",
+"laut": -9,
+"dauer": 0.9
+},
+{
+"t": 65.216,
+"name": "kinderlachen",
+"laut": -10,
+"dauer": 0.8
+}
+]

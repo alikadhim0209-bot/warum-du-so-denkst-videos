@@ -78,3 +78,19 @@ Weggelassen: der zweite Teil der Zweihundert-Stunden-Erklärung, die Studie zum 
 **Beschreibung:** Achtzig, wo dreißig erlaubt ist, jeden Morgen. Briefkasten weg, Gartenzwerg weg. Also füllt Opa gelben Glibber in eine Gummimatte, und Rico lacht. Bis er mit Vollgas drüberfährt. Wer langsam fährt, sinkt weich ein. Wer rast, fährt gegen Stein. (Die Geschichte ist erfunden und übertrieben. Echt ist die Idee: Eine spanische Firma hat Schwellen mit so einer Flüssigkeit gebaut, unter anderem lag eine in Villanueva de Tapia. Sie bleibt weich, wenn man langsam fährt, und wird hart, wenn man zu schnell ist. Dass Wasser mit Stärke bei einem Schlag fest wird, haben Scott Waitukaitis und Heinrich Jaeger 2012 in der Zeitschrift Nature gezeigt.)
 **Erster Kommentar:** In welcher Straße müsste so eine Matte liegen? 🍮 Schreib es in die Kommentare! Lass ein Like da, teile das Video mit jemandem, der immer zu schnell fährt, und abonniere den Kanal.
 **Titelbild:** Bild aus dem Film: Opa kippt grinsend den gelben Eimer aus (Sekunde 1). Text: „PUDDING GEGEN RASER?“
+
+---
+
+## saft (01.01.2027, Hochformat, 1:06, für Die Psyche, Stimme fehlt noch)
+**Titel:** Er KLAUT ihr den Saft. Und sie sagt auch noch DANKE.
+**Beschreibung:** Ben gießt seiner kleinen Schwester den Saft in ein dünnes, hohes Glas. Sie sieht: hoch, also viel! Im dicken Glas ist aber doppelt so viel, und das trinkt Ben. Bis ihn im Kino ein riesiger Popcornturm mit genau demselben Trick erwischt. (Die Geschichte ist erfunden. Echt sind die Versuche: Jean Piaget zeigte, dass kleine Kinder oft nur auf die Höhe schauen und erst mit etwa sieben merken, dass die Menge gleich bleibt. Und Priya Raghubir und Aradhna Krishna zeigten 1999, dass auch Erwachsene in hohen Gläsern mehr vermuten.)
+**Erster Kommentar:** Welchen Trick haben deine Geschwister mit dir gemacht? 🧃 Schreib es in die Kommentare! Lass ein Like da, teile das Video mit deinem Bruder oder deiner Schwester und abonniere den Kanal.
+**Titelbild:** Bild aus dem Film (Sekunde 0,45). Text: „SIE MERKT ES NICHT!“
+
+---
+
+## luege (01.01.2027, Hochformat, 1:05, für Die Psyche, Stimme fehlt noch)
+**Titel:** Seine Tochter LÜGT ihn an. Papa holt die KONFETTIKANONE.
+**Beschreibung:** Omas Torte hat ein Loch, genau in der Form von Lilli. „Das war der Hund!“, sagt sie, mit einer Kirsche auf dem Kopf. Und Papa? Der feiert. Denn für so eine Lüge muss ein kleiner Kopf drei Sachen auf einmal schaffen. (Die Geschichte ist erfunden. Echt ist der Versuch: Angela Evans und Kang Lee baten 2013 Kinder zwischen zwei und drei Jahren, nicht nach einem Spielzeug zu gucken. Etwa vier von fünf guckten trotzdem. Kinder, die danach flunkerten, schnitten bei Denkaufgaben oft besser ab.)
+**Erster Kommentar:** Was war die schlechteste Ausrede, die dir ein Kind erzählt hat? 🎂 Schreib sie in die Kommentare! Lass ein Like da, teile das Video mit allen Eltern, die du kennst, und abonniere den Kanal.
+**Titelbild:** Bild aus dem Film (Sekunde 1). Text: „DAS WAR DER HUND!“

@@ -15,6 +15,7 @@ export const FRISUREN = {
   lockig: { hl: kappe([[-88, -6], [-70, 4], [-54, 18], [-36, 25], [-16, 27], [4, 26], [24, 25], [44, 18], [62, 4], [86, -10]], -12, -44), vol: 0.09, zack: 2.6, art: 'locken' },
   dutt: { hl: kappe([[-90, -2], [-72, 14], [-52, 28], [-30, 36], [-4, 39], [24, 37], [48, 29], [70, 15], [88, -2]], -4, -34), vol: 0.02, zack: 0.2, art: 'glattzurueck' },
   pferdeschwanz: { hl: kappe([[-90, -4], [-70, 10], [-52, 22], [-34, 30], [-16, 27], [2, 21], [18, 20], [38, 25], [56, 18], [72, 8], [88, -4]], -6, -32), vol: 0.03, zack: 0.6, art: 'seite' },
+  zoepfe: { hl: kappe([[-90, -4], [-70, 10], [-52, 22], [-34, 30], [-16, 27], [2, 21], [18, 20], [38, 25], [56, 18], [72, 8], [88, -4]], -6, -32), vol: 0.03, zack: 0.6, art: 'seite' },
   lang: { hl: kappe([[-92, -20], [-74, -2], [-56, 16], [-34, 28], [-8, 33], [18, 30], [42, 20], [62, 6], [80, -8], [92, -24]], -30, -60), vol: 0.06, zack: 0.4, art: 'seite', lang: true },
   glatze: { hl: kappe([[-92, -14], [-76, -6], [76, -6], [92, -14]], -16, -36), oben: [[-180, 24], [-110, 20], [-88, 10], [-79, -3], [-71, -18], [71, -18], [79, -3], [88, 10], [110, 20]], vol: 0.05, zack: 0.9, art: 'kranz' },
   zottel: { hl: kappe([[-90, -10], [-72, 2], [-54, 14], [-36, 21], [-18, 22], [0, 23], [18, 24], [36, 21], [54, 12], [72, 0], [88, -14]], -14, -46), vol: 0.07, zack: 3.4, art: 'zottel' },
@@ -779,6 +780,7 @@ export function malKopfHinten(c, K, look) {
   }
   if (look.haar === 'dutt' && !r) dutt(c, K, ton, w, quer);
   if (look.haar === 'pferdeschwanz' && !r) schwanz(c, K, ton, w, quer);
+  if (look.haar === 'zoepfe') for (const q of [-1, 1]) schwanz(c, K, ton, w, quer, q);
 }
 function dutt(c, K, ton, w, f) {
   const p = kugel(K.gier, K.nick).lb(180, 52), l = Math.hypot(p[0], p[1]) || 1, d = p[2] < 0 ? 1.18 / Math.max(l, 0.55) : 1.0, x = p[0] * d, y = Math.min(p[1] * d, p[1]) - (p[2] < 0 ? 0.06 : 0);
@@ -786,8 +788,8 @@ function dutt(c, K, ton, w, f) {
   for (let i = 0; i < 3; i++) { c.beginPath(); c.ellipse(x, y + 0.02, 0.27 - i * 0.08, 0.23 - i * 0.075, 0.2, 0.5 + i, 4.4 + i); c.lineWidth = 0.018; c.strokeStyle = farbe(ton.strich, 0.8); c.stroke(); }
   pinsel(c, [[x - 0.24, y - 0.08], [x - 0.12, y - 0.21], [x + 0.03, y - 0.24]], 0.035, ton.glanz, { a: 0.8 });
 }
-function schwanz(c, K, ton, w, f) {
-  const seite = Math.abs(Math.sin(K.gier)) > 0.12 ? -Math.sign(Math.sin(K.gier)) : 1, wi = K.wind || 0, q = Math.sin(K.t * 4.2) * 0.05 * (1 + 2 * Math.abs(wi)) + wi * 0.5, h = false; // auch von hinten seitlich: mittig sah der Zopf unverstaendlich aus
+function schwanz(c, K, ton, w, f, fest) {
+  const seite = fest ? fest : Math.abs(Math.sin(K.gier)) > 0.12 ? -Math.sign(Math.sin(K.gier)) : 1, wi = K.wind || 0, q = Math.sin(K.t * 4.2) * 0.05 * (1 + 2 * Math.abs(wi)) + wi * 0.5, h = false; // auch von hinten seitlich: mittig sah der Zopf unverstaendlich aus
   const x0 = h ? 0 : seite * 0.62, y0 = h ? -0.35 : -0.72, sx = h ? 0 : seite;
   const P = h
     ? [[-0.12, y0], [-0.26 + q * 0.5, y0 + 0.45], [-0.22 + q, y0 + 1.0], [0.02 + q * 1.4, y0 + 1.42], [0.22 + q, y0 + 1.0], [0.25 + q * 0.5, y0 + 0.45], [0.12, y0]]

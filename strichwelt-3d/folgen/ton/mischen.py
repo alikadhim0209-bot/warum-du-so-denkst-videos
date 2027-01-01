@@ -22,7 +22,7 @@ def stumm(x):
 def huelle(x, ms):
     """K-bewerteter Pegel (LUFS-Mass) mit gleitendem Fenster, ein Wert je Abtastung"""
     return -.691 + 10 * np.log10(uniform_filter1d((kbew(x) ** 2).sum(1), N(ms / 1000)) + 1e-10)
-def begrenzer(x, decke=-1.4, vor=.004, nach=.09):
+def begrenzer(x, decke=-2.0, vor=.004, nach=.09):
     """Vorausschauender Begrenzer auf wahre Spitzen (4fach ueberabgetastet)"""
     s = np.abs(resample_poly(x, 4, 1, axis=0)).max(1); s = s[:len(x) * 4].reshape(-1, 4).max(1); g = np.minimum(1, lin(decke) / np.maximum(s, 1e-9)); k = N(vor); g = minimum_filter1d(g, 2 * k + 1); r = np.exp(-1 / (nach * SR)); d = db(g); aus = np.empty_like(d); z = 0.0
     if d.min() < -.01:

@@ -189,6 +189,7 @@ export function malRumpf(c, K, look) {
       }
       naht(G - 0.02, 0.024);
     }
+    if (look.brust && !hinten) { const x = V(0, -1.2)[0], q = Math.cos(d); if (q > 0.25) { c.save(); c.translate(x, 0); c.scale(q, 1); text(c, look.brust[0], 0, -1.34, 0.2, look.brustfarbe || '#ffffff', { breit: B(-1.3) * 1.56 }); text(c, look.brust[1], 0, -1.02, 0.42, look.brustfarbe || '#ffffff', { breit: 0.9 }); c.restore(); } } // Aufdruck
     if (look.abzeichen && !hinten) { const p = V(40, -1.6); if (vor(40)) kreis(c, p[0], p[1], 0.09, look.abzeichen, 0.09, 0.02); }
   } else if (k === 'hoodie') {
     strickmuster(0.16);
