@@ -62,3 +62,6 @@ Die MakeHuman-Seite ist gesperrt, darum holt `hol_daten_paket.py` die Daten aus 
 - Datei mit fester Datenmenge in zwei Durchgängen packen (rund 6900k bei 100 Sekunden), sonst über 95 MB.
 - Beim Schluss immer prüfen, was hinter dem Kopf steht, und dass der Schreck groß im Bild ist, nicht nur ein Lächeln.
 - Geht eine Hand aus dem Bild, muss ihr Schatten mit.
+- (tankstelle) Ein Bildschirm im Bild wird nur neu gemalt, wenn die Einstellung es selbst tut: sonst steht darauf kurz die alte Uhrzeit. In jeder Einstellung mit sichtbarem Bildschirm neu malen, auch beim schnellen Schwenk.
+- (tankstelle) Ein Zettel in der Hand braucht rechts Platz für die Finger: Schrift lieber kleiner und mit breitem Rand, am Ende der Kamerafahrt nachsehen.
+- (tankstelle) Schiebt eine Hand etwas, endet die Bewegung des Dings dort, wo der Arm noch hinreicht, sonst gleitet es allein weiter.

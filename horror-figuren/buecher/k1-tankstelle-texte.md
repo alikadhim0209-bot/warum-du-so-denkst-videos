@@ -3,8 +3,8 @@
 Kanal Horror Stories (@horror.storys_22). **Nicht eingeplant.** Ein Termin nur, wenn Ali es für genau dieses Video erlaubt.
 
 ## Dateien
-- **Film, noch stumm (@@LAENGE@@, 1080 × 1920, 30 Bilder je Sekunde, @@MB@@ MB):** @@FILM@@
-- **Titelbild:** @@BILD@@
+- **Film, noch stumm (1:43,7, 1080 × 1920, 30 Bilder je Sekunde, 89 MB):** https://raw.githubusercontent.com/alikadhim0209-bot/fertige-videos/7b477e191c0ac38fc75d9f561a6d4adf66359aa9/horror-k1/tankstelle-stumm.mp4
+- **Titelbild:** https://raw.githubusercontent.com/alikadhim0209-bot/fertige-videos/7b477e191c0ac38fc75d9f561a6d4adf66359aa9/horror-k1/tankstelle-titelbild.jpg
 - Stimme und Geräusche fehlen noch, siehe `k1-tankstelle-ton.md`. Ohne Stimme nicht veröffentlichen.
 
 ## Titel
