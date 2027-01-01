@@ -4,10 +4,10 @@ Er ANGELT im Schlagloch. Dann BEISST etwas an. Länge 72 s (Platzhalter-Stimme).
 | Zeit | Bild | Kamera |
 |---|---|---|
 | 0,0 | Piet nah, wirft auf uns zu, Autos hupen links und rechts, Haken-Schrift 2 s | nah, dann hoch zum Loch |
-| 3,9 | Der Schwimmer zuckt, Ringe, Piet erschrickt | tief über dem Wasser |
+| 3,9 | Nah auf den Schwimmer, ein großer Schatten zieht durch, er taucht ab; dann Piet mit großen Augen | nah von oben, dann Gesicht |
 | 6,5 | Das Loch wächst mit den Jahreszeiten, Piet steht daneben | fest mit Fahrt |
 | 8,3 | Auto verliert den Reifen, Fahrrad stürzt, der Postbote taucht auf | drei Seiten |
-| 13,3 | Achtzehn Briefe in den Kasten, Nummern zählen hoch | halbnah |
+| 13,3 | Piet steht auf einer Kiste, eine Hand trägt den Stapel, die andere schiebt je zwei Briefe ein | halbnah |
 | 15,8 | Amt: Protz faltet Papierflieger, Piet steht vor dem Fenster am Loch | langsam heran |
 | 19,8 | Stuhl her, Stuhl auf | halbnah |
 | 21,8 | Drei Tage in einer Fahrt: Lachen, Boot und Schirm, Schwimmkurs | 2 m bis 5 m hoch |
@@ -16,11 +16,11 @@ Er ANGELT im Schlagloch. Dann BEISST etwas an. Länge 72 s (Platzhalter-Stimme).
 | 37,8 | **Still:** nur der Zylinder, Ringe, eine Blase, alle beugen sich vor | langsam heran |
 | 39,5 | Rute biegt sich, Kurbel ganz nah, Ruck | drei Größen |
 | 42,9 | **Fang:** Protz fliegt am Haken heraus, die Zeit steht, Kamera fährt herum, Landung im Schlauchboot | 8,8 m Fahrt |
-| 47,9 | Protz tropft, Fisch im Jackett, fragt | nah, weit |
-| 51,4 | Piet zählt eins, zwei, drei auf dem Wort, darunter die aufgeschnittene Straße | nah, dann fest |
-| 56,3 | England (3,8 s): Student im gelben Mantel zieht einen Fisch heraus | tief, langsam herum |
-| 60,1 | Protz schaufelt selbst | tief |
-| 62,2 | Glatter Flicken, Protz stolz; Piet nickt | vom Boden hoch, nah |
+| 47,9 | Protz tropft, Fisch im Jackett; die Frage nah, der Fisch zappelt am Ohr | nah, ganz nah |
+| 51,4 | Piet hebt die große Hand vor hellem Bauzaun: eins, zwei, alle fünf auf dem Wort, darunter die aufgeschnittene Straße | nah, dann fest |
+| 56,3 | England (3,8 s): Student im gelben Mantel angelt, ein Taxi spritzt ihn nass, er zieht ungerührt einen Fisch heraus | halbnah, dann nah |
+| 60,1 | Protz schaufelt selbst, Dampf steigt auf | tief |
+| 62,2 | Protz klopft, hüpft auf der glatten Stelle; flach über den Belag bis zu Piets Schuhen; Piet nickt | hoch, Bodenfahrt, nah |
 | 66,3 | Zwei Meter weiter, Kamera steigt: lauter Löcher mit Anglern | 1,3 m bis 7,5 m hoch |
 | 71,2 | Protz’ Gesicht, Schluss | ganz nah |
 
