@@ -10,7 +10,7 @@ Kennwort `friseur`, Kanal Horror Stories (@horror.storys_22), hochkant, geschlos
 - **Was bleibt:** das Selfie. Und die Frage, wer gerade neben einem am Tisch sitzt.
 
 <!--LAENGE-->
-Länge geschätzt: **1:16,1**. Davon weit 6%, halb 29%, nah 65%. Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst.
+Länge geschätzt: **1:16,4**. Davon weit 6%, halb 30%, nah 65%. Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst.
 <!--/LAENGE-->
 
 ## Die fünf Punkte vorab
@@ -28,10 +28,10 @@ Niklas Reuter, 36, lässt sich um halb sieben die Haare schneiden. Die Friseurin
 **Wendung:** Man denkt, der andere will Niklas holen. Er will ihn gar nicht. Er will nur, dass Niklas lange genug wegbleibt.
 
 ## Stille Hinweise (nie erklären)
-1. Im Abfalleimer liegen schon rotbraune Haare, ein ganzer Schnitt voll: <!--H1-->0:37,8 (E11)<!--/H1-->
+1. Im Abfalleimer liegen schon rotbraune Haare, ein ganzer Schnitt voll: <!--H1-->0:38,2 (E11)<!--/H1-->
 2. Auf dem Terminblatt steht sein Name zweimal: <!--H2-->0:07,5 (E3)<!--/H2-->
-3. Der zweite Spiegel zeigt den Stuhl leer und noch eingedrückt: <!--H3-->0:33,2 (E10)<!--/H3-->
-4. Der Schlüssel steckt, der Riegel ist zu, das Schild zeigt nach innen „Offen“. Sie hat abgeschlossen: <!--H4-->0:18,3 (E6)<!--/H4-->
+3. Der zweite Spiegel zeigt den Stuhl leer und noch eingedrückt: <!--H3-->0:33,6 (E10)<!--/H3-->
+4. Der Schlüssel steckt, der Riegel ist zu. Sie hat abgeschlossen: <!--H4-->0:48,8 (E14)<!--/H4-->
 
 Dazu eine fünfte Kleinigkeit ohne Nummer: Im Fenster auf dem Schlaffoto spiegelt sich, wer fotografiert hat.
 
@@ -49,26 +49,26 @@ Dazu eine fünfte Kleinigkeit ohne Nummer: Im Fenster auf dem Schlaffoto spiegel
 <!--TABELLE-->
 | Nr. | Zeit | Schrift im Bild | Größe | Bild | Hände, Körper | Gefühl | Umgebung im Bild | Geräusch | Text |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 0:00,0–0:03,6 | NUR EINER IST ECHT | halb | **Bild 1.** Blick in den Spiegel: sein Gesicht über dem Umhang, hinter ihm die Friseurin, die Schere offen über seinem Haar. Mitten im Satz bleibt die Schere stehen. Spiegelaufkleber unten (Wasserzeichen). | Rechte Hand in den Scherenringen, linke hält den Kamm. Ein Schnitt, dann Stillstand. | sie stutzt, er schaut auf | Haare rieseln auf den Umhang | **Schere schnippt zweimal, dann nicht mehr**, Raum sehr leise | **FRISEURIN** (trocken, ohne aufzusehen, stockt beim letzten Wort): Sie waren doch heute Morgen schon hier. |
+| 1 | 0:00,0–0:03,6 | NUR EINER IST ECHT | halb | **Bild 1.** Blick in den Spiegel: sein Gesicht über dem Umhang, hinter ihm die Friseurin, die Schere offen über seinem Haar. Mitten im Satz bleibt die Schere stehen. Hinter beiden Tür und Glocke. | Rechte Hand in den Scherenringen, linke hält den Kamm. Ein Schnitt, dann Stillstand. | sie stutzt, er schaut auf | Haare rieseln auf den Umhang | **Schere schnippt zweimal, dann nicht mehr**, Raum sehr leise | **FRISEURIN** (trocken, ohne aufzusehen, stockt beim letzten Wort): Sie waren doch heute Morgen schon hier. |
 | 2 | 0:03,6–0:07,5 | – | nah | Sein Gesicht von vorn, hinter ihm unscharf ihre Schürze. Er grinst, dann sucht er im Spiegel ihren Blick, und das Grinsen wird kleiner. | Hände liegen unter dem Umhang auf den Lehnen. | belustigt, dann unsicher | ein Haarbüschel rutscht vom Umhang | Umhang raschelt | **DU** (lacht kurz): Ich? Nein. Ich war den ganzen Tag im Büro. |
-| 3 | 0:07,5–0:11,4 | Terminblatt | nah | Drei Bilder, je Satz eines: **das Terminblatt auf dem Tresen, sein Name steht zweimal darauf (H2)**, der karierte Hemdkragen am Rand des Umhangs, der Stuhl von hinten mit ihm darin. | – | sie ist sich sicher | Stift rollt auf dem Blatt | Blatt knistert, je Bild ein kurzer tiefer Ton | **FRISEURIN** (zählt auf, jedes Mal leiser): Gleicher Name. Gleiches Hemd. Derselbe Platz. |
-| 4 | 0:11,4–0:15,8 | – | nah | Ihr Kamm hebt am Hinterkopf das Haar an. Darunter eine kleine, helle, alte Narbe. | Linke Hand führt den Kamm, der Arm ist mit im Bild. | – | Haare fallen vom Kamm zurück | Kamm streicht durch Haar | **FRISEURIN** (nachdenklich): Nur die Narbe am Hinterkopf hatte er nicht. |
-| 5 | 0:15,8–0:18,3 | – | nah | Sein Gesicht im Spiegel, näher. Die Augen gehen zuerst zu ihr, dann der Kopf. | Kopf dreht ein kleines Stück. | Unbehagen | Lampe spiegelt sich am Spiegelrand | **ab hier tiefer Ton, kaum hörbar** | **DU** (das Lachen ist weg): Er? Von wem reden Sie? |
-| 6 | 0:18,3–0:23,3 | – | halb | Die Friseurin halb nah. Sie zieht ein Foto aus der Schürzentasche und sieht es noch einmal an, bevor sie es zeigt. Hinter ihr die Glastür, **im Schloss steckt der Schlüssel, der Riegel ist zu (H4)**. | Rechte Hand mit Daumen und Zeigefinger am Foto. | sie zögert | draußen fährt ein Auto vorbei, Licht wandert | Papier, dann alle Töne weg | **FRISEURIN** (sachlich, fast entschuldigend): Er wollte genau diesen Schnitt. Er hatte ein Foto dabei. |
-| 7 | 0:23,3–0:26,0 | Foto: 03:12 | nah | **Das Foto groß.** Blitzlicht, dunkles Schlafzimmer: sein Hinterkopf auf dem Kissen, die Decke bis zur Schulter, die Narbe deutlich. In der Ecke die Uhrzeit 03:12. **Im schwarzen Fenster dahinter spiegelt sich blass, wer fotografiert: sein eigenes Gesicht, zu breites Lächeln.** | Ihre Finger halten den Rand. | – | Foto zittert leicht | **1. Schreck:** Kamerablitz, Schlag, dann Stille | **DU** (tonlos): Das bin ja ich. |
-| 8 | 0:26,0–0:29,7 | – | nah | Sein Gesicht ganz nah. Atem geht schneller, der Blick springt vom Foto zum Spiegel. | Schultern ziehen unter dem Umhang hoch. | Angst kommt | Umhang hebt und senkt sich | Atem, Herz setzt ein | **DU** (Stimme bricht): Da schlafe ich. Wer macht so ein Foto? |
-| 9 | 0:29,7–0:33,2 | – | nah | Ihr Gesicht nah, müde Augen. Sie schaut nicht ihn an, sondern den leeren Platz nebenan. | Schere sinkt langsam. | sie schämt sich | – | Uhr tickt | **FRISEURIN** (leise, sie will es nicht sagen): Ich habe ihn nach der Narbe gefragt. |
-| 10 | 0:33,2–0:37,8 | – | halb | **Der zweite Spiegel:** Darin der Nachbarstuhl, leer. **Das Leder ist noch tief eingedrückt und hebt sich langsam (H3).** Bei „gekratzt“: auf der Ablage ein spitzer Stielkamm, rotbraune Haare in den Zinken. | – | – | Leder hebt sich, Stuhl dreht kaum merklich aus | Leder knarzt leise, dann Metall, das über Glas kratzt | **FRISEURIN** (stockt vor dem zweiten Satz): Da hat er gelächelt. Und sich eine gekratzt. |
-| 11 | 0:37,8–0:40,3 | – | nah | **Blick in den Abfalleimer neben dem Nachbarstuhl: rotbraune Haare, ein ganzer Schnitt voll (H1).** Auf dem Boden unter seinem eigenen Stuhl liegen erst ein paar Locken. | – | – | eine Locke rutscht nach | tiefer Ton steigt | – |
-| 12 | 0:40,3–0:44,3 | – | halb | Beide im Spiegel, sie jetzt dicht hinter ihm. Keiner bewegt sich. | Sie legt die linke Hand auf die Stuhllehne. | er starr, sie ernst | Licht über dem Spiegel flackert einmal | Lampe summt | **DU** (will es nicht wissen): Hat er noch was gesagt?<br>**FRISEURIN** (kurz): Ja. Über Sie. |
-| 13 | 0:44,3–0:48,5 | – | nah | Ihr Gesicht von der Seite, dahinter unscharf sein Spiegelbild. Die Schere hängt still in ihrer Hand. | Schere unten, geschlossen, Spitze zum Boden. | sie spielt seine Ruhe nach | – | Schere klickt einmal zu | **FRISEURIN** (spricht ihm nach, Wort für Wort): Wenn der andere kommt, lassen Sie sich Zeit. |
-| 14 | 0:48,5–0:52,3 | – | nah | **Nur sein Gesicht**, während sie den Satz sagt. Man sieht, wie er ihn versteht. | Hände unter dem Umhang ballen sich. | erst leer, dann Entsetzen | eine Locke fällt von seiner Stirn | **2. Schreck, leise:** alles weg, ein einziger tiefer Schlag | **FRISEURIN** (genau so freundlich, wie er es gesagt hat): Ich habe heute Abend Familie. |
-| 15 | 0:52,3–0:56,6 | – | weit | **Weltbild:** der ganze kleine Salon, zwei Stühle, zwei Spiegel, draußen Nacht. Er fährt hoch, sie hält ihn an der Schulter zurück. | Er beugt sich vor, ihre Hand auf seiner Schulter. | Panik gegen Ruhe | Glocke an der Tür zittert | Stuhl knallt zurück, Glocke klirrt leise | **DU** (laut): Das ist meine Familie!<br>**FRISEURIN** (bestimmt): Bleiben Sie sitzen. |
-| 16 | 0:56,6–0:58,9 | SVENJA | nah | Auf der Ablage vor dem Spiegel: Sein Handy leuchtet auf und wandert brummend über das Glas. Man sieht es doppelt, auch im Spiegel. | – | – | Kämme im Glas zittern mit | **3. Schreck:** Brummen hart in die Stille, Glas klirrt | – |
-| 17 | 0:58,9–1:01,5 | – | nah | Seine Hand kommt unter dem Umhang hervor und nimmt das Handy. | Daumen vorn, vier Finger hinten, der karierte Ärmel mit im Bild. | er hofft | Handylicht auf den Fingern | Hand auf Glas, Atem | **DU** (hält die Luft an): Meine Frau schreibt. |
-| 18 | 1:01,5–1:04,4 | SCHÖNE FRISUR! KOMMST DU ESSEN? | nah | **Der Bildschirm groß:** Nachricht von Svenja, 18:52. Darunter ein leeres graues Feld: Bild wird geladen. | Seine Hand hält das Handy. | – | Ladekreis dreht sich | ein heller Nachrichtenton, sonst nichts | – |
-| 19 | 1:04,4–1:09,5 | – | halb | Beide Gesichter dicht beieinander, von unten vom Handy beleuchtet. Er sieht auf, sie nicht. | Sie beugt sich über seine Schulter. | er begreift, sie hat Angst um ihn | Licht flackert vom Handy | Herz schnell | **DU** (kaum Stimme): Aber ich sitze doch hier.<br>**FRISEURIN** (flüstert): Dann ist er schon da. |
-| 20 | 1:09,5–1:16,1 | – | nah | **Stärkster Schreck.** Das Selfie lädt Zeile für Zeile, von oben: warmes Wohnzimmer, ihr lachendes Gesicht. Hinter ihr er. Erst das Haar, der frische Schnitt. Dann die Augen: **Er schaut nicht in die Kamera, sondern aus dem Bild heraus, zu ihm.** Dann das Lächeln, **viel zu breit**. Die Kamera stürzt darauf zu. Schluss in der Bewegung, kein Schwarz. | Das Handy zittert in seiner Hand. | – | Zeilen laden ruckweise, unten tippen die drei Punkte weiter | **0,0 bis 4,2 fast still**, je Zeile ein Tick, **dann der lauteste Schlag des Films** | – |
+| 3 | 0:07,5–0:11,4 | Terminblatt | nah | Drei Bilder, je Satz eines: **das Terminblatt auf dem Tresen, sein Name steht zweimal darauf (H2)**, der karierte Hemdkragen am Rand des Umhangs, sein Platz von hinten, im Spiegel sie, am Spiegel der Aufkleber (Wasserzeichen). | – | sie ist sich sicher | Stift rollt auf dem Blatt | Blatt knistert, je Bild ein kurzer tiefer Ton | **FRISEURIN** (zählt auf, jedes Mal leiser): Gleicher Name. Gleiches Hemd. Derselbe Platz. |
+| 4 | 0:11,4–0:15,8 | – | nah | Ihr Kamm streicht am Hinterkopf langsam nach unten. Dahinter kommt eine kleine, helle, alte Narbe zum Vorschein. | Linke Hand führt den Kamm, der Arm ist mit im Bild. | – | der Kamm gleitet weiter, die Narbe bleibt frei | Kamm streicht durch Haar | **FRISEURIN** (nachdenklich): Nur die Narbe am Hinterkopf hatte er nicht. |
+| 5 | 0:15,8–0:18,3 | – | nah | Sein Gesicht, näher. Die Augen gehen zuerst zu ihr, dann der Kopf. | Kopf dreht ein kleines Stück. | Unbehagen | Lampe spiegelt sich am Spiegelrand | **ab hier tiefer Ton, kaum hörbar** | **DU** (das Lachen ist weg): Er? Von wem reden Sie? |
+| 6 | 0:18,3–0:23,6 | – | halb | Die Friseurin halb nah. Sie zieht ein Foto aus der Schürzentasche und sieht es noch einmal an, bevor sie es zeigt. Hinter ihr das Fenster und die Nacht. | Rechte Hand mit Daumen und Zeigefinger am Foto. | sie zögert | draußen fährt ein Auto vorbei, Licht wandert | Papier, dann alle Töne weg | **FRISEURIN** (sachlich, fast entschuldigend): Er wollte genau diesen Schnitt. Er hatte ein Foto dabei. |
+| 7 | 0:23,6–0:26,4 | Foto: 03:12 | nah | **Das Foto groß.** Blitzlicht, dunkles Schlafzimmer: sein Hinterkopf auf dem Kissen, die Decke bis zur Schulter, die Narbe deutlich. In der Ecke die Uhrzeit 03:12. **Im schwarzen Fenster dahinter spiegelt sich blass, wer fotografiert: sein eigenes Gesicht, zu breites Lächeln.** | Ihre Finger halten den Rand. | – | Foto zittert leicht | **1. Schreck:** Kamerablitz, Schlag, dann Stille | **DU** (tonlos): Das bin ja ich. |
+| 8 | 0:26,4–0:30,0 | – | nah | Sein Gesicht ganz nah. Atem geht schneller, der Blick springt vom Foto zum Spiegel. | Schultern ziehen unter dem Umhang hoch. | Angst kommt | Umhang hebt und senkt sich | Atem, Herz setzt ein | **DU** (Stimme bricht): Da schlafe ich. Wer macht so ein Foto? |
+| 9 | 0:30,0–0:33,6 | – | nah | Ihr Gesicht nah, müde Augen, unten im Bild sein Haar. Sie schaut nicht ihn an, sondern den leeren Platz nebenan. | Schere sinkt langsam. | sie schämt sich | – | Uhr tickt | **FRISEURIN** (leise, sie will es nicht sagen): Ich habe ihn nach der Narbe gefragt. |
+| 10 | 0:33,6–0:38,2 | – | halb | **Der zweite Spiegel:** Darin der Nachbarstuhl, leer. **Das Leder ist noch tief eingedrückt und hebt sich langsam (H3).** Bei „gekratzt“: auf der Ablage ein spitzer Stielkamm, rotbraune Haare in den Zinken. | – | – | Leder hebt sich, Stuhl dreht kaum merklich aus | Leder knarzt leise, dann Metall, das über Holz kratzt | **FRISEURIN** (stockt vor dem zweiten Satz): Da hat er gelächelt. Und sich eine gekratzt. |
+| 11 | 0:38,2–0:40,7 | – | nah | **Blick in den Abfalleimer neben dem Nachbarstuhl: rotbraune Haare, ein ganzer Schnitt voll (H1).** | – | – | eine Locke rutscht nach | tiefer Ton steigt | – |
+| 12 | 0:40,7–0:44,7 | – | halb | Beide im Spiegel, sie jetzt dicht hinter ihm. Keiner bewegt sich. | Sie legt die linke Hand auf die Stuhllehne. | er starr, sie ernst | Licht über dem Spiegel flackert einmal | Lampe summt | **DU** (will es nicht wissen): Hat er noch was gesagt?<br>**FRISEURIN** (kurz): Ja. Über Sie. |
+| 13 | 0:44,7–0:48,8 | – | nah | Ihr Gesicht von der Seite, dicht dran. Beim Nachsprechen lächelt sie kurz so, wie er gelächelt hat, dann fällt es ab. | Schere unten, außer Bild. | sie spielt seine Ruhe nach | – | Uhr tickt | **FRISEURIN** (spricht ihm nach, Wort für Wort): Wenn der andere kommt, lassen Sie sich Zeit. |
+| 14 | 0:48,8–0:52,6 | – | nah | **Nur sein Gesicht**, während sie den Satz sagt. Man sieht, wie er ihn versteht. **Hinter ihm die Glastür: Der Schlüssel steckt von innen, der Riegel ist zu (H4).** | Hände unter dem Umhang ballen sich. | erst leer, dann Entsetzen | die Lampe wird dunkler | **2. Schreck, leise:** alles weg, ein einziger tiefer Schlag | **FRISEURIN** (genau so freundlich, wie er es gesagt hat): Ich habe heute Abend Familie. |
+| 15 | 0:52,6–0:57,0 | – | weit | **Weltbild:** der kleine Salon von der Spiegelseite: er, sie, dahinter die Glastür und die Nacht. Er fährt hoch, sie hält ihn an der Schulter zurück. | Er beugt sich vor, ihre Hand auf seiner Schulter. | Panik gegen Ruhe | Glocke an der Tür zittert | Stuhl knallt zurück, Glocke klirrt leise | **DU** (laut): Das ist meine Familie!<br>**FRISEURIN** (bestimmt): Bleiben Sie sitzen. |
+| 16 | 0:57,0–0:59,3 | SVENJA | nah | Auf der Ablage vor dem Spiegel: Sein Handy leuchtet auf und wandert brummend über das Holz. Man sieht es doppelt, auch im Spiegel. | – | – | das Spiegelbild zittert mit | **3. Schreck:** Brummen auf Holz, hart in die Stille | – |
+| 17 | 0:59,3–1:01,8 | – | nah | Seine Hand kommt unter dem Umhang hervor und nimmt das Handy. | Daumen vorn, vier Finger hinten, der karierte Ärmel mit im Bild. | er hofft | Handylicht auf den Fingern | Hand auf Holz, Atem | **DU** (hält die Luft an): Meine Frau schreibt. |
+| 18 | 1:01,8–1:04,7 | SCHÖNE FRISUR! KOMMST DU ESSEN? | nah | **Der Bildschirm groß:** Nachricht von Svenja, 18:52. Darunter ein leeres graues Feld: Bild wird geladen. | Seine Hand hält das Handy. | – | Ladekreis dreht sich | ein heller Nachrichtenton, sonst nichts | – |
+| 19 | 1:04,7–1:09,8 | – | halb | Beide Gesichter dicht beieinander, von unten vom Handy beleuchtet. Er sieht auf, sie nicht. | Sie beugt sich über seine Schulter. | er begreift, sie hat Angst um ihn | Licht flackert vom Handy | Herz schnell | **DU** (kaum Stimme): Aber ich sitze doch hier.<br>**FRISEURIN** (flüstert): Dann ist er schon da. |
+| 20 | 1:09,8–1:16,4 | – | nah | **Stärkster Schreck.** Das Selfie lädt Zeile für Zeile, von oben: warmes Wohnzimmer, ihr lachendes Gesicht. Hinter ihr er. Erst das Haar, der frische Schnitt. Dann die Augen: **Er schaut nicht in die Kamera, sondern aus dem Bild heraus, zu ihm.** Dann das Lächeln, **viel zu breit**. Die Kamera stürzt darauf zu. Schluss in der Bewegung, kein Schwarz. | Das Handy zittert in seiner Hand. | – | Zeilen laden ruckweise, der Ladekreis dreht sich | **0,0 bis 4,2 fast still**, je Zeile ein Tick, **dann der lauteste Schlag des Films** | – |
 <!--/TABELLE-->
 
 ## Sprechtext in Reihenfolge
@@ -79,19 +79,19 @@ Dazu eine fünfte Kleinigkeit ohne Nummer: Im Fenster auf dem Schlaffoto spiegel
 - 0:12,0 **FRISEURIN** (nachdenklich): Nur die Narbe am Hinterkopf hatte er nicht.
 - 0:16,0 **DU** (das Lachen ist weg): Er? Von wem reden Sie?
 - 0:18,8 **FRISEURIN** (sachlich, fast entschuldigend): Er wollte genau diesen Schnitt. Er hatte ein Foto dabei.
-- 0:24,2 **DU** (tonlos): Das bin ja ich.
-- 0:26,2 **DU** (Stimme bricht): Da schlafe ich. Wer macht so ein Foto?
-- 0:30,0 **FRISEURIN** (leise, sie will es nicht sagen): Ich habe ihn nach der Narbe gefragt.
-- 0:33,8 **FRISEURIN** (stockt vor dem zweiten Satz): Da hat er gelächelt. Und sich eine gekratzt.
-- 0:40,5 **DU** (will es nicht wissen): Hat er noch was gesagt?
-- 0:42,8 **FRISEURIN** (kurz): Ja. Über Sie.
-- 0:44,8 **FRISEURIN** (spricht ihm nach, Wort für Wort): Wenn der andere kommt, lassen Sie sich Zeit.
-- 0:49,1 **FRISEURIN** (genau so freundlich, wie er es gesagt hat): Ich habe heute Abend Familie.
-- 0:52,5 **DU** (laut): Das ist meine Familie!
-- 0:54,5 **FRISEURIN** (bestimmt): Bleiben Sie sitzen.
-- 0:59,5 **DU** (hält die Luft an): Meine Frau schreibt.
-- 1:04,7 **DU** (kaum Stimme): Aber ich sitze doch hier.
-- 1:07,2 **FRISEURIN** (flüstert): Dann ist er schon da.
+- 0:24,6 **DU** (tonlos): Das bin ja ich.
+- 0:26,6 **DU** (Stimme bricht): Da schlafe ich. Wer macht so ein Foto?
+- 0:30,4 **FRISEURIN** (leise, sie will es nicht sagen): Ich habe ihn nach der Narbe gefragt.
+- 0:34,1 **FRISEURIN** (stockt vor dem zweiten Satz): Da hat er gelächelt. Und sich eine gekratzt.
+- 0:40,8 **DU** (will es nicht wissen): Hat er noch was gesagt?
+- 0:43,1 **FRISEURIN** (kurz): Ja. Über Sie.
+- 0:45,1 **FRISEURIN** (spricht ihm nach, Wort für Wort): Wenn der andere kommt, lassen Sie sich Zeit.
+- 0:49,4 **FRISEURIN** (genau so freundlich, wie er es gesagt hat): Ich habe heute Abend Familie.
+- 0:52,8 **DU** (laut): Das ist meine Familie!
+- 0:54,9 **FRISEURIN** (bestimmt): Bleiben Sie sitzen.
+- 0:59,8 **DU** (hält die Luft an): Meine Frau schreibt.
+- 1:05,1 **DU** (kaum Stimme): Aber ich sitze doch hier.
+- 1:07,6 **FRISEURIN** (flüstert): Dann ist er schon da.
 <!--/DIALOG-->
 
 ## Zeichen
