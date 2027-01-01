@@ -1,0 +1,81 @@
+{
+ "titel": "Ein GARTENSTUHL, 42 Ballons. Dann funkt ein PILOT",
+ "thema": "Horst (gemütlich, neugierig) will nur über den Zaun gucken. Dazu seine Frau Inge, Dackel Waldi und ein Pilot.",
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 0.9,
+ "held": {
+  "besetzung": {
+   "held": {
+    "krawatte": null,
+    "fliege": null,
+    "bart": null,
+    "brille": null,
+    "haar": "grau",
+    "haarfarbe": "#c9c9c9",
+    "kleidung": "hemd",
+    "farbe": "#58a65c",
+    "hose": "#c8a878",
+    "schuhe": "haus"
+   }
+  }
+ },
+ "fakten": "Echt: Kalifornien, 2. Juli 1982: Ein Mann stieg mit einem Gartenstuhl und rund 42 Wetterballons auf geschätzt 16.000 Fuß, also fast fünf Kilometer, auf. Geplant war viel weniger. Zum Abstieg ließ er Ballons platzen. Auf die Frage nach dem Warum sagte er sinngemäß, man könne nicht einfach nur herumsitzen (Wikipedia „Lawnchair Larry flight“, airandspace.si.edu, guinnessworldrecords.com). Keinen Namen nennen. Keine Waffe zeigen, im Film ist es eine Grillgabel. Horst, Inge, Waldi und die Landung beim Nachbarn sind erfunden. In die Beschreibung: Nie nachmachen, lebensgefährlich.",
+ "saetze": [
+  {
+   "text": "„Hier Flug 231. Neben uns sitzt ein Mann im Gartenstuhl! In fünf Kilometern Höhe. Mit einem Käsebrot.“",
+   "enno": "[shocked] „Hier Flug 231. Neben uns sitzt ein Mann im GARTENSTUHL! In FÜNF Kilometern Höhe. [amused] Mit einem KÄSEBROT.“",
+   "bild": "Bild 1: Horst mit Gesicht nah im Stuhl, Ballons über ihm, er winkt freundlich mit dem Käsebrot, hinter ihm gleitet ein Flugzeug vorbei, alle Gesichter an den Fenstern. Haken-Schrift 2 s: WIE KOMMT ER DA HOCH?"
+  },
+  {
+   "text": "Zwei Stunden vorher. Horst will nur mal über den Zaun gucken. Zehn Meter hoch, ein Käsebrot, wieder runter. Mehr nicht.",
+   "enno": "[calmly] Zwei Stunden vorher. Horst will nur mal über den ZAUN gucken. ZEHN Meter hoch, ein Käsebrot, wieder runter. [dryly] Mehr NICHT.",
+   "bild": "Vorstadtgarten, hoher Zaun, dahinter rätselhaftes Platschen und Lachen. Horst springt dreimal hoch und sieht nichts."
+  },
+  {
+   "text": "Also bindet er Ballons an den Stuhl. Zehn. Zwanzig. Zweiundvierzig! Inge schaut aus dem Fenster. „Bist du zum Essen zurück?“ „Klar!“",
+   "enno": "[excited] Also bindet er Ballons an den Stuhl. Zehn. Zwanzig. ZWEIUNDVIERZIG! [curious] Inge schaut aus dem Fenster. „Bist du zum ESSEN zurück?“ „KLAR!“",
+   "bild": "Mit jeder Zahl mehr Ballons und ein weiterer Ausschnitt, der Stuhl zittert. Inge mit Kochlöffel, völlig unbeeindruckt."
+  },
+  {
+   "text": "Nur ein Seil hält ihn noch fest. Ein einziges Seil. Und genau daran kaut gerade der Dackel.",
+   "enno": "[suspenseful] Nur EIN Seil hält ihn noch fest. Ein EINZIGES Seil. [whispers] Und genau daran KAUT gerade der Dackel.",
+   "bild": "Kamera am Boden das Seil entlang, bis zum Dackel, der glücklich kaut. Faser für Faser reißt."
+  },
+  {
+   "text": "Zack! Horst schießt nach oben! Am Dach vorbei. Am Kirchturm vorbei. An den Vögeln vorbei. Seine Pantoffeln kommen nicht mit.",
+   "enno": "[shouting] ZACK! Horst schießt nach oben! Am DACH vorbei. Am KIRCHTURM vorbei. An den VÖGELN vorbei. [dryly] Seine PANTOFFELN kommen nicht mit.",
+   "bild": "Eine lange Fahrt mit ihm hinauf, jedes Wort ein Vorbeiflug mit Reaktion, die Pantoffeln bleiben kurz in der Luft stehen und fallen."
+  },
+  {
+   "text": "Oben ist es still. Und eiskalt. Was würdest du jetzt machen? Horst isst erst mal sein Brot.",
+   "enno": "[softly] Oben ist es STILL. Und EISKALT. [curious] Was würdest DU jetzt machen? [dryly] Horst isst erst mal sein BROT.",
+   "bild": "Stärkster Moment, 5 s: winziger Stuhl über einem Wolkenmeer, Kamera einmal herum, Eiszapfen am Bart des Käsebrots. Er kaut. Die Erde dreht sich tief unten."
+  },
+  {
+   "text": "Dann nimmt er die Grillgabel. Peng, ein Ballon! Peng, noch einer! Es geht abwärts. Da rutscht ihm die Gabel aus der Hand.",
+   "enno": "[excited] Dann nimmt er die GRILLGABEL. PENG, ein Ballon! PENG, noch einer! Es geht ABWÄRTS. [shocked] Da rutscht ihm die Gabel aus der HAND.",
+   "bild": "Bei jedem Peng sackt der Stuhl einen Ruck ab. Gabel fällt, Horst schaut ihr sehr lange nach, seine Füße ziehen sich hoch."
+  },
+  {
+   "text": "In Amerika hat das wirklich einer gemacht. 1982! Mit Gartenstuhl und 42 Ballons.",
+   "enno": "[curious] In AMERIKA hat das wirklich einer gemacht. 1982! [amazed] Mit Gartenstuhl und 42 Ballons.",
+   "bild": "Höchstens 4 s: andere Gegend, Palmen, Abendlicht, ein kleiner Stuhl zieht über eine Küstenstadt, Leute auf den Dächern zeigen nach oben."
+  },
+  {
+   "text": "Und Horst? Er sinkt. Und sinkt. Und platsch! Genau hinter den Zaun. In den Pool vom Nachbarn. Die Polizei rennt, das Fernsehen rennt. „Warum macht man so was?“ Horst überlegt. „Na ja. Man kann doch nicht immer nur rumsitzen.“",
+   "enno": "[suspenseful] Und Horst? Er sinkt. Und sinkt. Und PLATSCH! [laughs] Genau hinter den ZAUN. In den Pool vom NACHBARN. Die Polizei rennt, das FERNSEHEN rennt. „WARUM macht man so was?“ [calmly] Horst überlegt. [dryly] „Na ja. Man kann doch nicht immer nur RUMSITZEN.“",
+   "bild": "Ballons bremsen sanft, Landung im Pool mitten in einer Seniorengruppe mit Schwimmringen. Mikrofone. Letztes Bild: Horst immer noch im Stuhl, im Wasser, Käsebrot in der Hand, derselbe Blick wie Bild 1."
+  }
+ ],
+ "pruefung": {
+  "beweis": "Ali.Clips-Muster: Einer tut etwas völlig Verrücktes (Flugticket YT 277.000)",
+  "ein_satz": "Ein Mann fliegt im Gartenstuhl so hoch wie ein Flugzeug",
+  "sekunde_0_bis_3": "Da sitzt ein Mann im Gartenstuhl. In fünf Kilometern Höhe! Mit einem Käsebrot.",
+  "wendung": "Er landet genau hinter dem Zaun, über den er nur gucken wollte",
+  "allein_stark": "ja, kein Teil davor oder danach",
+  "blickwinkel": "Kleine Neugier, riesiger Umweg",
+  "ausloeser": "Klar werden: Man will wissen, wie er da wieder herunterkommt"
+ }
+}
