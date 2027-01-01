@@ -57,8 +57,8 @@
    "voll": false,
    "br": 1000,
    "t": "DIE „MONTROSE“",
-   "z0": 1.0,
-   "z1": 1.12,
+   "z0": 0.97,
+   "z1": 1.03,
    "a": 4.421,
    "snd": [],
    "b": 6.25
@@ -305,6 +305,7 @@
    "foto": "dew",
    "t": "INSPEKTOR DEW",
    "tz": 84,
+   "ty": 1130,
    "snd": [
     [
      "schlag",
