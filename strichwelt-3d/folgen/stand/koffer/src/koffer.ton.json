@@ -656,9 +656,28 @@
 },
 {
 "name": "ruettelt",
+"laut": -1,
+"t": 48.217,
+"dauer": 0.5
+},
+{
+"name": "dumpf",
+"laut": -3,
+"t": 48.237
+},
+{
+"name": "wusch",
+"laut": -9,
+"t": 47.551,
+"optionen": {
+"hoehe": 0.9
+}
+},
+{
+"name": "jacke",
 "laut": -8,
-"t": 48.487,
-"dauer": 0.4
+"t": 14.906,
+"dauer": 0.5
 },
 {
 "name": "knarrzug",
@@ -709,16 +728,69 @@
 "t": 54.764
 },
 {
-"name": "keuchen",
-"laut": -7,
-"t": 55.549,
-"dauer": 0.9
+"name": "wusch",
+"laut": -4,
+"t": 55.029
+},
+{
+"name": "bremsen",
+"laut": -10,
+"t": 54.699,
+"dauer": 1.0
+},
+{
+"name": "radfahrt",
+"laut": -9,
+"t": 55.299,
+"dauer": 2.7879999999999994
+},
+{
+"name": "radklingel",
+"laut": -5,
+"t": 55.399
 },
 {
 "name": "keuchen",
+"laut": -5,
+"t": 55.537,
+"dauer": 0.9
+},
+{
+"name": "radklingel",
+"laut": -9,
+"t": 56.886
+},
+{
+"name": "radquietsch",
+"laut": -13,
+"t": 55.889,
+"dauer": 1.4
+},
+{
+"name": "laub",
+"laut": 0,
+"t": 58.037,
+"vorn": 1
+},
+{
+"name": "dumpf",
+"laut": -1,
+"t": 58.057
+},
+{
+"name": "laub",
+"laut": -4,
+"t": 58.237
+},
+{
+"name": "boing",
 "laut": -8,
-"t": 55.817,
-"dauer": 0.5,
+"t": 58.147
+},
+{
+"name": "wusch",
+"laut": -5,
+"t": 56.167,
 "seed": 1
 },
 {

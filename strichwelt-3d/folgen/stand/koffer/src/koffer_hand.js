@@ -3,14 +3,15 @@
 import * as THREE from 'three';
 import { newId } from './engine.js';
 const V = THREE.Vector3, PI = Math.PI;
+const misch2 = (a, b, u) => a + (b - a) * u;
 const kl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-// Tusche mit feinem hellen Rand, damit sich Finger voneinander und vom Koffer loesen
-export function tinte(farbe = 0x21141d, { rand = 0xb59aa4, staerke = 0.55, rau = 0.3 } = {}) {
-  const m = new THREE.MeshStandardMaterial({ color: farbe, roughness: rau, metalness: 0, envMapIntensity: 0.7 });
+// Matte Tusche mit feiner heller Kontur um jeden Finger (wie die Haende der Strichfiguren), kein Glanz. kante: Anteil am Rand
+export function tinte(farbe = 0x21141d, { rand = 0xc3a3b0, kante = 0.3, staerke = 1, rau = 1 } = {}) {
+  const m = new THREE.MeshStandardMaterial({ color: farbe, roughness: rau, metalness: 0, envMapIntensity: rau < 1 ? 0.7 : 0.35 });
   m.onBeforeCompile = (s) => {
-    s.uniforms.uR = { value: new THREE.Color(rand) }; s.uniforms.uS = { value: staerke };
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uR; uniform float uS;')
-      .replace('#include <opaque_fragment>', '{ float f=1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.); outgoingLight+=uR*uS*smoothstep(.55,.95,f)*(.35+.65*smoothstep(-.6,.7,normal.y)); }\n#include <opaque_fragment>');
+    s.uniforms.uR = { value: new THREE.Color(rand) }; s.uniforms.uS = { value: staerke }; s.uniforms.uK = { value: kante };
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uR; uniform float uS, uK;')
+      .replace('#include <opaque_fragment>', '{ float f=abs(dot(normalize(vNormal),normalize(vViewPosition))), w=fwidth(f)+.02; outgoingLight=min(outgoingLight,diffuseColor.rgb*2.2); outgoingLight=mix(outgoingLight,uR*.8,uS*(1.-smoothstep(uK-w,uK+w,f))); }\n#include <opaque_fragment>');
   };
   return m;
 }
@@ -36,31 +37,42 @@ export class Rohr {
 }
 // Abstand der Griffoberflaeche von der Achse in Richtung phi (0 = zur Handflaeche u, +90 Grad = zu w): rund oder abgerundeter Kasten [halb u, halb w]
 const huelle = (rh, phi) => { if (typeof rh === 'number') return rh; const c = Math.abs(Math.cos(phi)), s = Math.abs(Math.sin(phi)), e = 4; return 1 / Math.pow(Math.pow(c / rh[0], e) + Math.pow(s / rh[1], e), 1 / e); };
+// Handruecken: vorn breit (Knoechelreihe), hinten schmal (Handgelenk). x quer, y Handruecken, z nach vorn, Ursprung = Knoechelreihe
+function ruecken() {
+  const N = 26, K = 28, P = [], I = [], L = 0.08;
+  for (let i = 0; i <= N; i++) { const u = i / N, v = 0.5 - 0.5 * Math.cos(u * PI), z = -L * v + 0.006, kap = Math.min(Math.sqrt(Math.max(0, 1 - (1 - kl(v / 0.13)) ** 2)), Math.sqrt(Math.max(0, 1 - kl((v - 0.9) / 0.1) ** 2))), b = (0.063 - 0.04 * v ** 1.2) * (0.35 + 0.65 * kap) * (kap > 0 ? 1 : 0), d = (0.0165 + 0.004 * Math.sin(v * PI)) * kap;
+    for (let k = 0; k <= K; k++) { const a = (k / K) * 2 * PI, c = Math.cos(a), q = Math.sin(a); P.push(b * Math.sign(c) * Math.abs(c) ** 0.8, d * Math.sign(q) * Math.abs(q) ** 0.8, z); } }
+  for (let i = 0; i < N; i++) for (let k = 0; k < K; k++) { const a = i * (K + 1) + k, b = a + K + 1; I.push(a, b, a + 1, b, b + 1, a + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); return g;
+}
 export class Hand {
-  // seite 1: Daumen liegt bei -a, -1: bei +a. m = Groesse
-  constructor(mat, { seite = 1, m = 1, arm = 0.03 } = {}) {
-    Object.assign(this, { seite, m, armr: arm }); const id = newId(); this.g = new THREE.Group(); this.F = Array.from({ length: 4 }, () => new Rohr(mat, { N: 20, K: 12, id })); this.D = new Rohr(mat, { N: 16, K: 12, id }); this.A = new Rohr(mat, { N: 30, K: 16, id });
-    this.P = new THREE.Mesh(new THREE.SphereGeometry(1, 30, 22), mat); this.P.userData.oid = id; this.P.userData.soft = true; this.P.castShadow = this.P.receiveShadow = true; this.P.frustumCulled = false; this.g.add(this.P, this.D.m, this.A.m, ...this.F.map((f) => f.m));
+  // seite 1: Daumen liegt bei -a, -1: bei +a. m = Groesse. matArm: Arm ohne breite Kontur
+  constructor(mat, { seite = 1, m = 1, arm = 0.02, matArm = mat } = {}) {
+    Object.assign(this, { seite, m, armr: arm }); const id = newId(); this.g = new THREE.Group(); this.F = Array.from({ length: 4 }, () => new Rohr(mat, { N: 26, K: 14, id })); this.D = new Rohr(mat, { N: 18, K: 14, id }); this.A = new Rohr(matArm, { N: 34, K: 18, id });
+    this.P = new THREE.Mesh(ruecken(), mat); this.P.userData.oid = id; this.P.userData.soft = true; this.P.castShadow = this.P.receiveShadow = true; this.P.frustumCulled = false; this.g.add(this.P, this.D.m, this.A.m, ...this.F.map((f) => f.m));
   }
-  // G Griffmitte, a Achse, u Richtung zur Handflaeche, rh Griffdicke, zu 0..1 (offen .. geschlossen), von Schulter/Armansatz, knick Versatz des Ellbogens, heb Abstand der Hand vom Griff, zitter
-  zeige({ G, a, u, rh = 0.014, zu = 1, von, knick = [0, -0.06, 0], heb = 0, sichtbar = true, streck, dick = 1, spreiz = 0 }) {
+  // G Griffmitte, a Achse, u Seite, auf der der Handruecken liegt (Finger laufen von dort ueber w = a x u), rh Griffdicke, zu 0..1 (offen .. geschlossen), von Schulter,
+  // ab Winkel der Knoechel um den Griff (Grad ab u), vorn Richtung Handgelenk -> Knoechel (sonst aus Griff und Arm), heb Abstand vom Griff
+  zeige({ G, a, u, rh = 0.014, zu = 1, von, knick = [0, -0.03, 0], heb = 0, sichtbar = true, vorn, dick = 1, spreiz = 0, ab = 28 }) {
     this.g.visible = sichtbar; if (!sichtbar) return this;
-    const m = this.m, rf = 0.0152 * m, A = a.clone().normalize(), U = u.clone().addScaledVector(A, -u.dot(A)).normalize(), W = new V().crossVectors(A, U), c0 = G.clone().addScaledVector(U, heb), s = this.seite;
-    const ro = (phi) => huelle(rh, phi), pol = (phi, rad, q) => c0.clone().addScaledVector(A, q).addScaledVector(U, Math.cos(phi) * rad).addScaledVector(W, Math.sin(phi) * rad), gr = PI / 180;
-    const hoch = ro(0) + 0.036 * m, C = c0.clone().addScaledVector(U, hoch).addScaledVector(W, -0.006 * m); this.mitte = C;
-    this.P.position.copy(C); this.P.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(A, U, W)); this.P.scale.set(0.061 * m, 0.037 * m, 0.047 * m);
-    // Finger: vom Knoechel ueber die Aussenseite unter den Griff, Spitzen auf der Daumenseite
+    const m = this.m, rf = 0.0148 * m, A = a.clone().normalize(), U = u.clone().addScaledVector(A, -u.dot(A)).normalize(), W = new V().crossVectors(A, U), c0 = G.clone().addScaledVector(U, heb), s = this.seite, gr = PI / 180;
+    const ro = (phi) => huelle(rh, phi), pol = (phi, rad, q) => c0.clone().addScaledVector(A, q).addScaledVector(U, Math.cos(phi) * rad).addScaledVector(W, Math.sin(phi) * rad);
+    const pk = ab * gr, KN = pol(pk, ro(pk) + rf + 0.014 * m, 0), tang = U.clone().multiplyScalar(-Math.sin(pk)).addScaledVector(W, Math.cos(pk)), armr = von ? KN.clone().sub(von).normalize() : tang.clone();
+    const Fw = vorn ? vorn.clone().normalize() : tang.clone().multiplyScalar(0.55).addScaledVector(armr, 0.75).normalize(); const X = A.clone().addScaledVector(Fw, -A.dot(Fw)).normalize(), Y = new V().crossVectors(Fw, X);
+    this.P.position.copy(KN); this.P.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Fw)); this.P.scale.setScalar(m); const HG = KN.clone().addScaledVector(Fw, -0.074 * m); this.mitte = KN.clone().addScaledVector(Fw, -0.04 * m); this.gelenk = HG;
+    // Finger: Knoechel, ueber die sichtbare Seite des Griffs, Spitzen unter den Griff
     this.F.forEach((f, i) => {
-      const q = (i - 1.5) * 0.0315 * m, kurz = [0.94, 1.04, 1, 0.86][s > 0 ? i : 3 - i], kn = C.clone().addScaledVector(A, q).addScaledVector(W, 0.036 * m).addScaledVector(U, 0.004 * m), zug = zu < 1 ? Math.max(0, zu) : 1;
-      const Z = [[78, 0.010], [112, 0.002], [160, 0.0005], [205, 0.0005], [236 * (kurz * 0.35 + 0.65), 0.0005]].map(([g, mehr]) => { const phi = g * gr; return pol(phi, ro(phi) + rf + mehr * m, q); });
-      const ri = W.clone().multiplyScalar(0.9).addScaledVector(U, -0.32).addScaledVector(A, (i - 1.5) * (0.16 + spreiz)).normalize(), O = [1, 2, 3, 4, 5].map((k) => kn.clone().addScaledVector(ri, k * 0.0205 * m * kurz).addScaledVector(U, -0.0016 * k * k * m));
+      const q = (i - 1.5) * 0.0322 * m, kurz = [0.93, 1.03, 1, 0.86][s > 0 ? i : 3 - i], kn = KN.clone().addScaledVector(X, q).addScaledVector(Fw, -0.008 * m * Math.abs(i - 1.5)), zug = kl(zu), ende = misch2(ab + 130, 218, 0.5) * (0.4 + 0.6 * kurz);
+      const Z = [0.16, 0.38, 0.62, 0.84, 1].map((v, n) => { const phi = (ab + 14 + (ende - ab - 14) * v) * gr; return pol(phi, ro(phi) + rf + [0.012, 0.004, 0.001, 0.0005, 0.0005][n] * m, q); });
+      const ri = Fw.clone().addScaledVector(X, (i - 1.5) * (0.13 + spreiz)).normalize(), O = [1, 2, 3, 4, 5].map((k) => kn.clone().addScaledVector(ri, k * 0.0205 * m * kurz).addScaledVector(Y, -0.0016 * k * k * m));
       const P = [kn, ...Z.map((z, k) => { const v = kl(zug * 1.5 - k * 0.1), x = O[k].clone().lerp(z, v * v * (3 - 2 * v)); // nie in den Griff hinein
         const d = x.clone().sub(c0), la = d.dot(A), e = d.addScaledVector(A, -la), phi = Math.atan2(e.dot(W), e.dot(U)), min = ro(phi) + rf, l = e.length(); return l < min ? x.addScaledVector(e.normalize(), min - l) : x; })];
-      f.setze(P, (v) => rf * (1.06 - 0.16 * v));
+      f.setze(P, (v) => rf * (1.05 - 0.13 * v));
     });
-    { const q = -s * 0.05 * m, st = C.clone().addScaledVector(A, q * 0.8).addScaledVector(W, -0.02 * m), zug = kl(zu), Z = [[-62, 0.014, -s * 0.061], [-98, 0.003, -s * 0.045], [-122, 0.0015, -s * 0.022], [-132, 0.0012, s * 0.004]].map(([g, mehr, l]) => { const phi = g * gr; return pol(phi, ro(phi) + rf * 1.1 + mehr * m, l * m); }), ri = A.clone().multiplyScalar(-s * 0.85).addScaledVector(U, -0.35).addScaledVector(W, -0.05).normalize(), O = [1, 2, 3, 4].map((k) => st.clone().addScaledVector(ri, k * 0.021 * m));
-      this.D.setze([st, ...Z.map((z, k) => O[k].lerp(z, zug))], (v) => rf * (1.16 - 0.18 * v)); }
-    const hg = C.clone().addScaledVector(U, 0.03 * m).addScaledVector(W, -0.012 * m), ar = this.armr * dick; if (von) { const mi = hg.clone().lerp(von, 0.5).add(new V(...knick)), ri = von.clone().sub(hg).normalize().multiplyScalar(0.62).addScaledVector(U, 0.55), vor = hg.clone().addScaledVector(streck || ri.normalize(), 0.085 * m); this.A.setze([C.clone(), hg, vor, mi, von], (v) => ar * (0.86 + 0.14 * kl(v * 4))); }
+    { // Daumen: gegenueber, auf der Seite des Handrueckens am Griff entlang
+      const st = KN.clone().addScaledVector(X, -s * 0.034 * m).addScaledVector(Fw, -0.05 * m), zug = kl(zu), Z = [[ab - 62, 0.012, 0.066], [ab - 72, 0.003, 0.076], [ab - 84, 0.001, 0.082], [ab - 104, 0.0005, 0.083]].map(([g, mehr, l]) => { const phi = g * gr; return pol(phi, ro(phi) + rf * 1.08 + mehr * m, -s * l * m); }), ri = X.clone().multiplyScalar(-s * 0.72).addScaledVector(Fw, 0.66).normalize(), O = [1, 2, 3, 4].map((k) => st.clone().addScaledVector(ri, k * 0.0195 * m));
+      this.D.setze([st, ...Z.map((z, k) => O[k].lerp(z, zug))], (v) => rf * (1.14 - 0.14 * v)); }
+    const ar = this.armr * dick; if (von) { const l = HG.distanceTo(von), v1 = HG.clone().addScaledVector(Fw, -Math.min(0.1 * m, l * 0.3)), mi = v1.clone().lerp(von, 0.5).add(new V(...knick)); this.A.setze([HG.clone().addScaledVector(Fw, 0.02 * m), HG.clone().addScaledVector(Fw, -0.02 * m), v1, mi, von], () => ar); }
     return this;
   }
 }
