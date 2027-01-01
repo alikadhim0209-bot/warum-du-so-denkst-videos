@@ -18,6 +18,7 @@ class Null:
     def __len__(s): return 1
 o=types.SimpleNamespace(path=types.SimpleNamespace(exists=lambda p: True))
 def wind(*a,**k): E.append((0,g.get('DF',0),'sturmwind','Wind, wechselt mit dem Ort')); return np.zeros((48000,2))
+zk=f'{WD}/{n[0]}_kamera.npz'; g.update(Z=dict(np.load(zk)) if os.path.exists(zk) else {},pan=lambda *a:0.,nah=lambda *a:1.) if 'Z' not in g else None
 g.update(an=an,bis=bis,flaeche=flaeche,mus=mus,musik=mus,ein=ein,np=np,put=lambda *a,**k:None,wind=wind,kl=lambda name,*a,**k: E.append((-1,None,name,'')) or np.zeros(10),_z=lambda *a:1.,AMB=None,FX=None,MU=None,sr=48000,E=g.get('DAUER',g.get('DF')),ft=g.get('ft',lambda t:t)); src=q[a:b]; src='\n'.join(l[4:] if l.startswith('    ') else l for l in src.split('\n')); exec(compile(src,'setzen','exec'),g)
 E=[e for e in E if e[0]>=-.5]; E.sort(key=lambda e:(e[0],e[1] or 0)); Z=[]; last=None
 for a_,b_,nm,w in E:

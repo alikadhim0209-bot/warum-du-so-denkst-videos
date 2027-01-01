@@ -59,6 +59,21 @@ def wind(T):
     for a,d,v in((2.62,.5,(-4,3,1)),(22.42,1.2,(0,6,1)),(42.76,.7,(-3,4,2)),(49.7,1.1,(-4,3,1)),(51.25,1.8,(-3,6,2)),(57.05,1.0,(0,-3,0))): w=w+V(*v)*nach(T,a,d)
     return w
 # ------------------------------------------------------------- Film
+def holzsplitter(O):
+    """aus den Brocken werden gebrochene Holzstuecke: laenglich, kantig, mit schraegen Bruchkanten"""
+    q=random.Random(61)
+    for me in {o.data for o in O}:
+        m=list(me.materials); b=q.uniform(.16,.34); d=q.uniform(.07,.15); V_=[(x*b*q.uniform(.7,1.),y*d*q.uniform(.7,1.),e*q.uniform(.55,1.45)) for e in(-1,1) for x,y in((-1,-1),(0,-1.1),(1,-1),(1,1),(0,1.1),(-1,1))]
+        me.clear_geometry(); me.from_pydata(V_,[],[(i,(i+1)%6,6+(i+1)%6,6+i) for i in range(6)]+[tuple(range(6))[::-1],tuple(range(6,12))]); me.update(); me.shade_flat()
+class Rohr:
+    """Wassersaeule: Rohr mit wilder Oberflaeche, das Wasser schiesst sichtbar nach oben"""
+    def __init__(s,name,mat,nu=90,nv=40):
+        s.nu,s.nv=nu,nv; s.o=mesh_ob(name,[(0,0,-90)]*(nu*nv+1),[(i*nv+j,i*nv+(j+1)%nv,(i+1)*nv+(j+1)%nv,(i+1)*nv+j) for i in range(nu-1) for j in range(nv)]+[((nu-1)*nv+j,(nu-1)*nv+(j+1)%nv,nu*nv) for j in range(nv)]); s.o.data.materials.append(mat); s.o.data.shade_smooth(); s.o.color=(0,0,0,1); outline(s.o,.018)
+    def setze(s,P,H,r,t):
+        weg(s.o,False); u=np.linspace(0,1,s.nu)[:,None]; a=np.linspace(0,2*np.pi,s.nv,endpoint=False)[None]; z=u*H; w=z-11.*t; n=.34*np.sin(2*a+1.9*w+.5*np.sin(1.3*w))+.26*np.sin(3*a-2.7*w+1.3)+.20*np.sin(5*a+4.3*w+2*np.sin(.9*w))+.14*np.sin(7*a-6.1*w+.4)+.10*np.sin(11*a+9.7*w)
+        R=r*(.40+.62*u**.55)*(1+.30*n*np.minimum(1,u*5+.25)+.10*np.sin(1.1*w))*np.clip((1-u)/.05,0,1)**.5; mx=(.10*np.sin(.8*w)+.10)*u; my=(.09*np.cos(.7*w+1)+.10)*u
+        V_=np.stack([P.x+mx+R*np.cos(a),P.y+my+R*np.sin(a),P.z+z+0*a+.25*r*n*(u>.9)],-1).reshape(-1,3); netz(s.o,np.vstack([V_,[(P.x+float(mx[-1,0]),P.y+float(my[-1,0]),P.z+H)]]))
+    def aus(s): weg(s.o,True)
 class Film:
     def __init__(s,sim=False):
         s.H=Held(); s.p=s.H.p; s.A=WT.ablauf(s.p,'h'); s.B=s.A.film(FV); s.B.bein=s.A.bein; s.B.dropd={}; s.sim_=sim
@@ -95,9 +110,7 @@ class Film:
         L_=leute(5); s.leib_=L_; s.leute=[]; P_=[(-3.3,10.2),(-2.1,9.4),(-1.0,10.9),(.2,9.9),(1.35,10.8),(2.4,9.5),(3.5,10.4),(-2.7,12.0),(-.3,12.4),(1.9,12.3),(4.3,11.9),(.9,13.6),(-1.7,13.7),(3.2,13.5)]
         for n,(x,y) in enumerate(P_): k=n%5; a,b=L_[k] if n<5 else (kopie(L_[k][0]),kopie(L_[k][1])); s.leute.append(((a,b),V(x,y,0),r.uniform(-14,14)-x*2.2,r.uniform(.94,1.07),r.uniform(0,6),k))
         K_=[np.zeros(len(a.data.vertices)*3,np.float32) for a,_ in L_]; [a.data.vertices.foreach_get('co',c) for (a,_),c in zip(L_,K_)]; s.leibco=[c.reshape(-1,3).copy() for c in K_]; s.flammen=Flammen('WFlamme',len(P_))
-        d=-(Euler((rad(50),0,rad(192))).to_matrix().col[2]); S=[]
-        for x,y,z,b in((-6.6,3.2,3.9,.16),(-3.2,3.9,2.6,.10),(-.5,2.25,5.05,.85),(3.3,3.4,3.7,.12),(4.4,2.2,4.9,.15),(6.3,3.2,3.2,.10),(7.6,2.3,3.9,.14)): k_=(z-.02)/-d.z; S.append((V(x,y,z),V(x,y,z)+d*k_,b,b*1.25))
-        s.strahlen,s.strk=mondstrahlen(S)
+        # Lichtbahnen durch die Ritzen kommen in w_post.py dazu (als durchsichtige Flaechen kosten sie hier das Dreifache an Rechenzeit)
     def licht(s):
         from held2 import gesichtslicht
         setup(RES,2,'#2c3460',.40); s.so=sun((50,0,192),2.7,'#b4c8ff',name='Mond'); s.ha=sun((56,0,-40),1.9,'#aeb8ea',name='Haupt'); s.ge=gesichtslicht(s.ha,(64,0,-34),2.3,'#ffe2d0'); s.ka=sun((-62,0,-28),2.6,'#a8c4ff',name='Kante'); s.ka.data.use_shadow=False
@@ -118,7 +131,6 @@ class Film:
         d=s.drin(T); aus=an_aus(T,51.6,52.2,55.0,55.7); d_=d*(1-aus); f=an_aus(T,36.6,38.5,52.,54.); w=an_aus(T,47.4,50.2,57.8,59.8); M_=lambda a,b,k: tuple(x*(1-k)+y*k for x,y in zip(rgb(a),rgb(b)))
         s.ha.data.energy=1.9*(1-.45*d_)+.35*w*d_; s.ha.data.color=M_('#aeb8ea','#8fc4e8',.8*w); s.ge.data.energy=2.3*(1-.30*d_)+.35*w*d_; s.ge.data.color=M_('#ffe2d0','#cfeeff',.65*w); s.ka.data.energy=2.6*(1-.25*d_)+.5*w; s.ka.data.color=tuple(x*(1-.55*f)+y*.55*f for x,y in zip(M_('#a8c4ff','#8ff0ff',.7*w),rgb('#ff9a50'))); s.so.data.energy=2.7
         b=bpy.context.scene.world.node_tree.nodes['Background']; b.inputs[0].default_value=(*M_('#2c3460','#1f5a78',.7*w),1); b.inputs[1].default_value=.40*(1+.35*d_)+.16*w
-        s.strk.outputs[0].default_value=.13*(1+.25*math.sin(T*.9))*an_aus(T,20,24,58.8,59.8)*(1-.5*f)
     # ---- Effekte bauen
     def bau(s):
         D=s.H.D; s.sm=Spur('SpM',MONDF,44); s.ss=Spur('SpS',SONNEF,44); stm=staub_stoff('StaubS','#a8a6c4','#6c6c96','#3e4070'); wa=ball_stoff('WasserB',(('#1f6fa8',1.),('#56c4e8',1.2),('#f2ffff',1.45)),rauch=('#2b6482','#183a5a')); gi=staub_stoff('GischtS','#eefaff','#a8d0ee','#6090c0',.94,1.9)
@@ -159,17 +171,11 @@ class Film:
         for T0,n in((.3,3),(2.6,7),(4.1,3),(7.12,9),(8.9,4),(10.96,7)):
             E=s.eimer_t(T0); v=(s.ortn(h(T0)+.02)-s.ortn(h(T0)-.02))/.04
             for _ in range(n): a=r.uniform(0,6.28); s.wa.dazu(h(T0)+r.uniform(0,.06),E@V(math.cos(a)*.12,math.sin(a)*.12,.27),v+V(math.cos(a)*.5,math.sin(a)*.5,r.uniform(.8,1.9)),r.uniform(.008,.018),.5)
-        T=51.95                                                                     # Regen platzt auf Sand und Holz
-        while T<57.6:
-            o,_,_,_=s.K.film(T)
-            for _ in range(4): x,y=o.x+q.uniform(-3.2,3.2),o.y+q.uniform(-4.,4.); s.regenpunkt(x,y) and s.wa.dazu(h(T),V(x,y,.03),(q.uniform(-.5,.5),q.uniform(-.5,.5),q.uniform(.6,1.4)),q.uniform(.008,.018),.25)
-            T+=.025
         s.blase=mesh_ob('WBlase',*s._kugel()); s.blase.data.materials.append(s.E.wm); store_rest(s.blase); attr(s.blase,'schaum',np.zeros(len(s.blase.data.vertices)))
-        s.tr1=Truemmer('TrA',26,7,hm('nacht'),(.05,.20)); s.tr2=Truemmer('TrB',14,17,bpy.data.materials['PfahlFrisch'],(.02,.07)); s.tr3=Truemmer('TrC',18,27,bpy.data.materials['PfahlFrisch'],(.03,.11)); s.rg=[Ring(f'Rg{i}',c,x) for i,(c,x) in enumerate((('#dfe4f5',1.3),('#ffe07a',1.7),('#a8f4ff',1.5)))]
-        WF=(('#1d5a92',1.),('#4fb4e0',1.2),('#ecfbff',1.5)); s.guss=Schweif('Guss',WF,70,(1.,.66,.30)); s.saeule=Schweif('Saeule',WF,110,(1.,.68,.34)); s.hieb=Schweif('Lichtschnitt',(('#8f96d8',1.5),('#dfe4ff',1.8),('#ffffff',2.1)),60,(1.,.55,.25))
+        s.tr1=Truemmer('TrA',26,7,hm('nacht'),(.10,.36)); s.tr2=Truemmer('TrB',14,17,bpy.data.materials['PfahlFrisch'],(.03,.10)); s.tr3=Truemmer('TrC',18,27,bpy.data.materials['PfahlFrisch'],(.05,.17)); [holzsplitter(x.B.O) for x in(s.tr1,s.tr2,s.tr3)]; s.rg=[Ring(f'Rg{i}',c,x) for i,(c,x) in enumerate((('#dfe4f5',1.3),('#ffe07a',1.7),('#a8f4ff',1.5)))]
+        WF=(('#1d5a92',1.),('#4fb4e0',1.2),('#ecfbff',1.5)); s.guss=Schweif('Guss',WF,70,(1.,.66,.30)); s.saeule=Rohr('Saeule',wa); s.hieb=Schweif('Lichtschnitt',(('#8f96d8',1.5),('#dfe4ff',1.8),('#ffffff',2.1)),60,(1.,.55,.25))
         M_=WT.MASTP; PF=s.pfahl.p+V(0,0,s.pfahl.zs); E=[(h(2.58),PF,1.5,.35,.035),(h(42.745),M_,2.8,.40,.06),(h(42.76),M_,1.8,.34,.04),(h(11.72),s.spitze('r',h(11.72),.97),.5,.25,.012)]; s.fu=Splitter('Fk','#ffe9c0',E,3,26,1.9)
-        # Regen: duenne Streifen in einem Kasten um die Kamera, in der Welt fest
-        r=np.random.RandomState(5); s.NR=1500; s.rp=r.rand(s.NR,3); s.rl=.16+.20*r.rand(s.NR); s.rw=.0022+.0024*r.rand(s.NR); s.regen=mesh_ob('Regen',[(0,0,-90)]*(4*s.NR),[(i*4,i*4+1,i*4+2,i*4+3) for i in range(s.NR)]); s.regen.data.materials.append(leuchtstoff('RegenM','#a8d8ff',.85))
+        # Regen kommt in w_post.py dazu (in der Welt fest, mit Tiefe)
         q2=random.Random(8); s.flug=[(V(q2.uniform(-3.2,3.2)+(m.x-5.1)*2.,q2.uniform(-5.5,-1.2),q2.uniform(6.,10.5)),Vector((q2.uniform(-1,1),q2.uniform(-1,1),q2.uniform(-1,1))).normalized(),q2.uniform(3,9)*q2.choice((-1,1))) for _,m in s.dach]
         for m in bpy.data.materials:
             if m.use_nodes and m.name.startswith(('Fk','Rg','Lichtschnitt','Guss','Saeule','RegenM')):
@@ -207,7 +213,7 @@ class Film:
         for o in s.rumpf: sicht(o,T>9.3)
         innen=21.5<T<59.95
         for o in s.kalb.alle: sicht(o,innen)
-        s.kalb.LL.hide_render=not innen; sicht(s.strahlen,innen); [sicht(o,innen) for o in s.mast.teile]
+        s.kalb.LL.hide_render=not innen; [sicht(o,innen) for o in s.mast.teile]
         if innen: s.kalb_setzen(T)
         for tu,f in s.segel: sicht(tu.o,f(T)); f(T) and tu.setze(T)
         sicht(s.fl.st,50<T<56.5); s.pfahl.setze(t-h(2.58)); sicht(s.pfahl.u,T<9); sicht(s.pfahl.o,T<9); s.mast.setze(t-h(42.745),.012*math.sin(T*1.35)*(T<42.7)+.03*an_aus(T,41.7,42.,42.5,42.7)*math.sin(T*30))
@@ -217,7 +223,7 @@ class Film:
             if u<=0: o.matrix_world=T_(*m); continue
             ta=(v.z+math.sqrt(v.z**2+2*9.81*max(.1,m.z-.1)))/9.81; z_=min(u,ta); p=m+v*z_+V(0,0,-4.905*z_*z_); o.matrix_world=T_(p.x,p.y,max(.08,p.z))@Matrix.Rotation(w*z_ if u<ta else w*ta,4,ax)
         for sp,q in((s.sm,'r'),(s.ss,'l')): s.spur(sp,q,t,T)
-        s.eimer_wasser(i,T,t); s.leute_setzen(T); s.regen_setzen(T,c)
+        s.eimer_wasser(i,T,t); s.leute_setzen(T)
         # Wasser aus dem Eimer auf die Stirn
         an=an_aus(T,46.72,46.95,48.95,49.35)
         if an>.02:
@@ -228,7 +234,7 @@ class Film:
         # Fontaene
         an=an_aus(T,51.18,51.24,53.3,54.5)
         if an>.02:
-            H_=11.5*min(1.,(t-h(51.18))/.55)**.8*(1-.72*th(T,52.8,54.5)); K=[s.BL+V(.06*math.sin(u*7-T*14)*u+.10*u,.05*math.cos(u*6-T*12)*u+.10*u,u*H_) for u in np.linspace(0,1,24)]; s.saeule.setze(K,.62*an,c,T,.24,.03,(19,31),30.,lambda u:(.38+.62*u**.6)*(1-.25*u))
+            H_=11.5*min(1.,(t-h(51.18))/.55)**.8*(1-.72*th(T,52.8,54.5)); s.saeule.setze(s.BL,H_,.60*an,t)
         else: s.saeule.aus()
         # Lichtschnitt am Mast
         if 42.70<T<42.98: u=(T-42.70)/.28; M_=WT.MASTP; s.hieb.setze([M_+V(.25,.15,1.0).lerp(V(-.15,-.1,-.9),x) for x in np.linspace(0,min(1,u*4),10)],.10*(1-u)**1.5,c,T,.2,.04,(17,23),20.,lambda v:math.sin(math.pi*min(1,max(.02,v)))**.4)
@@ -261,11 +267,6 @@ class Film:
             L_=[(p+V(x,y,z*(1+.6*math.sin(math.pi*u/tg)))*(.5+1.3*math.sin(math.pi*u/tg)),g_) for x,y,z,g_ in s.kl]
         if not hasattr(s,'tb'): s.tb=Baelle('WasserK',bpy.data.materials['WasserB'],26,5,.12); [setattr(o,'visible_shadow',False) for o in s.tb.O]
         s.tb.setze(L_)
-    def regen_setzen(s,T,c):
-        an=an_aus(T,51.75,52.3,56.4,57.6); weg(s.regen,an<.01)
-        if an<.01: return
-        B=np.array((13.,13.,9.)); f=9.5; p=s.rp*B; p[:,2]-=f*T; cen=np.array((c.x,c.y,c.z))+np.array(bpy.context.scene.camera.matrix_world.to_3x3()@V(0,0,-4.5)); p=(p-(cen-B/2))%B+(cen-B/2); x,y,z=p.T; hb=np.array([halb(v) for v in x]); hh_=np.array([hoch(v) for v in x]); q=np.abs(y)/hb; drin=(np.abs(x)<9.2)&(q<1)&(z<hh_*np.sqrt(np.clip(1-np.clip(q,0,1)**2.5,0,1))); l=(np.abs(x-LOCH2[0])<LOCH2[2]*.95)&(np.abs(y-LOCH2[1])<LOCH2[3]*.95)|(np.abs(x-LOCH[0])<1.1)&(y<-.1)&(y>-1.9); k=(drin&~l)|(z<.02)|(np.arange(s.NR)>s.NR*an)
-        d=p-np.array(tuple(c)); se=np.stack([-d[:,1],d[:,0],0*x],1); dl=np.linalg.norm(d,axis=1); se/=np.linalg.norm(se,axis=1)[:,None]+1e-6; w=s.rw*(1+.25*np.minimum(dl,6)); k|=dl<.7; V_=np.empty((s.NR,4,3)); o=np.zeros((s.NR,3)); o[:,2]=s.rl; V_[:,0]=p-se*w[:,None]; V_[:,1]=p+se*w[:,None]; V_[:,2]=p+se*w[:,None]*.3+o; V_[:,3]=p-se*w[:,None]*.3+o; V_[k]=(0,0,-90); netz(s.regen,V_.reshape(-1,3))
     def leute_setzen(s,T):
         da=36.3<T<56.6; L_=[]
         for (a,b),p,yw,g,ph,k in s.leute:
@@ -293,7 +294,7 @@ class Film:
     def nio_gesicht(s,T):
         of,br=mund('N',T); frech=.75*(1-th(T,2.25,2.4))+.9*an_aus(T,3.6,4.2,6.2,6.35)+.9*an_aus(T,7.25,7.6,9.9,10.2)+.55*th(T,59.2,60.6); schreck=an_aus(T,2.32,2.5,2.9,3.3)+an_aus(T,6.35,6.5,7.0,7.3)+1.*an_aus(T,10.1,10.5,12.6,13.6)+.8*an_aus(T,31.9,32.5,33.2,33.6)+1.*an_aus(T,41.0,41.8,43.4,44.6)+.5*an_aus(T,51.1,51.25,52.,52.6); trotz=an_aus(T,12.9,13.6,15.,15.6)+.8*an_aus(T,33.1,33.6,36.4,37.2); leid=.7*an_aus(T,15.4,16.5,22.3,23.2)+.55*an_aus(T,26.6,27.4,30,31.)+1.*an_aus(T,37.2,38.2,44.,46.); froh=.9*an_aus(T,48.9,49.8,56.8,57.2)+.3*an_aus(T,45.6,46.,48,49)
         zu=max(lid(T,(1.25,3.6,5.3,8.0,9.5,11.9,14.2,16.1,18.2,19.9,21.7,24.4,26.9,28.4,30.3,34.3,36.1,38.9,40.7,44.4,46.2,48.1,50.2,52.3,54.6,56.9,58.2,60.1)),.35*an_aus(T,16.,16.5,18.2,18.6)); auf=.92+.14*schreck-.10*frech-.08*leid; of=max(of,.030*schreck*(.8+.2*math.sin(T*23)),.018*froh,.010+.006*math.sin(T*7.5) if T<12.3 or T>59.3 else 0.); br*=1+.12*frech+.14*froh-.06*leid
-        P=np.array([(-.040,.1490),(-.020,.1525),(0,.1508),(.020,.1525),(.040,.1490)]); P[:,0]*=br; e=.0080*frech+.0085*froh-.0055*leid-.003*trotz-.002*schreck; P[[0,-1],1]+=e; P[[1,3],1]+=e*.25; P[[0,-1],1]+=.0014*math.sin(T*21)*leid*(T>36); ex=[]
+        P=np.array([(-.052,.1490),(-.026,.1530),(0,.1508),(.026,.1530),(.052,.1490)]); P[:,0]*=br; e=.0080*frech+.0085*froh-.0055*leid-.003*trotz-.002*schreck; P[[0,-1],1]+=e; P[[1,3],1]+=e*.25; P[[0,-1],1]+=.0014*math.sin(T*21)*leid*(T>36); ex=[]
         L1=max(0.,min(1,(T-38.9)/1.8)); L2=max(0.,min(1,(T-43.5)/1.6)); nass=an_aus(T,38.,39.5,46.5,48.5)
         if nass>.02:
             def traene(Fa):
@@ -302,6 +303,12 @@ class Film:
                     if L_>0:
                         W=GZ.weich([(a_*.145,.390),(a_*.150,.335),(a_*.140,.272),(a_*.120,.208),(a_*.100,.160)],60); n_=max(4,int(60*L_)); Fa.strich(W[:n_],[.0050*(1-.45*i/n_)+.0048*math.exp(-((i-n_+4)/3.)**2) for i in range(n_)],'#d6ecfc',.95*nass)
             ex.append(traene)
+        nl=1-.75*th(T,55.2,57.)                                                     # trockene, rissige Lippen; im Regen werden sie besser
+        def lippen(Fa,of=of,br=br):
+            q=br*1.28; S=lambda L: GZ.weich([(x*q,z) for x,z in L],24)
+            for L_,w_ in(([(-.036,.1545),(-.017,.1625),(0,.1595),(.017,.1625),(.036,.1545)],.0098),([(-.028,.1415-of),(0,.1375-of),(.028,.1415-of)],.0135)): Fa.strich(S(L_),GZ.anschwell(24,.3,.3,w_),'#f3d8c8',.80*nl)
+            for L_ in([(-.026,.1645),(-.022,.1585),(-.025,.1525)],[(-.010,.1680),(-.013,.1610),(-.009,.1530)],[(.007,.1675),(.004,.1600),(.008,.1528)],[(.024,.1650),(.020,.1580),(.022,.1530)],[(-.019,.1470-of),(-.015,.1400-of),(-.018,.1315-of)],[(-.002,.1465-of),(.002,.1380-of),(-.002,.1285-of)],[(.017,.1468-of),(.014,.1395-of),(.017,.1320-of)]): Fa.strich(S(L_),GZ.anschwell(24,.25,.5,.0042),'#7a1f24',.95*nl)
+        ex.append(lippen)
         rg=.95*an_aus(T,54.9,55.8,58.5,59.8)
         if rg>.02: ex.append(tropfen(T,54.8,9,18,rg))
         au=(0.,0.); bl=(round(.004*ruhe(T*1.7,31)+.012*an_aus(T,26.9,27.1,28.9,29.2)*0,3),round(.004*ruhe(T*1.4,32)+.010*an_aus(T,12.5,12.9,18,19)-.006*an_aus(T,46.2,46.6,49,49.5),3))
@@ -378,7 +385,7 @@ def render(idx,res=RES,smp=SMP,out=None,s=None):
         if os.path.exists(dst+'.json') and not out: continue
         t0=time.time(); o,b,li=s.setze(i,C,sc); sparen(s,o,b,li); s.dop.folgen(); t1=time.time(); sc.render.filepath=dst+'.exr'; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); (R,f),cp=cam_info(sc.camera,sc); T=float(TT[i])
         json.dump(dict(R=R.tolist(),f=f/res[1],p=cp.tolist(),t=T,tau=float(F[i]),i=i,held=list(s.O[i+VB]),nio=list(s.ortn(float(F[i])))),open(dst+'.json','w')); sp=int(open('/proc/self/statm').read().split()[1])*4096/1e9; print(f'R {i} T{T:.2f} {time.time()-t0:.1f}s bau {t1-t0:.1f} speicher {sp:.2f}',flush=True)
-        if not out and sp>4.2: print('NEUSTART wegen Speicher',flush=True); break
+        if not out and sp>6.3: print('NEUSTART wegen Speicher',flush=True); break
 I_=lambda x:[int(np.argmin(np.abs(TT-float(q)))) for q in x.split(',')]
 if __name__=='__main__':
     m=sys.argv[1]
@@ -392,5 +399,5 @@ if __name__=='__main__':
     if m=='plan':
         A=WT.ablauf(Held().p,'h'); AN=WT.ablauf(nio().p,'n'); K=WT.KameraW(A,AN); ob=lambda A_,k: np.array([np.array(Matrix(A_.rig[min(A_.n-1,int(round(f*HZ)))].tolist())@V(0,0,1))-np.array((0,0,k)) for f in F]); R_=[];p_=[];f_=[]; render_setup(RES,1)
         for i in range(NB): kamera(*K.film(float(TT[i]))); bpy.context.view_layer.update(); (R,f),cp=cam_info(bpy.context.scene.camera,bpy.context.scene); R_.append(np.array(R)); p_.append(np.array(cp)); f_.append(f/1920)
-        np.savez(WD+'/w_kamera.npz',R=np.array(R_),p=np.array(p_),f=np.array(f_),held=ob(A,1.),nio=ob(AN,.88),tau=F,alt=np.arange(NB),**{k:np.array(sorted((WT.film(z['a']),z['xy'][0],z['xy'][1]) for w in 'lr' for z in Q.P[w] if 0<WT.film(z['a'])<DF)) for k,Q in(('sh',A),('sn',AN))}); print('PLAN',NB,flush=True)
+        np.savez(WD+'/w_kamera.npz',R=np.array(R_),p=np.array(p_),f=np.array(f_),held=ob(A,1.),nio=ob(AN,.88),tau=F,alt=np.arange(NB),**{k:np.array(sorted((WT.film(z['a']),z['xy'][0],z['xy'][1]) for w in 'lr' for z in Q.P[w] if 'xy' in z and 0<WT.film(z['a'])<DF)) for k,Q in(('sh',A),('sn',AN))}); print('PLAN',NB,flush=True)
     quit_()

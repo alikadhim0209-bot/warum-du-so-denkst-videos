@@ -59,6 +59,9 @@ class Kalb:
             for j in range(nv): a=2*math.pi*j/nv; V_.append((u*L_,r+math.cos(a)*w/2,math.sin(a)*d+.02*math.sin(u*7)))
         F=[(i*nv+j,i*nv+(j+1)%nv,(i+1)*nv+(j+1)%nv,(i+1)*nv+j) for i in range(nu-1) for j in range(nv)]+[tuple(range(nv))[::-1],tuple((nu-1)*nv+j for j in range(nv))]; o=mesh_ob(name,V_,F); o.data.materials.append(mat); store_rest(o); attr(o,'weite',np.full(len(V_),.8 if 'Flosse'==name[-6:] else 4.9)); fix_normals(o); outline(o,.010); return o
     # ---- Stoffe
+    def maulfeld(s,n):
+        """Maul-Linie am Koerper (mab = Abstand, mae = Ende) und dunkle Kante der Lider (kante)"""
+        g=lambda k: n.add('ShaderNodeAttribute',attribute_name=k).outputs['Fac']; return n.math('MAXIMUM',n.math('MULTIPLY',n.step(g('mae'),.35,.65,0,1),n.step(n.math('ABSOLUTE',g('mab')),.80,1.,1,0)),n.step(g('kante'),.30,.42,0,1))
     def hautstoff(s):
         """trocken: staubig, rissig; nass: dunkel, glaenzend, voller Sterne. 'Front' laeuft vom Auge nach hinten"""
         def teile(n):
@@ -67,11 +70,11 @@ class Kalb:
         def fn(n):
             r,nass,saum,no,z=teile(n); ris=n.add('ShaderNodeTexVoronoi',feature='DISTANCE_TO_EDGE',i={'Vector':n.mix(.06,r,n.add('ShaderNodeTexNoise',i={'Vector':r,'Scale':3.5,'Detail':3.}).outputs[1],'ADD'),'Scale':3.3}).outputs['Distance']; fl=n.step(no,.50,.53,0,.55)
             tr=n.mix(fl,hexc('#56587a'),hexc('#77748c')); tr=n.mix(n.step(ris,.016,.026,1,0),tr,hexc('#201d38')); tr=n.mix(n.math('MULTIPLY',n.step(ris,.030,.040,1,0),n.step(ris,.016,.026,0,.6)),tr,hexc('#a9a2ae')); ba=n.add('ShaderNodeAttribute',attribute_name='bauch').outputs['Fac']; tr=n.mix(n.math('MULTIPLY',ba,.45),tr,hexc('#b4a9ae'))
-            na=n.mix(n.step(no,.44,.47,0,.8),hexc('#1b2456'),hexc('#2c3b86')); na=n.mix(n.math('MULTIPLY',ba,.55),na,hexc('#6a84c0')); c=n.mix(nass,tr,na); mu=n.add('ShaderNodeAttribute',attribute_name='maul').outputs['Fac']; return n.mix(mu,c,hexc('#120a20'))
+            na=n.mix(n.step(no,.44,.47,0,.8),hexc('#1b2456'),hexc('#2c3b86')); na=n.mix(n.math('MULTIPLY',ba,.55),na,hexc('#6a84c0')); c=n.mix(nass,tr,na); mu=s.maulfeld(n); return n.mix(mu,c,hexc('#120a20'))
         m=toon('KalbHaut','#5a5c80','#2c2c50','#131430',brush=.10,brush_scale=3,rim=.55,base_fn=fn,line_id=.55); n=NT(m.node_tree); r,nass,saum,no,z=teile(n); s.front=z; S_=None
         for sc,a,b in((5.5,.055,.075),(13.,.085,.11),(27.,.10,.14)):                 # Sterne in drei Groessen
             v=n.add('ShaderNodeTexVoronoi',i={'Vector':r,'Scale':sc,'Randomness':1.}); q=n.step(v.outputs['Distance'],a,b,1,0); w=n.add('ShaderNodeSeparateColor',i={0:v.outputs['Color']}).outputs[0]; q=n.math('MULTIPLY',q,n.step(w,.62,.66,0,1)); S_=q if S_ is None else n.math('MAXIMUM',S_,q)
-        s.hell=n.add('ShaderNodeValue'); s.hell.name='Hell'; s.hell.outputs[0].default_value=1.; S_=n.math('MULTIPLY',n.math('MULTIPLY',S_,nass),s.hell.outputs[0]); ba=n.add('ShaderNodeAttribute',attribute_name='bauch').outputs['Fac']; S_=n.math('MULTIPLY',S_,n.math('SUBTRACT',1.,ba)); S_=n.math('MULTIPLY',S_,n.math('SUBTRACT',1.,n.add('ShaderNodeAttribute',attribute_name='maul').outputs['Fac'])); lin=n.math('MULTIPLY',saum,s.hell.outputs[0]); ou=[x for x in n.n if x.type=='OUTPUT_MATERIAL'][0]; alt=ou.inputs[0].links[0].from_socket
+        s.hell=n.add('ShaderNodeValue'); s.hell.name='Hell'; s.hell.outputs[0].default_value=1.; S_=n.math('MULTIPLY',n.math('MULTIPLY',S_,nass),s.hell.outputs[0]); ba=n.add('ShaderNodeAttribute',attribute_name='bauch').outputs['Fac']; S_=n.math('MULTIPLY',S_,n.math('SUBTRACT',1.,ba)); S_=n.math('MULTIPLY',S_,n.math('SUBTRACT',1.,s.maulfeld(n))); lin=n.math('MULTIPLY',saum,s.hell.outputs[0]); ou=[x for x in n.n if x.type=='OUTPUT_MATERIAL'][0]; alt=ou.inputs[0].links[0].from_socket
         e1=n.add('ShaderNodeEmission',i={'Color':hexc('#c9f6ff')}); n.l.new(n.math('MULTIPLY',S_,1.5),e1.inputs[1]); e2=n.add('ShaderNodeEmission',i={'Color':hexc('#59e6dc')}); n.l.new(n.math('MULTIPLY',lin,.9),e2.inputs[1]); a=n.add('ShaderNodeAddShader',i={0:alt,1:e1.outputs[0]}).outputs[0]; a=n.add('ShaderNodeAddShader',i={0:a,1:e2.outputs[0]}).outputs[0]; n.l.new(a,ou.inputs[0])
         s.fr=[x for x in n.n if x.name.startswith('Front')]; return m
     def augenstoff(s):
@@ -85,19 +88,19 @@ class Kalb:
     # ---- je Bild
     def setze(s,t,atem=0.,kopf=0.,mund=0.,knick=0.,auf=1.,blick=(0,0),front=0.,hell=1.,licht=.3,flosse=0.,pupille=1.,froh=0.):
         """auf 0..1 Lid, blick (seitlich, hoch) in Grad, front: wie weit die Naesse gelaufen ist (m), froh: unteres Lid schiebt hoch"""
-        V_=s.form(atem,kopf,mund,knick); netz(s.o,V_); ma=np.r_[(s.ende*sst_(np.abs(s.dm-.5*mund),.030+mund*.55,.016+mund*.48)).ravel(),0,0]; attr(s.o,'maul',ma)
+        V_=s.form(atem,kopf,mund,knick); netz(s.o,V_); attr(s.o,'mab',np.r_[((s.dm-.5*mund)/(.012+mund*.51)).ravel(),9,9]); attr(s.o,'mae',np.r_[s.ende.ravel(),0,0])
         for f in s.fr: f.outputs[0].default_value=front
         s.hell.outputs[0].default_value=hell; s.pup.outputs[0].default_value=.078*pupille
         n=s.normal(UA,AA,16); n=(n+Vector((.10,0,-.12))).normalized(); c=s.ort(UA,AA)-n*(AR*.60); z=Vector((0,0,1)); up=(z-n*z.dot(n)).normalized(); rt=up.cross(-n).normalized(); M=Matrix((rt,-n,up)).transposed(); s.Mo=M; s.ab.matrix_world=T_(*c)@M.to_4x4(); s.au=c; s.an=n       # lokal -y = nach aussen
         s.augapfel.matrix_basis=(Matrix.Rotation(rad(blick[0]),4,'Z')@Matrix.Rotation(rad(-blick[1]),4,'X'))
         for o,ob in((s.lo,1),(s.lu,0)):
             r=AR*1.045; nu,nv=41,15; W=[]; a=-1+2*np.linspace(0,1,nu); 
-            ko=(-6+72*(1-auf)**.9) if ob else None; e_o=rad(62-(62+18)*(1-auf)-6*froh); e_u=rad(-40+22*(1-auf)+26*froh); kante=e_o if ob else e_u
+            ko=(-6+72*(1-auf)**.9) if ob else None; e_o=rad(62-(62+18)*(1-auf)-6*froh); e_u=rad(-40+22*(1-auf)+26*froh); kante=e_o if ob else e_u; KA=[]
             for j in range(nv):
-                v=j/(nv-1)
+                v=1-(1-j/(nv-1))**1.6
                 for i in range(nu):
-                    la=a[i]*rad(104); bo=math.cos(a[i]*math.pi/2); e0=rad(100) if ob else rad(-100); ek=kante*bo**.55+(-rad(8))*(1-bo**.55); e=e0+(ek-e0)*v; rr=r*(1+.055*math.exp(-((1-v)/.10)**2)); W.append((math.sin(la)*math.cos(e)*rr,-math.cos(la)*math.cos(e)*rr,math.sin(e)*rr))
-            W=np.array(W); P=(np.array(M)@W.T).T+np.array(c); netz(o,P); attr(o,'rest',P+np.array((0,0,.0)),'FLOAT_VECTOR'); attr(o,'weite',np.zeros(len(P))+.5); attr(o,'maul',np.r_[np.zeros(nu*(nv-2)),np.ones(nu*2)*.85])
+                    la=a[i]*rad(104); bo=math.cos(a[i]*math.pi/2); e0=rad(100) if ob else rad(-100); ek=kante*bo**.55+(-rad(8))*(1-bo**.55); e=e0+(ek-e0)*v; rr=r*(1+.055*math.exp(-((1-v)/.10)**2)); KA.append(1-abs(e-ek)/.105); W.append((math.sin(la)*math.cos(e)*rr,-math.cos(la)*math.cos(e)*rr,math.sin(e)*rr))
+            W=np.array(W); P=(np.array(M)@W.T).T+np.array(c); netz(o,P); attr(o,'rest',P+np.array((0,0,.0)),'FLOAT_VECTOR'); attr(o,'weite',np.zeros(len(P))+.5); attr(o,'kante',np.array(KA))
         # Flossen
         p=s.ort(.335,1.95); s.fl.matrix_world=T_(p.x,p.y-.10,max(.17,p.z))@Matrix.Rotation(rad(116),4,'Z')@Matrix.Rotation(rad(4-16*flosse),4,'Y')@Matrix.Rotation(rad(-12),4,'X'); p=Vector(s.P[-1].mean(0))
         s.fl2.matrix_world=T_(p.x+.05,p.y+.05,.14)@Matrix.Rotation(rad(196+4*math.sin(t*1.1)),4,'Z'); s.fl3.matrix_world=T_(p.x+.05,p.y-.05,.12)@Matrix.Rotation(rad(258+4*math.sin(t*1.1+1)),4,'Z')@Matrix.Rotation(rad(180),4,'X')

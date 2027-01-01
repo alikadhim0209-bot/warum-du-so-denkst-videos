@@ -39,6 +39,46 @@ def himmel(h,w,cam,S):
     # Mond
     an=np.arccos(np.clip(d@MOND.astype(np.float32),-1,1)); mx,my=d@ME1.astype(np.float32)/MR,d@ME2.astype(np.float32)/MR; n=KR.shape[0]; kr=cv2.remap(KR,((mx+1)/2*n).astype(np.float32),((my+1)/2*n).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); di=(1-sm(an/MR,.993,1.007)); wo=sm(v,.50,.70)*.35*sm(-my,-.2,.9); far=np.array((.86,.97,1.02),np.float32)*(.93*kr)[...,None]*(1-.10*sm(mx*.5-my*.5,-.2,1.)[...,None])
     sc=(1-.92*rg); im=im+(np.exp(-np.maximum(0,an/MR-1)/.75)*.34+np.exp(-np.maximum(0,an/MR-1)/3.)*.20)[...,None]*np.array((1.,.78,.58),np.float32)*sc; a=(di*(1-wo)*sc)[...,None]; return np.clip(im*(1-a)+far*a,0,1.6).astype(np.float32)
+_ld=-np.array((math.sin(math.radians(192))*math.sin(math.radians(50)),-math.cos(math.radians(192))*math.sin(math.radians(50)),math.cos(math.radians(50))))
+STRAHL=[((x,y,z),tuple(np.array((x,y,z))+_ld*((z-.02)/-_ld[2])),b,b*1.25) for x,y,z,b in((-6.6,3.2,3.9,.16),(-3.2,3.9,2.6,.10),(-.5,2.25,5.05,.85),(3.3,3.4,3.7,.12),(4.4,2.2,4.9,.15),(6.3,3.2,3.2,.10),(7.6,2.3,3.9,.14))]
+def strahlen(h,w,cam,p,z,a,t):
+    """Mondlicht faellt in Bahnen durch die Ritzen des Wracks; was davor steht, verdeckt die Bahn"""
+    fk=an_aus(t,36.6,38.5,52.,54.); k=.20*(1+.18*math.sin(t*.9))*an_aus(t,23.6,25.5,58.9,60.)*(1-.5*fk)*(1-.55*an_aus(t,51.7,52.6,57.4,59.))
+    if k<.005: return None
+    q=3; R,f=cam; f=f/q; hh,ww=h//q,w//q; X,Y=np.meshgrid((np.arange(ww,dtype=np.float32)-ww/2)/f,-(np.arange(hh,dtype=np.float32)-hh/2)/f); d=np.stack([X,Y,-np.ones_like(X)],-1)@np.asarray(R,np.float32).T; Z_=cv2.resize(np.where(a>.02,z,1e4),(w,h),interpolation=cv2.INTER_NEAREST); o=np.zeros((h,w),np.float32); dd=(d*d).sum(-1)
+    for n,(P,Q,b0,b1) in enumerate(STRAHL):
+        P,Q=np.array(P),np.array(Q); e=Q-P; r=p-P; de=d@e.astype(np.float32); ee=e@e; dr=d@r.astype(np.float32); er=e@r; D=np.maximum(dd*ee-de*de,1e-5); s=np.clip((dd*er-de*dr)/D*1.,0,1); tt=(s*de-dr)/dd; M=(p+d*tt[...,None])-(P+s[...,None]*e); l=np.linalg.norm(M,axis=-1); b=b0+(b1-b0)*s
+        w_=np.clip(l/b,0,1); g=(1-w_*w_)**1.2*(1-.72*s)*np.minimum(1,s*9+.25)*(tt>.3)*np.clip((tt-.3)/.8,0,1); 
+        if g.max()<.01: continue
+        g=cv2.resize(g.astype(np.float32),(w,h),interpolation=cv2.INTER_LINEAR); tt=cv2.resize(tt.astype(np.float32),(w,h),interpolation=cv2.INTER_LINEAR); o=np.maximum(o,g*sm(Z_-tt,-.05,.25))
+    return o*k
+_rr=np.random.RandomState(5); RT=[(_rr.rand(n,3),.15+.20*_rr.rand(n),np.array(b,float),g) for n,b,g in((1300,(11.,11.,8.),1.),(3400,(44.,44.,17.),.62))]; SPR=_rr.rand(1500,4)
+_hb=lambda x: 4.75*(1-.80*sm(x,6.,12.))*(1-.12*sm(-x,3,9)); _ho=lambda x: 5.7*(1-.30*sm(x,7.,12.))
+def _trocken(x,y,z):
+    """im Wrack regnet es nur unter den beiden Loechern"""
+    q=np.abs(y)/_hb(x); drin=(np.abs(x)<9.2)&(q<1)&(z<_ho(x)*np.sqrt(np.clip(1-np.clip(q,0,1)**2.5,0,1))); return drin&~((np.abs(x+.5)<1.38)&(np.abs(y-2.25)<1.)|(np.abs(x-5.15)<1.1)&(y<-.1)&(y>-1.9))
+def regen(im,z,a,cam,p,T,t):
+    """Regen als feine Striche: jeder Tropfen faellt in der Welt, Figuren und Planken verdecken ihn; auf dem Boden springen kleine Kronen auf"""
+    an=an_aus(t,51.75,52.3,56.6,58.2)
+    if an<.01: return im
+    R,f=cam; R=np.asarray(R); h,w=im.shape[:2]; zz=cv2.resize(np.where(a>.02,z,1e4).astype(np.float32),(w,h),interpolation=cv2.INTER_NEAREST); o=np.zeros((h,w),np.float32); SB=3; F_=1<<SB
+    def pr(W): c=(W-p)@R; d=-c[:,2]; k=np.maximum(d,.05); return w/2+f*c[:,0]/k,h/2-f*c[:,1]/k,d
+    for P0,L_,B,g in RT:
+        W=P0*B; W[:,2]-=9.5*T; cen=p+R@np.array((0,0,-min(B[0]/2-1.,18.)*1.)); cen[2]=max(cen[2],B[2]/2-.5) if B[2]>10 else cen[2]; W=(W-(cen-B/2))%B+(cen-B/2); k=(W[:,2]>.02)&~_trocken(*W.T)&(np.arange(len(W))<len(W)*an)
+        x0,y0,d0=pr(W); x1,y1,d1=pr(W+np.array((.02,.0,1.))*L_[:,None]); k&=(d0>.6)&(d1>.6)&(x0>-60)&(x0<w+60)&(np.minimum(y0,y1)<h+80)&(np.maximum(y0,y1)>-80); i=np.where(k)[0]; i=i[np.argsort(-d0[i])]
+        for q in np.array_split(i,9):
+            if not len(q): continue
+            m=np.zeros((h,w),np.float32); dq=d0[q]
+            for j in q: b=max(1,int(round(f*.0034/d0[j]))); cv2.line(m,(int(x0[j]*F_),int(y0[j]*F_)),(int(x1[j]*F_),int(y1[j]*F_)),float(g*min(1.,.30+1.9/d0[j])),b,cv2.LINE_AA,SB)
+            o=np.maximum(o,m*(zz>dq.mean()))
+    B=np.array((26.,26.)); cen=p+R@np.array((0,0,-9.)); u=(T/.22+SPR[:,2])%1.; n=np.floor(T/.22+SPR[:,2]); xy=(SPR[:,:2]*B+np.stack([n*7.31,n*4.77],1)-(cen[:2]-B/2))%B+(cen[:2]-B/2); W=np.column_stack([xy,np.full(len(xy),.03)]); x,y,d=pr(W); k=(d>.8)&(x>4)&(x<w-4)&(y>4)&(y<h-4)&~_trocken(xy[:,0],xy[:,1],.02+0*x)&(np.arange(len(x))<len(x)*an); q=np.where(k)[0]; q=q[np.abs(zz[y[q].astype(int),x[q].astype(int)]-d[q])<.35+.03*d[q]]; neig=float(np.clip(-R[2,2],-1,1)); sq=max(.22,abs(R[2,2])); m=np.zeros((h,w),np.float32)
+    for j in q:
+        r=f*(.012+.040*u[j])/d[j]; s=float(.75*(1-u[j])*min(1.,5./d[j]+.25)); 
+        if r<1.2: continue
+        cv2.ellipse(m,(int(x[j]*F_),int(y[j]*F_)),(int(r*F_),int(r*sq*F_)),0,0,360,s,max(1,int(r*.14)),cv2.LINE_AA,SB)
+        hh=f*.055*4*u[j]*(1-u[j])/d[j]
+        for e in(-.6,.1,.7): X,Y=x[j]+e*r,y[j]-hh*(1-.35*abs(e)); cv2.line(m,(int(X*F_),int(Y*F_)),(int(X*F_),int((Y-max(1.,hh*.3))*F_)),s,max(1,int(r*.16)),cv2.LINE_AA,SB)
+    o=np.maximum(o,m)[...,None]*.80; return np.clip(im*(1-o)+np.array((255.,238.,205.),np.float32)*o,0,255).astype(np.uint8)
 def look(i):
     T=i/FPS; t=st(T); fl=0; sh=[0,0,0]
     for a,f,s,du in HITS:
@@ -70,6 +110,9 @@ def do(i,out,res=(1080,1920),d=EX):
     b=f'{d}/{i:04d}'; J=json.load(open(b+'.json')); P,(zo,dx,dy),S=look(i); w,h=res; P['res']=res; tr=P.pop('treffer',0); post.sky_plate=lambda *a: None; post.sky_view=lambda _,h_,w_,cam,**k: himmel(h_,w_,cam,S)
     P['skyp']={}; P['korn1']=1; im=post.finish(b+'.exr',WD,(np.array(J['R']),J['f']),np.array(J['p']),P,S['T']); _,a,z,_,_=post.read_exr(b+'.exr')
     if Z and 0<i<NB-1: im=wischen(im,i,z,a)
+    g=strahlen(h,w,(np.array(J['R']),J['f']*h),np.array(J['p']),z,a,S['t'])
+    if g is not None: im=(np.clip(1-(1-im/255.)*(1-g[...,None]*np.array((1.,.80,.66),np.float32)),0,1)*255).astype(np.uint8)
+    im=regen(im,z,a,(np.array(J['R']),J['f']*h),np.array(J['p']),S['T'],S['t'])
     if S['fl']: im=(np.clip(im/255.*(1+S['fl'])+np.array((.22,.17,.12))*S['fl'],0,1)*255).astype(np.uint8)
     M=np.float32([[zo,0,w/2*(1-zo)+dx*w],[0,zo,h/2*(1-zo)+dy*h]]); im=cv2.warpAffine(im,M,(w,h),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
     if tr: im=K.schlagbild(im,tr)

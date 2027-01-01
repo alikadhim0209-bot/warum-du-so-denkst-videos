@@ -28,6 +28,8 @@ def stuecke():
             g.append((x,a+z[0],a+z[1]))
             if x[-1] in '.?!,': O.append(g); g=[]
         if g: O.append(g)
+        for k in range(len(O)-1,0,-1):                       # kein einzelnes Wort uebrig lassen: eins von der Zeile davor dazunehmen
+            if len(O[k])==1 and len(O[k-1])>=3 and O[k-1][-1][0][-1] not in '.?!,': O[k].insert(0,O[k-1].pop())
     o=[(g[0][1],g[-1][2],[(re.sub(r'[.,]$','',q[0]),farbe(q[0])) for q in g]) for g in O]; r=[]
     for k,(a,b,g) in enumerate(o): nx=o[k+1][0] if k+1<len(o) else DF; r.append((a,min(nx,b+.45),g))
     return r
