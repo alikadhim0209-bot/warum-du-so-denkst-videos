@@ -297,31 +297,37 @@
 },
 {
 "name": "hebel",
-"laut": -6,
-"t": 0
+"laut": -5,
+"t": 0.14
 },
 {
 "name": "holzkl",
-"laut": -1,
-"t": 0.3
+"laut": 0,
+"t": 0.46
 },
 {
 "name": "metall",
-"laut": -8,
-"t": 0.32,
+"laut": -7,
+"t": 0.48,
 "optionen": {
 "hoehe": 0.8
 }
 },
 {
-"name": "klingeln",
+"name": "wucht",
 "laut": -8,
-"t": 0.62
+"t": 0.46,
+"dauer": 0.8
+},
+{
+"name": "klingeln",
+"laut": -9,
+"t": 0.6
 },
 {
 "name": "luftholen",
 "laut": -9,
-"t": 0.55,
+"t": 0.5,
 "dauer": 0.6
 },
 {
@@ -514,19 +520,19 @@
 "t": 34.174
 },
 {
-"name": "ding",
-"laut": -4,
-"t": 38.2
+"name": "klick",
+"laut": -3,
+"t": 39.232
 },
 {
 "name": "birne",
-"laut": -6,
-"t": 38.15
+"laut": -5,
+"t": 39.232
 },
 {
 "name": "glitzer",
 "laut": -10,
-"t": 38.45
+"t": 39.372
 },
 {
 "name": "klopf",
@@ -731,36 +737,47 @@
 "dauer": 1
 },
 {
+"name": "schreck",
+"laut": -8,
+"t": 58.892
+},
+{
 "name": "plopp",
-"laut": -7,
-"t": 60.158,
+"laut": -6,
+"t": 59.032,
 "optionen": {
 "hoehe": 1.0
 }
 },
 {
 "name": "plopp",
-"laut": -7,
-"t": 60.708,
+"laut": -6,
+"t": 59.232,
 "optionen": {
 "hoehe": 1.1
 }
 },
 {
 "name": "plopp",
-"laut": -7,
-"t": 61.258,
+"laut": -6,
+"t": 59.432,
 "optionen": {
 "hoehe": 1.2
 }
 },
 {
 "name": "plopp",
-"laut": -7,
-"t": 61.808,
+"laut": -6,
+"t": 59.632,
 "optionen": {
 "hoehe": 1.3
 }
+},
+{
+"name": "schnarch",
+"laut": -8,
+"t": 64.124,
+"dauer": 0.9
 },
 {
 "name": "papier",
@@ -779,13 +796,13 @@
 },
 {
 "name": "stempel",
-"laut": -7,
-"t": 66.625
+"laut": -2,
+"t": 65.825
 },
 {
 "name": "klopf",
-"laut": -14,
-"t": 66.635
+"laut": -9,
+"t": 65.835
 },
 {
 "name": "ding",
@@ -1462,8 +1479,18 @@
 },
 {
 "name": "flugzeug",
-"laut": -5,
-"t": 162.128
+"laut": -2,
+"t": 161.29
+},
+{
+"name": "wusch",
+"laut": -3,
+"t": 162.628
+},
+{
+"name": "flattern",
+"laut": -7,
+"t": 162.828
 },
 {
 "name": "kick",
