@@ -1,0 +1,677 @@
+[
+ {
+  "name": "alltag-amb_supermarkt",
+  "von": 0,
+  "bis": 24.1,
+  "laut": -31
+ },
+ {
+  "wort": "Kalle",
+  "nr": 1,
+  "versatz": 0,
+  "name": "musik-spiel_energie",
+  "laut": -21,
+  "dauer": 6.9
+ },
+ {
+  "wort": "Kalle",
+  "nr": 1,
+  "versatz": 0,
+  "name": "effekt-sprint_erde",
+  "laut": -9,
+  "dauer": 1.3,
+  "optionen": {
+   "a": 0.3
+  }
+ },
+ {
+  "wort": "Kalle",
+  "nr": 2,
+  "versatz": 0.02,
+  "name": "mensch-held_kraft",
+  "laut": -13,
+  "dauer": 0.9
+ },
+ {
+  "wort": "springt",
+  "nr": 1,
+  "versatz": -0.22,
+  "name": "effekt-wisch_schnell",
+  "laut": -7
+ },
+ {
+  "wort": "springt",
+  "nr": 1,
+  "versatz": 0.08,
+  "name": "papier",
+  "laut": -10,
+  "optionen": {
+   "art": "zeitung"
+  }
+ },
+ {
+  "wort": "springt",
+  "nr": 1,
+  "versatz": 0.4,
+  "name": "aufprall",
+  "laut": -8,
+  "optionen": {
+   "art": "dumpf"
+  }
+ },
+ {
+  "wort": "wirft",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "effekt-sprint_erde",
+  "laut": -11,
+  "dauer": 0.6,
+  "optionen": {
+   "a": 0.3
+  }
+ },
+ {
+  "wort": "sich",
+  "nr": 1,
+  "versatz": 0,
+  "name": "wusch",
+  "laut": -6
+ },
+ {
+  "wort": "letzten",
+  "nr": 1,
+  "versatz": 0.12,
+  "name": "effekt-wucht",
+  "laut": -5,
+  "vorn": true
+ },
+ {
+  "wort": "letzten",
+  "nr": 1,
+  "versatz": 0.3,
+  "name": "alltag-luftballon_quietscht_1",
+  "laut": -15
+ },
+ {
+  "wort": "Fernseher",
+  "nr": 1,
+  "versatz": 0.3,
+  "name": "alltag-luftballon_quietscht_2",
+  "laut": -18
+ },
+ {
+  "wort": "Prozent",
+  "nr": 1,
+  "versatz": -0.05,
+  "name": "alltag-kasse_piep",
+  "laut": -11,
+  "dauer": 0.6
+ },
+ {
+  "wort": "Rabatt",
+  "nr": 1,
+  "versatz": 0.1,
+  "name": "kasse",
+  "laut": -9
+ },
+ {
+  "wort": "Früher",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "musik-verspielt_1",
+  "laut": -23,
+  "dauer": 16.9
+ },
+ {
+  "wort": "Früher",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "wusch",
+  "laut": -13
+ },
+ {
+  "wort": "tausend",
+  "nr": 1,
+  "versatz": 0.05,
+  "name": "ding",
+  "laut": -12
+ },
+ {
+  "wort": "Heute",
+  "nr": 1,
+  "versatz": 0,
+  "name": "wusch",
+  "laut": -13
+ },
+ {
+  "wort": "fünfhundert",
+  "nr": 1,
+  "versatz": 0.05,
+  "name": "kasse",
+  "laut": -11
+ },
+ {
+  "wort": "zwinkert",
+  "nr": 1,
+  "versatz": 0.08,
+  "name": "effekt-glitzer",
+  "laut": -9,
+  "dauer": 1.0
+ },
+ {
+  "wort": "heute",
+  "nr": 2,
+  "versatz": 0.35,
+  "name": "mensch-lachen_leise_mann",
+  "laut": -14
+ },
+ {
+  "wort": "Neben",
+  "nr": 1,
+  "versatz": -0.05,
+  "name": "wusch",
+  "laut": -15
+ },
+ {
+  "wort": "Steht",
+  "nr": 1,
+  "versatz": 0,
+  "name": "alltag-holz_klopf",
+  "laut": -8
+ },
+ {
+  "wort": "Eis",
+  "nr": 1,
+  "versatz": -0.25,
+  "name": "effekt-drip",
+  "laut": -8
+ },
+ {
+  "wort": "Eis",
+  "nr": 1,
+  "versatz": 0.4,
+  "name": "effekt-drip",
+  "laut": -11
+ },
+ {
+  "wort": "gestern",
+  "nr": 1,
+  "versatz": -0.3,
+  "name": "effekt-drip",
+  "laut": -12
+ },
+ {
+  "wort": "gekostet",
+  "nr": 1,
+  "versatz": 0.35,
+  "name": "effekt-drip",
+  "laut": -9
+ },
+ {
+  "wort": "Kalle",
+  "nr": 4,
+  "versatz": 0.3,
+  "name": "lachen",
+  "laut": -9,
+  "dauer": 1.2,
+  "optionen": {
+   "art": "mann"
+  }
+ },
+ {
+  "wort": "nicht",
+  "nr": 1,
+  "versatz": 0.05,
+  "name": "schreck",
+  "laut": -11
+ },
+ {
+  "wort": "schwitzt",
+  "nr": 1,
+  "versatz": -0.15,
+  "name": "mensch-schlucken",
+  "laut": -6
+ },
+ {
+  "wort": "schwitzt",
+  "nr": 1,
+  "versatz": 0.3,
+  "name": "effekt-drip",
+  "laut": -10
+ },
+ {
+  "name": "raumton",
+  "von": 24.1,
+  "bis": 31.15,
+  "laut": -34
+ },
+ {
+  "wort": "Denn",
+  "nr": 1,
+  "versatz": -0.14,
+  "name": "musik-schleich",
+  "laut": -19,
+  "dauer": 6.9
+ },
+ {
+  "wort": "Denn",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "klick",
+  "laut": -8
+ },
+ {
+  "wort": "Nacht",
+  "nr": 1,
+  "versatz": -0.35,
+  "name": "schritte",
+  "laut": -13,
+  "seed": 1
+ },
+ {
+  "wort": "Nacht",
+  "nr": 1,
+  "versatz": 0.2,
+  "name": "schritte",
+  "laut": -13,
+  "seed": 2
+ },
+ {
+  "wort": "hier",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "schritte",
+  "laut": -13,
+  "seed": 3
+ },
+ {
+  "wort": "Stift",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "plopp",
+  "laut": -8
+ },
+ {
+  "wort": "Die",
+  "nr": 1,
+  "versatz": 0.02,
+  "name": "alltag-filzstift",
+  "laut": -5,
+  "dauer": 1.3
+ },
+ {
+  "wort": "erfunden",
+  "nr": 1,
+  "versatz": -0.05,
+  "name": "alltag-filzstift_karton",
+  "laut": -3,
+  "vorn": true,
+  "optionen": {
+   "a": 0.2,
+   "b": 0.6
+  }
+ },
+ {
+  "wort": "erfunden",
+  "nr": 1,
+  "versatz": 0.15,
+  "name": "einschlag",
+  "laut": -10,
+  "dauer": 0.8,
+  "optionen": {
+   "art": "tief"
+  }
+ },
+ {
+  "wort": "erfunden",
+  "nr": 1,
+  "versatz": 0.42,
+  "name": "eigene-boss-lachen",
+  "laut": -12,
+  "dauer": 0.9
+ },
+ {
+  "name": "alltag-amb_supermarkt",
+  "von": 31.15,
+  "bis": 75.753,
+  "laut": -31
+ },
+ {
+  "wort": "Das",
+  "nr": 1,
+  "versatz": -0.14,
+  "name": "musik-verspielt_2",
+  "laut": -23,
+  "dauer": 17.9
+ },
+ {
+  "wort": "spinnt",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "wusch",
+  "laut": -13
+ },
+ {
+  "wort": "Tausend",
+  "nr": 3,
+  "versatz": 0,
+  "name": "alltag-holz_klopf",
+  "laut": -8
+ },
+ {
+  "wort": "Tausend",
+  "nr": 3,
+  "versatz": 0.42,
+  "name": "alltag-holz_klopf",
+  "laut": -9
+ },
+ {
+  "wort": "da",
+  "nr": 1,
+  "versatz": 0,
+  "name": "aufprall",
+  "laut": -8,
+  "optionen": {
+   "art": "dumpf"
+  }
+ },
+ {
+  "wort": "Starrt",
+  "nr": 1,
+  "versatz": 0,
+  "name": "effekt-anstieg",
+  "laut": -11,
+  "dauer": 2.0,
+  "optionen": {
+   "a": 1.5
+  }
+ },
+ {
+  "wort": "holt",
+  "nr": 1,
+  "versatz": 0.1,
+  "name": "alltag-papier_leicht",
+  "laut": -11
+ },
+ {
+  "wort": "Geldbeutel",
+  "nr": 1,
+  "versatz": 0.05,
+  "name": "alltag-papier_schwer",
+  "laut": -9,
+  "dauer": 0.8
+ },
+ {
+  "wort": "raus",
+  "nr": 1,
+  "versatz": -0.05,
+  "name": "ding",
+  "laut": -13
+ },
+ {
+  "wort": "Das",
+  "nr": 2,
+  "versatz": -0.05,
+  "name": "musik-verspielt_1",
+  "laut": -22,
+  "dauer": 13.3,
+  "optionen": {
+   "a": 12
+  }
+ },
+ {
+  "wort": "Das",
+  "nr": 2,
+  "versatz": 0.1,
+  "name": "raum-menge_murmelt",
+  "laut": -16,
+  "dauer": 3.0
+ },
+ {
+  "wort": "Handy",
+  "nr": 1,
+  "versatz": -0.05,
+  "name": "plopp",
+  "laut": -10
+ },
+ {
+  "wort": "gestern",
+  "nr": 2,
+  "versatz": -0.4,
+  "name": "wusch",
+  "laut": -14
+ },
+ {
+  "wort": "fünfhundert",
+  "nr": 3,
+  "versatz": 0,
+  "name": "ding",
+  "laut": -10
+ },
+ {
+  "wort": "letzter",
+  "nr": 1,
+  "versatz": -0.35,
+  "name": "effekt-wisch_schnell",
+  "laut": -7
+ },
+ {
+  "wort": "vierhundertachtzig",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "einschlag",
+  "laut": -7,
+  "dauer": 0.9,
+  "vorn": true,
+  "optionen": {
+   "art": "tief"
+  }
+ },
+ {
+  "wort": "vierhundertachtzig",
+  "nr": 1,
+  "versatz": 0.15,
+  "name": "kasse",
+  "laut": -11
+ },
+ {
+  "wort": "Kalle",
+  "nr": 6,
+  "versatz": -0.12,
+  "name": "musik-spannung_1",
+  "laut": -21,
+  "dauer": 11.5
+ },
+ {
+  "wort": "schaut",
+  "nr": 1,
+  "versatz": -0.2,
+  "name": "schritte",
+  "laut": -11,
+  "seed": 1
+ },
+ {
+  "wort": "schaut",
+  "nr": 1,
+  "versatz": 0.25,
+  "name": "schritte",
+  "laut": -11,
+  "seed": 2
+ },
+ {
+  "wort": "Ecke",
+  "nr": 1,
+  "versatz": -0.4,
+  "name": "wusch",
+  "laut": -15
+ },
+ {
+  "wort": "Daumen",
+  "nr": 1,
+  "versatz": -0.3,
+  "name": "alltag-luftballon_quietscht_1",
+  "laut": -12
+ },
+ {
+  "wort": "schiebt",
+  "nr": 1,
+  "versatz": 0.02,
+  "name": "alltag-luftballon_quietscht_2",
+  "laut": -6
+ },
+ {
+  "wort": "weg",
+  "nr": 1,
+  "versatz": 0.02,
+  "name": "plopp",
+  "laut": -6
+ },
+ {
+  "wort": "winzig",
+  "nr": 1,
+  "versatz": -0.2,
+  "name": "effekt-glitzer",
+  "laut": -12,
+  "dauer": 1.1
+ },
+ {
+  "wort": "Niedrigster",
+  "nr": 1,
+  "versatz": 0,
+  "name": "alltag-filzstift_karton",
+  "laut": -19,
+  "optionen": {
+   "a": 1,
+   "b": 3
+  }
+ },
+ {
+  "wort": "Tage",
+  "nr": 1,
+  "versatz": -1.0,
+  "name": "effekt-anstieg",
+  "laut": -9,
+  "dauer": 1.7,
+  "optionen": {
+   "a": 2.1
+  }
+ },
+ {
+  "wort": "Vierhundertachtzig",
+  "nr": 2,
+  "versatz": -0.05,
+  "name": "effekt-wucht",
+  "laut": -4,
+  "vorn": true
+ },
+ {
+  "wort": "Vierhundertachtzig",
+  "nr": 2,
+  "versatz": 0.05,
+  "name": "schreck",
+  "laut": -8
+ },
+ {
+  "wort": "ganzen",
+  "nr": 1,
+  "versatz": 0,
+  "name": "schritte",
+  "laut": -13,
+  "seed": 3
+ },
+ {
+  "wort": "EU",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "schritte",
+  "laut": -13,
+  "seed": 4
+ },
+ {
+  "wort": "EU",
+  "nr": 1,
+  "versatz": 0.3,
+  "name": "mensch-schlucken",
+  "laut": -9
+ },
+ {
+  "wort": "fällt",
+  "nr": 1,
+  "versatz": 0.14,
+  "name": "wusch",
+  "laut": -10,
+  "optionen": {
+   "hoehe": 0.8
+  }
+ },
+ {
+  "wort": "Hand",
+  "nr": 1,
+  "versatz": -0.02,
+  "name": "aufprall",
+  "laut": -6,
+  "vorn": true,
+  "optionen": {
+   "art": "dumpf"
+  }
+ },
+ {
+  "wort": "Hand",
+  "nr": 1,
+  "versatz": 0.05,
+  "name": "alltag-stift_kullert",
+  "laut": -3
+ },
+ {
+  "wort": "fotografierst",
+  "nr": 1,
+  "versatz": -0.2,
+  "name": "mensch-herzrasen_angst",
+  "laut": -15,
+  "dauer": 2.0
+ },
+ {
+  "wort": "Mach",
+  "nr": 1,
+  "versatz": -0.3,
+  "name": "effekt-drip",
+  "laut": -9
+ },
+ {
+  "wort": "sie",
+  "nr": 1,
+  "versatz": 0,
+  "name": "effekt-drip",
+  "laut": -11
+ },
+ {
+  "wort": "fotografiere",
+  "nr": 1,
+  "versatz": -0.2,
+  "name": "klick",
+  "laut": -13
+ },
+ {
+  "wort": "Eis",
+  "nr": 2,
+  "versatz": 0.03,
+  "name": "alltag-kamera_klick",
+  "laut": -2,
+  "vorn": true
+ },
+ {
+  "wort": "Eis",
+  "nr": 2,
+  "versatz": 0.3,
+  "name": "wusch",
+  "laut": -9
+ },
+ {
+  "wort": "Eis",
+  "nr": 2,
+  "versatz": 0.45,
+  "name": "effekt-glitzer",
+  "laut": -13,
+  "dauer": 0.9
+ }
+]

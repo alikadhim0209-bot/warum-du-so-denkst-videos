@@ -1,0 +1,66 @@
+{
+ "stimme": "de-DE-nur-elevenlabs-enno",
+ "nachlauf": 1.1,
+ "saetze": [
+  {
+   "text": "Kalle rennt. Kalle springt. Kalle wirft sich auf den letzten Fernseher. Fünfzig Prozent Rabatt!",
+   "enno": "[excited] Kalle RENNT. Kalle SPRINGT. Kalle WIRFT sich auf den LETZTEN Fernseher. [shouting] FÜNFZIG PROZENT Rabatt!"
+  },
+  {
+   "text": "Früher tausend Euro. Heute nur fünfhundert! Der Verkäufer zwinkert. „Aber nur noch heute.“",
+   "enno": "[amazed] Früher TAUSEND Euro. Heute nur FÜNFHUNDERT! [mischievously] Der Verkäufer zwinkert. „Aber nur noch HEUTE.“"
+  },
+  {
+   "text": "Neben ihm steht ein kleines Mädchen mit einem Eis. „Der hat gestern auch fünfhundert gekostet.“",
+   "enno": "[softly] Neben ihm steht ein KLEINES Mädchen mit einem Eis. [innocently] „Der hat GESTERN auch fünfhundert gekostet.“"
+  },
+  {
+   "text": "Kalle lacht. Der Verkäufer nicht. Der schwitzt.",
+   "enno": "[amused] Kalle LACHT. [dryly] Der Verkäufer NICHT. [suspenseful] Der SCHWITZT."
+  },
+  {
+   "text": "Denn heute Nacht war er hier. Mit einem dicken roten Stift. Die tausend Euro? Frei erfunden!",
+   "enno": "[whispers] Denn heute NACHT war er hier. Mit einem DICKEN ROTEN Stift. [annoyed] Die TAUSEND Euro? [shouting] FREI ERFUNDEN!"
+  },
+  {
+   "text": "„Das Kind spinnt!“, ruft er. „Tausend! Steht doch da!“ Und Kalle? Starrt nur auf die große Tausend. Und holt den Geldbeutel raus.",
+   "enno": "[angry] „Das Kind SPINNT!“, ruft er. [shouting] „TAUSEND! Steht doch DA!“ [amused] Und Kalle? Starrt nur auf die GROSSE Tausend. [dryly] Und holt den GELDBEUTEL raus."
+  },
+  {
+   "text": "Da zieht das Mädchen sein Handy raus. Foto von gestern: fünfhundert. Foto von letzter Woche: vierhundertachtzig!",
+   "enno": "[mischievously] Da zieht das MÄDCHEN sein HANDY raus. Foto von GESTERN: fünfhundert. [excited] Foto von LETZTER Woche: VIERHUNDERTACHTZIG!"
+  },
+  {
+   "text": "Kalle schaut noch mal aufs Schild. Unten in der Ecke klebt ein dicker Daumen. Er schiebt ihn weg. Da steht es, winzig klein: Niedrigster Preis der letzten dreißig Tage. Vierhundertachtzig! Das muss in der ganzen EU dabeistehen.",
+   "enno": "[curious] Kalle schaut NOCH mal aufs Schild. [suspenseful] Unten in der Ecke klebt ein DICKER DAUMEN. Er schiebt ihn WEG. [whispers] Da steht es, WINZIG klein: Niedrigster Preis der letzten DREISSIG Tage. [shouting] VIERHUNDERTACHTZIG! [calmly] Das muss in der GANZEN EU dabeistehen."
+  },
+  {
+   "text": "Dem Verkäufer fällt der Stift aus der Hand. „Warum fotografierst du meine Preise?“",
+   "enno": "[amused] Dem Verkäufer fällt der STIFT aus der Hand. [nervous] „WARUM fotografierst du meine PREISE?“"
+  },
+  {
+   "text": "„Mach ich gar nicht“, sagt sie. „Ich fotografiere mein Eis.“",
+   "enno": "[calmly] „Mach ich GAR nicht“, sagt sie. [innocently] „Ich fotografiere mein EIS.“"
+  }
+ ],
+ "held": {
+  "besetzung": {
+   "held": {
+    "haar": "kurz",
+    "haarfarbe": "#7a4a22",
+    "kleidung": "hoodie",
+    "farbe": "#1f63d6",
+    "innen": "#ffffff",
+    "hose": "#16357e",
+    "krawatte": null,
+    "schlips": null,
+    "fliege": null,
+    "bart": null,
+    "brille": null,
+    "brillensitz": "weg",
+    "guertel": null,
+    "saat": 1.1
+   }
+  }
+ }
+}
