@@ -13,16 +13,17 @@ Ein einziges Stück ohne harten Schnitt, 72,7 s. Augenhöhe stehend 1,5 m, sitze
 | 5 | Koffer, dann Oma | Beulen von innen, Oma lässt Strickzeug sinken, fragt, 1,3 s Blick | Klopfen von innen, fast still |
 | 6 | Kopf schwenkt, zurück zur Oma | alle starren, 1,5 s Stille, Oma rutscht zwei Plätze | Tropfen, leises Klopfen |
 | 7 | Gang entlang zur Tür | Koffer zieht, zweite Hand fasst zu, Schuhe rutschen, Feder fällt | Anstieg, Stille, Bass und Schleifen |
-| 8 | Koffer, dann hinauf | Schaffner schaut auf dich, auf den Koffer, fragt, 1,3 s Blick | dreifacher Schlag |
-| 9 | Jacke, Handy, Schaffner | altes Klapphandy mit Aufkleber, am Ohr | altes Handy |
+| 8 | hinauf, mit seinem Blick hinunter zum Koffer, wieder hinauf | Schaffner schaut auf dich, auf den Koffer (ruckt einmal), beugt sich nah vor und fragt, 1,3 s Blick | dreifacher Schlag, Rütteln |
+| 9 | Jacke, Handy, Schwenk zum Fenster, zurück | altes Klapphandy mit Aufkleber; draußen strampelt der Fremde auf einem Kinderfahrrad mit, Busch verschluckt ihn auf „auf!“ | altes Handy, Fahrrad, Klingel, Laub |
 | 10 | tief zum Spalt | zwei Augen blinzeln | fast still, Herzschlag |
 | 11 | Schaffner in der Hocke, Hand greift | Tafeln A AUFMACHEN, B ABGEBEN auf dem Wort, Koffer zuckt, Ende | Schienenbremse, Gong, Faustschlag |
 
 Kanalzeichen: Plakat am Bahnsteig (0 bis 4 s), Schild über dem Fenster (26 bis 36 s), Aufkleber auf dem Boden (39 bis 42 s).
 
 Stimme: Platzhalter. Nach echter Aufnahme: `python3 koffer_untertitel.py` (in src, Lage der Untertitel), `python3 koffer_ton.py` (in ton), dann ablegen und rendern.
+Untertitel: nur zwei Höhen (1180 und 1600). Hände: matt, helle feine Kontur je Finger, Handrücken zum Zuschauer (`koffer_hand.js`).
 Die Pausen nach den Fragen stehen als `pause` in `koffer.text.json`. Satz 6 ist dort auf zwei Einträge verteilt (Wortlaut gleich), damit nach „Du sagst nichts?“ Stille bleibt.
 
 ## Zusatzgeräusche (Claude-AI, zentrale/sounds, Quelle ElevenLabs; Dateien liegen nicht in diesem Repo)
-raum-zugfahrt, alltag-waggontuer_schiebt, alltag-klopf_innen, alltag-faust_tuer, alltag-platte_schieben, alltag-schuh_bremst, alltag-papagei_fluegel, mensch-held_atem, alltag-stoff_jacke_2, alltag-stoff_jacke_3, alltag-bus_tuer, alltag-rad_quietscht_1, effekt-haspel_knarrt, effekt-klaps_stoff, mensch-herzschlag_handy, reel-metall_anstieg, reel-bass_einschlag, reel-bumm_witz, reel-klang_anstieg_am
+raum-zugfahrt, alltag-waggontuer_schiebt, alltag-klopf_innen, alltag-faust_tuer, alltag-platte_schieben, alltag-schuh_bremst, alltag-papagei_fluegel, mensch-held_atem, alltag-stoff_jacke_2, alltag-stoff_jacke_3, alltag-bus_tuer, alltag-rad_quietscht_1, effekt-haspel_knarrt, effekt-klaps_stoff, mensch-herzschlag_handy, alltag-fahrrad_faehrt, alltag-fahrradklingel, alltag-laub_rascheln, reel-metall_anstieg, reel-bass_einschlag, reel-bumm_witz, reel-klang_anstieg_am
 Vor dem Mischen in einen Ordner laden und `KOFFER_SOUNDS=ORDNER` setzen.

@@ -46,7 +46,7 @@ export class Koffer {
   }
   // beulen: [[x, y, staerke m], ...] in Flaechenmass; spalt 0..1; augen {auf 0..1, blick V3 (Welt)}
   zeige({ beulen = [], spalt = 0, augen = 0, pendel = 0, blick } = {}) {
-    const P = this.flaeche.geometry.attributes.position, r = this.ruhe; if (beulen.length || this.war) { for (let i = 0; i < P.count; i++) { const x = r[i * 3], y = r[i * 3 + 1]; let z = 0; for (const [a, b, h, w = 0.05] of beulen) z += h * Math.exp(-((x - a) ** 2 + (y - b) ** 2) / (2 * w * w * 0.5)); const d = Math.min(1, (KB / 2 - Math.abs(x)) * 24, (KH / 2 - Math.abs(y)) * 24); P.setZ(i, z * Math.max(0, d)); } P.needsUpdate = true; this.flaeche.geometry.computeVertexNormals(); this.war = beulen.length > 0; }
+    const P = this.flaeche.geometry.attributes.position, r = this.ruhe; if (beulen.length || this.war) { for (let i = 0; i < P.count; i++) { const x = r[i * 3], y = r[i * 3 + 1]; let z = 0; for (const [a, b, h, w = 0.05, faust] of beulen) { const e = ((x - a) ** 2 + (y - b) ** 2) / (w * w); z += h * (faust ? 1 / (1 + e ** 2.4) : Math.exp(-e)); } const d = Math.min(1, (KB / 2 - Math.abs(x)) * 24, (KH / 2 - Math.abs(y)) * 24); P.setZ(i, z * Math.max(0, d)); } P.needsUpdate = true; this.flaeche.geometry.computeVertexNormals(); this.war = beulen.length > 0; }
     this.deckel.rotation.x = spalt * 0.26; this.schloss.forEach((b, i) => { b.rotation.x = -Math.min(1, spalt * 6) * (0.9 + 0.2 * i); }); this.anh.rotation.set(pendel * 0.6, 0, pendel);
     this.augen.visible = augen > 0.02 && spalt > 0.3; if (this.augen.visible) this.auge.forEach((a) => { a.scale.set(1, Math.max(0.06, augen), 1); if (blick) { const q = a.parent.worldToLocal(blick.clone()).sub(a.position).normalize(); a.quaternion.setFromUnitVectors(new V(0, 0, 1), q); } });
   }
