@@ -20,7 +20,7 @@ Ein Helfer baut genau einen Film, dessen Kürzel im Auftrag steht. Ziel: Bild, T
 ## Fertig heißt
 - `DOSSIER.md`, Sprechertext, Schnittplan, `TONLISTE.md`, `BESCHREIBUNG.txt` (Titel unter 60 Zeichen, Quellen, Bildrechte, erster Kommentar, Schlagwörter), bei langen Filmen ein Vorschaubild.
 - Stumme Bildfassung ganz gerechnet, mit Geräuschen und geschätzten Zeiten, selbst Bild für Bild auf Bögen angesehen, `freezedetect` ohne Treffer. Danach einmal der Prüfer aus `pruefer.md`, grobe Fehler behoben.
-- Alles Kleine (Text, Programm, Bilder unter 3 MB) auf `claude/k1-mordakte` pushen, nur eigene Dateien, vor jedem Push `git pull --rebase`, nie erzwingen. Keine Videos und keine Figuren in dieses Repo.
+- Alles Kleine (Text, Programm, Bilder unter 3 MB) auf `claude/k1-mordakte` pushen, nur eigene Dateien, vor jedem Push `git fetch` und `git merge --no-edit`, nie erzwingen. Keine Videos und keine Figuren in dieses Repo.
 - Die stumme Bildfassung nach `fertige-videos` (README dort beachten, unter 95 MB, Ordner Mordakte, Name mit `_OHNE-STIMME`). Erlaubt das README sie nicht, dann nicht hochladen, sondern dem Boss sagen.
 - Häufig sichern: Der Rechner wird nach Pause gelöscht.
 - Meldung an den Boss: Link, Länge, `Watchtime: x von 6`, `Gelernt: …`, was offen ist. Fragen auch nur an den Boss, nie an Ali.
