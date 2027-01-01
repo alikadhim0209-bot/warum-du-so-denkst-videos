@@ -4,7 +4,6 @@ import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from melden import *
 from alle import dutt
 from gondel import kurzbart
-from waschanlage import rolli
 AUS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../web/modelle/k1-souffleuse-')
 WEIN, WEIND = '#8e1834', '#6d1128'
 K['k1_souffleuse.mara'] = k(dict(kopf=[('oval', .6), ('schmal', .15)], kiefer=[('spitz', .28), ('kantig', .12)], augen=[('gross', .55), ('mandel', .4)], nase=[('gerade', .45), ('kurz', .25)], mund=[('voll', .7)], ohr=('klein', .5), wange=('hoch', .8), koerper=[('schmal', .25)]),
@@ -32,14 +31,15 @@ def mara():
 def bruno():
     f = Figur(dict(id='k1_souffleuse.bruno', name='Bruno', kopf=1.04, makro=dict(gender=1, age=.74, muscle=.50, weight=.68, height=.54), farben=dict(ringstark=0)))
     f.striche_gesicht().augen(weiss='#efe8de', licht=.09).mund(zahn='#ebe2cc'); f.haar(dict(weich=1, stirn=52, pony=50, seite=0, hinten=-26, dicke=.07, farbe='#8b8681', reihen=3, breite=9, wild=.7, kante=.4, scheitel=14)); kurzbart(f, ['#9a948e', '#837d78', '#aaa49d', '#6f6a66'])
-    f.kleid('toigo_wool_pants', ['#35332f']).kleid('shoes03', ['#2c211b']); f.kleid('toigo_fisherman_sweater', ['#34565e'], lift=.06, falten=.04); rolli(f, '#2b474e')
+    f.kleid('toigo_wool_pants', ['#35332f']).kleid('shoes03', ['#2c211b']); ny = f.g('Neck')[1]; hy = f.g('Hips')[1]
+    f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', ab=.5) & (V[:, 1] < ny + .1) & (V[:, 1] > hy - .35), .17, '#34565e', glatt=6, falten=.04); kragenring(f, '#2b474e', .30, 0, .56, .70)
     f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Shoulder', 'Hips', ab=.72) & (V[:, 1] < f.g('Neck')[1] - .30) & (abs(V[:, 0]) < 1.45) & (V[:, 1] > f.g('Hips')[1] - .1) & ((abs(V[:, 0]) > .30) | (V[:, 2] < 0)), .30, '#6b4a2c', glatt=4, falten=.02, weg=False, kante=.9)   # offene Lederweste
     f.fertig(AUS + 'bruno.glb')
 def lenz():
     f = Figur(dict(id='k1_souffleuse.lenz', name='Lenz', kopf=1.02, makro=dict(gender=0, age=.97, muscle=.30, weight=.14, height=.56), farben=dict(ringstark=0), strecken=dict(Neck=1.15, ForeArm=1.16, **{f'Hand{n}{i}': 1.42 for n in ('Index', 'Middle', 'Ring', 'Pinky') for i in (1, 2, 3)}, **{f'HandThumb{i}': 1.25 for i in (2, 3)})))
     f.striche_gesicht().augen(weiss='#dcd8c8', licht=.07).mund(zahn='#b9ad8c', gross=1.25); f.haar(dict(weich=1, stirn=40, pony=36, seite=-8, hinten=-30, dicke=.08, farbe='#a8a4a0', reihen=3, breite=8, wild=1.1, kante=.4, scheitel=0)); dutt(f, '#9a9692', .46, 38)
     strumpf(f, '#3a3638'); f.kleid('shoes01', ['#1c181a']); ny = f.g('Neck')[1]
-    f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', ab=.5) & (V[:, 1] < ny + .1), .12, '#2f2d36', glatt=5, falten=.045); rock(f, 1.2, .35, '#2b2931', falten=.9); rolli(f, '#77726a')
+    f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', ab=.5) & (V[:, 1] < ny + .1), .12, '#2f2d36', glatt=5, falten=.045); rock(f, 1.2, .35, '#2b2931', falten=.9); kragenring(f, '#8c877c', .30, 0, .52, .66)
     f.fertig(AUS + 'lenz.glb')
 FN = dict(mara=mara, bruno=bruno, lenz=lenz)
 if __name__ == '__main__':
