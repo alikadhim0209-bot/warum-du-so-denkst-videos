@@ -82,3 +82,4 @@ render_folge.sh macht bei `vorschau` zwei Dateien: arbeit/KURZ_gut.mp4 (gut, zum
 - Schreibt jemand ueber einen Schnitt hinweg: Schriftstand aus einer gemeinsamen Zeitfunktion, nicht je Einstellung neu.
 - Dampf oder Schatten sehen manchmal wie ein Fehler der Figur aus: erst die Ursache suchen.
 - Ich-Perspektive: Karte am Rand greifen, Daumen als eigenes Teil vorn. Blick aus dem Fenster: Kamera hoch und nah, sonst fehlt der Boden. Blitz: zwei ruhige, kein Flackern.
+- Haartolle abgeschnitten: bei `zeige` gleich `raum` mindestens 0.95. Helle Halle ist schoen, aber weisse Gesichter brauchen dahinter etwas Farbe.

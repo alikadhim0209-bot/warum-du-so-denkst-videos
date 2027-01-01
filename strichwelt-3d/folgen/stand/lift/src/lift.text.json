@@ -1,0 +1,71 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 2.0,
+ "held": {
+  "besetzung": {}
+ },
+ "saetze": [
+  {
+   "text": "Die ganze Klasse lacht über diese Putzfrau. Und nur Levin weiß: Das ist seine Mama.",
+   "enno": "[whispers] Die ganze Klasse lacht über diese PUTZFRAU. [tense] Und nur Levin weiß: Das ist seine MAMA."
+  },
+  {
+   "text": "Dabei hat er allen erzählt, sie ist hier die Chefin.",
+   "enno": "[embarrassed] Dabei hat er allen erzählt, sie ist hier die CHEFIN."
+  },
+  {
+   "text": "Heute ist Ausflug. Ins höchste Haus der Stadt. Ganz oben gibt es Eis.",
+   "enno": "[cheerful] Heute ist Ausflug. Ins HÖCHSTE Haus der Stadt. Ganz oben gibt es Eis."
+  },
+  {
+   "text": "Mama winkt. „Kennst du die?“, fragt Paulina. „Nö“, sagt Levin.",
+   "enno": "[happy] Mama winkt. [nervous] „Kennst du die?“, fragt Paulina. [coldly] „NÖ“, sagt Levin."
+  },
+  {
+   "text": "Mama hat es gehört. Sie winkt nicht mehr.",
+   "enno": "[sad] Mama hat es GEHÖRT. Sie winkt nicht mehr."
+  },
+  {
+   "text": "Würdest du jetzt etwas sagen? Levin steigt in den Aufzug.",
+   "enno": "[serious] Würdest DU jetzt etwas sagen? [softly] Levin steigt in den Aufzug."
+  },
+  {
+   "text": "Rums! Zwischen Stock neun und zehn bleibt er stehen. Licht aus. Zwölf Kinder. Und ein Lehrer mit Höhenangst.",
+   "enno": "[shouting] RUMS! [nervous] Zwischen Stock neun und zehn bleibt er stehen. Licht aus. Zwölf Kinder. [amused] Und ein Lehrer mit HÖHENANGST."
+  },
+  {
+   "text": "Der Direktor drückt alle Knöpfe. Nichts! Der Hausmeister ist im Urlaub. Der Techniker steht im Stau.",
+   "enno": "[panicked] Der Direktor drückt ALLE Knöpfe. Nichts! Der Hausmeister ist im Urlaub. Der Techniker steht im Stau."
+  },
+  {
+   "text": "Da klimpert es. Ein Schlüsselbund. Groß wie ein Fußball.",
+   "enno": "[curious] Da klimpert es. Ein SCHLÜSSELBUND. Groß wie ein Fußball."
+  },
+  {
+   "text": "Mama! Denn nur sie hat in diesem Haus jeden Schlüssel.",
+   "enno": "[amazed] MAMA! Denn nur sie hat in diesem Haus JEDEN Schlüssel."
+  },
+  {
+   "text": "Sie dreht einmal. Die Tür geht auf. Das Licht geht an.",
+   "enno": "[relieved] Sie dreht einmal. Die Tür geht auf. Das LICHT geht an."
+  },
+  {
+   "text": "Der Direktor atmet auf. „Ohne diese Frau läuft hier gar nichts.“",
+   "enno": "[impressed] Der Direktor atmet auf. „Ohne diese Frau läuft hier GAR NICHTS.“"
+  },
+  {
+   "text": "Alle klatschen. „Wer ist das?“, fragt Paulina.",
+   "enno": "[excited] Alle klatschen. [whispers] „Wer IST das?“, fragt Paulina."
+  },
+  {
+   "text": "Levin guckt hoch. Ganz laut sagt er: „Das ist meine Mama.“",
+   "enno": "[moved] Levin guckt hoch. Ganz laut sagt er: „Das ist meine MAMA.“"
+  },
+  {
+   "text": "Dann nimmt er den Wischmopp. „Ich hab doch gesagt: Sie ist die Chefin.“",
+   "enno": "[proud] Dann nimmt er den Wischmopp. „Ich hab doch gesagt: Sie ist die CHEFIN.“"
+  }
+ ]
+}
