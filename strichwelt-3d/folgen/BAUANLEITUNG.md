@@ -63,3 +63,6 @@ Dateien, Laenge, Messwerte, Wasserzeichen mit Sekunden, was nicht perfekt ist (e
 - Gleiche Woerter kommen mehrmals vor: bei `plan.an` Nummer oder Wortgruppe angeben.
 - Durchsichtige Tafel schneidet Figuren ab: `alphaTest` 0.5. Tortenstuecke: Schnittflaechen gleich mitbauen.
 - Klangnamen vorher in ton/sammlung.py pruefen (`schlurf` ist Trinken, `aufprall` braucht `art='dumpf'`).
+
+## Dateigroesse (1.1.2027, Repo fast voll)
+render_folge.sh macht bei `vorschau` zwei Dateien: arbeit/KURZ_gut.mp4 (gut, zum Pruefen und Verschicken, nie ins Git) und filme/KURZ.de_vorschau.mp4 (klein, kurz unter 5 MB, lang unter 15 MB). Nur die kleine kommt ins Repo.

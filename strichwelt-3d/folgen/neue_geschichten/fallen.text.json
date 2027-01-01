@@ -1,0 +1,75 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 2.0,
+ "held": {
+  "besetzung": {}
+ },
+ "saetze": [
+  {
+   "text": "Jedes Schimpfwort kostet Papa einen Euro. Und sein Sohn baut ihm gerade eine Falle!",
+   "enno": "[amazed] Jedes Schimpfwort kostet Papa einen EURO. [mischievously] Und sein Sohn baut ihm gerade eine FALLE!"
+  },
+  {
+   "text": "Wie teuer wäre das bei euch zu Hause?",
+   "enno": "[curious] Wie teuer wäre das bei EUCH zu Hause?"
+  },
+  {
+   "text": "Im Regal steht das Glas. Piep. Ein Euro. Piep, piep. Zwei Euro.",
+   "enno": "[amused] Im Regal steht das Glas. PIEP. Ein Euro. PIEP, piep. Zwei Euro."
+  },
+  {
+   "text": "Theo will ein Fahrrad. Ein rotes. Zweihundert Euro! „Das musst du dir selbst verdienen“, sagt Mama.",
+   "enno": "[longing] Theo will ein Fahrrad. Ein ROTES. Zweihundert Euro! [strict] „Das musst du dir selbst VERDIENEN“, sagt Mama."
+  },
+  {
+   "text": "Na gut. Bausteine im Flur. Papa kommt barfuß. Piep! Ein Euro.",
+   "enno": "[mischievously] Na gut. Bausteine im Flur. Papa kommt BARFUSS. [shouting] PIEP! [smug] Ein Euro."
+  },
+  {
+   "text": "Die Fernbedienung klebt an der Decke. Zwei Euro.",
+   "enno": "[excited] Die Fernbedienung klebt an der DECKE. Zwei Euro."
+  },
+  {
+   "text": "Der Autoschlüssel steckt im Pudding. Fünf Euro!",
+   "enno": "[laughs] Der Autoschlüssel steckt im PUDDING. Fünf Euro!"
+  },
+  {
+   "text": "Das Glas wird voll. Theo braucht ein zweites. Dann einen Eimer.",
+   "enno": "[excited] Das Glas wird voll. Theo braucht ein zweites. Dann einen EIMER."
+  },
+  {
+   "text": "Sonntag. Hundertneunundneunzig. Es fehlt ein einziger Euro.",
+   "enno": "[whispers] Sonntag. Hundertneunundneunzig. Es fehlt ein EINZIGER Euro."
+  },
+  {
+   "text": "Theo legt den letzten Baustein hin. Und versteckt sich.",
+   "enno": "[tense] Theo legt den letzten Baustein hin. Und versteckt sich."
+  },
+  {
+   "text": "Papa kommt. Er sieht ihn. Er bleibt stehen.",
+   "enno": "[slowly] Papa kommt. Er SIEHT ihn. Er bleibt stehen."
+  },
+  {
+   "text": "Er guckt nach links. Er guckt nach rechts. Und dann tritt er mit Absicht drauf! „Piep!“",
+   "enno": "[whispers] Er guckt nach links. Er guckt nach rechts. [amazed] Und dann tritt er mit ABSICHT drauf! [shouting] „PIEP!“"
+  },
+  {
+   "text": "Da sieht Theo Papas Socken. Darunter: dicke Sohlen. Seit drei Wochen.",
+   "enno": "[surprised] Da sieht Theo Papas Socken. Darunter: dicke SOHLEN. [softly] Seit drei Wochen."
+  },
+  {
+   "text": "„Du hast es gewusst?“ Papa zwinkert. „Selbst verdient ist selbst verdient.“",
+   "enno": "[moved] „Du hast es GEWUSST?“ [warmly] Papa zwinkert. „Selbst verdient ist selbst verdient.“"
+  },
+  {
+   "text": "Da kommt Mama um die Ecke. Ohne Sohlen. Piiiep!",
+   "enno": "[nervous] Da kommt Mama um die Ecke. Ohne Sohlen. [shouting] PIIIEP!"
+  },
+  {
+   "text": "Am Montag hat Papa auch ein neues Fahrrad.",
+   "enno": "[laughs] Am Montag hat PAPA auch ein neues Fahrrad."
+  }
+ ]
+}

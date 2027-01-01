@@ -1,0 +1,75 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 2.0,
+ "held": {
+  "besetzung": {}
+ },
+ "saetze": [
+  {
+   "text": "Mama rennt hinter dem Auto her. Und keiner darf etwas sagen!",
+   "enno": "[amazed] MAMA rennt hinter dem Auto her. [whispers] Und keiner darf etwas SAGEN!"
+  },
+  {
+   "text": "Würdest du den Mund halten? Für fünfzig Euro?",
+   "enno": "[curious] Würdest DU den Mund halten? Für FÜNFZIG Euro?"
+  },
+  {
+   "text": "Denn vorhin hat Papa das Schweigespiel erfunden. Wer zuerst redet, verliert. Auch Papa.",
+   "enno": "[mischievously] Denn vorhin hat Papa das Schweigespiel erfunden. Wer zuerst REDET, verliert. [amused] Auch Papa."
+  },
+  {
+   "text": "Dann war Pause. Mama ging aufs Klo. Papa zählte die Köpfe. Drei! Einer davon war der Hund.",
+   "enno": "[calm] Dann war Pause. Mama ging aufs KLO. Papa zählte die Köpfe. Drei! [laughs] Einer davon war der HUND."
+  },
+  {
+   "text": "Jetzt sitzt neben ihm nur Mamas Jacke. Mit Hut.",
+   "enno": "[amused] Jetzt sitzt neben ihm nur Mamas JACKE. Mit Hut."
+  },
+  {
+   "text": "Mila zeigt nach hinten. Papa grinst. Netter Trick, denkt er.",
+   "enno": "[urgent] Mila zeigt nach hinten. [smug] Papa grinst. Netter TRICK, denkt er."
+  },
+  {
+   "text": "Ole malt ein Bild: Mama. Ganz klein. Ganz allein. Papa hält den Daumen hoch.",
+   "enno": "[excited] Ole malt ein Bild: Mama. Ganz KLEIN. Ganz allein. [amused] Papa hält den Daumen hoch."
+  },
+  {
+   "text": "Da klingelt ein Handy. In der Jacke! Papa guckt die Jacke an. Die Jacke geht nicht ran.",
+   "enno": "[tense] Da klingelt ein Handy. In der JACKE! Papa guckt die Jacke an. [deadpan] Die Jacke geht nicht ran."
+  },
+  {
+   "text": "Papa wird blass. Er will schreien. Aber er will auch nicht verlieren.",
+   "enno": "[nervous] Papa wird blass. Er will schreien. [strained] Aber er will auch nicht VERLIEREN."
+  },
+  {
+   "text": "Da klopft es ans Fenster. Mitten auf der Autobahn!",
+   "enno": "[whispers] Da klopft es ans Fenster. [amazed] Mitten auf der AUTOBAHN!"
+  },
+  {
+   "text": "Mama! Hinten auf einem Motorrad. Und vorne sitzt eine Oma in Lederjacke.",
+   "enno": "[excited] Mama! Hinten auf einem MOTORRAD. [laughs] Und vorne sitzt eine Oma in Lederjacke."
+  },
+  {
+   "text": "„Mama!“, brüllt Papa. „Verloren!“, brüllen die Kinder.",
+   "enno": "[shouting] „MAMA!“, brüllt Papa. [excited] „VERLOREN!“, brüllen die Kinder."
+  },
+  {
+   "text": "Und wer bekommt jetzt die fünfzig Euro?",
+   "enno": "[curious] Und wer bekommt jetzt die fünfzig Euro?"
+  },
+  {
+   "text": "Mama steigt ein. Sie nimmt den Schein. „Wer hat denn wohl am längsten nichts gesagt?“",
+   "enno": "[calm] Mama steigt ein. Sie nimmt den Schein. [smug] „Wer hat denn wohl am LÄNGSTEN nichts gesagt?“"
+  },
+  {
+   "text": "Papa fährt weiter. Und jetzt ist es wirklich still.",
+   "enno": "[relieved] Papa fährt weiter. Und jetzt ist es wirklich STILL."
+  },
+  {
+   "text": "Denn keiner traut sich zu fragen: Wo ist eigentlich der Hund?",
+   "enno": "[whispers] Denn keiner traut sich zu fragen: [amazed] Wo ist eigentlich der HUND?"
+  }
+ ]
+}

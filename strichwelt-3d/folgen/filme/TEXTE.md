@@ -159,3 +159,28 @@ Weggelassen: der zweite Teil der Zweihundert-Stunden-Erklärung, die Studie zum 
 **Erster Kommentar:** Welchen Satz hast du als Kind am häufigsten gehört? 🏠 Schreib ihn in die Kommentare! Lass ein Like da, teile das Video mit deinen Eltern oder Kindern und abonniere den Kanal.
 **Titelbild:** quer, Bild aus dem Film: Papa schreit auf dem Supermarktboden. Text: „ICH WILL!“
 **Nicht** in Teile oder kurze Filme schneiden.
+
+---
+
+# Neue Runde ab 01.01.2027 (Themen gemeldet, im Bau)
+
+## schweigen (kurz)
+**Titel:** Wer zuerst REDET, verliert. Und Mama fehlt!
+**Beschreibung:** Fünfzig Euro für den, der am längsten schweigt. Papa, Mila und Ole fahren los. Nur Mama steht noch auf dem Rastplatz. Würdest du etwas sagen? (Die Geschichte ist erfunden.)
+**Erster Kommentar:** Hättest du für 50 Euro den Mund gehalten? 🤐 Schreib es in die Kommentare! Lass ein Like da, teile das Video mit deiner Familie und abonniere den Kanal.
+
+## falschrum (kurz)
+**Titel:** Papa liest vor. Das Buch ist FALSCH HERUM
+**Beschreibung:** „Ich habe meine Brille vergessen.“ Das sagt Papa immer. Dann schenkt Emil ihm eine Brille, und ein Geheimnis kommt heraus. (Die Geschichte ist erfunden.)
+**Erster Kommentar:** Was hättest du zu Papa gesagt? ❤️ Schreib es in die Kommentare! Lass ein Like da, teile das Video mit jemandem, der dir vorgelesen hat, und abonniere den Kanal.
+
+## fallen (kurz)
+**Titel:** 1 Euro pro SCHIMPFWORT. Also baut er Fallen
+**Beschreibung:** Jedes Schimpfwort kostet Papa einen Euro. Theo braucht zweihundert. Also legt er Bausteine in den Flur. Doch Papa weiß mehr, als Theo denkt. (Die Geschichte ist erfunden.)
+**Erster Kommentar:** Wie voll wäre das Glas bei euch nach einer Woche? 😅 Schreib es in die Kommentare! Lass ein Like da, teile das Video mit deinem Papa und abonniere den Kanal.
+
+## kiste (LANG, quer)
+**Titel:** NICHT ÖFFNEN! Nur die Jüngste hört nicht auf Opa
+**Beschreibung:** Drei Enkel, drei Kisten, ein Verbot. Tom hält elf Minuten durch. Lea nimmt Handschuhe und Pinzette. Und Pia reißt sie einfach auf. Was in der Kiste liegt, ändert alles. (Die Geschichte ist erfunden.)
+**Erster Kommentar:** Wie lange hättest du durchgehalten? 📦 Schreib es in die Kommentare! Lass ein Like da, teile das Video mit deinen Geschwistern, abonniere den Kanal. Und ruf mal wieder an.
+**Nicht** in Teile oder kurze Filme schneiden.
