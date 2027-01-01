@@ -1,4 +1,4 @@
-"""Figuren fuer "Das Zimmer hinterm Schrank, soll das mit?" (Horror Stories, Kennwort umzug). NELE 31, Latzhose, rotes Bandana. ROLF 48, Moebelpacker, Glatze, grau-brauner Vollbart, oranges Firmenhemd.
+"""Figuren fuer "Das Zimmer hinterm Schrank, soll das mit?" (Horror Stories, Kennwort umzug). NELE 31, Latzhose, rotes Haarband. ROLF 48, Moebelpacker, Glatze, grau-brauner Vollbart, oranges Firmenhemd.
 TIMO 26, der echte Kollege, Locken, graues T-Shirt, Klebeband ueber dem Mund (eigenes Netz 'klebeband'). FALSCH: traegt Timos orange Jacke und Neles gelbe Bommelmuetze, man sieht ihn nur von oben. NELEM: Nele mit Muetze (nur fuer das Foto im Regal).
 Aufruf: MH_DATA=<ordner> python3 bau/k1_umzug.py [nele rolf timo falsch nelem]  ->  web/modelle/k1-umzug-*.glb"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
