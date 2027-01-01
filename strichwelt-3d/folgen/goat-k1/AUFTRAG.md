@@ -30,4 +30,4 @@ Den Sprechtext mit Regie ergänzen: in `KURZ.text.json` je Satz ein Feld `"enno"
 - Dazu `stand/KURZ/TEXT.md`: Titel (unter 60 Zeichen), Beschreibung (mit „Die Geschichte ist erfunden. Echt ist: …“ und „Keine Anlageberatung.“), 5 Hashtags, erster Kommentar mit Bitte um Like, Teilen, Abo, Idee fürs Titelbild (Sekunde und höchstens 4 Wörter).
 
 ## Bericht (höchstens 150 Wörter)
-Was fertig ist, Wasserzeichen mit Sekunden, was nicht geklappt hat oder unsicher ist, fehlende Geräusche, `Gelernt: Fehler -> so von Anfang an` (höchstens 3).
+Was fertig ist, Wasserzeichen mit Sekunden, was nicht geklappt hat oder unsicher ist, fehlende Geräusche, eine Zeile `Vorbild: … | Muster: … | neu: …` (Muster steht unten in THEMEN.md), `Gelernt: Fehler -> so von Anfang an` (höchstens 3).
