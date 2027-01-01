@@ -25,12 +25,12 @@ export class Meer {
   constructor(R, scene, look, { tief = 0x0f4a55, flach = 0x2c8a8c } = {}) {
     this.R = R; this.scene = scene; this.o = {};
     const d = R.getDrawingBufferSize(new THREE.Vector2()); this.rt = new THREE.WebGLRenderTarget(d.x >> 1, d.y >> 1, { type: THREE.HalfFloatType, samples: 0 }); this.vc = new THREE.PerspectiveCamera(); this.tm = new THREE.Matrix4();
-    const u = (this.u = { zeit: { value: 0 }, stark: { value: 1 }, berg: { value: new THREE.Vector4(0, 0, 1, 1) }, bergh: { value: 0 }, ring: { value: [0, 1, 2].map(() => new THREE.Vector4()) }, ringw: { value: new V(1, 1, 1) }, sp: { value: this.rt.texture }, tm: { value: this.tm }, tief: { value: bildfarbe(tief, look) }, flach: { value: bildfarbe(flach, look) }, sonne: { value: new V(0, 1, 0) }, sonf: { value: new THREE.Color(1, 1, 1) }, nf: { value: new THREE.Color() }, nd: { value: new THREE.Vector2(30, 400) }, schaum: { value: schaumTex() }, sch: { value: new THREE.Vector4(0, 0, 1, 1) }, scha: { value: 0 }, schw: { value: 3 }, gruen: { value: new THREE.Vector4(0, 0, 1, 0) }, unten: { value: bildfarbe(0x8fe0d4, look) }, kai: { value: 0 } });
+    const u = (this.u = { zeit: { value: 0 }, stark: { value: 1 }, berg: { value: new THREE.Vector4(0, 0, 1, 1) }, bergh: { value: 0 }, ring: { value: [0, 1, 2].map(() => new THREE.Vector4()) }, ringw: { value: new V(1, 1, 1) }, sp: { value: this.rt.texture }, tm: { value: this.tm }, tief: { value: bildfarbe(tief, look) }, flach: { value: bildfarbe(flach, look) }, sonne: { value: new V(0, 1, 0) }, sonf: { value: new THREE.Color(1, 1, 1) }, nf: { value: new THREE.Color() }, nd: { value: new THREE.Vector2(30, 400) }, schaum: { value: schaumTex() }, sch: { value: new THREE.Vector4(0, 0, 1, 1) }, scha: { value: 0 }, schw: { value: 3 }, gruen: { value: new THREE.Vector4(0, 0, 1, 0) }, unten: { value: bildfarbe(0x8fe0d4, look) }, kai: { value: 0 }, klar: { value: 0 } });
     const N = 190, P = new Float32Array((N + 1) ** 2 * 3), I = [], f = (i) => { const s = (i / N) * 2 - 1, a = Math.abs(s); return Math.sign(s) * (34 * a + 1100 * a ** 5); };
     for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) { const k = (j * (N + 1) + i) * 3; P[k] = f(i); P[k + 2] = f(j); if (i < N && j < N) { const a = j * (N + 1) + i, b = a + N + 1; I.push(a, b, a + 1, b, b + 1, a + 1); } }
     const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(P, 3)); G.setIndex(I);
     const VS = `${WELLE} uniform mat4 tm; varying vec3 w; varying vec4 sc; varying float vZ; void main(){ vec4 p=modelMatrix*vec4(position,1.); p.z=max(p.z,-.02); p.y+=welle(p.xz); w=p.xyz; sc=tm*vec4(p.x,p.y*.3,p.z,1.); vec4 mv=viewMatrix*p; vZ=-(viewMatrix*vec4(p.x,0.,p.z,1.)).z; gl_Position=projectionMatrix*mv; }`;
-    const m = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: u, vertexShader: VS, fragmentShader: `${WELLE} uniform sampler2D sp, schaum; uniform vec3 tief, flach, sonne, sonf, nf, unten; uniform vec2 nd; uniform vec4 sch, gruen; uniform float scha, schw; varying vec3 w; varying vec4 sc;
+    const m = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: u, vertexShader: VS, fragmentShader: `${WELLE} uniform sampler2D sp, schaum; uniform vec3 tief, flach, sonne, sonf, nf, unten; uniform vec2 nd; uniform vec4 sch, gruen; uniform float scha, schw, klar; varying vec3 w; varying vec4 sc;
 float kl(vec2 p){ float t=zeit; return sin(dot(p,vec2(2.3,1.1))+t*2.2+sin(p.y*1.3+t))*.5+sin(dot(p,vec2(-1.7,2.9))-t*2.6+sin(p.x*1.9-t))*.4+sin(dot(p,vec2(4.3,-2.2))+t*3.7)*.24+sin(dot(p,vec2(3.1,5.3))-t*4.1+sin(p.x*3.1))*.2; }
 void main(){ float d=length(cameraPosition-w); vec2 p=w.xz; float e=.06+d*.004; float h=welle(p);
  vec2 g=vec2(welle(p+vec2(e,0.))-h,welle(p+vec2(0.,e))-h)/e; float fe=1./(1.+d*.045); float k=kl(p); g+=vec2(kl(p+vec2(e,0.))-k,kl(p+vec2(0.,e))-k)/e*.035*fe*(.5+.5*stark);
@@ -44,7 +44,7 @@ void main(){ float d=length(cameraPosition-w); vec2 p=w.xz; float e=.06+d*.004; 
  // Schaum: um den Rumpf (sch: Mitte, Halbmasse) und auf Kaemmen
  vec2 q=abs(p-sch.xy)-sch.zw; float ab=length(max(q,0.))+min(max(q.x,q.y),0.); float sm=texture2D(schaum,p*.17+vec2(zeit*.02,0.)).r, s2=texture2D(schaum,p*.43-vec2(0.,zeit*.05)).r; float rand=exp(-max(ab,0.)/schw)*scha; float f=smoothstep(.95-rand*.95,1.15-rand*.6,sm*.6+s2*.55)*clamp(rand*2.,0.,1.);
  f+=smoothstep(.55,1.2,length(g))*.55*smoothstep(.3,.8,s2); float ka=exp(-max(p.y,0.)*2.2)*(.35+.3*sin(p.x*1.3+zeit*1.4))*smoothstep(.35,.8,s2); f=clamp(f+ka*.8,0.,1.);
- a=mix(a,vec3(.86,.93,.93)*(.62+.38*sonf),f*.88); a=mix(a,nf,smoothstep(nd.x,nd.y,d)*.92); gl_FragColor=vec4(a,1.); }` });
+ a=mix(a,vec3(.86,.93,.93)*(.62+.38*sonf),f*.88); a=mix(a,nf,smoothstep(nd.x,nd.y,d)*.92); if(klar>0.){ a=mix(a,vec3(.03,.36,.47)*(.85+.3*k*fe),.62*(1.-f)); a+=vec3(.55,.8,.8)*pow(max(0.,.5+.5*sin(k*3.4+length(g)*26.)),14.)*.55*fe; } gl_FragColor=vec4(a,1.-klar*(1.-fr)*(1.-f)*(1.-smoothstep(45.,110.,d))); }` });
     this.m = new THREE.Mesh(G, m); this.m.frustumCulled = false; this.m.userData.kind = 'figure';
     this.m.userData.idm = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: u, vertexShader: VS, fragmentShader: `varying float vZ; void main(){ gl_FragColor=vec4(0.,0.,${newId()}.,vZ); }` });
     scene.add(this.m);
@@ -52,7 +52,8 @@ void main(){ float d=length(cameraPosition-w); vec2 p=w.xz; float e=.06+d*.004; 
   hoehe(x, z, t) { return welle(x, z, t, this.o); }
   // o: Wellenzustand plus { schaum: {x,z,hx,hz,a,w}, gruen: {x,z,r,a} }; nach allem anderen aufrufen
   zeige(t, cam, o = {}, sonne, sonf, fog, unter) {
-    this.o = o; const u = this.u; u.zeit.value = t; u.stark.value = o.stark ?? 1; const b = o.berg; u.bergh.value = b?.h || 0; if (b) u.berg.value.set(b.x, b.z, b.rx, b.rz);
+    this.o = o; const u = this.u, kl = o.klar || 0; u.klar.value = kl; this.m.material.transparent = kl > 0; this.m.userData.kind = kl > 0 ? 'noink' : 'figure'; // klar: Blick von oben bis zum Grund
+    u.zeit.value = t; u.stark.value = o.stark ?? 1; const b = o.berg; u.bergh.value = b?.h || 0; if (b) u.berg.value.set(b.x, b.z, b.rx, b.rz);
     for (let i = 0; i < 3; i++) { const r = o.ringe?.[i]; u.ring.value[i].set(r?.x || 0, r?.z || 0, r?.r || 0, r?.a || 0); u.ringw.value.setComponent(i, r?.w || 1); }
     const s = o.schaum; u.scha.value = s?.a || 0; u.schw.value = s?.w || 3; if (s) u.sch.value.set(s.x, s.z, s.hx, s.hz); const g = o.gruen; u.gruen.value.set(g?.x || 0, g?.z || 0, g?.r || 1, g?.a || 0);
     u.sonne.value.copy(sonne).normalize(); u.sonf.value.copy(sonf); u.nf.value.copy(fog.color); u.nd.value.set(fog.near, fog.far);

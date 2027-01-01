@@ -109,7 +109,7 @@ export class Hafen {
     if (unter) { f.color.copy(this.fu); f.near = 1; f.far = sicht; K.hemi.color.copy(this.hu); K.hemi.groundColor.copy(this.hg); K.hemi.intensity = 2.1; K.sun.intensity = A.si * 0.62; K.sun.color.set(0xcaf6e4); this.scene.environmentIntensity = 0.25; this.scene.background.copy(this.fu); this.tiefe.zeige(t, cam, trueb); }
     else if (!this.gemischt) { f.color.copy(A.fc); f.near = 60; f.far = 620; K.hemi.color.copy(A.h); K.hemi.groundColor.copy(A.g); K.hemi.intensity = A.hi; K.sun.intensity = A.si; K.sun.color.copy(A.sc); this.scene.environmentIntensity = A.e; this.scene.background.copy(A.fc); }
     else { f.near = 60; f.far = 620; this.scene.background.copy(f.color); }
-    this.unten.visible = unter; if (this.sz) this.sz.value = t;
+    this.unten.visible = unter || this.welle.klar > 0; if (this.sz) this.sz.value = t;
     for (const [i, b] of (this.boote || []).entries()) { const p = b.position; p.y = this.hoehe(p.x, p.z, t) * 0.9; b.rotation.z = 0.03 * Math.sin(t * 0.9 + i * 2); b.rotation.x = 0.045 * Math.sin(t * 1.1 + i); }
     for (const m of this.mw) { const u = m.userData, a = u.p + t * u.v, fl = Math.sin(t * 7 + u.p * 5) * weich(-0.2, 0.6, Math.sin(t * 0.6 + u.p)); m.position.set(u.x + Math.cos(a) * u.r, u.h + Math.sin(t * 0.5 + u.p), u.z + Math.sin(a) * u.r); m.rotation.y = -a - (u.v > 0 ? 1 : -1) * 1.5708; u.F[0].rotation.x = -0.15 - fl * 0.6; u.F[1].rotation.x = 0.15 + fl * 0.6; }
     const s = new V(...K.sonne).normalize(); this.meer.zeige(t, cam, this.welle, s, K.sun.color.clone().multiplyScalar(K.sun.intensity * 0.5), f, unter); return this;
