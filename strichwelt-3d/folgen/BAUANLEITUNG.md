@@ -85,3 +85,5 @@ render_folge.sh macht bei `vorschau` zwei Dateien: arbeit/KURZ_gut.mp4 (gut, zum
 - Haartolle abgeschnitten: bei `zeige` gleich `raum` mindestens 0.95. Helle Halle ist schoen, aber weisse Gesichter brauchen dahinter etwas Farbe.
 - Gegenstand neben die Figur statt davor, Kamera etwas zurueck: loest verdeckte Gesichter und lange Arme zugleich.
 - Leere Kleidung: Buegel, Futter, offene Aermel. Keine haarfarbene Kopfstuetze unter dem Hut.
+- Farbstimmung wechseln: Licht allein reicht nicht, zusaetzlich einen warmen Schleier in `ueber` legen. `malflaeche` immer mit `o.add` einhaengen.
+- `teil_neu.sh` immer im Hintergrund starten (wartet sonst ins Zeitlimit). Einzelbilder erst nach dem Pruefer loeschen.
