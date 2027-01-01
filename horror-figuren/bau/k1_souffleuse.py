@@ -32,7 +32,7 @@ def bruno():
     f = Figur(dict(id='k1_souffleuse.bruno', name='Bruno', kopf=1.04, makro=dict(gender=1, age=.74, muscle=.50, weight=.68, height=.54), farben=dict(ringstark=0)))
     f.striche_gesicht().augen(weiss='#efe8de', licht=.09).mund(zahn='#ebe2cc'); f.haar(dict(weich=1, stirn=52, pony=50, seite=0, hinten=-26, dicke=.07, farbe='#67696f', reihen=3, breite=9, wild=.7, kante=.4, scheitel=14)); kurzbart(f, ['#9a948e', '#837d78', '#aaa49d', '#6f6a66'])
     f.kleid('toigo_wool_pants', ['#35332f']).kleid('shoes03', ['#2c211b']); ny = f.g('Neck')[1]; hy = f.g('Hips')[1]
-    f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', 'Neck', ab=.5) & (V[:, 1] < ny + .44 + .2*(V[:, 2] < 0)) & (V[:, 1] > hy - .35), .17, '#34565e', glatt=6, falten=.04); kragenring(f, '#2b474e', .16, 0, .50, .62)
+    f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', 'Neck', ab=.5) & (V[:, 1] < ny + .44 + .2*(V[:, 2] < 0)) & (V[:, 1] > hy - .35), .17, '#34565e', glatt=6, falten=.04); kragenring(f, '#2b474e', .26, 0, .56, .72); f.teile['kragen'][-1].V[:, 1] -= .10*f.masst()
     f.fertig(AUS + 'bruno.glb')
 def lenz():
     f = Figur(dict(id='k1_souffleuse.lenz', name='Lenz', kopf=1.02, makro=dict(gender=0, age=.97, muscle=.30, weight=.14, height=.56), farben=dict(ringstark=0), strecken=dict(Neck=1.15, ForeArm=1.16, **{f'Hand{n}{i}': 1.42 for n in ('Index', 'Middle', 'Ring', 'Pinky') for i in (1, 2, 3)}, **{f'HandThumb{i}': 1.25 for i in (2, 3)})))
