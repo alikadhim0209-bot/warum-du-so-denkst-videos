@@ -11,3 +11,7 @@
 28 Bodo bis zum Hals im Pool, langsam heran, wenige Rußflecken, Rauch aus dem Schnurrbart · 29 Ziege mit der Unterhose am Rand, Kamera zur Ziege: letztes Bild
 
 Ton: in arbeit/ziegen/ton `python3 ziegen_ton.py` aufrufen (statt `neue_folge.sh ziegen ton`), danach ablegen. Auch nach `neue_folge.sh ziegen enno ...`.
+
+## Beim Mischen mit der echten Stimme (Boss, 1.1.2027)
+- Feuerbett: statt `strom_knistern` die Datei `effekt-feuer_gross.mp3` aus Claude-AI `zentrale/sounds/` nehmen (ElevenLabs, nur mischen, nicht pushen).
+- Ziegen-Meckern: `ziege_meckert.mp3`, kommt von der Zentrale in denselben Ordner.
