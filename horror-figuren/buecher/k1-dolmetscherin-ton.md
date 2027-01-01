@@ -94,14 +94,14 @@
 | 79 | 6:13,9 | Schläge, immer schneller | 6:13,9 · turm_schritt_eisen · 3<br>6:13,9 · klassentreffen_faeuste_stahl, immer schneller · 4 |
 | 80 | 6:16,5 | Stimme hallt, alle Schläge hören auf | 6:16,5 · (Schläge hören auf einen Schlag auf) · 0<br>6:16,8 · (Hall der Stimme) · 4 |
 | 81 | 6:18,8 | kein Laut | 6:18,8 · (völlige Stille, 0,9 s) · 0<br>6:20,7 · koerper_faellt_1 (dumpf) · 2 |
-| 82 | 6:22,0 | **6. Schreck:** Tür und Riegel, dann Ruhe | 6:22,9 · tuer_knallt + stahltuer_2 + riegel_4 + schlag_tief · 5 |
+| 82 | 6:22,0 | **6. Schreck:** Tür und Riegel, dann Ruhe | 6:23,2 · tuer_knallt + stahltuer_2 + riegel_4 + schlag_tief · 5 |
 | 83 | 6:23,8 | Atem, das Eisen schweigt | 6:23,8 · weinen_mann_1 (erleichtert) · 2 |
 | 84 | 6:27,1 | Wasser, Möwe | 6:27,1 · reel-klang_uebergang_am · 2<br>6:27,1 · brandung_2 (sehr ruhig) · 2<br>6:29,1 · effekt-fluessig_gurgelt · 3 |
 | 85 | 6:34,4 | Ruder, Wasser | 6:34,4 · effekt-fluessig_schwappt · 2<br>6:37,9 · schluck_tief_3 · 2 |
 | 86 | 6:39,4 | Wasser | 6:40,4 · reel-klang_klavier_a · 2 |
 | 87 | 6:44,9 | Scheibenwischer, Regen | 6:44,9 · regen_fenster + auto_innen + alltag-scheibenwischer · 2 |
 | 88 | 6:51,4 | Wasser schwappt | 6:51,4 · effekt-fluessig_schwappt · 2<br>6:53,0 · taxi_reifen_kurve · 2 |
-| 89 | 6:54,5 | Stille, klick, klick, klick | 6:54,5 · (Regen und Motor blenden fast aus) · 1<br>6:55,7 · alltag-klick_trocken, dreimal, auf Glas · 4 |
+| 89 | 6:54,5 | Stille, klick, klick, klick | 6:54,5 · (Regen und Motor blenden fast aus) · 1<br>6:55,6 · alltag-klick_trocken, dreimal im Abstand von 0,5 s, auf Glas · 4 |
 | 90 | 6:57,5 | Summen, Wischer bleibt stehen | 6:57,5 · (Wischer bleibt stehen) · 0<br>6:57,7 · 110-summen_hals · 3 |
 | 91 | 7:00,1 | **7. Schreck, der stärkste:** Stille, dann alles | 7:00,1 · (Stille, 0,45 s) · 0<br>7:00,6 · schrei_verzerrt_2 + geigen_reissen_2 + schreck_schlag_2 + maul_schnappen_1 + schlag_tief, lautester Ton im Film · 5 |
 <!--/BILDER-->
