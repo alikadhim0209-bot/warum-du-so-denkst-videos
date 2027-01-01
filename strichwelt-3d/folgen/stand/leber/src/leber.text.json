@@ -47,12 +47,8 @@
    "enno": "[slow, building] ACHTHUNDERT Euro. Mal ZWEIHUNDERTSECHZIG. [shocked] Macht ZWEIHUNDERTACHTTAUSEND Euro!"
   },
   {
-   "text": "Und du? Dich hätte es viel weniger gekostet. Aber du hättest ja auch richtig bezahlt. Oder?",
-   "enno": "[direct, warm] Und DU? Dich hätte es viel WENIGER gekostet. Aber du hättest ja auch richtig BEZAHLT. [teasing] ODER?"
-  },
-  {
-   "text": "Am nächsten Tag steht Gregor wieder im Laden. Er kauft einen Apfel. Nur einen Apfel. Und die Kasse fragt: „Ist das wirklich Obst?“",
-   "enno": "[calm] Am nächsten Tag steht Gregor WIEDER im Laden. Er kauft einen APFEL. [deadpan] Nur EINEN Apfel. [suspicious, robotic] Und die Kasse fragt: „Ist das WIRKLICH Obst?“"
+   "text": "Am nächsten Tag kauft Gregor einen Apfel. Nur einen Apfel. Und die Kasse fragt: „Ist das wirklich Obst?“",
+   "enno": "[calm] Am nächsten Tag kauft Gregor einen APFEL. [deadpan] Nur EINEN Apfel. [suspicious, robotic] Und die Kasse fragt: „Ist das WIRKLICH Obst?“"
   }
  ]
 }

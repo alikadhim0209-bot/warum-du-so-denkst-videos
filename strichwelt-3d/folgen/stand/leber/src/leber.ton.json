@@ -15,7 +15,7 @@
 "versatz": -0.07,
 "name": "alltag-amb_buero",
 "laut": -33,
-"dauer": 37.39,
+"dauer": 30.38,
 "ein": 0.3,
 "aus": 0.35
 },
@@ -25,7 +25,7 @@
 "versatz": -0.07,
 "name": "alltag-amb_supermarkt",
 "laut": -31,
-"dauer": 10.0,
+"dauer": 7.92,
 "ein": 0.3,
 "aus": 0.35
 },
@@ -110,32 +110,22 @@
 "aus": 0.35
 },
 {
-"wort": "Und",
-"nr": 5,
-"versatz": -0.07,
-"name": "musik-warm_1",
-"laut": -23,
-"dauer": 7.31,
-"ein": 0.3,
-"aus": 0.35
-},
-{
 "wort": "Am",
 "nr": 1,
 "versatz": -0.07,
 "name": "musik-schleich",
 "laut": -22,
-"dauer": 6.23,
+"dauer": 4.37,
 "ein": 0.3,
 "aus": 0.35
 },
 {
 "wort": "Und",
-"nr": 6,
+"nr": 5,
 "versatz": -0.07,
 "name": "musik-tuba",
 "laut": -22,
-"dauer": 4.07,
+"dauer": 3.85,
 "ein": 0.3,
 "aus": 0.35
 },
@@ -595,9 +585,9 @@
 "laut": -12
 },
 {
-"wort": "Stift",
-"nr": 1,
-"versatz": 0,
+"wort": "fast",
+"nr": 2,
+"versatz": 0.05,
 "name": "alltag-stift_kullert",
 "laut": -8
 },
@@ -658,48 +648,6 @@
 "laut": -9
 },
 {
-"wort": "Und",
-"nr": 5,
-"versatz": 0,
-"name": "effekt-whoosh_sanft",
-"laut": -15
-},
-{
-"wort": "viel",
-"nr": 1,
-"versatz": 0.1,
-"name": "effekt-muenze_hell",
-"laut": -8
-},
-{
-"wort": "viel",
-"nr": 1,
-"versatz": 0.5,
-"name": "effekt-ding",
-"laut": -13
-},
-{
-"wort": "Aber",
-"nr": 2,
-"versatz": 0,
-"name": "effekt-plopp",
-"laut": -11
-},
-{
-"wort": "bezahlt",
-"nr": 1,
-"versatz": 0,
-"name": "alltag-kasse_piept",
-"laut": -16
-},
-{
-"wort": "Oder",
-"nr": 1,
-"versatz": 0,
-"name": "effekt-boing",
-"laut": -10
-},
-{
 "wort": "Am",
 "nr": 1,
 "versatz": 0.1,
@@ -707,18 +655,11 @@
 "laut": -12
 },
 {
-"wort": "Laden",
-"nr": 1,
+"wort": "kauft",
+"nr": 2,
 "versatz": 0,
 "name": "mensch-schlucken",
 "laut": -11
-},
-{
-"wort": "Er",
-"nr": 5,
-"versatz": 0,
-"name": "mensch-herzschlag_laut",
-"laut": -15
 },
 {
 "wort": "Apfel",
@@ -736,7 +677,7 @@
 },
 {
 "wort": "Und",
-"nr": 6,
+"nr": 5,
 "versatz": 0.1,
 "name": "effekt-anstieg",
 "laut": -14

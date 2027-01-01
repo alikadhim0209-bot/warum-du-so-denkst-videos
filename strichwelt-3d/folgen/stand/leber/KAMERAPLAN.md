@@ -1,4 +1,4 @@
-# Kameraplan „leber“ (91 s, alle Zeiten hängen an Wörtern)
+# Kameraplan „leber“ (82 s, alle Zeiten hängen an Wörtern)
 
 | # | Wort | Bild | Größe | Bewegung |
 |---|---|---|---|---|
@@ -32,21 +32,19 @@
 | 28 | Blöd | Grinsen friert ein | Gesicht | ran |
 | 29 | Denn | Zettel auf die Strafwaage | halbnah | ran |
 | 30 | danach | Zeiger auf Rot | ganz nah | ran |
-| 31 | Dem Richter | Stift hüpft | halbnah | ran |
+| 31 | Dem Richter | Stift fällt aus der linken Hand, knapp gefangen | halbnah | ran |
 | 32 | Achthundert | Tafel fällt herab, 800 €, × 260 | Totale | ran |
 | 33 | Macht | 208.000 € rattert hoch | Halbtotale | ran |
 | 34 | nach „Euro!“ | Gesicht fällt | Gesicht | ran |
-| 35 | Und du | Zeiger sinkt auf fast nichts | halbnah | ran |
-| 36 | Aber du / Oder? | Kurt, Riesenauge in die Kamera | Ganzfigur, dann halbnah | ran |
-| 37 | Am nächsten | Gregor bringt einen Apfel | Totale | ran |
-| 38 | Er kauft | Apfel auf die Waage | ganz nah | ran |
-| 39 | Nur einen | zeigt auf OBST | halbnah | ran |
-| 40 | Und die Kasse | wie Bild 1: „Ist das wirklich Obst?“, Blick in die Kamera | Halbtotale | ran |
+| 35 | Am nächsten | Gregor bringt einen Apfel | Totale | ran |
+| 36 | kauft Gregor | Apfel auf die Waage | ganz nah | ran |
+| 37 | Nur einen | zeigt auf OBST | halbnah | ran |
+| 38 | Und die Kasse | wie Bild 1: „Ist das wirklich Obst?“, Blick in die Kamera | Halbtotale | ran |
 
 ## Anschluss
 - Markt: immer Tag, blaue Wand, oranger Streifen, Kasse rechts, Gregor links davon. Kamelmantel, weinrote Krawatte, goldene Uhr am linken Arm (Bildseite).
 - Kurt: kariertes Jackett und Mütze, grünes Shirt „@tradinggoat22 / 22“, Lupe.
 - Mal 1 bis 4: Tüte zu; vorher und bei der Pflaume offen. Anzeige zählt 1., 2., 3., 4. Mal.
 - Gericht: Gregor im blauen Anzug, selbe Krawatte und Uhr. Strafwaage links, Richter Mitte, Becher „22“ rechts, Beweistisch rechts vorn.
-- Zeiger: fast 0, dann Rot (Bild 29/30), bleibt Rot bis „viel weniger“.
+- Zeiger: fast 0, dann Rot (Bild 29/30).
 - Schluss: derselbe Mantel, derselbe Platz, dieselbe Einstellung wie Bild 1.
