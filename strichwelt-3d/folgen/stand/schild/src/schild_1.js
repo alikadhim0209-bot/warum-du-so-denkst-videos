@@ -5,7 +5,7 @@ const E1 = new URLSearchParams(location.search).get('e') === '1' ? 1 : -1, LZ = 
 const anfang = (plan) => ({ id: 'anfang', ab: 0, ueber: (x, t, B) => H.haken(x, t, B, 0.15, 1.95, [['WIRD ER', '#fff', 0.9], ['ERWISCHT?', '#ffd21f', 1.12]], 0.13), bau(R, plan, Sz) {
   const s = H.dazuBruecke(H.buehne(R)), { cam, rudi } = s, t1 = plan.an('Am helllichten') - 0.06, t2 = plan.an('Und schraubt') - 0.05, t3 = plan.an('falsches') - 0.05;
   return { scene: s.scene, look: s.look, cam, zeige(t) {
-    const i = schnitte(cam, [[0, [[0, [-3.5, 9.5, 4.4], [-1.0, 7.6, 3.15], 58], [t1, [-3.4, 10.3, 4.1], [-1.0, 8.4, 3.1], 56]]], [t1, [[t1, [-25, 9.5, 11], [8, 4.6, 5], 46], [t2, [-22, 10.4, 10], [8, 4.8, 5], 45]]], [t2, [[t2, [-3.9, 8.0, 3.7], [-0.9, 7.34, 4.85], 48], [t3, [-4.0, 8.05, 3.8], [-0.9, 7.34, 4.95], 48], [t3 + 0.75, [-7.6, 8.5, 1.4], [-0.8, 7.55, 5.9], 54], [Sz.bis, [-7.9, 8.6, 1.2], [-0.8, 7.55, 5.95], 54]]]], t);
+    const i = schnitte(cam, [[0, [[0, [-3.5, 9.5, 4.4], [-1.0, 7.6, 3.15], 58], [t1, [-3.4, 10.3, 4.1], [-1.0, 8.4, 3.1], 56]]], [t1, [[t1, [-25, 9.5, 11], [8, 4.6, 5], 46], [t2, [-22, 10.4, 10], [8, 4.8, 5], 45]]], [t2, [[t2, [-4.1, 8.0, 3.7], [-0.9, 7.34, 4.7], 49], [t3, [-4.2, 8.05, 3.8], [-0.9, 7.34, 4.75], 49], [t3 + 0.75, [-7.6, 8.5, 1.4], [-0.8, 7.55, 5.9], 54], [Sz.bis, [-7.9, 8.6, 1.2], [-0.8, 7.55, 5.95], 54]]]], t);
     s.ruhe(t, { schild: true }); s.lasche.visible = true;
     if (i === 0) { // Steigleiter ueber den Spuren: Haende und Fuesse greifen abwechselnd um
       const T = 0.6, k = (t + 0.25) / T, n = Math.floor(k), u = weich(0.1, 0.75, k - n), st = 0.32, h = (j) => 6.5 + st * (Math.floor((n + j) / 2) * 2 - j + ((n + j) % 2 ? 2 * u : 0)), y = 6.42 + st * (n + u);

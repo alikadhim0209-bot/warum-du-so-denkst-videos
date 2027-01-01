@@ -108,3 +108,5 @@ export function dazuBruecke(s) {
 // Seil von der Huefte zum Sicherungsdraht
 export const amSeil = (s, f, z, hang = 0.12, seite = -1) => s.seil.zeige(f.punkt(seite * 0.17, 0.68, -0.03), new V(-0.62, 9.05, z), hang);
 export const rudiFahrer = (s, a) => { const f = imWagen(a, RUDI, 'fahrer', { licht: s.li, kopf: 0.8 }); f.g.position.y -= 0.07; return f; };
+// Daumen hoch: Faust von vorn mit vier eingerollten Fingern, Daumen steht
+export const daumenHoch = (seite = 1, gross = 1.25) => (c) => { c.save(); c.scale(seite * gross, gross); const rand = '#cbb0bb'; linie(c, [[-1, -3], [-2.2, -8], [-1.6, -13.5]], 5.4, rand); linie(c, [[-1, -3], [-2.2, -8], [-1.6, -13.5]], 4.2, TUSCHE); flaeche(c, [[-5.4, -4.6], [2, -6], [6.4, -4.2], [6.8, 5.4], [2, 7.6], [-5, 6]], TUSCHE, 0.3, { ecke: 0.8 }); for (let i = 0; i < 4; i++) { const y = -3.2 + i * 2.9; linie(c, [[1.0, y], [6.6, y + 0.2]], 3.5, rand); linie(c, [[1.0, y], [6.6, y + 0.2]], 2.5, TUSCHE); } c.restore(); };
