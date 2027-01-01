@@ -12,4 +12,4 @@ Was hättest du an ihrer Stelle gemacht?
 **Erster Kommentar (anheften):**
 Schaut euch seinen Ring an. An welchem Finger sitzt der?
 
-**Titelbild (1080 x 1920, Schrift DM Serif Display, frei nach OFL):** LINK
+**Titelbild (1080 x 1920, Schrift DM Serif Display, frei nach OFL):** https://raw.githubusercontent.com/alikadhim0209-bot/fertige-videos/b0928b573ebded35c7b55465f9bdec064ff7a6f8/horror-k1/zahnarzt-titelbild.jpg
