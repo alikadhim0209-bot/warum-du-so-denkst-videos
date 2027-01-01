@@ -21,7 +21,7 @@ def look(i):
         n=t-a
         if -.001<=n<du: k=1-n/du; fl=max(fl,f*max(0,1-n/.12)); sh[0]+=s*k*k*math.sin(n*83+a); sh[1]+=s*k*k*math.sin(n*71+a*2+1); sh[2]+=s*k*k*1.6
     sp=th(t,42,47)*(1-th(t,50,51.5))+.7*th(t,54,56)*(1-th(t,58.5,60)); still=th(t,58.9,59.6)*(1-th(t,63.4,63.7)); br=th(t,48.1,48.5)*(1-th(t,49.8,50.6))
-    P=dict(sky='dom',fog=15,fog0=1.2,fogmax=.30,fogmul=.55,fogadd=(.10,.055,.06),bloom=1.0+.4*br+.5*fl,parts=[dict(wind=(.05,.03,-.02),n=90,col=(.55,.72,.95),size=.0022)],grade=dict(sh=(.055,.018,.030),hi=(-.02,.0,.02),sat=1.12-.18*still,con=1.10,br=.012),line=.85,flash=0,haar=True,klar=.55,haar_dunkel=.15,vig=.62+.25*sp+.15*still,figz=6)
+    P=dict(sky='dom',fog=15,fog0=1.2,fogmax=.30,fogmul=.55,fogadd=(.10,.055,.06),bloom=1.0+.4*br+.5*fl,parts=[dict(wind=(.05,.03,-.02),n=90,col=(.55,.72,.95),size=.0022)],grade=dict(sh=(.055,.018,.030),hi=(-.02,.0,.02),sat=1.12-.18*still,con=1.10,br=.012),line=.85,flash=0,haar=True,klar=.55,haar_dunkel=0.,vig=.62+.25*sp+.15*still,figz=6)
     if fl: P['bloom']+=fl
     return P,(1.02+sh[2],sh[0],sh[1]),dict(T=T,t=t,fl=fl)
 def do(i,out,res=(1080,1920),d=EX):

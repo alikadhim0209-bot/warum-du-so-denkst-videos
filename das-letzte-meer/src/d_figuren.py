@@ -101,7 +101,7 @@ def haar_frei(m,x=(-.30,.30),z=(.33,.52),tiefe=-.05,halt=.35):
 # ---- Steckbriefe
 BARTW=lambda c: FI.BARTGRUND3(c)
 V7=[g for g in FI.G if g['nr']==7][0]; V10=[g for g in FI.G if g['nr']==10][0]
-LEHRER=dict(nr=201,name='Der Lehrer',stil='zurueckglatt',haar=('#f7f3ee','#d3cdd6','#8a8299','#ffffff'),haut=FI.HELL,form=dict(w=FI.kin(1.03,1.0),hohl=.020,wange=.012),bart=.72,wange=True,kappe='#a89a9c',vorher=[BARTW('#c9c2cc')],
+LEHRER=dict(nr=201,name='Der Lehrer',stil='grau',haar=('#f7f3ee','#d3cdd6','#8a8299','#ffffff'),haut=FI.HELL,form=dict(w=FI.kin(1.03,1.0),hohl=.020,wange=.012),bart=.72,wange=True,kappe='#a89a9c',vorher=[BARTW('#c9c2cc')],
  auge=dict(xi=.064,xo=.228,hu=.036,hl=.018,zi=.420,zo=.428,iris=(.0265,.0315),farbe=('#2a3c34','#7aa88a','#e6f8dc'),wimper=.0120,spitzen=0,iz=0,licht=1.2),braue=dict(P=((.036,.470),(.100,.490),(.178,.494),(.262,.462)),d=.036,farbe='#dcd6de',zacken=5),tief=.9,hoehle=.45,
  mund=dict(P=((-.056,.149),(-.03,.1515),(0,.1500),(.03,.1515),(.056,.149)),d=.0060,lippe=.3),nachher=[FI.linien([[(.082,.262),(.112,.222),(.118,.180)],[(.236,.412),(.266,.400)],[(.238,.424),(.268,.424)],[(.236,.402),(.262,.382)],[(.02,.585),(.09,.592),(.16,.580)],[(.02,.625),(.08,.632),(.14,.622)],[(.03,.552),(.08,.556),(.13,.548)]],.0034)])
 JOSS=dict(nr=202,name='Joss',stil='jung',haar=('#8a5a3c','#4c2c2a','#22121a','#d09a66'),haut=FI.HELL,form=V10['form'],auge=dict(xi=.056,xo=.232,hu=.054,hl=.026,zi=.408,zo=.428,iris=(.040,.049),farbe=('#4a2408','#d88a2a','#ffe2a0'),wimper=.0140,ecke=.018,spitzen=2,licht=1.25,iz=.001,pupille=.36),braue=dict(P=((.050,.512),(.108,.524),(.178,.520),(.246,.494)),d=.024,farbe='#5a3626',zacken=3),hoehle=.3,mund=V10['mund'],nachher=[])

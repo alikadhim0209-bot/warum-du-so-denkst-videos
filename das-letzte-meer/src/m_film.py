@@ -435,7 +435,7 @@ def grob(ts,ziel,res=(216,384)):
         f=f'/dev/shm/mg{T:.3f}_{os.getpid()}.jpg'; sc.render.filepath=f; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); q=cv2.imread(f); os.remove(f); cv2.putText(q,f'{T:.2f}',(4,16),0,.5,(255,255,255),1); R.append(q)
     k=min(10,len(R)); R+=[np.zeros_like(R[0])]*((-len(R))%k); cv2.imwrite(ziel,np.vstack([np.hstack(R[j:j+k]) for j in range(0,len(R),k)]),[1,88]); print('GROB',len(ts),f'{time.time()-t0:.0f}s',flush=True)
 def render(idx,res=RES,smp=SMP,out=None):
-    s=Film(); s.sparen_bau(); import schattig; dop=schattig.Doppel(ausser=('Mantelschoesse','Schalenden'),nur=('Koerper','KindKopf','Kopf','Haare','Bart','Stiefel','LeuteKopf','Mantel','Hose'),ziel=4500); sc=render_setup(res,smp); sc.eevee.shadow_step_count=2; sc.eevee.shadow_pool_size=os.environ.get('POOL','128'); C=dict(np.load(STOFF)) if os.path.exists(STOFF) else None; LB.kiefer_bauen(); bpy.data.objects['Boden'].visible_shadow=False; s.ge.data.use_shadow=False; import narben_an as NA; print('BAU',flush=True)
+    s=Film(); s.sparen_bau(); import schattig; dop=schattig.Doppel(ausser=('Mantelschoesse','Schalenden'),nur=('Koerper','KindKopf','Kopf','Haare','Bart','Stiefel','LeuteKopf','Mantel','Hose'),ziel=4500); sc=render_setup(res,smp); sc.eevee.shadow_step_count=2; sc.eevee.shadow_pool_size=os.environ.get('POOL','256'); C=dict(np.load(STOFF)) if os.path.exists(STOFF) else None; LB.kiefer_bauen(); bpy.data.objects['Boden'].visible_shadow=False; s.ge.data.use_shadow=False; import narben_an as NA; print('BAU',flush=True)
     if C is not None and (len(C['_F'])!=NB or abs(C['_F']-F).max()>.02): print('STOFF PASST NICHT',flush=True)
     for i in idx:
         dst=f'{out or EX}/{i:04d}'
@@ -449,7 +449,7 @@ def render(idx,res=RES,smp=SMP,out=None):
         for nm in('Kopf','Bart'): bpy.data.objects[nm].data.shape_keys.key_blocks['Kiefer'].value=kf
         s.licht_setzen(T); s.fx(i); bpy.context.view_layer.update(); s.sparen(o,b,li); dop.folgen(); t1=time.time(); sc.render.filepath=dst+'.exr'; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); (R,f),cp=cam_info(sc.camera,sc)
         json.dump(dict(R=R.tolist(),f=f/res[1],p=cp.tolist(),t=T,tau=t,i=i,held=list(p)),open(dst+'.json','w')); print(f'R {i} T{T:.2f} {time.time()-t0:.1f}s bau {t1-t0:.1f} speicher {int(open("/proc/self/statm").read().split()[1])*4096/1e9:.2f}',flush=True)
-        if not out and int(open('/proc/self/statm').read().split()[1])*4096>5.0e9: print('NEUSTART wegen Speicher',flush=True); break
+        if not out and int(open('/proc/self/statm').read().split()[1])*4096>4.7e9: print('NEUSTART wegen Speicher',flush=True); break
 if __name__=='__main__':
     m=sys.argv[1]; I_=lambda x:[min(NB-1,int(round(float(q)*FPS))) for q in x.split(',')]
     if m=='sim': sim(*[float(x) for x in sys.argv[2:4]])

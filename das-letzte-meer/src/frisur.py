@@ -122,6 +122,17 @@ def f_zurueck(f,lose=True):
         for az in(78,90,104,120,138,158): zug(f,q*az,rand(f,q*az,3),(q*(150+az*.18),-24),.11,auf=.010,ab=.018,flach=.24,tip=4,zacken=0); zug(f,q*az,rand(f,q*az,20),(q*(150+az*.18),-22),.13,auf=.016,ab=.022,flach=.26,tip=4,zacken=0)
     f.reihe(-22,140,220,6,(.2,1,0),.16,.12,(0,.2,-.7),flach=.25,auf=.012)
     if lose: f.str(12,24,vv(-.05,-.85,.45),.38,.050,(-.50,0,-1.7),auf=.07,ab=.05,jit=.02); f.str(18,24,vv(.05,-.85,.45),.26,.035,(-.40,0,-1.7),auf=.07,ab=.05,jit=.02)
+def f_grau(f):
+    """alter Lehrer: streng zurueck, viele feine Straehnen in zwei Grautoenen, spitzer Ansatz"""
+    r=f.r
+    for az in range(-72,73,8): zug(f,az,rand(f,az,3),(180-az*.8,-4),.125,hoch=.075*max(.22,cs(az*1.15)),auf=.004,ab=.018,flach=.30,bogen=.20,tip=4,seg=18,zacken=0,mitte=(sn(az)*.95,.10,1.05),ton=.55,wurzel=.45)
+    for i,az in enumerate(np.arange(-74,74.1,4.6)): a=az+r.uniform(-1.2,1.2); zug(f,a,rand(f,a,2+r.uniform(-1.2,2.2)),(180-a*.8+r.uniform(-9,9),-6+r.uniform(-6,6)),.050+.016*r.random(),hoch=(.094+.020*r.random())*max(.22,cs(a*1.15)),auf=.008,ab=.026,flach=.55,bogen=.20+.05*r.random(),tip=3,seg=20,zacken=0,mitte=(sn(a)*.95,.10+r.uniform(-.05,.05),1.05),ton=(0.,.12,.0,.38,.05,.22)[i%6],wurzel=.18,bauch=.20)
+    for i,az in enumerate(np.arange(-62,62.1,9.)): zug(f,az,rand(f,az,16),(180-az*.8+r.uniform(-8,8),-12),.060,hoch=.098*max(.3,cs(az*1.1)),auf=.03,ab=.036,flach=.5,bogen=.2,tip=3,seg=18,zacken=0,mitte=(sn(az)*.9,.2,1.05),ton=(.0,.25,.08)[i%3],wurzel=.2)
+    for q in(1,-1):
+        for az in(78,90,104,120,138,158): zug(f,q*az,rand(f,q*az,3),(q*(150+az*.18),-24),.11,auf=.006,ab=.014,flach=.22,tip=4,zacken=0,ton=.5); zug(f,q*az,rand(f,q*az,20),(q*(150+az*.18),-22),.13,auf=.010,ab=.018,flach=.24,tip=4,zacken=0,ton=.4)
+        for i,az in enumerate(np.arange(76,160,7.)):
+            for el in(3,13,24): a=az+r.uniform(-2,2); zug(f,q*a,rand(f,q*a,el+r.uniform(-2,2)),(q*(150+a*.18),-24+el*.2+r.uniform(-3,3)),.050+.012*r.random(),auf=.012,ab=.024,flach=.5,tip=3,zacken=0,ton=(0.,.3,.1,.0,.2)[(i+el)%5],wurzel=.2)
+    f.reihe(-22,140,220,6,(.2,1,0),.16,.12,(0,.2,-.7),flach=.25,auf=.012)
 def f_lang(f):
     """8: glatt und sehr lang"""
     for el,n,L in((2,10,1.30),(16,10,1.42),(32,10,1.50),(50,9,1.58)): f.reihe(el,92,268,n,(.15,1,0),L,.19,(0,.16,-1.4),seg=20,auf=.012,ab=.05,flach=.28,jit=.03,tip=4)
@@ -262,7 +273,7 @@ def f_geltflach(f): f_gelt(f,False,.13,.42)
 def f_geltflachkurz(f): f_gelt(f,True,.13,.70)
 def f_geltmittel(f): f_gelt(f,False,.38,.55)
 def f_geltkurz(f): f_gelt(f,True)
-STIL=dict(geltflach=f_geltflach,geltflachkurz=f_geltflachkurz,geltmittel=f_geltmittel,gelt=f_gelt,geltkurz=f_geltkurz,wild=f_wild,samurai=f_samurai,kurz=f_kurz,maehne=f_maehne,scheitel=f_scheitel,dreads=f_dreads,zurueck=f_zurueck,zurueckglatt=lambda f:f_zurueck(f,False),lang=f_lang,iro=f_iro,jung=f_jung,dreadslang=f_dreadslang,flamme=f_flamme,dutt=f_dutt,zoepfe=f_zoepfe,seite=f_seite,dreadshoch=f_dreadshoch,wiking=f_wiking,locken=f_locken,glatze=f_glatze,halb=f_halb)
+STIL=dict(geltflach=f_geltflach,geltflachkurz=f_geltflachkurz,geltmittel=f_geltmittel,gelt=f_gelt,geltkurz=f_geltkurz,wild=f_wild,samurai=f_samurai,kurz=f_kurz,maehne=f_maehne,scheitel=f_scheitel,dreads=f_dreads,zurueck=f_zurueck,zurueckglatt=lambda f:f_zurueck(f,False),grau=f_grau,lang=f_lang,iro=f_iro,jung=f_jung,dreadslang=f_dreadslang,flamme=f_flamme,dutt=f_dutt,zoepfe=f_zoepfe,seite=f_seite,dreadshoch=f_dreadshoch,wiking=f_wiking,locken=f_locken,glatze=f_glatze,halb=f_halb)
 def haar_mat(name,c,st=.35,glanz=0.0):
     """grosse ruhige Flaechen, ein weicher Glanzbogen in fester Hoehe, kein Glitzern"""
     def fn(n):

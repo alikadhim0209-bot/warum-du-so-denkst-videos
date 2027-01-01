@@ -9,11 +9,14 @@ def doppel(o,ziel=3500,ein=.0025,fein_ab=0):
     """grobe Kopie von o, folgt demselben Skelett; gibt das neue Objekt zurueck"""
     q=o.copy(); q.data=o.data.copy(); bpy.context.scene.collection.objects.link(q); q.animation_data_clear()
     if q.data.shape_keys: q.shape_key_clear()
-    arm=[(m.object,m.use_deform_preserve_volume) for m in o.modifiers if m.type=='ARMATURE']; q.modifiers.clear(); n=len(q.data.polygons); r=min(1.,ziel/max(n,1))
-    if r<.95:
-        m=q.modifiers.new('d','DECIMATE'); m.ratio=r; bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); me=bpy.data.meshes.new_from_object(q.evaluated_get(dg),preserve_all_data_layers=True,depsgraph=dg); q.modifiers.clear(); alt=q.data; q.data=me; bpy.data.meshes.remove(alt)
-    me=q.data; k=len(me.vertices); c=np.empty(k*3,np.float32); me.vertices.foreach_get('co',c); nn=np.empty(k*3,np.float32); me.vertex_normals.foreach_get('vector',nn); me.vertices.foreach_set('co',c-nn*ein); me.materials.clear(); me.materials.append(_mat()); me.update()
-    for a,pv in arm: m=q.modifiers.new('A','ARMATURE'); m.object=a; m.use_deform_preserve_volume=pv
+    for m in list(q.modifiers):
+        if m.name.startswith('Kontur'): q.modifiers.remove(m)          # die Umrisslinie wirft keinen Schatten
+    n=len(q.data.polygons); glatt=any(m.type=='SUBSURF' for m in q.modifiers); r=1. if glatt else min(1.,ziel/max(n,1))
+    if r<.6:                                                              # nur grosse, glatte Koerper vergroebern und dabei leicht nach innen setzen
+        A=[(m.object,m.use_deform_preserve_volume) for m in q.modifiers if m.type=='ARMATURE']; q.modifiers.clear(); m=q.modifiers.new('d','DECIMATE'); m.ratio=r; bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); me=bpy.data.meshes.new_from_object(q.evaluated_get(dg),preserve_all_data_layers=True,depsgraph=dg); q.modifiers.clear(); alt=q.data; q.data=me; bpy.data.meshes.remove(alt)
+        k=len(me.vertices); c=np.empty(k*3,np.float32); me.vertices.foreach_get('co',c); nn=np.empty(k*3,np.float32); me.vertex_normals.foreach_get('vector',nn); me.vertices.foreach_set('co',c-nn*ein)
+        for a,pv in A: m=q.modifiers.new('A','ARMATURE'); m.object=a; m.use_deform_preserve_volume=pv
+    me=q.data; me.materials.clear(); me.materials.append(_mat()); me.update()
     q.name='Schatten_'+o.name; q.visible_camera=False; q.visible_shadow=True; o.visible_shadow=False; return q
 class Doppel:
     def __init__(s,ab=4000,ziel=3500,ausser=(),haar=('Haare','Bart'),nur=None):
@@ -24,7 +27,7 @@ class Doppel:
             if n<ab: continue
             h=any(x in o.name for x in haar); k=o.data.name
             if k in da and not o.find_armature(): q=da[k].copy(); bpy.context.scene.collection.objects.link(q); q.parent=o.parent; q.name='Schatten_'+o.name; o.visible_shadow=False; s.P.append((o,q)); v+=n; w+=len(q.data.polygons); continue
-            q=da[k]=doppel(o,ziel*2 if h else ziel,.0012 if h else .0025 if o.find_armature() else .0005); s.P.append((o,q)); v+=n; w+=len(q.data.polygons)
+            q=da[k]=doppel(o,10**9 if h else ziel,.003 if o.find_armature() else .0005); s.P.append((o,q)); v+=n; w+=len(q.data.polygons)
         print('SCHATTEN-DOPPEL',len(s.P),'Flaechen',v,'->',w,flush=True)
     def folgen(s):
         for o,q in s.P:

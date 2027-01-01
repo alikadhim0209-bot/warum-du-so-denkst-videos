@@ -138,7 +138,7 @@ class Film:
     def koerper_du(s): pass
     def lichter(s):
         sc=bpy.context.scene
-        def li(n,art,f,r=.05): l=bpy.data.lights.new(n,art); l.color=hexc(f)[:3]; l.energy=0; o=bpy.data.objects.new(n,l); sc.collection.objects.link(o); (setattr(l,'shadow_soft_size',r) if art!='SUN' else setattr(l,'angle',.02)); return o
+        def li(n,art,f,r=.05): l=bpy.data.lights.new(n,art); l.color=hexc(f)[:3]; l.energy=0; l.shadow_maximum_resolution=.003; o=bpy.data.objects.new(n,l); sc.collection.objects.link(o); (setattr(l,'shadow_soft_size',r) if art!='SUN' else setattr(l,'angle',.02)); return o
         s.li=dict(lat=li('LLat','POINT','#ffb25e',.035),fack=li('LFack','POINT','#ff9a48',.12),unten=li('LUnten','POINT','#ffa850',.02),mond=li('LMond','SUN','#8fb0ff'),gluh=li('LGlut','POINT','#ff7a28',.06),decke=li('LDecke','POINT','#ffd2a0',.06),maske=li('LMaske','POINT','#ff9a50',.05),kante=li('LKante','SUN','#7f9cff')); s.li['mond'].rotation_euler=(rad(50),rad(-38),rad(20)); s.li['kante'].rotation_euler=(rad(-62),0,rad(-25)); s.li['kante'].data.use_shadow=False
     def teilchen(s):
         ss=toon('DRiesel','#c0a68c','#6a5552','#332838',rim=.4,brush=.1,line_id=.2); s.sand=Strom('DRiesel',ss,90,-9.,4); r=random.Random(5)
@@ -146,6 +146,9 @@ class Film:
             for _ in range(int(16*f)): y=r.choice((-2.05,-1.5,-.9,-2.3)); s.sand.dazu(a+r.uniform(0,.35),(r.uniform(-.9,.9),y+r.uniform(-.2,.2),DECK-.05),(r.uniform(-.1,.1),r.uniform(-.1,.1),-.2),r.uniform(.004,.011),.72)
         s.spl=Strom('DSpan',hm('tuer'),60,-9.,7)
         for _ in range(46): s.spl.dazu(56.36+r.uniform(0,.05),(-.17+r.uniform(-.08,.08),TY+.05,r.uniform(1.30,1.78)),(r.uniform(-1.2,1.2),r.uniform(.8,3.4),r.uniform(-.3,2.)),r.uniform(.004,.013),r.uniform(.5,.9))
+        for me in {o.data for o in s.spl.B.O}:                               # Holzspaene: lang, schmal, kantig statt rund
+            c=np.empty(len(me.vertices)*3,np.float32); me.vertices.foreach_get('co',c); c=c.reshape(-1,3); c=np.round(c*1.6)/1.6*(.30,.20,2.1); c[:,0]+=.10*np.sin(c[:,2]*3); me.vertices.foreach_set('co',c.astype(np.float32).ravel()); me.polygons.foreach_set('use_smooth',[False]*len(me.polygons)); me.update()
+        s.spdreh=[(o.rotation_euler.copy(),r.uniform(-16,16),r.uniform(-16,16)) for o in s.spl.B.O]
         m=mat_new('DGlutM'); n=NT(m.node_tree); e=n.add('ShaderNodeEmission',i={'Color':hexc('#ff9a3c'),'Strength':4.}); n.add('ShaderNodeOutputMaterial',i={0:e.outputs[0]}); s.glut=Strom('DGlut',m,80,1.1,9)
         for k in range(150): a=48.1+1.9*k/150; s.glut.dazu(a,(0,0,0),(r.uniform(-.10,.10),r.uniform(-.05,.10),r.uniform(.05,.35)),r.uniform(.0014,.0040),r.uniform(.5,1.1))
         s.glut_ort=[(r.uniform(-.06,.06),.02,.36+(1 if r.random()<.5 else -1)*r.uniform(0,.55)*(e_[0]-48.1)/1.9) for e_ in s.glut.E]
@@ -165,7 +168,7 @@ class Film:
         for k,l in s.li.items(): weg(l,l.data.energy<.02 or (k=='unten' and not 28.3<t<34.6) or (k in('fack','maske') and not J))
     def setze(s,T):
         t=st(T); o,g,n,l,ro=stell_kamera(t); t=0. if t>64.22 else t; s.t=t; C,re,ho,vo,gk=s.dein(t); w=lambda a,b,c: C+re*a+ho*b+vo*c; s.w=w
-        s.licht(t); s.bretter(t); s.lehrer_(t,C); s.schwert_(t,w,re,ho,vo); s.joss_(t,C); s.ich_(t,w,re,ho,vo,gk,C); s.lehrer_haende(t); s.S.stand(t); s.sand.setze(t); s.spl.setze(t); s.glut.setze(t); s.sparen(T,t)
+        s.licht(t); s.bretter(t); s.lehrer_(t,C); s.schwert_(t,w,re,ho,vo); s.joss_(t,C); s.ich_(t,w,re,ho,vo,gk,C); s.lehrer_haende(t); s.S.stand(t); s.sand.setze(t); s.spl.setze(t); [setattr(o,'rotation_euler',(e.x+w1*(t-56.35),e.y+w2*(t-56.35),e.z)) for o,(e,w1,w2) in zip(s.spl.B.O,s.spdreh) if not o.hide_render]; s.glut.setze(t); s.sparen(T,t)
         for o_ in s.glut.B.O:
             if not o_.hide_render and o_.location.z>-50: pass
     def licht(s,t):
@@ -293,13 +296,13 @@ def grob(ts,ziel,res=(216,384)):
         f=f'/dev/shm/dg{T:.3f}_{os.getpid()}.jpg'; sc.render.filepath=f; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); q=cv2.imread(f); os.remove(f); cv2.putText(q,f'{T:.2f}',(4,16),0,.5,(255,255,255),1); R.append(q)
     k=min(4 if res[0]>500 else 8 if res[0]>250 else 12,len(R)); R+=[np.zeros_like(R[0])]*((-len(R))%k); cv2.imwrite(ziel,np.vstack([np.hstack(R[j:j+k]) for j in range(0,len(R),k)]),[1,88]); print('GROB',len(ts),f'{time.time()-t0:.0f}s',flush=True)
 def render(idx,res=RES,smp=SMP,out=None):
-    s=Film(); sp_=lambda w: print('SPEICHER',w,f"{int(open('/proc/self/statm').read().split()[1])*4096/1e9:.2f}",flush=True); sp_('gebaut'); import schattig; dop=schattig.Doppel(ausser=('DTuch','DSchnur')); sc=render_setup(res,smp); sc.eevee.shadow_step_count=2; sc.eevee.shadow_pool_size=os.environ.get('POOL','128'); sc.world.use_nodes=True; bg=sc.world.node_tree.nodes['Background']; bg.inputs[0].default_value=hexc('#3a4470'); bg.inputs[1].default_value=.40; print('BAU',flush=True)
+    s=Film(); sp_=lambda w: print('SPEICHER',w,f"{int(open('/proc/self/statm').read().split()[1])*4096/1e9:.2f}",flush=True); sp_('gebaut'); import schattig; dop=schattig.Doppel(ausser=('DTuch','DSchnur')); sc=render_setup(res,smp); sc.eevee.shadow_step_count=2; sc.eevee.shadow_pool_size=os.environ.get('POOL','256'); sc.world.use_nodes=True; bg=sc.world.node_tree.nodes['Background']; bg.inputs[0].default_value=hexc('#3a4470'); bg.inputs[1].default_value=.40; print('BAU',flush=True)
     for i in idx:
         dst=f'{out or EX}/{i:04d}'
         if os.path.exists(dst+'.json') and not out: continue
         T=i/FPS; t0=time.time(); s.setze(T); dop.folgen(); t1=time.time(); sc.render.filepath=dst+'.exr'; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); (R,f),cp=cam_info(sc.camera,sc)
         json.dump(dict(R=R.tolist(),f=f/res[1],p=cp.tolist(),t=T,tau=T,i=i,held=[0,0,-50]),open(dst+'.json','w')); print(f'R {i} T{T:.2f} {time.time()-t0:.1f}s bau {t1-t0:.1f} speicher {int(open("/proc/self/statm").read().split()[1])*4096/1e9:.2f}',flush=True)
-        if not out and int(open('/proc/self/statm').read().split()[1])*4096>5.0e9: print('NEUSTART wegen Speicher',flush=True); break
+        if not out and int(open('/proc/self/statm').read().split()[1])*4096>3.7e9: print('NEUSTART wegen Speicher',flush=True); break
 if __name__=='__main__':
     m=sys.argv[1]; I_=lambda x:[min(NB-1,int(round(float(q)*FPS))) for q in x.split(',')]
     if m=='grob': a,b,d=[float(x) for x in sys.argv[3:6]]; grob(list(np.arange(a,b+1e-6,d)),sys.argv[2])
