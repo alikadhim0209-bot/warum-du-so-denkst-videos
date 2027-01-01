@@ -24,7 +24,7 @@ def finde(ph,ab=0):
         if all(re.sub(r'\W','',roh[i+j])==re.sub(r'\W','',p[j]) for j in range(len(p))):return i
     raise SystemExit('nicht gefunden: '+ph)
 D3=lambda ab,ort,m,von,dauer,**k:dict(ab=ab,ort=ort,m=m,von=von,dauer=dauer,o='REKONSTRUKTION',**k)
-FO=lambda ab,f,**k:dict(ab=ab,foto=f,**k)
+FO=lambda ab,f,ers=None,**k:dict(ab=ab,foto=f,**k) if os.path.exists(f'{H}/bilder/{f}.jpg') or not ers else (print('FOTO FEHLT, Ersatzszene:',f),D3(ab,**ers))[1]
 exec(open(H+'/schnitt.py').read())
 sh=[];i=0
 for s in SHOTS:
