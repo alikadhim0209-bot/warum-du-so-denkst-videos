@@ -9,9 +9,9 @@ const hin = (plan) => ({ id: 'hin', ab: 0, bau(R, plan, S) {
   const tH = plan.an('heimlich'), tV = plan.an('Vertrag', 1);
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     schnitte(cam, [[0, [[0, [0.1, 1.72, 2.25], [0, 1.12, -0.3], 42], [S.bis, [0.03, 1.66, 1.75], [0, 1.1, -0.3], 42]]]], t);
-    const u = weich(0.0, tV + 0.25, t + 0.25), z = misch(-0.16, 0.16, u); vt.position.set(0.01 * Math.sin(t * 5), TH + 0.14, z - 0.03); vt.rotation.set(-1.18, 0, 0.02 * Math.sin(t * 4)); vt.updateMatrixWorld(true);
+    const u = weich(0.0, tV + 0.25, t + 0.25), z = misch(-0.16, 0.08, u); vt.position.set(0.01 * Math.sin(t * 5), TH + 0.175, z - 0.05); vt.rotation.set(-1.08, 0, 0.02 * Math.sin(t * 4)); vt.updateMatrixWorld(true);
     an.g.position.set(0, 0, -0.62); const zw = t > tH + 0.15 && t < tH + 0.5;
-    an.zeige({ haltung: 'sitzt', sitzhoehe: 0.66, nach: undefined, neigung: 0, hand: { l: { ziel: punkt(vt, -0.25, 0.2, 0.0), form: 'faust', vor: true }, r: { ziel: punkt(vt, 0.25, 0.2, 0.0), form: 'faust', vor: true } }, schaut: cam, gesicht: { augen: 'offen', ...(zw ? { augenL: 'gekniffen' } : {}), brauen: 'frech', mund: 'grinsen' }, kopfneig: 0.07 * Math.sin(t * 2.3), stoss: 0.1 * Math.sin(t * 9) * weich(tV, tV + 0.2, t) }, cam, t);
+    an.zeige({ haltung: 'sitzt', sitzhoehe: 0.67, nach: undefined, neigung: 0, hand: { l: { ziel: punkt(vt, -0.25, 0.2, 0.0), form: 'faust', vor: true }, r: { ziel: punkt(vt, 0.25, 0.2, 0.0), form: 'faust', vor: true } }, schaut: cam, gesicht: { augen: 'offen', ...(zw ? { augenL: 'gekniffen' } : {}), brauen: 'frech', mund: 'grinsen' }, kopfneig: 0.07 * Math.sin(t * 2.3), stoss: 0.1 * Math.sin(t * 9) * weich(tV, tV + 0.2, t) }, cam, t);
   } };
 } });
 
@@ -32,7 +32,7 @@ const tuer = (plan) => ({ id: 'tuer', ab: plan.an('Du', 1) - 0.08, bau(R, plan, 
   const o = H.haustuer(R), cam = new Kamera(44), di = H.direktor(), br = H.brief(); o.scene.add(di.g, br); const hl = H.griffel(br, LB, 0.1), fi = H.finger(0.62, 0.3); br.add(fi); const tU = plan.an('Und ganz unten') - 0.06, tK = plan.an('ganz klein'), tW = plan.an('kostet'), tL = plan.an('Liest du das') - 0.08, tE = plan.an('Eben'), tB = plan.an('Kreditkarte') ;
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const Z0 = 0.16, by = 0.98;
-    const i = schnitte(cam, [[S.ab, [[S.ab, [-0.14, 1.5, 2.35], [0, 1.07, -0.2], 46], [tU, [0.02, 1.42, 1.85], [0, 1.09, -0.2], 46]]],
+    const i = schnitte(cam, [[S.ab, [[S.ab, [-0.14, 1.5, 2.35], [0, 0.89, -0.2], 46], [tU, [0.02, 1.42, 2.05], [0, 0.86, -0.2], 46]]],
       [tU, [[tU, [0.01, by - 0.05, 1.6], [0, by - 0.1, Z0], 38], [tK + 0.1, [0.0, by - 0.18, 1.02], [0, by - 0.2, Z0], 36], [tW - 0.1, [0, by + H.KLEINY, 0.58], [0, by + H.KLEINY - 0.012, Z0], 32], [tL, [0, by + H.KLEINY, 0.54], [0, by + H.KLEINY - 0.012, Z0], 32]]],
       [tL, [[tL, [0.16, 1.5, 1.5], [0.02, 1.3, -0.3], 42], [S.bis, [0.08, 1.48, 1.15], [0.01, 1.32, -0.3], 42]]]], t, { wackeln: 0.002, boden: 0.08 });
     const rein = weich(S.ab, S.ab + 0.45, t), runter = i === 2 ? weich(tL - 0.1, tL + 0.25, t) : 0; br.position.set(0, (i === 1 ? by : misch(0.4, 0.66, i ? 1 : rein)) - 0.06 * runter + 0.006 * Math.sin(t * 2.2) * (i === 1 ? 0 : 1), misch(-0.2, Z0, i ? 1 : rein)); br.rotation.set(i === 1 ? 0 : -0.06, 0, i === 1 ? 0 : 0.02 * Math.sin(t * 1.7)); br.updateMatrixWorld(true);
@@ -51,7 +51,7 @@ const schreibt = (plan) => ({ id: 'schreibt', ab: plan.an('Anton schon') - 0.08,
       [tT, [[tT, [-1.05, 1.8, 1.95], [-0.08, 1.04, -0.3], 46], [tG, [-0.7, 1.7, 1.75], [-0.08, 1.06, -0.3], 46]]],
       [tG, [[tG, [0.06, 1.46, 1.75], [0, 1.08, -0.5], 44], [tN, [0, 1.44, 1.42], [0, 1.09, -0.5], 44]]],
       [tN, [[tN, [0.0, 1.95, 0.72], [0.02, 0.72, 0.0], 44], [tZ + 0.2, [0.1, 1.62, 0.48], [0.15, 0.73, 0.02], 42], [S.bis, [0.12, 1.46, 0.42], [0.165, 0.73, 0.03], 42]]]], t);
-    ul.g.visible = ur.g.visible = i === 1; fi.visible = i === 3; gn.visible = i === 2; br.visible = i === 0; lu.g.visible = i === 0; pc.visible = ts.visible = i === 1; a.visible = n.visible = i >= 2; ta.visible = i < 2; const P = { haltung: 'sitzt', sitzhoehe: 0.66 }; an.g.position.set(i === 1 ? -0.3 : 0, 0, -0.62); an.g.updateMatrixWorld(true);
+    ul.g.visible = ur.g.visible = i === 1; fi.visible = i === 3; gn.visible = i === 2; br.visible = i === 0; lu.g.visible = i === 0; pc.visible = ts.visible = i === 1; a.visible = n.visible = i >= 2; ta.visible = i < 2; const P = { haltung: 'sitzt', sitzhoehe: 0.7 }; an.g.position.set(i === 1 ? -0.3 : 0, 0, -0.62); an.g.updateMatrixWorld(true);
     if (i === 0) {
       const kopf = an.kopfpunkt(), u = weich(tM - 0.55, tM - 0.05, t), gr = H.vorAuge(lu, kopf, cam, { seite: 1, dx: 0.14, dy: 0.0, tiefe: 0.34, u, von: new V(0.34, 0.95, -0.15) }); lu.fasst(2.2); lu.zeigAuge(u > 0.75, 0.7 * Math.sin(t * 4.5), -0.5, t > tM + 0.5 && t < tM + 0.62 ? 0.9 : 0);
       br.position.set(-0.17, TH + 0.17, -0.2); br.rotation.set(-0.5, 0.12, 0.05); br.scale.setScalar(0.5); br.updateMatrixWorld(true); an.zeige({ ...P, hand: { r: { ziel: gr, form: 'faust', vor: true }, l: { ziel: punkt(br, -0.27, 0.05, 0.02), form: 'faust', vor: true } }, blick: [0.2 * Math.sin(t * 4.5), 0.4], gesicht: { augen: 'offen', brauen: 'frech', mund: 'grinsen' }, kopfneig: 0.04 * Math.sin(t * 2) }, cam, t);
