@@ -177,7 +177,7 @@ class Film:
             k=n%5; a,b=self_kopien(s.leib_[k],n); g=r.uniform(.94,1.07); yw=180+r.uniform(-16,16)+ (x*1.4); s.leute.append(((a,b),V(x,y,bodenZ(x,y)-.02),yw,g,r.uniform(0,6),k)); n+=1
         print('Leute',n,flush=True); K_=[np.zeros(len(a.data.vertices)*3,np.float32) for a,_ in s.leib_]; [a.data.vertices.foreach_get('co',c) for (a,_),c in zip(s.leib_,K_)]; s.leibco=[c.reshape(-1,3).copy() for c in K_]; s.kind=Kind((KIND.x,KIND.y,bodenZ(KIND.x,KIND.y)),180.); s.posten=[]
         # Laternen an Stangen, Wimpelleine
-        for i,(x,y) in enumerate(((-3.4,-19.9),(5.2,-20.1),(-7.4,-20.4),(9.3,-21.3))):
+        for i,(x,y) in enumerate(((-3.4,-19.9),(-10.4,-21.4),(-7.4,-20.4),(9.3,-21.3))):
             z=bodenZ(x,y); la=[rohr([(x,y,z-.3),(x+.03,y,z+2.35)],[.045,.035],stoff('holz'),8),rohr([(x,y,z+2.25),(x+.18,y,z+2.42),(x+.36,y,z+2.34)],[.022,.022,.016],stoff('eisen'),7),rohr([(x+.36,y,z+2.34),(x+.36,y,z+2.20)],.006,stoff('eisen'),5),bewegt(dreh('Lat',[(.001,.21),(.03,.20),(.085,.15),(.09,.135),(.07,.13),(.07,-.06),(.085,-.07),(.085,-.09),(.001,-.095)],stoff('eisen'),8,rund=False),T_(x+.36,y,z+1.99)),bewegt(dreh('Glas',[(.001,.125),(.076,.12),(.076,-.05),(.001,-.055)],stoff('glas'),8),T_(x+.36,y,z+1.99))]; s.posten.append(fertig(la,f'Laterne{i}',.005))
     def sichtbar(s,T):
         a=T<16. or 38.2<T<40.7 or 41.9<T<54. or 57.3<T<61.6; [weg(o,not a) for o in s.L_dorf if not o.name.startswith('KindSand')]; weg(s.segel.o,not(a)); [weg(o,not(53.5<T)) for o in s.L_nord]; z=see(T); [weg(o,not z) for o in s.st]; weg(s.G.hp,False)
@@ -352,6 +352,7 @@ class Film:
         K0=H_.kern_; s.LK.location=K0-(K0-c).normalized()*.5; s.LK.data.energy=misch(T,[(0,26.),(20.,26.),(21.,40.),(24.3,60.),(25.4,110.),(27.,40.),(31.,20.),(36.8,95.),(40.,60.),(42.,40.),(45.,18.),(49.4,70.),(51.,26.),(53.5,40.),(60.,45.),(62.,40.),(66.6,150.),(67.3,220.),(67.8,80.),(71.,50.),(74.4,26.)])*(0. if see(T) else 1.); s.LX.data.energy=0
         for a,p,f,e,d in((1.5,s.ort(h(1.5))+V(0,0,2.9),'#ffe0a0',60,.25),(20.98,V(0,-4.,2.5),'#ffe0a0',600,.25),(24.90,U+V(.7,-.5,.2),'#ffb050',700,.35),(27.94,U+V(1.2,-.4,.4),'#7ff0e4',420,.5),(42.05,s.ort(h(42.05))+V(0,-.5,1.5),'#ffe0a0',260,.25),(56.27,EBBE+V(0,.5,.8),'#cdd6ff',160,.3),(67.2,s.ort(h(67.2))+V(0,1.,1.5),'#ffc060',300,.2),(67.5,V(.5,20,7.),'#a8fff0',9000,1.3),(71.56,s.ort(h(TE))+V(.5,1,1.),'#a8fff0',200,.4)):
             if a<=T<a+d: s.LX.location=p; s.LX.data.color=rgb(f); s.LX.data.energy=e*nach(T,a,d)
+        if 69.6<T<71.35: P_=s.ort(t)+V(0,0,1.2); s.LX.location=P_+(c-P_).normalized()*2.0+V(0,0,.7); s.LX.data.color=rgb('#ffcf9a'); s.LX.data.energy=190*th(T,69.6,69.9)*(1-th(T,71.1,71.35))      # damit er sich von der schwarzen Sonne abhebt
     def leute_setzen(s,T):
         for (a,_),co in zip(s.leib_,s.leibco): z=np.clip(.92-co[:,2],0,1)**1.4; V_=co.copy(); V_[:,0]+=z*(.055*np.sin(T*3.1+co[:,1]*6)+.025*np.sin(T*5.3+co[:,0]*9)); V_[:,1]+=z*(-.05+.055*np.sin(T*2.6+co[:,0]*7)); netz(a,V_)
         angst=th(T,38.3,38.9) if 38<T<41 else 0.
@@ -368,7 +369,9 @@ def misch_lin(t,K):
     z=[k[0] for k in K]; r=[np.interp(t,z,[k[q] for k in K]) for q in range(1,len(K[0]))]; return float(r[0])
 def self_kopien(ab_,n):
     a,b=ab_; return (a,b) if n<5 else (kopie(a),kopie(b))
-def sim():
+def sim(T0=0.,TN=0.):
+    """Stoff und Kette fuer alle Bilder; sim(66.3,67.4): nur das Ende neu, ab TN eingesetzt (dort sieht ihn niemand)"""
+    i0=int(round(T0*FPS)); iN=int(round(TN*FPS))
     s=Film(True); H,hh=s.H,s.H.h; st=[]; se=[]; t0=time.time(); v=np.gradient(s.O,axis=0)/np.maximum(np.gradient(F),1e-4)[:,None]; fang=None
     def schritt(i,dt,sub,erst=False,k=1.):
         T=i/FPS; s.held(i,True); w=np.array(wind(T))-np.clip(v[i]*.75,-11,11)*k*(0. if 67.4<T<67.75 else 1.); o=s.O[i]; g=boden(o[0],o[1])-o[2]
@@ -384,11 +387,12 @@ def sim():
             if fang is None: fang=H.seilx[0].copy()
             return frei_seil(H,n,g+.05,fang*(1-u)+a*u+np.array((0,0,.35*math.sin(math.pi*u))))
         return H.seil_schritt(n,erst,False,g+.05)
-    g=schritt(0,1/20,4,True); kette(0,g,True)
-    for _ in range(20): kette(0,schritt(0,1/20,4))
-    for i in range(NB):
-        dt=max(.006,float(F[i]-F[max(0,i-1)])) if i else 1/30; g=schritt(i,dt,max(3,int(round(dt*180)))); x=kette(i,g); st.append(hh.cloth_state()); se.append(x.copy())
+    g=schritt(i0,1/20,4,True); i0 and H.seil_schritt(300,True,False,g+.05); kette(i0,g,True)
+    for _ in range(20): kette(i0,schritt(i0,1/20,4))
+    for i in range(i0,NB):
+        dt=max(.006,float(F[i]-F[max(0,i-1)])) if i>i0 else 1/30; g=schritt(i,dt,max(3,int(round(dt*180)))); x=kette(i,g); st.append(hh.cloth_state()); se.append(x.copy())
         if i%100==0: print('SIM',i,f'{time.time()-t0:.0f}s',flush=True)
+    if i0: A=dict(np.load(STOFF)); A['_F']=F; A['_seil'][iN:]=np.stack(se)[iN-i0:]; [A[k].__setitem__(slice(iN,None),np.stack([x[k] for x in st])[iN-i0:]) for k in st[0]]; os.replace(STOFF,STOFF[:-4]+'_alt.npz'); np.savez(STOFF,**A); print('SIM fertig ab',T0,f'{time.time()-t0:.0f}s',flush=True); return
     np.savez(STOFF,_seil=np.stack(se).astype(np.float32),_F=F,**{k:np.stack([x[k] for x in st]).astype(np.float32) for k in st[0]}); print('SIM fertig',NB,f'{time.time()-t0:.0f}s',flush=True)
 FA=dict(Koerper=(.85,.6,.45),Kopf=(.9,.65,.5),Haare=(.05,.05,.06),Bart=(.05,.05,.06),Schal=(.8,.05,.05),Mond=(.75,.8,1.),Sonne=(1.,.45,.05),LevZ=(.9,.85,.7),Lev=(.12,.16,.30),HalsH=(.12,.16,.30),Haelfte=(.12,.16,.30),Boden=(.42,.36,.34),Fels=(.3,.28,.36),SchiffW=(.28,.2,.2),Spur=(1,1,1),Mantel=(.1,.12,.3),Hose=(.25,.22,.3),Stiefel=(.3,.18,.1),Licht=(1,.9,.4),Sp=(1,.95,.8),Wu=(.3,1.,.9),Feuer=(1.,.6,.1),LeuteK=(.75,.5,.4),Leute=(.35,.3,.4),KindKopf=(.9,.65,.5),Kind=(.5,.33,.2),Segel=(.85,.75,.58),Banner=(.6,.15,.18),Flagge=(.85,.75,.58),Mast=(.35,.25,.2),Brunnenw=(.3,.9,.85),Brunnen=(.5,.5,.55),Gefallen=(.7,.7,.8),Welle=(.15,.6,.65),Flut=(.15,.6,.65),Pf=(.15,.6,.65),Strahl=(.4,1,.95),Rinne=(.4,1,.95),Wasser=(.3,.85,.85),SeeW=(.1,.5,.55),See=(.25,.45,.5),Laterne=(1,.8,.3),Rg=(1,1,.8),Zug=(.8,.85,1.),Sog=(.4,1,.95))
 def grob(ts,ziel,res=(216,384)):
@@ -417,17 +421,20 @@ def render(idx,res=RES,smp=SMP,out=None):
         w,kf=miene(T,a); s.H.gesicht(a,T,.7,.35); NA.EXTRA=rinnsale(T); NA.gesicht(s.H.wahl['g'],luecke=False,**w)
         for nm in('Kopf','Bart'): bpy.data.objects[nm].data.shape_keys.key_blocks['Kiefer'].value=kf
         s.licht_setzen(T); s.fx(i); t1=time.time(); sc.render.filepath=dst+'.exr'; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); (R,f),cp=cam_info(sc.camera,sc)
-        json.dump(dict(R=R.tolist(),f=f/res[1],p=cp.tolist(),t=T,tau=t,i=i,held=list(p)),open(dst+'.json','w')); print(f'R {i} T{T:.2f} {time.time()-t0:.1f}s bau {t1-t0:.1f}',flush=True)
+        json.dump(dict(R=R.tolist(),f=f/res[1],p=cp.tolist(),t=T,tau=t,i=i,held=list(p)),open(dst+'.json','w')); print(f'R {i} T{T:.2f} {time.time()-t0:.1f}s bau {t1-t0:.1f} speicher {int(open("/proc/self/statm").read().split()[1])*4096/1e9:.2f}',flush=True)
+        if not out and int(open('/proc/self/statm').read().split()[1])*4096>5.8e9: print('NEUSTART wegen Speicher',flush=True); break
 if __name__=='__main__':
     m=sys.argv[1]; I_=lambda x:[min(NB-1,int(round(float(q)*FPS))) for q in x.split(',')]
-    if m=='sim': sim()
+    if m=='sim': sim(*[float(x) for x in sys.argv[2:4]])
     if m=='grob': a,b,d=[float(x) for x in sys.argv[3:6]]; grob(list(np.arange(a,b+1e-6,d)),sys.argv[2])
     if m=='grobl': grob([float(x) for x in sys.argv[3].split(',')],sys.argv[2],(324,576))
     if m=='test': os.makedirs(EX+'/t',exist_ok=True); g='gross' in sys.argv; render(I_(sys.argv[2]),(540,960) if g else (270,480),3 if g else 1,EX+'/t')
     if m=='fein': os.makedirs(EX+'/g',exist_ok=True); render(I_(sys.argv[2]),RES,SMP,EX+'/g')
     if m=='render':
         I=[i for i in range(NB) if not os.path.exists(f'{EX}/{i:04d}.json')]
-        if I: render((I[::-1] if sys.argv[2]=='rueck' else I)[:int(sys.argv[3]) if len(sys.argv)>3 else 28])
+        kl=lambda i: 0 if i%6==0 else 1 if i%6==3 else 2      # erst jedes 6. Bild, dann jedes 3., dann der Rest: so gibt es frueh eine Vorschau aus fertigen Bildern
+        I.sort(key=(lambda i:(kl(i),-i)) if sys.argv[2]=='rueck' else (lambda i:(kl(i),i)))
+        if I: render(I[:int(sys.argv[3]) if len(sys.argv)>3 else 28])
     if m=='plan':
         s=Film(True); R_=[];p_=[];f_=[]
         for i in range(NB): o,b,li,ro=s.K.film(i/FPS); q=(b-o).to_track_quat('-Z','Y')@Quaternion((0,0,1),math.radians(ro)); R_.append(np.array(q.to_matrix())); p_.append(tuple(o)); f_.append(li/36)
