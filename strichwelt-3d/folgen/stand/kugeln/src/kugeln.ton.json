@@ -1,9 +1,9 @@
 [
 {
-"name": "see",
+"name": "moewen",
 "von": 0,
 "bis": 24.596,
-"laut": -29,
+"laut": -25,
 "ein": 0.02
 },
 {
@@ -522,10 +522,10 @@
 "laut": -9
 },
 {
-"name": "see",
+"name": "moewen",
 "von": 27.354,
-"bis": 42.327,
-"laut": -31
+"bis": 37.409,
+"laut": -26
 },
 {
 "name": "klangteppich",
@@ -830,18 +830,10 @@
 "pan": -0.7
 },
 {
-"t": 33.911,
-"name": "einatmen",
-"laut": -7,
-"optionen": {
-"hoehe": 0.7
-}
-},
-{
-"t": 34.461,
-"name": "seufzer",
-"laut": -9,
-"dauer": 0.8
+"t": 33.579,
+"name": "gaehnen",
+"laut": -4,
+"dauer": 1.151
 },
 {
 "t": 34.5,
@@ -875,6 +867,12 @@
 "optionen": {
 "hoehe": 0.9
 }
+},
+{
+"name": "see",
+"von": 37.409,
+"bis": 42.327,
+"laut": -31
 },
 {
 "name": "klangteppich",
@@ -936,10 +934,10 @@
 "aus": 0.2
 },
 {
-"t": 40.379,
-"name": "seufzer",
-"laut": -14,
-"dauer": 0.6
+"t": 39.829,
+"name": "schnarchen",
+"laut": -5,
+"dauer": 1.4
 },
 {
 "t": 40.751,
@@ -1070,6 +1068,12 @@
 "hoehe": 0.8
 },
 "vorn": true
+},
+{
+"name": "moewen",
+"von": 45.582,
+"bis": 48.03,
+"laut": -25
 },
 {
 "t": 45.582,
@@ -1309,6 +1313,12 @@
 }
 },
 {
+"name": "moewen",
+"von": 51.695,
+"bis": 67.367,
+"laut": -25
+},
+{
 "name": "klangteppich",
 "von": 51.695,
 "bis": 60.334,
@@ -1384,12 +1394,6 @@
 "name": "tada",
 "laut": -14,
 "dauer": 1.0
-},
-{
-"name": "see",
-"von": 60.334,
-"bis": 67.367,
-"laut": -29
 },
 {
 "name": "klangteppich",
