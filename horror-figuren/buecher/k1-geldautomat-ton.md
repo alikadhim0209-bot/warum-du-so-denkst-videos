@@ -48,12 +48,12 @@ Stärke: 1 kaum hörbar bis 10 voll. H = Horror-Sammlung, S = allgemeine Sammlun
 | 12,9 | `spannung_teppich_1` | H | 3, steigt auf 6 |
 | 18,7 | `taste klick`, unregelmäßig zu den Fingern | S | 5 |
 | 19,2 | `stoff` (hinten steht jemand auf) | H | 3 |
-| 22,2 | `neonroehre` setzt aus, **0,5 Sek. völlige Stille** | – | 0 |
-| **22,7** | **1. Schreck: `schreck_schlag_1`, `geigen_reissen_1`** | H | **9** |
+| 21,7 | Licht flackert, `neonroehre` setzt aus, **1,0 Sek. völlige Stille** | – | 0 |
+| **22,7** | **1. Schreck: `schreck_schlag_1`, `geigen_reissen_1`, `erschrecken_1` übereinander** | H | **9** |
 | 25,4 · 26,4 · 27,2 | `schritt_schleifend_1` (trockene Schuhe) | H | 5 |
 | 25,1–28,4 | `wassertropfen_1` | H | 4 |
-| 29,4 | `taxi_funk_rauscht` (Bildrauschen), davor 0,3 Sek. Stille | H | 7 |
-| **29,9** | **2. Schreck: `schreck_schlag_2`, `erschrecken_2`** | H | **9** |
+| 28,5 | Musik und Raum weg, **Stille**, ab 29,4 nur `taxi_funk_rauscht` leise (Bildrauschen) | H | 2 |
+| **29,9** | **2. Schreck: `schreck_schlag_2`, `erschrecken_2`, `schrei_verzerrt_1` übereinander** | H | **9** |
 | 32,0–40,3 | `keuchen_mann` Atemzug für Atemzug zwischen seinen Sätzen | H | 4 |
 | 40,3 | `schlag_tief` auf „ER LÜGT.“ | H | 7 |
 | 42,3–43,5 | `foto_druck_1` ruckweise (Beleg) | H | 5 |
@@ -62,8 +62,8 @@ Stärke: 1 kaum hörbar bis 10 voll. H = Horror-Sammlung, S = allgemeine Sammlun
 | 49,8 | `scheine zaehlen` | S | 5 |
 | 53,0–56,5 | `kauen_nass_1` ganz leise (es ist feucht hinter dem Schlitz) | H | 3 |
 | 54,0 | `schein` (zieht sich zurück) | S | 4 |
-| 56,2 | alles weg, **0,5 Sek. Stille** | – | 0 |
-| **56,8** | **3. Schreck: `riegel_2`, `stahltuer_3`, `schrei_verzerrt_1`** | H | **9** |
+| 55,9 | alles weg, **0,9 Sek. Stille** | – | 0 |
+| **56,8** | **3. Schreck: `schreck_schlag_1`, `stahltuer_3`, `riegel_2`, `geigen_reissen_1` übereinander** | H | **9** |
 | 56,8–57,4 | Rollgitter rasselt herunter | **fehlt** (Ersatz `kette`, S) | 8 |
 | 57,5 | `tuer_knallt` | H | 9 |
 | 57,5–98,3 | dumpfer Alarm, langsam | **fehlt** (Ersatz `alarmglocke` stark gedämpft, S) | 2 |
@@ -81,3 +81,5 @@ Stärke: 1 kaum hörbar bis 10 voll. H = Horror-Sammlung, S = allgemeine Sammlun
 | 99,5–101,9 | `papier`, `kratzen_1` (die Finger tasten) | H | 6 |
 
 **Fehlt noch:** Rollgitter fällt, dumpfer Alarm in einem kleinen Raum. Für beides steht ein Ersatz dabei.
+
+Mischen und prüfen mit `film/schreckton.py` (Schreckzeiten 22,7 · 29,9 · 56,8 · 99,0).
