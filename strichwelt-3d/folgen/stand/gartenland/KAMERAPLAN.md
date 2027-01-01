@@ -83,3 +83,10 @@ alltag-briefschlitz, alltag-fahrradklingel, alltag-feuer_glimmt, alltag-flummi_h
 - Strasse: tief unter vier Querschranken durch, dann je ein Halt in Gisonien, Peterland, Baeckerei.
 - 188 bis 192 s: Weite, Muellwagen gross vorn, Saecke rutschen. 197 bis 199 s: Gesicht der Tochter, Gesicht von Fred, Stempel sinkt.
 - Wasserzeichen am Zollhaus nur, wenn der Schnitt in den ersten 12 von je 26 s beginnt.
+
+## Nach der Durchsicht (Etappe 3)
+- 200 bis 213 s: Groessen wechseln: weit, Zange am Grill nah, Blick zur Katze, weit, Gesicht nah (Krone rutscht), Funke als eigenes Bild (springt, fliegt, landet, glimmt).
+- Feuerwehr: dunkler Fleck unter dem Wagen, nickt beim Bremsen nach vorn.
+- 239,6 bis 242,5 s: Kamera tief in der Strassenmitte, alle 0,4 s klappt eine Querschranke hoch, daneben zieht ihr Koenig am Seil. Dann Gegenschuss: der Wagen kommt.
+- Eimerkette mit acht Nachbarn, Peter zieht den Schlauch von der Trommel, Teig fliegt in die Kamera und klatscht auf den Schuppen, kurz Stille, Jubel.
+- Uebergabe von Grill und Ball je nah. Strassenfest mit zweiter Tafel rechts, Tanzenden und Feuerwehrauto.

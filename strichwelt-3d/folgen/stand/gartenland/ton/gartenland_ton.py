@@ -104,9 +104,9 @@ k('sanft', -5, t17 + .1); [k('holzkl', -6, t17 + .9 + .34 * i, h=.9 + .05 * i, p
 # 18: ruhig
 k('motoraus', -10, w('Die Müllabfuhr') - .1, d=2.2, fern=.3); b('muell', w('Die Müllabfuhr') - .6, w('viele Grenzen'), -13, ein=.5, aus=1); k('rascheln', -11, w('zu viele')); k('bremsen', -11, w('Der Pizzabote')); k('hupe', -13, w('dreht um') + .2, h=1.4, fern=.3); laufen(w('Freds Tochter') - .1, 3, -12, .34, 'stein'); k('papier', -8, w('ihr Visum')); k('stempel', -11, w('abgelaufen') + .55); k('seufzer', -8, w('abgelaufen') + .6)
 # 19
-k('sanft', -13, t19 + .2); k('stuhl', -9, w('Ein Thron') + .1); k('papier', -12, w('Krone eine Katze')); k('schnurr', -9, w('eine Katze Er'), d=1.3); b('brutzeln', w('Er grillt') - .1, w('weil niemand') + .6, -11); k('funkgeraet', -16, w('niemand da'), d=.3); k('schnarch', -6, w('schläft er') + .4, d=2.0)
+k('sanft', -13, t19 + .2); k('stuhl', -9, w('Ein Thron') + .1); k('papier', -12, w('Krone eine Katze')); k('schnurr', -9, w('eine Katze Er'), d=1.3); b('brutzeln', w('Er grillt') - .1, w('weil niemand') + .6, -11); k('funkgeraet', -16, w('niemand da'), d=.3); k('schnarch', -6, w('schläft er') + .3, d=1.1)
 # 20
-k('dampf', -14, t20 + .1, d=1); k('schnarch', -7, w('riecht verbrannt') + .5, d=.9); k('miau2', -2, w('Die Katze riecht') + .1); k('wusch', -6, w('es zuerst')); k('klatsch', -2, w('zuerst Dann') + .05); k('schreck', -1, w('zuerst Dann') + .35); k('stoss', -4, hos); k('wusch', -6, hos + .6)
+k('zischen', -9, t20 - .12, d=.3); k('wusch', -12, t20, h=1.5); k('zischen', -7, t20 + .74, d=.5); k('dampf', -12, t20 + .9, d=1); k('schnarch', -9, t20 + .95, d=.7); k('miau2', -2, w('Die Katze riecht') + .1); k('wusch', -6, w('es zuerst')); k('klatsch', -2, w('zuerst Dann') + .05); k('schreck', -1, w('zuerst Dann') + .35); k('stoss', -4, hos); k('wusch', -6, hos + .6)
 k('platschen', 1, w('Freds Hose Dann') + 1.0); k('zischen', -3, w('Freds Hose Dann') + 1.1, d=1.5); k('stoss', 0, sch + .25); k('wucht', -5, sch + .25, d=1.6); k('dorfschreck', -9, w('ganze Hauptstadt') + .2, fern=.3); k('knarzen', -6, w('Hauptstadt Die') + .5)
 # 21
 for i, x in enumerate([.1, 1.0]): k('sirene', -7 + 2 * i, t21 + x, fern=.5 - .3 * i)
@@ -116,8 +116,9 @@ k('herz', -7, w('Er schaut auf seinen') - .2, d=3.3, h=.9); k('klick', -11, w('S
 k('holzbruch', 4, br, vorn=1); k('axt', 2, br, vorn=1); k('wucht', 0, br, vorn=1); k('holzkiste', -2, br + .05, d=2.2, h=.8); k('bass', -5, br); k('glitzer', -13, br + .4, d=1.0, h=.7); k('wind', -16, br + .3, d=1.2)
 k('kraft', -3, dur - .15); k('holzkiste', -3, dur, d=1.6); k('klopf', -5, dur + .3); k('klopf', -7, dur + .5, h=1.2)
 # 23
-for i in range(7): k('hebel', -9, t23 + .25 + .3 * i, h=1 + .05 * i, pan=-.7 + .2 * i); k('wusch', -6 - (i % 2), t23 + .3 + .3 * i, h=.9 + .06 * i, pan=-.7 + .2 * i); k('holzkl', -6, t23 + .42 + .3 * i, h=.85 + .06 * i, pan=-.7 + .2 * i)
-k('eimer', -4, w('bringt Eimer') - .2); k('platschen', -3, w('Eimer Peterland') + .15); k('glibber', -7, w('bringt den'), art='druck', d=.6); b('strahl', w('den Gartenschlauch') - .1, splat, -9, ein=.15, aus=.2); k('zischen', -7, w('Gartenschlauch Und') + .6, d=1.2); laufen(w('Und aus dem'), 5, -7, .25, 'stein')
+for i in range(6): o = t23 + .06 + .4 * i; pa = .5 if i % 2 else -.5; k('hebel', -8, o, h=1 + .05 * i, pan=pa); k('wusch', -4, o + .05, h=.9 + .07 * i, pan=pa); k('holzkl', -4, o + .24, h=.85 + .07 * i, pan=pa)
+k('sirene', -8, t23 + 2.1, d=.9, fern=.15); k('motor', -7, t23 + 2.0, d=1.0, art='lkw', aus=.3)
+[k('eimer', -7 - i % 2, t23 + 3.05 + .37 * i, h=1 + .06 * (i % 3)) for i in range(4)]; k('platschen', -3, w('Eimer Peterland') + .15); k('glibber', -7, w('bringt den'), art='druck', d=.6); b('strahl', w('den Gartenschlauch') - .1, splat, -9, ein=.15, aus=.2); k('zischen', -7, w('Gartenschlauch Und') + .6, d=1.2); laufen(w('Und aus dem'), 5, -7, .25, 'stein')
 k('kraft', -4, splat - 1.5); k('wusch', -2, splat - 1.02); k('sturzpfeifen', -6, splat - .9, d=.85); k('platschen', 3, splat, art='kuchen', vorn=1); k('glibber', 1, splat + .02, vorn=1); k('wucht', -3, splat); k('zischen', -2, splat + .1, d=1.6); k('jubel', -7, splat + .35, d=1.5, aus=.5)
 # 24
 k('miau', -9, w('der Schuppen Fred') + .1); k('husten', -7, w('steht im')); k('knarzen', -8, w('hält Udo') + .1); k('metall', -7, w('Den Grill')); k('abstellen', -4, w('Grill Udo') + .3); k('aufatmen', -8, w('Grill Udo') + .35); k('klatsch', -6, w('den Fußball') + .1); k('flummi', -7, w('Fußball Das') + .2); k('papier', -6, w('Das war der') + .2); stempeln(w('Friedensvertrag') + .05, -2); k('schnurr', -9, w('der Welt'), d=1.0); k('applaus', -12, w('der Welt') + .1, d=1)
