@@ -1,5 +1,8 @@
 # Aufnahmeliste `zahnarzt`
 
+## ZUERST LESEN: Film geht NUR GANZ raus (Ali, 1.1.2027, alle Kanäle)
+„Mach mal die langen Videos nicht mehr in kleinen Teilen und Shorts, die bekommen immer wenig Klicks“. Also keine drei Teile, keine Ausschnitte, keine Teil-Texte. Was in Buch und Texten zu Teilen steht, gilt nicht mehr.
+
 ## ZUERST LESEN: Neue erste Sätze (31.12.2026, vom Büro bestätigt)
 Vor der Aufnahme eintragen in: Buch, diese Liste samt JSON, Untertitel. Zeichenzahl neu zählen. Sonst wird der alte Satz aufgenommen. Grund: Watchtime-Regel 29.
 - Bild 3, Jonas erzählt. Alt: „Sonntag, acht Minuten vor Mitternacht.“ **Neu: „Ein Mensch hat zweiunddreißig Zähne.“**
