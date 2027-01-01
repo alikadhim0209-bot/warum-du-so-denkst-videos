@@ -1,0 +1,22 @@
+// node anastasia/backen_anastasia.mjs [a1,a2]  -> anastasia/figuren/<name>.glb. Frei erfundene, allgemeine Gesichter, keine echten Personen nachgebaut.
+import http from'http';import fs from'fs';import{createRequire}from'module';const{chromium}=createRequire('/home/user/lars/mensch/backen.mjs')('playwright');
+const S=(pattern,color,color2)=>({pattern,color,...(color2?{color2}:{})}),M={gender:1,african:0,asian:0,caucasian:1,outfit:'none',accessories:[]},F={...M,gender:0};
+const P={
+ // Die Unbekannte, Mitte 20: dunkles, kinnlanges Haar, schlichte Kleidung (Rock als Geometrie). Frei erfundenes Gesicht.
+ a1:[{...F,age:.46,weight:.42,height:.42,skin:'young_caucasian_female',eyes:'blue',hair:'toigo_curled_under_bob',hairTint:'#3a271c',top:'silk_blouse',bottom:'pencil_skirt_maxi',shoes:'combat_boots',garmentStyles:{silk_blouse:S('solid','#8f989c','#8f989c'),pencil_skirt_maxi:S('solid','#5b6468')}},['idle','walk','sit_idle','look_around','talk_gestures']],
+ // Besucherin, um 45: hochgestecktes Haar, dunkle Bluse
+ a2:[{...F,age:.64,weight:.56,height:.54,skin:'middleage_caucasian_female',eyes:'brown',hair:'toigo_inverted_bob',hairTint:'#5d4a3a',top:'silk_blouse',bottom:'pencil_skirt_maxi',shoes:'combat_boots',garmentStyles:{silk_blouse:S('solid','#3c3a4a','#3c3a4a'),pencil_skirt_maxi:S('solid','#2c2b36')}},['idle','walk','sit_idle','look_around','talk_gestures','crouch']],
+ // Alte Frau, um 70
+ a3:[{...F,age:.85,weight:.4,height:.4,skin:'old_caucasian_female',eyes:'blue',hair:'toigo_curled_under_bob',hairTint:'#b9b0a4',top:'silk_blouse',bottom:'pencil_skirt_maxi',shoes:'combat_boots',garmentStyles:{silk_blouse:S('solid','#6b5548','#6b5548'),pencil_skirt_maxi:S('solid','#40382f')}},['idle','walk','sit_idle','look_around','talk_gestures']],
+ // Mann im Anzug, um 40, Schnurrbart
+ a4:[{...M,age:.58,weight:.5,height:.58,muscle:.5,skin:'middleage_caucasian_male',eyes:'brown',hair:'short02',hairTint:'#3b2c22',facialHair:'mustache',beardColor:'#3b2c22',top:'suit_shirt_tie',jacket:'suit_jacket',bottom:'suit_trousers',shoes:'oxfords',garmentStyles:{suit_jacket:S('solid','#3b3f48'),suit_trousers:S('solid','#33363e'),oxfords:S('nappa','#1a1412','#0c0a0a')}},['idle','walk','sit_idle','talk_gestures','point','look_around']],
+ // Alter Herr, um 65, grauer Bart, langer dunkler Rock (Richter, Gutachter)
+ a5:[{...M,age:.8,weight:.56,height:.58,muscle:.5,skin:'old_caucasian_male',eyes:'grey',hair:'short04',hairTint:'#b5afa6',top:'suit_shirt_tie',jacket:'overcoat',bottom:'suit_trousers',shoes:'oxfords',garmentStyles:{overcoat:S('solid','#1c1b20','#1c1b20'),suit_trousers:S('solid','#22222a'),oxfords:S('nappa','#141010','#0c0a0a')}},['idle','walk','sit_idle','talk_gestures','look_around']],
+ // Berliner Polizist 1920: langer Mantel, Tschako als Geometrie
+ a6:[{...M,age:.56,weight:.54,height:.62,muscle:.6,skin:'young_caucasian_male2',eyes:'brown',hair:'short01',hairTint:'#3a2a1e',facialHair:'mustache',top:'techwear_jacket',jacket:'overcoat',bottom:'suit_trousers',shoes:'oxfords',garmentStyles:{overcoat:S('solid','#2a3a34','#2a3a34'),techwear_jacket:S('solid','#2a3a34','#2a3a34'),suit_trousers:S('solid','#22302b'),oxfords:S('nappa','#141010','#0c0a0a')}},['idle','walk','look_around','talk_gestures','crouch']],
+};
+const MT={js:'text/javascript',html:'text/html',json:'application/json',png:'image/png',jpg:'image/jpeg'};
+const sv=http.createServer((q,r)=>fs.readFile('/home/user/lars'+decodeURIComponent(q.url.split('?')[0]).replace(/\.\./g,''),(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':MT[q.url.split('?')[0].split('.').pop()]||'application/octet-stream'});r.end(d)}));await new Promise(r=>sv.listen(0,'127.0.0.1',r));
+const br=await chromium.launch(),p=await br.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto(`http://127.0.0.1:${sv.address().port}/mensch/index.html`);await p.waitForFunction(()=>window.OK);
+for(const n of process.argv[2]?process.argv[2].split(','):Object.keys(P)){const t=Date.now(),[a,an]=P[n];const u=await p.evaluate(async([a,an])=>{const g=await A.createCharacterGLB({name:'x',...a},{assetsUrl:location.origin+'/mensch/daten/',animations:an,detail:'high'});let s='';for(let i=0;i<g.length;i+=32768)s+=String.fromCharCode(...g.subarray(i,i+32768));return btoa(s)},[a,an]);fs.writeFileSync(`/home/user/doku/anastasia/figuren/${n}.glb`,Buffer.from(u,'base64'));console.log(n,(u.length*.75/1e6).toFixed(1)+' MB',Date.now()-t)}
+await br.close();sv.close();
