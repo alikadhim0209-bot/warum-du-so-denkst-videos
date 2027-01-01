@@ -73,3 +73,20 @@ Fredseite = +z, Wind weht immer nach −x. Eine Straße, je Stimmung eine Bühne
 Gebaut von `ton/gartenland_ton.py` (alles hängt an Wörtern). Musik je Kapitel unter der Stimme, vor Satz 22 nur Herzschlag, dann Anstieg, kurz still, Bruch in drei Schichten.
 Aus Claude-AI `zentrale/sounds` (alle ElevenLabs), liegen nur lokal in `ton/zusatz/`, nicht im Repo:
 alltag-briefschlitz, alltag-fahrradklingel, alltag-feuer_glimmt, alltag-flummi_hopp, alltag-handtuch_klatsch, alltag-hebelschalter, alltag-holz_klopf, alltag-katze_maunzt, alltag-katze_miaut, alltag-knopf_gross, alltag-laub_rascheln, alltag-massband, alltag-ofen_heiss, alltag-partytroete, alltag-pinsel_wand, alltag-prost, alltag-scheine_zaehlen, alltag-schnurren, alltag-telefon_alt, alltag-viele_koffer_rollen, alltag-waesche_flattert, effekt-anstieg, effekt-axt_schlag_baum, effekt-fallschirm_auf, effekt-feuer_gross, effekt-feuerstoss, effekt-gitter, effekt-haspel_knarrt, effekt-hieb_schwer, effekt-holzkiste_zerfaellt, effekt-kick, effekt-motor_aus, effekt-snore, effekt-ueberflug, effekt-wasserstrahl, effekt-whoosh_sanft, effekt-wucht, mensch-applaus_menge, mensch-dorf_erschrickt, mensch-dorf_lacht, mensch-held_kraft, mensch-husten_mann, mensch-jubel, mensch-kinder_jubeln_los, mensch-mann_mhm, mensch-menge_stoehnt, mensch-tuscheln, musik-blaskapelle_tusch, musik-fanfare, musik-froehlich_ukulele, musik-kapelle, musik-marsch, musik-schleich, musik-segeln_triumph, musik-spannung_2, musik-verspielt_2, musik-warm_1, raum-meer_moewen, raum-muellauto_leerlauf, raum-party, reel-bass_einschlag, reel-bumm_witz.
+
+## Nach der Durchsicht (Etappe 1 und 2)
+- Kalt auf: Postbote mit Paket und Fred nah im selben Bild, Schranke kracht bei 0,46 s dazwischen.
+- Plattform im Meer: erfundene gelbe Fahne mit Moewe (keine echte Flagge, auch nicht auf dem Foto).
+- 1933: weit, einer schlaeft, Stempel nah, alle nicken. Tafel: kracht herunter, Fred springt zurueck, Kaestchen sofort.
+- Verandalicht springt auf "anderen" an. Hammer trifft Nagel und Pfahl, zweite Hand haelt den Nagel.
+- Masten: wachsen, Gesicht, wachsen, Gesicht, Flugzeug hochkant zwischen beiden durch.
+- Strasse: tief unter vier Querschranken durch, dann je ein Halt in Gisonien, Peterland, Baeckerei.
+- 188 bis 192 s: Weite, Muellwagen gross vorn, Saecke rutschen. 197 bis 199 s: Gesicht der Tochter, Gesicht von Fred, Stempel sinkt.
+- Wasserzeichen am Zollhaus nur, wenn der Schnitt in den ersten 12 von je 26 s beginnt.
+
+## Nach der Durchsicht (Etappe 3)
+- 200 bis 213 s: Groessen wechseln: weit, Zange am Grill nah, Blick zur Katze, weit, Gesicht nah (Krone rutscht), Funke als eigenes Bild (springt, fliegt, landet, glimmt).
+- Feuerwehr: dunkler Fleck unter dem Wagen, nickt beim Bremsen nach vorn.
+- 239,6 bis 242,5 s: Kamera tief in der Strassenmitte, alle 0,4 s klappt eine Querschranke hoch, daneben zieht ihr Koenig am Seil. Dann Gegenschuss: der Wagen kommt.
+- Eimerkette mit acht Nachbarn, Peter zieht den Schlauch von der Trommel, Teig fliegt in die Kamera und klatscht auf den Schuppen, kurz Stille, Jubel.
+- Uebergabe von Grill und Ball je nah. Strassenfest mit zweiter Tafel rechts, Tanzenden und Feuerwehrauto.
