@@ -39,3 +39,18 @@ Fredseite = +z, Wind weht immer nach −x. Eine Straße, je Stimmung eine Bühne
 | 73,2 | Krone auf, rotes Telefon schweigt, Katze schiebt den Hörer vom Tisch | langsam heran |
 | 82,9 | Foto am Schuppen, Flug zur Plattform, Beamter im Boot | durch das Foto, großer Bogen |
 | 96,1 | „Na und?“, Fred bügelt die Fahne | nah |
+
+## Etappe 2 (Satz 10 bis 18, 99,7 bis 198,8 s)
+| Zeit | Einstellung | Anschluss |
+|---|---|---|
+| 99,7 | Halbtotale, Postbote tritt mit Paket an die Schranke, dann Fred nah, dann leere Taschen | Paket steht danach links am Boden |
+| 108,0 | Aufsicht, Hand malt den Passkopf; 110,4 Katze zieht 2 Euro ein | Theke im Zollhaus |
+| 111,8 | Kinder vor der Theke, Katze stempelt nah, Roller elfmal hin und her, Kind nah | Zählertafel 0 bis 11 bei x 7,75 |
+| 120,4 | Flug an der Schlange, Verkauf an der Schranke, Flug bis Herr Stempel am Supermarkt | 47 Plätze, Abstand 1,5 m, Stempel zuletzt |
+| 132,0 | Duell: Profil, Fred nah, Gegenschuss aus dem Garten, 2 m, Hose, 5 Euro | Zollstock immer Bildseite links von Stempel |
+| 144,6 | Udo taucht hinter der Hecke auf, noch ohne Krone | Hecke x 13,4 |
+| 151,0 | Morgen: Udonien springt hoch, Udo ab jetzt mit Krone, Fahne rollt aus | Mast Udo x 13,95 |
+| 156,5 | Kran hoch, Masten wachsen, beide hängen daran; 160,6 Abend, Flugzeug weicht aus | Masten danach wieder normal hoch |
+| 164,2 | Ball im Bogen, Udo hält ihn, Fred am Grill, Zollschild, Einfahrt gesperrt, Katze auf dem Auto | Ball bleibt bis Satz 24 bei Udo |
+| 178,4 | Flug über alle Länder bis zur Bäckerei, Kundin mit genau vier Stempeln | jedes Haus mit Schranke |
+| 188,0 | Abend: Müllsäcke, Müllabfuhr fährt vorbei, Pizzabote dreht um, Tochter vor der Schranke, Fred lässt den Stempel sinken | Tochter Bildseite links |
