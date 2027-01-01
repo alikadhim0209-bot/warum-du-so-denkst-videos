@@ -5,7 +5,6 @@ Aufruf: MH_DATA=<ordner> python3 bau/k1_radio.py [rafael anruferin gast1 gast2 g
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from melden import *
 from alle import mantel, dutt
-from gondel import kurzbart
 from k1_friseur import hemdkragen
 AUS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../web/modelle/k1-radio-')
 SENF, SENF2, GRUEN, LOCKE = '#d79a2b', '#c0851f', '#2f6a5a', '#3a2318'
@@ -24,6 +23,15 @@ def rippen(f, n=46):   # Strickmuetze: feine senkrechte Rippen, breiter Umschlag
     for t in f.teile['hut']:
         c = f.kf.c; a = np.arctan2(t.V[:, 0] - c[0], t.V[:, 2] - c[2]); w = np.cos(a*n); r = np.stack([t.V[:, 0] - c[0], 0*a, t.V[:, 2] - c[2]], 1); r /= np.maximum(np.linalg.norm(r, axis=1, keepdims=True), 1e-6); t.V = t.V + r*(w*.014)[:, None]; t.C = np.clip(t.C*(1 + .13*w)[:, None], 0, 1)
     return f
+def vollbart(f):   # dichter kurzer Bart als Farbe auf der Haut, dazu wenige feine Haare; Lippen und Wangen frei
+    r = np.random.default_rng(4); P = base()[0]; x, y = abs(P[:, 0]), P[:, 1]; grenze = lambda a: 6.56 + np.maximum(0, a - .36)*1.1
+    w = np.clip((grenze(x) + .10 - y)/.16, 0, 1)*np.clip(P[:, 2]/.25, 0, 1)*np.clip((y - 6.00)/.10, 0, 1)*np.clip(np.hypot(x/.34, (y - 6.60)/.17)*2 - 1.6, 0, 1)*f.W0[:, f.names.index('mixamorig:Head')]; f.hautfarbe[:] = f.hautfarbe*(1 - .30*w[:, None]) + hexc('#5a3826')*.30*w[:, None]
+    for i in range(2600):
+        x = r.uniform(-.52, .52); a = abs(x); y = r.uniform(6.10, 6.86)
+        if y < 6.12 + max(0, a - .22)*1.35: continue
+        ob = 6.725 < y < 6.80 and .035 < a < .30   # Oberlippe
+        if not ob and (y > grenze(a) + .06*r.random() or (a < .31 and y > 6.455)): continue
+        f.st.strich([(x, y), (x*1.01, y - .020), (x*1.02, y - .040)], .0085, ['#3a2519', '#4e3121', '#2e1d14'][i % 3], 4, 'ende')
 def unterhemd(f, farbe):   # Haut unter dem Kragen wie ein Hemd faerben, damit am Ausschnitt nichts durchscheint
     ny = f.g('Neck')[1]; q = (f.V[:, 1] < ny + .10) & (f.V[:, 1] > ny - 2) & (abs(f.V[:, 0]) < 2) & (f.W0[:, f.names.index('mixamorig:Head')] < .25); f.hautfarbe[q] = hexc(farbe)
 def rafael():
@@ -32,7 +40,7 @@ def rafael():
     for x in (1, -1):
         for a, b in ((7.30, 7.34), (7.23, 7.22)): f.st.strich([(.565*x, a), (.62*x, b)], .008, '#b0714e', 12, 'mitte', True)
     f.augen(weiss='#f6f0e8', licht=.125).mund(zahn='#f6f0e2')
-    f.haar(dict(weich=1, welle=.26, schwung=.15, stirn=31, pony=17, seite=-14, hinten=-40, langvorn=.10, lang=.25, dicke=.11, bausch=.45, farbe=LOCKE, reihen=5, breite=7, wild=1.6, kante=.4, scheitel=8)); kurzbart(f, ['#3a261b', '#4a3022', '#2c1c14', '#5a3c2a'])
+    f.haar(dict(weich=1, welle=.26, schwung=.15, stirn=31, pony=17, seite=-14, hinten=-40, langvorn=.10, lang=.25, dicke=.11, bausch=.45, farbe=LOCKE, reihen=5, breite=7, wild=1.6, kante=.4, scheitel=8)); vollbart(f)
     hut(f, [(1.20, -.30), (1.30, -.30), (1.335, -.22), (1.335, -.06), (1.32, .10), (1.28, .15), (1.25, .14), (1.27, .28), (1.24, .46), (1.15, .64), (.98, .80), (.72, .92), (.38, .995), (0, 1.02)], [SENF2]*2 + [SENF]*3 + ['#9c6a16']*2 + [SENF]*7, e=27, neig=-20, n=184); rippen(f)
     f.kleid('toigo_wool_pants', ['#39404e']).kleid('shoes03', ['#5a3a28']); unterhemd(f, '#e9e2d2'); f.kleid('toigo_fisherman_sweater', [GRUEN], falten=.045); kragenring(f, '#3a7a68', .34, 0, .48, .64); f.fertig(AUS + 'rafael.glb')
 def anruferin():
