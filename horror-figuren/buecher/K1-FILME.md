@@ -1,10 +1,13 @@
-# Zehn neue Filme für Horror Stories über Konto 1 (1.1.2027)
+# Neue Filme für Horror Stories über Konto 1 (1.1.2027)
 
 Neun sind selbst erfunden, `supermarkt` ist ein Reel, das Ali geschickt hat. Kurzfilme 100 bis 130 Sekunden (neue Zahlen vom 1.1.: Horror läuft mit 100 bis 200 Sekunden am besten, unter 180 bleibt es ein Short), `supermarkt` rund 71 Sekunden, 9:16. Länger heißt: mehr Wendungen, keine längeren Pausen. In Sekunde 0 passiert schon etwas. Der lange Film 6 bis 10 Minuten, 16:9, wird nie geteilt. Titel unter 60 Zeichen. Hier steht der Kern. Der Helfer schreibt daraus das Drehbuch `buecher/k1-<name>.md` im Aufbau von `was-waehlst-du/buecher/waschanlage.md` und darf Einzelheiten verbessern, nicht aber Kniff, Regel und Ende.
 
 | Kennwort | Titel | Art | Wasserzeichen (@horror.storys_22 und 22) |
 |---|---|---|---|
 | `supermarkt` | Fuß NICHT auf den Boden! | Wahl, 1 zu 1 nach Alis Reel | Preisschild oder Tüte |
+| `friseur` | „Sie waren doch heute Morgen schon hier.“ | geschlossen | Spiegelaufkleber |
+| `opa` | Das Heim ruft an: „Ihr Opa wartet noch hier.“ | geschlossen | Duftbaum im Auto |
+| `zahnarzt` | „Dieser Zahn gehört nicht Ihnen.“ | geschlossen | Becher am Becken |
 | `geldautomat` | Der Geldautomat schreibt: Drehen Sie sich nicht um. | Wahl | Aufkleber am Automaten |
 | `waage` | Die Waage zeigt 140 Kilo. Ich wiege 71. | geschlossen, Sage | Stoffbeutel an der Garderobe |
 | `haltestelle` | Die Blinde grüßt jemanden neben mir. Da sitzt keiner. | Wahl | Plakat im Wartehaus |
@@ -19,6 +22,34 @@ Neun sind selbst erfunden, `supermarkt` ist ein Reel, das Ali geschickt hat. Kur
 **Hier gilt eine andere Regel:** Ali will Videos, die er schickt, 1 zu 1 (Regel 17 in `zentrale/README.md`). Ablauf, Reihenfolge, Länge (rund 71 Sekunden), Wendung und Ende genau nach dem achten Vorbild in `zentrale/vorbild/wahl-regeln.md`. Nicht umerfinden.
 **Unser Eigenes:** deutsche Sätze neu geschrieben, deutscher Supermarkt ohne echte Marke, eigene Figuren, Namen und Titelbild, eigenes blindes Wesen. Bild, Ton, Musik und Gesichter nie aus dem Vorbild.
 **Kind:** Die Tochter steht draußen hinter der Glastür und klopft. Ihr passiert im Bild nichts.
+
+## Reihenfolge (Zentrale, 1.1.2027)
+Erst `supermarkt`, dann die drei nach dem stärksten Muster des Kanals: `friseur`, `opa`, `zahnarzt`. Danach `geldautomat`, `haltestelle`, `waschsalon`, `drohne`. Das sind acht kurze, dazu der lange `souffleuse`. **Reserve, nicht bauen ohne Ansage vom Boss:** `schneekugel`, `gemaelde`, `staub`, `waage` (alte Sagen laufen bei uns schlecht).
+
+**Muster der drei (Beweis: Pizza-Notruf, „Spiel mit“, Rettungswagen, Taxi, Zahlen in `zentrale/viral.md`):** Ein Fremder oder Vertrauter sagt einen Satz, der nicht stimmen kann. Zwei Leute, ein Ort, 60 bis 100 Sekunden. Der Widerspruch ist der erste Satz und schon im ersten Bild, kein Wetter, keine Vorstellung davor. Die Wendung ändert, was man vorher geglaubt hat. Der Film steht allein, ohne Teil davor oder danach.
+
+## friseur (geschlossen)
+**Ort:** kleiner Friseursalon kurz vor Ladenschluss, zwei Spiegel, Glastür mit Glocke. **Du:** Mann, 36, rotbraune Haare, Umhang. **Die Friseurin:** 45, platinblonder Kurzhaarschnitt, trocken, freundlich.
+**Erster Satz:** „Sie waren doch heute Morgen schon hier.“ Die Schere bleibt in der Luft stehen.
+**Ablauf:** Er lacht, war er nicht. Sie: gleicher Name, gleiches Hemd, derselbe Platz. Nur die kleine Narbe am Hinterkopf hatte er nicht. Er wollte exakt diesen Schnitt und hatte ein Foto dabei. Sie zeigt es: Er selbst, von hinten, schlafend. Gestern aufgenommen. Sie hat ihm heute Morgen die Narbe nachgefragt, da hat er gelächelt und sich eine gekratzt. Dazu sein Auftrag: „Wenn der andere kommt, lassen Sie sich Zeit. Ich habe heute Abend Familie.“
+**Wendung:** Sein Handy vibriert. Seine Frau: „Schöne Frisur! Kommst du ins Bett?“ Sie hat ihn also schon zu Hause. **Letzter Schreck:** Das Selfie dazu lädt Zeile für Zeile: sie lacht, hinter ihr er, das Lächeln viel zu breit, und er schaut nicht in die Kamera, sondern aus dem Bild heraus zu ihm.
+**Stille Hinweise:** im Abfalleimer liegen schon rotbraune Haare · auf dem Terminblatt steht sein Name zweimal · der zweite Spiegel zeigt den Stuhl leer und noch warm eingedrückt · die Friseurin hat die Tür schon abgeschlossen, zu seinem Schutz.
+
+## opa (geschlossen)
+**Ort:** ein Auto am Straßenrand, abends. **Du:** Frau, 27, dunkler Zopf, senfgelber Mantel. **Opa:** 79, Schiebermütze, wach und liebevoll, sitzt neben ihr. Das Heim ist nur eine freundliche Stimme aus dem Lautsprecher.
+**Erster Satz:** „Ihr Opa wartet noch hier. Wann holen Sie ihn ab?“ Im selben Bild sitzt Opa neben ihr und isst ein Bonbon.
+**Ablauf:** Sie lacht, er sitze doch hier. Pause. Die Pflegerin: „Dann fahren Sie jetzt bitte ganz ruhig weiter und sehen ihn nicht an.“ Opa legt den Finger auf den Mund: „Frag ihn, wie er dich früher genannt hat.“ Im Heim antwortet Opas Stimme richtig. Der neben ihr nickt nur: „Das hab ich ihm erzählt. Er fragt jede Nacht.“ Beide haben recht, keiner lässt sich beweisen.
+**Wendung:** Im Hintergrund des Anrufs hört sie eine junge Frau sagen: „Komm, Opa, wir fahren.“ Es ist ihre eigene Stimme. Opa leise: „Jetzt brauchen sie nur noch dich.“ Sie begreift: Der neben ihr ist der Echte, er ist geflohen. **Letzter Schreck:** Die Pflegerin: „Hat sich erledigt. Sie sind ja schon da.“ Im Rückspiegel geht die hintere Tür auf, und sie selbst steigt ein.
+**Stille Hinweise:** Opa trägt Hausschuhe · am Handgelenk ein durchgeschnittenes Heimband · die Nummer auf dem Display hat eine Ziffer zu viel · der Kindersitz-Warnton für die Rückbank leuchtet schon auf, bevor jemand einsteigt.
+**Nicht:** keine Witze über Demenz, Opa ist klar im Kopf und hat recht.
+
+## zahnarzt (geschlossen)
+**Ort:** Behandlungszimmer, ein Stuhl, runde Lampe mit spiegelndem Rand. **Du:** Mann, 44, halbe Gesichtshälfte betäubt, kann nur lallen. **Die Zahnärztin:** 39, grüne Haube, ruhig, schnell im Kopf.
+**Erster Satz:** „Dieser Zahn gehört nicht Ihnen.“ Die Zange hält einen sauberen Zahn ins Licht, kein Blut.
+**Ablauf:** Sie vergleicht mit dem Röntgenbild vom letzten Jahr: gleicher Name, aber ein anderer Kiefer. Er kann nicht antworten, nur die Augen sprechen. Sie fragt mit Ja und Nein, einmal blinzeln, zweimal blinzeln. Weiß er, wo er vor drei Wochen war? Nein. Hat er seitdem gegessen? Nein. Sie macht ein neues Bild: Hinter der Zahnreihe steht eine zweite, und dahinter eine dritte.
+**Wendung:** Sie dreht den Bildschirm weg und schreibt unter dem Tisch der Polizei. In der spiegelnden Lampe liest er es: „Herr Berger wird seit drei Wochen vermisst. Etwas sitzt in seinem Gesicht auf meinem Stuhl.“ Er hatte Angst vor einem Wesen, und es ist er selbst, und er wusste es nicht. **Letzter Schreck:** Er will sagen, dass er Angst hat. Der Kiefer geht auf, immer weiter, bis hinter die Ohren, und die Lampe spiegelt es.
+**Stille Hinweise:** der Ehering sitzt auf dem falschen Finger und viel zu locker · das Mundwasser im Becher bleibt unberührt · sein Atem beschlägt den kleinen Spiegel nicht · am Ohr ist ein feiner Rand wie bei einer Maske.
+**Ekel nur aus der Gestalt:** kein Blut, keine Wunde.
 
 ## geldautomat (Wahl)
 **Ort:** kleiner Vorraum einer Bank, 23:47, Regen. Ein Automat, Glastür, Spiegelkugel in der Ecke, Papierkorb voller Belege. Kein echter Bankname. **Du:** Frau, 29, gelber Regenmantel, nass.

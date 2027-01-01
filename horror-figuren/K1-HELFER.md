@@ -1,9 +1,11 @@
 # Leitfaden für einen Film auf Konto 1
 
+Pfade gelten ab dem Ordner `horror-figuren`. Vor dem Drehbuch die fünf Punkte oben in `zentrale/viral.md` prüfen, fehlt einer, das Drehbuch schärfen. In die Fertig-Meldung kommt die Zeile `Vorbild … | Muster … | neu …`.
+
 Ein Helfer, ein Film. Geschichte: `buecher/K1-FILME.md`. Zweig: `claude/k1-horror`, sonst keiner.
 
 ## Vorher lesen, in dieser Reihenfolge
-`REGELN-NATUERLICH.md`, `FILMREGELN.md`, `was-waehlst-du/REGELN.md`, `was-waehlst-du/buecher/waschanlage.md` samt `waschanlage_plan.py` und `waschanlage-ton.md`, dann `web/film-waschanlage.js`, `web/ort-waschanlage.js`, `bau/waschanlage.py`. Aus dem privaten Repo Claude-AI (Zweig `claude/bold-cerf-z1u105`, nur lesen) `zentrale/`: `watchtime.md`, `schnitt.md`, `lernen.md`, `figuren.md`, `physik.md`, `pruefer.md`, `vorschaubilder.md`, `was-funktioniert.md` (oben und Horror Stories), `README.md` Regel 17 und das passende `vorbild/`. **Widerspruch: Die neueren Regeln der Zentrale gehen vor.** Lange Filme werden nie geteilt.
+`REGELN-NATUERLICH.md`, `FILMREGELN.md`, `../was-waehlst-du/REGELN.md`, `../was-waehlst-du/buecher/waschanlage.md` samt `waschanlage_plan.py` und `waschanlage-ton.md`, dann `web/film-waschanlage.js`, `web/ort-waschanlage.js`, `bau/waschanlage.py`. Aus dem privaten Repo Claude-AI (Zweig `claude/bold-cerf-z1u105`, nur lesen) `zentrale/`: `watchtime.md`, `schnitt.md`, `lernen.md`, `figuren.md`, `physik.md`, `pruefer.md`, `vorschaubilder.md`, `was-funktioniert.md` (oben und Horror Stories), `README.md` Regel 17 und das passende `vorbild/`. **Widerspruch: Die neueren Regeln der Zentrale gehen vor.** Lange Filme werden nie geteilt.
 
 ## Einrichten (rund 1 Minute)
 ```
