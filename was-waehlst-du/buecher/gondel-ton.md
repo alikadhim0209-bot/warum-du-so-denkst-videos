@@ -81,7 +81,7 @@ Am Wort hängen schon: E2 (Blick zur Tür), E4 (Lächeln bei „nicht mehr kalt�
 | E3 | 0:13,0 | `mast_aechzt_1` | Horror | Stütze und Seil ächzen |
 | E4 | 0:14,7 | `alltag-stoff_wolle` | Sammlung | DU reibt seinen Arm, im Takt der Hände |
 | E4 | 0:14,9 | `mensch-zaehneklappern` | Sammlung | nur DU, nicht JONAS |
-| E4 | 0:15,2 | `mensch-herzrasen_handy` | Sammlung | ab hier leise bis E21, langsam lauter |
+| E4 | 0:13,7 | `herzschlag_handy` | Horror | ab hier bis E21, Schlag für Schlag: in den Pausen laut und vorn, mit der Angst schneller, nach dem Schreck ruhiger, unter Sätzen leise |
 | E5 | 0:20,1 | `holz_frost_1` | Horror | Eis wächst unter seiner Hand, ganz fein |
 | E6 | 0:23,7 | `alltag-taste_klick` | Sammlung | Notruf, leer. Noch einmal bei 0,78 s |
 | E6 | 0:24,8 | `alltag-stoff_jacke` | Sammlung | sie dreht sich um, holt das Handy hoch |
