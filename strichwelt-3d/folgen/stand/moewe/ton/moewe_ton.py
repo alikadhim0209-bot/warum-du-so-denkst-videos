@@ -24,17 +24,17 @@ def k(name,laut,t,d=None,art=None,h=None,**o):
 def wisch(l,t): k('wusch',l,t,h=1.3)
 def b(name,von,bis,laut,**o): L.append({'name':name,'von':round(von,3),'bis':round(bis,3),'laut':laut,**o})
 def m(name,von,bis,laut,**o): k(name,laut,von,d=bis-von,**o)
-s2=w(2,'ralf'); s3=w(3,'da'); s4=w(4,'gerda'); s6=w(6,'zehn'); um=w(6,'um'); zf=w(6,'zu'); en=w(7,'england')+.62; zu=w(7,'länger')+.42; kl=w(8,'klappt'); tz=E-.45
+s2=w(2,'ralf'); s3=w(3,'da'); s4=w(4,'gerda'); s6=w(6,'zehn'); um=w(6,'um'); zf=w(6,'zu'); en=w(7,'in')-.05; zu=w(7,'länger')+.42; kl=w(8,'klappt'); tz=E-.45
 # Betten: Strand, im Duell leiser und mehr Wind, England mit Wind und Regenluft
 b('meer',0,s4,-19); b('brise',s4,en,-19); b('meer',s4,en,-25,seed=2); b('brise',en,zu,-15,seed=3); b('meer',en,zu,-22,seed=4); b('meer',zu,E,-19,seed=5)
 b('gemurmel',s2,s3,-27)
 # Musik
-m('m_frech',.45,s2-.05,-20,aus=.25); m('m_spiel',s2,s3-.1,-19,aus=.25); m('m_western',s4,w(6,'und')-.25,-17,ein=.5,aus=.12); m('m_frech',zf+.75,en+.05,-17,aus=.25,seed=1); m('m_spiel',en,zu,-21,aus=.2,seed=1); m('m_frech',kl-.35,w(8,'nur')+.05,-17,aus=.1,seed=2); m('m_schleich',w(8,'nur')+.15,tz-.55,-18,ein=.3,aus=.05)
+m('m_frech',.45,s2-.05,-20,aus=.25); m('m_spiel',s2,s3-.1,-19,aus=.25); m('m_western',s4,w(6,'und')-.25,-17,ein=.5,aus=.12); m('m_frech',zf-.4,en+.05,-17,aus=.25,seed=1); m('m_spiel',en,zu,-21,aus=.2,seed=1); m('m_frech',kl-.35,w(8,'nur')+.05,-17,aus=.1,seed=2); m('m_schleich',w(8,'nur')+.15,tz-.55,-18,ein=.3,aus=.05)
 # 1 Haken: Zack
-k('wusch',-2,.0); k('schnapp',0,.1,vorn=1); k('flap',-2,.16,vorn=1); k('bass',-7,.12); k('mannschrei',-1,.72,vorn=1); k('moewenruf',-4,1.75,vorn=1); k('fluegel',-8,1.3,d=1.6); k('wusch',-6,2.95); k('fluegel',-10,3.3,d=1.1); k('wusch',-5,4.35); k('moewenruf2',-7,5.35); k('boing',-9,w(0,'opa')+.02); k('mhm',-6,w(0,'nichts')+.25)
+k('wusch',-2,.0); k('schnapp',0,0,vorn=1); k('rascheln',-7,.03,d=.3); k('flap',-2,.32,vorn=1); k('bass',-7,.3); k('mannschrei',-1,.72,vorn=1); k('moewenruf',-4,1.75,vorn=1); k('fluegel',-8,1.3,d=1.6); k('wusch',-6,2.95); k('fluegel',-10,3.3,d=1.1); k('wusch',-5,4.35); k('moewenruf2',-7,5.35); k('boing',-9,w(0,'opa')+.02); k('mhm',-6,w(0,'nichts')+.25)
 # 2 Nest: drei Broetchen, Eis, Peruecke
 k('wusch',-5,w(1,'gerda')-.08); d=w(1,'drei')+.05
-for i in range(3): k('plopp2',-3,d+i*.24,h=1+.12*i)
+for i in range(3): q=w(1,('erbeutet','drei','fischbrötchen')[i])+.04; k('plopp2',-3,q,h=1+.12*i); k('abstellen',-12,q+.02,d=.3)
 k('glibber',-4,w(1,'eis')-.02,d=.4); k('moewenruf2',-7,w(1,'heute')+.25,seed=1); k('mannschrei2',-3,w(1,'perücke')-.05,vorn=1); k('falsch',-9,w(1,'perücke')+.35)
 # 3 Schirm, Ritter, Visier
 k('bumm',-5,w(2,'genug')-.05); k('aufspann',-2,w(2,'mit')-.05,vorn=1); k('fluegel',-6,w(2,'gerda')-.1,d=1.1); k('umklapp',-3,w(2,'schirm')-.12,vorn=1); k('wusch',-4,w(2,'schirm')+.02); k('mannschrei3',-5,w(2,'schirm')+.3)
@@ -54,12 +54,12 @@ k('flattern',-9,w(6,'an')+.3); wisch(-7,w(6,'dreht'));
 for i in range(9):
     t=um+.25+i*.28
     if t<en-.15: k('watschel' if i%2 else 'watschel2',-2,t,seed=i,vorn=1)
-k('moewenruf2',-8,um+.15,h=.85); k('applausm',-4,zf+.72,d=en-zf-.6,aus=.25); k('jubel',-3,zf+.85); k('motor',-26,w(6,'und')-.1,d=en-w(6,'und'),art='alt')
+k('moewenruf2',-8,um+.15,h=.85); k('applausm',-4,zf-.42,d=en-zf+.5,aus=.25); k('jubel',-3,zf-.3,d=max(.5,en-zf+.3)); k('motor',-26,w(6,'und')-.1,d=en-w(6,'und'),art='alt')
 # 7 England
 k('wusch',-4,en-.05); k('klick',-3,en+.35,vorn=1); k('uhr',-9,en+.5,d=3.2); k('ding',-5,w(7,'einundzwanzig')+.08,vorn=1); k('schnapp',-1,w(7,'länger')-.16,vorn=1); k('fluegel',-4,w(7,'länger')-.05,d=.55); k('wusch',-4,zu-.04); k('mampf',-5,zu+.35)
 # 8 Ralf, Mann
 k('papier',-7,w(8,'ralf')); k('bass',-9,w(8,'er')-.05); k('metall',-15,w(8,'starrt'),d=.3); k('watschel',-2,w(8,'ganz')+.35); k('watschel2',-2,w(8,'fest')+.1); k('jubel',-2,w(8,'und')+.1,vorn=1); k('tada',-11,kl)
-k('flap',-9,w(8,'mann')-.15,h=.8); k('bumm',-4,w(8,'mann')+.1); k('bass',-5,w(8,'der')-.08); k('einschlag',-7,w(8,'der')-.08,art='tief'); k('moewenruf',-9,w(8,'sitzt'),h=.7,d=.9)
+k('wirbel',-17,w(8,'nur')+.7,d=1.5,aus=.1); k('bumm',-4,w(8,'mann')+.1); k('bass',-5,w(8,'der')-.08); k('einschlag',-7,w(8,'der')-.08,art='tief'); k('moewenruf',-9,w(8,'sitzt'),h=.7,d=.9)
 k('wirbel',-12,tz-1.3,d=1.15,aus=.02); k('wusch',-2,tz-.15); k('schnapp',0,tz-.02,vorn=1); k('flap',-2,tz+.04,vorn=1); k('bass',-7,tz)
 json.dump(L,open('../src/moewe.ton.json','w'),ensure_ascii=False,indent=0); print(len(L),'Klaenge')
 if '--nur' in sys.argv: sys.exit()
