@@ -10,7 +10,7 @@ Kennwort `briefschlitz`, Kanal Horror Stories (@horror.storys_22), hochkant, ges
 - **Was bleibt:** Der Hals, der quer über den Vorgarten reicht. Und die Frage, wem man alles schon vorgelesen hat.
 
 <!--LAENGE-->
-Länge geschätzt: **1:41,9**. Davon weit 1%, halb 20%, nah 78%. Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst.
+Länge geschätzt: **1:42,7**. Davon weit 1%, halb 20%, nah 79%. Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst.
 <!--/LAENGE-->
 
 ## Die fünf Punkte vorab
@@ -66,15 +66,15 @@ Jonas, 28, ist neu als Zusteller. Er steckt einen Prospekt in die Tür eines lee
 | 15 | 0:58,6–1:03,0 | LIEBER JONAS | nah | Das Blatt in seinen Händen: LIEBER JONAS. Die untere Hälfte ist umgeknickt. | Die Daumen zittern. | – | Schatten der Blätter | tiefer Ton steigt | **NACHBARIN** (sofort, zu schnell): Und was steht da?<br>**JONAS** (liest tonlos): Da steht… Lieber Jonas. |
 | 16 | 1:03,0–1:08,2 | – | nah | Ihr Gesicht, ganz nah am Zaun. Sie spricht seinen Namen nach. Beim letzten Mal sitzt er perfekt. | Sechs Finger tippen im Takt auf den Zaun (H3). | glücklich | kein Wind mehr | keine Vögel mehr | **NACHBARIN** (kostet jede Silbe): Lie… ber… Jo… nas. |
 | 17 | 1:08,2–1:12,8 | SIE KANN NICHT LESEN. ICH BIN DIE NACHBARIN. | nah | Er klappt die untere Hälfte auf und liest nur mit den Augen: **SIE KANN NICHT LESEN.** Darunter: **ICH BIN DIE NACHBARIN.** | Ein Daumen schiebt den Knick auf. | – | eine Träne oder ein Wassertropfen auf dem Papier | **alles weg, nur Herz, dann ein tiefer Schlag je Zeile** | – |
-| 18 | 1:12,8–1:15,8 | – | nah | Sein Blick wandert über den Zaun: **Die Zeitung steht auf dem Kopf (H1).** Weiter zum Handschuh: **Daumen und fünf Finger (H3).** | Ein Finger nach dem anderen hebt sich und legt sich wieder hin. | – | – | sechs leise Tipper | – |
-| 19 | 1:15,8–1:19,2 | HILFE | nah | Noch einmal das zweite Blatt. In seinem Kopf leuchten die Buchstaben in der richtigen Reihenfolge auf: **H, I, L, F, E.** | Das Blatt zittert. | – | – | fünf Töne, jeder höher | – |
-| 20 | 1:19,2–1:23,8 | – | nah | Sie. Dasselbe Lächeln, aber die Augen lächeln nicht mehr mit. | Die Handschuhe greifen über den Zaun. | prüfend | ihr Schatten liegt auf ihm | tiefer Ton, Geigen ganz leise | **NACHBARIN** (legt den Kopf schief): Da steht doch noch etwas. Ich sehe es Ihnen an. |
-| 21 | 1:23,8–1:26,5 | – | nah | Jonas, ganz nah. Er versucht zu lächeln. Hinter ihm die Tür. | Er faltet das Blatt hinter seinem Rücken weg. | nackte Angst, die keiner sehen darf | – | Herz | **JONAS** (lügt schlecht, flüstert): Nein. Nur mein Name. |
-| 22 | 1:26,5–1:31,6 | – | nah | Sie schaut an ihm vorbei zur Tür. Dann wieder zu ihm. | – | Vorfreude | – | ein heller Ton steigt | **NACHBARIN** (freundlich wie am Anfang): Jetzt kann ich Ihren Namen. Wie schreibt man den anderen? |
-| 23 | 1:31,6–1:35,5 | LAUF | nah | Der Schlitz geht ganz langsam auf. **Alte, zitternde Finger, es sind fünf**, schieben ein letztes Blatt heraus: LAUF. | Die Finger lassen das Papier los und winken ihn weg. | – | Klappe zittert | **alles still bis auf das Papier** | – |
-| 24 | 1:35,5–1:37,5 | – | nah | Jonas liest. Hinter seiner Schulter steht sie noch immer am Zaun, beide Hände darauf. Nur ihr Hals ist zu lang. **Ihr Gesicht schiebt sich neben seins.** | Er wagt nicht, sich umzudrehen. | er hält die Luft an | ihr Schatten gleitet über seine Wange | **1,5 s völlige Stille** | – |
-| 25 | 1:37,5–1:38,8 | – | weit | **Weltbild.** Jetzt sieht man es von der Seite: Ihr Körper steht noch immer am Zaun, beide Hände auf dem Holz. Der Hals reicht quer über den Vorgarten bis zu seiner Schulter. | Die Handschuhe liegen ganz ruhig da. | – | die Sonne scheint, das Gras steht still | **weiter völlige Stille**, nur ein leises Knarren | – |
-| 26 | 1:38,8–1:41,9 | – | nah | **Stärkster Schreck.** Ihr Gesicht füllt das Bild. Der Ton sagt „Lauf“, ihr Mund steht still. Eine Sekunde später formt der Mund das Wort nach, geht weiter auf und immer weiter. Schluss mitten in der Bewegung. | – | nichts Menschliches mehr | die Sonne scheint weiter | **lautester Schlag des Films auf das Aufreißen** | **NACHBARIN** (seine eigene Betonung, die Stimme kommt VOR dem Mund): Lauf. |
+| 18 | 1:12,8–1:16,6 | – | nah | Sein Blick wandert über den Zaun: **Die Zeitung steht auf dem Kopf (H1).** Weiter zum Handschuh: **Daumen und fünf Finger (H3).** | Ein Finger nach dem anderen hebt sich und legt sich wieder hin. | – | – | sechs leise Tipper | – |
+| 19 | 1:16,6–1:20,0 | HILFE | nah | Noch einmal das zweite Blatt. In seinem Kopf leuchten die Buchstaben in der richtigen Reihenfolge auf: **H, I, L, F, E.** | Das Blatt zittert. | – | – | fünf Töne, jeder höher | – |
+| 20 | 1:20,0–1:24,6 | – | nah | Sie. Dasselbe Lächeln, aber die Augen lächeln nicht mehr mit. | Die Handschuhe greifen über den Zaun. | prüfend | ihr Schatten liegt auf ihm | tiefer Ton, Geigen ganz leise | **NACHBARIN** (legt den Kopf schief): Da steht doch noch etwas. Ich sehe es Ihnen an. |
+| 21 | 1:24,6–1:27,3 | – | nah | Jonas, ganz nah. Er versucht zu lächeln. Hinter ihm die Tür. | Er faltet das Blatt hinter seinem Rücken weg. | nackte Angst, die keiner sehen darf | – | Herz | **JONAS** (lügt schlecht, flüstert): Nein. Nur mein Name. |
+| 22 | 1:27,3–1:32,4 | – | nah | Sie schaut an ihm vorbei zur Tür. Dann wieder zu ihm. | – | Vorfreude | – | ein heller Ton steigt | **NACHBARIN** (freundlich wie am Anfang): Jetzt kann ich Ihren Namen. Wie schreibt man den anderen? |
+| 23 | 1:32,4–1:36,3 | LAUF | nah | Der Schlitz geht ganz langsam auf. **Alte, zitternde Finger, es sind fünf**, schieben ein letztes Blatt heraus: LAUF. | Die Finger lassen das Papier los und winken ihn weg. | – | Klappe zittert | **alles still bis auf das Papier** | – |
+| 24 | 1:36,3–1:38,3 | – | nah | Jonas liest. Hinter seiner Schulter steht sie noch immer am Zaun, beide Hände darauf. Nur ihr Hals ist zu lang. **Ihr Gesicht schiebt sich neben seins.** | Er wagt nicht, sich umzudrehen. | er hält die Luft an | ihr Schatten gleitet über seine Wange | **1,5 s völlige Stille** | – |
+| 25 | 1:38,3–1:39,6 | – | weit | **Weltbild.** Jetzt sieht man es von der Seite: Ihr Körper steht noch immer am Zaun, beide Hände auf dem Holz. Der Hals reicht quer über den Vorgarten bis zu seiner Schulter. | Die Handschuhe liegen ganz ruhig da. | – | die Sonne scheint, das Gras steht still | **weiter völlige Stille**, nur ein leises Knarren | – |
+| 26 | 1:39,6–1:42,7 | – | nah | **Stärkster Schreck.** Ihr Gesicht füllt das Bild. Der Ton sagt „Lauf“, ihr Mund steht still. Eine Sekunde später formt der Mund das Wort nach, geht weiter auf und immer weiter. Schluss mitten in der Bewegung. | – | nichts Menschliches mehr | die Sonne scheint weiter | **lautester Schlag des Films auf das Aufreißen** | **NACHBARIN** (seine eigene Betonung, die Stimme kommt VOR dem Mund): Lauf. |
 <!--/TABELLE-->
 
 ## Sprechtext mit Zeiten
@@ -97,10 +97,10 @@ Jonas, 28, ist neu als Zusteller. Er steckt einen Prospekt in die Tür eines lee
 - 0:58,9 **NACHBARIN** (sofort, zu schnell): Und was steht da?
 - 1:00,6 **JONAS** (liest tonlos): Da steht… Lieber Jonas.
 - 1:03,4 **NACHBARIN** (kostet jede Silbe): Lie… ber… Jo… nas.
-- 1:19,6 **NACHBARIN** (legt den Kopf schief): Da steht doch noch etwas. Ich sehe es Ihnen an.
-- 1:24,3 **JONAS** (lügt schlecht, flüstert): Nein. Nur mein Name.
-- 1:26,9 **NACHBARIN** (freundlich wie am Anfang): Jetzt kann ich Ihren Namen. Wie schreibt man den anderen?
-- 1:38,9 **NACHBARIN** (seine eigene Betonung, die Stimme kommt VOR dem Mund): Lauf.
+- 1:20,4 **NACHBARIN** (legt den Kopf schief): Da steht doch noch etwas. Ich sehe es Ihnen an.
+- 1:25,1 **JONAS** (lügt schlecht, flüstert): Nein. Nur mein Name.
+- 1:27,7 **NACHBARIN** (freundlich wie am Anfang): Jetzt kann ich Ihren Namen. Wie schreibt man den anderen?
+- 1:39,7 **NACHBARIN** (seine eigene Betonung, die Stimme kommt VOR dem Mund): Lauf.
 <!--/DIALOG-->
 
 ## Zeichen je Rolle

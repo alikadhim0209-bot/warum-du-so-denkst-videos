@@ -1,6 +1,6 @@
 # Ton zu „Bitte keine Post mehr. Es lernt gerade lesen.“
 
-Noch nichts erzeugt. Zeiten gelten für den stummen Film (1:41,9). Kommen echte Aufnahmen dazu, verschiebt `k1_briefschlitz_plan.py` alles selbst (`k1-briefschlitz-zeiten.json`).
+Noch nichts erzeugt. Zeiten gelten für den stummen Film (1:42,7). Kommen echte Aufnahmen dazu, verschiebt `k1_briefschlitz_plan.py` alles selbst (`k1-briefschlitz-zeiten.json`).
 
 ## Stimmen (Vorschlag)
 
@@ -31,10 +31,10 @@ Noch nichts erzeugt. Zeiten gelten für den stummen Film (1:41,9). Kommen echte 
 | sie8 | 58,9 | NACHBARIN | Und was steht da? | sofort, zu schnell · 0,5 |
 | er7 | 60,6 | JONAS | Da steht… Lieber Jonas. | tonlos · 1,0 |
 | sie9 | 63,4 | NACHBARIN | Lie… ber… Jo… nas. | kostet jede Silbe · 12,0 |
-| sie10 | 79,6 | NACHBARIN | Da steht doch noch etwas. Ich sehe es Ihnen an. | freundlich, prüfend · 1,0 |
-| er8 | 84,3 | JONAS | Nein. Nur mein Name. | lügt schlecht, flüstert · 0,7 |
-| sie11 | 86,9 | NACHBARIN | Jetzt kann ich Ihren Namen. Wie schreibt man den anderen? | freundlich wie am Anfang · 7,2 |
-| sie12 | 98,9 | NACHBARIN | Lauf. | sehr nah, ruhig, in Jonas' Betonung, VOR dem Mund · Ende |
+| sie10 | 80,4 | NACHBARIN | Da steht doch noch etwas. Ich sehe es Ihnen an. | freundlich, prüfend · 1,0 |
+| er8 | 85,1 | JONAS | Nein. Nur mein Name. | lügt schlecht, flüstert · 0,7 |
+| sie11 | 87,7 | NACHBARIN | Jetzt kann ich Ihren Namen. Wie schreibt man den anderen? | freundlich wie am Anfang · 7,2 |
+| sie12 | 99,7 | NACHBARIN | Lauf. | sehr nah, ruhig, in Jonas' Betonung, VOR dem Mund · Ende |
 
 Die Schrift auf den Blättern spricht **niemand**, außer wo Jonas sie vorliest. SIE KANN NICHT LESEN, ICH BIN DIE NACHBARIN und LAUF liest nur der Zuschauer.
 
@@ -65,19 +65,19 @@ Stärke: 1 kaum hörbar bis 10 voll. H = Horror-Sammlung, S = allgemeine Sammlun
 | 68,2 | alles weg, `alltag-papier_leicht` (Knick geht auf) | S | 4 |
 | **69,6 · 71,2** | je Zeile ein `schlag_tief` | H | 6 · 8 |
 | 72,8–74,4 | `reel-klang_uebergang_am` (Zeitung steht auf dem Kopf) | S | 5 |
-| 74,4–75,5 | sechs `alltag-holz_klopf`, **der sechste mit `schlag_tief`** | S, H | 3 · 7 |
-| 75,8–79,2 | fünf Töne, jeder höher, auf H, I, L, F, E (`effekt-ring_klang`, höher gestimmt) | S | 4 auf 6 |
-| 79,2–91,6 | `spannung_teppich_1`, `herz_schneller_1` | H | 2 auf 5 |
-| 86,5–91,6 | `geigen_steigen_1` | H | 1 auf 4 |
-| 91,6 | **alles weg bis auf das Papier**: `alltag-papier_schieben`, Klappe quietscht leise | S | 3 |
-| 94,0 | Blatt fällt: `alltag-papier_leicht` | S | 3 |
-| 95,5–98,8 | **3 Sek. Stille.** Nur bei 97,5 ein langes Knarren (`alltag-stuhl_knarrt`, tiefer gestimmt) | S | 2 |
-| 98,9 | „Lauf.“ ganz trocken und nah, ohne Hall | Stimme | 6 |
-| 99,2 | **0,7 Sek. gar nichts** | – | 0 |
-| 99,9 | Mund macht das Wort tonlos nach, ein nasses Schmatzen | **fehlt** (Ersatz `alltag-atem`, S) | 3 |
-| **100,5** | **2. Schreck, der stärkste: `schreck_schlag_2`, `schrei_verzerrt_2`, `geigen_reissen_2`, `reel-bass_einschlag` übereinander** | H, S | **10** |
-| 100,6–101,9 | `schrei_verzerrt_1` zieht hoch, `knochen_brechen_1` (Kiefer), am letzten Bild hart abgeschnitten | H | 10 |
+| 74,4–75,4 | sechs `alltag-holz_klopf`, **der sechste mit `schlag_tief`** | S, H | 3 · 7 |
+| 76,6–80,0 | fünf Töne, jeder höher, auf H, I, L, F, E (`effekt-ring_klang`, höher gestimmt) | S | 4 auf 6 |
+| 80,0–92,4 | `spannung_teppich_1`, `herz_schneller_1` | H | 2 auf 5 |
+| 87,3–92,4 | `geigen_steigen_1` | H | 1 auf 4 |
+| 92,4 | **alles weg bis auf das Papier**: `alltag-papier_schieben`, Klappe quietscht leise | S | 3 |
+| 94,8 | Blatt fällt: `alltag-papier_leicht` | S | 3 |
+| 96,3–99,6 | **3 Sek. Stille.** Nur bei 98,3 ein langes Knarren (`alltag-stuhl_knarrt`, tiefer gestimmt) | S | 2 |
+| 99,7 | „Lauf.“ ganz trocken und nah, ohne Hall | Stimme | 6 |
+| 100,0 | **0,7 Sek. gar nichts** | – | 0 |
+| 100,7 | Mund macht das Wort tonlos nach, ein nasses Schmatzen | **fehlt** (Ersatz `alltag-atem`, S) | 3 |
+| **101,3** | **2. Schreck, der stärkste: `schreck_schlag_2`, `schrei_verzerrt_2`, `geigen_reissen_2`, `reel-bass_einschlag` übereinander** | H, S | **10** |
+| 101,4–102,7 | `schrei_verzerrt_1` zieht hoch, `knochen_brechen_1` (Kiefer), am letzten Bild hart abgeschnitten | H | 10 |
 
 **Fehlt noch:** nasses Mundgeräusch. Ein Ersatz steht dabei.
 
-Mischen und prüfen mit `film/schreckton.py` (Schreckzeiten 57,0 · 100,5).
+Mischen und prüfen mit `film/schreckton.py` (Schreckzeiten 57,0 · 101,3).
