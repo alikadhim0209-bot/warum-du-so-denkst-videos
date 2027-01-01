@@ -33,6 +33,11 @@ Ein Chat = ein Film. KURZ steht in deinem Auftrag, das Drehbuch in `neue_geschic
 - Nie mehr als 3 s ohne Figur. Zeitung, Karte, Heft hält immer jemand in der Hand und reagiert darauf.
 - Einschub „gibt es wirklich“ höchstens 4 s, mit Handlung. Danach sofort zurück zur Pointe.
 - Szenen an Wörter binden, nie an feste Sekunden. Haken-Schrift beim Start höchstens 7 % Anlauf, sonst wächst sie über den Rand.
+- (Aus hydrant, koffer, pappe) Arme beginnen an der Schulter, nie am Kinn oder in der Brust, und sind leicht gebeugt. Wer etwas trägt, geht im Profil: Arm davor, vier Finger um die Kante. Jeden Griff auf einem Bild mit mindestens 600 Breite prüfen.
+- Kein Zettel, Werkzeug oder Arm vor einem Gesicht, auch nicht im ersten Bild.
+- Bei Aufzählungen ändert sich mit jedem Wort Kameranähe und Gesicht, nicht nur die Blase. Zeitsprünge zeigen: Uhr, Licht, ein Tier.
+- Einstellungen beginnen und enden nie leer: Die Figur ist vom ersten bis zum letzten Bild da.
+- `plan.an('Wort')` nimmt das erste Vorkommen, groß und klein egal: bei doppelten Wörtern zwei Wörter angeben.
 
 ## Ton
 - Zusätzlich erlaubt: die ganze Sammlung `zentrale/sounds/` in Claude-AI (per `gh api` holen), aber nur Dateien, bei denen in `index.json` unter `quelle` ElevenLabs steht. Dort zuerst suchen, bevor ein Geräusch auf die Fehlliste kommt. Nur in den Ton mischen: Die einzelnen Dateien nie in dieses öffentliche Repo legen (`ton/sounds` der Folge nicht pushen), die Namen in den KAMERAPLAN schreiben. Aus `reel-*`: Wechsel `reel-kamerablitz`, Spannung `reel-metall_anstieg` und danach kurz still, klappt/klappt nicht `reel-richtig`/`reel-falsch`, Witz `reel-bumm_witz`, vor der Auflösung `reel-bass_einschlag`. Höchstens 3 bis 5 je Film, nie denselben zweimal kurz hintereinander.
