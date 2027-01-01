@@ -1,7 +1,7 @@
 """Untertitel der Folge strafzettel: zwei feste Hoehen (1376 und 1600), dazu das lange Zahlwort in vier Haeppchen. Nach jedem Sprecherlauf aufrufen: python3 strafzettel_untertitel.py"""
 import json, os
 D = os.path.dirname(os.path.abspath(__file__)) + '/'; W = json.load(open(D + 'strafzettel.zeit.json'))['woerter']; w = lambda s, n=1: [x['t'] for x in W if x['w'].strip('.,!?:„“"').lower() == s.lower()][n - 1]
-tief = [(w('Zweiundachtzig') - .12, w('wo', 2) - .12), (w('schreibt') - .4, w('Dann') - .05), (w('rattert', 2) - .3, w('rattert', 2) + .2), (w('Sein') - .05, w('zählt') - 1.0), (w('Genau') - .05, w('bekam') - .05), (w('dort') - .05, w('Den') - .05), (w('fährt') - .05, w('Hinter') - .05)]
+tief = [(w('diesen') - .05, w('Henrik') - .1), (w('Zweiundachtzig') - .12, w('Sogar') - .12), (w('schreibt') - .4, w('Dann') - .05), (w('rattert', 2) - .3, w('rattert', 2) + .2), (w('Sein') - .05, w('zählt') - 1.0), (w('was', 2) - .05, w('Wer') - .1), (w('Genau') - .05, w('bekam') - .05), (w('dort') - .05, w('Den') - .05), (w('fährt') - .05, w('Hinter') - .05)]
 for n in ('strafzettel.untertitel.json', 'strafzettel.de.untertitel.json'):
     if not os.path.exists(D + n): continue
     K = json.load(open(D + n)); N = []

@@ -1,7 +1,7 @@
 // Folge "strafzettel": der Elch (Grundlage: Ziege aus stand/ziegen). Eigenes Skelett (16 Knochen, Beine ueber Zielpunkte), eine Geometrie, beliebig viele Tiere in einem Zug (Knochen liegen in einer Textur).
 //   const E = new Elch();  scene.add(H.g);  H.zeige([{ x, z, r, gang: 'geht', weg, fress, kau, fell, ... }], cam, t)
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { rng, newId } from './engine.js';
 const V = THREE.Vector3, M4 = THREE.Matrix4;
 const RU = 0, HA = 1, KO = 2, KI = 3, OL = 4, OR = 5, SW = 6, BR = 7; // 8..15 Beine: vl, vr, hl, hr je oben/unten
@@ -43,7 +43,6 @@ function elchGeo() {
       : [[0.28, 0.9, z * 0.75, 0.09, 0.03], [0.3, 0.8, z, 0.105, 0.056], [0.308, 0.68, z, 0.08, 0.052], [0.313, 0.54, z, 0.054, 0.042], [0.316, 0.43, z, 0.046, 0.039], [0.317, 0.38, z, 0.046, 0.04], [0.317, 0.3, z, 0.034, 0.031], [0.317, 0.18, z, 0.028, 0.027], [0.319, 0.1, z, 0.033, 0.031], [0.322, 0.055, z, 0.034, 0.032]];
     L.push(schlauch(P, 12, kn, TEIL.fell)); const fx = b[4]; for (const q of [-1, 1]) L.push(schlauch([[fx - 0.002, 0.065, z + q * 0.016, 0.031, 0.017], [fx + 0.008, 0.025, z + q * 0.018, 0.042, 0.02], [fx + 0.016, 0.0, z + q * 0.018, 0.047, 0.021]], 7, () => [o + 1, o + 1, 1], TEIL.huf));
   });
-  const Z = rng(31); for (let i = 0; i < 26; i++) { const s = i % 2 ? 1 : -1, x = -0.3 + 0.62 * Z(), w = 0.3 + Z() * 0.6, y0 = 0.87 - Math.cos(w) * 0.225, z0 = s * Math.sin(w) * 0.17, l = 0.035 + Z() * 0.04; L.push(schlauch([[x + 0.01, y0 + 0.035, z0 * 0.93, 0.014, 0.036], [x, y0, z0, 0.012, 0.03], [x - 0.018, y0 - l, z0, 0.001, 0.002]], 4, () => (x > 0 ? [BR, BR, 1] : [RU, RU, 1]), TEIL.fell)); }
   return mergeGeometries(L);
 }
 
@@ -54,8 +53,8 @@ mat4 haut(){ return kno(bk.x)*bw+kno(bk.y)*(1.-bw); }`;
 const FELL = `
  float hz(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
  float rz(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(hz(i),hz(i+vec3(1,0,0)),f.x),mix(hz(i+vec3(0,1,0)),hz(i+vec3(1,1,0)),f.x),f.y),mix(mix(hz(i+vec3(0,0,1)),hz(i+vec3(1,0,1)),f.x),mix(hz(i+vec3(0,1,1)),hz(i+vec3(1,1,1)),f.x),f.y),f.z); }
- vec3 fellfarbe(){ vec3 p=vR; vec3 c=mix(vC1,vC2,smoothstep(.60,.42,p.y+(rz(p*9.)-.5)*.1)); c=mix(c,vC1*.62,smoothstep(.06,.0,abs(p.y-1.12+(p.x-.2)*-.1))*step(p.x,.45)*.5);
-  if(vT<.5||vT>5.5){ float str=rz(vec3(p.x*26.+p.y*9.,p.y*11.,p.z*26.))*.6+rz(vec3(p.x*70.+p.y*24.,p.y*22.,p.z*70.))*.4; c*=.78+.44*str; if(p.x>.5) c=mix(c,vC2*.95,smoothstep(.93,1.02,p.x)*.55); if(vT>5.5) c*=.7; }
+ vec3 fellfarbe(){ vec3 p=vR; vec3 c=mix(vC1,vC2,smoothstep(.53,.50,p.y+(rz(p*9.)-.5)*.07)); c=mix(c,vC1*.62,smoothstep(.06,.0,abs(p.y-1.12+(p.x-.2)*-.1))*step(p.x,.45)*.5);
+  if(vT<.5||vT>5.5){ float str=rz(vec3(p.x*26.+p.y*9.,p.y*11.,p.z*26.))*.6+rz(vec3(p.x*70.+p.y*24.,p.y*22.,p.z*70.))*.4; c*=.93+.14*str; if(p.x>.5) c=mix(c,vC2*1.04,smoothstep(.885,.9,p.x+(p.y-1.)*.35)); if(vT>5.5) c*=.7; }
   else if(vT<2.5) c=vec3(.045,.038,.04); else c=vec3(.03,.02,.02); return c; }`;
 function stoff(kn) {
   const m = new THREE.MeshStandardMaterial({ roughness: 0.9, envMapIntensity: 0.45 });
@@ -64,6 +63,12 @@ function stoff(kn) {
     s.fragmentShader = s.fragmentShader.replace('void main() {', 'varying vec3 vR,vC1,vC2; varying vec4 vM; varying float vT;' + FELL + ' void main() {').replace('#include <color_fragment>', 'diffuseColor.rgb=fellfarbe();').replace('#include <emissivemap_fragment>', 'if(vT>3.5&&vT<4.5) totalEmissiveRadiance+=vec3(.28,.17,.02);'); };
   m.customProgramCacheKey = () => 'elch'; return m;
 }
+// dicke Tusche-Kontur wie bei den Strichfiguren: dieselbe Haut, nach aussen geschoben, nur Rueckseiten
+export const KONTUR = { a: 0.0085, b: 0.0022 };
+const schub = `vec4 kmv=modelViewMatrix*vec4(transformed,1.); kmv.xyz+=normalize(normalMatrix*kn3)*(${KONTUR.a}+${KONTUR.b}*-kmv.z);`;
+const tuscheStoff = (kn) => { const m = new THREE.MeshBasicMaterial({ color: 0x1d1017, side: THREE.BackSide }); m.onBeforeCompile = (s) => { if (kn) s.uniforms.kn = kn;
+  s.vertexShader = s.vertexShader.replace('void main() {', (kn ? SKIN : '') + ' void main() { ' + (kn ? 'mat4 HM=haut(); vec3 kn3=mat3(HM)*normal;' : 'vec3 kn3=normal;')).replace('#include <begin_vertex>', kn ? 'vec3 transformed=(HM*vec4(position,1.)).xyz;' : 'vec3 transformed=position;').replace('#include <project_vertex>', schub + ' vec4 mvPosition=kmv; gl_Position=projectionMatrix*mvPosition;'); }; m.customProgramCacheKey = () => 'elchkontur' + !!kn; return m; };
+const umriss = (g) => { const q = g.clone(); q.deleteAttribute('uv'); q.deleteAttribute('normal'); const w = mergeVertices(q, 1e-4); w.computeVertexNormals(); const m = new THREE.Mesh(w, (umriss.m ??= tuscheStoff(null))); m.userData.kind = 'noink'; m.castShadow = false; return m; };
 const tiefe = (kn) => { const m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); m.onBeforeCompile = (s) => { s.uniforms.kn = kn; s.vertexShader = s.vertexShader.replace('void main() {', SKIN + ' void main() { mat4 HM=haut();').replace('#include <begin_vertex>', 'vec3 transformed=(HM*vec4(position,1.)).xyz;'); }; m.customProgramCacheKey = () => 'elchtiefe'; return m; };
 const kennung = (kn, id) => new THREE.ShaderMaterial({ uniforms: { kn, id: { value: id } }, vertexShader: SKIN + ' uniform float id; varying vec3 vN; varying float vZ; flat varying float vK; void main(){ mat4 HM=haut(); float t=teil; vK=id+float(gl_InstanceID)*9.+((t>.5&&t<5.5)?t:0.); vec4 mv=modelViewMatrix*(HM*vec4(position,1.)); vN=normalize(normalMatrix*(mat3(HM)*normal)); vZ=-mv.z; gl_Position=projectionMatrix*mv; }', fragmentShader: 'varying vec3 vN; varying float vZ; flat varying float vK; void main(){ vec3 n=normalize(vN); gl_FragColor=vec4(n.xy*.8,vK,vZ); }' });
 
@@ -81,7 +86,7 @@ class Herde {
   constructor(n = 60, { nah = 26, hoehe = () => 0, schatten = true, ab = 9 } = {}) {
     this.g = new THREE.Group(); this.hoehe = hoehe; this.ab = ab; this.stufen = [[n, true]].map(([z, fein]) => {
       const D = new Float32Array(48 * z * 4), tx = new THREE.DataTexture(D, 48, z, THREE.RGBAFormat, THREE.FloatType); tx.needsUpdate = true; const kn = { value: tx }, geo = elchGeo(), a = (k, s) => { const q = new THREE.InstancedBufferAttribute(new Float32Array(z * s), s); geo.setAttribute(k, q); return q; }, f1 = a('f1', 3), f2 = a('f2', 3), fm = a('fm', 4);
-      const I = new THREE.InstancedMesh(geo, stoff(kn), z), E = new M4(); for (let i = 0; i < z; i++) I.setMatrixAt(i, E); I.frustumCulled = false; I.castShadow = schatten; I.receiveShadow = true; I.customDepthMaterial = tiefe(kn); I.userData.kind = 'figure'; I.userData.idm = kennung(kn, 26000); this.g.add(I); return { z, D, tx, I, f1, f2, fm }; });
+      const I = new THREE.InstancedMesh(geo, stoff(kn), z), E = new M4(); for (let i = 0; i < z; i++) I.setMatrixAt(i, E); I.frustumCulled = false; I.castShadow = schatten; I.receiveShadow = true; I.customDepthMaterial = tiefe(kn); I.userData.kind = 'figure'; I.userData.idm = kennung(kn, 26000); this.g.add(I); const U = new THREE.InstancedMesh(geo, tuscheStoff(kn), z); for (let i = 0; i < z; i++) U.setMatrixAt(i, E); U.frustumCulled = false; U.userData.kind = 'noink'; this.g.add(U); return { z, D, tx, I, U, f1, f2, fm }; });
   }
   // eine Pose -> 16 Matrizen. Felder: x, z, y (Zuschlag), r (0 = Blick nach +x, wie Autos), s Groesse, gang, weg (m), fress 0..1 (Kopf am Boden), kopf (rad, + = hoch), dreh (Kopf zur Seite), nick, kau 0..1 (Zeit), ohr, maul 0..1, schwanz, sprung {u} usw.
   knochen(p, t = 0) {
@@ -112,26 +117,33 @@ class Herde {
       L.forEach((m, k) => { const e = m.elements, o = (i * 48 + k * 3) * 4; for (let r = 0; r < 3; r++) { s.D[o + r * 4] = e[r]; s.D[o + r * 4 + 1] = e[4 + r]; s.D[o + r * 4 + 2] = e[8 + r]; s.D[o + r * 4 + 3] = e[12 + r]; } });
       const F = FELLE[(p.fell ?? 0) % FELLE.length]; C.set(F[0]); s.f1.setXYZ(i, C.r, C.g, C.b); C.set(F[1]); s.f2.setXYZ(i, C.r, C.g, C.b); s.fm.setXYZW(i, F[2], ein((p.saat ?? i) * 0.618), 0, 0);
     }
-    S.forEach((s, j) => { s.I.count = n[j]; s.I.visible = n[j] > 0; s.tx.needsUpdate = true; s.f1.needsUpdate = s.f2.needsUpdate = s.fm.needsUpdate = true; });
+    S.forEach((s, j) => { s.I.count = s.U.count = n[j]; s.I.visible = s.U.visible = n[j] > 0; s.tx.needsUpdate = true; s.f1.needsUpdate = s.f2.needsUpdate = s.fm.needsUpdate = true; });
   }
   // Weltpunkt am Kopf einer benannten Ziege (Ruhekoordinaten, z. B. Hoerner [0.47, 1.1, 0])
   punkt(name, q) { return new V(...q).applyMatrix4(this.kopf.get(name)); }
 }
 
-// ---------- Elch: dazu Schaufeln, bewegliche Augen, Lider, Brauen ----------
-const schaufel = () => { const P = [[0, 0], [0.05, -0.012], [0.11, 0.0], [0.16, -0.05], [0.185, -0.055], [0.175, 0.005], [0.24, -0.015], [0.265, -0.005], [0.235, 0.05], [0.31, 0.06], [0.33, 0.08], [0.275, 0.11], [0.33, 0.155], [0.335, 0.18], [0.265, 0.17], [0.29, 0.235], [0.28, 0.255], [0.22, 0.205], [0.205, 0.265], [0.185, 0.27], [0.165, 0.19], [0.11, 0.12], [0.06, 0.045], [0, 0.035]], s = new THREE.Shape(P.map((p) => new THREE.Vector2(...p))); const g = new THREE.ExtrudeGeometry(s, { depth: 0.012, bevelEnabled: true, bevelSize: 0.009, bevelThickness: 0.009, bevelSegments: 3 }), A = g.attributes.position; for (let i = 0; i < A.count; i++) { const x = A.getX(i), y = A.getY(i); A.setZ(i, A.getZ(i) - 1.5 * x * x + 0.9 * (y - 0.1) * (y - 0.1)); } g.computeVertexNormals(); return g; };
+// ---------- Elch: dazu Schaufeln, bewegliche Augen, Lider, Brauen, Maul ----------
+// Schaufel waechst aus einem dicken Stiel (Rosenstock), der im Schaedel steckt
+const schaufel = () => { const P = [[-0.02, -0.03], [0.06, -0.034], [0.12, -0.02], [0.165, -0.06], [0.195, -0.062], [0.19, 0.0], [0.245, -0.02], [0.275, -0.01], [0.255, 0.045], [0.32, 0.055], [0.335, 0.085], [0.285, 0.115], [0.33, 0.16], [0.325, 0.19], [0.265, 0.175], [0.28, 0.24], [0.26, 0.26], [0.215, 0.21], [0.2, 0.265], [0.175, 0.27], [0.155, 0.19], [0.1, 0.115], [0.05, 0.06], [-0.02, 0.05]], K = new THREE.CatmullRomCurve3(P.map((p) => new V(p[0], p[1], 0)), true, 'catmullrom', 0.35), s = new THREE.Shape(K.getPoints(110).slice(0, -1).map((p) => new THREE.Vector2(p.x, p.y))); const g = new THREE.ExtrudeGeometry(s, { depth: 0.012, bevelEnabled: true, bevelSize: 0.008, bevelThickness: 0.013, bevelSegments: 4 }); return g; };
 export class Elch extends Herde {
   constructor({ s = 1.95, hoehe = () => 0 } = {}) {
-    super(1, { hoehe }); this.s = s; const K = (this.kg = new THREE.Group()); K.matrixAutoUpdate = false; this.g.add(K); const S = THREE.MeshStandardMaterial, horn = new S({ color: 0xf0cc90, roughness: 0.8, emissive: 0x6b4c22 }), weiss = new S({ color: 0xffffff, roughness: 0.25, emissive: 0x555555 }), dunkel = new S({ color: 0x120c0e, roughness: 0.25 }), fell = new S({ color: 0x74431f, roughness: 0.95 }), tusche = new S({ color: 0x2a1410, roughness: 1 });
-    const N = (g, m, id = newId()) => { const q = new THREE.Mesh(g, m); q.castShadow = true; q.userData.oid = id; return q; }; this.A = [-1, 1].map((s) => {
-      const h = N(schaufel(), horn); h.scale.set(1.25, 1.25, 1.25 * 1); const hg = new THREE.Group(); hg.position.set(0.6, 1.27, s * 0.05); hg.rotation.set(-0.95 * 1, s > 0 ? -Math.PI / 2 : Math.PI / 2, 0, 'YXZ'); hg.rotation.x = -0.5; if (s < 0) h.scale.z = -1.25; hg.add(h); K.add(hg);
-      const au = new THREE.Group(); au.position.set(0.708, 1.222, s * 0.072); au.rotation.y = s * -0.62; const ball = N(new THREE.SphereGeometry(0.047, 20, 14), weiss), pu = N(new THREE.SphereGeometry(0.02, 14, 10).scale(0.45, 1.15, 1), dunkel), gl = N(new THREE.SphereGeometry(0.006, 8, 6), weiss), li = N(new THREE.SphereGeometry(0.051, 20, 10, 0, 6.2832, 0, Math.PI / 2), fell), lu = N(new THREE.SphereGeometry(0.0505, 20, 10, 0, 6.2832, 0, Math.PI / 2).rotateX(Math.PI), fell), br = N(new THREE.CapsuleGeometry(0.0135, 0.075, 5, 10).rotateX(Math.PI / 2), tusche); au.add(ball, pu, gl, li, lu, br); K.add(au); return { s, au, pu, gl, li, lu, br, hg }; });
-    this.mund = N(new THREE.SphereGeometry(1, 16, 10), dunkel); K.add(this.mund);
+    super(1, { hoehe }); this.s = s; const K = (this.kg = new THREE.Group()); K.matrixAutoUpdate = false; this.g.add(K); const S = THREE.MeshStandardMaterial, horn = new S({ color: 0xf0cc90, roughness: 0.8, emissive: 0x6b4c22 }), weiss = new S({ color: 0xffffff, roughness: 0.25, emissive: 0x777777 }), dunkel = new S({ color: 0x120c0e, roughness: 0.25 }), fell = new S({ color: 0x74431f, roughness: 0.95 }), fellH = new S({ color: 0x8a5330, roughness: 0.95 }), rosa = new S({ color: 0xe0616a, roughness: 0.8 }), tusche = new S({ color: 0x1d1017, roughness: 1 });
+    const N = (g, m, id = newId(), rand = false) => { const q = new THREE.Mesh(g, m); q.castShadow = true; q.userData.oid = id; if (rand) q.add(umriss(g)); return q; }; this.A = [-1, 1].map((s) => {
+      const hid = newId(), h = N(schaufel(), horn, hid, true); h.scale.set(1.25, 1.25, 1.25); const hg = new THREE.Group(); hg.position.set(0.572, 1.285, s * 0.062); hg.rotation.set(0, s > 0 ? -Math.PI / 2 : Math.PI / 2, 0, 'YXZ'); hg.rotation.x = -0.62; h.userData.soft = true; if (s < 0) h.scale.z = -1.25; hg.add(h); K.add(hg);
+      // Stiel: vom Schaedel bis in die Schaufel, unten breit
+      const st = N(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(new V(0.6, 1.2, s * 0.03), new V(0.585, 1.28, s * 0.045), new V(0.572, 1.3, s * 0.15)), 14, 0.034, 14).scale(1, 1, 1), horn, hid, true), ro = N(new THREE.TorusGeometry(0.036, 0.016, 10, 20).rotateX(Math.PI / 2 - s * 0.75), horn, newId(), true); st.userData.soft = ro.userData.soft = true; ro.position.set(0.59, 1.268, s * 0.056); K.add(st, ro);
+      // grosse Kulleraugen oben auf dem Kopf, dicht beieinander
+      const au = new THREE.Group(); au.position.set(0.745, 1.232, s * 0.068); au.rotation.y = s * -0.42; au.scale.setScalar(1.5); const ball = N(new THREE.SphereGeometry(0.047, 24, 18), weiss, newId(), true), pu = N(new THREE.SphereGeometry(0.0205, 16, 12).scale(0.45, 1.15, 1), dunkel), gl = N(new THREE.SphereGeometry(0.0065, 8, 6), weiss), li = N(new THREE.SphereGeometry(0.0515, 24, 12, 0, 6.2832, 0, Math.PI / 2), fell), lu = N(new THREE.SphereGeometry(0.051, 24, 12, 0, 6.2832, 0, Math.PI / 2).rotateX(Math.PI), fell), br = N(new THREE.CapsuleGeometry(0.0125, 0.07, 6, 12).rotateX(Math.PI / 2), tusche); au.add(ball, pu, gl, li, lu, br); K.add(au);
+      const nl = N(new THREE.SphereGeometry(1, 14, 10).scale(0.016, 0.024, 0.017), dunkel); nl.position.set(1.068, 1.02, s * 0.037); nl.rotation.z = -0.5; K.add(nl); return { s, au, pu, gl, li, lu, br, hg }; });
+    // Mund: Strich quer ueber die Schnauze (Winkel je nach Laune), dazu die runde Schnute
+    this.strich = N(new THREE.BufferGeometry(), tusche); this.strich.castShadow = false; K.add(this.strich); this.mund = N(new THREE.SphereGeometry(1, 18, 12), dunkel); this.zunge = N(new THREE.SphereGeometry(1, 14, 10), rosa); K.add(this.mund, this.zunge); this.laune = null;
   }
-  // gesicht: { lid 0..1 (zu), boese -1..1 (Brauen), hoch 0..1, blick [seitlich, hoch], o 0..1 (Schnute) }
-  zeige(p, cam, t, { lid = 0.15, unten = 0, boese = 0, hoch = 0, blick = [0, 0], o = 0 } = {}) {
+  // gesicht: { lid 0..1 (zu), boese -1..1 (Brauen), hoch 0..1, blick [seitlich, hoch], o 0..1 (Schnute), laune -1 Schmollmund .. 1 Grinsen }
+  zeige(p, cam, t, { lid = 0.15, unten = 0, boese = 0, hoch = 0, blick = [0, 0], o = 0, laune = -boese } = {}) {
     super.zeige([{ name: 'e', s: this.s, schwanz: 0.6, ...p }], cam, t); this.kg.matrix.copy(this.kopf.get('e')); this.kg.matrixWorldNeedsUpdate = true; const bl = Math.max(0, Math.sin(t * 1.7 + 1)) ** 60;
-    for (const a of this.A) { const q = Math.min(1, lid + bl), y = blick[0] + a.s * 0.25, h = blick[1], d = new V(Math.cos(h) * Math.cos(y), Math.sin(h), -Math.sin(y) * Math.cos(h)); a.pu.position.copy(d).multiplyScalar(0.04); a.pu.rotation.set(0, y, h); a.gl.position.copy(d).multiplyScalar(0.05).add(new V(0, 0.012, 0.007)); a.li.rotation.set(a.s * boese * 0.25, 0, 0.75 - q * 1.05); a.lu.rotation.z = 0.75 * -1 + unten * 0.8 + q * 0.2; a.br.position.set(0.028, 0.058 + 0.03 * hoch - 0.012 * boese, 0); a.br.rotation.set(a.s * -0.5 * boese + a.s * 0.25 * hoch, 0, 0); }
-    this.mund.visible = o > 0.02; this.mund.position.set(1.012, 0.905, 0); this.mund.scale.set(0.02, 0.03 * o + 0.004, 0.034 * o + 0.006); return this;
+    for (const a of this.A) { const q = Math.min(1, lid + bl), y = blick[0] + a.s * 0.12, h = blick[1], d = new V(Math.cos(h) * Math.cos(y), Math.sin(h), -Math.sin(y) * Math.cos(h)); a.pu.position.copy(d).multiplyScalar(0.04); a.pu.rotation.set(0, y, h); a.gl.position.copy(d).multiplyScalar(0.05).add(new V(0, 0.012, 0.007)); a.li.rotation.set(a.s * boese * 0.3, 0, 0.75 - q * 1.05); a.lu.rotation.z = 0.75 * -1 + unten * 0.8 + q * 0.2; a.br.position.set(0.034, 0.06 + 0.026 * hoch - 0.01 * boese, 0); a.br.rotation.set(a.s * -0.5 * boese + a.s * 0.25 * hoch, 0, 0); }
+    const la = Math.round(Math.max(-1, Math.min(1, laune)) * 20) / 20; if (la !== this.laune) { this.laune = la; const P = []; for (let i = -6; i <= 6; i++) { const u = i / 6, w = u * 1.25; P.push(new V(1.0 + 0.052 * Math.cos(w) - 0.005, 0.925 + 0.034 * la * u * u - 0.008 * la, 0.083 * Math.sin(w))); } this.strich.geometry.dispose(); this.strich.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P), 30, 0.0065, 8); }
+    this.strich.visible = o <= 0.02; this.mund.visible = this.zunge.visible = o > 0.02; this.mund.position.set(1.026, 0.912, 0); this.mund.scale.set(0.026, 0.045 * o + 0.006, 0.042 * o + 0.012); this.zunge.position.set(1.036, 0.912 - 0.026 * o, 0); this.zunge.scale.set(0.02, 0.018 * o, 0.024 * o); return this;
   }
 }

@@ -55,8 +55,8 @@
 "name": "m_frech",
 "laut": -19,
 "t": 0.5,
-"dauer": 5.041,
-"aus": 0.08
+"dauer": 4.687,
+"aus": 0.05
 },
 {
 "name": "m_frech",
@@ -136,19 +136,43 @@
 {
 "name": "zettel2",
 "laut": -1,
-"t": 5.101,
+"t": 4.807,
 "vorn": 1
 },
 {
 "name": "wusch",
 "laut": -7,
-"t": 5.391
+"t": 4.827
 },
 {
 "name": "falsch",
 "laut": -5,
-"t": 5.891,
+"t": 5.247,
 "vorn": 1
+},
+{
+"name": "klick",
+"laut": -12,
+"t": 5.487,
+"optionen": {
+"hoehe": 1.5
+}
+},
+{
+"name": "klick",
+"laut": -11,
+"t": 5.627,
+"optionen": {
+"hoehe": 1.5
+}
+},
+{
+"name": "klick",
+"laut": -10,
+"t": 5.787,
+"optionen": {
+"hoehe": 1.5
+}
 },
 {
 "name": "wusch",
@@ -187,6 +211,14 @@
 "t": 12.366,
 "dauer": 2.0,
 "aus": 0.4
+},
+{
+"name": "vorbei",
+"laut": -3,
+"t": 12.311,
+"dauer": 1.1,
+"aus": 0.25,
+"vorn": 1
 },
 {
 "name": "vorbei",
@@ -421,6 +453,12 @@
 "name": "klick",
 "laut": -7,
 "t": 39.074
+},
+{
+"name": "glitzer",
+"laut": -10,
+"t": 32.027,
+"dauer": 0.7
 },
 {
 "name": "klick",
@@ -689,6 +727,38 @@
 "laut": -16,
 "t": 57.471,
 "dauer": 1.2
+},
+{
+"name": "boing",
+"laut": -8,
+"t": 53.281,
+"optionen": {
+"hoehe": 1.35
+}
+},
+{
+"name": "boing",
+"laut": -8,
+"t": 53.704,
+"optionen": {
+"hoehe": 1.1800000000000002
+}
+},
+{
+"name": "boing",
+"laut": -8,
+"t": 54.473,
+"optionen": {
+"hoehe": 1.01
+}
+},
+{
+"name": "boing",
+"laut": -8,
+"t": 54.88,
+"optionen": {
+"hoehe": 0.8400000000000001
+}
 },
 {
 "name": "schluckt",

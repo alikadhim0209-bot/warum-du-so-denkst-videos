@@ -25,23 +25,24 @@ def b(name,von,bis,laut,art=None,**o):
     if art: e['optionen']={'art':art}
     e.update(o); L.append(e)
 def m(name,von,bis,laut,**o): k(name,laut,von,d=round(bis-von,3),**o)
-um=w('umdreht'); hr=w('Henrik'); rast=w('Also'); im=w('Im'); dr=w('drückt'); z82=w('Zweiundachtzig'); sf=nach('fünfzig',z82); sog=w('Sogar'); sp=w('springt')+.02; land=sp+.62; pol=w('Eine'); ruhig=w('Ganz'); wed=w('wedelt'); sti=w('Stimmt'); fr=w('fragt'); vi=w('Villa'); j1=w('Jacht'); j2=w('Jacht',2); sb=w('schreibt'); dn=w('Dann'); r1=w('rattert'); r2=w('rattert',2); li=w('liest'); gr=w('Grinsen'); k1=w('kleiner'); k2=w('kleiner',2); zahl=w('Hunderteinundzwanzigtausend'); eu=nach('Euro',zahl); fi=nach('In',eu); wer=w('Wer'); zt=w('zahlt'); gen=w('Genau'); bek=w('bekam'); den=w('Den'); tr=w('trotzdem'); ein=w('eingerahmt'); nh=nach('nach',ein); hin=w('Hinter'); hu=w('hupt'); el=w('Elch',2)
+um=w('umdreht'); di=w('diesen'); hr=w('Henrik'); rast=w('Also'); im=w('Im'); dr=w('drückt'); z82=w('Zweiundachtzig'); sf=nach('fünfzig',z82); sog=w('Sogar'); sp=w('springt')+.02; land=sp+.62; pol=w('Eine'); ruhig=w('Ganz'); wed=w('wedelt'); sti=w('Stimmt'); fr=w('fragt'); vi=w('Villa'); j1=w('Jacht'); j2=w('Jacht',2); sb=w('schreibt'); dn=w('Dann'); r1=w('rattert'); r2=w('rattert',2); li=w('liest'); gr=w('Grinsen'); k1=w('kleiner'); k2=w('kleiner',2); zahl=w('Hunderteinundzwanzigtausend'); eu=nach('Euro',zahl); fi=nach('In',eu); wer=w('Wer'); zt=w('zahlt'); gen=w('Genau'); bek=w('bekam'); den=w('Den'); tr=w('trotzdem'); ein=w('eingerahmt'); nh=nach('nach',ein); hin=w('Hinter'); hu=w('hupt'); el=w('Elch',2)
 schlag=[zahl+.06+d for d in (0,.3,.6,.86,1.06,1.32,1.58)]+[eu+.03]
 # Betten je Ort
 b('vogelzwitschern',0,hr-.1,-19); b('wind',im,pol,-21); b('vogelzwitschern',sog-.1,zahl-.9,-20,seed=2); b('moewen',vi,sb,-22); b('vogelzwitschern',eu+1.2,bek-.05,-21,seed=3); b('wind',bek-.05,den-.1,-15,seed=2); b('fahrgeraeusch',nh-.1,E,-20); b('vogelzwitschern',nh-.1,E,-20,seed=1)
 # Musik: frech, Spannung, Stille vor der Zahl, schleichend, wieder frech
-m('m_frech',.5,um+.1,-19,aus=.08); m('m_frech',hr-.05,pol-.1,-19,aus=.5,seed=1); m('m_spannung',pol,fr,-20,ein=.5,aus=.5); m('m_schleich',fr,dn-.1,-20,ein=.4,aus=.4); m('m_spannung',dn,k2+.1,-18,ein=.5,aus=.5,seed=2); m('m_schleich',fi,gen-.1,-20,ein=.3,aus=.3); m('m_frech',den-.05,E-.05,-20,aus=.06,seed=2)
+m('m_frech',.5,di+.5,-19,aus=.05); m('m_frech',hr-.05,pol-.1,-19,aus=.5,seed=1); m('m_spannung',pol,fr,-20,ein=.5,aus=.5); m('m_schleich',fr,dn-.1,-20,ein=.4,aus=.4); m('m_spannung',dn,k2+.1,-18,ein=.5,aus=.5,seed=2); m('m_schleich',fi,gen-.1,-20,ein=.3,aus=.3); m('m_frech',den-.05,E-.05,-20,aus=.06,seed=2)
 # 1 Haken
-k('wusch',-6,0); k('kuss2',0,.12,vorn=1); k('mannlacht',-4,.5); k('lacht2',-6,w('sammelt')-.05); k('zettel',-4,w('sammelt')+.15); k('zettel2',-1,w('hier')-.02,vorn=1); k('wusch',-7,um-.05); k('falsch',-5,um+.45,vorn=1)
+k('wusch',-6,0); k('kuss2',0,.12,vorn=1); k('mannlacht',-4,.5); k('lacht2',-6,w('sammelt')-.05); k('zettel',-4,w('sammelt')+.15); k('zettel2',-1,di+.12,vorn=1); k('wusch',-7,di+.14); k('falsch',-5,di+.56,vorn=1)
+for i,d in enumerate((.3,.44,.6)): k('klick',-12+i,di+.5+d,h=1.5)
 # 2 Reich, Sofa, Garage
-k('wusch',-4,hr-.1); k('glitzer',-10,w('steinreich'),d=1.0); k('schein',-2,w('findet')+.02); k('rascheln',-5,w('Sofaritze')-.1); k('kassiert',-6,w('Sofaritze')+.35); k('klappt',-8,rast-.05); k('sport',-3,w('wo')-.1,d=2.0,aus=.4)
+k('wusch',-4,hr-.1); k('glitzer',-10,w('steinreich'),d=1.0); k('schein',-2,w('findet')+.02); k('rascheln',-5,w('Sofaritze')-.1); k('kassiert',-6,w('Sofaritze')+.35); k('klappt',-8,rast-.05); k('sport',-3,w('wo')-.1,d=2.0,aus=.4); k('vorbei',-3,rast+.9,d=1.1,aus=.25,vorn=1)
 # 3 Finnland
 k('vorbei',-3,im-.05,d=1.7,aus=.3); k('sport',-1,dr-.05,d=2.6,aus=.3); k('wusch',-7,z82-.1); k('mannlacht',-7,z82+.2); k('vorbei',1,sf-.62,d=2.0,aus=.4,vorn=1); k('metall',-7,sf+.3); k('laub',-3,sog+.1); k('schritte',-5,sog+.22,art='stein'); k('schritte',-5,sog+.42,art='stein',seed=2); k('wusch',-3,sp,h=.85); k('landung',0,land-.02,vorn=1); k('wucht',-8,land); k('laub',-4,land+.05); k('vorbei',-5,w('Seite')-.5,d=1.0,aus=.3); k('schnaubt',0,w('Seite')+.32,vorn=1)
 # 4 Halt
 k('klick',-6,w('winkt')); k('skid',-2,ruhig-1.1,vorn=1); k('bremsen',-7,ruhig-.2); k('lacht1',-5,wed-.1); k('schein',-3,wed+.1); k('schein',-5,wed+.5); k('schein',-4,sti-.15)
 # 5 Kulissen: knarren, klappen, federn
 for t,l in ((vi,-2),(j1,-2),(j2,0)): k('knarrt',l-5,t-.38,d=.4); k('kippt',l,t+.02,vorn=1); k('einschlag',l-7,t+.02,art='tief'); k('boing',l-9,t+.16)
-k('platschen',-7,j1+.1); k('platschen',-5,j2+.12); k('mannlacht',-8,j2+.3); k('schreibt',-1,sb-.05,d=1.7,vorn=1); k('klick',-7,sb+1.35)
+k('platschen',-7,j1+.1); k('platschen',-5,j2+.12); k('mannlacht',-8,j2+.3); k('schreibt',-1,sb-.05,d=1.7,vorn=1); k('klick',-7,sb+1.35); k('glitzer',-10,w('denn')-.1,d=.7)
 # 6 Drucker
 k('klick',-4,dn+.12); k('rattert',-3,dn+.25,d=r2-dn-.35); k('rattert',0,r2-.05,d=li-r2-.05,vorn=1,seed=1); k('zettel2',-7,r2+.1,d=.8); k('locher',-3,li-.12); k('zettel',-6,li+.2); k('schluckt',-1,k1+.5,vorn=1); k('herz2',-3,gr+.2,d=zahl-gr-.75,aus=.15); k('anstieg',-7,zahl-1.72,aus=.03)
 # 7 Die Zahl: acht Stempel, der letzte in drei Schichten, eingefrorene Zeit
@@ -49,6 +50,7 @@ for i,t in enumerate(schlag[:-1]): k('stempel',-1+i*.25,t,vorn=1,seed=i); k('ein
 t=schlag[-1]; k('stempel',3,t,vorn=1); k('wucht',0,t,vorn=1); k('bass',-3,t); k('schreck1',-1,t+.12,vorn=1); k('tauben',-3,eu-.45); k('fluegel',-7,eu-.1); k('glitzer',-8,t+.38,d=1.3); k('wusch',-6,t+.4,h=.6); k('fluegel',-7,t+1.9); k('glashell',-2,t+1.96+.12,vorn=1); k('glashell',-9,t+2.3,h=1.2)
 # 8 Antwort, Abschleppwagen
 k('zettel2',-9,fi-.05); k('schluckt',-5,nach('was',fi)+.5); k('motor',-7,wer-.2,d=3.6,art='lkw',ein=.4,aus=.5); k('hupekurz',-8,w('hat',1) if w('hat',1)>wer else nach('hat',wer)); k('knarrt',-7,zt+.1,d=.6); k('schreck2',-2,nach('Jacht',zt)-.05); k('moewen',-16,zt-.2,d=1.2)
+for i,q in enumerate((nach('was',fi)+.12,nach('verdienst',fi)+.02,nach('sagt',fi),nach('die',nach('sagt',fi))+.05)): k('boing',-8,q,h=1.35-.17*i)
 # 9 Zeitung
 k('schluckt',-4,gen+.9); k('wusch',-2,bek+.25); k('papier',-5,bek+.35,art='zeitung',d=.5); k('kippt',-2,bek+1.07,vorn=1); k('wucht',-10,bek+1.07); k('ding',-9,w('wirklich'))
 # 10 Rahmen und Schlange
