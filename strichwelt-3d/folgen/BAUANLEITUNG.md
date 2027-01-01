@@ -81,3 +81,4 @@ render_folge.sh macht bei `vorschau` zwei Dateien: arbeit/KURZ_gut.mp4 (gut, zum
 - Ellbogen springt: in einer Einstellung nur ein Vorzeichen. Offene Jacke verdeckt das Zeichen: Schrift schmaler.
 - Schreibt jemand ueber einen Schnitt hinweg: Schriftstand aus einer gemeinsamen Zeitfunktion, nicht je Einstellung neu.
 - Dampf oder Schatten sehen manchmal wie ein Fehler der Figur aus: erst die Ursache suchen.
+- Ich-Perspektive: Karte am Rand greifen, Daumen als eigenes Teil vorn. Blick aus dem Fenster: Kamera hoch und nah, sonst fehlt der Boden. Blitz: zwei ruhige, kein Flackern.
