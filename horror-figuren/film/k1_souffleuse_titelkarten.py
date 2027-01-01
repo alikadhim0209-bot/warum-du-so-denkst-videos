@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 B, EIN, AUS = sys.argv[1:4]; FPS = int(sys.argv[4]) if len(sys.argv) > 4 else 30
 S = '/tmp/dm-serif.ttf'; HIER = os.path.dirname(os.path.abspath(__file__))
 # (Einstellung, Beginn in der Einstellung, Dauer, kleine Zeile, grosse Zeilen, Mitte x, Mitte y, Groesse) in Bildanteilen von 1920 x 1080
-KARTEN = [(1, .15, 2.5, None, ['Sprich', 'NICHT', 'nach!'], .80, .36, 150), (13, .35, 2.3, 'Erster Akt', ['Die Regel'], .70, .22, 120), (36, .25, 2.3, 'Zweiter Akt', ['Kein Ausgang'], .66, .17, 120), (49, 1.25, 2.3, 'Dritter Akt', ['Ganz unten'], .81, .20, 120), (62, .15, 2.1, 'Letzter Akt', ['Die Hand'], .52, .17, 120)]
+KARTEN = [(1, .15, 2.5, None, ['Sprich', 'NICHT', 'nach!'], .80, .36, 150), (13, .35, 2.3, 'Erster Akt', ['Die Regel'], .70, .22, 120), (36, .25, 2.3, 'Zweiter Akt', ['Kein Ausgang'], .66, .17, 120), (49, 1.25, 2.3, 'Dritter Akt', ['Ganz unten'], .81, .20, 120), (62, .15, 2.1, 'Letzter Akt', ['Die Hand'], .432, .145, 92)]
 aus = lambda x: 1 - (1 - max(0, min(1, x)))**3
 def karte(im, k, s):
     nr, t0, d, klein, gross, mx, my, gr = k; W, H = im.size; q = W / 1920; rein = aus(s / .38); weg = aus((d - s) / .30) if s > d - .30 else 1
