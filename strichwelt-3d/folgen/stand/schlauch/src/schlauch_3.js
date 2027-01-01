@@ -13,15 +13,15 @@ const schieben = (plan) => ({ id: 'schieben', ab: plan.an('Kalle schiebt') - 0.0
   const tN = plan.an('Nichts') - 0.08, tU = plan.an('Über') - 0.08, tR = plan.an('Schieb ruhig') - 0.06, KX = 0, KZ = 7.5, AB = [S.ab + 1.15, tN + 0.16, tR + 0.5]; // hier rutschen die Fuesse weg
   const SP = AB.map((t0, k) => H.spritzer(o, { ort: [KX, VOLL, KZ], t0: t0 + 0.08, n: 34, v: [0, 2.3, -0.3], streu: 1.1, r: 0.03, boden: VOLL, seed: 4 + k, dauer: 0.1, farbe: 0xa8845a }));
   return { scene: o.scene, look: o.look, cam, zeige(t) {
-    const i = schnitte(cam, [[S.ab, [[S.ab, [-3.7, 1.5, 6.7], [0.35, 0.98, 8.25], 46], [tN, [-3.1, 1.35, 6.75], [0.35, 1.0, 8.25], 46]]],
-      [tN, [[tN, [-2.3, 1.35, 5.9], [0.3, 1.0, 7.85], 44], [tU, [-2.05, 1.3, 6.0], [0.3, 1.0, 7.85], 44]]],
+    const i = schnitte(cam, [[S.ab, [[S.ab, [-3.7, 1.5, 6.7], [0.35, 0.98, 8.02], 46], [tN, [-3.1, 1.35, 6.75], [0.35, 1.0, 8.0], 46]]],
+      [tN, [[tN, [-2.5, 1.35, 5.8], [0.3, 1.0, 7.72], 46], [tU, [-2.25, 1.3, 5.9], [0.3, 1.0, 7.72], 46]]],
       [tU, [[tU, [0.5, 1.55, 5.0], [0.55, 1.22, 8.9], 46], [tR, [0.55, 1.5, 5.5], [0.62, 1.28, 8.9], 46]]],
       [tR, [[tR, [-2.6, 1.5, 6.1], [0.4, 1.0, 8.2], 47], [S.bis, [-2.9, 1.6, 5.9], [0.4, 1.0, 8.2], 47]]]], t);
     const ru = AB.reduce((m, t0) => Math.max(m, weich(t0, t0 + 0.14, t) * (1 - weich(t0 + 0.4, t0 + 0.85, t))), 0), druck = 0.5 + 0.5 * Math.sin(t * 15);
     o.ring.zeige({ atmen: 1.4 }, t); F.zeige(VOLL, t, { h: 1.1, schaum: 1.2, ringe: [[KX, KZ, 0.42, 1.2 + ru], [KX, KZ, 0.5 + 0.8 * ru, ru]] }); hz(F, t, 0.5); SP.forEach((f) => f(t)); H.treibe(a.g, F, 7.5 + 0.2 * (t - S.ab), -1.2, t, { tief: 0.43, dreh: 0.9, l: 1.9, b: 0.8, kipp: [-0.05, 0] }); a.zeige({ licht: 1, blinker: 'warn' }, t);
     // Haende liegen oben auf der Schlauchkante; der Schlauch gibt nicht nach
-    const seite = i !== 2, h1 = new V(KX - 0.16, 0.8, 8.42), h2 = new V(KX + 0.2, 0.8, 8.46), H12 = seite ? [h1, h2] : [h2, h1];
-    kal.g.position.set(KX, RASEN - 0.02 - 0.3 * ru, KZ + 0.02 * druck - 0.1 * ru);
+    const seite = i !== 2, h1 = new V(KX - 0.2, 0.74, 8.42), h2 = new V(KX + 0.16, 0.78, 8.5), H12 = seite ? [h1, h2] : [h2, h1];
+    kal.g.position.set(KX, RASEN - 0.02 - 0.12 * ru, KZ - (i === 1 ? 0.34 : seite ? 0.16 : 0) + 0.02 * druck - 0.16 * ru);
     kal.zeige({ haltung: 'steht', beine: 'breit', neigung: seite ? 0.34 + 0.03 * druck : 0, schaut: i === 2 ? [KX + 3, 1.2, KZ - 0.5] : i === 1 && t > tN + 0.35 ? cam : [KX - 1.7, 1, KZ + 3], ...(i === 2 ? { arme: 'haengt' } : { hand: { l: { ziel: H12[0], vor: true, form: 'offen' }, r: { ziel: H12[1], vor: true, form: 'offen' } } }), gesicht: i === 2 ? { augen: 'halb', brauen: 'traurig', mund: 'offen' } : ru > 0.3 ? { augen: 'weit', brauen: 'hoch', mund: 'staunen' } : i === 1 ? { augen: 'zu', brauen: 'wuetend', mund: 'zaehne' } : { augen: 'weit', brauen: 'wuetend', mund: 'zaehne' }, schweiss: 0.9, nass: 1, stoss: 0.2 * Math.sin(t * 15), kopfneig: 0.05 * Math.sin(t * 17) }, cam, t);
     const red = Math.max(redet(plan, t, tU, plan.ende('hundert Tonnen Wasser')), redet(plan, t, tR, plan.ende('Schieb ruhig')));
     tom.g.position.set(0.95, 0.78, 9.0); tom.zeige({ haltung: 'sitzt', sitzhoehe: 0.02, arme: i === 2 ? { l: 'inhueften', r: 'haeltauf' } : 'verschraenkt', schaut: i === 2 && t > tU + 0.9 ? cam : [KX, 1.2, KZ], gesicht: i === 3 ? { augen: 'halb', brauen: 'frech', mund: 'grinsen' } : { augen: 'halb', brauen: 'normal', mund: 'laecheln' }, sprechen: red, nass: 0.9, kopfneig: 0.05 * Math.sin(t * 2.3) }, cam, t); o.zeige(t, cam);

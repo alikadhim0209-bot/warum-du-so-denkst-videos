@@ -1,9 +1,9 @@
 [
 {
-"name": "see",
+"name": "moewen",
 "von": 0,
 "bis": 24.596,
-"laut": -29,
+"laut": -25,
 "ein": 0.02
 },
 {
@@ -522,10 +522,10 @@
 "laut": -9
 },
 {
-"name": "see",
+"name": "moewen",
 "von": 27.354,
-"bis": 42.327,
-"laut": -31
+"bis": 37.409,
+"laut": -26
 },
 {
 "name": "klangteppich",
@@ -830,18 +830,10 @@
 "pan": -0.7
 },
 {
-"t": 33.911,
-"name": "einatmen",
-"laut": -7,
-"optionen": {
-"hoehe": 0.7
-}
-},
-{
-"t": 34.461,
-"name": "seufzer",
-"laut": -9,
-"dauer": 0.8
+"t": 33.579,
+"name": "gaehnen",
+"laut": -4,
+"dauer": 1.151
 },
 {
 "t": 34.5,
@@ -875,6 +867,12 @@
 "optionen": {
 "hoehe": 0.9
 }
+},
+{
+"name": "see",
+"von": 37.409,
+"bis": 42.327,
+"laut": -31
 },
 {
 "name": "klangteppich",
@@ -936,10 +934,10 @@
 "aus": 0.2
 },
 {
-"t": 40.379,
-"name": "seufzer",
-"laut": -14,
-"dauer": 0.6
+"t": 39.829,
+"name": "schnarchen",
+"laut": -5,
+"dauer": 1.4
 },
 {
 "t": 40.751,
@@ -1070,6 +1068,12 @@
 "hoehe": 0.8
 },
 "vorn": true
+},
+{
+"name": "moewen",
+"von": 45.582,
+"bis": 48.03,
+"laut": -25
 },
 {
 "t": 45.582,
@@ -1309,6 +1313,12 @@
 }
 },
 {
+"name": "moewen",
+"von": 51.695,
+"bis": 67.367,
+"laut": -25
+},
+{
 "name": "klangteppich",
 "von": 51.695,
 "bis": 60.334,
@@ -1318,9 +1328,16 @@
 }
 },
 {
+"t": 53.358,
+"name": "papier",
+"laut": -9,
+"dauer": 0.6,
+"seed": 0
+},
+{
 "t": 53.808,
 "name": "wusch",
-"laut": -13
+"laut": -15
 },
 {
 "t": 55.11,
@@ -1328,15 +1345,15 @@
 "laut": -5
 },
 {
-"t": 55.715,
-"name": "papier",
-"laut": -6,
-"seed": 0
+"t": 55.885,
+"name": "wusch",
+"laut": -10
 },
 {
-"t": 55.815,
-"name": "wusch",
-"laut": -13
+"t": 55.965,
+"name": "papier",
+"laut": -3,
+"seed": 0
 },
 {
 "t": 57.387,
@@ -1344,39 +1361,39 @@
 "laut": -10
 },
 {
-"t": 58.472,
+"t": 58.672,
 "name": "blaettern",
-"laut": -4,
+"laut": -3,
 "seed": 0
 },
 {
-"t": 58.972,
-"name": "aufprall",
-"laut": -12,
-"dauer": 0.3,
-"optionen": {
-"art": "dumpf"
-}
-},
-{
-"t": 59.726,
+"t": 59.102,
 "name": "plopp",
-"laut": -3,
+"laut": -5,
 "optionen": {
 "hoehe": 0.8
 }
 },
 {
-"t": 59.826,
-"name": "tada",
-"laut": -12,
-"dauer": 1.0
+"t": 59.696,
+"name": "aufprall",
+"laut": -3,
+"dauer": 0.4,
+"optionen": {
+"art": "dumpf"
+}
 },
 {
-"name": "see",
-"von": 60.334,
-"bis": 67.367,
-"laut": -29
+"t": 59.706,
+"name": "papier",
+"laut": -8,
+"dauer": 0.4
+},
+{
+"t": 59.826,
+"name": "tada",
+"laut": -14,
+"dauer": 1.0
 },
 {
 "name": "klangteppich",

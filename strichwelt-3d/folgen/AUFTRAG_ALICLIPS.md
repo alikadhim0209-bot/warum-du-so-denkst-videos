@@ -28,8 +28,14 @@ Ein Chat = ein Film. KURZ steht in deinem Auftrag, das Drehbuch in `neue_geschic
 - Ende direkt nach der Pointe, letztes Bild passt zum ersten, höchstens 1 s Nachlauf, kein schwarzes Bild.
 - Keine echten Marken, keine echten Personen, keine Waffen, keine toten Tiere, kein Blut.
 
+## Gelernt aus den ersten drei Filmen (29.12. bis 1.1.)
+- Kein Arm vor oder durch das Gesicht, auch nicht für ein Einzelbild: Ellenbogen nach außen, Gegenstände auf Brusthöhe oder tiefer. Sonst Arbeit mit einem Arm, der andere hängt.
+- Nie mehr als 3 s ohne Figur. Zeitung, Karte, Heft hält immer jemand in der Hand und reagiert darauf.
+- Einschub „gibt es wirklich“ höchstens 4 s, mit Handlung. Danach sofort zurück zur Pointe.
+- Szenen an Wörter binden, nie an feste Sekunden. Haken-Schrift beim Start höchstens 7 % Anlauf, sonst wächst sie über den Rand.
+
 ## Ton
-- Zusätzlich erlaubt: `reel-*.mp3` aus Claude-AI, `zentrale/sounds/` (alle von ElevenLabs, per `gh api` holen). Wechsel `reel-kamerablitz`, Spannung `reel-metall_anstieg` und danach kurz still, klappt/klappt nicht `reel-richtig`/`reel-falsch`, Witz `reel-bumm_witz`, vor der Auflösung `reel-bass_einschlag`. Höchstens 3 bis 5 je Film, nie denselben zweimal kurz hintereinander.
+- Zusätzlich erlaubt: die ganze Sammlung `zentrale/sounds/` in Claude-AI (per `gh api` holen), aber nur Dateien, bei denen in `index.json` unter `quelle` ElevenLabs steht. Dort zuerst suchen, bevor ein Geräusch auf die Fehlliste kommt. Nur in den Ton mischen: Die einzelnen Dateien nie in dieses öffentliche Repo legen (`ton/sounds` der Folge nicht pushen), die Namen in den KAMERAPLAN schreiben. Aus `reel-*`: Wechsel `reel-kamerablitz`, Spannung `reel-metall_anstieg` und danach kurz still, klappt/klappt nicht `reel-richtig`/`reel-falsch`, Witz `reel-bumm_witz`, vor der Auflösung `reel-bass_einschlag`. Höchstens 3 bis 5 je Film, nie denselben zweimal kurz hintereinander.
 - Übergänge, Anstiege und Musik in derselben Tonart. Die Stimmung wechselt, ohne dass die Musik neu anfängt.
 Etwa alle 3 bis 4 Sekunden ein deutliches Geräusch genau auf dem Bild, schwere Dinge in drei Schichten, vor dem Höhepunkt ansteigen, kurz fast still, dann der Schlag. Leises Bett je Ort. Die Musik wechselt mit der Geschichte und bleibt unter der Stimme. Ganze Mischung um −14 LUFS, Spitze höchstens −1 dBTP.
 
