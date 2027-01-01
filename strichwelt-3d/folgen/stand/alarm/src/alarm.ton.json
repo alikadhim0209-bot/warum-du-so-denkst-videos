@@ -1,0 +1,1224 @@
+[
+{
+"name": "raumton",
+"von": 0,
+"bis": 63.667,
+"laut": -35
+},
+{
+"name": "vogelzwitschern",
+"von": 0,
+"bis": 20.515,
+"laut": -32
+},
+{
+"name": "klangteppich",
+"von": 0,
+"bis": 5.889,
+"laut": -22,
+"ein": 0.05,
+"optionen": {
+"art": "treibend"
+}
+},
+{
+"t": 0,
+"name": "klebeband",
+"laut": -5,
+"dauer": 0.7
+},
+{
+"t": 0.1,
+"name": "schritte",
+"laut": -9,
+"dauer": 0.5
+},
+{
+"t": 0.45,
+"name": "metall",
+"laut": -10,
+"dauer": 0.4
+},
+{
+"t": 0.976,
+"name": "ding",
+"laut": -9
+},
+{
+"t": 2.024,
+"name": "sirene",
+"laut": -10,
+"dauer": 0.7
+},
+{
+"t": 2.074,
+"name": "einschlag",
+"laut": -6,
+"dauer": 0.6,
+"optionen": {
+"art": "tief"
+},
+"vorn": true
+},
+{
+"t": 2.809,
+"name": "wusch",
+"laut": -8
+},
+{
+"t": 3.019,
+"name": "lecken",
+"laut": -8,
+"dauer": 0.5
+},
+{
+"t": 3.634,
+"name": "boing",
+"laut": -10
+},
+{
+"t": 4.32,
+"name": "wusch",
+"laut": -12
+},
+{
+"t": 5.004,
+"name": "glitzer",
+"laut": -13,
+"dauer": 0.6
+},
+{
+"name": "klangteppich",
+"von": 5.889,
+"bis": 10.386,
+"laut": -22,
+"optionen": {
+"art": "verspielt"
+}
+},
+{
+"t": 5.889,
+"name": "wusch",
+"laut": -10
+},
+{
+"t": 5.989,
+"name": "metall",
+"laut": -11,
+"dauer": 0.3,
+"optionen": {
+"hoehe": 1.5
+}
+},
+{
+"t": 6.459,
+"name": "kuss",
+"laut": -10
+},
+{
+"t": 7.358,
+"name": "kasse",
+"laut": -6,
+"dauer": 0.8,
+"vorn": true
+},
+{
+"t": 7.548,
+"name": "glitzer",
+"laut": -10,
+"dauer": 0.9
+},
+{
+"t": 7.992,
+"name": "wusch",
+"laut": -11
+},
+{
+"t": 8.352,
+"name": "holzklotz",
+"laut": -9
+},
+{
+"t": 8.891,
+"name": "holzklotz",
+"laut": -9,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 9.595,
+"name": "wusch",
+"laut": -12
+},
+{
+"t": 9.879,
+"name": "oma_hm",
+"laut": -12,
+"optionen": {
+"hoehe": 1.5
+}
+},
+{
+"name": "klangteppich",
+"von": 10.386,
+"bis": 16.545,
+"laut": -20,
+"optionen": {
+"art": "treibend"
+}
+},
+{
+"t": 10.386,
+"name": "donner",
+"laut": -9,
+"dauer": 1.2,
+"vorn": true
+},
+{
+"t": 10.406,
+"name": "einschlag",
+"laut": -5,
+"dauer": 0.8,
+"optionen": {
+"art": "tief"
+}
+},
+{
+"t": 11.082,
+"name": "schreck",
+"laut": -11,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 12.006,
+"name": "wusch",
+"laut": -10
+},
+{
+"t": 12.383,
+"name": "einschlag",
+"laut": -3,
+"dauer": 1.0,
+"optionen": {
+"art": "tief"
+},
+"vorn": true
+},
+{
+"t": 12.413,
+"name": "metall",
+"laut": -5,
+"dauer": 0.9
+},
+{
+"t": 13.138,
+"name": "ding",
+"laut": -9
+},
+{
+"t": 14.098,
+"name": "seufzer",
+"laut": -9,
+"dauer": 0.5
+},
+{
+"t": 14.474,
+"name": "klebeband",
+"laut": -3,
+"dauer": 0.7,
+"vorn": true
+},
+{
+"t": 14.874,
+"name": "klebeband",
+"laut": -6,
+"dauer": 0.4,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 15.359,
+"name": "hammer",
+"laut": -6,
+"dauer": 0.3
+},
+{
+"t": 15.529,
+"name": "kameraverschluss",
+"laut": -6
+},
+{
+"t": 15.933,
+"name": "sirene",
+"laut": -4,
+"dauer": 0.7,
+"vorn": true
+},
+{
+"t": 15.963,
+"name": "einschlag",
+"laut": -7,
+"dauer": 0.5,
+"optionen": {
+"art": "tief"
+}
+},
+{
+"name": "klangteppich",
+"von": 16.545,
+"bis": 21.662,
+"laut": -21,
+"optionen": {
+"art": "verspielt"
+}
+},
+{
+"t": 16.545,
+"name": "wusch",
+"laut": -10
+},
+{
+"t": 17.184,
+"name": "plopp",
+"laut": -9,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"t": 17.344,
+"name": "plopp",
+"laut": -9,
+"optionen": {
+"hoehe": 0.9
+}
+},
+{
+"t": 17.504,
+"name": "plopp",
+"laut": -9,
+"optionen": {
+"hoehe": 1.0
+}
+},
+{
+"t": 17.664,
+"name": "plopp",
+"laut": -9,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"t": 17.824,
+"name": "plopp",
+"laut": -9,
+"optionen": {
+"hoehe": 1.2000000000000002
+}
+},
+{
+"t": 17.984,
+"name": "plopp",
+"laut": -9,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 18.144,
+"name": "plopp",
+"laut": -9,
+"optionen": {
+"hoehe": 1.4000000000000001
+}
+},
+{
+"t": 18.414,
+"name": "metall",
+"laut": -11,
+"dauer": 0.3,
+"optionen": {
+"hoehe": 1.6
+}
+},
+{
+"t": 18.888,
+"name": "loeffel",
+"laut": -5,
+"dauer": 0.4
+},
+{
+"t": 19.188,
+"name": "loeffel",
+"laut": -7,
+"dauer": 0.3,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 19.233,
+"name": "ding",
+"laut": -10
+},
+{
+"t": 19.701,
+"name": "platschen",
+"laut": -7,
+"dauer": 0.5
+},
+{
+"t": 20.047,
+"name": "glibber",
+"laut": -9,
+"dauer": 0.5
+},
+{
+"t": 20.197,
+"name": "kinderlachen",
+"laut": -11,
+"dauer": 0.6
+},
+{
+"name": "grillen",
+"von": 20.515,
+"bis": 29.333,
+"laut": -27
+},
+{
+"t": 20.515,
+"name": "wusch",
+"laut": -13,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"t": 20.615,
+"name": "glitzer",
+"laut": -10,
+"dauer": 1.0
+},
+{
+"t": 21.104,
+"name": "schnappen",
+"laut": -16
+},
+{
+"t": 21.154,
+"name": "seufzer",
+"laut": -12,
+"dauer": 0.5
+},
+{
+"name": "klangteppich",
+"von": 21.662,
+"bis": 25.433,
+"laut": -19,
+"aus": 0.1,
+"optionen": {
+"art": "spannung"
+}
+},
+{
+"t": 21.662,
+"name": "wusch",
+"laut": -13,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"t": 21.962,
+"name": "knarzen",
+"laut": -12,
+"dauer": 0.4
+},
+{
+"t": 22.588,
+"name": "wusch",
+"laut": -7,
+"dauer": 0.5,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"t": 22.938,
+"name": "einschlag",
+"laut": -13,
+"dauer": 0.4,
+"optionen": {
+"art": "tief"
+}
+},
+{
+"t": 23.229,
+"name": "kette",
+"laut": -9,
+"dauer": 1.0
+},
+{
+"t": 23.379,
+"name": "schlurf",
+"laut": -8,
+"dauer": 0.7
+},
+{
+"t": 23.753,
+"name": "boing",
+"laut": -8,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"t": 24.308,
+"name": "herz",
+"laut": -7,
+"dauer": 0.35
+},
+{
+"t": 24.358,
+"name": "luftholen",
+"laut": -12,
+"dauer": 0.5
+},
+{
+"t": 24.668,
+"name": "herz",
+"laut": -6,
+"dauer": 0.35
+},
+{
+"t": 25.028,
+"name": "herz",
+"laut": -5,
+"dauer": 0.35
+},
+{
+"t": 25.121,
+"name": "knarzen",
+"laut": -13,
+"dauer": 0.3,
+"optionen": {
+"hoehe": 1.4
+}
+},
+{
+"t": 25.388,
+"name": "herz",
+"laut": -4,
+"dauer": 0.35
+},
+{
+"t": 25.733,
+"name": "sirene",
+"laut": 0,
+"dauer": 1.5,
+"vorn": true
+},
+{
+"t": 25.733,
+"name": "einschlag",
+"laut": -1,
+"dauer": 1.0,
+"optionen": {
+"art": "tief"
+},
+"vorn": true
+},
+{
+"t": 25.753,
+"name": "schreck",
+"laut": -5
+},
+{
+"name": "klangteppich",
+"von": 25.833,
+"bis": 29.333,
+"laut": -19,
+"ein": 0.03,
+"aus": 0.15,
+"optionen": {
+"art": "treibend"
+}
+},
+{
+"t": 26.238,
+"name": "schritte",
+"laut": -5,
+"dauer": 0.2
+},
+{
+"t": 26.378,
+"name": "schritte",
+"laut": -5,
+"dauer": 0.2
+},
+{
+"t": 26.388,
+"name": "sirene",
+"laut": -9,
+"dauer": 1.0
+},
+{
+"t": 26.518,
+"name": "schritte",
+"laut": -5,
+"dauer": 0.2
+},
+{
+"t": 26.658,
+"name": "schritte",
+"laut": -5,
+"dauer": 0.2
+},
+{
+"t": 26.798,
+"name": "schritte",
+"laut": -5,
+"dauer": 0.2
+},
+{
+"t": 27.239,
+"name": "wusch",
+"laut": -7
+},
+{
+"t": 27.319,
+"name": "klebeband",
+"laut": -3,
+"dauer": 0.8,
+"vorn": true
+},
+{
+"t": 27.369,
+"name": "einschlag",
+"laut": -5,
+"dauer": 0.7,
+"optionen": {
+"art": "tief"
+}
+},
+{
+"t": 27.896,
+"name": "klebeband",
+"laut": -5,
+"dauer": 0.6,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"t": 28.473,
+"name": "boing",
+"laut": -8
+},
+{
+"t": 28.823,
+"name": "seufzer",
+"laut": -7,
+"dauer": 0.5
+},
+{
+"name": "vogelzwitschern",
+"von": 29.333,
+"bis": 48.434,
+"laut": -32
+},
+{
+"name": "klangteppich",
+"von": 29.333,
+"bis": 38.095,
+"laut": -24,
+"optionen": {
+"art": "ruhig"
+}
+},
+{
+"t": 29.333,
+"name": "tuer_auf",
+"laut": -9,
+"dauer": 0.5
+},
+{
+"t": 29.633,
+"name": "schritte",
+"laut": -9,
+"dauer": 0.6
+},
+{
+"t": 30.386,
+"name": "klebeband",
+"laut": -5,
+"dauer": 0.5
+},
+{
+"t": 30.736,
+"name": "rascheln",
+"laut": -9,
+"dauer": 0.3
+},
+{
+"t": 31.127,
+"name": "wusch",
+"laut": -11
+},
+{
+"t": 31.407,
+"name": "schnappen",
+"laut": -6
+},
+{
+"t": 31.637,
+"name": "klick",
+"laut": -9
+},
+{
+"t": 32.015,
+"name": "wusch",
+"laut": -14
+},
+{
+"t": 33.159,
+"name": "glitzer",
+"laut": -15,
+"dauer": 0.6
+},
+{
+"t": 34.699,
+"name": "ding",
+"laut": -13
+},
+{
+"t": 35.082,
+"name": "wusch",
+"laut": -13
+},
+{
+"t": 35.809,
+"name": "boing",
+"laut": -11,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 36.733,
+"name": "oma_hm",
+"laut": -13,
+"optionen": {
+"hoehe": 1.5
+}
+},
+{
+"t": 37.273,
+"name": "wusch",
+"laut": -13
+},
+{
+"t": 37.493,
+"name": "malen",
+"laut": -4,
+"dauer": 0.8
+},
+{
+"name": "klangteppich",
+"von": 38.095,
+"bis": 41.886,
+"laut": -22,
+"optionen": {
+"art": "spannung"
+}
+},
+{
+"t": 38.095,
+"name": "plopp",
+"laut": -9
+},
+{
+"t": 38.345,
+"name": "ding",
+"laut": -12
+},
+{
+"t": 39.076,
+"name": "wusch",
+"laut": -8
+},
+{
+"t": 39.186,
+"name": "donner",
+"laut": -10,
+"dauer": 1.2
+},
+{
+"t": 39.546,
+"name": "einschlag",
+"laut": -4,
+"dauer": 0.9,
+"optionen": {
+"art": "tief"
+},
+"vorn": true
+},
+{
+"t": 41.029,
+"name": "wusch",
+"laut": -11
+},
+{
+"t": 41.439,
+"name": "oma_hm",
+"laut": -12,
+"optionen": {
+"hoehe": 1.4
+}
+},
+{
+"name": "klangteppich",
+"von": 41.886,
+"bis": 43.678,
+"laut": -20,
+"optionen": {
+"art": "treibend"
+}
+},
+{
+"t": 41.886,
+"name": "wusch",
+"laut": -7,
+"dauer": 0.6
+},
+{
+"t": 42.957,
+"name": "tada",
+"laut": -4,
+"dauer": 1.1,
+"vorn": true
+},
+{
+"t": 42.957,
+"name": "einschlag",
+"laut": -6,
+"dauer": 0.8,
+"optionen": {
+"art": "tief"
+}
+},
+{
+"t": 43.107,
+"name": "glitzer",
+"laut": -7,
+"dauer": 1.0
+},
+{
+"name": "klangteppich",
+"von": 43.678,
+"bis": 48.434,
+"laut": -24,
+"optionen": {
+"art": "ruhig"
+}
+},
+{
+"t": 43.678,
+"name": "wusch",
+"laut": -13
+},
+{
+"t": 43.978,
+"name": "schritte",
+"laut": -14,
+"dauer": 0.4
+},
+{
+"t": 44.576,
+"name": "plopp",
+"laut": -9,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"t": 45.42,
+"name": "holzklotz",
+"laut": -11
+},
+{
+"t": 45.747,
+"name": "wusch",
+"laut": -13
+},
+{
+"t": 46.654,
+"name": "sturzpfeifen",
+"laut": -15,
+"dauer": 0.9
+},
+{
+"t": 47.674,
+"name": "seufzer",
+"laut": -5,
+"dauer": 0.7
+},
+{
+"t": 48.024,
+"name": "plopp",
+"laut": -11,
+"optionen": {
+"hoehe": 0.6
+}
+},
+{
+"name": "gemurmel",
+"von": 48.434,
+"bis": 55.806,
+"laut": -30
+},
+{
+"name": "klangteppich",
+"von": 48.434,
+"bis": 55.806,
+"laut": -22,
+"optionen": {
+"art": "verspielt"
+}
+},
+{
+"t": 48.434,
+"name": "wusch",
+"laut": -11
+},
+{
+"t": 49.731,
+"name": "ding",
+"laut": -9
+},
+{
+"t": 50.095,
+"name": "stempel",
+"laut": -4,
+"vorn": true
+},
+{
+"t": 50.652,
+"name": "wusch",
+"laut": -12
+},
+{
+"t": 50.652,
+"name": "papier",
+"laut": -7,
+"dauer": 0.15,
+"optionen": {
+"hoehe": 1.0
+}
+},
+{
+"t": 50.782,
+"name": "papier",
+"laut": -7,
+"dauer": 0.15,
+"optionen": {
+"hoehe": 1.06
+}
+},
+{
+"t": 50.912,
+"name": "papier",
+"laut": -7,
+"dauer": 0.15,
+"optionen": {
+"hoehe": 1.12
+}
+},
+{
+"t": 51.042,
+"name": "papier",
+"laut": -7,
+"dauer": 0.15,
+"optionen": {
+"hoehe": 1.18
+}
+},
+{
+"t": 51.172,
+"name": "papier",
+"laut": -7,
+"dauer": 0.15,
+"optionen": {
+"hoehe": 1.24
+}
+},
+{
+"t": 51.302,
+"name": "papier",
+"laut": -7,
+"dauer": 0.15,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 51.408,
+"name": "schritte",
+"laut": -9,
+"dauer": 0.7
+},
+{
+"t": 51.856,
+"name": "kichern",
+"laut": -8,
+"dauer": 0.7
+},
+{
+"t": 52.639,
+"name": "wusch",
+"laut": -11
+},
+{
+"t": 52.789,
+"name": "kinderlachen",
+"laut": -10,
+"dauer": 0.9
+},
+{
+"t": 52.939,
+"name": "metall",
+"laut": -13,
+"dauer": 0.4
+},
+{
+"t": 53.14,
+"name": "ding",
+"laut": -10
+},
+{
+"t": 53.721,
+"name": "boing",
+"laut": -12,
+"dauer": 0.3,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"t": 54.171,
+"name": "boing",
+"laut": -12,
+"dauer": 0.3,
+"optionen": {
+"hoehe": 0.9
+}
+},
+{
+"t": 54.621,
+"name": "boing",
+"laut": -12,
+"dauer": 0.3,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"t": 55.071,
+"name": "boing",
+"laut": -12,
+"dauer": 0.3,
+"optionen": {
+"hoehe": 0.9
+}
+},
+{
+"t": 55.248,
+"name": "tada",
+"laut": -10,
+"dauer": 0.8
+},
+{
+"name": "grillen",
+"von": 55.806,
+"bis": 63.667,
+"laut": -29
+},
+{
+"name": "klangteppich",
+"von": 55.806,
+"bis": 59.859,
+"laut": -22,
+"optionen": {
+"art": "ruhig"
+}
+},
+{
+"t": 55.806,
+"name": "wusch",
+"laut": -13
+},
+{
+"t": 56.106,
+"name": "oma_hm",
+"laut": -13,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"t": 56.97,
+"name": "klebeband",
+"laut": -6,
+"dauer": 0.35
+},
+{
+"t": 57.27,
+"name": "abstellen",
+"laut": -5
+},
+{
+"t": 58.074,
+"name": "loeffel",
+"laut": -11,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"t": 58.539,
+"name": "wusch",
+"laut": -9
+},
+{
+"t": 58.599,
+"name": "einschlag",
+"laut": -7,
+"dauer": 0.5,
+"optionen": {
+"art": "tief"
+}
+},
+{
+"t": 59.453,
+"name": "kichern",
+"laut": -10,
+"dauer": 0.5,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"name": "klangteppich",
+"von": 59.859,
+"bis": 61.414,
+"laut": -19,
+"aus": 0.1,
+"optionen": {
+"art": "spannung"
+}
+},
+{
+"t": 59.859,
+"name": "wusch",
+"laut": -14,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"t": 59.909,
+"name": "kette",
+"laut": -10,
+"dauer": 0.8
+},
+{
+"t": 60.327,
+"name": "schlurf",
+"laut": -10,
+"dauer": 0.5
+},
+{
+"t": 60.677,
+"name": "knirschen",
+"laut": -8,
+"dauer": 0.3
+},
+{
+"t": 61.037,
+"name": "wusch",
+"laut": -9
+},
+{
+"t": 61.664,
+"name": "schalter",
+"laut": -1,
+"vorn": true
+},
+{
+"t": 61.684,
+"name": "sirene",
+"laut": -3,
+"dauer": 0.8,
+"vorn": true
+},
+{
+"t": 61.694,
+"name": "einschlag",
+"laut": -5,
+"dauer": 0.8,
+"optionen": {
+"art": "tief"
+}
+},
+{
+"name": "klangteppich",
+"von": 61.764,
+"bis": 63.367,
+"laut": -21,
+"ein": 0.03,
+"optionen": {
+"art": "verspielt"
+}
+},
+{
+"t": 62.114,
+"name": "schreck",
+"laut": -7,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"t": 62.464,
+"name": "kichern",
+"laut": -7,
+"dauer": 0.6
+},
+{
+"t": 62.664,
+"name": "oma_hm",
+"laut": -11,
+"optionen": {
+"hoehe": 0.75
+}
+},
+{
+"t": 63.014,
+"name": "knirschen",
+"laut": -9,
+"dauer": 0.25
+},
+{
+"t": 63.114,
+"name": "boing",
+"laut": -8,
+"optionen": {
+"hoehe": 0.8
+}
+}
+]

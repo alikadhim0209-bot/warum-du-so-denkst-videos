@@ -94,3 +94,11 @@ Weggelassen: der zweite Teil der Zweihundert-Stunden-Erklärung, die Studie zum 
 **Beschreibung:** Omas Torte hat ein Loch, genau in der Form von Lilli. „Das war der Hund!“, sagt sie, mit einer Kirsche auf dem Kopf. Und Papa? Der feiert. Denn für so eine Lüge muss ein kleiner Kopf drei Sachen auf einmal schaffen. (Die Geschichte ist erfunden. Echt ist der Versuch: Angela Evans und Kang Lee baten 2013 Kinder zwischen zwei und drei Jahren, nicht nach einem Spielzeug zu gucken. Etwa vier von fünf guckten trotzdem. Kinder, die danach flunkerten, schnitten bei Denkaufgaben oft besser ab.)
 **Erster Kommentar:** Was war die schlechteste Ausrede, die dir ein Kind erzählt hat? 🎂 Schreib sie in die Kommentare! Lass ein Like da, teile das Video mit allen Eltern, die du kennst, und abonniere den Kanal.
 **Titelbild:** Bild aus dem Film (Sekunde 1). Text: „DAS WAR DER HUND!“
+
+---
+
+## alarm (01.01.2027, Hochformat, 1:04, für Die Psyche, Stimme fehlt noch)
+**Titel:** Alarmanlage gegen einen FÜNFJÄHRIGEN. Oma flüstert nur.
+**Beschreibung:** Papa sichert seinen Roboter mit Absperrband, Kamera und Sirene. Sein Gegner ist fünf. Dann kommt Oma, räumt alles weg und sagt nur leise: „Lass den lieber stehen.“ Warum das oft besser klappt als jede Drohung, siehst du hier. (Die Geschichte ist erfunden. Echt sind die Versuche: Elliot Aronson und Merrill Carlsmith zeigten 1963, dass Kinder ein verbotenes Spielzeug nach einer milden Warnung oft weniger toll finden. Jonathan Freedman nahm 1965 einen Roboter: Wochen später ließen ihn die mild gewarnten Kinder viel öfter stehen.)
+**Erster Kommentar:** Was war bei euch zu Hause streng verboten und genau deshalb so spannend? 🤖 Schreib es in die Kommentare! Lass ein Like da, teile das Video mit deinen Eltern und abonniere den Kanal.
+**Titelbild:** Bild aus dem Film (Sekunde 0,45). Text: „GEGEN EIN KIND?!“
