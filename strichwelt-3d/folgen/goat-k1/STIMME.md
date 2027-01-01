@@ -1,6 +1,6 @@
 # Trading.Goat K1: so kommt die Stimme hinein
 
-Stand 1.1.2027: Alle neun Filme sind im Bild fertig, geprüft und stumm verlinkt (`zentrale/tausch/produktion-k1.md`).
+Stand 1.1.2027: Die neun Filme der ersten Runde sind im Bild fertig, geprüft und stumm verlinkt (`zentrale/tausch/produktion-k1.md`).
 Die Sprecherspur ist überall Stille. Nur ElevenLabs, bezahltes Konto, keine andere Stimme, kein Gratis-Guthaben.
 
 Je Film (KURZ), im Ordner `strichwelt-3d/folgen`:
@@ -22,5 +22,15 @@ Je Film (KURZ), im Ordner `strichwelt-3d/folgen`:
 | zweitausend | 73 | Blickdrehungen bleiben ruhig genug |
 | muenzmeilen | 71 | Lautstärke der Geräusche |
 | klopapier | 73 | Musik und Raumton haben feste Länge |
+
+Zweite Runde (die betonte Fassung mit den Klammern steht im Feld `enno` in `stand/KURZ/src/KURZ.text.json`):
+
+| KURZ | Länge s | Nach der Stimme besonders prüfen |
+|---|---|---|
+| kampfjet | 80 | Gesamtlautstärke ist mit -33 LUFS leiser als bei den anderen |
+| kleingedruckt | 84 | nach Schritt 3 zuerst `python3 kleingedruckt_ton.py` in `arbeit/kleingedruckt/ton` |
+| pfaendung | 78 | ebenso mit `pfaendung_ton.py` |
+| zwoelfdollar | 86 | ebenso mit `zwoelfdollar_ton.py` |
+| staubsauger | 305 | ebenso mit `staubsauger_ton.py`; quer, lang, 1920x1080 |
 
 Offen: Den Ton hat noch niemand angehört, nur gemessen.
