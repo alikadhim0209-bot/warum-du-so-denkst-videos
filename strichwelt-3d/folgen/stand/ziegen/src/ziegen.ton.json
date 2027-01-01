@@ -8,7 +8,7 @@
 {
 "name": "wind",
 "von": 29.1,
-"bis": 57.6,
+"bis": 53.388,
 "laut": -12,
 "ein": 1.2
 },
@@ -22,8 +22,8 @@
 },
 {
 "name": "wind",
-"von": 57.6,
-"bis": 62.5,
+"von": 53.388,
+"bis": 58.278,
 "laut": -15
 },
 {
@@ -34,8 +34,8 @@
 },
 {
 "name": "vogelzwitschern",
-"von": 57.7,
-"bis": 70.63,
+"von": 53.388,
+"bis": 66.4333,
 "laut": -20,
 "seed": 3
 },
@@ -71,8 +71,8 @@
 },
 {
 "name": "klangteppich",
-"von": 50.3,
-"bis": 62.4,
+"von": 50.438,
+"bis": 58.278,
 "laut": -21,
 "optionen": {
 "art": "ruhig"
@@ -81,8 +81,8 @@
 },
 {
 "name": "klangteppich",
-"von": 62.5,
-"bis": 70.63,
+"von": 58.278,
+"bis": 66.4333,
 "laut": -21,
 "optionen": {
 "art": "verspielt"
@@ -460,7 +460,7 @@
 "name": "schritte",
 "laut": -6,
 "wort": "Bodo",
-"nr": 3,
+"nr": 2,
 "versatz": 0,
 "optionen": {
 "art": "stein"
@@ -661,54 +661,30 @@
 "versatz": 0.35
 },
 {
-"name": "kauen",
-"laut": -5,
-"t": 50.4
-},
-{
-"name": "zischen",
-"laut": -8,
-"wort": "Trockenes",
-"nr": 1,
-"versatz": 0,
-"dauer": 0.9
-},
-{
-"name": "papier",
-"laut": -3,
-"wort": "Papier",
-"nr": 1,
-"versatz": 0
-},
-{
 "name": "wusch",
 "laut": -5,
-"wort": "Papier",
-"nr": 1,
-"versatz": 0.2,
+"t": 50.438,
 "optionen": {
 "hoehe": 0.8
 }
 },
 {
+"name": "zischen",
+"laut": -8,
+"t": 50.438,
+"dauer": 1.0
+},
+{
 "name": "kauen",
-"laut": -3,
-"wort": "Kahle",
+"laut": -4,
+"wort": "haben",
 "nr": 1,
 "versatz": 0,
 "seed": 1
 },
 {
-"name": "dampf",
-"laut": -2,
-"wort": "nicht",
-"nr": 1,
-"versatz": -0.05,
-"dauer": 1.0
-},
-{
 "name": "schritte",
-"laut": -5,
+"laut": -7,
 "wort": "Ziegen",
 "nr": 2,
 "versatz": 0,
@@ -717,39 +693,32 @@
 }
 },
 {
-"name": "kauen",
-"laut": -5,
-"wort": "Essen",
-"nr": 1,
-"versatz": -0.35
-},
-{
-"name": "schnappen",
-"laut": 0,
-"wort": "weggefressen",
-"nr": 1,
-"versatz": 0
-},
-{
 "name": "dampf",
-"laut": -5,
+"laut": -2,
 "wort": "weggefressen",
 "nr": 1,
-"versatz": 0.1,
-"dauer": 0.8
+"versatz": 0,
+"dauer": 0.9
+},
+{
+"name": "kauen",
+"laut": -3,
+"wort": "weggefressen",
+"nr": 1,
+"versatz": 0.25
 },
 {
 "name": "tada",
 "laut": -7,
 "wort": "weggefressen",
 "nr": 1,
-"versatz": 0.3,
+"versatz": 0.35,
 "dauer": 0.9
 },
 {
 "name": "hubschrauber",
 "laut": -9,
-"t": 57.8,
+"t": 53.538,
 "dauer": 2.6,
 "ein": 0.5,
 "aus": 0.8
@@ -780,7 +749,7 @@
 "name": "platschen",
 "laut": -3,
 "wort": "Bodo",
-"nr": 4,
+"nr": 3,
 "versatz": -0.1
 },
 {
@@ -833,7 +802,7 @@
 {
 "name": "seufzer",
 "laut": -3,
-"t": 69.75,
+"t": 65.5333,
 "vorn": 1
 }
 ]
