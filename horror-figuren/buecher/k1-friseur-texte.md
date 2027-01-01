@@ -12,4 +12,4 @@ Was würdest du ihr antworten?
 **Erster Kommentar (anheften):**
 Schaut euch das Terminblatt an. Und warum steckt der Schlüssel von innen?
 
-**Titelbild (1080 x 1920, Schrift DM Serif Display, frei nach OFL):** TITELBILDLINK
+**Titelbild (1080 x 1920, Schrift DM Serif Display, frei nach OFL):** https://raw.githubusercontent.com/alikadhim0209-bot/fertige-videos/29d1cb7667e44b5ed5e57e4b9b2f5fe1043db048/horror-k1/friseur-titelbild.jpg
