@@ -1,0 +1,59 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 2.0,
+ "held": {
+  "besetzung": {}
+ },
+ "saetze": [
+  {
+   "text": "Er verkauft seine Schwester. Für zwei Euro! Und Oma holt schon den Geldbeutel.",
+   "enno": "[amazed] Er verkauft seine SCHWESTER. [laughs] Für ZWEI Euro! [amused] Und OMA holt schon den Geldbeutel."
+  },
+  {
+   "text": "Max hat genug. Emma singt. Beim Essen. Beim Zähneputzen. Sogar auf dem Klo!",
+   "enno": "[annoyed] Max hat GENUG. Emma SINGT. Beim Essen. Beim Zähneputzen. [exasperated] Sogar auf dem KLO!"
+  },
+  {
+   "text": "Also malt er ein Schild: Schwester. Zwei Euro. Fast neu.",
+   "enno": "[mischievously] Also malt er ein Schild: SCHWESTER. Zwei Euro. [laughs] Fast NEU."
+  },
+  {
+   "text": "Oma prüft die Ware. Sie guckt Emma in die Ohren. Sie prüft die Zähne. „Nehm ich!“",
+   "enno": "[seriously] Oma prüft die WARE. [amused] Sie guckt Emma in die OHREN. Sie prüft die ZÄHNE. [decisively] „NEHM ich!“"
+  },
+  {
+   "text": "Zwei Euro! Max kauft ein riesiges Eis. Endlich Ruhe.",
+   "enno": "[excited] ZWEI Euro! Max kauft ein RIESIGES Eis. [relieved] Endlich RUHE."
+  },
+  {
+   "text": "Um drei: herrlich. Um vier: Sein Turm fällt um. Keiner lacht. Um fünf erzählt er einen Witz. Dem Goldfisch.",
+   "enno": "[happily] Um drei: HERRLICH. [uneasy] Um vier: Sein Turm fällt um. Keiner LACHT. [sad] Um fünf erzählt er einen Witz. [deadpan] Dem GOLDFISCH."
+  },
+  {
+   "text": "Abends steht er vor Emmas leerem Bett. Und singt ganz leise ihr blödes Lied.",
+   "enno": "[softly] Abends steht er vor Emmas LEEREM Bett. [whispers] Und singt ganz leise ihr blödes Lied."
+  },
+  {
+   "text": "Da rennt er los. Im Schlafanzug! „Oma! Ich will sie zurück!“ Oma guckt aufs Preisschild. „Fünfzig Euro.“",
+   "enno": "[urgent] Da RENNT er los. Im SCHLAFANZUG! [desperate] „Oma! Ich will sie ZURÜCK!“ [calmly] Oma guckt aufs Preisschild. [deadpan] „FÜNFZIG Euro.“"
+  },
+  {
+   "text": "Max holt alles. Das Sparschwein. Die Autos. Den Goldfisch! „Mehr hab ich nicht!“",
+   "enno": "[panicked] Max holt ALLES. Das Sparschwein. Die Autos. Den GOLDFISCH! [crying] „Mehr hab ich nicht!“"
+  },
+  {
+   "text": "„Verkauft“, sagt Oma. Emma springt ihm um den Hals. Er drückt sie ganz fest.",
+   "enno": "[warmly] „VERKAUFT“, sagt Oma. [joyful] Emma springt ihm um den Hals. Er drückt sie ganz fest."
+  },
+  {
+   "text": "Und Emma? Flüstert über seine Schulter: „Halbe-halbe, Oma.“",
+   "enno": "[curious] Und Emma? [whispers] Flüstert über seine Schulter: [mischievously] „HALBE-HALBE, Oma.“"
+  },
+  {
+   "text": "Am nächsten Morgen steht vor dem Haus ein neues Schild: Bruder. Ein Euro.",
+   "enno": "[cheerfully] Am nächsten Morgen steht vor dem Haus ein NEUES Schild: [laughs] BRUDER. EIN Euro."
+  }
+ ]
+}
