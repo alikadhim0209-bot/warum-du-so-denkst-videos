@@ -34,9 +34,9 @@ function tuer(R, plan, S) {
   } };
 }
 function stube(art, von, bis) { return (R, plan, S) => {
-  const o = H.stube(R, art === 1 ? 'tag' : art === 2 ? 'abend' : 'nacht'), cam = new Kamera(46), li = H.licht(o, art === 1 ? {} : art === 2 ? { ton: '#ffeeda' } : { ton: '#dfe2ff' }), w = H.walter(li), n = new H.Noten(o.scene, 7, art === 3 ? 0.28 : 0.2), a = (q, k) => plan.an(q, k), A = S.ab, E = S.bis; o.scene.add(w.g); w.g.position.set(-0.6, 0, -1.58);
+  const o = H.stube(R, art === 1 ? 'tag' : art === 2 ? 'abend' : 'nacht'), cam = new Kamera(46), li = H.licht(o, art === 1 ? {} : art === 2 ? { ton: '#ffeeda' } : { ton: '#dfe2ff' }), w = H.walter(li), n = new H.Noten(o.scene, 7, art === 3 ? 0.28 : 0.2), a = (q, k) => plan.an(q, k), A = S.ab, E = S.bis; o.scene.add(w.g); w.g.position.set(-0.6, 0.02, H.SOFAKANTE);
   const tIch = a('Ich habe'), tBw = a('Bitte warten', 2), tDi = a('Diese Musik'), OHR = { ziel: [0.37, 1.16], form: 'faust', vor: true, ellbogen: 1 };
-  const F = art === 1 ? [[A, [0.25, 1.35, 1.5], [-0.5, 1.28, -1.6], 44], [E, [0.0, 1.35, 1.0], [-0.55, 1.28, -1.6], 44]] : art === 2 ? [[A, [-1.2, 1.5, 0.75], [-0.56, 1.34, -1.6], 48], [E, [-1.0, 1.48, 0.5], [-0.58, 1.34, -1.6], 48]] : [[A, [0.7, 1.6, 3.2], [-0.4, 1.2, -1.6], 47], [E, [0.3, 1.5, 2.5], [-0.5, 1.2, -1.6], 47]];
+  const F = art === 1 ? [[A, [0.25, 1.35, 2.2], [-0.5, 1.12, -1.1], 44], [E, [0.0, 1.35, 1.75], [-0.55, 1.12, -1.1], 44]] : art === 2 ? [[A, [-1.2, 1.45, 1.35], [-0.56, 1.16, -1.1], 48], [E, [-1.0, 1.43, 1.1], [-0.58, 1.16, -1.1], 48]] : [[A, [0.7, 1.6, 3.2], [-0.4, 1.2, -1.6], 47], [E, [0.3, 1.5, 2.5], [-0.5, 1.2, -1.6], 47]];
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     schnitte(cam, [[A, F]], t); o.kalender(t); const s = t - A;
     if (art === 1) { const sp = H.redet(plan, t, tIch, plan.ende('Kredit', 1)); w.zeige({ haltung: 'sitzt', sitzhoehe: 0.5, koerper: 0.1, schaut: cam, gesicht: { augen: 'offen', brauen: t > tIch ? 'wuetend' : 'hoch', mund: 'offen' }, sprechen: sp, haelt: { r: 'telefon' }, arme: { r: 'telefoniert', l: 'schoss' }, hand: { l: { ziel: [-0.48, 0.84 + (t > tIch ? 0.08 * si((t - tIch) * 9) : 0)], form: t > tIch ? 'finger' : 'offen', vor: true } }, kopfneig: 0.03 * si(t * 5) }, cam, t); n.zeige(t, cam, null); }

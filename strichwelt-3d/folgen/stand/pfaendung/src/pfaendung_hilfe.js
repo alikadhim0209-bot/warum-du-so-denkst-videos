@@ -141,3 +141,4 @@ export function tischtelefon(W) { const B = new Bau(W); B.kasten('glanz', [0.3, 
 export const griff = (m, P, form = 'faust', vor = true) => ({ ziel: m.updateMatrixWorld(true) || m.localToWorld(new V(...P)), form, vor });
 // Gehen von a nach b mit fester Schrittphase
 export const gang = (x, g = 1) => Math.abs(x) / (SCHRITT.geht * g);
+export const SOFAKANTE = -1.08; // Walter sitzt auf der Vorderkante, Beine haengen davor

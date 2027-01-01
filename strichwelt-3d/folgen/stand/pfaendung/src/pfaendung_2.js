@@ -39,9 +39,9 @@ function nichts(R, plan, S) { // Urteil landet im Papierkorb
   } };
 }
 function monate(R, plan, S) { // Walter wartet, der Kalender verliert fuenf Blaetter
-  const o = H.stube(R, 'tag'), cam = new Kamera(46), li = H.licht(o), w = H.walter(li), A = S.ab, E = S.bis, t0 = plan.an('Kein Anruf') - 0.1, t1 = plan.an('lang') + 0.1; o.scene.add(w.g); w.g.position.set(-0.6, 0, -1.58); const Z = [0, 1, 2, 3, 4].map((i) => misch(t0, t1, i / 4));
+  const o = H.stube(R, 'tag'), cam = new Kamera(46), li = H.licht(o), w = H.walter(li), A = S.ab, E = S.bis, t0 = plan.an('Kein Anruf') - 0.1, t1 = plan.an('lang') + 0.1; o.scene.add(w.g); w.g.position.set(-0.6, 0.02, H.SOFAKANTE); const Z = [0, 1, 2, 3, 4].map((i) => misch(t0, t1, i / 4));
   return { scene: o.scene, look: o.look, cam, zeige(t) {
-    schnitte(cam, [[A, [[A, [0.55, 1.5, 2.5], [-0.55, 1.45, -1.7], 46], [E, [0.05, 1.5, 1.9], [-0.58, 1.5, -1.7], 46]]]], t); o.kalender(t, Z); const n = Z.filter((z) => t > z).length, l = Math.max(0, ...Z.map((z) => (t > z ? Math.exp(-(t - z) * 8) : 0))), m = weich(t0, t1, t);
+    schnitte(cam, [[A, [[A, [0.55, 1.5, 2.5], [-0.55, 1.3, -1.7], 46], [E, [0.05, 1.5, 1.9], [-0.58, 1.35, -1.7], 46]]]], t); o.kalender(t, Z); const n = Z.filter((z) => t > z).length, l = Math.max(0, ...Z.map((z) => (t > z ? Math.exp(-(t - z) * 8) : 0))), m = weich(t0, t1, t);
     w.zeige({ haltung: 'sitzt', sitzhoehe: 0.5, koerper: 0.05, schaut: n > 4 ? cam : [-0.3, 0.9, 0.6], nick: n > 4 ? 0 : 0.16, stoss: -0.2 * m + 0.08 * l, kopfneig: 0.14 * m + 0.02 * si(t * 2), gesicht: n > 2 ? { augen: 'muede', brauen: 'traurig', mund: 'traurig' } : { augen: 'offen', brauen: n ? 'skeptisch' : 'hoch', mund: 'zu' }, haelt: { r: 'telefon' }, hand: { r: { ziel: [0.22, 0.86 - 0.05 * m], form: 'faust', vor: true }, l: { ziel: [-0.24, 0.66 + 0.02 * Math.abs(si(t * 9))], form: 'finger', vor: true } } }, cam, t); o.zeige(t, cam);
   } };
 }
