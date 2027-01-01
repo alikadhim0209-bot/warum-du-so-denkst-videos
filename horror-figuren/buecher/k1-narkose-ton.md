@@ -95,8 +95,9 @@ S = Sammlung `zentrale/sounds` im privaten Repo, H = Horror-Sammlung `klaenge/` 
 | E19 | 1:20,5 | `alltag-klopf_innen` mit `effekt-rumble` | S | **95 %** | es klopft von unten, die Füße hüpfen |
 | E19 | 1:21,2 | `alltag-klopf_innen` mit `effekt-rumble` | S | **100 %** | zweites Klopfen, danach nichts |
 | E20 | 1:24,2 | `herz_schneller_2` | S | 40 % | wird bis A und B dichter |
-| E21 | 1:28,0 | `alltag-stoff_jacke` kurz | S | 40 % | sie greift nach deiner Maske |
+| E21 | 1:27,1 | `alltag-stoff_jacke` kurz | S | 40 % | sie beugt sich ganz nah zu dir |
 | E22 | 1:32,2 | `geigen_steigen_1` leise | H | 35 % | A erscheint, 0,6 s später B |
+| E22 | 1:33,3 | `alltag-klopf_innen` mit `effekt-rumble`, zwei Mal (das zweite 0,55 s später) | S | 70 % | es klopft wieder von unten, beide schauen hin |
 | E23 | 1:35,1 | Herz und Geigen reißen ab | – | – | beide gehen rückwärts ins Dunkle |
 | E23 | 1:35,4 | `atem_schacht_1`, sehr nah | H | 55 % | das Tuch atmet |
 | E23 | 1:37,1 | **alles weg** | – | – | das Atmen hört auf, 1,2 Sekunden gar nichts |
