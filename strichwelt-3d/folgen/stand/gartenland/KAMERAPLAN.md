@@ -54,3 +54,22 @@ Fredseite = +z, Wind weht immer nach −x. Eine Straße, je Stimmung eine Bühne
 | 164,2 | Ball im Bogen, Udo hält ihn, Fred am Grill, Zollschild, Einfahrt gesperrt, Katze auf dem Auto | Ball bleibt bis Satz 24 bei Udo |
 | 178,4 | Flug über alle Länder bis zur Bäckerei, Kundin mit genau vier Stempeln | jedes Haus mit Schranke |
 | 188,0 | Abend: Müllsäcke, Müllabfuhr fährt vorbei, Pizzabote dreht um, Tochter vor der Schranke, Fred lässt den Stempel sinken | Tochter Bildseite links |
+
+## Etappe 3 (Satz 19 bis 26, 199,0 bis 287,8 s)
+| Zeit | Einstellung | Anschluss |
+|---|---|---|
+| 199,0 | Abendlicht, Lichterkette, Fred allein auf dem Thron; Krone nah, Katze nah, Wurst auf dem Grill | Thron (9,0, 11,9), Grill (8,0, 11,5), Regentonne (6,5, 12,8) |
+| 207,2 | Nacht, langsam weg, ein Funke fliegt vom Grill zur Hose, Fred schläft | der Zuschauer sieht ihn, Fred nicht |
+| 211,6 | Katze schnuppert, springt auf Freds Gesicht, Hose brennt, Sprung in die Regentonne, Schuppen brennt | Fred bleibt bis 250 in der Tonne |
+| 219,5 | Feuerwehr rast, bremst, Schranke, zweite Schranke, Udo im Schlafanzug | Schranke A x −12, B x −5 |
+| 229,4 | Himmel über Freds Garten, Stempel nah, Gesicht nah, er rennt | fast still, nur Herzschlag |
+| 237,3 | Die Zeit steht, Kamera fährt um Udo durch das splitternde Holz; 239,0 alles läuft weiter | Stempel und Kissen fliegen weg |
+| 239,6 | Schranken klappen nacheinander hoch, Eimerkette, Schlauch, Teig fliegt und löscht | ab jetzt Teighaube auf dem Schuppen |
+| 251,1 | Morgen, Haube braun gebacken, Grill gegen Ball, Katze stempelt den Vertrag | Fred mit Ruß bis 262 |
+| 262,9 | Zäune werden Tische, Fahnen werden Tischdecken, lange Fahrt am Fest entlang | Tochter auf Freds Schultern |
+| 272,6 | Katze im Häuschen, Herr Stempel mit Koffer, links, rechts, flüstert, die Schranke senkt sich | letztes Bild: sein Gesicht, wie Bild 1 |
+
+## Ton
+Gebaut von `ton/gartenland_ton.py` (alles hängt an Wörtern). Musik je Kapitel unter der Stimme, vor Satz 22 nur Herzschlag, dann Anstieg, kurz still, Bruch in drei Schichten.
+Aus Claude-AI `zentrale/sounds` (alle ElevenLabs), liegen nur lokal in `ton/zusatz/`, nicht im Repo:
+alltag-briefschlitz, alltag-fahrradklingel, alltag-feuer_glimmt, alltag-flummi_hopp, alltag-handtuch_klatsch, alltag-hebelschalter, alltag-holz_klopf, alltag-katze_maunzt, alltag-katze_miaut, alltag-knopf_gross, alltag-laub_rascheln, alltag-massband, alltag-ofen_heiss, alltag-partytroete, alltag-pinsel_wand, alltag-prost, alltag-scheine_zaehlen, alltag-schnurren, alltag-telefon_alt, alltag-viele_koffer_rollen, alltag-waesche_flattert, effekt-anstieg, effekt-axt_schlag_baum, effekt-fallschirm_auf, effekt-feuer_gross, effekt-feuerstoss, effekt-gitter, effekt-haspel_knarrt, effekt-hieb_schwer, effekt-holzkiste_zerfaellt, effekt-kick, effekt-motor_aus, effekt-snore, effekt-ueberflug, effekt-wasserstrahl, effekt-whoosh_sanft, effekt-wucht, mensch-applaus_menge, mensch-dorf_erschrickt, mensch-dorf_lacht, mensch-held_kraft, mensch-husten_mann, mensch-jubel, mensch-kinder_jubeln_los, mensch-mann_mhm, mensch-menge_stoehnt, mensch-tuscheln, musik-blaskapelle_tusch, musik-fanfare, musik-froehlich_ukulele, musik-kapelle, musik-marsch, musik-schleich, musik-segeln_triumph, musik-spannung_2, musik-verspielt_2, musik-warm_1, raum-meer_moewen, raum-muellauto_leerlauf, raum-party, reel-bass_einschlag, reel-bumm_witz.
