@@ -15,7 +15,7 @@ dict(ab='Gegen zehn geht',ort='gang',m='abends',dreh=[0,.07],von=0,dauer=3.4,snd
 dict(ab='An Deck liegen',ort='deck',m='hut',von=0,dauer=3.2,t='ACHTERDECK',amb='see'),
 dict(ab='sein Mantel',ort='deck',m='hutnah',von=0,dauer=3,amb='see'),
 dict(ab='Tage später',ort='boot',m='weit',von=0,dauer=3,amb='moewen',t='ETWA ZEHN TAGE SPÄTER'),
-dict(ab='finden Seeleute',ort='boot',m='nah',von=.6,dauer=3.4,amb='moewen'),
+dict(ab='Seeleute',ort='boot',m='nah',von=.6,dauer=3.4,amb='moewen'),
 dict(ab='Diesels Sohn',ort='tisch',m='sohn',von=.15,dauer=3.2,amb='innen',snd=[['stoff',.2,.4]]),
 dict(ab='die Sachen aus',ort='tisch',m='sachen',von=0,dauer=3,snd=[['ablegen',.1,.6]],amb='innen'),
 dict(ab='Aber die Leiche',ort='meer',m='tag',von=0,dauer=4,amb='see'),

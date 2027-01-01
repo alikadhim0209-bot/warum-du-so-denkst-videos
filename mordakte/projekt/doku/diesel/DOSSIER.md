@@ -44,3 +44,7 @@ Alle 7 Bilder ansehen, unter 3 MB als `diesel/bilder/<name>.jpg` ablegen, Aussch
     python3 diesel/plan.py && python3 diesel/ton.py && sh kurz_bau.sh diesel
 
 Mit echter Stimme vorher `diesel/stimme.wav` und `diesel/worte.json` ablegen (Form siehe `skript.txt`). Ergebnis: `kurz/diesel/diesel.mp4`, dauert etwa 4 Minuten.
+
+## Prüfer (1.1.2027, eine Runde)
+
+Watchtime 6 von 6. Behoben: Hinweis lag über dem Gesicht, Gang in die Kabine war unklar, Hände zu hell, „Etwa zehn Tage später“ zu kurz lesbar. Gemerkt (klein): Mantel wirkt wie gestapelte Tücher, Hut rutscht bei „GEFALTET“ an den Rand, Hand am Türgriff ist vom Körper verdeckt.

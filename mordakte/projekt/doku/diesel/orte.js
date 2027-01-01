@@ -27,7 +27,7 @@ export function gang(t,d,m,p={}){const o=ORT('d_gang',GB),{g}=o,k=cl(t/d),q=eio(
  else if(m==='uhr'){g.tuer.rotation.y=1.5;o.tl.intensity=30;o.mo.intensity=9;o.he.intensity=.5;K.look(mix(.72,.8,q),mix(1.12,1.06,q),mix(-1.72,-1.86,q),1.12,1.01,-1.95,mix(34,26,q),t,.004);g.uhr.rotation.x=.07*Math.sin(t*1.9);e=1.25}
  else if(m==='abends'){ // 22 Uhr: er öffnet seine Kabine und geht hinein, von hinten
   const a=1.5*eio(cl((t-.2)/.8)),u=Math.max(0,t-.95);g.tuer.rotation.y=a;g.griff.rotation.z=-.8*(1-ss(.4,.8,t));o.tl.intensity=10;o.key.intensity=16;g.fensterM.color.set('#101a28');const z=.5-u*WALK*.72;u>0?put('dz2',TUER+.02,0,z,PI,'walk',u*.72+.1):put('dz2',TUER+.02,0,z,PI,'idle',t);if(t<1.1){const h=g.griff.localToWorld(V(0,0,.08));greif('dz2','Right',h,[0,0,-1],.45,-.8,1-ss(.85,1.1,t));finger('dz2','Right',.7*(1-ss(.85,1.1,t)),.5)}blickt('dz2',-.55,.05);
-  K.look(mix(-2.05,-1.75,q),1.62,1.06,TUER+.12,1.2,mix(.1,-.15,q),56,t,.008)}
+  const f=ss(.7,2.1,t);K.look(mix(-2.05,TUER-.3,f),1.62,1.06,TUER+mix(.12,.03,f),mix(1.2,1.3,f),mix(.1,-.6,f),56,t,.008)}
  roll(r);return bild(e*.86)}
 /* ---------- Deck ---------- */
 const DB=()=>{zieh();const g=DECK(S),he=new T.HemisphereLight('#fff','#345',.8);S.add(he);const su=licht('#fff',3,V(0,1,0),9);const h=hut(S),c=mantelGefaltet(S);return{g,he,su,h,c,ki:(()=>{const k=kiel(S);return k})()}};
@@ -97,7 +97,7 @@ const TB=()=>{zieh();let karte;S.background=new T.Color('#08090a');const ho=mat(
  // Hängelampe
  const la=G3(.1,1.98,.0,G);zyl(.004,.004,1,mat('#222'),0,.55,0,0,la,6);add(new T.Mesh(new T.ConeGeometry(.2,.13,36,1,true),mat('#24402f',.35,.3,{side:T.DoubleSide})),0,.02,0,1,la);const bi=add(new T.Mesh(new T.SphereGeometry(.035,14,12),new T.MeshBasicMaterial({color:new T.Color('#ffd89a').multiplyScalar(4)})),0,-.02,0,0,la);bi.castShadow=false;S.add(new T.HemisphereLight('#aebfd0','#3a2a1c',.45));
  return{G,X,ta,ba,karte,et,la,sp:spt('#ffd296',15,.1,1.92,.02,.0,.75,.06,1.05,1,7),fe:spt('#9fbbe0',16,-2.6,2.3,2.4,.1,1,-.2,.6,0,9)}};
-export function tisch(t,d,m,p={}){const o=ORT('d_tisch',TB),k=cl(t/d),q=eio(k),s=.035*Math.sin(t*1.5);sicht(.04,60);S.environmentIntensity=.35;o.la.rotation.z=s;o.sp.position.x=.1+.9*s;o.et.position.set(-.2,.032,.13);o.et.rotation.set(0,.35,0);let e=1.1;const T1=m==='tasche'||m==='geld';o.X.visible=o.karte.visible=!T1;o.ta.visible=T1;
+export function tisch(t,d,m,p={}){const o=ORT('d_tisch',TB),k=cl(t/d),q=eio(k),s=.035*Math.sin(t*1.5);sicht(.04,60);S.environmentIntensity=.35;o.la.rotation.z=s;o.sp.position.x=.1+.9*s;o.et.position.set(-.2,.032,.13);o.et.rotation.set(0,.35,0);let e=1.1;const T1=m==='tasche'||m==='geld';o.X.visible=o.karte.visible=!T1;o.ta.visible=T1;if(!o.sp.userData.i)o.sp.userData.i=o.sp.intensity;o.sp.intensity=o.sp.userData.i*(m==='geld'?.5:m==='sachen'?1:.62);
  if(T1){const a=m==='geld'?1:.0+.0*t,b=m==='geld'?mix(.55,1,ss(0,.5,t)):ss(d*.62,d,t)*.35;o.ba[0].rotation.x=mix(.82,-.5,b);o.ba[1].rotation.x=-mix(.82,-.5,b);void a;
   put('dg1',0,0,-.56,0,'idle',t*.8);blickt('dg1',0,.22,'Spine1');const y=.8+.17+.145*Math.cos(mix(.82,-.5,b))+.012,z=.06+.11-.145*Math.sin(mix(.82,-.5,b));for(const[s,x]of[['Right',-.15],['Left',.15]]){greif('dg1',s,V(x*1.12,y+.035,m==='geld'?-.0-.05*b:.0),[x<0?.35:-.35,-.55,.8],.7,-.6);finger('dg1',s,.5,.4)}void z;blickt('dg1',.05*Math.sin(t),.3);
   if(m==='tasche')K.look(mix(.5,.3,q),mix(1.42,1.46,q),mix(1.35,1.12,q),0,1.13,-.15,mix(50,46,q),t,.006);else K.look(mix(.1,.03,q),mix(1.72,1.56,q),mix(.55,.42,q),0,.92,.05,mix(44,38,q),t,.004)}
