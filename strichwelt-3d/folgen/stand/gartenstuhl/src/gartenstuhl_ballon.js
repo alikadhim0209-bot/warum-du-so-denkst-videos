@@ -46,6 +46,12 @@ export class Bahn {
   ort(i, t, o = new V()) { const f = kl((t - this.t0) * FPS, 0, this.F - 1.001), a = Math.floor(f), u = f - a, j = (a * this.N + i) * 3, k = j + this.N * 3, P = this.P; return o.set(P[j] + (P[k] - P[j]) * u, P[j + 1] + (P[k + 1] - P[j + 1]) * u, P[j + 2] + (P[k + 2] - P[j + 2]) * u); }
 }
 
+// Steile Fahrt: die Traube wird im mitfahrenden Stuhl gerechnet und eilt ihm um vor Sekunden voraus (Helium zieht). hoehe(t) ist die Fahrt, lage die Bewegung darin
+export class Fahrt extends Bahn {
+  constructor(lage, hoehe, t0, t1, o = {}) { super(lage, t0, t1, o); this.hoehe = hoehe; this.vor = o.vor ?? 0.05; this.lage = (t) => { const L = lage(t); return { ...L, y: L.y + hoehe(t) }; }; }
+  ort(i, t, o = new V()) { super.ort(i, t, o); o.y += this.hoehe(t) + Math.max(0, Math.min(0.28, this.hoehe(t + this.vor) - this.hoehe(t))); return o; }
+}
+
 // ---------- Ballonform: oben rund, unten zum Hals hin schmal, Knoten. Radius 1, Mitte im Ursprung, Hals bei y = -1.27 ----------
 const HALS = 1.27;
 function ballongeo(fein = 1) {
