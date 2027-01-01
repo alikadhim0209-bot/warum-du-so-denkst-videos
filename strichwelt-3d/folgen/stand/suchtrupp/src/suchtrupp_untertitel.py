@@ -5,8 +5,8 @@ r = lambda s: ''.join(c for c in s.lower() if c.isalnum()); L = [(r(x['w']), x['
 def w(s):
     q = [r(x) for x in s.split()]
     return next(L[i][1] for i in range(len(L)) if [a for a, _ in L[i:i + len(q)]] == q)
-# tief: schlafender Bruno mit Igel, Gertis grosses Gesicht, Flugblatt, Kaffeeschild, Umarmung
-tief = [(w('Und weg'), w('Seine Frau')), (w('Ein Uhr'), w('Dann ruft')), (w('Ein Mann ist'), w('Klar')), (w('Er verteilt'), w('Stundenlang')), (w('Sie drückt'), w('Und dann gibt'))]
+# tief: Brunos grosses Gesicht beim Aufwachen, Fussspuren, schlafender Bruno mit Igel, Gertis grosses Gesicht, Flugblatt, Kaffeeschild, Umarmung
+tief = [(w('Und weg'), w('Seine Frau')), (w('wacht Bruno'), w('Überall')), (w('Einer fehlt'), w('Bruno knipst')), (w('Ein Uhr'), w('Dann ruft')), (w('Ein Mann ist'), w('Klar')), (w('Er verteilt'), w('Stundenlang')), (w('Sie drückt'), w('Und dann gibt'))]
 for n in ('suchtrupp.untertitel.json', 'suchtrupp.de.untertitel.json'):
     if not os.path.exists(D + n): continue
     K = json.load(open(D + n))
