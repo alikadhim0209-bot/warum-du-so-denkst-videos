@@ -1,0 +1,168 @@
+{
+ "quer": 1,
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 2.0,
+ "held": {
+  "besetzung": {}
+ },
+ "saetze": [
+  {
+   "text": "Opa schenkt seinen drei Enkeln je eine Kiste. Darauf steht: Nicht öffnen! Und die Jüngste reißt sie sofort auf.",
+   "enno": "[dramatically] Opa schenkt seinen drei Enkeln je eine Kiste. Darauf steht: NICHT ÖFFNEN! [amazed] Und die Jüngste reißt sie sofort auf."
+  },
+  {
+   "text": "Ganz ehrlich: Wie lange würdest du durchhalten?",
+   "enno": "[curious] Ganz ehrlich: Wie lange würdest DU durchhalten?"
+  },
+  {
+   "text": "In dreißig Tagen wird Opa achtzig. „Dann bringt ihr mir die Kisten zurück“, sagt er. „Und wehe, ihr guckt rein!“",
+   "enno": "[warmly] In dreißig Tagen wird Opa ACHTZIG. „Dann bringt ihr mir die Kisten zurück“, sagt er. [strict] „Und wehe, ihr guckt REIN!“"
+  },
+  {
+   "text": "Da ist Tom. Tom trägt Sonnenbrille. Auch nachts. Da ist Lea. Lea ist die Schlaue. Das sagt sie jedem. Und da ist Pia. Pia ist sieben. Ihr fehlen zwei Zähne.",
+   "enno": "[amused] Da ist Tom. Tom trägt Sonnenbrille. Auch NACHTS. Da ist Lea. Lea ist die Schlaue. Das sagt sie JEDEM. [warmly] Und da ist Pia. Pia ist sieben. Ihr fehlen zwei Zähne."
+  },
+  {
+   "text": "Tag eins. Tom stellt die Kiste auf den Tisch. Er guckt sie an. Die Kiste guckt zurück.",
+   "enno": "[calm] Tag eins. Tom stellt die Kiste auf den Tisch. Er guckt sie an. [deadpan] Die Kiste guckt zurück."
+  },
+  {
+   "text": "Bestimmt ist Geld drin, denkt er. Oder Gold! Oder der Schlüssel für Opas Haus!",
+   "enno": "[mischievously] Bestimmt ist GELD drin, denkt er. Oder Gold! Oder der Schlüssel für Opas Haus!"
+  },
+  {
+   "text": "Er hält genau elf Minuten durch.",
+   "enno": "[amused] Er hält genau ELF Minuten durch."
+  },
+  {
+   "text": "Ratsch! Deckel auf. Und drinnen liegt: ein Zettel.",
+   "enno": "[excited] Ratsch! Deckel auf. [disappointed] Und drinnen liegt: ein ZETTEL."
+  },
+  {
+   "text": "Tom liest ihn. Er wird knallrot. Dann klebt er die Kiste wieder zu. Mit sehr, sehr viel Klebeband.",
+   "enno": "[nervous] Tom liest ihn. Er wird knallrot. Dann klebt er die Kiste wieder zu. [laughs] Mit sehr, SEHR viel Klebeband."
+  },
+  {
+   "text": "Was auf dem Zettel steht? Das verrät er keinem.",
+   "enno": "[whispers] Was auf dem Zettel steht? Das verrät er KEINEM."
+  },
+  {
+   "text": "Tag drei. Lea macht das natürlich klüger. Sie schüttelt. Sie horcht. Sie legt die Kiste auf die Küchenwaage.",
+   "enno": "[smug] Tag drei. Lea macht das natürlich KLÜGER. Sie schüttelt. Sie horcht. Sie legt die Kiste auf die Küchenwaage."
+  },
+  {
+   "text": "Sie schiebt sie sogar am Flughafen durch den Scanner. Der Mann am Bildschirm zuckt mit den Schultern. „Ein Zettel.“",
+   "enno": "[amused] Sie schiebt sie sogar am Flughafen durch den SCANNER. Der Mann am Bildschirm zuckt mit den Schultern. [deadpan] „Ein Zettel.“"
+  },
+  {
+   "text": "Ein Zettel! Ein Schatzplan vielleicht?",
+   "enno": "[excited] Ein Zettel! Ein SCHATZPLAN vielleicht?"
+  },
+  {
+   "text": "Nachts um drei, mit Handschuhen, Pinzette und Stirnlampe, macht sie die Kiste auf. Ohne einen einzigen Kratzer.",
+   "enno": "[whispers] Nachts um drei, mit Handschuhen, Pinzette und Stirnlampe, macht sie die Kiste auf. Ohne einen einzigen KRATZER."
+  },
+  {
+   "text": "Sie liest. Und sie wird genauso rot wie Tom.",
+   "enno": "[tense] Sie liest. Und sie wird genauso ROT wie Tom."
+  },
+  {
+   "text": "„Das darf Opa nie erfahren.“",
+   "enno": "[whispers] „Das darf Opa NIE erfahren.“"
+  },
+  {
+   "text": "Und Opa? Der sitzt in seinem Sessel. Jeden Abend um sechs. Neben ihm steht das Telefon. Ein altes. Mit Schnur.",
+   "enno": "[softly] Und Opa? Der sitzt in seinem Sessel. Jeden Abend um sechs. Neben ihm steht das Telefon. Ein altes. Mit SCHNUR."
+  },
+  {
+   "text": "Tag zehn. Tom trifft Lea. „Und? Hast du reingeguckt?“ „Ich? Nie! Und du?“ „Ich? Niemals!“ Beide schwitzen. Es sind vier Grad.",
+   "enno": "[amused] Tag zehn. Tom trifft Lea. „Und? Hast du REINGEGUCKT?“ „Ich? Nie! Und du?“ „Ich? NIEMALS!“ Beide schwitzen. Es sind vier Grad."
+  },
+  {
+   "text": "Tag zwanzig. Tom kann nicht schlafen. Dreimal nimmt er das Handy. Dreimal legt er es wieder weg.",
+   "enno": "[nervous] Tag zwanzig. Tom kann nicht schlafen. Dreimal nimmt er das Handy. Dreimal legt er es wieder WEG."
+  },
+  {
+   "text": "Ahnst du schon, was auf dem Zettel steht?",
+   "enno": "[curious] Ahnst du schon, was auf dem ZETTEL steht?"
+  },
+  {
+   "text": "Tag dreißig. Opas Geburtstag! Auf der Torte brennen achtzig Kerzen. Die Feuerwehr wartet vorsichtshalber draußen.",
+   "enno": "[excited] Tag dreißig. Opas Geburtstag! Auf der Torte brennen ACHTZIG Kerzen. [laughs] Die Feuerwehr wartet vorsichtshalber draußen."
+  },
+  {
+   "text": "Tom stellt seine Kiste hin. „Zu! Wie neu!“ Lea stellt ihre daneben. „Kein einziger Kratzer.“",
+   "enno": "[proud] Tom stellt seine Kiste hin. „ZU! Wie neu!“ Lea stellt ihre daneben. [smug] „Kein einziger KRATZER.“"
+  },
+  {
+   "text": "Opa guckt Tom an. „Du hast also nicht reingeguckt?“ „Nein, Opa!“ Er guckt Lea an. „Und du?“ „Ehrenwort!“",
+   "enno": "[calm] Opa guckt Tom an. „Du hast also nicht reingeguckt?“ „NEIN, Opa!“ Er guckt Lea an. „Und du?“ „EHRENWORT!“"
+  },
+  {
+   "text": "Opa nickt. Ganz langsam. „Schade“, sagt er.",
+   "enno": "[sad] Opa nickt. Ganz langsam. [softly] „SCHADE“, sagt er."
+  },
+  {
+   "text": "Da geht die Tür auf. Pia! Ihre Kiste hat gar keinen Deckel mehr. Darin wohnt jetzt eine Schnecke. Sie heißt Günther.",
+   "enno": "[surprised] Da geht die Tür auf. Pia! Ihre Kiste hat gar keinen DECKEL mehr. [amused] Darin wohnt jetzt eine Schnecke. Sie heißt Günther."
+  },
+  {
+   "text": "Tom grinst. „Die hat sie aufgemacht!“ Pia guckt auf ihre Schuhe. „Ja. Aber das weiß Opa doch schon.“",
+   "enno": "[gloating] Tom grinst. „Die hat sie AUFGEMACHT!“ [softly] Pia guckt auf ihre Schuhe. „Ja. Aber das weiß Opa doch schon.“"
+  },
+  {
+   "text": "Und dann holt sie den Zettel aus der Tasche. Ganz zerknittert. Drei Wörter. Ruf mich an.",
+   "enno": "[slowly] Und dann holt sie den Zettel aus der Tasche. Ganz zerknittert. [moved] Drei Wörter. RUF MICH AN."
+  },
+  {
+   "text": "Stille. Man hört nur die Kerzen.",
+   "enno": "[whispers] Stille. Man hört nur die Kerzen."
+  },
+  {
+   "text": "In allen drei Kisten lag derselbe Zettel. Tom hat ihn gelesen. Lea hat ihn gelesen. Und keiner hat angerufen. Denn dann hätte Opa ja gewusst, dass sie reingeguckt haben.",
+   "enno": "[serious] In allen drei Kisten lag DERSELBE Zettel. Tom hat ihn gelesen. Lea hat ihn gelesen. Und keiner hat angerufen. [sad] Denn dann hätte Opa ja gewusst, dass sie REINGEGUCKT haben."
+  },
+  {
+   "text": "Nur Pia hat angerufen. Sofort. „Opa, ich hab sie aufgemacht. Bist du böse?“",
+   "enno": "[warmly] Nur Pia hat angerufen. Sofort. „Opa, ich hab sie aufgemacht. Bist du BÖSE?“"
+  },
+  {
+   "text": "„Nein“, hat Opa gesagt. „Ich wollte nur mal deine Stimme hören.“",
+   "enno": "[moved] „Nein“, hat Opa gesagt. „Ich wollte nur mal deine STIMME hören.“"
+  },
+  {
+   "text": "Seitdem ruft sie jeden Abend an. Um sechs. Manchmal reden sie über Schnecken. Manchmal sagt keiner was. Das geht auch.",
+   "enno": "[warmly] Seitdem ruft sie jeden Abend an. Um SECHS. Manchmal reden sie über Schnecken. Manchmal sagt keiner was. [softly] Das geht auch."
+  },
+  {
+   "text": "Tom nimmt die Sonnenbrille ab. Zum ersten Mal. Und Lea guckt auf ihre perfekte Kiste. Ohne einen Kratzer. Ohne einen Anruf.",
+   "enno": "[softly] Tom nimmt die Sonnenbrille ab. Zum ERSTEN Mal. Und Lea guckt auf ihre perfekte Kiste. Ohne einen Kratzer. [sad] Ohne einen ANRUF."
+  },
+  {
+   "text": "Und Opa? Der lacht. „Jetzt guckt nicht so! Die Torte brennt!“ Und draußen freut sich die Feuerwehr.",
+   "enno": "[cheerful] Und Opa? Der lacht. „Jetzt guckt nicht so! Die TORTE brennt!“ [laughs] Und draußen freut sich die Feuerwehr."
+  },
+  {
+   "text": "Ein Jahr später. Wieder drei Kisten. Wieder steht darauf: Nicht öffnen!",
+   "enno": "[mischievously] Ein Jahr später. Wieder drei Kisten. Wieder steht darauf: Nicht ÖFFNEN!"
+  },
+  {
+   "text": "Ratsch! Ratsch! Ratsch! Nach einer Sekunde sind alle drei offen.",
+   "enno": "[excited] Ratsch! Ratsch! RATSCH! Nach einer Sekunde sind alle drei offen."
+  },
+  {
+   "text": "Auf dem Zettel steht: Geht doch.",
+   "enno": "[amused] Auf dem Zettel steht: GEHT DOCH."
+  },
+  {
+   "text": "Und seitdem ist bei Opa jeden Abend um sechs besetzt.",
+   "enno": "[happy] Und seitdem ist bei Opa jeden Abend um sechs BESETZT."
+  },
+  {
+   "text": "Und wer wartet gerade auf deinen Anruf?",
+   "enno": "[warmly] Und wer wartet gerade auf DEINEN Anruf?"
+  }
+ ]
+}

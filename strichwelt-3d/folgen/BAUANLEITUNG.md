@@ -68,3 +68,4 @@ Dateien, Laenge, Messwerte, Wasserzeichen mit Sekunden, was nicht perfekt ist (e
 render_folge.sh macht bei `vorschau` zwei Dateien: arbeit/KURZ_gut.mp4 (gut, zum Pruefen und Verschicken, nie ins Git) und filme/KURZ.de_vorschau.mp4 (klein, kurz unter 5 MB, lang unter 15 MB). Nur die kleine kommt ins Repo.
 - Echte Stille: `mischen.py KURZ --sprache de --bild --ohne_grund` statt `neue_folge.sh KURZ ton`, sonst liegt immer leiser Raumton darunter.
 - Zwei Wasserzeichen zugleich gross: einen Gegenstand aus der Geschichte davor halten.
+- Aufklappender Deckel verdeckt das Gesicht: wegfliegen lassen. Untertitel auf einem Schild: Kameraziel tiefer, Schild ins mittlere Drittel.
