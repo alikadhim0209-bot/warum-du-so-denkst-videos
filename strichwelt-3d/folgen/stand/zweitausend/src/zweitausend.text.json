@@ -1,0 +1,57 @@
+{
+ "stimme": "de-DE-nur-elevenlabs-enno",
+ "nachlauf": 1.2,
+ "saetze": [
+  {
+   "text": "„Ich hab’s gesehen.“ Der Mann hinter dir flüstert. Und er zeigt auf deine Hände.",
+   "enno": "[whispers] „Ich hab’s GESEHEN.“ [suspenseful] Der MANN hinter dir flüstert. Und er ZEIGT auf deine HÄNDE."
+  },
+  {
+   "text": "Da drin stecken zweitausend Euro. Du wolltest zwanzig!",
+   "enno": "[amazed] Da drin stecken ZWEITAUSEND Euro. [nervous] Du wolltest ZWANZIG!"
+  },
+  {
+   "text": "„Und? Was machst du jetzt?“",
+   "pause": 1.5,
+   "enno": "[mischievously] „UND? Was machst du JETZT?“"
+  },
+  {
+   "text": "Du sagst nichts. Er grinst. „Halbe-halbe. Tausend für dich, tausend für mich. Dann war ich nie hier.“",
+   "enno": "[calmly] Du sagst NICHTS. [amused] Er GRINST. [mischievously] „HALBE-HALBE. TAUSEND für dich, TAUSEND für mich. [whispers] Dann war ich NIE hier.“"
+  },
+  {
+   "text": "Auf dem Bildschirm steht: Auszahlung, zwanzig Euro. Das merkt doch keiner. Oder?",
+   "enno": "[calmly] Auf dem BILDSCHIRM steht: Auszahlung, ZWANZIG Euro. [whispers] Das merkt doch KEINER. [nervous] ODER?"
+  },
+  {
+   "text": "Da quietscht ein Eimer. Die Putzfrau schaut dich an. „Letzte Woche hatte hier schon mal einer so viel Glück.“",
+   "enno": "[suspenseful] Da QUIETSCHT ein Eimer. Die PUTZFRAU schaut dich an. [dryly] „Letzte WOCHE hatte hier schon mal einer so viel GLÜCK.“"
+  },
+  {
+   "text": "„Und was hat er gemacht?“, fragst du.",
+   "pause": 0.6,
+   "enno": "[curious] „Und was hat er GEMACHT?“, fragst du."
+  },
+  {
+   "text": "„Einen riesigen Fernseher gekauft.“ Sie wringt den Lappen aus. Ganz langsam. „Und dann kam der Brief.“",
+   "enno": "[dryly] „Einen RIESIGEN Fernseher gekauft.“ [calmly] Sie WRINGT den Lappen aus. Ganz LANGSAM. [suspenseful] „Und dann kam der BRIEF.“"
+  },
+  {
+   "text": "Nachts zählt die Bank nämlich nach. Das Geld gehört dir nicht. Sie darf es zurückholen. Jeden Schein.",
+   "enno": "[suspenseful] NACHTS zählt die Bank nämlich NACH. Das Geld gehört dir NICHT. Sie darf es ZURÜCKHOLEN. JEDEN Schein."
+  },
+  {
+   "text": "Hinter dir ist es plötzlich ganz still. Der Mann ist kreidebleich. „Der Fernseher“, murmelt er, „war im Angebot.“",
+   "pause": 0.5,
+   "enno": "[whispers] Hinter dir ist es plötzlich ganz STILL. [amazed] Der Mann ist KREIDEBLEICH. [nervous] „Der FERNSEHER“, murmelt er, „war im ANGEBOT.“"
+  },
+  {
+   "text": "Jetzt schauen dich beide an. A: einstecken, und auf den Brief warten. B: zur Bank, und alles wieder hergeben.",
+   "enno": "[calmly] Jetzt schauen dich BEIDE an. A: EINSTECKEN, und auf den BRIEF warten. B: zur BANK, und ALLES wieder hergeben."
+  },
+  {
+   "text": "Was machst du?",
+   "enno": "[curious] Was machst DU?"
+  }
+ ]
+}
