@@ -1,0 +1,789 @@
+[
+{
+"wort": "Heinz",
+"nr": 1,
+"versatz": 0,
+"name": "alltag-amb_wohnung",
+"laut": -30,
+"dauer": 13.94,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Aber",
+"nr": 1,
+"versatz": -0.05,
+"name": "raum-keller_waschmaschine",
+"laut": -27,
+"dauer": 3.58,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "rollt",
+"nr": 1,
+"versatz": -0.2,
+"name": "alltag-amb_flur",
+"laut": -29,
+"dauer": 4.22,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Quer",
+"nr": 1,
+"versatz": -0.1,
+"name": "raum-voegel_garten",
+"laut": -27,
+"dauer": 27.5,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "marschieren",
+"nr": 1,
+"versatz": -0.35,
+"name": "alltag-amb_supermarkt",
+"laut": -30,
+"dauer": 12.73,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Kurz",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-amb_flur",
+"laut": -30,
+"dauer": 11.68,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Heinz",
+"nr": 1,
+"versatz": 0,
+"name": "musik-schleich",
+"laut": -22,
+"dauer": 9.27,
+"optionen": {
+"a": 0.1
+},
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Seine",
+"nr": 1,
+"versatz": -0.1,
+"name": "musik-spannung_1",
+"laut": -23,
+"dauer": 5.62,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "rollt",
+"nr": 1,
+"versatz": -0.25,
+"name": "musik-spiel_energie",
+"laut": -22,
+"dauer": 7.73,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "daneben",
+"nr": 1,
+"versatz": 0,
+"name": "musik-verspielt_1",
+"laut": -23,
+"dauer": 15.44,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Doch",
+"nr": 1,
+"versatz": 0,
+"name": "musik-spannung_1",
+"laut": -23,
+"dauer": 6.57,
+"optionen": {
+"a": 3
+},
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "marschieren",
+"nr": 1,
+"versatz": -0.35,
+"name": "musik-marsch",
+"laut": -19,
+"dauer": 9.35,
+"optionen": {
+"a": 0.55
+},
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Filialleiter",
+"nr": 1,
+"versatz": -0.5,
+"name": "musik-spiel_energie",
+"laut": -21,
+"dauer": 3.27,
+"optionen": {
+"a": 12
+},
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "aus",
+"nr": 3,
+"versatz": 0,
+"name": "musik-schleich",
+"laut": -23,
+"dauer": 6.94,
+"optionen": {
+"a": 8
+},
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Heinz",
+"nr": 1,
+"versatz": 0.05,
+"name": "alltag-filzstift",
+"laut": -10,
+"dauer": 0.55
+},
+{
+"wort": "sitzt",
+"nr": 1,
+"versatz": 0.35,
+"name": "alltag-papier_leicht",
+"laut": -10
+},
+{
+"wort": "Klo",
+"nr": 1,
+"versatz": 0.15,
+"name": "alltag-filzstift",
+"laut": -10,
+"dauer": 0.5
+},
+{
+"wort": "Und",
+"nr": 1,
+"versatz": 0.1,
+"name": "rascheln",
+"laut": -10
+},
+{
+"wort": "einzelne",
+"nr": 1,
+"versatz": -0.05,
+"name": "alltag-filzstift",
+"laut": -10,
+"dauer": 0.45
+},
+{
+"wort": "Blatt",
+"nr": 1,
+"versatz": 0.1,
+"name": "alltag-papier_zerreissen",
+"laut": -9,
+"dauer": 0.7
+},
+{
+"wort": "Hundertachtundvierzig",
+"nr": 1,
+"versatz": 0.25,
+"name": "alltag-filzstift",
+"laut": -7,
+"dauer": 0.5,
+"optionen": {
+"a": 0.2
+},
+"vorn": true
+},
+{
+"wort": "Hundertneunundvierzig",
+"nr": 1,
+"versatz": 0.25,
+"name": "alltag-filzstift",
+"laut": -7,
+"dauer": 0.5,
+"optionen": {
+"a": 0.6
+},
+"vorn": true
+},
+{
+"wort": "Hundertfünfzig",
+"nr": 1,
+"versatz": 0.2,
+"name": "alltag-filzstift",
+"laut": -6,
+"dauer": 0.55,
+"optionen": {
+"a": 1.0
+},
+"vorn": true
+},
+{
+"wort": "Ende",
+"nr": 1,
+"versatz": -0.25,
+"name": "alltag-papier_zerreissen",
+"laut": -8,
+"dauer": 0.5
+},
+{
+"wort": "Ende",
+"nr": 1,
+"versatz": 0.25,
+"name": "effekt-ding",
+"laut": -10,
+"dauer": 1.0,
+"vorn": true
+},
+{
+"wort": "Da",
+"nr": 1,
+"versatz": -0.3,
+"name": "mensch-held_kraft",
+"laut": -13,
+"dauer": 0.9
+},
+{
+"wort": "fünfzig",
+"nr": 1,
+"versatz": 0.05,
+"name": "effekt-wucht",
+"laut": -7,
+"dauer": 1.4,
+"vorn": true
+},
+{
+"wort": "brüllt",
+"nr": 1,
+"versatz": 0.1,
+"name": "alltag-papierkugel",
+"laut": -10
+},
+{
+"wort": "Frau",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-holzstufe_knarrt_1",
+"laut": -10
+},
+{
+"wort": "Arzt",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-telefon_alt",
+"laut": -13,
+"dauer": 1.0,
+"optionen": {
+"a": 0.3
+}
+},
+{
+"wort": "Heinz",
+"nr": 2,
+"versatz": 0.1,
+"name": "rascheln",
+"laut": -10
+},
+{
+"wort": "holt",
+"nr": 1,
+"versatz": 0.1,
+"name": "alltag-papier_schwer",
+"laut": -9
+},
+{
+"wort": "uralte",
+"nr": 1,
+"versatz": 0.25,
+"name": "mensch-husten_kurz",
+"laut": -12
+},
+{
+"wort": "Rolle",
+"nr": 1,
+"versatz": 0.25,
+"name": "effekt-glitzer",
+"laut": -7,
+"dauer": 1.6,
+"vorn": true
+},
+{
+"wort": "rollt",
+"nr": 1,
+"versatz": 0.1,
+"name": "wusch",
+"laut": -9
+},
+{
+"wort": "rollt",
+"nr": 1,
+"versatz": 0.0,
+"name": "alltag-schritte_teppich",
+"laut": -10,
+"dauer": 2.6
+},
+{
+"wort": "Flur",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-papier_schwer",
+"laut": -12
+},
+{
+"wort": "Treppe",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-schritte_treppe",
+"laut": -8,
+"dauer": 1.25,
+"optionen": {
+"a": 0.02
+}
+},
+{
+"wort": "runter",
+"nr": 1,
+"versatz": -0.05,
+"name": "aufprall",
+"laut": -9,
+"optionen": {
+"art": "dumpf"
+}
+},
+{
+"wort": "runter",
+"nr": 1,
+"versatz": 0.4,
+"name": "aufprall",
+"laut": -8,
+"optionen": {
+"art": "dumpf"
+}
+},
+{
+"wort": "Quer",
+"nr": 1,
+"versatz": -0.05,
+"name": "effekt-skid",
+"laut": -9,
+"dauer": 1.3,
+"optionen": {
+"a": 0.38
+},
+"vorn": true
+},
+{
+"wort": "über",
+"nr": 1,
+"versatz": 0.45,
+"name": "alltag-autohupe_kurz",
+"laut": -12
+},
+{
+"wort": "Straße",
+"nr": 1,
+"versatz": 0.3,
+"name": "effekt-bark",
+"laut": -9,
+"dauer": 0.9
+},
+{
+"wort": "Zweihundert",
+"nr": 1,
+"versatz": 0.13,
+"name": "aufprall",
+"laut": -6,
+"optionen": {
+"art": "dumpf"
+},
+"vorn": true
+},
+{
+"wort": "Blatt",
+"nr": 2,
+"versatz": 0.1,
+"name": "effekt-ding",
+"laut": -8,
+"dauer": 1.2
+},
+{
+"wort": "daneben",
+"nr": 1,
+"versatz": 0.1,
+"name": "wusch",
+"laut": -10
+},
+{
+"wort": "neue",
+"nr": 1,
+"versatz": 0,
+"name": "alltag-papier_schwer",
+"laut": -12
+},
+{
+"wort": "Gartenzaun",
+"nr": 1,
+"versatz": -0.2,
+"name": "musik-trommelwirbel_stopp",
+"laut": -14,
+"dauer": 0.8
+},
+{
+"wort": "Ende",
+"nr": 2,
+"versatz": -0.03,
+"name": "effekt-plopp",
+"laut": -6,
+"dauer": 0.35,
+"optionen": {
+"a": 0.08
+},
+"vorn": true
+},
+{
+"wort": "Ende",
+"nr": 2,
+"versatz": 0.2,
+"name": "aufprall",
+"laut": -9,
+"optionen": {
+"art": "dumpf"
+}
+},
+{
+"wort": "verrückt",
+"nr": 1,
+"versatz": 0.1,
+"name": "alltag-papier_leicht",
+"laut": -12
+},
+{
+"wort": "Rollen",
+"nr": 1,
+"versatz": 0.15,
+"name": "wusch",
+"laut": -11
+},
+{
+"wort": "kürzer",
+"nr": 1,
+"versatz": 0.05,
+"name": "effekt-ding",
+"laut": -10,
+"dauer": 1.0
+},
+{
+"wort": "holt",
+"nr": 2,
+"versatz": -0.05,
+"name": "effekt-wisch_schnell",
+"laut": -9
+},
+{
+"wort": "Lupe",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-glitzer",
+"laut": -10,
+"dauer": 1.0
+},
+{
+"wort": "Da",
+"nr": 2,
+"versatz": 0.1,
+"name": "effekt-ding",
+"laut": -13,
+"dauer": 0.8
+},
+{
+"wort": "steht",
+"nr": 1,
+"versatz": 0.6,
+"name": "wusch",
+"laut": -9
+},
+{
+"wort": "klein",
+"nr": 1,
+"versatz": -0.15,
+"name": "musik-trommelwirbel_stopp",
+"laut": -13,
+"dauer": 0.85
+},
+{
+"wort": "hundertfünfzig",
+"nr": 2,
+"versatz": 0.0,
+"name": "effekt-wucht",
+"laut": -6,
+"dauer": 1.4,
+"vorn": true
+},
+{
+"wort": "hat",
+"nr": 1,
+"versatz": 0,
+"name": "alltag-papierkugel",
+"laut": -11
+},
+{
+"wort": "Doch",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-ding",
+"laut": -9,
+"dauer": 1.0,
+"vorn": true
+},
+{
+"wort": "stehen",
+"nr": 1,
+"versatz": 0,
+"name": "mensch-klasse_murmelt",
+"laut": -20,
+"dauer": 5.09,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Nachbarn",
+"nr": 1,
+"versatz": 0,
+"name": "rascheln",
+"laut": -10
+},
+{
+"wort": "Rolle",
+"nr": 2,
+"versatz": 0.05,
+"name": "alltag-papier_zerreissen",
+"laut": -10,
+"dauer": 0.7
+},
+{
+"wort": "alle",
+"nr": 1,
+"versatz": 0,
+"name": "mensch-menge_dreht",
+"laut": -14,
+"dauer": 1.3
+},
+{
+"wort": "zählen",
+"nr": 1,
+"versatz": 0.1,
+"name": "effekt-trommel",
+"laut": -8,
+"dauer": 0.9
+},
+{
+"wort": "marschieren",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-schritte_stein",
+"laut": -8,
+"dauer": 2.3
+},
+{
+"wort": "Laden",
+"nr": 1,
+"versatz": -0.1,
+"name": "tuerklingel",
+"laut": -11
+},
+{
+"wort": "vorneweg",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-trommel",
+"laut": -10,
+"dauer": 0.8
+},
+{
+"wort": "Mit",
+"nr": 2,
+"versatz": 0,
+"name": "effekt-wisch_schnell",
+"laut": -8
+},
+{
+"wort": "Hundertzwölf",
+"nr": 1,
+"versatz": 0.1,
+"name": "alltag-papier_zerreissen",
+"laut": -10,
+"dauer": 0.6
+},
+{
+"wort": "hundertdreizehn",
+"nr": 1,
+"versatz": 0.0,
+"name": "klick",
+"laut": -6,
+"vorn": true
+},
+{
+"wort": "Plötzlich",
+"nr": 1,
+"versatz": 0,
+"name": "mensch-klasse_murmelt",
+"laut": -17,
+"dauer": 5.56,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "zählt",
+"nr": 2,
+"versatz": 0,
+"name": "rascheln",
+"laut": -9
+},
+{
+"wort": "Laden",
+"nr": 2,
+"versatz": 0,
+"name": "alltag-papier_zerreissen",
+"laut": -10,
+"dauer": 0.7
+},
+{
+"wort": "Da",
+"nr": 3,
+"versatz": 0.1,
+"name": "effekt-sprint_erde",
+"laut": -9,
+"dauer": 1.9,
+"optionen": {
+"a": 1.05
+}
+},
+{
+"wort": "mal",
+"nr": 1,
+"versatz": 0.05,
+"name": "alltag-bauch_knurren",
+"laut": -8,
+"dauer": 1.2,
+"vorn": true
+},
+{
+"wort": "dringend",
+"nr": 1,
+"versatz": 0.1,
+"name": "alltag-tuer_auf",
+"laut": -7
+},
+{
+"wort": "dringend",
+"nr": 1,
+"versatz": 0.75,
+"name": "alltag-kabinentuer",
+"laut": -9,
+"dauer": 0.8,
+"optionen": {
+"a": 0.15
+}
+},
+{
+"wort": "Kabine",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-klopf_innen",
+"laut": -9
+},
+{
+"wort": "Hallo",
+"nr": 1,
+"versatz": -0.05,
+"name": "plopp",
+"laut": -9
+},
+{
+"wort": "leer",
+"nr": 1,
+"versatz": 0.3,
+"name": "effekt-thud",
+"laut": -9,
+"dauer": 0.8,
+"optionen": {
+"a": 0.66
+}
+},
+{
+"wort": "Heinz",
+"nr": 5,
+"versatz": 0.1,
+"name": "alltag-holzstufe_knarrt_1",
+"laut": -12
+},
+{
+"wort": "unter",
+"nr": 1,
+"versatz": -0.45,
+"name": "alltag-papier_schieben",
+"laut": -5,
+"vorn": true
+},
+{
+"wort": "durch",
+"nr": 2,
+"versatz": 0.1,
+"name": "alltag-papier_leicht",
+"laut": -10
+},
+{
+"wort": "einziges",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-ding",
+"laut": -9,
+"dauer": 1.2
+},
+{
+"wort": "sagt",
+"nr": 1,
+"versatz": -0.1,
+"name": "musik-trommelwirbel_stopp",
+"laut": -14,
+"dauer": 0.7
+},
+{
+"wort": "nach",
+"nr": 1,
+"versatz": 0.45,
+"name": "alltag-filzstift",
+"laut": -5,
+"dauer": 0.45,
+"optionen": {
+"a": 0.2
+},
+"vorn": true
+},
+{
+"wort": "nach",
+"nr": 1,
+"versatz": 0.62,
+"name": "musik-tuba",
+"laut": -9,
+"dauer": 0.8
+}
+]

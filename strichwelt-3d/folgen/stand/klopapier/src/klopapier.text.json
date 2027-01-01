@@ -1,0 +1,42 @@
+{
+ "stimme": "de-DE-nur-elevenlabs-enno",
+ "nachlauf": 1.1,
+ "saetze": [
+  {
+   "text": "Heinz sitzt auf dem Klo. Und zählt jedes einzelne Blatt! Hundertachtundvierzig. Hundertneunundvierzig. Hundertfünfzig. Ende!",
+   "enno": "[deadpan] HEINZ sitzt auf dem Klo. [excited] Und zählt JEDES einzelne Blatt! [whispers] Hundertachtundvierzig. [tense] Hundertneunundvierzig. [stunned] Hundertfünfzig. [shouting] ENDE!"
+  },
+  {
+   "text": "„Da fehlen fünfzig!“, brüllt er. Seine Frau will den Arzt rufen. Aber Heinz holt eine uralte Rolle aus dem Keller.",
+   "enno": "[outraged] „Da fehlen FÜNFZIG!“, [amused] brüllt er. [worried] Seine Frau will den ARZT rufen. [mysteriously] Aber Heinz holt eine URALTE Rolle aus dem Keller."
+  },
+  {
+   "text": "Er rollt sie aus. Durch den Flur. Die Treppe runter. Quer über die Straße. Zweihundert Blatt!",
+   "enno": "[curious] Er ROLLT sie aus. [excited] Durch den FLUR. Die TREPPE runter. [amazed] QUER über die Straße. [triumphantly] ZWEIHUNDERT Blatt!"
+  },
+  {
+   "text": "Und daneben die neue. Die ist schon am Gartenzaun zu Ende.",
+   "enno": "[calm] Und daneben die NEUE. [dryly] Die ist schon am GARTENZAUN zu Ende."
+  },
+  {
+   "text": "Heinz ist nicht verrückt. Viele Rollen sind wirklich kürzer als früher. Er holt die Lupe. Da steht es auf der Packung. Ganz klein: hundertfünfzig Blatt.",
+   "enno": "[serious] Heinz ist NICHT verrückt. [matter-of-fact] Viele Rollen sind WIRKLICH kürzer als früher. [curious] Er holt die LUPE. Da steht es auf der PACKUNG. [whispers] Ganz klein: [deadpan] HUNDERTFÜNFZIG Blatt."
+  },
+  {
+   "text": "„Und das hat keiner gemerkt?“ Doch. Am Gartenzaun stehen schon die Nachbarn. Jeder mit einer Rolle. Und alle zählen!",
+   "enno": "[outraged] „Und das hat KEINER gemerkt?“ [dryly] DOCH. [amused] Am Gartenzaun stehen schon die NACHBARN. Jeder mit einer ROLLE. [excited] Und ALLE zählen!"
+  },
+  {
+   "text": "Also marschieren sie in den Laden. Heinz vorneweg. Mit Lupe! Hundertzwölf, hundertdreizehn. Plötzlich zählt der ganze Laden.",
+   "enno": "[determined] Also MARSCHIEREN sie in den Laden. [proudly] HEINZ vorneweg. Mit LUPE! [whispers] Hundertzwölf, hundertdreizehn. [amazed] Plötzlich zählt der GANZE Laden."
+  },
+  {
+   "text": "Da muss der Filialleiter mal. Ganz dringend. Kurz darauf ruft es aus der Kabine: „Hallo? Die Rolle ist leer!“",
+   "enno": "[amused] Da muss der FILIALLEITER mal. [urgently] Ganz DRINGEND. [mysteriously] Kurz darauf ruft es aus der KABINE: [panicked] „Hallo? Die Rolle ist LEER!“"
+  },
+  {
+   "text": "Heinz schiebt ihm ein Blatt unter der Tür durch. Ein einziges. Und sagt: „Zähl nach.“",
+   "enno": "[calm] Heinz schiebt ihm EIN Blatt unter der Tür durch. [dryly] Ein EINZIGES. [deadpan] Und sagt: [smug] „ZÄHL nach.“"
+  }
+ ]
+}

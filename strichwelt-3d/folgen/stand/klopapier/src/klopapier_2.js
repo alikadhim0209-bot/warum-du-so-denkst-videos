@@ -1,0 +1,52 @@
+// Folge "klopapier", Teil 2: Strasse, Garten, Packung, Nachbarn (Einstellungen 10 bis 17)
+import * as H from './klopapier_hilfe.js';
+import { THREE, V, PI, HEINZ, LICHT, NACHBARN, klemm, weich, stoss, misch, Kamera, schnitte, effekt, Figur, redet, Band, Rolle, WX, ZN, TI, tafel, newId, mesh } from './klopapier_hilfe.js';
+import { Fahrzeug } from './fahrzeuge.js';
+const XA = WX + 0.28, XN = WX - 0.32, ZA = -3.6, ZE = ZN + 0.25, Q = new V(1, 0, 0);
+const boden = (z) => (z > 17.3 ? 0.34 : z > 16.2 ? 0.34 * klemm((z - 16.2) / 1.1) : Math.abs(z) > 4.1 && Math.abs(z) < 8 ? 0.06 : Math.abs(z) >= 8 ? 0.05 : 0.02);
+const gras = (z) => 0.19 * klemm((z - 7.9) / 0.5) * klemm((16.6 - z) / 0.6);
+const linie = (x, a, b) => { const P = []; for (let z = a; z > b; z -= 0.12) P.push(new V(x + 0.05 * Math.sin(z * 0.9), boden(z) + gras(z) + 0.022, z)); P.push(new V(x + 0.05 * Math.sin(b * 0.9), boden(b) + 0.022, b)); return P; };
+const licht = (o) => ({ ton: '#ffffff', seite: -1, stufe: { sat: o.look.sat, con: o.look.con, lift: o.look.lift } });
+
+const garten = (plan) => ({ id: 'garten', ab: plan.an('Quer über die') - 0.08, bau(R, plan, S) {
+  const o = H.garten(R), W = o.W, cam = new Kamera(48), L = licht(o), he = new Figur(HEINZ, { licht: L }), nb = NACHBARN.map((n) => new Figur(n, { licht: L })), alt = new Rolle({ alt: true }), neu = new Rolle({}), bA = new Band({ alt: true, n: 320 }), bN = new Band({ n: 220 }), hu = H.hund(W), pk = H.packung(W), lu = new H.Lupe(W), f2 = H.faehnchen(W, [['200', 1.5, '#17131c'], ['BLATT', 0.8, '#17131c']], '#ffd21f'), f1 = H.faehnchen(W, [['150', 1.5, '#ffffff'], ['BLATT', 0.8, '#ffffff']], '#c8203a'), a1 = new Fahrzeug('limo', { farbe: 0xe0483a, schild: 'HU-PE 22' }), a2 = new Fahrzeug('kombi', { farbe: 0x3f8fd8, schild: 'BR-EMS 1' });
+  // Tisch: zwei Rollen stehend mit Schildchen
+  const rA = new Rolle({ alt: true, b: 0.24 }), rN = new Rolle({ b: 0.24 }), ty = 0.745; rA.setze(0.172); rN.setze(0.149); for (const [r, x] of [[rA, 0.24], [rN, -0.22]]) { r.g.position.set(TI[0] + x, ty + r.r, TI[1] - 0.14); r.g.rotation.y = PI; }
+  const sA = tafel(0.36, 0.17, [['FRÜHER', 0.6, '#17131c'], ['200', 1, '#17131c']], { grund: '#ffd21f', rand: '#17131c', px: 900 }), sN = tafel(0.36, 0.17, [['HEUTE', 0.6, '#fff'], ['150', 1, '#fff']], { grund: '#c8203a', rand: '#fff', px: 900 }); sA.position.set(TI[0] + 0.24, ty + 0.085, TI[1] - 0.39); sN.position.set(TI[0] - 0.22, ty + 0.085, TI[1] - 0.39); for (const s of [sA, sN]) s.rotation.set(0.25, PI, 0, 'YXZ');
+  pk.position.set(TI[0] + 0.25, ty, TI[1] - 0.2); pk.rotation.y = PI; lu.g.rotation.y = PI;
+  const pl = H.plakat(0.56, 0.68); pl.position.set(3.72, 0.47, ZN + 0.03); pl.rotation.y = 0; o.scene.add(pl);
+  o.scene.add(he.g, ...nb.map((n) => n.g), alt.g, neu.g, bA.g, bN.g, hu.g, pk, lu.g, f1, f2, a1.g, a2.g, rA.g, rN.g, sA, sN); alt.g.rotation.y = neu.g.rotation.y = PI / 2;
+  const PX = TI[0] + 0.25, HX = TI[0] - 0.42, t0 = S.ab, tZ = plan.an('Zweihundert Blatt') - 0.05, tN = plan.an('Und daneben die') - 0.06, tE = plan.an('zu Ende') - 0.05, tH = plan.an('Heinz ist nicht') - 0.06, tV = plan.an('Viele Rollen') + 0.1, tL = plan.an('Er holt die') - 0.06, tS = plan.an('steht es auf') + 0.55, tU = plan.an('Und das hat') - 0.08, tD = plan.an('Am Gartenzaun stehen') - 0.06, tJ = plan.an('Und alle zählen') - 0.08;
+  const PA = linie(XA, 18.4, ZA), PN = linie(XN, 18.4, ZE), zA = (t) => misch(13.5, ZA, klemm((t - t0) / (tZ - t0 + 0.15)) ** 0.92), zN = (t) => misch(16, ZE, 1 - (1 - klemm((t - tN) / (tE - tN))) ** 1.5), lg = (P, z) => Math.max(0.05, 18.4 - z + (z < 16.5 ? 0.12 : 0) + 0.02);
+  const qm = [effekt.reifenqualm?.({ ort: [-1.9, 0.1, 2.7], t0: t0 + 0.2, n: 14 }), effekt.staub({ ort: [XN, 0.1, ZE], t0: tE, n: 8, groesse: 0.35 })].filter(Boolean); for (const e of qm) o.scene.add(e.g);
+  const NX = [6.45, 3.15, 4.0, 4.85, 5.7].map((x, i) => x + (i ? 0.1 : 0)), rh = nb.map((_, i) => H.rolleHand(34 + 5 * (i % 3), false, i));
+  return { scene: o.scene, look: o.look, cam, zeige(t) {
+    const i = schnitte(cam, [
+      [t0, [[t0, [-0.9, 3.0, -9.9], [1.55, 0.8, 0.5], 50], [tN, [-0.35, 2.1, -8.6], [1.6, 0.75, -1.5], 50]]],
+      [tN, [[tN, [0.1, 2.0, 18.0], [1.75, 0.55, 12.6], 50], [tE, [0.8, 1.95, 13.7], [1.65, 0.75, 8.0], 50], [tH, [0.95, 1.8, 13.35], [1.66, 0.8, 8.0], 50]]],
+      [tH, [[tH, [TI[0] + 0.1, 1.45, 8.45], [TI[0], 1.28, 11.6], 46], [tV, [TI[0] + 0.05, 1.4, 8.6], [TI[0], 1.22, 11.5], 46], [tV + 0.9, [TI[0], 1.25, 8.45], [TI[0], 0.99, 11], 42], [tL, [TI[0] - 0.05, 1.22, 8.6], [TI[0], 0.98, 11], 42]]],
+      [tL, [[tL, [TI[0] + 0.1, 1.4, 7.72], [TI[0] - 0.1, 1.12, 10.7], 46], [tS, [TI[0] - 0.02, 1.35, 8.1], [TI[0] - 0.08, 1.08, 10.7], 46]]],
+      [tS, [[tS, [PX - 0.12, 0.98, 9.75], [PX, 0.93, 10.8], 36], [tS + 1.2, [PX - 0.04, 0.89, 9.98], [PX - 0.012, 0.845, 10.8], 35], [tU, [PX, 0.88, 10.06], [PX - 0.012, 0.842, 10.8], 35]]],
+      [tU, [[tU, [TI[0] - 0.6, 1.3, 8.15], [TI[0] - 0.36, 1.2, 10.67], 44], [tD, [TI[0] - 0.46, 1.3, 8.5], [TI[0] - 0.37, 1.22, 10.67], 44]]],
+      [tD, [[tD, [2.1, 1.5, 11.5], [2.75, 0.72, 7.4], 48], [tJ, [5.4, 1.4, 11.5], [4.75, 0.72, 7.4], 48]]],
+      [tJ, [[tJ, [5.0, 0.95, 10.5], [4.95, 1.2, 7.4], 50], [S.bis, [5.0, 1.1, 11.7], [4.9, 1.12, 7.4], 50]]]], t, { wackeln: 0.005 });
+    // Rollen und Baender
+    const za = t < tZ + 0.1 ? zA(t) : ZA, zn = zN(t), ra = misch(0.16, 0.075, klemm((t - t0) / (tZ - t0))), rn = misch(0.13, 0.056, klemm((t - tN) / (tE - tN))); alt.setze(t > tZ + 0.1 ? 0.056 : ra); alt.k.rotation.z = za / 0.12; alt.g.position.set(XA + 0.05 * Math.sin(za * 0.9), boden(za) + gras(za) + 0.02 + alt.r, za); bA.leg(PA, { laenge: lg(PA, za) });
+    const aus = t > tE ? 0.05 * Math.exp(-(t - tE) * 2) * Math.sin((t - tE) * 14) : 0; neu.g.visible = bN.g.visible = t >= tN; neu.setze(Math.max(rn, 0.0565)); neu.k.rotation.z = (zn + aus) / 0.09; neu.g.position.set(XN + 0.05 * Math.sin(zn * 0.9), boden(zn) + gras(zn) + 0.02 + neu.r, zn + aus); bN.leg(PN, { laenge: lg(PN, zn) });
+    const fl = (g, t1, x, z) => { const u = klemm((t - t1) / 0.18); g.visible = u > 0; g.position.set(x, 0.04 + 0.7 * (1 - u) ** 2, z); g.rotation.z = 0.25 * stoss(t, t1 + 0.18, 0.6, 5); }; fl(f2, tZ, XA - 0.72, ZA + 0.1); fl(f1, tE + 0.15, XN - 0.5, ZE + 0.1);
+    // Autos
+    const br = (t1, x1, v) => { const u = klemm((t - t0 + 0.5) / t1); return x1 - v * (1 - u) ** 2; }, x1 = br(1.15, -1.9, 7), x2 = br(1.35, 5.1, -7); a1.g.position.set(x1, 0, 2.05); a2.g.position.set(x2, 0, -2.0); a2.g.rotation.y = PI; a1.zeige({ strecke: x1, licht: 1, nick: -0.05 * Math.exp(-Math.max(0, t - t0 - 0.65) * 5) }, t); a2.zeige({ strecke: -x2, licht: 1, nick: -0.05 * Math.exp(-Math.max(0, t - t0 - 0.85) * 5) }, t);
+    hu.g.position.set(XA - 1.62, 0.02, ZA - 0.3); hu.g.rotation.y = 0.35; hu.zeige(t, -0.5 + 0.5 * weich(t0, tZ, t), -0.15 * weich(t0 + 0.6, tZ, t)); hu.g.visible = i < 2;
+    // Packung, Lupe, Tischrollen
+    const tisch = i === 2; rA.g.visible = rN.g.visible = sA.visible = sN.visible = tisch; pk.visible = i >= 3 && i <= 5; lu.g.visible = i >= 3 && i <= 5; const yK = ty + (1 - H.KLEIN[1]) * H.PH, nah = i >= 4 ? 1 : 0, u = i === 3 ? weich(tL + 0.1, tL + 0.55, t) : 1, r = weich(tS - 0.9, tS, t); const a = weich(tS, tS + 0.8, t); lu.g.position.set(i === 5 ? TI[0] + 0.1 : nah ? PX - 0.12 * (1 - a) + 0.004 * Math.sin(t * 1.7) : misch(TI[0] + 0.08, PX - 0.09, r), i === 5 ? 1.0 : nah ? yK + 0.085 : misch(0.98, 1.06 - 0.04 * r, u), TI[1] - (nah ? 0.28 : 0.3)); lu.k.rotation.z = 0.95; lu.blick(-0.008 * (1 - a) + 0.0015 * Math.sin(t * 1.7), 0, i === 4 ? 2.7 : 0);
+    // Heinz
+    lu.g.updateMatrixWorld(true); const gr = lu.k.localToWorld(new V(0, -lu.r * 2.3, 0)), G = { gurt: H.hemd };
+    if (i === 0) { const hz = Math.max(ZA + 0.55, za + 1.15), da = t > tZ - 0.1; he.g.position.set(da ? XA - 0.05 : XA - 0.5, boden(hz), hz); he.zeige({ ...G, haltung: da ? 'steht' : 'rennt', laufphase: -hz / 1.7, hand: da ? { r: { ziel: [0.6, 1.0], form: 'faust' }, l: [-0.62, 1.12 + 0.06 * Math.sin(t * 9)] } : { l: [-0.5, 0.9 + 0.1 * Math.sin(hz * 4)], r: [0.5, 0.9 - 0.1 * Math.sin(hz * 4)] }, schaut: cam, sprechen: 0, gesicht: { augen: da ? 'strahlend' : 'weit', brauen: 'hoch', mund: da ? 'grinsen' : 'offen' }, stoss: da ? 0.25 * stoss(t, tZ, 0.6, 3) : 0 }, cam, t); }
+    else if (i === 1) { const w = klemm((t - tN) / (tE - tN)), hz = ZE + 0.45; he.g.position.set(2.48, 0.05, hz); he.zeige({ ...G, haltung: 'steht', hand: { l: [-0.45, 0.85 + 0.04 * Math.sin(t * 4)], r: t > tE ? { ziel: [0.5, 0.95], form: 'offen' } : [0.5, 0.8] }, schaut: t > tE + 0.55 ? cam : neu.g, gesicht: { augen: t > tE ? 'weit' : 'offen', brauen: t > tE ? 'traurig' : 'normal', mund: t > tE ? 'staunen' : 'klein' } }, cam, t); }
+    else { he.g.position.set(i === 2 ? TI[0] : HX, 0.05, i === 2 ? TI[1] + 0.72 : TI[1] - 0.33); const fr = i === 5 ? redet(plan, t, tU, plan.ende('keiner gemerkt')) : 0; he.zeige({ ...G, sichtbar: i < 6 && i !== 4 || i === 4, haltung: 'steht', hand: i === 2 ? { l: { ziel: [-0.62, 0.98 + 0.05 * Math.sin(t * 5)], form: 'offen' }, r: { ziel: [0.62, 0.98 + 0.05 * Math.sin(t * 5 + 2)], form: 'offen' } } : { l: { ziel: gr, form: 'faust', vor: true }, r: { ziel: [0.6, 0.98 + (i === 5 ? 0.07 * Math.sin(t * 8) : 0.02 * Math.sin(t * 3))], form: 'offen' } }, schaut: i === 3 ? (t < tL + 0.6 ? cam : new V(TI[0], 0.9, TI[1] - 0.8)) : cam, sprechen: fr, gesicht: i === 2 ? { augen: 'offen', brauen: 'hoch', mund: 'laecheln' } : i === 5 ? { augen: t > plan.an('Doch') - 0.05 ? 'weit' : 'wuetend', brauen: t > plan.an('Doch') - 0.05 ? 'hoch' : 'wuetend', mund: t > plan.an('Doch') - 0.05 ? 'staunen' : 'zaehne' } : { augen: 'gross', brauen: 'hoch', mund: 'klein' }, kopfneig: 0.05 * Math.sin(t * 2.3), neigung: 0.03 * Math.sin(t * 1.3) }, cam, t); }
+    // Nachbarn
+    nb.forEach((n, k) => { const ph = t * 5.2 + k * 1.3; n.g.position.set(NX[k], 0.06, 7.42 + 0.08 * (k % 2)); n.zeige({ sichtbar: i >= 6, haltung: 'steht', haelt: { l: rh[k] }, hand: { l: { ziel: [-0.3, 0.86 + 0.01 * Math.sin(ph)], form: 'faust', vor: true }, r: { ziel: [0.08 + 0.12 * Math.sin(ph), 0.78 + 0.09 * Math.cos(ph)], form: 'finger', vor: true } }, schaut: i === 7 ? cam : Math.sin(t * 0.9 + k) > 0.2 ? cam : undefined, sprechen: 0.35 + 0.35 * Math.sin(t * 11 + k * 2), gesicht: { augen: i === 7 ? 'weit' : 'offen', brauen: 'hoch', mund: 'offen' }, kopfneig: 0.07 * Math.sin(ph * 0.5) }, cam, t); });
+    for (const e of qm) e.zeige(t, cam); o.zeige(t, cam);
+  } };
+} });
+export const teil2 = (plan) => [garten(plan)];
