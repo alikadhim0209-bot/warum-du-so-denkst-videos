@@ -37,7 +37,7 @@ E = [
  (1.30,.45,'nah',[('arzt','Fragen Sie sie, was sie vergraben hat.','leise, zu dir',0),('schwester','Weiterzählen.','fällt ihm ins Wort',-.25)],
   '**7.** Erst der Arzt. Dann reißt dein Blick zu ihr: Sie schüttelt ganz leicht den Kopf.',
   'Sie versteckt ihre Hände, unter den Nägeln ist Erde.','ertappt','Herzschlag beginnt'),
- (.30,1.60,'weit',[('schwester','Und schauen Sie nicht auf die Uhr.','gepresst',0)],
+ (.30,2.35,'weit',[('schwester','Und schauen Sie nicht auf die Uhr.','gepresst',0)],
   'Natürlich schaust du hin. **Der Zeiger läuft, überspringt die leere Stelle und läuft weiter.** Unter der Uhr, neben der Tür, stehen **drei Paar Schuhe (H2)**. Im Raum sind zwei Leute auf den Beinen, und du.',
   '–','–','Ticken, ein Aussetzer, Ticken'),
  (1.30,.45,'nah',[('arzt','Ihnen passiert hier nichts.','sanft',0),('schwester','Das hat er gestern auch gesagt.','tonlos',-.25)],

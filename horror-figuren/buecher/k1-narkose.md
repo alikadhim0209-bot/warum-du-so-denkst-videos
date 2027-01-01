@@ -10,7 +10,7 @@ Kanal **Horror Stories** (@horror.storys_22), Kurzfilm 9:16, 30 Bilder je Sekund
 - **Was bleibt:** „Der Tisch hat sich gedreht.“ Und die Frage, wer ihn gedreht hat.
 
 <!--LAENGE-->
-Länge geschätzt: **1:40,9**. Davon weit 17%, halb 29%, nah 54%. Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst.
+Länge geschätzt: **1:41,6**. Davon weit 18%, halb 28%, nah 54%. Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst.
 <!--/LAENGE-->
 
 **In einem Satz:** Du sollst rückwärts zählen, aber wer die Drei sagt, holt einen Dritten an den Tisch.
@@ -86,21 +86,21 @@ Blaugrün statt Blau, Liegen statt Sitzen, zwei Gegenspieler statt einem, kein S
 | 8 | 0:29,6–0:32,7 | nah | Seine Hand legt sich über das Schild. Er lächelt nur mit den Augen. | Flache Hand auf dem Schild. An seinem Handgelenk ein Band ohne Namen, wie deins **(H5)**. | kalt | Piepen | **ARZT** (immer noch freundlich): Sehen Sie lieber auf ihre Schuhe. |
 | 9 | 0:32,7–0:36,8 | halb | Dein Blick geht über die linke Tischkante nach unten. Ihre weißen Schuhe sind nass und voller Erde, hinter ihr Spuren von der Tür. Daneben hängt das lange Tuch vom Tisch. **Es hebt und senkt sich, als würde es atmen (H3).** | Ihr Fuß zieht sich zurück. | – | Tropfen, dann ein langsames Atmen unter dir | **ARZT** (genießt es): Nass. Und voller Erde. |
 | 10 | 0:36,8–0:42,8 | nah | **7.** Erst der Arzt. Dann reißt dein Blick zu ihr: Sie schüttelt ganz leicht den Kopf. | Sie versteckt ihre Hände, unter den Nägeln ist Erde. | ertappt | Herzschlag beginnt | **ARZT** (leise, zu dir): Fragen Sie sie, was sie vergraben hat.<br>**SCHWESTER** (fällt ihm ins Wort): Weiterzählen. |
-| 11 | 0:42,8–0:47,3 | weit | Natürlich schaust du hin. **Der Zeiger läuft, überspringt die leere Stelle und läuft weiter.** Unter der Uhr, neben der Tür, stehen **drei Paar Schuhe (H2)**. Im Raum sind zwei Leute auf den Beinen, und du. | – | – | Ticken, ein Aussetzer, Ticken | **SCHWESTER** (gepresst): Und schauen Sie nicht auf die Uhr. |
-| 12 | 0:47,3–0:53,8 | nah | **6.** Er kommt dir sehr nah. Hinter ihm, unscharf, ihr Gesicht. Sie schaut wieder nach unten. | Seine Hand liegt auf deiner Schulter, nur am Bildrand. | zu sanft | Piepen und Herz | **ARZT** (sanft): Ihnen passiert hier nichts.<br>**SCHWESTER** (tonlos): Das hat er gestern auch gesagt. |
-| 13 | 0:53,8–0:58,6 | halb | **5.** Das Bild wird weich, die Lider werden schwer und fallen zu. Dunkel. Ein Ruck geht durch den Tisch. | – | müde | alles wird dumpf, im Dunkeln rollt etwas Schweres, Räder quietschen | **ARZT** (wie ein Schlaflied): Ganz ruhig. Augen zu. |
-| 14 | 0:58,6–1:02,7 | weit | **1. Schreck.** Augen auf. Jetzt steht **er links und sie rechts**. Wo Tür und Uhr waren, ist eine andere Wand. Beide stehen stocksteif. | Hände erhoben, keiner fasst den Tisch an. | eiskalt erschrocken | harter Schlag beim Öffnen, danach kein Piepen mehr | **SCHWESTER** (starr): Wir haben uns nicht bewegt. |
-| 15 | 1:02,7–1:06,2 | nah | Der Arzt schaut auf seine Hände, dann auf den Tisch, dann **langsam nach unten**. | Er nimmt die Hände vom Tischrand. | seine Ruhe ist weg | Stille, nur sein Atem | **ARZT** (langsam, zum ersten Mal unsicher): Der Tisch hat sich gedreht. |
-| 16 | 1:06,2–1:10,5 | weit | **4.** Beide halten die Luft an. **Sie schauen nicht dich an. Sie schauen unter den Tisch.** Nach der Vier kommt lange nichts. | Sie hat die Hand vor dem Mund. | Todesangst | **fast still: die Vier verklingt, dann 3 Sekunden nichts, nur das fremde Atmen** | – |
-| 17 | 1:10,5–1:13,1 | halb | Dein Blick geht langsam über die Kante. Das Tuch atmet. Dann drückt von innen **eine Hand gegen den Stoff**, fünf lange Finger, und verschwindet wieder. | – | – | Stoff knistert, tiefer Ton wächst | – |
-| 18 | 1:13,1–1:19,5 | nah | Die beiden dicht über dir, sie flüstern an dir vorbei. Jetzt streiten sie nicht mehr, wer lügt. Sie streiten, wer schuld ist. | Ihre Hände mit der Erde unter den Nägeln. | Panik, ganz leise | nur Flüstern | **ARZT** (zischt): Sie sagten, er ist weg.<br>**SCHWESTER** (bricht fast): Ich habe ihn vergraben.<br>**ARZT** (fast ohne Stimme): Nicht tief genug. |
-| 19 | 1:19,5–1:23,6 | halb | Deine Füße unter dem Tuch. **Von unten klopft es an den Tisch. Einmal. Zweimal.** Deine Füße hüpfen mit. Dann wartet es. | Deine Finger krallen sich ins Tuch. | – | **poch. poch. Dann nichts.** | **SCHWESTER** (nur Lippen und Luft): Nicht antworten. |
-| 20 | 1:23,6–1:26,5 | nah | Der Arzt von links, ganz nah, die Augen weit. | Zwei Finger hoch. | fleht fast | Herz schnell | **ARZT** (drängt): Springen Sie. Gleich zur Zwei. |
-| 21 | 1:26,5–1:29,7 | nah | Die Schwester von rechts, noch näher. Sie greift nach deiner Maske. | Ihre Hand an der Maske. | fleht | Herz schneller, Geigen ziehen an | **SCHWESTER** (flüstert schreiend): Nein! Maske ab und runter vom Tisch! |
-| 22 | 1:29,7–1:34,5 | halb | Beide über dir, beide schauen dir genau in die Augen. Schrift **A · Gleich die Zwei**, dann **B · Runter vom Tisch**. Sie warten. | Sie halten beide still. | Hoffen | alles weg, auch das Herz | **SCHWESTER** (wartet auf dich): Was machen Sie? |
-| 23 | 1:34,5–1:38,7 | halb | Du sagst nichts. Die beiden weichen zurück, Schritt für Schritt, ins Dunkle. Dein Blick sinkt auf deine Hand am Tischrand, das Band ohne Namen. Das Tuch daneben hört auf zu atmen. Dann zählt jemand für dich weiter. | Deine Hand liegt offen am Rand. | – | **völlige Stille, dann die Stimme** | **DER DRITTE** (freundlich, leise, wie ein Kind, das mitspielt, genau unter dir): Drei. |
-| 24 | 1:38,7–1:39,7 | nah | **Schreck.** Lange graue Finger voller Erde schießen unter dem Tuch hoch und **schließen sich um dein Handgelenk**. | Die Finger gehen ganz herum. | – | Schlag, Knochenknacken | – |
-| 25 | 1:39,7–1:40,9 | nah | **Stärkster Schreck.** Es reißt dich über die Kante. Unter dem Tuch: **das Gesicht, grau, voller Erde, und es lächelt dich lieb an.** Dann geht der Mund auf, viel zu weit, und er ist voll Erde. Harter Schnitt. | Seine Hand lässt nicht los. | – | **der lauteste Moment:** Schrei mit Erde im Hals, Schlag, sofort Schluss | – |
+| 11 | 0:42,8–0:48,1 | weit | Natürlich schaust du hin. **Der Zeiger läuft, überspringt die leere Stelle und läuft weiter.** Unter der Uhr, neben der Tür, stehen **drei Paar Schuhe (H2)**. Im Raum sind zwei Leute auf den Beinen, und du. | – | – | Ticken, ein Aussetzer, Ticken | **SCHWESTER** (gepresst): Und schauen Sie nicht auf die Uhr. |
+| 12 | 0:48,1–0:54,6 | nah | **6.** Er kommt dir sehr nah. Hinter ihm, unscharf, ihr Gesicht. Sie schaut wieder nach unten. | Seine Hand liegt auf deiner Schulter, nur am Bildrand. | zu sanft | Piepen und Herz | **ARZT** (sanft): Ihnen passiert hier nichts.<br>**SCHWESTER** (tonlos): Das hat er gestern auch gesagt. |
+| 13 | 0:54,6–0:59,3 | halb | **5.** Das Bild wird weich, die Lider werden schwer und fallen zu. Dunkel. Ein Ruck geht durch den Tisch. | – | müde | alles wird dumpf, im Dunkeln rollt etwas Schweres, Räder quietschen | **ARZT** (wie ein Schlaflied): Ganz ruhig. Augen zu. |
+| 14 | 0:59,3–1:03,4 | weit | **1. Schreck.** Augen auf. Jetzt steht **er links und sie rechts**. Wo Tür und Uhr waren, ist eine andere Wand. Beide stehen stocksteif. | Hände erhoben, keiner fasst den Tisch an. | eiskalt erschrocken | harter Schlag beim Öffnen, danach kein Piepen mehr | **SCHWESTER** (starr): Wir haben uns nicht bewegt. |
+| 15 | 1:03,4–1:06,9 | nah | Der Arzt schaut auf seine Hände, dann auf den Tisch, dann **langsam nach unten**. | Er nimmt die Hände vom Tischrand. | seine Ruhe ist weg | Stille, nur sein Atem | **ARZT** (langsam, zum ersten Mal unsicher): Der Tisch hat sich gedreht. |
+| 16 | 1:06,9–1:11,2 | weit | **4.** Beide halten die Luft an. **Sie schauen nicht dich an. Sie schauen unter den Tisch.** Nach der Vier kommt lange nichts. | Sie hat die Hand vor dem Mund. | Todesangst | **fast still: die Vier verklingt, dann 3 Sekunden nichts, nur das fremde Atmen** | – |
+| 17 | 1:11,2–1:13,8 | halb | Dein Blick geht langsam über die Kante. Das Tuch atmet. Dann drückt von innen **eine Hand gegen den Stoff**, fünf lange Finger, und verschwindet wieder. | – | – | Stoff knistert, tiefer Ton wächst | – |
+| 18 | 1:13,8–1:20,2 | nah | Die beiden dicht über dir, sie flüstern an dir vorbei. Jetzt streiten sie nicht mehr, wer lügt. Sie streiten, wer schuld ist. | Ihre Hände mit der Erde unter den Nägeln. | Panik, ganz leise | nur Flüstern | **ARZT** (zischt): Sie sagten, er ist weg.<br>**SCHWESTER** (bricht fast): Ich habe ihn vergraben.<br>**ARZT** (fast ohne Stimme): Nicht tief genug. |
+| 19 | 1:20,2–1:24,3 | halb | Deine Füße unter dem Tuch. **Von unten klopft es an den Tisch. Einmal. Zweimal.** Deine Füße hüpfen mit. Dann wartet es. | Deine Finger krallen sich ins Tuch. | – | **poch. poch. Dann nichts.** | **SCHWESTER** (nur Lippen und Luft): Nicht antworten. |
+| 20 | 1:24,3–1:27,3 | nah | Der Arzt von links, ganz nah, die Augen weit. | Zwei Finger hoch. | fleht fast | Herz schnell | **ARZT** (drängt): Springen Sie. Gleich zur Zwei. |
+| 21 | 1:27,3–1:30,4 | nah | Die Schwester von rechts, noch näher. Sie greift nach deiner Maske. | Ihre Hand an der Maske. | fleht | Herz schneller, Geigen ziehen an | **SCHWESTER** (flüstert schreiend): Nein! Maske ab und runter vom Tisch! |
+| 22 | 1:30,4–1:35,2 | halb | Beide über dir, beide schauen dir genau in die Augen. Schrift **A · Gleich die Zwei**, dann **B · Runter vom Tisch**. Sie warten. | Sie halten beide still. | Hoffen | alles weg, auch das Herz | **SCHWESTER** (wartet auf dich): Was machen Sie? |
+| 23 | 1:35,2–1:39,5 | halb | Du sagst nichts. Die beiden weichen zurück, Schritt für Schritt, ins Dunkle. Dein Blick sinkt auf deine Hand am Tischrand, das Band ohne Namen. Das Tuch daneben hört auf zu atmen. Dann zählt jemand für dich weiter. | Deine Hand liegt offen am Rand. | – | **völlige Stille, dann die Stimme** | **DER DRITTE** (freundlich, leise, wie ein Kind, das mitspielt, genau unter dir): Drei. |
+| 24 | 1:39,5–1:40,4 | nah | **Schreck.** Lange graue Finger voller Erde schießen unter dem Tuch hoch und **schließen sich um dein Handgelenk**. | Die Finger gehen ganz herum. | – | Schlag, Knochenknacken | – |
+| 25 | 1:40,4–1:41,6 | nah | **Stärkster Schreck.** Es reißt dich über die Kante. Unter dem Tuch: **das Gesicht, grau, voller Erde, und es lächelt dich lieb an.** Dann geht der Mund auf, viel zu weit, und er ist voll Erde. Harter Schnitt. | Seine Hand lässt nicht los. | – | **der lauteste Moment:** Schrei mit Erde im Hals, Schlag, sofort Schluss | – |
 <!--/TABELLE-->
 
 ## Zeichen
@@ -131,17 +131,17 @@ Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regi
 - 0:38,1 **ARZT** (leise, zu dir): Fragen Sie sie, was sie vergraben hat.
 - 0:41,2 **SCHWESTER** (fällt ihm ins Wort): Weiterzählen.
 - 0:43,1 **SCHWESTER** (gepresst): Und schauen Sie nicht auf die Uhr.
-- 0:48,6 **ARZT** (sanft): Ihnen passiert hier nichts.
-- 0:51,0 **SCHWESTER** (tonlos): Das hat er gestern auch gesagt.
-- 0:55,1 **ARZT** (wie ein Schlaflied): Ganz ruhig. Augen zu.
-- 1:00,1 **SCHWESTER** (starr): Wir haben uns nicht bewegt.
-- 1:03,1 **ARZT** (langsam, zum ersten Mal unsicher): Der Tisch hat sich gedreht.
-- 1:13,3 **ARZT** (zischt): Sie sagten, er ist weg.
-- 1:15,4 **SCHWESTER** (bricht fast): Ich habe ihn vergraben.
-- 1:17,7 **ARZT** (fast ohne Stimme): Nicht tief genug.
-- 1:21,8 **SCHWESTER** (nur Lippen und Luft): Nicht antworten.
-- 1:23,8 **ARZT** (drängt): Springen Sie. Gleich zur Zwei.
-- 1:26,6 **SCHWESTER** (flüstert schreiend): Nein! Maske ab und runter vom Tisch!
-- 1:30,0 **SCHWESTER** (wartet auf dich): Was machen Sie?
-- 1:37,7 **DER DRITTE** (freundlich, leise, wie ein Kind, das mitspielt, genau unter dir): Drei.
+- 0:49,4 **ARZT** (sanft): Ihnen passiert hier nichts.
+- 0:51,7 **SCHWESTER** (tonlos): Das hat er gestern auch gesagt.
+- 0:55,9 **ARZT** (wie ein Schlaflied): Ganz ruhig. Augen zu.
+- 1:00,9 **SCHWESTER** (starr): Wir haben uns nicht bewegt.
+- 1:03,9 **ARZT** (langsam, zum ersten Mal unsicher): Der Tisch hat sich gedreht.
+- 1:14,1 **ARZT** (zischt): Sie sagten, er ist weg.
+- 1:16,2 **SCHWESTER** (bricht fast): Ich habe ihn vergraben.
+- 1:18,4 **ARZT** (fast ohne Stimme): Nicht tief genug.
+- 1:22,6 **SCHWESTER** (nur Lippen und Luft): Nicht antworten.
+- 1:24,6 **ARZT** (drängt): Springen Sie. Gleich zur Zwei.
+- 1:27,4 **SCHWESTER** (flüstert schreiend): Nein! Maske ab und runter vom Tisch!
+- 1:30,7 **SCHWESTER** (wartet auf dich): Was machen Sie?
+- 1:38,4 **DER DRITTE** (freundlich, leise, wie ein Kind, das mitspielt, genau unter dir): Drei.
 <!--/DIALOG-->
