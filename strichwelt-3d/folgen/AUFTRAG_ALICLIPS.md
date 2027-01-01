@@ -40,3 +40,19 @@ Nur eigene Dateien, Branch `claude/hopeful-thompson-dj65m5`, oft und klein: `sta
 
 ## Melden
 An den Boss (`send_message`), nie an Ali: fertig oder Frage. Fertig-Meldung höchstens 8 Zeilen: Länge, Prüfwerte, `Watchtime: x von 6`, schwächste Stelle, fehlende Geräusche, `Gelernt: Fehler -> so von Anfang an` (höchstens 3), Commit. Die Vorschau mit SendUserFile im eigenen Chat zeigen.
+
+## Nur für den langen Film (KURZ = gartenland)
+- Querformat 1920 x 1080 (`"quer": 1` steht im Drehbuch), rund 4:45 bis 5:15, Platzhalter-Stimme mit `--ziel 290`. `KAMERA.md` gilt ganz: ruhige, lange Fahrten, große Welt, Größe wechselt jedes Mal.
+- Sieben Kapitel (Feld `kapitel`), jedes mit eigenem Licht. Um Minute 3 und kurz vor Schluss eine große Überraschung. Die Musik wechselt je Kapitel.
+- Ort ist immer dieselbe Straße: einmal sauber bauen, dann nur Schranken, Fahnen und Licht ändern. Anschlussliste zuerst schreiben (Kronen, Fahnen, Schuppen, Hecke, Fahrzeuge, wer wo wohnt).
+- Eigenes Vorschaubild 1280 x 720: ein Gesicht, eine seltsame Sache, höchstens 4 Wörter, zwei klare Farben. Dazu Kapitelzeiten in `TEXTE.md`.
+- Der Film wird nie in Teile oder kurze Ausschnitte geschnitten (Ali, 1.1.2027).
+- In drei Etappen bauen und jede einzeln pushen: Kapitel Kalt auf bis 2, 3 bis 4, 5 bis 7.
+
+## Nur für den Sketch (KURZ = geraeusche)
+- Rund 14 Sekunden, ein eigenes deutsches Wohnzimmer, Kamera schräg von oben (Bild 4 und 7 ganz nah). Acht **harte Schnitte**, Zeiten unter `akte` im Drehbuch. Hier gelten die Regeln zu 70 Sekunden und Platzhalter mit `--ziel 72` nicht: nur der eine Satz wird gesprochen, danach `nachlauf`.
+- Die Zeiten ab Bild 2 sind feste Sekunden. Bild 1 endet frühestens 0,9 s nach dem letzten gesprochenen Wort: ist die echte Stimme länger, rutscht alles gleich weit nach hinten.
+- Oben die ganze Zeit der Titel „Geräusche, die JEDER kennt“, darunter ein kleiner eigener Abspielbalken mit dem deutschen Dateinamen. Der Balken läuft in jedem Bild einmal durch. Nicht wie eine echte App aussehen lassen, Platz für die Knöpfe der Handy-Apps freihalten. Keine weiteren Untertitel.
+- Ein Geräusch sitzt bildgenau auf einer Bewegung, die Figur reagiert sofort und übertrieben (Anlauf, Ausschlag, Nachschwingen).
+- Alle acht Geräusche kommen neu von ElevenLabs, sobald das bezahlte Konto da ist (`elevenlabs_prompt`). Bis dahin stille Stellen mit fester Zeit vorbereiten, Dateien heißen wie `dateiname`. Keine Dateien aus dem Netz.
+- Wasserzeichen zweimal reicht (Plakat an der Wand, Kissen).

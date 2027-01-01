@@ -1,0 +1,190 @@
+{
+ "titel": "Er macht aus seinem GARTEN ein eigenes LAND",
+ "thema": "Langer Film, Querformat. Fred gründet Fredonien, weil seine Hecke 3 cm zu hoch ist. Nachbar Udo macht nach, bis die Feuerwehr nicht mehr durchkommt.",
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+18%",
+ "hoehe": "+22Hz",
+ "nachlauf": 1.0,
+ "quer": 1,
+ "held": {
+  "besetzung": {
+   "held": {
+    "krawatte": null,
+    "fliege": null,
+    "bart": null,
+    "brille": null,
+    "haar": "tuft",
+    "haarfarbe": "#7a4a22",
+    "kleidung": "hemd",
+    "farbe": "#d94f3d",
+    "hose": "#40546b",
+    "schuhe": "haus"
+   }
+  }
+ },
+ "fakten": "Echt: Montevideo-Konvention vom 26.12.1933 nennt vier Merkmale eines Staates: Bevölkerung, Gebiet, Regierung, Fähigkeit zu Beziehungen mit anderen Staaten (sie gilt als üblicher Maßstab, unterschrieben haben Staaten Amerikas). Sealand: alte Seefestung vor England, seit 1967 von einer Familie als eigenes Land ausgerufen, etwa so groß wie ein Fußballfeld auf zwei Betonsäulen, von keinem Staat anerkannt (99percentinvisible.org, wbez.org). Alles andere ist erfunden. 1933 und 1967 als Jahreszahl sprechen. Kein Tipp: In die Beschreibung, dass man Steuern und Regeln damit nicht loswird.",
+ "saetze": [
+  {
+   "kapitel": "Kalt auf",
+   "text": "Dieser Mann lässt den Postboten nicht in seinen Garten. Denn das hier ist kein Garten mehr. Das ist ein eigenes Land! Mit Grenze, König und einer sehr strengen Katze.",
+   "enno": "[amazed] Dieser Mann lässt den POSTBOTEN nicht in seinen Garten. [mischievously] Denn das hier ist KEIN Garten mehr. Das ist ein EIGENES LAND! [amused] Mit GRENZE, KÖNIG und einer sehr STRENGEN Katze.",
+   "bild": "Bild 1: Fred mit Papierkrone, Gesicht nah, lässt eine rot-weiße Schranke vor dem Postboten herunter. Kran hoch: winziger Garten mit Fahne mitten in der Vorstadt. Katze im Grenzhäuschen."
+  },
+  {
+   "kapitel": "Kalt auf",
+   "text": "Gestern war Fred noch ein ganz normaler Nachbar. Bis ein Brief kam. Und morgen steht hier die halbe Stadt Schlange, die Feuerwehr kommt nicht durch, und Freds Hose brennt.",
+   "enno": "[calmly] Gestern war FRED noch ein ganz NORMALER Nachbar. Bis ein BRIEF kam. [excited] Und MORGEN steht hier die HALBE Stadt Schlange, die FEUERWEHR kommt nicht durch, [shouting] und Freds HOSE brennt!",
+   "bild": "Kurze Blitzbilder nach vorn, ohne Auflösung: Schlange, Blaulicht hinter der Schranke, rauchende Hose."
+  },
+  {
+   "kapitel": "1 Der Brief",
+   "text": "Der Brief ist vom Amt. Freds Hecke ist drei Zentimeter zu hoch. Und sein Gartenzwerg schaut in die falsche Richtung.",
+   "enno": "[dryly] Der BRIEF ist vom AMT. Freds HECKE ist DREI Zentimeter zu hoch. [annoyed] Und sein GARTENZWERG schaut in die FALSCHE Richtung.",
+   "bild": "Herr Stempel misst mit dem Zollstock, genau 3 cm über dem Strich. Zwerg schaut schuldig."
+  },
+  {
+   "kapitel": "1 Der Brief",
+   "text": "„Regeln sind Regeln“, sagt Herr Stempel. „In diesem Land gilt das nun mal.“ Da hebt Fred den Kopf. „In diesem Land?“, fragt er. „Und in einem anderen?“",
+   "enno": "[annoyed] „REGELN sind REGELN“, sagt Herr STEMPEL. „In DIESEM Land gilt das nun mal.“ [curious] Da hebt Fred den Kopf. [whispers] „In DIESEM Land?“, fragt er. [mischievously] „Und in einem ANDEREN?“",
+   "bild": "Ganz langsam heran auf Freds Gesicht, die Idee geht an wie eine Lampe (Verandalicht)."
+  },
+  {
+   "kapitel": "1 Der Brief",
+   "text": "In der Nacht hört die Straße ein Hämmern. Am Morgen steht ein Zaun da, eine Schranke und eine Fahne. Darauf: eine Bratwurst auf blauem Grund.",
+   "enno": "[suspenseful] In der NACHT hört die Straße ein HÄMMERN. [excited] Am MORGEN steht ein ZAUN da, eine SCHRANKE und eine FAHNE! [amused] Darauf: eine BRATWURST auf blauem Grund.",
+   "bild": "Zeitraffer Nacht zu Morgen, Fahne entfaltet sich im ersten Licht."
+  },
+  {
+   "kapitel": "2 Das Land",
+   "text": "Willkommen in Fredonien! Vierhundert Quadratmeter. Einwohner: ein Mann und eine Katze. Hauptstadt: der Gartenschuppen.",
+   "enno": "[excited] Willkommen in FREDONIEN! VIERHUNDERT Quadratmeter. Einwohner: EIN Mann und EINE Katze. [amused] Hauptstadt: der GARTENSCHUPPEN.",
+   "bild": "Landkarte im Schulatlas-Stil, die Kamera fährt in die Karte hinein und wird zum echten Garten. 400 m², 2 Einwohner."
+  },
+  {
+   "kapitel": "2 Das Land",
+   "text": "Geht das überhaupt? Für ein Land braucht man vier Dinge. Das haben Staaten 1933 wirklich aufgeschrieben. Erstens: Land. Hat er. Zweitens: ein Volk. Na ja, die Katze.",
+   "enno": "[curious] GEHT das überhaupt? Für ein LAND braucht man VIER Dinge. [amazed] Das haben Staaten 1933 WIRKLICH aufgeschrieben. [calmly] ERSTENS: LAND. Hat er. ZWEITENS: ein VOLK. [amused] Na ja, die KATZE.",
+   "bild": "Vier leere Kästchen auf einer Tafel, Haken springen genau auf die Wörter. Katze gähnt."
+  },
+  {
+   "kapitel": "2 Das Land",
+   "text": "Drittens: eine Regierung. Fred setzt sich die Krone auf. Und viertens: Andere Länder müssen mit dir reden. Und genau da wird es schwierig.",
+   "enno": "[mischievously] DRITTENS: eine REGIERUNG. Fred setzt sich die KRONE auf. [curious] Und VIERTENS: ANDERE Länder müssen mit dir REDEN. [suspenseful] Und GENAU da wird es SCHWIERIG.",
+   "bild": "Viertes Kästchen bleibt leer. Fred am roten Telefon, es klingelt nicht, ein Grashalm wächst."
+  },
+  {
+   "kapitel": "2 Das Land",
+   "text": "Das haben schon echte Leute versucht. Vor England steht eine alte Plattform im Meer. Seit 1967 sagt eine Familie: Das ist unser Land. Es ist etwa so groß wie ein Fußballfeld.",
+   "enno": "[amazed] Das haben schon ECHTE Leute versucht. Vor ENGLAND steht eine alte PLATTFORM im MEER. Seit 1967 sagt eine FAMILIE: [excited] Das ist UNSER Land! [amused] Es ist etwa so groß wie ein FUSSBALLFELD.",
+   "bild": "Großer Weltmoment: Flug über das Meer zu einer Plattform auf zwei dicken Säulen, Wellen, Möwen. Eigener Entwurf, kein Wappen."
+  },
+  {
+   "kapitel": "2 Das Land",
+   "text": "Eine echte Fahne, eigene Briefmarken, sogar ein Fürst. Nur anerkannt hat es bis heute kein Land der Welt.",
+   "enno": "[excited] Eine ECHTE Fahne, eigene BRIEFMARKEN, sogar ein FÜRST! [dryly] Nur ANERKANNT hat es bis heute KEIN Land der Welt.",
+   "bild": "Briefmarke wird gestempelt, daneben ein leerer Stuhl am runden Tisch der Länder."
+  },
+  {
+   "kapitel": "3 Der Zoll",
+   "text": "Zurück nach Fredonien. Der Postbote will ein Paket bringen. „Pass?“, fragt Fred. Der Postbote hat keinen dabei. Also malt Fred ihm einen. Macht zwei Euro.",
+   "enno": "[calmly] Zurück nach FREDONIEN. Der POSTBOTE will ein PAKET bringen. [dryly] „PASS?“, fragt Fred. Der Postbote hat KEINEN dabei. [mischievously] Also MALT Fred ihm einen. [amused] Macht ZWEI Euro.",
+   "bild": "Anschluss an Bild 1. Stift und Pass nah, richtig gehalten, das Gesicht im Pass ist ein Kartoffelkopf. Genau 2 Euro."
+  },
+  {
+   "kapitel": "3 Der Zoll",
+   "text": "Die Kinder der Straße finden das großartig. Jeder will einen Stempel! Einer reist elfmal ein und elfmal aus. Mit dem Roller.",
+   "enno": "[excited] Die KINDER der Straße finden das GROSSARTIG. JEDER will einen STEMPEL! [laughs] Einer reist ELFMAL ein und ELFMAL aus. Mit dem ROLLER!",
+   "bild": "Stempel im Takt, Zähler springt auf 11, Roller flitzt hin und her, die Katze stempelt mit der Pfote."
+  },
+  {
+   "kapitel": "3 Der Zoll",
+   "text": "Am Mittag reicht die Schlange bis zum Supermarkt. Fred verkauft Visa, Bratwurst und königliche Autogramme. Und Herr Stempel? Der steht hinten an. Mit seinem Zollstock.",
+   "enno": "[amazed] Am MITTAG reicht die SCHLANGE bis zum SUPERMARKT! [amused] Fred verkauft VISA, BRATWURST und KÖNIGLICHE Autogramme. [suspenseful] Und Herr STEMPEL? Der steht HINTEN an. [dryly] Mit seinem ZOLLSTOCK.",
+   "bild": "Großer Weltmoment: Flug die ganze Schlange entlang, zwanzig kleine Gags, am Ende Herr Stempel."
+  },
+  {
+   "kapitel": "3 Der Zoll",
+   "text": "„Die Hecke ist immer noch zu hoch“, sagt er. „Nicht bei uns“, sagt der König. „In Fredonien müssen Hecken mindestens zwei Meter hoch sein. Ihre Hose ist übrigens zu kurz. Fünf Euro.“",
+   "enno": "[annoyed] „Die HECKE ist IMMER noch zu hoch“, sagt er. [calmly] „Nicht bei UNS“, sagt der KÖNIG. [mischievously] „In FREDONIEN müssen Hecken MINDESTENS zwei Meter hoch sein. [dryly] Ihre HOSE ist übrigens zu KURZ. [laughs] FÜNF Euro!“",
+   "bild": "Duell von beiden Seiten der Schranke. Blick auf Stempels Hochwasserhose."
+  },
+  {
+   "kapitel": "4 Der Nachbar",
+   "text": "Das sieht Nachbar Udo. Und Udo kann eines nicht leiden: dass Fred etwas hat, was er nicht hat. Am nächsten Morgen ist nebenan auch ein Land. Udonien. Mit einer größeren Fahne.",
+   "enno": "[suspenseful] Das sieht NACHBAR UDO. [annoyed] Und Udo kann EINES nicht leiden: dass FRED etwas hat, was ER nicht hat. [shocked] Am nächsten MORGEN ist NEBENAN auch ein Land. [dryly] UDONIEN. Mit einer GRÖSSEREN Fahne.",
+   "bild": "Augen über der Hecke. Schnitt: Udo mit größerer Krone, Fahne wirft Schatten auf Fredonien."
+  },
+  {
+   "kapitel": "4 Der Nachbar",
+   "text": "Fred baut eine höhere Fahne. Udo baut eine noch höhere. Am Abend blinken oben rote Lichter für die Flugzeuge.",
+   "enno": "[annoyed] Fred baut eine HÖHERE Fahne. Udo baut eine NOCH höhere! [amused] Am ABEND blinken oben ROTE Lichter für die FLUGZEUGE.",
+   "bild": "Kran immer höher hinauf, beide Masten wachsen im Wechsel, ein Flugzeug weicht aus."
+  },
+  {
+   "kapitel": "4 Der Nachbar",
+   "text": "Dann landet Freds Fußball in Udonien. „Den bekommst du zurück“, ruft Udo. „Gegen deinen Grill!“ Fred antwortet mit Zoll auf Gartenschläuche. Udo sperrt die Einfahrt. Freds Auto steht jetzt im Ausland.",
+   "enno": "[suspenseful] Dann landet Freds FUSSBALL in UDONIEN. [mischievously] „Den bekommst du ZURÜCK“, ruft Udo. „Gegen deinen GRILL!“ [annoyed] Fred antwortet mit ZOLL auf GARTENSCHLÄUCHE. Udo SPERRT die Einfahrt. [dryly] Freds AUTO steht jetzt im AUSLAND.",
+   "bild": "Ball fliegt im Bogen über den Zaun, Schranke kracht vor Freds Auto herunter, an jeder Aktion ein Geräusch."
+  },
+  {
+   "kapitel": "4 Der Nachbar",
+   "text": "Bis Mittwoch hat jedes Haus eine Schranke. Gisonien, Peterland, das Großherzogtum Bäckerei. Wer Brötchen will, braucht jetzt vier Stempel.",
+   "enno": "[amazed] Bis MITTWOCH hat JEDES Haus eine SCHRANKE! [amused] GISONIEN, PETERLAND, das GROSSHERZOGTUM BÄCKEREI. [dryly] Wer BRÖTCHEN will, braucht jetzt VIER Stempel.",
+   "bild": "Großer Weltmoment: Flug über die ganze Straße, überall Schranken, Fahnen, Grenzhäuschen. Ein Mann mit genau vier Stempeln im Pass und einem Brötchen."
+  },
+  {
+   "kapitel": "5 Allein",
+   "text": "Und dann wird es still. Die Müllabfuhr fährt vorbei: zu viele Grenzen. Der Pizzabote dreht um. Und Freds Tochter steht an der Schranke, ihr Visum ist abgelaufen.",
+   "enno": "[softly] Und dann wird es STILL. Die MÜLLABFUHR fährt VORBEI: zu viele GRENZEN. Der PIZZABOTE dreht UM. [compassionately] Und Freds TOCHTER steht an der SCHRANKE, ihr VISUM ist ABGELAUFEN.",
+   "bild": "Violetter Abend, Müllsäcke, leere Straße. Tochter mit Rucksack hinter der Schranke, Fred mit Stempel in der Hand, zögert."
+  },
+  {
+   "kapitel": "5 Allein",
+   "text": "Am Abend sitzt der König allein vor seinem Schuppen. Ein Thron, eine Krone, eine Katze. Er grillt seine letzte Bratwurst. Und weil niemand da ist, mit dem er reden kann, schläft er ein.",
+   "enno": "[compassionately] Am ABEND sitzt der KÖNIG ALLEIN vor seinem Schuppen. Ein THRON, eine KRONE, eine KATZE. [softly] Er GRILLT seine LETZTE Bratwurst. [whispers] Und weil NIEMAND da ist, mit dem er reden kann, schläft er EIN.",
+   "bild": "Ganz ruhige Fahrt zurück, Lichterkette, Funke springt aus dem Grill und landet auf der Hose. Zuschauer sieht es, Fred nicht."
+  },
+  {
+   "kapitel": "6 Das Feuer",
+   "text": "Es riecht verbrannt. Die Katze riecht es zuerst. Dann brennt Freds Hose. Dann der Schuppen. Die ganze Hauptstadt!",
+   "enno": "[whispers] Es riecht VERBRANNT. Die KATZE riecht es zuerst. [shocked] Dann brennt Freds HOSE! [shouting] Dann der SCHUPPEN. Die GANZE HAUPTSTADT!",
+   "bild": "Katze springt ihm aufs Gesicht, Fred springt in die Regentonne, zischt. Schuppen brennt. Komisch, niemand wird verletzt."
+  },
+  {
+   "kapitel": "6 Das Feuer",
+   "text": "Die Feuerwehr rast in die Straße. Und bleibt stehen. Schranke. Dahinter noch eine. Dahinter Udo mit dem Stempelkissen. „Pass, bitte!“",
+   "enno": "[excited] Die FEUERWEHR RAST in die Straße. [dryly] Und bleibt STEHEN. SCHRANKE. Dahinter NOCH eine. [annoyed] Dahinter UDO mit dem STEMPELKISSEN. [mischievously] „PASS, bitte!“",
+   "bild": "Blaulicht, genau zwei Schranken hintereinander, Udo im Schlafanzug mit Krone. Kurz fast still."
+  },
+  {
+   "kapitel": "6 Das Feuer",
+   "text": "Da sieht Udo den Himmel über Freds Garten. Er schaut auf seinen Stempel. Er schaut auf die Flammen. Und dann rennt er los und bricht seine eigene Schranke durch!",
+   "enno": "[suspenseful] Da sieht UDO den HIMMEL über Freds Garten. [softly] Er schaut auf seinen STEMPEL. Er schaut auf die FLAMMEN. [shouting] Und dann RENNT er los und BRICHT seine EIGENE Schranke durch!",
+   "bild": "Stärkster Moment, 6 bis 7 s: Zeit anhalten, um Udo herumfahren, wie er durch das splitternde Holz bricht, dann weiter."
+  },
+  {
+   "kapitel": "6 Das Feuer",
+   "text": "Eine Schranke nach der anderen fliegt hoch. Gisonien bringt Eimer. Peterland bringt den Gartenschlauch. Und aus dem Großherzogtum Bäckerei kommt ein ganzer Kübel Teig geflogen.",
+   "enno": "[excited] EINE Schranke nach der ANDEREN fliegt HOCH! GISONIEN bringt EIMER. PETERLAND bringt den GARTENSCHLAUCH. [laughs] Und aus dem GROSSHERZOGTUM BÄCKEREI kommt ein GANZER Kübel TEIG geflogen!",
+   "bild": "Schranken klappen die Straße hinunter wie Dominosteine hoch, Eimerkette, Teig klatscht auf die letzte Flamme."
+  },
+  {
+   "kapitel": "7 Morgen",
+   "text": "Am Morgen raucht nur noch der Schuppen. Fred steht im Ruß und hält Udo etwas hin. Den Grill. Udo gibt ihm den Fußball. Das war der kürzeste Friedensvertrag der Welt.",
+   "enno": "[calmly] Am MORGEN raucht nur noch der SCHUPPEN. [softly] Fred steht im RUSS und hält Udo etwas HIN. Den GRILL. [compassionately] Udo gibt ihm den FUSSBALL. [amused] Das war der KÜRZESTE Friedensvertrag der WELT.",
+   "bild": "Warmes Morgenlicht. Tausch Hand zu Hand, Griffe sauber."
+  },
+  {
+   "kapitel": "7 Morgen",
+   "text": "Die Zäune werden zu Tischen. Die Fahnen werden zu Tischdecken. Und die Straße hat zum ersten Mal ein Straßenfest. Ohne einen einzigen Stempel.",
+   "enno": "[excited] Die ZÄUNE werden zu TISCHEN. Die FAHNEN werden zu TISCHDECKEN. [amazed] Und die Straße hat zum ERSTEN Mal ein STRASSENFEST! [softly] Ohne EINEN einzigen Stempel.",
+   "bild": "Verwandlung in einer langen Fahrt, lange Tafel die Straße hinunter, Tochter sitzt auf Freds Schultern."
+  },
+  {
+   "kapitel": "7 Morgen",
+   "text": "Fast. Denn plötzlich steht Herr Stempel vor dem Garten. Mit Koffer. Er schaut nach links. Er schaut nach rechts. Und dann flüstert er: „Ist in Fredonien noch ein Zimmer frei? Bei mir zu Hause ist die Hecke zu hoch.“",
+   "enno": "[suspenseful] FAST. Denn PLÖTZLICH steht Herr STEMPEL vor dem Garten. Mit KOFFER. [softly] Er schaut nach LINKS. Er schaut nach RECHTS. [whispers] Und dann FLÜSTERT er: „Ist in FREDONIEN noch ein ZIMMER frei? [laughs] Bei MIR zu Hause ist die HECKE zu hoch!“",
+   "bild": "Die Katze lässt langsam die Schranke herunter: „Pass?“-Blick. Letztes Bild: Stempels Gesicht, passt zu Bild 1 (Postbote vor der Schranke)."
+  }
+ ]
+}

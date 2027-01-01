@@ -1,0 +1,71 @@
+{
+ "titel": "Diese MÖWE klaut ALLES. Er macht einfach NICHTS",
+ "thema": "Möwe Gerda (frech), Ralf (laut), Opa Heinz (ganz ruhig). Blickduell um Pommes.",
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 0.9,
+ "held": {
+  "besetzung": {
+   "held": {
+    "krawatte": null,
+    "fliege": null,
+    "bart": "schnauzer",
+    "brille": null,
+    "haar": "grau",
+    "haarfarbe": "#d8d8d8",
+    "kleidung": "strickjacke",
+    "farbe": "#8fb7d9",
+    "hose": "#8a7458"
+   }
+  }
+ },
+ "fakten": "Echt: Goumas u. a., University of Exeter, Biology Letters 2019: Silbermöwen brauchten im Schnitt 21 Sekunden länger bis zum Futter, wenn ein Mensch sie ansah; 74 Möwen angesprochen, 19 voll getestet, die mutigste brauchte nur 4 Sekunden (news-archive.exeter.ac.uk, npr.org). In die Beschreibung: klappt nicht bei jeder Möwe. Figuren erfunden. Möwe mit eigenem Skelett: gehen, Kopfrucken, landen, fliegen.",
+ "saetze": [
+  {
+   "text": "Zack, Pommes weg! Diese Möwe ist der schlimmste Dieb am ganzen Strand. Und gleich verliert sie gegen einen Opa, der einfach gar nichts macht.",
+   "enno": "[shouting] ZACK, Pommes WEG! [annoyed] Diese MÖWE ist der SCHLIMMSTE Dieb am ganzen Strand. [mischievously] Und gleich verliert sie gegen einen OPA, der einfach GAR nichts macht!",
+   "bild": "Bild 1: Ralf mit Gesicht nah beißt gerade zu, die Möwe schießt von hinten durchs Bild und hat die Pommes. Haken-Schrift 2 s: MÖWE GEGEN OPA."
+  },
+  {
+   "text": "Gerda heißt sie. Heute schon erbeutet: drei Fischbrötchen, ein Eis und eine Perücke.",
+   "enno": "[dryly] GERDA heißt sie. Heute schon ERBEUTET: [amused] DREI Fischbrötchen, ein EIS und eine PERÜCKE.",
+   "bild": "Gerdas Nest auf der Laterne, genau drei Brötchen, ein Eis, die Perücke als Kissen. Unten hält sich jemand die Glatze."
+  },
+  {
+   "text": "Ralf hat genug. Er kommt mit Regenschirm. Gerda klaut den Schirm. Er kommt als Ritter. Gerda klaut die Pommes durchs Visier.",
+   "enno": "[annoyed] RALF hat genug. Er kommt mit REGENSCHIRM. [laughs] Gerda klaut den SCHIRM. [annoyed] Er kommt als RITTER! [laughing] Gerda klaut die Pommes durchs VISIER.",
+   "bild": "Drei schnelle Bilder, jedes größer. Ritterrüstung scheppert im Sand."
+  },
+  {
+   "text": "Da setzt sich Opa Heinz auf die Bank. Mit einer riesigen Tüte Pommes. Ganz offen. „Sind Sie verrückt?“, schreit Ralf.",
+   "enno": "[calmly] Da setzt sich OPA HEINZ auf die Bank. Mit einer RIESIGEN Tüte Pommes. Ganz OFFEN. [shouting] „Sind Sie VERRÜCKT?“, schreit Ralf.",
+   "bild": "Totale: Promenade, alle ducken sich unter Tische. Heinz stellt die Tüte neben sich, faltet die Hände."
+  },
+  {
+   "text": "Gerda landet. Ein Schritt. Noch ein Schritt. Und Heinz? Der schaut sie nur an.",
+   "enno": "[suspenseful] GERDA landet. Ein SCHRITT. Noch ein SCHRITT. [whispers] Und Heinz? Der SCHAUT sie nur an.",
+   "bild": "Wie im Western: tief am Boden zwischen den Möwenfüßen hindurch auf Heinz, ein Strandball rollt vorbei."
+  },
+  {
+   "text": "Gerda bleibt stehen. Sie guckt weg. Sie putzt sich die Federn. Sie guckt wieder hin. Er schaut immer noch!",
+   "enno": "[curious] Gerda bleibt STEHEN. Sie guckt WEG. Sie putzt sich die FEDERN. Sie guckt wieder HIN. [shocked] Er schaut IMMER noch!",
+   "bild": "Nah, nah, nah im Wechsel: Möwenauge, Heinz' Augen. Gerda tut beschäftigt."
+  },
+  {
+   "text": "Zehn Sekunden. Zwanzig Sekunden. Der ganze Strand hält die Luft an. Und dann dreht Gerda sich um. Und geht. Zu Fuß!",
+   "enno": "[tense] ZEHN Sekunden. ZWANZIG Sekunden. [whispers] Der GANZE Strand hält die Luft an. [suspenseful] Und dann dreht Gerda sich UM. Und GEHT. [excited] Zu FUSS!",
+   "bild": "Stärkster Moment, 5 bis 6 s: fast still, nur Wind. Gerda watschelt beleidigt ab, Jubel bricht los, Ralf fällt auf die Knie."
+  },
+  {
+   "text": "Denn Möwen merken genau, wohin du guckst. Forscher in England haben es getestet. Wer hinschaut, hat seine Pommes im Schnitt einundzwanzig Sekunden länger.",
+   "enno": "[curious] Denn Möwen merken GENAU, wohin du GUCKST. [amazed] Forscher in ENGLAND haben es getestet. Wer HINSCHAUT, hat seine Pommes im Schnitt EINUNDZWANZIG Sekunden länger!",
+   "bild": "Aus Gerdas Sicht: Blickstrahlen wie Taschenlampen, mit Blick rot, ohne Blick grün. Stoppuhr zeigt genau 21, wenn das Wort kommt."
+  },
+  {
+   "text": "Ralf probiert es sofort. Er starrt Gerda an. Ganz fest. Und es klappt! Nur leider hat Gerda einen Mann. Und der sitzt hinter ihm.",
+   "enno": "[excited] Ralf probiert es SOFORT. Er STARRT Gerda an. Ganz FEST. [amazed] Und es KLAPPT! [dryly] Nur leider hat Gerda einen MANN. [laughs] Und der sitzt HINTER ihm.",
+   "bild": "Ralf starrt mit aufgerissenen Augen in die Kamera, hinter ihm taucht langsam eine noch größere Möwe auf. Letztes Bild: Zack wie am Anfang."
+  }
+ ]
+}
