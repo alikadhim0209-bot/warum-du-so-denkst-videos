@@ -11,6 +11,7 @@ Alles vorhanden, nichts erzeugt. Quelle: `zentrale/sounds/` (Z) und `mordakte/ge
 | Achterdeck, Meer, Nachtdeck | Z raum-bugwelle_ruhig, G wind |
 | Lotsenboot | Z raum-meer_moewen |
 | Tisch | Z alltag-ablegen_weich, alltag-stoff_jacke |
+| Tasche zu Hause | Z alltag-stoff_jacke_2, alltag-uhr_tickt, G raum |
 | Schritte Deck / Teppich | G schritte_holz, Z alltag-schritte_teppich |
 | Schnitte, Fotos, drei Fragen | Z effekt-whoosh_sanft, effekt-thud, effekt-wucht, effekt-anstieg |
 | Musik | Z musik-spannung_1 und _2, ruhig |

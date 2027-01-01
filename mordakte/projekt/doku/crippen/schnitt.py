@@ -1,7 +1,7 @@
 SHOTS=[
  D3('Dieser Junge','deck','gang',.6,8,amb='see',snd=[['schritte',0,.5],['schlag',0,.45]]),
  D3('Sommer','see','schiff',1,9,amb='see',snd=[['dampf',0,.5]],t='SOMMER 1910'),
- FO('Montrose','montrose',voll=False,br=1000,t='DIE „MONTROSE“',z0=1.0,z1=1.12),
+ FO('Montrose','montrose',voll=False,br=1000,t='DIE „MONTROSE“',z0=.97,z1=1.03),
  D3('An Bord','deck','seite',1,8,amb='see',snd=[['schritte',0,.4]],t='MISTER ROBINSON',t2='und sein Sohn – laut Passagierliste',tz=84),
  D3('Aber Kapitän','bruecke','aussen',1.6,6,amb='raum',t='KAPITÄN KENDALL',tz=84),
  D3('Stimme','deck','junge',.5,8,amb='see'),
@@ -17,6 +17,6 @@ SHOTS=[
  D3('Nur Crippen','deck','reling',1,8,amb='see'),
  D3('Dann','see','lotse',.5,6,amb='ruder',t='31. JULI 1910',tz=84),
  D3('Aber dieser','deck','lotse',.5,7,amb='see',snd=[['herz',0,.6],['schritte',0,.5,1.5]]),
- FO('Es ist','dew',t='INSPEKTOR DEW',tz=84,snd=[['schlag',0,.6]]),
+ FO('Es ist','dew',t='INSPEKTOR DEW',tz=84,ty=1130,snd=[['schlag',0,.6]]),
  D3('Die Flucht','deck','gang',0,8,amb='see',t='ETHEL LE NEVE',t2='wurde später freigesprochen',tz=72,schleife=1,snd=[['schritte',0,.45]]),
 ]

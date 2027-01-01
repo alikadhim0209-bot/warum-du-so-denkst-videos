@@ -11,8 +11,8 @@ def fade(x,a,b):
 def put(O,x,t,v):i=max(0,int(t*SR));x=x[:max(0,N-i)];O[i:i+len(x)]+=x*v
 def fx(f,von=0,lang=None,af='anull'):
     x=ld(Z+f+'.mp3' if '/' not in f else f,af);h=np.abs(x).max(1);i=int(np.argmax(h>h.max()*.08));x=x[max(0,i-240)+int(von*SR):];x=x[:int(lang*SR)] if lang else x;return fade(x/(np.abs(x).max()+1e-9),.003,.12)
-F=dict(klopf=fx('alltag-holz_klopf'),klinke=fx('alltag-tuer_auf',0,.3),tuer=fx('alltag-tuer_auf'),tuerzu=fx('alltag-tuer_zu'),uhr=fx('alltag-uhr_tickt',0,1.6),geschirr=fx('alltag-tasse_ab'),ablegen=fx('alltag-ablegen_weich'),stoff=fx('alltag-stoff_jacke'),schritte=fx(Gk+'schritte_holz.mp3'),teppich=fx('alltag-schritte_teppich'),wisch=fx('effekt-whoosh_sanft',.3,.7),thud=fx('effekt-thud',0,.7),boom=fx('effekt-wucht'),an=ld(Z+'effekt-anstieg.mp3'))
-AMB=dict(innen=[('raum-schiffsdampfmaschine',.02),('raum-kabine',.008)],saal=[('raum-restaurant',.022),('raum-schiffsdampfmaschine',.01)],see=[('raum-bugwelle_ruhig',.03)],nacht=[('raum-bugwelle_ruhig',.028),(Gk+'wind.mp3',.01)],moewen=[('raum-meer_moewen',.03)])
+F=dict(klopf=fx('alltag-holz_klopf'),klinke=fx('alltag-tuer_auf',0,.3),tuer=fx('alltag-tuer_auf'),tuerzu=fx('alltag-tuer_zu'),uhr=fx('alltag-uhr_tickt',0,1.6),geschirr=fx('alltag-tasse_ab'),ablegen=fx('alltag-ablegen_weich'),stoff=fx('alltag-stoff_jacke'),tasche=fx('alltag-stoff_jacke_2'),schritte=fx(Gk+'schritte_holz.mp3'),teppich=fx('alltag-schritte_teppich'),wisch=fx('effekt-whoosh_sanft',.3,.7),thud=fx('effekt-thud',0,.7),boom=fx('effekt-wucht'),an=ld(Z+'effekt-anstieg.mp3'))
+AMB=dict(zimmer=[('alltag-uhr_tickt',.012),(Gk+'raum.mp3',.008)],innen=[('raum-schiffsdampfmaschine',.02),('raum-kabine',.008)],saal=[('raum-restaurant',.022),('raum-schiffsdampfmaschine',.01)],see=[('raum-bugwelle_ruhig',.03)],nacht=[('raum-bugwelle_ruhig',.028),(Gk+'wind.mp3',.01)],moewen=[('raum-meer_moewen',.03)])
 X=np.zeros((N,2),np.float32)
 for i,s in enumerate(P['shots']):
     d=s['b']-s['a']
