@@ -2,7 +2,7 @@
 from d_raum import *
 import n_schatten as NS
 RY=1.5; LAMPE=Vector((.0,-1.0,.615)); KISTE=(0.,-1.0)
-SEGELZ=dict(u=.14,z=2.79,B=.98)                                   # aufgedrucktes Zeichen in der Mitte des Segels
+SEGELZ=dict(u=.14,z=2.85,B=.98)                                   # aufgedrucktes Zeichen in der Mitte des Segels
 def segelform(U,V,t=0.):
     """U -1..1 (rechts), V 0..1 (hoch): Ort des Segeltuchs; Falten und ruhiger Wind"""
     x=U*3.05; z=-.06+5.6*V; rand=np.clip((np.abs(U)-.52)/.48,0,1); y=RY+.16-.030*z*z-.45*np.clip(z-3.6,0,9)**2-2.1*rand**1.9; x=x*(1-.13*rand**2)-.16*U*np.clip(z-2.2,0,3)*.6

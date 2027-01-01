@@ -9,7 +9,7 @@ WD=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); FR=WD+'/fr_m'; F
 HAKEN=('WÜRDEST DU','REINSPRINGEN?'); HAKEN_Y=300; HAKEN_ENDE=1.9; HAKEN_GR=132; HAKEN_AB=150
 WEISS=(246,250,252); SONNE=(70,176,255); MOND=(255,232,178)          # BGR: Sonnengold, Mondsilber
 WORTE={SONNE:('glut','sonne','sechzig','sekunden','dreißig','zwanzig','zehn','brennt','drei','zwei','schnitt'),MOND:('ebbe','meer','salzwasser','mond','wasser','brunnen')}
-LAGE=[]                                                             # (von, bis, y) Ausnahmen, wo unten Gesicht, Haende oder Wasserzeichen sind
+LAGE=[(44.35,52.55,1130)]                                                             # (von, bis, y) Ausnahmen, wo unten Gesicht, Haende oder Wasserzeichen sind
 Y0=1500; GR=86
 def farbe(w): q=re.sub(r'[^a-zäöüß]','',w.lower()); return next((c for c,L in WORTE.items() if q in L),WEISS)
 def stuecke():

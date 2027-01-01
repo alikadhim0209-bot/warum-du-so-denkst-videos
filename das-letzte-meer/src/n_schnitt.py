@@ -7,7 +7,7 @@ q.stimmen=lambda: [(i,ft(a),dauer(datei(i)),datei(i)) for i,(w,a,b,t) in enumera
 sys.modules['m_ton']=q
 import m_schnitt as S
 S.FR=S.WD+'/fr_n'; S.FE=S.WD+'/fertig_n'; S.TON='n_ton'; S.VORN='n'; S.HAKEN=('SCHAU AUF','IHREN SCHATTEN')
-S.HAKEN_Y=148; S.HAKEN_AB=112; S.HAKEN_GR=100          # Zeichen @Ani.verse_22 steht darunter auf dem Segel
+S.HAKEN_Y=128; S.HAKEN_AB=110; S.HAKEN_GR=100          # Zeichen @Ani.verse_22 steht darunter auf dem Segel
 S.WORTE={S.SONNE:('ich','auge','maul','sturm','mensch','eins'),S.MOND:('zählst','du','aufgehört')}
 S.LAGE=[]          # (von, bis, y): wo unten Haende oder Zeichen sind
 if __name__=='__main__': S.lauf()

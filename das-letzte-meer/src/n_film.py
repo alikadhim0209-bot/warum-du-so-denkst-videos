@@ -174,7 +174,7 @@ class Film:
         if bl>0 and t<DAUER-.9:
             a_=1-th(t,61.8,62.6)
             def blut(F):
-                W=GZ.weich([(.118,.300),(.120,.262),(.126,.225),(.121,.190)],40); n=max(4,int(40*bl)); F.strich(W[:n],[.0052*(1-.35*i/40)+(.0038*math.exp(-((i-n+4)/3.)**2)) for i in range(n)],'#7a0f1c',.95*a_)
+                W=GZ.weich([(.176,.384),(.170,.350),(.178,.312),(.174,.286),(.181,.258),(.178,.225)],48); m_=max(4,int(48*bl)); w_=[.0118*(1-.30*i/48)*(1+.18*math.sin(i*.55))+(.0072*math.exp(-((i-m_+5)/3.6)**2)) for i in range(m_)]; F.strich(W[:m_],[q*1.45 for q in w_],'#3a0610',.9*a_); F.strich(W[:m_],w_,'#c9141f',a_); F.strich([(p[0]-.0025,p[1]) for p in W[:m_]],[q*.28 for q in w_],'#ff7a63',.8*a_)
             NA.EXTRA[:]=[blut]
         else: NA.EXTRA[:]=[]
         k=dict(o=(round(ol,2),round(or_,2)),runter=round(.10+.25*zuck-.45*sanft-.35*weh,2),brauehoch=round(.10+.35*weh+.3*sanft,2),hoch=round(.35*sanft,2),blick=b_,mundart=dict(P=tuple(map(tuple,P.round(4))),offen=round(of*.95,3) if of>.004 else 0,rund=.62,zahn=.35)); q=repr(sorted(k.items()))+f'{round(bl,2)}'
@@ -233,7 +233,7 @@ class Film:
         """kleine Menschen laufen ueber seine Hand den Arm hinauf"""
         p=s.H.p; W=lambda v: NS.wurf(np.array(s.H.M@v),np.array(LAMPE),RY); a=W(p.tail('middle_03_l')); b=W(p.P['hand_l']); c=W(p.P['lowerarm_l']); d=W(p.P['upperarm_l']); oben=np.argmax(H>127,0); da=(H>127).any(0)
         for i in range(8):
-            g=.30*(.62 if i==2 else .92+.1*math.sin(i*2.1)); u=a[0]-1.55+.34*(t-21.5)-i*.30+.9; u=a[0]-.25-i*.33+.36*(t-22.0)
+            g=.37*(.62 if i==2 else .92+.1*math.sin(i*2.1)); u=a[0]-1.55+.34*(t-21.5)-i*.30+.9; u=a[0]-.25-i*.33+.36*(t-22.0)
             if u<NS.U0+.1 or u>max(c[0],d[0])+.12: continue
             sp=[int((x-NS.U0)*NS.PX) for x in np.linspace(u-.05,u+.05,5)]; zz=[NS.Z1-oben[x]/NS.PX for x in sp if 0<=x<NS.BW and da[x]]
             if u<a[0]-.04 or not zz: z=a[1]+.02-.0*(a[0]-u)
