@@ -27,7 +27,7 @@ Alle Gesichter, Kinderzimmer, Speisesaal, Gästebuch (Schrift und Zeilen), Zeitu
 Mantel und Glockenhut: dunkel, in Kinderzimmer und Wagen. Im Hotel: grüne Bluse, kein Hut (der Pelzmantel blieb im Auto). Wagen: grün, Verdeck zu, am Hang Türen nur links offen, Haube im Gebüsch. Polizist: langer Mantel, Helm, Laterne rechts. Mann: grauer Anzug in beiden Szenen. Handschuh: braun, liegt auf dem Tisch. Ring und Brief liegen in beiden Einstellungen gleich.
 
 ## Fotos noch einsetzen
-Im Film stehen an diesen Stellen graue Platzhalter. Ohne echte Fotos wird er nicht freigegeben. Lizenzen aus Suchauszügen von Commons, die Dateiseiten sind noch nicht gelesen. Zeiten gelten für die geschätzte Fassung.
+Im Film stehen an diesen Stellen graue Platzhalter (das Porträt ist schon eingesetzt). Ohne echte Fotos wird er nicht freigegeben. Lizenzen aus Suchauszügen von Commons, Lizenz und Urheber am 1.1.2027 aus der Commons-Abfrage bestätigt. Zeiten gelten für die geschätzte Fassung.
 
 | Datei in `christie/bilder/` | Commons | Lizenz | Stelle |
 |---|---|---|---|
@@ -47,3 +47,4 @@ en.wikipedia.org/wiki/Disappearance_of_Agatha_Christie · smithsonianmag.com/his
 
 ## Prüfer (1.1.2027, eine Runde)
 Watchtime 5 von 6 (Polizist in Sekunde 0 nur von hinten). Behoben: Frau verschwand an der Tapete statt im Flur, Mantel war nicht als Mantel zu erkennen, Schrift im Gästebuch lief der Feder davon, Polizist schien über dem Gras zu stehen, Kanalzeichen beim Medium zu groß. Gemerkt (klein): Laterne hängt etwas unklar an den Fingern.
+Nachbesserung Boss-Chat (1.1.2027): Gästebuch bleibt mindestens 0,55 s nach „Neele“ stehen (`spaet` in `plan.py`, gilt auch mit echter Stimme), Unterschrift steht fertig und frei über dem Untertitel. Der Vorname bleibt weg, weil er uneinheitlich überliefert ist.

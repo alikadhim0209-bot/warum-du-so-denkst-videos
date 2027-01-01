@@ -29,7 +29,7 @@ dict(ab='Dabei sitzt',ort='saal',m='zeitung',von=0,dauer=2.2,amb='saal',snd=[['p
 dict(ab='HOTEL in',foto='hotel',voll=False,x=[.5],y=[.5],z0=1.02,z1=1.08),
 dict(ab='Im Gästebuch',ort='buch',m='schreibt',von=0,dauer=2.1,amb='zimmer',snd=[['stift',.1,.9]]),
 dict(ab='Misses NEELE',ort='buch',m='name',von=0,dauer=1.5,amb='zimmer',snd=[['stift',0,.8]]),
-dict(ab='Gedächtnisverlust',ort='salon',m='mann2',von=0,dauer=2.4,amb='zimmer'),
+dict(ab='Gedächtnisverlust',spaet=.55,ort='salon',m='mann2',von=0,dauer=2.4,amb='zimmer'),
 dict(ab='Doch was',ort='zimmer',m='geht',von=0,dauer=2.4,amb='zimmer',snd=[['schritte',0,.5]]),
 dict(ab='und dem leeren',ort='hang',m='fund',bis=2.6,dauer=9,amb='morgen',snd=[['gras',.1,.8],['gras',.7,.8]]),
 ]
@@ -49,7 +49,7 @@ def finde(p,ab):
     raise SystemExit('nicht gefunden '+' '.join(p))
 sh=[];i=0
 for s in S:
-    i=finde(s.pop('ab'),i);s['a']=0 if not sh else round(W[i][1]-.06,3)
+    i=finde(s.pop('ab'),i);s['a']=0 if not sh else round(max(W[i][1]-.06,W[i-1][2]+s.pop('spaet',-9)),3) # spaet: Bild davor nach dem letzten Wort so lange halten
     if sh:sh[-1]['b']=s['a']
     if 'ort' in s:s['o']='REKONSTRUKTION'
     sh.append(s)

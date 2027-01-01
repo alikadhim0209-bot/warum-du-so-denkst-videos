@@ -14,7 +14,7 @@ MIT STIMME: Wortzeiten als christie/worte.json ablegen [["Ihr",0.1,0.22],…] (W
 [lower, serious] Ihr Mann wollte die Scheidung. Wegen einer Frau namens NEELE. [whispering] Merkt euch den Namen.
 [tense] ELF Tage. [quiet, slower] Keine Spur.
 [surprised] Dabei sitzt sie in einem HOTEL in Harrogate.
-[slow, suspenseful] Im Gästebuch steht … [shocked whisper] Misses NEELE.
+[slow, suspenseful] Im Gästebuch steht … [shocked whisper] Misses NEELE. … [Pause, mindestens 0,5 s]
 [calm, doubtful] Gedächtnisverlust, sagt ihr Mann.
 [whispering, curious] Doch was geschah zwischen dem Kuss … und dem leeren AUTO?
 
