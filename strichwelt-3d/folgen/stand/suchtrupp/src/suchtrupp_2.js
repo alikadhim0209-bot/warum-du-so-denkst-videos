@@ -17,7 +17,7 @@ const nacht = (plan) => ({ id: 'nacht', ab: plan.an('Seine Frau') - 0.1, rein: {
     const h = uhr(t); hs.rotation.z = -(h / 12) * 2 * PI; hm.rotation.z = -(h % 1) * 2 * PI; ge.g.position.set(X, 0, Z); const ta = t - T[3], tip = Math.max(0, S(t * 13));
     const P = [
       { gier: 0.75, koerper: 0.5, blick: [1, -0.1], gesicht: { augen: 'offen', brauen: 'hoch', mund: 'zu' }, hand: { r: [0.3, 0.74], l: [-0.16, 0.74] } },
-      { gier: -0.1, blick: [0.2, -0.8], arme: 'verschraenkt', gesicht: { augen: 'halb', brauen: 'skeptisch', mund: 'schief' }, kopfneig: 0.08 * tip },
+      { gier: -0.1, blick: [0.2, -0.8], arme: 'verschraenkt', gesicht: { augen: 'halb', brauen: 'streng', mund: 'traurig' }, kopfneig: 0.08 * tip },
       { gier: 0.3, blick: [-0.3, -0.9], arme: 'inhueften', gesicht: { augen: 'wuetend', brauen: 'wuetend', mund: 'zaehne' }, versatz: [0, 0.02 * tip] },
       { gier: 0.05, blick: [0.5 * S(t * 7), 0], hand: { r: [0.36, 0.95], l: [-0.36, 0.95] }, gesicht: { augen: 'gross', brauen: 'traurig', mund: 'wellig' }, schweiss: 0.5, kopfneig: 0.03 * S(t * 20) },
       { gier: -0.35, koerper: -0.1, blick: [-0.7, 0], gesicht: { augen: 'weit', brauen: 'traurig', mund: 'offen' }, sprechen: H.LOOKS && Math.abs(S(t * 11)) * 0.8, haelt: { r: hoerer }, hand: { r: { ziel: [0.5, misch(0.8, 1.3, weich(0, 0.3, ta))], winkel: 0.08, vor: true, ellbogen: -1 }, l: [-0.42, 0.9 + 0.07 * S(t * 9)] }, neigung: -0.04 },
