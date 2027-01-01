@@ -631,15 +631,23 @@
  {
   "wort": "fällt",
   "nr": 2,
-  "versatz": -0.02,
+  "versatz": 0.05,
   "name": "effekt-wisch_schnell",
   "laut": -10,
-  "dauer": 0.8
+  "dauer": 0.6
  },
  {
   "wort": "fällt",
   "nr": 2,
-  "versatz": 0.7,
+  "versatz": 0.27,
+  "name": "alltag-mais_rascheln",
+  "laut": -12,
+  "dauer": 1.0
+ },
+ {
+  "wort": "fällt",
+  "nr": 2,
+  "versatz": 0.36,
   "name": "effekt-metal",
   "laut": -5,
   "dauer": 0.8,
@@ -648,7 +656,7 @@
  {
   "wort": "fällt",
   "nr": 2,
-  "versatz": 0.75,
+  "versatz": 0.41,
   "name": "effekt-thud",
   "laut": -9,
   "dauer": 0.8,
@@ -659,7 +667,7 @@
  {
   "wort": "fällt",
   "nr": 2,
-  "versatz": 0.97,
+  "versatz": 0.67,
   "name": "alltag-loeffel_ab",
   "laut": -10,
   "dauer": 0.5,
@@ -678,21 +686,21 @@
  {
   "wort": "kleines",
   "nr": 2,
-  "versatz": 0.93,
+  "versatz": 0.75,
   "name": "alltag-muenze",
   "laut": -7
  },
  {
   "wort": "kleines",
   "nr": 2,
-  "versatz": 1.09,
+  "versatz": 1.03,
   "name": "alltag-muenze",
   "laut": -7
  },
  {
   "wort": "kleines",
   "nr": 2,
-  "versatz": 1.25,
+  "versatz": 1.31,
   "name": "alltag-muenze",
   "laut": -7
  },
@@ -710,7 +718,7 @@
  {
   "wort": "isst",
   "nr": 1,
-  "versatz": -0.48,
+  "versatz": -0.63,
   "name": "alltag-mais_rascheln",
   "laut": -9,
   "dauer": 0.9
@@ -718,7 +726,7 @@
  {
   "wort": "ihm",
   "nr": 1,
-  "versatz": -0.11,
+  "versatz": -0.09,
   "name": "effekt-munch",
   "laut": -8,
   "dauer": 0.8,
