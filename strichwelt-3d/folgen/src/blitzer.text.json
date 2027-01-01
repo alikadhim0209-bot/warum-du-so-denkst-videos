@@ -1,0 +1,112 @@
+{
+ "stimme": "en-US-AndrewNeural",
+ "tempo": "+16%",
+ "hoehe": "+32Hz",
+ "saetze": [
+  {
+   "text": "He blows past a police car so fast, the officer's hat lands in a tree.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "By the time the stopwatch comes out, he's doing thirty, because if nobody clocks you, you weren't speeding.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "On paper, he's the safest driver in the state, so they give him a medal.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "So the next week, he's driving people who are late: a bride, a surgeon, and a guy whose plane already left.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "A buddy flashes his lights when there's a cop ahead.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "You pay double, and you're there before your seat belt clicks.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "Then he gets a faster car, and the guy catches his plane after all.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "Over Ohio.",
+   "zitat": false,
+   "pause": 0.16
+  },
+  {
+   "text": "The police drag him to court.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "Nine officers say you were flying.",
+   "zitat": true,
+   "pause": 0.22
+  },
+  {
+   "text": "Your Honor, that's nine slow watches.",
+   "zitat": true,
+   "pause": 0.22
+  },
+  {
+   "text": "It's nine stopwatches against one medal, so they let him go.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "He's home in four minutes.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "Then, early one morning, there are no cops, just a quiet guy on a folding chair and two rubber hoses across the road.",
+   "zitat": false,
+   "pause": 0.3
+  },
+  {
+   "text": "So he floors it, and something flashes.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "He backs up and swears he was doing thirty.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "The guy nods and hands him a photo.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "The first hose starts a clock, the second stops it, and a camera takes the picture.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "The guy's a racing driver who just wanted to know how fast he takes corners.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "The police want to see it work, so he speeds through, and gets a ticket too.",
+   "zitat": false,
+   "pause": 0.3
+  },
+  {
+   "text": "And that's how the speed camera was invented.",
+   "zitat": false,
+   "pause": 0.22
+  }
+ ]
+}

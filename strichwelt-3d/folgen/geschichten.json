@@ -1,0 +1,948 @@
+{
+ "stories": [
+  {
+   "kurz": "kralle",
+   "titel": "Why Cities Started Locking Cars",
+   "thema": "Die Parkkralle (wheel clamp / Denver boot). Dale parkt, wo er will, weil Papier kein Auto aufhält. Als die Stadt ihn abschleppt, meldet er jedes Mal Diebstahl aus dem leeren Kofferraum. Ein stiller Geiger stoppt ihn mit einer Stahlkralle aus dem Geigenkasten: Wer nicht abgeschleppt wird, dem fehlt auch nichts.",
+   "skript": "He parks in front of a hydrant, so the firemen smash his windows and run the hose through his car. He wipes his mouth with the ticket and drives off, because paper can't stop a car. So the next week, he blocks the firehouse, then the sidewalk, then a bus stop with people still in it. Then it's your driveway, and you miss work while he's at brunch. By June, his living room is wallpapered in tickets. So the city starts towing him. He picks up the car, opens the empty trunk, and asks where his TV went. They can't prove there wasn't one, so they buy him a TV. Next time, it's a gold watch. Soon he's calling the tow truck himself. City hall calls him in. \"You're missing a grand piano. From the trunk.\" \"It was a small one.\" You can't argue with an empty trunk, so the towing stops. Then, one rainy night, he blocks the concert hall, and a quiet man walks out with a violin case. The man says nothing, kneels by the front wheel, and opens the case. There's no violin, just a steel claw, and it locks around the tire. So he jumps in, hits the gas, and goes nowhere. He tries to change the wheel, but the claw covers the bolts. Nobody towed him, so nothing's missing. The car stays right there until he pays for his wallpaper. And that's how the parking boot was invented.",
+   "woerter": 244,
+   "fakten": [
+    {
+     "aussage": "Die moderne Parkkralle stammt von Frank P. Marugg aus Denver, Modellbauer (pattern maker) und Geiger im Denver Symphony Orchestra. Im Video ist es ein namenloser stiller Geiger.",
+     "wahr": "ja, von mir nachgeprüft",
+     "quelle": "https://en.wikipedia.org/wiki/Wheel_clamp ; https://www.kunc.org/arts-life/2014-08-01/the-wheel-boot-was-invented-in-denver-youre-welcome-america ; https://coloradobiz.com/made-in-colorado-2017-the-denver-boot-maybe-the-most-hated-colorado-made-good/"
+    },
+    {
+     "aussage": "Das Abschleppen brachte der Stadt Ärger um den Inhalt der Autos: Abgeschleppte Wagen wurden auf dem Hof oft beschädigt oder geplündert, Besitzer verklagten die Stadt, die Polizei musste jeden Gegenstand im Auto auflisten.",
+     "wahr": "ja, aber nur bei Wikipedia gefunden. Darauf beruht der Kofferraum-Trick. Dass jemand Gegenstände erfindet, ist erfunden.",
+     "quelle": "https://en.wikipedia.org/wiki/Wheel_clamp"
+    },
+    {
+     "aussage": "The claw locks around the tire and covers the bolts, so he can't change the wheel.",
+     "wahr": "ja, direkt aus dem Patent US 2,844,954: Backen um den Reifen, Glocke über den Radbolzen, Vorhängeschloss. Ausdrücklich damit niemand einfach ein anderes Rad montiert und wegfährt. Erteilt am 29. Juli 1958.",
+     "quelle": "https://patents.google.com/patent/US2844954A/en"
+    },
+    {
+     "aussage": "Die Kralle war aus Stahl.",
+     "wahr": "ja, die ersten waren aus Stahlguss, später aus leichterer Aluminiumlegierung",
+     "quelle": "https://en.wikipedia.org/wiki/Wheel_clamp"
+    },
+    {
+     "aussage": "Zweck war, Leute mit unbezahlten Strafzetteln zum Zahlen zu bringen. Bekannte bei der Polizei baten Marugg um eine Lösung.",
+     "wahr": "ja",
+     "quelle": "https://www.kunc.org/arts-life/2014-08-01/the-wheel-boot-was-invented-in-denver-youre-welcome-america ; https://coloradobiz.com/made-in-colorado-2017-the-denver-boot-maybe-the-most-hated-colorado-made-good/"
+    },
+    {
+     "aussage": "Jahr der Erfindung",
+     "wahr": "umstritten: 1944 laut Wikipedia, andere Berichte nennen die frühen 1950er. Erster Einsatz in Denver am 5. Januar 1955. Im Sprechertext steht deshalb keine Jahreszahl.",
+     "quelle": "https://en.wikipedia.org/wiki/Wheel_clamp"
+    },
+    {
+     "aussage": "And that's how the parking boot was invented.",
+     "wahr": "ja für die heutige Parkkralle. Radsperren für Speichenräder gab es schon vorher (mindestens 25 Patente von 1914 bis 1925).",
+     "quelle": "https://en.wikipedia.org/wiki/Wheel_clamp"
+    }
+   ],
+   "erfunden": "Frei erfunden sind Dale und seine Masche: Strafzettel als Tapete, Fernseher, Golduhr und Konzertflügel aus dem leeren Kofferraum, die Vorladung ins Rathaus, das Parken vor dem Konzerthaus und die Kralle im Geigenkasten. In Wahrheit war der Erfinder kein Opfer eines Falschparkers, sondern half der Polizei. Die Welt ist modern stilisiert, die echte Geschichte spielt in den 1940er und 1950er Jahren. Der Geiger bleibt namenlos und darf Marugg nicht ähnlich sehen.",
+   "szenen": [
+    {
+     "satz": "He parks in front of a hydrant, so the firemen smash his windows and run the hose through his car.",
+     "ort": "Innenstadtblock (Hydrant)",
+     "zeit": "Mittag, knallblauer Himmel",
+     "bild": "0,0-5,2 s. Bild 1: Die rote Limousine springt mit quietschenden Reifen auf den Bordstein und stoppt Millimeter vor einem roten Hydranten, Dale springt heraus und schlendert weg. Hinter ihm brennt ein Hotdog-Wagen. Bei 'smash' (ca. 2,6 s) harter Schnitt nah auf die Seitenscheibe: Zwei Feuerwehrmänner schlagen sie mit der Axt ein, Scherben fliegen zur Kamera. Der Schlauch schießt zum einen Fenster hinein und zum anderen hinaus, Wasser marsch.",
+     "gag": "Kennzeichen PAYLTR. Der Duftbaum am Spiegel wird vom Schlauch mitgerissen.",
+     "uebergang": "Kamera fährt am Schlauch entlang durch beide Fenster und kommt bei Dale heraus",
+     "ton": "Reifenquietschen, Sirene, bei ca. 2,6 s lautes Glasklirren, Wasserdruck"
+    },
+    {
+     "satz": "He wipes his mouth with the ticket and drives off, because paper can't stop a car.",
+     "ort": "Innenstadtblock (Hydrant)",
+     "zeit": "Mittag",
+     "bild": "5,2-9,4 s. Der Polizist mit Hut klemmt einen Strafzettel unter den Wischer. Dale kommt mit tropfendem Eis zurück, zieht den Zettel ab, wischt sich den Mund, steckt ihn zu einem Bündel in die Hosentasche und steigt durch das kaputte Fenster ein. Er fährt direkt auf die Kamera zu, die rückwärts ausweicht. Der Polizist hält ihm einen zweiten Zettel wie ein Stoppschild entgegen, der Fahrtwind reißt ihn weg.",
+     "gag": "Der Schlauch steckt noch im Auto. Ein Feuerwehrmann wird auf den Schuhsohlen mitgezogen.",
+     "uebergang": "Der wegfliegende Zettel klatscht auf die Linse und füllt das Bild",
+     "ton": "Papierknüllen, Schmatzer, Motor heult auf, fernes 'Hey!'"
+    },
+    {
+     "satz": "So the next week, he blocks the firehouse, then the sidewalk,",
+     "ort": "Innenstadtblock (Feuerwache)",
+     "zeit": "Vormittag, danach warmer Nachmittag",
+     "bild": "9,4-12,2 s. Das Rolltor der Feuerwache geht auf, der Löschzug prescht heraus und bremst eine Handbreit vor der quer stehenden roten Limousine (Scheiben wieder heil). Reißschwenk: Dieselbe Limousine rollt längs über den Gehweg, drei Passanten drücken sich flach ans Schaufenster, Dale winkt.",
+     "gag": "Der Dalmatiner auf dem Löschzug schüttelt langsam den Kopf.",
+     "uebergang": "Reißschwenk in Fahrtrichtung",
+     "ton": "Sirene bricht mit Jaulen ab, Drucklufthupe, Wischgeräusch"
+    },
+    {
+     "satz": "then a bus stop with people still in it.",
+     "ort": "Innenstadtblock (Bushaltestelle)",
+     "zeit": "violetter Sonnenuntergang",
+     "bild": "12,2-14,5 s. Die Limousine schiebt sich seitlich in ein gläsernes Wartehäuschen. Oma, Junge und Mann mit Zeitung werden samt Bank sanft hochgehoben und sitzen danach auf der Motorhaube. Hinten hält der Bus, die Tür geht auf und wieder zu. Kamera fährt langsam seitlich mit.",
+     "gag": "Der Mann blättert ungerührt um.",
+     "uebergang": "Der abfahrende Bus wischt durchs Bild",
+     "ton": "Metallisches Schieben, Bustür zischt, Papierrascheln"
+    },
+    {
+     "satz": "Then it's your driveway, and you miss work while he's at brunch.",
+     "ort": "Vorstadthaus mit Einfahrt und Garage",
+     "zeit": "früher Morgen, goldenes Licht",
+     "bild": "14,5-17,7 s. Blick aus deinem Auto in der Garage: Strichhände am Lenkrad, das Garagentor fährt hoch, direkt davor steht quer die rote Limousine. Die Hände hupen. Die Kamera schwebt durch die Windschutzscheibe über das rote Dach: Dahinter sitzt Dale an einem gedeckten Tisch auf deinem Rasen, isst einen Pfannkuchenturm und prostet dir zu.",
+     "gag": "Die Uhr im Armaturenbrett springt von 8:59 auf 9:00. Er liest deine Zeitung.",
+     "uebergang": "Kamera taucht in seinen Kaffeebecher",
+     "ton": "Garagentor surrt, langes Hupen, Besteckklirren, Vögel"
+    },
+    {
+     "satz": "By June, his living room is wallpapered in tickets.",
+     "ort": "Zimmer (Dales Wohnzimmer)",
+     "zeit": "Abend, warmes Lampenlicht",
+     "bild": "17,7-20,0 s. Aus dem dunklen Kaffee heraus zieht die Kamera rückwärts durchs Zimmer: Dale steht auf der Leiter und rollt den letzten Strafzettel glatt. Wände, Decke, Lampenschirm und Sofa sind lückenlos rosa und gelb beklebt. Er springt herunter und rückt ein Bild gerade.",
+     "gag": "Im Bilderrahmen hängt auch ein Strafzettel, mit eigener kleiner Bilderlampe.",
+     "uebergang": "Oranges Blinklicht fällt durchs Fenster, Kamera fährt hindurch nach draußen",
+     "ton": "Kleisterrolle schmatzt, zufriedenes 'Hm'"
+    },
+    {
+     "satz": "So the city starts towing him.",
+     "ort": "Innenstadtblock (Hydrant)",
+     "zeit": "Nacht, orange Rundumleuchten",
+     "bild": "20,0-21,6 s. Ein gelber Abschleppwagen hebt die rote Limousine vorn an und fährt los. Dale kommt mit Einkaufstüte aus dem Laden, sieht ihr nach und fängt langsam an zu lächeln. Kamera fährt mit dem Haken mit, Dale wird klein.",
+     "gag": "Ein Radfahrer rollt sofort in die freie Lücke am Hydranten, der Polizist zückt schon den Stift.",
+     "uebergang": "Rundumlicht überstrahlt das Bild und wird zur Mittagssonne",
+     "ton": "Winde surrt, Kette rasselt"
+    },
+    {
+     "satz": "He picks up the car, opens the empty trunk, and asks where his TV went.",
+     "ort": "Abschlepphof",
+     "zeit": "Mittag, staubig hell",
+     "bild": "21,6-25,5 s. Blick aus dem dunklen Kofferraum nach oben: Der Deckel springt auf, Dale und der Platzwart im Overall beugen sich herein. Dale schlägt die Hände an die Wangen und zeichnet mit den Armen einen riesigen Fernseher in die Luft. Der Platzwart kratzt sich am Kopf. Kamera steigt aus dem leeren Kofferraum und kreist halb um beide.",
+     "gag": "Im Kofferraum liegt nur eine Fernbedienung, die Dale vorwurfsvoll hochhält.",
+     "uebergang": "Harter Schnitt auf das Zuschlagen des Deckels",
+     "ton": "Kofferraum-Klack, eine einzelne Grille, dramatisches Einatmen"
+    },
+    {
+     "satz": "They can't prove there wasn't one, so they buy him a TV. Next time, it's a gold watch.",
+     "ort": "Abschlepphof",
+     "zeit": "Mittag, dann Spätnachmittag (Schatten wandern)",
+     "bild": "25,5-30,1 s. Feste Achse auf den Kofferraum, die Welt springt darum herum: Der Platzwart wuchtet einen viel zu großen Fernseher mit Schleife hinein, Dale salutiert und fährt weg. Zeitraffer: Dasselbe Auto kommt am Haken zurück, Deckel auf, Dale zeigt auf sein nacktes Handgelenk. Schnapp, eine übergroße Golduhr sitzt dran.",
+     "gag": "Schild am Kassenhäuschen: 'NOT RESPONSIBLE FOR LOST ITEMS'. Jemand streicht gerade das NOT durch.",
+     "uebergang": "Glanzlicht der Uhr wird zum Leuchtstab in der Nacht",
+     "ton": "Kasse klingelt, Deckel auf und zu im Takt, Glitzer-Ping"
+    },
+    {
+     "satz": "Soon he's calling the tow truck himself.",
+     "ort": "Vorstadthaus mit Einfahrt und Garage",
+     "zeit": "tiefblaue Nacht, Lichterketten",
+     "bild": "30,1-31,9 s. Dale steht in Pelzmantel, Sonnenbrille und Golduhr vor seinem Haus, Telefon am Ohr, und winkt den Abschleppwagen mit zwei Leuchtstäben ein wie ein Flugzeug. Der Wagen setzt zurück, Dale hängt den Haken selbst ein. Kamerakran fährt hoch.",
+     "gag": "Hinter ihm quillt die Garage von Fernsehern über. Auf allen läuft dasselbe Bild: der Abschleppwagen.",
+     "uebergang": "Kran weiter nach oben, Überblendung in die Skyline bei Tag",
+     "ton": "Rückfahr-Piepen, Freizeichen"
+    },
+    {
+     "satz": "City hall calls him in. \"You're missing a grand piano. From the trunk.\" \"It was a small one.\"",
+     "ort": "Büro mit Skyline (Rathaus)",
+     "zeit": "kühler heller Vormittag",
+     "bild": "31,9-36,6 s. Eine Beamtin mit Brille am Schreibtisch, Dale davor im Pelzmantel. Sie schiebt ein Holzmodell seines Autos über den Tisch und drückt einen Spielzeugflügel gegen den Kofferraum, er passt nicht. Kamera fährt langsam auf ihr regloses Gesicht. Kurze Pause, Schwenk: Dale zeigt mit Daumen und Zeigefinger zwei Zentimeter.",
+     "gag": "Tafel hinter ihr: 'MISSING FROM DALE'S TRUNK' mit TV, WATCH, FUR COAT, CANOE, PIANO.",
+     "uebergang": "Ihr Stempel knallt auf die Akte, Schnitt auf den Knall",
+     "ton": "Uhrticken, Spielzeugflügel plinkt, trockene Pause vor der Antwort"
+    },
+    {
+     "satz": "You can't argue with an empty trunk, so the towing stops.",
+     "ort": "Innenstadtblock (Kreuzung)",
+     "zeit": "violetter Sonnenuntergang",
+     "bild": "36,6-39,5 s. Die Limousine steht in einem Blumenbeet mitten auf der Kreuzung. Der Abschleppwagen rollt heran, der Fahrer erkennt das Kennzeichen, bekommt große Augen und setzt sofort zurück. Dale liegt im Pelzmantel auf dem Autodach und winkt. Kamera umkreist ihn, rundherum staut sich der Verkehr.",
+     "gag": "Im Abschleppwagen klebt ein Foto der Limousine mit 'DO NOT TOW'.",
+     "uebergang": "Kreisfahrt endet im Himmel, Wolken ziehen zu, der erste Tropfen trifft die Linse",
+     "ton": "Hupkonzert, Rückfahr-Piepen, dann Donnergrollen, Musik wird leise"
+    },
+    {
+     "satz": "Then, one rainy night, he blocks the concert hall, and a quiet man walks out with a violin case.",
+     "ort": "Innenstadtblock (Bühnentür des Konzerthauses)",
+     "zeit": "Regennacht, blaugrau, eine Laterne",
+     "bild": "39,5-44,4 s. Die rote Limousine gleitet durch die Pfützen und stoppt genau vor der Bühnentür. Dale steigt mit Regenschirm aus und geht pfeifend weg. Die Tür geht auf und stößt gegen das Blech. Durch den Spalt schiebt sich seitlich ein ruhiger Mann im schwarzen Frack, den Geigenkasten über dem Kopf. Kamera fährt langsam an sein unbewegtes Gesicht.",
+     "gag": "Schild an der Tür: 'STAGE DOOR - DO NOT BLOCK'. Es klappt durch den Stoß schief herunter.",
+     "uebergang": "Kamera gleitet vom Gesicht hinunter zum Geigenkasten",
+     "ton": "Regen, gedämpftes Orchesterstimmen hinter der Tür, keine Musik"
+    },
+    {
+     "satz": "The man says nothing, kneels by the front wheel, and opens the case.",
+     "ort": "Innenstadtblock (Bühnentür des Konzerthauses)",
+     "zeit": "Regennacht",
+     "bild": "44,4-47,8 s. Der Geiger geht ruhig um die Motorhaube und kniet sich am Vorderrad in die Pfütze. Hinten bleibt Dale stehen und dreht sich um. Nah: Zwei Verschlüsse schnappen auf. Blick aus dem Kasten nach oben: Der Deckel hebt sich, sein Gesicht erscheint, Regen fällt in die Linse.",
+     "gag": "Dale wirft ihm eine Münze hin, weil er ihn für einen Straßenmusiker hält.",
+     "uebergang": "Harter Schnitt in den Kasten genau auf den zweiten Klick",
+     "ton": "Klick, Klick, Münze klimpert, ein gehaltener Geigenton"
+    },
+    {
+     "satz": "There's no violin, just a steel claw, and it locks around the tire.",
+     "ort": "Innenstadtblock (Bühnentür des Konzerthauses)",
+     "zeit": "Regennacht, Laterne lässt den Stahl aufblitzen",
+     "bild": "47,8-51,2 s. Im roten Samt liegt eine schwere gelbe Stahlkralle, der Samt ist genau in ihrer Form ausgeschnitten. Er hebt sie heraus, die Backen schließen sich um den Reifen, eine runde Scheibe klappt über die Radnabe, das Vorhängeschloss schnappt zu. Drei schnelle Nahaufnahmen, beim Schloss ein kurzer Ruck der Kamera.",
+     "gag": "Der Geiger zieht die Schraube mit dem Ohr am Stahl fest, wie beim Stimmen einer Saite.",
+     "uebergang": "Schwenk vom Schloss hoch auf Dales offenen Mund",
+     "ton": "Schweres KLACK, Schloss-Klick, Geigenton bricht ab"
+    },
+    {
+     "satz": "So he jumps in, hits the gas, and goes nowhere.",
+     "ort": "Cockpit rote Limousine, dann Bühnentür",
+     "zeit": "Regennacht, rotes Rücklicht im Regen",
+     "bild": "51,2-53,8 s. Blick von der Rückbank: Dale hechtet hinein und tritt das Pedal durch, die Drehzahlnadel schlägt an, der Geiger steht reglos vor der Scheibe. Außen: Das Auto ruckt, die Kralle schlägt auf den Boden, das Heck hüpft einmal, alles bleibt stehen.",
+     "gag": "Der Tacho zeigt stur 0 MPH. Dale lenkt trotzdem wie in voller Fahrt.",
+     "uebergang": "Durch die Reifenrauchwolke zum Vorderrad",
+     "ton": "Motor brüllt, KLONK, Motor stirbt, nur noch Regen"
+    },
+    {
+     "satz": "He tries to change the wheel, but the claw covers the bolts.",
+     "ort": "Innenstadtblock (Bühnentür des Konzerthauses)",
+     "zeit": "Regennacht, der Himmel wird langsam heller",
+     "bild": "53,8-56,9 s. Kamera klebt nah am Rad: Dales Kreuzschlüssel setzt an und rutscht mit einem Kling von der Stahlscheibe ab. Dann die Brecheisen-Variante, dann beißt er hinein. Die Scheibe verdeckt sichtbar alle Radmuttern.",
+     "gag": "Das Ersatzrad rollt allein davon, der Polizist stoppt es mit dem Fuß und klebt einen Strafzettel drauf.",
+     "uebergang": "Reißschwenk mit dem Ersatzrad zum Heck",
+     "ton": "Kling, Kling, Knirschen, davonrollender Reifen"
+    },
+    {
+     "satz": "Nobody towed him, so nothing's missing.",
+     "ort": "Innenstadtblock (Bühnentür des Konzerthauses)",
+     "zeit": "graue Morgendämmerung, Regen lässt nach",
+     "bild": "56,9-58,4 s. Dale reißt vor dem Polizisten triumphierend den Kofferraum auf und will die Hände an die Wangen schlagen. Mitten in der Bewegung stockt er. Kamera fährt über die Kante: Drin steht ein winziger Spielzeugflügel. Der Polizist drückt mit einem Finger eine Taste.",
+     "gag": "Rückgriff auf 'It was a small one': Der kleine Flügel ist wirklich da.",
+     "uebergang": "Harter Schnitt auf den Ton der Taste",
+     "ton": "Ein einzelnes dünnes Pling"
+    },
+    {
+     "satz": "The car stays right there until he pays for his wallpaper.",
+     "ort": "Innenstadtblock (Bühnentür des Konzerthauses)",
+     "zeit": "Morgen, erste Sonne",
+     "bild": "58,4-61,3 s. Dale schleppt eine mannshohe Rolle aus zusammengeklebten Strafzetteln heran. Der Polizist sitzt an einem Klapptisch mit alter Kasse und zieht die Bahn Zettel für Zettel durch. Dale legt Golduhr und Pelzmantel dazu. Kamera fährt an der abrollenden Bahn entlang bis zum festgekrallten Vorderrad.",
+     "gag": "An der Rolle hängt noch der Bilderrahmen mit der brennenden Bilderlampe.",
+     "uebergang": "Durchgehende Fahrt an der Papierbahn entlang zur Kralle",
+     "ton": "Reißendes Papier, Kasse klingelt immer schneller"
+    },
+    {
+     "satz": "And that's how the parking boot was invented.",
+     "ort": "Innenstadtblock (Bühnentür des Konzerthauses)",
+     "zeit": "Sonnenaufgang nach dem Regen, goldene Pfützen",
+     "bild": "61,3-63,4 s. Groß im Vordergrund die gelbe Kralle, Wasser tropft herunter. Dahinter geht der Geiger mit leerem Kasten durch die Bühnentür zurück, den Schlüssel am kleinen Finger. Kamera schiebt sich auf die Kralle zu, der Polizist steckt einen neuen Strafzettel unter den Wischer.",
+     "gag": "Dale greift nach dem Zettel, will sich den Mund abwischen, sieht die Kralle und steckt ihn brav ein.",
+     "uebergang": "Ende auf der Kralle. Der Zettel führt in der Wiederholung sauber zum Anfang zurück",
+     "ton": "Zwei gezupfte Geigentöne, letzter Tropfen auf Stahl"
+    }
+   ],
+   "figuren": [
+    "Dale: gelbes Hemd, braune Haare. Ab der Nachtszene Pelzmantel, Sonnenbrille, Golduhr. Im Text nur 'he'.",
+    "Der stille Geiger: schwarzer Frack, Fliege, dunkles Haar, unbewegtes Gesicht. Kein Porträt einer echten Person.",
+    "Polizist mit Hut (gemeinsame Figur)",
+    "Zwei Feuerwehrmänner mit Axt und Schlauch, dazu ein Dalmatiner",
+    "Abschleppwagenfahrer mit oranger Weste",
+    "Platzwart im Overall",
+    "Beamtin mit Brille und Kostüm (gemeinsamer Bürokörper)",
+    "Oma, Junge und Mann mit Zeitung an der Haltestelle. Die Oma ist dieselbe Figur wie die Miet-Oma in 'tacho'.",
+    "'Du': nur Strichhände am Lenkrad",
+    "Drei Passanten"
+   ],
+   "orte": [
+    "Innenstadtblock: eine Straße mit Hydrant, Läden, Feuerwache, Bushaltestelle, Kreuzung und Bühnentür des Konzerthauses",
+    "Abschlepphof mit Maschendrahtzaun und Kassenhäuschen",
+    "Vorstadthaus mit Einfahrt und Garage (gemeinsam)",
+    "Zimmer, dekoriert als Dales Wohnzimmer (gemeinsam mit dem Arbeitszimmer in 'schwelle')",
+    "Büro mit Skyline, dekoriert als Rathaus (gemeinsam)",
+    "Cockpit rote Limousine (gemeinsam)"
+   ],
+   "aenderungen": "Geprüft gegen das Original: Der Knall kommt jetzt bei ca. 2,6 s. Er folgt direkt aus dem Parken ('so the firemen smash'). Der Grund der Masche ist nach 9 s klar.\n- Widerspruch behoben: Im Entwurf warf Dale den Zettel weg und hatte trotzdem eine Strafzettel-Tapete. Jetzt wischt er sich den Mund und fährt weg.\n- 'Then he takes your driveway, and you're late for work' gekürzt zu 'Then it's your driveway, and you miss work'.\n- 'Nobody can argue with an empty trunk, so they stop towing him' ist jetzt gesprochener: 'You can't argue with an empty trunk, so the towing stops.'\n- Der Geiger stand nur herum. Jetzt kommt er aus der blockierten Tür heraus, also mit sichtbarer Aktion.\n- 'There's no violin. There's a steel claw' klang nach Textbaustein und ist jetzt ein Satz.\n- 'floors it' durch 'hits the gas' ersetzt, weil 'blitzer' denselben Ausdruck an derselben Stelle hat.\n- 'swap the wheel' durch das natürlichere 'change the wheel' ersetzt.\n- Schauplatz Konzerthaus in den Innenstadtblock gelegt, die letzte Wohnzimmerszene gestrichen.\n- Anklänge ans Original: 'So the next week' und 'Then, one rainy', dazu der Schlusssatz."
+  },
+  {
+   "kurz": "schwelle",
+   "titel": "Why Streets Started Fighting Back",
+   "thema": "Die Bremsschwelle (speed bump). Dale rast durch eine Wohnstraße, der Fahrtwind reißt alles ab, und eine Stunde später verkauft er mit Krawatte den Ersatz. Danach verkauft er sogar die Ruhe. Schild, größeres Schild und Polizist helfen nicht. Der Ruhige im letzten Haus rechnet kurz, legt einen kleinen Hügel hin, und Dale fliegt.",
+   "skript": "He cuts through a quiet street at seventy, and every mailbox on the block goes flying. An hour later, he's back in a tie, selling mailboxes, because nobody gets a good look at a guy doing seventy. They buy all eight, and one lady bakes him a pie for getting there so fast. The week after, it's trash cans, garden gnomes, and one very long fence. Soon it's fifty bucks for a quiet week, and if you don't pay, he gets lost on your street. All night. Business is so good, he takes his muffler off and charges more for the quiet. The neighbors put up a sign, then a bigger sign, then a cop. \"That sign says twenty.\" \"I thought that was the address.\" But a ticket is forty bucks, a mailbox is eighty, and he can do math. Then, one foggy evening, he rings the last doorbell. The quiet guy inside doesn't want a mailbox. He just asks how fast that car goes. \"Ninety.\" The guy writes it down. He can do math too. He has a Nobel Prize in physics. By morning, there's a little hump across the road, no taller than a coffee cup. The quiet guy rolls over it at twenty and doesn't spill a drop. But at fifty, his notes say, the wheels leave the ground. And here comes ninety. This time, the mailboxes stay put, and he goes flying. And that's how the speed bump was invented.",
+   "woerter": 244,
+   "fakten": [
+    {
+     "aussage": "Der Physiker Arthur Holly Compton entwarf Bremsschwellen, weil Autos vor Brookings Hall an der Washington University in St. Louis zu schnell fuhren. Er war dort Chancellor. Eingebaut wurden sie im Frühjahr 1953 auf dem heutigen Hoyt Drive.",
+     "wahr": "ja, von mir nachgeprüft",
+     "quelle": "https://libanswers.wustl.edu/faq/76174 ; https://en.wikipedia.org/wiki/Speed_bump ; https://www.aol.com/oppenheimer-speed-bump-unexpectedly-linked-180600570.html"
+    },
+    {
+     "aussage": "He has a Nobel Prize in physics.",
+     "wahr": "ja, Nobelpreis für Physik 1927 (Compton-Effekt)",
+     "quelle": "https://source.washu.edu/2022/11/compton-effect/ ; https://libanswers.wustl.edu/faq/76174"
+    },
+    {
+     "aussage": "The quiet guy rolls over it at twenty and doesn't spill a drop. But at fifty, his notes say, the wheels leave the ground.",
+     "wahr": "ja im Kern. Laut Artikel errechnete er bei 20 mph nur 0,4 g und bei 50 mph die vierfache Erdbeschleunigung, im Notizbuch steht 'the wheels will leave the ground'. Die Zahlen stehen nur in diesem einen Artikel (Car and Driver, bei AOL). Die Universitätsbibliothek bestätigt nur das Notizbuch mit Zeichnungen. Der Kaffeetest ist erfunden.",
+     "quelle": "https://www.aol.com/oppenheimer-speed-bump-unexpectedly-linked-180600570.html ; https://libanswers.wustl.edu/faq/76174"
+    },
+    {
+     "aussage": "no taller than a coffee cup",
+     "wahr": "plausibel, aber nicht belegt. Heutige Schwellen sind meist 8 bis 10 cm hoch. Comptons genaue Höhe habe ich nicht gefunden.",
+     "quelle": "https://en.wikipedia.org/wiki/Speed_bump"
+    },
+    {
+     "aussage": "And that's how the speed bump was invented.",
+     "wahr": "vereinfacht. Die Universität und Car and Driver schreiben Compton die moderne Bremsschwelle zu. Einen Vorläufer gab es 1906: Chatham, New Jersey, wollte laut New York Times seine Fußgängerüberwege um 5 Zoll anheben. Bei Kommentaren so antworten.",
+     "quelle": "https://en.wikipedia.org/wiki/Speed_bump ; https://barrypopik.com/blog/speed_bump"
+    }
+   ],
+   "erfunden": "Frei erfunden sind Dale, die Nachbarn, der Polizist, die ganze Masche mit Briefkästen, Zwergen, Zaun und bezahlter Ruhe, das Gespräch an der Haustür, die Zahl 90 und dass der Hügel über Nacht wegen eines einzelnen Rasers entstand. Der echte Ort war eine Straße auf dem Universitätsgelände, keine Wohnstraße. Dales Flug über die ganze Straße ist Cartoon, belegt ist nur, dass laut Notizbuch die Räder abheben.\n\nSchutz: Im Text fällt kein Name. Der Ruhige bleibt eine neutrale Strichfigur ohne Porträtähnlichkeit. Keine Kinder im Bild, niemand steht auf der Fahrbahn, Dale bleibt unverletzt.",
+   "szenen": [
+    {
+     "satz": "He cuts through a quiet street at seventy, and every mailbox on the block goes flying.",
+     "ort": "Cockpit rote Limousine, dann Vorstadtstraße",
+     "zeit": "heller Vormittag, blauer Himmel",
+     "bild": "0,0-4,2 s. Bild 1: Dale steht an der roten Ampel, grinst, reißt das Lenkrad herum und tritt durch. Die Kamera fliegt durch die Seitenscheibe hinaus und rast tief neben der roten Limousine in die Wohnstraße mit acht weißen Holzhäusern. Ab ca. 2 s reißt der Fahrtwind links und rechts die Briefkästen von den Pfosten, bei ca. 3,5 s knallt der letzte in die Kamera, Briefe wirbeln.",
+     "gag": "Kennzeichen BRB. Einem Mann mit Gartenschlauch weht das Toupet vom Kopf, er gießt ungerührt weiter. Im letzten Fenster steht klein der Ruhige.",
+     "uebergang": "Ein Briefkasten füllt das Bild und wischt es weg",
+     "ton": "Motor heult auf, acht schnelle Blechknalle wie ein Trommelwirbel"
+    },
+    {
+     "satz": "An hour later, he's back in a tie, selling mailboxes, because nobody gets a good look at a guy doing seventy.",
+     "ort": "Vorstadtstraße (Haustür/Veranda)",
+     "zeit": "Vormittag, etwas wärmeres Licht",
+     "bild": "4,2-9,6 s. Der Briefkasten sinkt aus dem Bild und steckt nun in Dales Musterkoffer. Dale steht mit Krawatte über dem gelben Hemd auf der Veranda. Die Nachbarin im Bademantel hält ihm eine Zeichnung des Täters hin, er schüttelt betroffen den Kopf. Die Kamera umkreist beide, bis hinter ihm die rote Limousine sichtbar wird, mit einem Briefkasten im Kühlergrill.",
+     "gag": "Das Fahndungsbild ist ein einziger roter Buntstiftstrich.",
+     "uebergang": "Reißschwenk die Häuserreihe entlang",
+     "ton": "Türklingel, Koffer klappt auf, Papier wird hochgehalten"
+    },
+    {
+     "satz": "They buy all eight, and one lady bakes him a pie for getting there so fast.",
+     "ort": "Vorstadtstraße",
+     "zeit": "Mittag, knallige Farben",
+     "bild": "9,6-13,8 s. Fahrt an den Vorgärten entlang: Im Takt schießt Haus für Haus ein neuer Briefkasten aus dem Rasen, Dale stempelt SOLD darauf und fängt im Gehen Geldscheine. Am Ende reicht ihm eine alte Dame einen dampfenden Kuchen, so groß wie er. Er beißt hinein, Geldscheine fallen aus der Kruste.",
+     "gag": "Auf dem Kuchen steht aus Teig MY HERO. Die neuen Briefkästen sind die alten mit Klebeband.",
+     "uebergang": "Kuchendampf zieht übers Bild und färbt sich violett",
+     "ton": "Achtmal Plopp plus Stempel, Kasse klingelt, Schmatzen"
+    },
+    {
+     "satz": "The week after, it's trash cans, garden gnomes, and one very long fence.",
+     "ort": "Vorstadtstraße",
+     "zeit": "violetter Sonnenuntergang",
+     "bild": "13,8-17,1 s. Eine durchgehende Parallelfahrt neben der roten Limousine, drei Schläge im Takt der Aufzählung: Mülltonnen kippen wie Kegel, Gartenzwerge drehen sich durch die Luft, einer klebt mit erschrockenem Gesicht an der Seitenscheibe. Dann geht ein weißer Lattenzaun auf wie ein Reißverschluss, Latte für Latte bis zum Horizont.",
+     "gag": "Auf dem Dach klappt nach jedem Schlag ein Verkaufsschild hoch: CANS, GNOMES, FENCE (PER MILE).",
+     "uebergang": "Die letzte Zaunlatte kippt vors Objektiv, das Schwarz wird zur Haustür",
+     "ton": "Tonnenscheppern, Porzellan, langes Rattern wie ein Reißverschluss"
+    },
+    {
+     "satz": "Soon it's fifty bucks for a quiet week, and if you don't pay, he gets lost on your street. All night.",
+     "ort": "Vorstadtstraße (Haustür, Blick aus dem Haus)",
+     "zeit": "Nacht, Lichterkette an der Veranda",
+     "bild": "17,1-22,6 s. Wir öffnen die Tür. Dale beugt sich in die Kamera und hält eine Karte hoch: QUIET WEEK $50. Unsere Strichhand schüttelt den Zeigefinger. Dale zuckt mit den Schultern und geht aus dem Bild. Sofort donnert die Limousine von rechts nach links vorbei, dann zurück, dann wieder, jedes Mal wandert der Mond ein Stück weiter. Unsere Hand hält zitternd einen Fünfziger hinaus.",
+     "gag": "Dale fährt mit einer riesigen aufgefalteten Landkarte vor dem Gesicht und zuckt aus dem Fenster mit den Schultern.",
+     "uebergang": "Der Geldschein weht aus der Hand, die Kamera folgt ihm in den Nachthimmel",
+     "ton": "Grillen, Vorbeirasen links, Vorbeirasen rechts, ein Bild fällt von der Wand. Vor 'All night' eine kurze Pause"
+    },
+    {
+     "satz": "Business is so good, he takes his muffler off and charges more for the quiet.",
+     "ort": "Vorstadthaus mit Einfahrt und Garage",
+     "zeit": "Nacht, Garagenlicht und Lichterketten",
+     "bild": "22,6-26,5 s. Der Geldschein landet auf einem Geldberg, der aus Dales Garage quillt. Dale mit Sonnenbrille reißt den Schalldämpfer unter der roten Limousine heraus, wirft ihn über die Schulter und steckt Rohre hinein, so groß wie Orgelpfeifen. Drei Gasstöße, bei jedem klappt die Preistafel höher: $50, $200, $900. Kamera fährt vom Auspuff zur Tafel hoch.",
+     "gag": "Beim letzten Gasstoß gehen in der ganzen Straße die Lichter aus, und eine Hand schiebt sofort Geld über den Zaun.",
+     "uebergang": "Auspuffflamme überblendet zu Sonnenlicht",
+     "ton": "Drei immer tiefere Motorstöße, Klapptafel, Hundegebell"
+    },
+    {
+     "satz": "The neighbors put up a sign, then a bigger sign, then a cop.",
+     "ort": "Vorstadtstraße",
+     "zeit": "Tag, Wolken im Zeitraffer",
+     "bild": "26,5-29,9 s. Feste Achse, die Kamera fährt mit jedem Schritt weiter zurück. Nachbarn hämmern ein kleines Schild '20' in den Rasen, die Limousine zischt vorbei, das Schild dreht sich wie ein Kreisel. Sie stellen ein hausgroßes '20' mit Glühbirnen auf, wieder zischt sie vorbei. Dann setzen sie den Polizisten mit Hut in ein Loch im Rasen und klopfen die Erde fest.",
+     "gag": "Eine Nachbarin gießt den Polizisten mit der Gießkanne an.",
+     "uebergang": "Rot-blaues Licht wischt übers Bild",
+     "ton": "Hammer, größerer Hammer, Spatenklopfen, dazwischen zweimal Vorbeirasen"
+    },
+    {
+     "satz": "\"That sign says twenty.\"",
+     "ort": "Vorstadtstraße",
+     "zeit": "später Nachmittag, goldenes Licht",
+     "bild": "29,9-30,9 s. Der Polizist beugt sich mit Erdklumpen an den Schuhen ans Seitenfenster und zeigt mit ausgestrecktem Arm hinter sich. Die Kamera fährt über seine Schulter hoch, bis das blinkende '20' den Himmel füllt.",
+     "gag": "Auf seinem Hut wächst noch ein Büschel Gras.",
+     "uebergang": "Harter Schnitt",
+     "ton": "Summen der Glühbirnen, ruhige tiefe Polizistenstimme"
+    },
+    {
+     "satz": "\"I thought that was the address.\"",
+     "ort": "Cockpit rote Limousine",
+     "zeit": "goldenes Licht, die '20' blinkt auf Dales Gesicht",
+     "bild": "30,9-32,5 s. Dale schiebt die Sonnenbrille hoch und macht große Unschuldsaugen, die Kamera fährt langsam auf ihn zu. Hinter ihm im Fenster dreht der Polizist den Kopf zur Hausnummer 14, dann zurück zum Schild, und blinzelt.",
+     "gag": "Auf dem Beifahrersitz sitzt ein Gartenzwerg angeschnallt und schaut genauso unschuldig.",
+     "uebergang": "Harter Schnitt",
+     "ton": "Dales Stimme trocken und freundlich, danach nur Blinkerticken"
+    },
+    {
+     "satz": "But a ticket is forty bucks, a mailbox is eighty, and he can do math.",
+     "ort": "Vorstadtstraße",
+     "zeit": "Dämmerung, orange zu blau",
+     "bild": "32,5-36,4 s. Dale klebt den Strafzettel auf die Heckscheibe zu dreißig anderen und verkauft im selben Griff einen Briefkasten aus dem Fenster. Auf der staubigen Scheibe rechnet er mit dem Finger: 80 - 40 = und malt ein Lachgesicht. Dann startet er voll durch. Die Kamera hängt an der Heckscheibe, das Riesenschild kippt hinter ihm langsam um, die Birnen gehen nacheinander aus.",
+     "gag": "Der Polizist schaut auf die Uhr, klappt seinen Stuhl zusammen und hat Feierabend.",
+     "uebergang": "Die letzte Glühbirne verlischt, Nebel zieht durchs Bild",
+     "ton": "Klebeband, quietschender Finger auf Glas, Motorschrei, Glühbirnen platzen"
+    },
+    {
+     "satz": "Then, one foggy evening, he rings the last doorbell.",
+     "ort": "Vorstadtstraße (letzte Haustür)",
+     "zeit": "Nebelabend, dunkles Blaugrün, eine Laterne",
+     "bild": "36,4-38,7 s. Musik und Farben werden ruhig. Dale stapft mit Musterkoffer durch den Nebel auf das letzte, kleinste Haus zu, die Kamera folgt ihm auf Kniehöhe. Vor dem Haus parkt der alte Kombi mit Holzstreifen. Dale rückt die Krawatte zurecht und drückt die Klingel.",
+     "gag": "Vor diesem Haus steht der einzige heile Briefkasten der Straße. Er ist mit einer Schraube befestigt.",
+     "uebergang": "Warmes Licht fällt durch die aufgehende Tür und füllt das Bild",
+     "ton": "Schritte, fernes Nebelhorn, eine altmodische Glocke"
+    },
+    {
+     "satz": "The quiet guy inside doesn't want a mailbox. He just asks how fast that car goes. \"Ninety.\"",
+     "ort": "Vorstadtstraße (letzte Haustür)",
+     "zeit": "Nebelabend, warmes Türlicht gegen kaltes Blau",
+     "bild": "38,7-43,1 s. Der Ruhige (graues Haar, braune Strickjacke, Kaffeetasse) steht unbewegt in der Tür. Dale hält ihm nacheinander Briefkasten, Zwerg und Zaunlatte hin. Der Ruhige zeigt nur mit dem Finger an ihm vorbei. Die Kamera folgt dem Finger zur roten Limousine im Nebel und zurück auf Dale, der stolz die Brust herausstreckt und 'Ninety' sagt.",
+     "gag": "Im Kühlergrill steckt noch ein Gartenzwerg. Beide sehen ihn, keiner sagt etwas.",
+     "uebergang": "Die Tür schließt sich sanft vor Dales Nase, Überblendung",
+     "ton": "Leises Tassenklirren, Dale stolz: 'Ninety', Tür klickt"
+    },
+    {
+     "satz": "The guy writes it down. He can do math too. He has a Nobel Prize in physics.",
+     "ort": "Zimmer (Arbeitszimmer des Ruhigen)",
+     "zeit": "Nacht, nur die Schreibtischlampe",
+     "bild": "43,1-47,5 s. Klick, die Lampe geht an. Nah: Der Bleistift schreibt 90 ins Notizbuch und unterstreicht es einmal. Die Kamera fährt hoch und zurück, Regale und eine Tafel voller Formeln erscheinen. Der Ruhige stellt seine Tasse ab, die Kamera folgt der Tasse: Als Untersetzer dient eine goldene Medaille.",
+     "gag": "Der Nobelpreis ist ein Kaffeeuntersetzer mit alten Tassenringen.",
+     "uebergang": "Kamera fährt durch das Fenster hinaus in den Nebel",
+     "ton": "Lampenklick, Bleistiftkratzen, goldenes 'Ding' beim Abstellen"
+    },
+    {
+     "satz": "By morning, there's a little hump across the road, no taller than a coffee cup.",
+     "ort": "Vorstadtstraße",
+     "zeit": "vor Sonnenaufgang, Nebel, der Himmel hellt auf",
+     "bild": "47,5-51,4 s. Zeitraffer aus Bodenhöhe: Der Ruhige schiebt eine Schubkarre heran, schüttet Asphalt aus und rollt ihn mit einem Nudelholz zu einem breiten, flachen Hügel quer über die Straße. Er stellt seine Tasse daneben, geht in die Hocke und vergleicht: gleich hoch. Er nickt einmal. Die Kamera kriecht am Hügel entlang.",
+     "gag": "Er misst mit der Tasse, das Lineal steckt ungenutzt hinter seinem Ohr.",
+     "uebergang": "Die Tasse wird angehoben, die Kamera folgt ihr ins Auto",
+     "ton": "Schubkarre quietscht, Nudelholz rollt, erste Vögel"
+    },
+    {
+     "satz": "The quiet guy rolls over it at twenty and doesn't spill a drop.",
+     "ort": "Cockpit alter Kombi",
+     "zeit": "nebliger Morgen",
+     "bild": "51,4-54,8 s. Blick übers Armaturenbrett: Die Tachonadel steht auf 20, die randvolle Tasse steht vorn. Der Hügel gleitet unter die Haube, der Wagen hebt und senkt sich sanft wie ein Boot. Der Kaffee schwappt bis genau an den Rand und zurück. Der Ruhige nimmt einen Schluck, ohne hinzusehen.",
+     "gag": "Ein Wackelzwerg am Spiegel nickt heftiger als alles andere im Auto.",
+     "uebergang": "Kamera taucht in die runde Kaffeefläche, sie wird zu Papier",
+     "ton": "Alter Motor blubbert, zweimal weiches Federn, ein Schlürfen"
+    },
+    {
+     "satz": "But at fifty, his notes say, the wheels leave the ground.",
+     "ort": "Zimmer (Notizbuch in Nahaufnahme)",
+     "zeit": "Morgenlicht auf Papier",
+     "bild": "54,8-57,7 s. Die Bleistiftzeichnung wird lebendig: Ein gekritzeltes Auto rollt mit '20' brav über einen kleinen Bogen. Dann kommt es mit '50' zurück, die Räder lösen sich vom Strich, es hüpft hoch und landet am Seitenrand. Kamera schwenkt mit. Darunter steht die leere Zeile '90 = ?'.",
+     "gag": "Das Strichmännchen im Auto trägt ein gelbes Hemd, die einzige Farbe auf der Seite.",
+     "uebergang": "Das Blatt klappt hoch, dahinter liegt die echte Straße im selben Winkel",
+     "ton": "Bleistiftkratzen, kleines 'Huii', Papier flattert"
+    },
+    {
+     "satz": "And here comes ninety.",
+     "ort": "Vorstadtstraße",
+     "zeit": "Morgen, die Sonne bricht durch den Nebel",
+     "bild": "57,7-58,7 s. Bodenkamera direkt hinter dem Hügel, der groß im Vordergrund liegt. Hinten reißt der Nebel auf, die rote Limousine mit den Orgelpfeifen schießt heran, Kiesel hüpfen auf dem Asphalt.",
+     "gag": "Auf allen Veranden halten die Nachbarn gleichzeitig ihre Kaffeetassen fest.",
+     "uebergang": "Harter Schnitt genau beim Aufprall des Vorderrads",
+     "ton": "Musik stoppt, nur anschwellender Motor, Tassen klirren leise"
+    },
+    {
+     "satz": "This time, the mailboxes stay put, and he goes flying.",
+     "ort": "Vorstadtstraße (Luft und Boden)",
+     "zeit": "Sonnenaufgang, goldene Strahlen",
+     "bild": "58,7-61,3 s. Zeitlupe: Der rote Wagen segelt lautlos über alle Briefkästen, sein Schatten gleitet über jeden einzelnen, keiner wackelt. Kamera fliegt neben Dale her, Zwerg, Kuchen und Geldscheine schweben im Auto. Dann Normaltempo: Er kracht in seinen eigenen Verkaufsstand DALE'S MAILBOXES und sitzt unverletzt im Blechhaufen.",
+     "gag": "Ein letzter Briefkasten fällt ihm wie ein Helm auf den Kopf, das rote Fähnchen klappt hoch.",
+     "uebergang": "Das rote Fähnchen wischt durchs Bild",
+     "ton": "Dumpfer Schlag, Stille und Wind, dann gewaltiges Scheppern und ein kleines 'Pling'"
+    },
+    {
+     "satz": "And that's how the speed bump was invented.",
+     "ort": "Vorstadtstraße",
+     "zeit": "klarer, sonniger Morgen",
+     "bild": "61,3-63,4 s. Der Kombi rollt sanft über den Hügel auf die Kamera zu, der Ruhige hebt kurz die Tasse. Hinter ihm steigt Dale mit dem Briefkasten auf dem Kopf aus dem Schrott. Die Kamera steigt hoch: Die Straße hinunter ploppt ein Hügel nach dem anderen aus dem Asphalt, ganz hinten steht wieder die rote Ampel vom Anfang.",
+     "gag": "Der Ruhige steckt im Vorbeifahren einen Brief in den Briefkasten auf Dales Kopf.",
+     "uebergang": "Kurzes Standbild, Sprung zum ersten Bild",
+     "ton": "Sanftes Federn, Vögel, Plopp-Plopp-Plopp in die Ferne"
+    }
+   ],
+   "figuren": [
+    "Dale: gelbes Hemd, braune Haare. Als Verkäufer mit Krawatte, ab der Garagenszene Sonnenbrille. Im Text nur 'he'.",
+    "Der Ruhige: graues Haar, braune Strickjacke, Hausschuhe, immer eine Kaffeetasse. Kein Name, keine Porträtähnlichkeit.",
+    "Polizist mit Hut (gemeinsame Figur), wird wie ein Schild eingepflanzt",
+    "Nachbarin im Bademantel mit der Täterzeichnung",
+    "Alte Dame mit Kuchen (Oma-Figur in anderer Kleidung)",
+    "Nachbar mit Gartenschlauch und Toupet",
+    "Weitere erwachsene Nachbarn als Farbvarianten, keine Kinder",
+    "'Du': nur eine Strichhand in der Türszene",
+    "Gartenzwerg als stummer Mitfahrer"
+   ],
+   "orte": [
+    "Vorstadtstraße mit acht weißen Holzhäusern, Veranden, Briefkästen, Ampel am Anfang und Verkaufsstand am Ende (Hauptset, gemeinsam)",
+    "Vorstadthaus mit Einfahrt und Garage bei Nacht (gemeinsam)",
+    "Cockpit rote Limousine (gemeinsam)",
+    "Cockpit alter Kombi (gemeinsam mit 'tacho')",
+    "Zimmer, dekoriert als Arbeitszimmer, mit Notizbuch-Nahaufnahme (gemeinsam mit 'kralle')"
+   ],
+   "aenderungen": "Geprüft gegen das Original: Tat in Bild 1, Knall ab ca. 2 s, die Masche ist nach 9,6 s klar.\n- 'he forgets his wallet. Twice.' war ohne Bild nicht zu verstehen. Neu: 'he gets lost on your street. All night.'\n- Der dritte Sportwagen der Staffel ist gestrichen. Dale baut jetzt den Schalldämpfer aus. Das ist billiger zu bauen und passt besser zum Verkauf von Ruhe.\n- 'no sign has ever stopped a car' war fast derselbe Satz wie 'paper can't stop a car' in 'kralle'. Neu: 'a ticket is forty bucks, a mailbox is eighty, and he can do math.' Das bereitet 'He can do math too. He has a Nobel Prize in physics.' vor und macht den Umkehrmoment schlauer.\n- 'Sir' im Polizistendialog gestrichen, das bleibt dem Anruf in 'tacho' vorbehalten.\n- Aus neun Briefkästen wurden acht, weil 'blitzer' schon neun Polizisten und neun Uhren hat.\n- Aufzählung ohne doppeltes 'then', weil 'kralle' und der Schilder-Satz diesen Rhythmus schon nutzen.\n- Nebelabend statt Regen, damit nicht alle vier Folgen gleich kippen.\n- 'So the next week' durch 'The week after' ersetzt."
+  },
+  {
+   "kurz": "tacho",
+   "titel": "Why Buyers Started Checking The Past",
+   "thema": "Der Fahrzeugbericht (vehicle history report) gegen Tachobetrug. Dale verkauft abgerittene Taxis als 'one careful grandma'. Der ruhige Mann schaut den Tacho gar nicht an, sondern holt die alten Einträge der Prüfstellen.",
+   "skript": "He rolls back the miles on a dying taxi, sells it, and the engine falls out at the first corner. The buyer storms back, so he taps the dashboard. It says nine thousand, and a car can't tell you where it's been. She pays for the car, the tow, and a fine for leaving an engine in the road. By Friday, he's painted six more and hung a sign: one careful grandma, only drove to church. He loves tired nurses, new dads, and men who kick one tire and nod. He even rents a grandma to kiss the hood goodbye, so you feel too guilty to open it. He buys a brand-new sports car and, out of habit, rolls it back below zero. Then the DMV calls. \"Sir, that's forty cars from the same grandma.\" \"She's very religious.\" But the only witness is the dashboard, and the dashboard works for him. On a wet Monday, an old wagon pulls up, and a quiet man gets out. Grandma kisses the hood. The man never looks at the mileage. He copies the serial number and feeds it to a fax machine in his trunk. Out comes the car's whole life, because at every inspection, some bored clerk wrote down the miles. The numbers climb for eleven years, reach this lawn, and fall off a cliff. Apparently, grandma drove three hundred thousand miles, mostly to the airport. And that's how the vehicle history report was invented.",
+   "woerter": 243,
+   "fakten": [
+    {
+     "aussage": "Der Fahrzeugbericht geht auf den Computerfachmann Ewin Barnett III zurück, der 1984 mit dem Buchhalter Robert Daniel Clark in Columbia, Missouri, die Firma dafür gründete.",
+     "wahr": "ja, von mir nachgeprüft. Im Sprechertext bewusst ohne Namen und Marke.",
+     "quelle": "https://en.wikipedia.org/wiki/Carfax,_Inc. ; https://everyspinofff.substack.com/p/every-used-car-in-america-has-a-history"
+    },
+    {
+     "aussage": "Anlass war der Kampf gegen zurückgedrehte Tachos, zusammen mit dem Autohändlerverband von Missouri.",
+     "wahr": "ja",
+     "quelle": "https://en.wikipedia.org/wiki/Carfax,_Inc. ; https://everyspinofff.substack.com/p/every-used-car-in-america-has-a-history"
+    },
+    {
+     "aussage": "At every inspection, some bored clerk wrote down the miles. The numbers climb, then fall.",
+     "wahr": "ja. Die Idee war, die notierten Kilometerstände zu einem Auto aufzureihen, dann fällt ein zurückgedrehter Tacho als sinkende Zahl auf. Die frühen Daten kamen aus staatlichen Inspektionen, Zulassungsdaten aus fast allen Bundesstaaten erst bis Ende 1993. Deshalb steht im Text nur noch 'inspection'.",
+     "quelle": "https://auto.howstuffworks.com/buying-selling/carfax1.htm (nur als Suchauszug) ; https://everyspinofff.substack.com/p/every-used-car-in-america-has-a-history"
+    },
+    {
+     "aussage": "Fax machine",
+     "wahr": "ja. Die ersten Berichte gingen 1986 per Fax an Händler, gestützt auf rund 10.000 Datensätze.",
+     "quelle": "https://en.wikipedia.org/wiki/Carfax,_Inc. ; https://everyspinofff.substack.com/p/every-used-car-in-america-has-a-history"
+    },
+    {
+     "aussage": "He copies the serial number.",
+     "wahr": "ja, die Abfrage läuft über die Fahrzeugnummer (VIN), in den USA seit Modelljahr 1981 einheitlich",
+     "quelle": "https://www.sportscarmarket.com/columns/shifting-gears/vin-dicated"
+    },
+    {
+     "aussage": "Taxis als typische Betrugsautos",
+     "wahr": "Zuspitzung. Belegt sind vor allem frühere Leasingwagen mit hoher Laufleistung.",
+     "quelle": "https://www.ojp.gov/library/abstracts/odometer-rollback-schemes ; https://www.nhtsa.gov/odometer-fraud"
+    }
+   ],
+   "erfunden": "Frei erfunden sind Dale, die gemietete Oma, der herausfallende Motor, die Geldstrafe, der Sportwagen unter null, der Anruf der Behörde, die vierzig Autos, die elf Jahre und die 300.000 Meilen zum Flughafen. Zugespitzt: Der ruhige Mann steht selbst auf Dales Rasen und hat ein Faxgerät im Kofferraum. In Wahrheit war es ein Datenbankprojekt mit dem Händlerverband. Der ruhige Mann ist eine Fantasiefigur ohne Ähnlichkeit mit dem Gründer, keine Firma und kein Logo zeigen.\n\nZur Produktion: Keine Anleitung zeigen. Dale berührt den Tacho nie mit Werkzeug, die Zahlen laufen von allein rückwärts, sobald er pfeift. 'DMV' muss der Sprecher als D-M-V buchstabieren.",
+   "szenen": [
+    {
+     "satz": "He rolls back the miles on a dying taxi, sells it,",
+     "ort": "Cockpit rote Limousine (als Taxi)",
+     "zeit": "Mittag, grelles Sonnenlicht",
+     "bild": "0,0-2,9 s. Bild 1: Im Armaturenbrett rasen riesige weiße Zahlenrollen rückwärts, 312.000 bis 9.000, alles vibriert, Rauch steigt auf. Die Kamera reißt zurück auf Dale, der pfeift und den Finger in der Luft dreht. Bei 'sells it' fliegt der Schlüssel durchs offene Fenster in die Hand der Käuferin.",
+     "gag": "Vor dem Fenster fliegt ein Vogel rückwärts.",
+     "uebergang": "Kamera folgt dem Schlüssel durchs Fenster nach draußen",
+     "ton": "Rasendes Klackern, helles Ding, Pfeifen"
+    },
+    {
+     "satz": "and the engine falls out at the first corner.",
+     "ort": "Vorstadtstraße (Ecke mit Stoppschild)",
+     "zeit": "Mittag",
+     "bild": "2,9-5,2 s. Das Auto ist jetzt rot lackiert. Die Käuferin winkt, bremst am Stoppschild, und der Motor kracht nach unten auf den Asphalt. Der Aufprall liegt bei ca. 3,5 s. Kamera fährt seitlich mit, stoppt mit dem Aufprall und wackelt. Das Auto rollt ohne Motor noch einen Meter weiter.",
+     "gag": "Der Motor läuft auf der Straße noch zwei Takte, hustet und legt sich auf die Seite.",
+     "uebergang": "Harter Schnitt auf den letzten Huster",
+     "ton": "Reifenquietschen, schwerer Metallschlag, Radkappe kreiselt aus"
+    },
+    {
+     "satz": "The buyer storms back, so he taps the dashboard. It says nine thousand,",
+     "ort": "Vorstadthaus mit Einfahrt und Garage (Autohof)",
+     "zeit": "Mittag",
+     "bild": "5,2-8,6 s. Die Käuferin stampft mit dem abgerissenen Lenkrad in der Hand ins Bild, zwei Passanten schieben das Auto hinter ihr her. Dale legt entsetzt die Hand aufs Herz, beugt sich durchs Fenster und tippt zweimal auf den Tacho. Die Kamera folgt seinem Finger bis groß auf 009000.",
+     "gag": "Beim Tippen fällt der Außenspiegel ab. Dale fängt ihn und richtet sich darin die Haare.",
+     "uebergang": "Kamera schwenkt ohne Schnitt vom Tacho zur Autotür",
+     "ton": "Stampfende Schritte, zwei trockene Tipper auf Glas"
+    },
+    {
+     "satz": "and a car can't tell you where it's been.",
+     "ort": "Vorstadthaus mit Einfahrt und Garage (Autohof)",
+     "zeit": "Mittag",
+     "bild": "8,6-10,9 s. Kamera gleitet am roten Auto entlang, unter der frischen Farbe scheint TAXI durch. Dale lehnt sich lässig davor. Der Kofferraum springt auf, ein fremder Koffer mit Flughafenanhänger rutscht heraus, Dale schiebt ihn mit dem Fuß unters Auto.",
+     "gag": "Dales Hand klebt an der nassen Farbe fest und reißt das T ab. Übrig bleibt AXI.",
+     "uebergang": "Reißschwenk nach rechts",
+     "ton": "Schmatzen der nassen Farbe, Koffer schleift"
+    },
+    {
+     "satz": "She pays for the car, the tow, and a fine for leaving an engine in the road.",
+     "ort": "Vorstadthaus mit Einfahrt und Garage (Autohof)",
+     "zeit": "Mittag",
+     "bild": "10,9-15,3 s. Dale steht hinter einem Klapptisch und wechselt bei jedem Posten blitzschnell den Hut: Verkäuferhut, Abschlepphelm, Kappe STREET PATROL. Jedes Mal zieht er der Käuferin Scheine aus der Hand. Beim dritten schießt eine Geldfontäne aus der Kasse, die Kamera kippt mit nach oben.",
+     "gag": "Als Beweis hält er ein Foto des Motors hoch, aufgenommen wie ein Fahndungsbild von vorn und von der Seite.",
+     "uebergang": "Geldscheine fliegen vor die Linse und wischen das Bild weg",
+     "ton": "Dreimal Hut-Plopp, dreimal Kassenklingel, Papierrauschen"
+    },
+    {
+     "satz": "By Friday, he's painted six more and hung a sign: one careful grandma, only drove to church.",
+     "ort": "Vorstadthaus mit Einfahrt und Garage (Autohof)",
+     "zeit": "später Nachmittag, goldenes Licht",
+     "bild": "15,3-19,7 s. Sechs gelbe Taxis rollen im Gänsemarsch auf den Rasen. Dale läuft mit einer riesigen Farbrolle die Reihe entlang, jedes Auto wechselt im Vorbeilaufen die Farbe. Am Ende springt er hoch und hängt ein Holzschild auf: ONE CAREFUL GRANDMA. ONLY DROVE TO CHURCH. Kamera fährt parallel mit und endet groß am Schild.",
+     "gag": "Im letzten Taxi sitzt noch ein Fahrgast, wird mitlackiert und schaut auf die Uhr.",
+     "uebergang": "Kamera taucht unter dem Schild durch, dahinter ist es Abend",
+     "ton": "Farbrolle im Takt, sechs Hupen in steigender Tonfolge, Hammerschlag"
+    },
+    {
+     "satz": "He loves tired nurses, new dads, and men who kick one tire and nod.",
+     "ort": "Vorstadthaus mit Einfahrt und Garage (Autohof)",
+     "zeit": "violetter Sonnenuntergang, Lichterketten gehen an",
+     "bild": "19,7-23,4 s. Schnelle Fahrt an drei Autos vorbei. Eins: Die Krankenschwester schläft im Stehen, Dale legt ihr den Schlüssel in die offene Hand. Zwei: Der Vater wippt zwei schreiende Babys und unterschreibt mit dem Schnuller. Drei: Ein Mann tritt gegen einen Reifen und nickt, Dale nickt genauso ernst zurück.",
+     "gag": "Nach dem Tritt pfeift die Luft aus dem Reifen, das Auto sackt schief ab. Beide nicken weiter.",
+     "uebergang": "Kamera rollt mit der abgefallenen Radkappe zum nächsten Auto",
+     "ton": "Schnarchen, Babygeschrei, dumpfer Tritt, langes Zischen"
+    },
+    {
+     "satz": "He even rents a grandma to kiss the hood goodbye, so you feel too guilty to open it.",
+     "ort": "Vorstadthaus mit Einfahrt und Garage (Autohof)",
+     "zeit": "violetter Sonnenuntergang, letzte Strahlen",
+     "bild": "23,4-28,1 s. Die Oma im lila Kleid küsst die Haube und tupft sich die Augen, Dale zeigt ihr wie ein Regisseur, wo sie weinen soll. Die Kamera dreht um sie herum in deine Sicht: Zwei Strichhände greifen nach der Haube, die Oma schiebt sich riesig ins Bild, die Augen voller Tränen. Die Hände zucken zurück und tätscheln ihr die Schulter.",
+     "gag": "An ihrer Handtasche läuft ein Taxameter. Aus der Haube quillt Rauch, sie wedelt ihn mit dem Taschentuch weg.",
+     "uebergang": "Eine Träne füllt das Bild und wird zum Scheinwerfer bei Nacht",
+     "ton": "Schmatzer, Taxameter-Klick, zittriges Schluchzen"
+    },
+    {
+     "satz": "He buys a brand-new sports car and, out of habit, rolls it back below zero.",
+     "ort": "Vorstadthaus mit Einfahrt und Garage",
+     "zeit": "Nacht, Lichterketten, Garagenlicht",
+     "bild": "28,1-31,9 s. Der grüne Sportwagen mit roter Schleife steht zwischen Geldbergen. Dale, jetzt mit Sonnenbrille, springt hinein und pfeift. Die Anzeige läuft 000012, 000000, -000012. Das Auto wird rückwärts neu: Schutzfolie klatscht auf die Scheiben, vier Kistenwände klappen hoch, zum Schluss steht nur eine Holzkiste da. Kamera kreist einmal herum.",
+     "gag": "Auf der Kiste steht NOT BUILT YET. Von innen klopft Dale.",
+     "uebergang": "Harter Schnitt auf das letzte Klopfen",
+     "ton": "Klackern rückwärts, Folie knallt, vier Holzschläge, dumpfes Klopfen"
+    },
+    {
+     "satz": "Then the DMV calls. \"Sir, that's forty cars from the same grandma.\"",
+     "ort": "Büro mit Skyline (DMV)",
+     "zeit": "heller Vormittag",
+     "bild": "31,9-35,1 s. Der Beamte am Schreibtisch, Hörer am Ohr, die Kamera fährt langsam auf ihn zu. An der Wand hängt vierzigmal dieselbe Oma vor vierzig Autos, immer im lila Kleid. Eine Hand hängt gerade das letzte Bild auf, die Wand biegt sich.",
+     "gag": "Auf dem Tisch steht eine Klappzahl GRANDMA'S CARS. Sie springt bei 'forty' von 39 auf 40.",
+     "uebergang": "Kamera taucht in ein gerahmtes Foto ein und kommt nachts auf dem Rasen heraus",
+     "ton": "Telefonklingeln, Klappzahl klackt, ein Rahmen knarrt"
+    },
+    {
+     "satz": "\"She's very religious.\"",
+     "ort": "Vorstadthaus mit Einfahrt und Garage",
+     "zeit": "Nacht, Lichterketten",
+     "bild": "35,1-35,8 s. Dale liegt mit Telefon und Sonnenbrille im Liegestuhl und lügt ohne Miene. Die Kamera reißt zurück: Neben ihm sitzt die Oma mit Zigarre am Kartentisch und zieht Geldbündel zu sich heran.",
+     "gag": "Bei 'religious' faltet die Oma schnell die Hände. Die Karten schauen noch zwischen den Fingern heraus.",
+     "uebergang": "Reißschwenk vom Kartentisch zur Garage",
+     "ton": "Grillen, Pokerchips, ein einzelner Kirchenglockenschlag"
+    },
+    {
+     "satz": "But the only witness is the dashboard, and the dashboard works for him.",
+     "ort": "Vorstadthaus mit Einfahrt und Garage",
+     "zeit": "Nacht, Garagenlicht als Verhörlampe",
+     "bild": "35,8-39,2 s. Der Polizist mit Hut hält eine Lampe auf ein ausgebautes Armaturenbrett, das auf einem Stuhl sitzt wie ein Verdächtiger. Es blinkt unschuldig 009000. Der Polizist zuckt mit den Schultern und klappt den Notizblock zu. Kamera umkreist den Stuhl: Dahinter steckt Dale dem Armaturenbrett einen Geldschein in den Lüftungsschlitz.",
+     "gag": "Plakette am Armaturenbrett: EMPLOYEE OF THE MONTH. Es zwinkert Dale mit dem Blinker zu.",
+     "uebergang": "Garagentor fährt herunter, Schwarz. Beim Hochfahren ist es ein grauer Regenmorgen",
+     "ton": "Lampensummen, Blinker tick-tack, Tor rumpelt, dann nur Regen"
+    },
+    {
+     "satz": "On a wet Monday, an old wagon pulls up, and a quiet man gets out.",
+     "ort": "Vorstadthaus mit Einfahrt und Garage (Autohof)",
+     "zeit": "Regenmorgen, graublau",
+     "bild": "39,2-43,1 s. Der alte Kombi mit Holzstreifen rollt durch eine Pfütze an den Rasen. Der ruhige Mann im grauen Regenmantel steigt aus, spannt einen Schirm auf und geht langsam auf das rote Auto zu. Kamera fährt tief über den nassen Rasen mit. Hinten reibt sich Dale unter der Markise die Hände.",
+     "gag": "Bei zwei Autos wäscht der Regen die Farbe ab, darunter kommt Taxigelb durch. Dale stellt sich mit ausgebreiteten Armen davor.",
+     "uebergang": "Kamera schwenkt mit dem Mann zum roten Auto",
+     "ton": "Regen, quietschende Wischer, ruhige Schritte im Gras, Musik setzt aus"
+    },
+    {
+     "satz": "Grandma kisses the hood. The man never looks at the mileage.",
+     "ort": "Vorstadthaus mit Einfahrt und Garage (Autohof)",
+     "zeit": "Regenmorgen",
+     "bild": "43,1-46,0 s. Die Oma kommt auf Dales Fingerzeig herausgeschossen, küsst die Haube und schluchzt. Der Mann drückt ihr wortlos den Schirm in die Hand. Dale reißt die Fahrertür auf und zeigt mit beiden Händen auf den Tacho. Der Mann geht an der offenen Tür vorbei. Kamera bleibt auf Dales einfrierendem Lächeln.",
+     "gag": "Die Oma küsst aus Versehen gleich noch den Kombi.",
+     "uebergang": "Kamera schließt ohne Schnitt zum Mann auf",
+     "ton": "Schmatzer, Schluchzen bricht irritiert ab, Regen auf dem Schirm"
+    },
+    {
+     "satz": "He copies the serial number and feeds it to a fax machine in his trunk.",
+     "ort": "Vorstadthaus mit Einfahrt und Garage (Autohof)",
+     "zeit": "Regenmorgen",
+     "bild": "46,0-49,9 s. Nah durch die nasse Scheibe: Der Mann schreibt die lange Nummer unter der Windschutzscheibe ab. Er geht zum Kombi, die Heckklappe schwingt hoch, darin steht ein beiges Faxgerät mit grünem Licht. Er schiebt den Zettel hinein. Dale und die Oma beugen sich von links und rechts ins Bild.",
+     "gag": "Neben dem Fax steht eine Thermoskanne. Der Mann gießt sich in Ruhe Kaffee ein, während Dale ins Schwitzen kommt.",
+     "uebergang": "Kamera fährt in den Papierschlitz des Faxgeräts",
+     "ton": "Bleistift, Klappe knarzt, Fax-Piepen, tiefes Summen"
+    },
+    {
+     "satz": "Out comes the car's whole life, because at every inspection, some bored clerk wrote down the miles.",
+     "ort": "Papierwelt auf dem Faxpapier",
+     "zeit": "helles Papierweiß, Schatten wie Tinte",
+     "bild": "49,9-54,3 s. Die Kamera fliegt über eine endlose Papierbahn. Zeile für Zeile klappen kleine Schreibtische hoch, an jedem stützt derselbe gelangweilte Schreiber den Kopf auf und stempelt eine Zahl ab: 41,000, 98,000, 176,000, 254,000. An jeder Station rollt kurz das kleine gelbe Taxi vor.",
+     "gag": "Das Taxi wird an jeder Station schäbiger. Ein Schreiber schläft und stempelt trotzdem genau richtig.",
+     "uebergang": "Kamera folgt dem Taxi, die Zeilen werden zu einer ansteigenden Linie",
+     "ton": "Stempelschläge im Takt, Gähnen, Papierrascheln"
+    },
+    {
+     "satz": "The numbers climb for eleven years, reach this lawn, and fall off a cliff.",
+     "ort": "Papierwelt auf dem Faxpapier",
+     "zeit": "Papierweiß, an der Klippe dunkler",
+     "bild": "54,3-57,9 s. Das Taxi fährt auf der gezeichneten Linie bergauf wie auf einer Passstraße, Schilder YEAR 1, YEAR 6, YEAR 11 ziehen vorbei, oben steht 312,000. Dort liegt ein kleiner Rasen mit Dales Schild. Dahinter bricht die Linie senkrecht ab. Das Taxi hängt kurz in der Luft und stürzt auf die 9,000, die Kamera kippt mit.",
+     "gag": "Im Fallen wird das Taxi rot, und die Oma winkt vom Beifahrersitz.",
+     "uebergang": "Aufprall auf der 9,000, harter Schnitt zurück in den Regen",
+     "ton": "Motor quält sich hoch, Stille am Gipfel, fallendes Pfeifen, dumpfer Aufprall"
+    },
+    {
+     "satz": "Apparently, grandma drove three hundred thousand miles, mostly to the airport.",
+     "ort": "Vorstadthaus mit Einfahrt und Garage (Autohof)",
+     "zeit": "Regenmorgen, es hellt langsam auf",
+     "bild": "57,9-60,8 s. Das Faxpapier rollt über den Rasen bis vor Dales Füße. Er hebt es auf, es ist länger als er, ein roter Kreis markiert TAXI. Die Kamera fährt groß auf sein Gesicht, ein Schweißtropfen läuft. Er dreht sich hilfesuchend zur Oma, die ihm ihr Taxameter hinhält und ihren Lohn verlangt.",
+     "gag": "Der Koffer mit dem Flughafenanhänger rutscht wieder heraus, genau auf seinen Fuß.",
+     "uebergang": "Kamera zieht am Papier entlang zurück ins Auto des Mannes",
+     "ton": "Papier raschelt lange aus, Taxameter-Klick, dumpfer Schlag"
+    },
+    {
+     "satz": "And that's how the vehicle history report was invented.",
+     "ort": "Cockpit alter Kombi",
+     "zeit": "Regen hört auf, erste Sonne",
+     "bild": "60,8-63,1 s. Der ruhige Mann setzt sich ans Steuer und nippt am Kaffee, die Oma steigt mit Handtasche auf der Beifahrerseite ein. Sie fahren los, Sonnenlicht wandert über die Sitze. Hinten im Fenster wird Dale auf dem Rasen kleiner, der Regen hat alle Autos wieder gelb gewaschen.",
+     "gag": "Am Straßenrand winkt jemand mit Koffer Dales Autos heran, weil er ein Taxi braucht.",
+     "uebergang": "Ende auf dem ruhigen Gesicht des Mannes. Das Motorgeräusch geht in das Klackern vom Anfang über",
+     "ton": "Regen klingt aus, Vögel, Motor läuft ruhig"
+    }
+   ],
+   "figuren": [
+    "Dale: gelbes Hemd, braune Haare, ab dem Sportwagen Sonnenbrille. Im Text nur 'he'.",
+    "Käuferin: junge Frau, grüne Strickjacke, Pferdeschwanz",
+    "Müde Krankenschwester: hellblauer Kittel, Augenringe, Kaffeebecher",
+    "Frischer Vater: Tragetuch mit zwei Babys",
+    "Der Reifentreter: Bauch, Schirmmütze, Daumen im Gürtel",
+    "Miet-Oma: grauer Dutt, lila Kleid, Handtasche mit Taxameter (gemeinsame Oma-Figur)",
+    "DMV-Beamter: dunkler Anzug, Krawatte, Telefon (gemeinsamer Bürokörper)",
+    "Polizist mit Hut (gemeinsame Figur)",
+    "Der ruhige Mann: grauer Regenmantel, Brille, gleichgültiges Gesicht. Fantasiefigur.",
+    "Gelangweilter Schreiber: eine Figur, in der Papierwelt mehrfach kopiert"
+   ],
+   "orte": [
+    "Vorstadthaus mit Einfahrt und Garage als Autohof (Mittag, Sonnenuntergang, Nacht, Regen, gemeinsam)",
+    "Vorstadtstraße, Ecke mit Stoppschild (gemeinsam)",
+    "Cockpit rote Limousine, in Taxi-Ausstattung (gemeinsam)",
+    "Cockpit alter Kombi (gemeinsam mit 'schwelle')",
+    "Büro mit Skyline als DMV (gemeinsam)",
+    "Papierwelt auf dem Faxpapier (nur hier, einfache weiße Fläche mit Linien)"
+   ],
+   "aenderungen": "Geprüft gegen das Original: Die Tat läuft in Bild 1, der Motor fällt bei ca. 3,5 s, die Lücke ('a car can't tell you where it's been') ist bei ca. 10 s erklärt.\n- Titel auf das Muster des Originals gebracht: 'Why Buyers Started Checking The Past'.\n- 'forty bucks for littering' durch 'a fine for leaving an engine in the road' ersetzt. Das ist konkreter, und die vierzig Dollar kollidieren nicht mehr mit 'schwelle' und den vierzig Autos.\n- 'Well, she goes to church a lot' war im Satzbau nah am Original und wiederholte die Kirche. Neu: 'She's very religious.'\n- 'Out come state records, because at every sale and every inspection' klang nach Lehrfilm und war beim Verkauf für die Anfangszeit nicht sauber belegt. Neu: 'Out comes the car's whole life, because at every inspection, some bored clerk wrote down the miles.' Das beantwortet direkt den Satz von oben.\n- 'It says grandma drove' durch das trockenere 'Apparently, grandma drove' ersetzt.\n- 'The owner' heißt jetzt 'The buyer', damit klar ist, wer zurückkommt.\n- 'So the next week' durch 'By Friday' ersetzt, damit nicht alle Folgen gleich weitergehen.\n- Planschbecken gestrichen, weil es zu nah am Pool-Gag des Originals war. Neu: Kartentisch mit der Oma."
+  },
+  {
+   "kurz": "blitzer",
+   "titel": "Why Police Started Taking Pictures",
+   "thema": "Der Blitzer (speed camera). Dale rast, bremst rechtzeitig und gilt auf dem Papier als sicherster Fahrer im Staat. Damit macht er Geld mit Leuten, die zu spät dran sind. Stoppuhren beweisen nichts, bis ein ruhiger Typ auf einem Klappstuhl zwei Gummischläuche über die Straße legt.",
+   "skript": "He blows past a police car so fast, the officer's hat lands in a tree. By the time the stopwatch comes out, he's doing thirty, because if nobody clocks you, you weren't speeding. On paper, he's the safest driver in the state, so they give him a medal. So the next week, he's driving people who are late: a bride, a surgeon, and a guy whose plane already left. A buddy flashes his lights when there's a cop ahead. You pay double, and you're there before your seat belt clicks. Then he gets a faster car, and the guy catches his plane after all. Over Ohio. The police drag him to court. \"Nine officers say you were flying.\" \"Your Honor, that's nine slow watches.\" It's nine stopwatches against one medal, so they let him go. He's home in four minutes. Then, early one morning, there are no cops, just a quiet guy on a folding chair and two rubber hoses across the road. So he floors it, and something flashes. He backs up and swears he was doing thirty. The guy nods and hands him a photo. The first hose starts a clock, the second stops it, and a camera takes the picture. The guy's a racing driver who just wanted to know how fast he takes corners. The police want to see it work, so he speeds through, and gets a ticket too. And that's how the speed camera was invented.",
+   "woerter": 242,
+   "fakten": [
+    {
+     "aussage": "The guy's a racing driver who just wanted to know how fast he takes corners.",
+     "wahr": "ja, von mir nachgeprüft. Der niederländische Rallyefahrer Maurice Gatsonides baute das Messgerät, um seine Kurvengeschwindigkeit zu messen und besser zu fahren. Der Name fällt im Sprechertext nicht.",
+     "quelle": "https://en.wikipedia.org/wiki/Maus_Gatsonides ; https://petrolicious.com/blogs/articles/maurice-gatsonides-was-obsessed-with-speed-his-entire-life"
+    },
+    {
+     "aussage": "The first hose starts a clock, the second stops it.",
+     "wahr": "ja. Zwei dünne Gummischläuche mit Kontakten, genau 10 Meter auseinander. Slate spricht von Drähten statt Schläuchen, das Prinzip ist dasselbe.",
+     "quelle": "https://velocetoday.com/maurice-gatsonides-p2/ ; https://petrolicious.com/blogs/articles/maurice-gatsonides-was-obsessed-with-speed-his-entire-life ; https://slate.com/news-and-politics/2002/01/explainer-the-gatso-speed-camera.html"
+    },
+    {
+     "aussage": "...and a camera takes the picture.",
+     "wahr": "ja im Kern, zeitlich verdichtet. Das Messgerät stammt von 1958, die Blitzerkamera derselben Firma von 1964. Im Video ist beides ein Gerät.",
+     "quelle": "https://petrolicious.com/blogs/articles/maurice-gatsonides-was-obsessed-with-speed-his-entire-life ; https://www.sensysgatso.com/about/our-heritage"
+    },
+    {
+     "aussage": "The police want to see it work, so he speeds through, and gets a ticket too.",
+     "wahr": "ja. Bei der ersten Vorführung für die örtliche Polizei fuhren er und sein Sohn absichtlich zu schnell, beide mussten zahlen. Vereinfacht: In Wahrheit ging er auf die Polizei zu, nicht umgekehrt. Er wurde auch später von eigenen Geräten geblitzt.",
+     "quelle": "https://velocetoday.com/maurice-gatsonides-p2/ ; https://petrolicious.com/blogs/articles/maurice-gatsonides-was-obsessed-with-speed-his-entire-life"
+    },
+    {
+     "aussage": "By the time the stopwatch comes out... / nine slow watches",
+     "wahr": "ja im Kern. Vorher stoppte die Polizei Autos von Hand zwischen zwei festen Punkten, das war ungenau. Der Witz stimmt auch rechnerisch: Eine zu langsam laufende Uhr misst zu wenig Zeit und zeigt ein zu hohes Tempo.",
+     "quelle": "https://velocetoday.com/maurice-gatsonides-p2/ ; https://petrolicious.com/blogs/articles/maurice-gatsonides-was-obsessed-with-speed-his-entire-life"
+    },
+    {
+     "aussage": "And that's how the speed camera was invented.",
+     "wahr": "ja im üblichen Sinn. Einschränkung: Schon 1905 wurde eine 'Time Recording Camera for Trapping Motorists' patentiert. Falls Kommentare das bringen, ist das der Hintergrund.",
+     "quelle": "https://en.wikipedia.org/wiki/Traffic_enforcement_camera ; https://www.sensysgatso.com/about/our-heritage"
+    }
+   ],
+   "erfunden": "Frei erfunden sind Dale, sein Fahrdienst für Verspätete, der Kumpel mit der Lichthupe, die Medaille, die Hüte im Baum, die neun Polizisten, die Gerichtsverhandlung, das Einholen des Flugzeugs und dass Dale der Auslöser war. Zugespitzt: Messgerät (1958) und Kamera (1964) sind ein Gerät, das Foto liegt sofort vor, und alles spielt in einer heutigen Autowelt. Der Rennfahrer bleibt namenlos und darf keiner echten Person ähnlich sehen. Keine Startnummer, kein Wappen, keine Marke.",
+   "szenen": [
+    {
+     "satz": "He blows past a police car so fast, the officer's hat lands in a tree.",
+     "ort": "Cockpit rote Limousine, dann Autobahn",
+     "zeit": "Mittag, knallblauer Himmel",
+     "bild": "0,0-3,9 s. Bild 1: Dale grinst und tritt das Gaspedal durch, die Tachonadel springt auf 110. Nach 0,8 s reißt die Kamera seitlich durchs Fenster nach draußen. Am Rand lehnt ein Polizist mit Hut und Kaffeebecher am Streifenwagen. Bei ca. 2 s schießt die Limousine vorbei, die Druckwelle dreht ihn einmal um sich selbst, der Kaffee fliegt im Bogen. Die Kamera folgt dem Hut nach oben in die Baumkrone.",
+     "gag": "Kennzeichen IM SLOW. Der Hut kreiselt noch auf dem Ast. Der Baum füllt sich im Lauf der Folge mit Hüten.",
+     "uebergang": "Kamera fällt vom Baum per Reißschwenk zurück auf die Straße",
+     "ton": "Motor heult ab Bild 1, Knall bei ca. 2 s, Kaffee platscht, kleines Plopp"
+    },
+    {
+     "satz": "By the time the stopwatch comes out, he's doing thirty, because if nobody clocks you, you weren't speeding.",
+     "ort": "Autobahn",
+     "zeit": "Mittag",
+     "bild": "3,9-8,6 s. Vorn groß der Polizist ohne Hut, er zerrt eine riesige Stoppuhr an einer Kette aus der Tasche. Hinten taucht die Limousine vorn ein, die Räder qualmen, dann kriecht sie weiter. Die Kamera fährt an der Uhr vorbei durch die Heckscheibe ins Auto: Dale sitzt kerzengerade, beide Hände brav am Lenkrad, der Tacho zeigt 30, er wedelt den Rauch weg.",
+     "gag": "Eine Schnecke auf der Leitplanke überholt ihn und schaut kurz rüber.",
+     "uebergang": "Harter Schnitt auf den Tusch",
+     "ton": "Quietschen, Klick der Stoppuhr, dann gemütliches Autoradio-Gedudel"
+    },
+    {
+     "satz": "On paper, he's the safest driver in the state, so they give him a medal.",
+     "ort": "Autobahn (Standstreifen vor dem Hutbaum)",
+     "zeit": "Mittag, grelle Sonne",
+     "bild": "8,6-12,5 s. Aus dem Asphalt fährt ein Siegerpodest hoch, Dale steht oben und setzt sich eine Sonnenbrille auf. Der Polizist hängt ihm eine tellergroße Goldmedaille um, ein zweiter poliert den qualmenden Reifen. Eine Konfettikanone schießt, die Kamera kreist halb ums Podest und steigt dabei.",
+     "gag": "Auf der Medaille steht SAFEST DRIVER. Sie ist so schwer, dass Dale nach vorn kippt.",
+     "uebergang": "Konfetti füllt das Bild und wird zu Reis bei einer Hochzeit",
+     "ton": "Kurzer Bläser-Tusch, Konfettiknall, schweres Klong"
+    },
+    {
+     "satz": "So the next week, he's driving people who are late: a bride, a surgeon, and a guy whose plane already left.",
+     "ort": "Vorstadthaus mit Einfahrt und Garage, dann Autobahn",
+     "zeit": "goldener Nachmittag, geht in violetten Sonnenuntergang über",
+     "bild": "12,5-17,9 s. Dale klatscht ein Leuchtschild LATE? aufs Dach. Drei Schläge im Takt der Aufzählung, die Kamera hängt an der Seitentür: Eine Braut wird samt Schleppe ins Auto gesaugt, dann ein Chirurg mit Maske und Handschuhen, dann ein Mann im grünen Hemd mit Rollkoffer, der verzweifelt auf ein Flugzeug am Himmel zeigt. Dale schaut hoch und merkt es sich. Vollgas.",
+     "gag": "Der Chirurg telefoniert und beruhigt jemanden, das Skalpell noch in der Hand. Die Schleppe flattert zehn Meter lang hinterher.",
+     "uebergang": "Kamera hängt sich an die Schleppe, der Himmel kippt auf violett",
+     "ton": "Magnetisches Klack, dreimal Tür auf und zu, Flugzeug in der Ferne"
+    },
+    {
+     "satz": "A buddy flashes his lights when there's a cop ahead.",
+     "ort": "Autobahn",
+     "zeit": "letztes Violett, fast dunkel",
+     "bild": "17,9-20,5 s. Frontal auf den schwarzen Pickup des Kumpels auf der Gegenfahrbahn, auf dem Dach flammt eine Reihe Scheinwerfer auf. Die Kamera dreht um 180 Grad, das Licht trifft Dales Gesicht, die Limousine taucht ein und schleicht winkend an einem Polizisten vorbei. Der steht am Donut-Wagen, dreht sich mit vollem Mund um und hat gar keine Uhr dabei.",
+     "gag": "Das Licht ist so hell, dass der Polizist kurz als Röntgenbild zu sehen ist, samt Donut im Bauch.",
+     "uebergang": "Lichthupe überstrahlt das Bild weiß, wir landen auf der Rückbank",
+     "ton": "Schwere Schalter ka-tschunk, Bremsen, freundliches Hup-Hup, Schmatzen"
+    },
+    {
+     "satz": "You pay double, and you're there before your seat belt clicks.",
+     "ort": "Cockpit rote Limousine (Rückbank)",
+     "zeit": "Abend, vorbeiziehende Lichter",
+     "bild": "20,5-23,4 s. Deine Sicht von der Rückbank: Zwei Strichhände geben Dale zwei Scheine und ziehen dann den Gurt zum Schloss. Draußen werden Leitplanken und Bäume zu Streifen, Vollbremsung, alles steht. Erst jetzt rastet der Gurt ein. Die Tür fliegt auf.",
+     "gag": "Neben dir sitzt die Braut, Haare und Schleier komplett nach hinten geweht. Sie wirft im Aussteigen den Brautstrauß, Dale fängt ihn.",
+     "uebergang": "Harter Schnitt genau auf das Klick",
+     "ton": "Fahrtwind, Quietschen, eine halbe Sekunde Stille, dann ein trockenes Klick"
+    },
+    {
+     "satz": "Then he gets a faster car, and the guy catches his plane after all. Over Ohio.",
+     "ort": "Autobahn",
+     "zeit": "Nacht, Mond, Sterne",
+     "bild": "23,4-27,5 s. Der grüne Sportwagen schießt mit Stichflamme an der Kamera vorbei, der Mann im grünen Hemd steht mit Rollkoffer aufrecht im offenen Dach. Direkt über der Straße fliegt sein Flugzeug tief nebenher. Die Tür geht auf, die Flugbegleiterin schaut auf die Uhr, er steigt um wie auf eine Rolltreppe. Bei 'Over Ohio' zieht das Flugzeug hoch, darunter huscht ein Schild WELCOME TO OHIO vorbei.",
+     "gag": "Dale reicht den Koffer nach, bekommt von oben Trinkgeld und eine Tüte Erdnüsse.",
+     "uebergang": "Blaulicht färbt die Straße, Überblendung auf Holzvertäfelung",
+     "ton": "Auspuffknall, Turbinen, Bordgong. Vor 'Over Ohio' eine kurze Pause"
+    },
+    {
+     "satz": "The police drag him to court. \"Nine officers say you were flying.\"",
+     "ort": "Büro mit Skyline (umgebaut zum Gerichtssaal)",
+     "zeit": "heller Vormittag, Skyline hinter hohen Fenstern",
+     "bild": "27,5-30,6 s. Zwei Polizisten schleifen Dale durch die Flügeltür, seine Fersen ziehen zwei rauchende Bremsspuren übers Parkett. Die Kamera fährt vor ihm her und schwenkt an neun Polizisten vorbei, alle ohne Hut, jeder hält eine Stoppuhr hoch. Sie endet bei der Richterin, die sich über das Pult beugt.",
+     "gag": "Alle neun haben oben am Kopf einen blassen Streifen, wo der Hut fehlt.",
+     "uebergang": "Schneller Schwenk von der Richterin zum Zeugenstuhl",
+     "ton": "Flügeltür knallt, Schuhsohlen quietschen, neun Uhren ticken durcheinander"
+    },
+    {
+     "satz": "\"Your Honor, that's nine slow watches.\"",
+     "ort": "Büro mit Skyline (umgebaut zum Gerichtssaal)",
+     "zeit": "heller Vormittag",
+     "bild": "30,6-32,2 s. Dale lümmelt mit Sonnenbrille und Medaille im Zeugenstuhl. Er nimmt dem nächsten Polizisten die Uhr ab, hält sie ans Ohr und schüttelt sie. Eine Feder springt heraus, der Zeiger fällt ab. Die Kamera schiebt auf sein ernstes Gesicht.",
+     "gag": "Die übrigen acht schauen gleichzeitig erschrocken auf ihre eigenen Uhren.",
+     "uebergang": "Kamera folgt dem fallenden Zeiger nach unten",
+     "ton": "Uhrfeder boing, gemeinsames Einatmen"
+    },
+    {
+     "satz": "It's nine stopwatches against one medal, so they let him go.",
+     "ort": "Büro mit Skyline (umgebaut zum Gerichtssaal)",
+     "zeit": "heller Vormittag",
+     "bild": "32,2-35,1 s. Nah auf eine große Messingwaage: Neun Stoppuhren rasseln in die linke Schale. Dale legt lässig die Medaille in die rechte, sie kracht nach unten, die Uhren fliegen in hohem Bogen durch den Saal. Die Richterin seufzt und lässt den Hammer fallen.",
+     "gag": "Neben der Waage liegt eine Stempelkarte mit Dales Namen, 9 von 10 Feldern sind voll.",
+     "uebergang": "Harter Schnitt auf den Hammerschlag",
+     "ton": "Uhren rasseln, schweres Klong, Hammerschlag"
+    },
+    {
+     "satz": "He's home in four minutes.",
+     "ort": "Vorstadthaus mit Einfahrt und Garage",
+     "zeit": "später Vormittag, blauer Himmel",
+     "bild": "35,1-36,4 s. Die leere Einfahrt für einen Wimpernschlag, dann rast der grüne Wagen als Strich ins Bild und steht, die Kamera wackelt vom Luftstoß. Dale drückt eine eigene Stoppuhr, sie zeigt 4:00.",
+     "gag": "Der Hammer der Richterin steckt noch im Heckspoiler.",
+     "uebergang": "Wolkenschatten zieht übers Bild, Regen setzt ein, Überblendung",
+     "ton": "Vorbeirauschen, Quietschen, Klick, dann fällt die Musik weg"
+    },
+    {
+     "satz": "Then, early one morning, there are no cops, just a quiet guy on a folding chair and two rubber hoses across the road.",
+     "ort": "Landstraßenkurve im Wald",
+     "zeit": "grauer Regenmorgen",
+     "bild": "36,4-42,3 s. Blick aus dem Cockpit, der Scheibenwischer gibt die Kurve frei: leere Straße, leeres Gebüsch. Dale schaut nach links und rechts und grinst. Die Kamera gleitet durch die Scheibe tief über den nassen Asphalt und über zwei schwarze Schläuche und steigt am Klappstuhl hoch: Der Ruhige sitzt unter einem Schirm und rührt im Tee, neben ihm ein Kasten auf einem Stativ. Dahinter parkt der alte Kombi mit Holzstreifen.",
+     "gag": "Ein Tempo-30-Schild steht direkt neben ihm. Er hebt höflich die Tasse in Dales Richtung.",
+     "uebergang": "Kamera dreht am Klappstuhl um, zurück auf die Scheinwerfer in der Ferne",
+     "ton": "Regen, Wischer, Teelöffel klingelt, Leerlauf, keine Musik"
+    },
+    {
+     "satz": "So he floors it, and something flashes.",
+     "ort": "Landstraßenkurve im Wald",
+     "zeit": "grauer Regenmorgen",
+     "bild": "42,3-44,2 s. Dales Fuß drückt das Pedal bis zum Boden. Der Wagen schießt mit Wasserfahne auf die Kamera zu, die auf Höhe der Schläuche liegt. Die Räder hüpfen zweimal darüber, dann wird das ganze Bild grellweiß. Im Nachbild steht nur Dales grinsendes Gesicht als Negativ.",
+     "gag": "Dale winkt im Blitz, weil er das Licht für die Lichthupe seines Kumpels hält.",
+     "uebergang": "Weißblitz",
+     "ton": "Motor am Anschlag, bada-bump, lautes Fump, hohes Nachladepfeifen"
+    },
+    {
+     "satz": "He backs up and swears he was doing thirty.",
+     "ort": "Landstraßenkurve im Wald",
+     "zeit": "grauer Regenmorgen",
+     "bild": "44,2-46,5 s. Neben dem ruhig sitzenden Mann schiebt sich der grüne Wagen rückwärts ins Bild, bis Dales Fenster genau vor ihm steht. Die Scheibe surrt herunter. Dale legt die Hand aufs Herz und hält mit der anderen drei Finger hoch. Die Kamera schiebt langsam zwischen beide.",
+     "gag": "Zum Beweis hängt er die Medaille aus dem Fenster.",
+     "uebergang": "Kamera gleitet weiter auf die Hände des Ruhigen",
+     "ton": "Rückwärtsgang jault, Fensterheber, Regen auf dem Schirm"
+    },
+    {
+     "satz": "The guy nods and hands him a photo.",
+     "ort": "Landstraßenkurve im Wald",
+     "zeit": "grauer Regenmorgen",
+     "bild": "46,5-48,6 s. Der Ruhige nickt einmal, stellt die Tasse ab und zieht ein Foto aus dem Kasten. Er wedelt es zweimal trocken und reicht es durchs Fenster. Dales Sonnenbrille rutscht auf die Nasenspitze, die Pupillen schrumpfen. Die Kamera taucht über seine Schulter ins Foto ein.",
+     "gag": "Das Foto zeigt Dale winkend, das Kennzeichen IM SLOW, 112 MPH und gestochen scharf das 30er-Schild.",
+     "uebergang": "Durchfahrt ins Foto, das Standbild beginnt sich zu bewegen",
+     "ton": "Papier flattert, dicker Regentropfen fällt aufs Bild, Dale schluckt"
+    },
+    {
+     "satz": "The first hose starts a clock, the second stops it, and a camera takes the picture.",
+     "ort": "Landstraßenkurve im Wald",
+     "zeit": "grauer Regenmorgen, Zeitlupe mit stehenden Regentropfen",
+     "bild": "48,6-52,7 s. Superzeitlupe: Das Vorderrad drückt den ersten Schlauch platt. Die Kamera verfolgt den Luftstoß durch den Schlauch in den Kasten, ein großer Uhrzeiger springt los. Das Rad rollt über den zweiten Schlauch, der Zeiger bleibt stehen. Die Klappe der Kamera öffnet sich, der Blitz leuchtet durch die schwebenden Tropfen.",
+     "gag": "Der Luftstoß hoppelt als kleine Beule durch den Schlauch.",
+     "uebergang": "Blitz, zurück in Echtzeit",
+     "ton": "Tiefer Herzschlag, pff-tick, pff-tack, Blitz"
+    },
+    {
+     "satz": "The guy's a racing driver who just wanted to know how fast he takes corners.",
+     "ort": "Landstraßenkurve im Wald",
+     "zeit": "Regen lässt nach, erstes Licht",
+     "bild": "52,7-56,6 s. Der Ruhige klappt den Stuhl zusammen und öffnet die Heckklappe des Kombis, eine Lawine aus Pokalen rutscht heraus. Er setzt einen alten Rennhelm mit Brille auf und steigt ein. Der Kombi driftet quer durch die Kurve über die Schläuche, sein Gesicht bleibt völlig ungerührt. Die Kamera schwenkt mit auf eine lange Zeitenliste am Baum.",
+     "gag": "Der Tee auf dem Dach des Kombis fährt mit und steht danach noch da. Dale wird komplett nassgespritzt.",
+     "uebergang": "Schwenk von der Zeitenliste auf die Polizisten hinter der Leitplanke",
+     "ton": "Pokale scheppern, der alte Kombi brüllt wie ein Rennwagen, Wasserschwall"
+    },
+    {
+     "satz": "The police want to see it work, so he speeds through, and gets a ticket too.",
+     "ort": "Landstraßenkurve im Wald",
+     "zeit": "Wolken reißen auf, Sonnenstrahlen",
+     "bild": "56,6-60,8 s. Die Polizisten drängen sich mit neuen Hüten um den Kasten. Der Kombi rast vorbei, alle Hüte bis auf einen fliegen davon, Blitz. Der Wagen rollt rückwärts zurück, der Polizist mit dem festgehaltenen Hut reicht dem Ruhigen einen Strafzettel durchs Fenster. Schwenk: Dale lehnt daneben am Auto und hält sein eigenes Exemplar hoch.",
+     "gag": "Der Ruhige schaut erst auf den Zettel, dann auf das Foto, und nickt anerkennend über seine Kurvenzeit.",
+     "uebergang": "Kamera fährt zurück und legt sich hinter die Blitzkamera",
+     "ton": "Vorbeirauschen, mehrfaches Plopp im Baum, Blitz, Zettel wird abgerissen"
+    },
+    {
+     "satz": "And that's how the speed camera was invented.",
+     "ort": "Landstraßenkurve im Wald",
+     "zeit": "klare Morgensonne auf nasser Straße",
+     "bild": "60,8-62,9 s. Blick durch den Sucher: Dale und der Ruhige stehen mit ihren Strafzetteln nebeneinander, dahinter der Baum voller Hüte. Dale hebt die Medaille und versucht ein Lächeln. Die Kamera zieht langsam aus dem Sucher zurück, die Linse glänzt groß im Vordergrund und blitzt genau auf das letzte Wort. Das Bild friert als Foto mit weißem Rand ein.",
+     "gag": "Im Foto hat Dale die Augen zu, und ein Hut fällt ihm genau auf den Kopf.",
+     "uebergang": "Weißblitz, geht in der Wiederholung nahtlos in den hellen Mittag vom Anfang über",
+     "ton": "Vögel, Nachladepfeifen, Schlussblitz auf 'invented'"
+    }
+   ],
+   "figuren": [
+    "Dale: gelbes Hemd, braune Haare, ab der Medaille Sonnenbrille. Im Text nur 'he'.",
+    "Der Ruhige (Rennfahrer): dunkelblauer Overall, graue Schläfen, halb geschlossene Augen, Teetasse, später alter Rennhelm. Ohne Ähnlichkeit mit einer echten Person, ohne Startnummer und Wappen.",
+    "Polizist mit Hut (gemeinsame Figur), große Stoppuhr an der Kette",
+    "Acht weitere Polizisten: dieselbe Figur mit wechselnder Haarfarbe, ohne Hut mit blassem Streifen am Kopf",
+    "Kumpel: Sonnenbrille, rotes Hemd, schwarzer Pickup mit Scheinwerferreihe",
+    "Braut mit langer Schleppe",
+    "Chirurg mit Maske und Handschuhen",
+    "Mann im grünen Hemd mit Rollkoffer (gemeinsame Opferfigur)",
+    "Flugbegleiterin (kurz, nur in der Flugzeugtür)",
+    "Richterin: schwarze Robe, grauer Dutt, Hammer (gemeinsamer Bürokörper mit Robe)",
+    "'Du': nur Strichhände auf der Rückbank"
+   ],
+   "orte": [
+    "Autobahn mit Hutbaum, Donut-Wagen und Flugzeug (Mittag, Sonnenuntergang, Nacht)",
+    "Vorstadthaus mit Einfahrt und Garage (gemeinsam)",
+    "Cockpit und Rückbank rote Limousine (gemeinsam)",
+    "Büro mit Skyline, umgebaut zum Gerichtssaal (gemeinsam)",
+    "Landstraßenkurve im Wald (Regenmorgen bis Sonne, kann ein Randstück des Autobahn-Sets mit gleichen Bäumen und Leitplanken sein)"
+   ],
+   "aenderungen": "Geprüft gegen das Original: Tat in Bild 1, Knall bei ca. 2 s, die Logik der Masche steht bei ca. 8 s.\n- Die Medaille kam aus dem Nichts. Jetzt ist sie begründet ('On paper, he's the safest driver in the state') und kommt im Gericht zurück.\n- Dem Entwurf fehlte die schnelle Opferliste. Der Flughafen-Fahrdienst ist raus, er kollidierte auch mit der Schlusspointe 'mostly to the airport' in 'tacho'. Neu: Braut, Chirurg und ein Mann, dessen Flugzeug schon weg ist.\n- 'With the new sports car, he's in your driveway' war kein echter Gipfel und wiederholte die Einfahrt aus 'kralle'. Neu: Der Mann holt sein Flugzeug noch ein. 'Over Ohio.'\n- Die lange Liste der Radarfallen gestrichen, der Donut-Polizist lebt im Bild weiter.\n- 'And a stopwatch isn't proof' ist so nicht belegt. Neu: 'It's nine stopwatches against one medal.' Das ist kein Rechtssatz mehr und dazu ein Rückgriff.\n- 'A buddy flashes his lights' bereitet jetzt 'something flashes' vor: Das Licht, auf das er sich verlässt, überführt ihn.\n- 'One wet Tuesday' geändert, weil 'tacho' schon 'On a wet Monday' hat.\n- 'across the road' ergänzt, sonst versteht man die Schläuche ohne Bild nicht.\n- Der Flughafen als eigener Ort entfällt."
+  }
+ ],
+ "gemeinsam": "REIHENFOLGE: Zuerst Dale, Polizist, rote Limousine und das Vorstadt-Set bauen, sie kommen in allen vier Folgen vor.\n\nGEMEINSAME ORTE\n1. Vorstadthaus mit Einfahrt, Garage und Rasen: in allen vier Folgen. Braucht Tag, violetten Sonnenuntergang, Nacht mit Lichterketten und Regen. Das Garagentor muss auf- und zugehen. Füllungen austauschbar: Geldberg (schwelle, tacho), Fernseher (kralle), Taxis auf dem Rasen (tacho).\n2. Vorstadtstraße mit acht weißen Holzhäusern: dasselbe Haus achtmal, gespiegelt und umgefärbt. Hauptset in 'schwelle', Straßenecke mit Stoppschild in 'tacho'. Das Haus aus Punkt 1 ist eines davon. Dazu Veranda und Haustür als Modul.\n3. Cockpit rote Limousine: in allen vier Folgen. Mit Rückbank (blitzer), Taxi-Ausstattung (tacho), Regen vor der Scheibe (kralle). Nadel und Zahlenrollen müssen animierbar sein.\n4. Büro mit Skyline: Rathaus (kralle), DMV (tacho), Gerichtssaal mit Pult und Zeugenstuhl (blitzer). Gleicher Raum, andere Wanddekoration.\n5. Zimmer: Dales Wohnzimmer mit Strafzettel-Tapete (kralle), Arbeitszimmer mit Tafel und Schreibtischlampe (schwelle).\n6. Cockpit alter Kombi: schwelle und tacho.\n7. Autobahn und Waldkurve: nur blitzer. Gleiche Bäume, Leitplanken und Straßentextur, die Kurve ist ein Randstück.\nNur einmal nötig: Innenstadtblock mit Abschlepphof (kralle), Papierwelt (tacho, sehr einfach).\n\nGEMEINSAME AUTOS\nRote Limousine (alle vier, in Gelb mit Dachschild das Taxi), alter Kombi mit Holzstreifen (Auto des Ruhigen in schwelle, tacho, blitzer), grüner Sportwagen (tacho, blitzer), schwarzer Pickup (blitzer). Nur für kralle: Abschleppwagen, Löschzug, Bus.\n\nGEMEINSAME FIGUREN\nDale mit Zubehör (Sonnenbrille, Krawatte, Pelzmantel, Medaille). Polizist mit Hut (alle vier). Ein Bürokörper für Beamtin, DMV-Mann und Richterin. Eine Oma-Figur (Haltestelle, Kuchen-Dame, Miet-Oma). Mann im grünen Hemd (blitzer). Strichhände für 'du' (alle vier). Die vier Ruhigen teilen Körper und Gesicht mit halb geschlossenen Augen, bekommen aber eigene Kleidung: Frack, Strickjacke, Regenmantel, Overall.\n\nGEMEINSAME REQUISITEN\nStrafzettel (kralle, schwelle, blitzer), Geldscheine und Geldberg, Stempel, Kasse, Kaffeetasse, Regenschirm, Klapptisch, Klappzahl, Lichterketten, wechselnde Kennzeichen (PAYLTR, BRB, IM SLOW).\n\nABGRENZUNG DER VIER FOLGEN\n- Knall am Anfang: Axt durch Scheibe / Briefkästen / Motor fällt heraus / Hut im Baum.\n- Behörde: Vorladung ins Rathaus / Polizist am Autofenster / Anruf der DMV / Gericht.\n- Gier-Gipfel: ruft den Abschleppwagen selbst / verkauft Ruhe / dreht den Neuwagen unter null / holt ein Flugzeug ein.\n- Stimmung vor der Umkehr: Regennacht / Nebelabend / Regenmorgen auf dem Rasen / Regenmorgen im Wald.\n- Umkehr: kniet wortlos nieder / fragt nach dem Tempo / ignoriert den Tacho / reicht ein Foto.\n- Nur kralle und blitzer nutzen 'So the next week'.\n\nHINWEISE\n- Die Zeitangaben in den Szenen sind mit 3,85 Wörtern pro Sekunde gerechnet und müssen nach der Sprachaufnahme angepasst werden. Alle Folgen landen rechnerisch bei 63 bis 63,5 s (Original 62,3 s), die Stimme sollte also eher zügig sprechen.\n- 'DMV' muss der Sprecher buchstabieren.\n- Dialogzeilen wie im Original vom selben Erzähler sprechen lassen, nur leicht gefärbt."
+}

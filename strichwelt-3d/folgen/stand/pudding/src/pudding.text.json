@@ -1,0 +1,63 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 1.3,
+ "held": {
+  "besetzung": {
+   "held": {
+    "haar": "kurz",
+    "haarfarbe": "#2b1c18",
+    "kleidung": "hoodie",
+    "farbe": "#e8322a",
+    "innen": "#ffffff",
+    "hose": "#2b2f3d",
+    "krawatte": null,
+    "fliege": null,
+    "bart": null,
+    "brille": {
+     "art": "sonne"
+    },
+    "brillensitz": "hoch"
+   }
+  }
+ },
+ "saetze": [
+  {
+   "text": "Dieser Opa kippt Pudding auf die Straße. Mit voller Absicht!",
+   "enno": "[amazed] Dieser Opa kippt PUDDING auf die Straße. [laughs] Mit VOLLER Absicht!"
+  },
+  {
+   "text": "Denn jeden Morgen rast Rico hier durch. Achtzig, wo dreißig erlaubt ist. Der Briefkasten? Weg. Der Gartenzwerg? Auch weg.",
+   "enno": "[annoyed] Denn JEDEN Morgen rast RICO hier durch. [shocked] ACHTZIG, wo DREISSIG erlaubt ist! [dryly] Der Briefkasten? WEG. Der Gartenzwerg? AUCH weg."
+  },
+  {
+   "text": "Eine harte Schwelle hatte Opa schon. Rico fuhr einfach drum herum, über den Rasen. Oma Erna nicht. Und ihre Torte auch nicht.",
+   "enno": "[sighs] Eine HARTE Schwelle hatte Opa schon. Rico fuhr einfach DRUM HERUM, über den RASEN! [compassionately] OMA ERNA nicht. [amused] Und ihre TORTE auch nicht."
+  },
+  {
+   "text": "Also füllt Opa gelben Glibber in eine Gummimatte. Rico lacht sich kaputt. „Pudding? Und wo bleibt die Sahne?“ Opa sagt nur: „Fahr morgen ruhig drüber.“",
+   "enno": "[mischievously] Also füllt Opa gelben GLIBBER in eine Gummimatte. Rico lacht sich KAPUTT. [laughing] „PUDDING? Und wo bleibt die SAHNE?“ [calmly] Opa sagt nur: „Fahr morgen RUHIG drüber.“"
+  },
+  {
+   "text": "Am nächsten Morgen kommt zuerst Oma Erna. Ganz langsam. Die Matte gibt nach. Die Torte steht!",
+   "enno": "[suspenseful] Am nächsten Morgen kommt zuerst OMA ERNA. [softly] Ganz LANGSAM. Die Matte gibt NACH. [excited] Die Torte STEHT!"
+  },
+  {
+   "text": "Dann kommt Rico. Vollgas. Er lacht sogar noch. Und plötzlich ist der Pudding hart wie Stein!",
+   "enno": "[tense] Dann kommt RICO. VOLLGAS! [mischievously] Er LACHT sogar noch. [shouting] Und PLÖTZLICH ist der Pudding HART wie STEIN!"
+  },
+  {
+   "text": "Wie geht das? Im Wasser schwimmen winzige Körner aus Stärke. Drückst du langsam, rutschen sie zur Seite. Haust du drauf, verkeilen sie sich.",
+   "enno": "[curious] Wie GEHT das? Im Wasser schwimmen WINZIGE Körner aus Stärke. [softly] Drückst du LANGSAM, rutschen sie zur SEITE. [excited] HAUST du drauf, VERKEILEN sie sich!"
+  },
+  {
+   "text": "In Spanien lag so eine Schwelle wirklich auf der Straße.",
+   "enno": "[amazed] In SPANIEN lag so eine Schwelle WIRKLICH auf der Straße!"
+  },
+  {
+   "text": "Rico steigt aus. Räder hat er keine mehr. Opa reicht ihm einen Löffel. Und die Sahne? Die bringt Oma Erna.",
+   "enno": "[dryly] Rico steigt aus. RÄDER hat er keine mehr. [amused] Opa reicht ihm einen LÖFFEL. [mischievously] Und die SAHNE? [laughs] Die bringt OMA ERNA!"
+  }
+ ]
+}

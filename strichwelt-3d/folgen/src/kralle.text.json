@@ -1,0 +1,117 @@
+{
+ "stimme": "en-US-AndrewNeural",
+ "tempo": "+16%",
+ "hoehe": "+32Hz",
+ "saetze": [
+  {
+   "text": "He parks in front of a hydrant, so the firemen smash his windows and run the hose through his car.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "He wipes his mouth with the ticket and drives off, because paper can't stop a car.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "So the next week, he blocks the firehouse, then the sidewalk, then a bus stop with people still in it.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "Then it's your driveway, and you miss work while he's at brunch.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "By June, his living room is wallpapered in tickets.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "So the city starts towing him.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "He picks up the car, opens the empty trunk, and asks where his TV went.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "They can't prove there wasn't one, so they buy him a TV.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "Next time, it's a gold watch.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "Soon he's calling the tow truck himself.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "City hall calls him in.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "You're missing a grand piano. From the trunk.",
+   "zitat": true,
+   "pause": 0.22
+  },
+  {
+   "text": "It was a small one.",
+   "zitat": true,
+   "pause": 0.22
+  },
+  {
+   "text": "You can't argue with an empty trunk, so the towing stops.",
+   "zitat": false,
+   "pause": 0.3
+  },
+  {
+   "text": "Then, one rainy night, he blocks the concert hall, and a quiet man walks out with a violin case.",
+   "zitat": false,
+   "pause": 0.3
+  },
+  {
+   "text": "The man says nothing, kneels by the front wheel, and opens the case.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "There's no violin, just a steel claw, and it locks around the tire.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "So he jumps in, hits the gas, and goes nowhere.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "He tries to change the wheel, but the claw covers the bolts.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "Nobody towed him, so nothing's missing.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "The car stays right there until he pays for his wallpaper.",
+   "zitat": false,
+   "pause": 0.3
+  },
+  {
+   "text": "And that's how the parking boot was invented.",
+   "zitat": false,
+   "pause": 0.22
+  }
+ ]
+}
