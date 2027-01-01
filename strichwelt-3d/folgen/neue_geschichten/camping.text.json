@@ -1,0 +1,55 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 2.0,
+ "held": {
+  "besetzung": {}
+ },
+ "saetze": [
+  {
+   "text": "Dieser Papa kommt mit einem Kronleuchter. Zum Zelten! Der daneben hat nur eine Plane. Und heute Nacht kommt ein Sturm.",
+   "enno": "[amazed] Dieser Papa kommt mit einem KRONLEUCHTER. [laughs] Zum ZELTEN! [deadpan] Der daneben hat nur eine PLANE. [ominous] Und heute Nacht kommt ein STURM."
+  },
+  {
+   "text": "Bens Papa baut auf. Vier Zimmer! Beamer. Kühlschrank. Ein Klo mit Sitzheizung! Die Anleitung: achtzig Seiten.",
+   "enno": "[proudly] Bens Papa baut auf. VIER Zimmer! [excited] Beamer. Kühlschrank. [laughs] Ein Klo mit SITZHEIZUNG! [exhausted] Die Anleitung: ACHTZIG Seiten."
+  },
+  {
+   "text": "Leas Papa? Zwei Stöcke. Eine Plane. Fertig! Nach zwei Minuten gibt es Würstchen.",
+   "enno": "[curious] Leas Papa? [deadpan] Zwei Stöcke. Eine Plane. FERTIG! [happily] Nach ZWEI Minuten gibt es WÜRSTCHEN."
+  },
+  {
+   "text": "„Papa, spielst du mit?“, fragt Ben. „Gleich!“ Eine Stunde später: „Gleich!“ Drei Stunden später: Teil siebzehn fehlt.",
+   "enno": "[hopeful] „Papa, spielst du mit?“, fragt Ben. [distracted] „GLEICH!“ [sighs] Eine Stunde später: [annoyed] „GLEICH!“ [exasperated] DREI Stunden später: Teil SIEBZEHN fehlt."
+  },
+  {
+   "text": "Ben guckt rüber. Da lachen sie. Da singen sie. Da brennt die Wurst.",
+   "enno": "[longing] Ben guckt rüber. [warmly] Da lachen sie. Da SINGEN sie. [laughs] Da BRENNT die Wurst."
+  },
+  {
+   "text": "Endlich steht das Ding! Papa drückt auf den Knopf. Der Kronleuchter leuchtet. Und dann fällt ein Tropfen.",
+   "enno": "[triumphant] ENDLICH steht das Ding! Papa drückt auf den Knopf. [amazed] Der Kronleuchter LEUCHTET. [whispers] Und dann fällt ein Tropfen."
+  },
+  {
+   "text": "Sturm! Das Riesenzelt bläht sich auf. Es hebt ab! Mit Beamer. Mit Klo. Und mit Papa!",
+   "enno": "[shouting] STURM! [alarmed] Das Riesenzelt bläht sich auf. Es HEBT AB! [laughs] Mit Beamer. Mit KLO. Und mit PAPA!"
+  },
+  {
+   "text": "Platsch! Mitten in den Matsch. Genau vor die kleine Plane. Und die? Steht noch.",
+   "enno": "[laughs] PLATSCH! Mitten in den Matsch. Genau vor die kleine Plane. [impressed] Und die? Steht NOCH."
+  },
+  {
+   "text": "Leas Papa rückt zur Seite. Vier Leute. Eine Decke. Eine kalte Wurst für alle.",
+   "enno": "[warmly] Leas Papa rückt zur Seite. Vier Leute. EINE Decke. [laughs softly] Eine kalte Wurst für alle."
+  },
+  {
+   "text": "Und Ben? Strahlt. „Papa, das ist der schönste Urlaub! Können wir nächstes Jahr wieder so arm sein?“",
+   "enno": "[curious] Und Ben? [joyful] STRAHLT. „Papa, das ist der SCHÖNSTE Urlaub! [innocently] Können wir nächstes Jahr wieder so ARM sein?“"
+  },
+  {
+   "text": "Nächster Sommer. Bens Papa kommt mit einer Plane. Und Leas Papa? Der hat den Kronleuchter gefunden.",
+   "enno": "[cheerfully] Nächster Sommer. Bens Papa kommt mit einer PLANE. [mischievously] Und LEAS Papa? [laughs] Der hat den KRONLEUCHTER gefunden."
+  }
+ ]
+}

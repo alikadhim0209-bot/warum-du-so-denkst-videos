@@ -1,0 +1,66 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 1.2,
+ "held": {
+  "besetzung": {
+   "held": {
+    "haar": "kid",
+    "haarfarbe": "#d9702a",
+    "kleidung": "tshirt",
+    "farbe": "#1f6fd0",
+    "innen": "#ffffff",
+    "hose": "#2b2f3d",
+    "krawatte": null,
+    "fliege": null,
+    "bart": null,
+    "brille": null,
+    "guertel": null,
+    "hut": null
+   }
+  }
+ },
+ "saetze": [
+  {
+   "text": "Ben klaut seiner Schwester den Saft. Jeden Tag. Und Mia sagt auch noch Danke!",
+   "enno": "[amazed] Ben KLAUT seiner Schwester den SAFT. [whispers] JEDEN Tag. [shocked] Und MIA sagt auch noch DANKE!"
+  },
+  {
+   "text": "Sein Trick? Ein dünnes Glas. Mia sieht: Hoch! Also viel. Ben nimmt das dicke. Da ist doppelt so viel drin.",
+   "enno": "[mischievously] Sein TRICK? Ein DÜNNES Glas. [excited] Mia sieht: HOCH! Also VIEL. [dryly] Ben nimmt das DICKE. [amused] Da ist DOPPELT so viel drin."
+  },
+  {
+   "text": "Am nächsten Tag hat Mia einen Keks, Ben hat zwei. „Unfair!“ Da bricht Ben ihren Keks einfach durch. „Bitte. Jetzt hast du auch zwei.“ Und Mia strahlt!",
+   "enno": "[suspenseful] Am nächsten Tag hat Mia EINEN Keks, Ben hat ZWEI. [angry] „UNFAIR!“ [amazed] Da BRICHT Ben ihren Keks einfach DURCH. [sweetly] „Bitte. Jetzt hast du AUCH zwei.“ [laughs] Und Mia STRAHLT!"
+  },
+  {
+   "text": "Am dritten Tag will er ihr Geld. Zwei Euro gegen fünf kleine Münzen. Mia zählt fünf und fühlt sich reich.",
+   "enno": "[outraged] Am DRITTEN Tag will er ihr GELD! [mischievously] ZWEI Euro gegen FÜNF kleine Münzen. [amused] Mia zählt FÜNF und fühlt sich REICH."
+  },
+  {
+   "text": "Nur Mama hat alles gesehen. Und sie sagt kein Wort.",
+   "enno": "[whispers] Nur MAMA hat ALLES gesehen. [suspenseful] Und sie sagt KEIN Wort."
+  },
+  {
+   "text": "Kleine Kinder schauen nur auf die Höhe. Erst mit etwa sieben merken sie den Trick. Ben ist zehn. Ihm kann das nicht passieren. Denkt er.",
+   "enno": "[warmly] Kleine Kinder schauen nur auf die HÖHE. Erst mit etwa SIEBEN merken sie den Trick. [proud] Ben ist ZEHN. IHM kann das nicht passieren. [dryly] DENKT er."
+  },
+  {
+   "text": "Samstag, Kino. Ben nimmt den Popcornturm für neun Euro. Mama nur die flache Schale für vier. „Viel Spaß mit deinem Tellerchen!“",
+   "enno": "[excited] Samstag, KINO! Ben nimmt den Popcorn-TURM für NEUN Euro. Mama nur die flache SCHALE für VIER. [laughing] „Viel SPASS mit deinem TELLERCHEN!“"
+  },
+  {
+   "text": "Im Film ist Mamas Schale leer. Da kippt sie seinen Turm hinein. Den ganzen Turm. Und die Schale wird nicht mal voll!",
+   "enno": "[suspenseful] Im Film ist Mamas Schale LEER. [tense] Da KIPPT sie seinen Turm hinein. Den GANZEN Turm! [shocked] Und die Schale wird nicht mal VOLL!"
+  },
+  {
+   "text": "Im Versuch fielen sogar Erwachsene auf hohe Gläser rein.",
+   "enno": "[amazed] Im Versuch fielen sogar ERWACHSENE auf hohe Gläser rein."
+  },
+  {
+   "text": "Ben hat nur noch ein einziges Popcorn. Mia bricht es durch. „Bitte. Jetzt hast du zwei.“",
+   "enno": "[sad] Ben hat nur noch ein EINZIGES Popcorn. [mischievously] Mia BRICHT es durch. [sweetly] „BITTE. Jetzt hast du ZWEI.“"
+  }
+ ]
+}

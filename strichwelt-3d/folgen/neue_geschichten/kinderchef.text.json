@@ -1,0 +1,155 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 2.0,
+ "held": {
+  "besetzung": {}
+ },
+ "saetze": [
+  {
+   "text": "Papa liegt im Supermarkt auf dem Boden. Er schreit. Er strampelt. Seine Tochter ist neun. Und sagt: „Dann gehe ich jetzt ohne dich.“",
+   "enno": "[amazed] Papa liegt im Supermarkt auf dem Boden. Er schreit. Er strampelt. [deadpan] Seine Tochter ist NEUN. Und sagt: „Dann gehe ich jetzt OHNE dich.“"
+  },
+  {
+   "text": "Vor zwei Tagen war noch alles normal. Papa lag auf dem Sofa und sagte: „Kinder müsste man sein! Ihr habt es so leicht.“",
+   "enno": "[cheerfully] Vor zwei Tagen war noch alles normal. Papa lag auf dem Sofa und sagte: [smug] „Kinder müsste man sein! Ihr habt es so LEICHT.“"
+  },
+  {
+   "text": "Nele guckt Jonas an. Jonas guckt Nele an. „Dann tauschen wir. Sieben Tage. Ihr seid die Kinder. Und wir sind die Eltern.“",
+   "enno": "[curious] Nele guckt Jonas an. Jonas guckt Nele an. [mischievously] „Dann tauschen wir. SIEBEN Tage. Ihr seid die Kinder. Und WIR sind die Eltern.“"
+  },
+  {
+   "text": "Der Vertrag kommt an den Kühlschrank. Wer zuerst aufgibt, spült ein Jahr lang ab. Papa unterschreibt sofort. Mit Herzchen!",
+   "enno": "[excited] Der Vertrag kommt an den Kühlschrank. Wer zuerst aufgibt, spült ein JAHR lang ab. [laughs] Papa unterschreibt sofort. Mit Herzchen!"
+  },
+  {
+   "text": "Tag eins. Sechs Uhr dreißig. Das Licht geht an. „Aufstehen! Ich sag das nicht noch mal!“ Sie sagt es noch elf Mal.",
+   "enno": "[building] TAG EINS. Sechs Uhr dreißig. Das Licht geht an. [strict] „AUFSTEHEN! Ich sag das nicht noch mal!“ [amused] Sie sagt es noch ELF Mal."
+  },
+  {
+   "text": "Papa will sein schwarzes Shirt. Jonas hält den Pulli hoch. Den kratzigen. „Der ist warm. Und Oma hat ihn gestrickt.“ Papa sieht aus wie ein Schaf.",
+   "enno": "[amused] Papa will sein schwarzes Shirt. Jonas hält den Pulli hoch. Den KRATZIGEN. [strict] „Der ist warm. Und Oma hat ihn gestrickt.“ [laughs] Papa sieht aus wie ein Schaf."
+  },
+  {
+   "text": "Zum Mittag gibt es Brokkoli. Berge! Papa schiebt ihn unter die Serviette. „Du bleibst sitzen, bis der Teller leer ist.“ Um vier Uhr sitzt er immer noch da.",
+   "enno": "[deadpan] Zum Mittag gibt es Brokkoli. Berge! Papa schiebt ihn unter die Serviette. [strict] „Du bleibst sitzen, bis der Teller LEER ist.“ [whispers] Um vier Uhr sitzt er immer noch da."
+  },
+  {
+   "text": "Und Mama? Darf eine halbe Stunde ans Handy. „Sonst bekommst du viereckige Augen.“ Um acht geht das Licht aus. Draußen ist es noch hell.",
+   "enno": "[laughs] Und Mama? Darf EINE halbe Stunde ans Handy. [strict] „Sonst bekommst du viereckige Augen.“ [sighs] Um acht geht das Licht aus. Draußen ist es noch HELL."
+  },
+  {
+   "text": "Tag zwei. Supermarkt. Papa sieht eine Bohrmaschine. Rot. Glänzend. „Bitte! Bitte, bitte, bitte!“ Nele guckt nicht mal hin. „Du hast schon eine zu Hause.“",
+   "enno": "[building] TAG ZWEI. Supermarkt. Papa sieht eine Bohrmaschine. Rot. Glänzend. [pleading] „Bitte! Bitte, bitte, BITTE!“ [calm] Nele guckt nicht mal hin. „Du hast schon eine zu Hause.“"
+  },
+  {
+   "text": "Und da liegt er nun. Alle starren. Eine alte Dame flüstert: „Der ist bestimmt nur müde.“",
+   "enno": "[laughs] Und da liegt er nun. Alle starren. Eine alte Dame flüstert: [whispers] „Der ist bestimmt nur MÜDE.“"
+  },
+  {
+   "text": "Bis hier ist es lustig. Dann kommt Tag drei.",
+   "enno": "[cheerfully] Bis hier ist es lustig. [serious] Dann kommt Tag drei."
+  },
+  {
+   "text": "Tag drei. Papa hat den ganzen Tag gebaut. Ein Vogelhaus! Ein bisschen schief. Mit rotem Dach. Und vier kleinen Fenstern. Für jeden eins.",
+   "enno": "[warmly] TAG DREI. Papa hat den ganzen Tag gebaut. Ein Vogelhaus! Ein bisschen schief. Mit rotem Dach. Und VIER kleinen Fenstern. Für jeden eins."
+  },
+  {
+   "text": "Er rennt ins Wohnzimmer. „Guckt mal! Guckt mal, was ich gemacht habe!“",
+   "enno": "[excited] Er rennt ins Wohnzimmer. „Guckt mal! GUCKT mal, was ich gemacht habe!“"
+  },
+  {
+   "text": "Jonas sitzt am Telefon. Er guckt nicht hoch. „Toll. Ganz toll. Stell es da hin.“",
+   "enno": "[flat] Jonas sitzt am Telefon. Er guckt nicht hoch. „Toll. Ganz toll. Stell es da hin.“"
+  },
+  {
+   "text": "Papa bleibt stehen. Er wartet. Eine Minute. Keiner dreht sich um. Dann stellt er es auf den Boden.",
+   "enno": "[softly] Papa bleibt stehen. Er wartet. EINE Minute. Keiner dreht sich um. Dann stellt er es auf den Boden."
+  },
+  {
+   "text": "Und im Flur, ganz leise, weint er. Nicht wegen dem Vogelhaus.",
+   "enno": "[sad] Und im Flur, ganz leise, WEINT er. [whispers] Nicht wegen dem Vogelhaus."
+  },
+  {
+   "text": "Tag vier. Mama hat etwas Aufregendes erlebt. „Nele, weißt du, was heute …“ „Gleich, Schatz.“ „Nele, ich wollte nur …“ „Gleich!“",
+   "enno": "[building] TAG VIER. Mama hat etwas Aufregendes erlebt. „Nele, weißt du, was heute …“ [distracted] „GLEICH, Schatz.“ „Nele, ich wollte nur …“ „GLEICH!“"
+  },
+  {
+   "text": "Mama nimmt einen Stift. Für jedes Gleich macht sie einen Strich an die Wand. Am Abend sind es vierzehn. Und die Geschichte hat keiner gehört.",
+   "enno": "[deadpan] Mama nimmt einen Stift. Für jedes Gleich macht sie einen Strich an die Wand. Am Abend sind es VIERZEHN. [softly] Und die Geschichte hat keiner gehört."
+  },
+  {
+   "text": "In der Nacht donnert es. Papa steht im Türrahmen. Mit Kissen. „Darf ich zu euch?“ „Du bist doch schon groß.“",
+   "enno": "[tense] In der Nacht donnert es. Papa steht im Türrahmen. Mit Kissen. [scared] „Darf ich zu euch?“ [sleepy] „Du bist doch schon GROSS.“"
+  },
+  {
+   "text": "Gewinnen die Kinder also? Dann kommt Tag fünf.",
+   "enno": "[curious] Gewinnen die Kinder also? [amazed] Dann kommt TAG FÜNF."
+  },
+  {
+   "text": "Der Wäscheberg ist höher als Jonas. Die Nudeln kochen über. Der Rauchmelder schreit. Und im Trockner wird Papas Pulli so klein, dass er dem Hamster passt.",
+   "enno": "[exhausted] Der Wäscheberg ist höher als Jonas. Die Nudeln kochen über. Der Rauchmelder SCHREIT. [laughs] Und im Trockner wird Papas Pulli so klein, dass er dem Hamster passt."
+  },
+  {
+   "text": "Am Abend schläft Jonas ein. Mit dem Gesicht in den Nudeln. Und Nele sitzt noch um elf am Tisch. Sie rechnet. Miete. Strom. Milch. Es reicht nicht.",
+   "enno": "[softly] Am Abend schläft Jonas ein. Mit dem Gesicht in den Nudeln. Und Nele sitzt noch um elf am Tisch. Sie rechnet. Miete. Strom. Milch. [worried] Es reicht nicht."
+  },
+  {
+   "text": "Papa sieht sie durch den Türspalt. Und denkt: Genau so habe ich letzte Woche da gesessen.",
+   "enno": "[warmly] Papa sieht sie durch den Türspalt. Und denkt: [softly] GENAU so habe ich letzte Woche da gesessen."
+  },
+  {
+   "text": "Tag sechs. Keiner lacht mehr. Alle warten nur noch, dass der andere aufgibt. Abends liegt Papa im Kinderbett. Die Füße hängen raus.",
+   "enno": "[building] TAG SECHS. Keiner lacht mehr. Alle warten nur noch, dass der andere aufgibt. [calm] Abends liegt Papa im Kinderbett. Die Füße hängen raus."
+  },
+  {
+   "text": "Er hält ihr das Buch hin. Ganz vorsichtig. „Liest du mir noch was vor?“",
+   "enno": "[gently] Er hält ihr das Buch hin. Ganz vorsichtig. „Liest du mir noch was vor?“"
+  },
+  {
+   "text": "Nele steht in der Tür. Den Laptop unterm Arm. „Keine Zeit. Ich muss noch arbeiten.“",
+   "enno": "[tired] Nele steht in der Tür. Den Laptop unterm Arm. „Keine Zeit. Ich muss noch ARBEITEN.“"
+  },
+  {
+   "text": "Stille.",
+   "enno": "[whispers] Stille."
+  },
+  {
+   "text": "Nele hält sich die Hand vor den Mund. Diesen Satz hat sie nicht erfunden. Keinen davon. Jeden einzelnen hat sie schon mal gehört.",
+   "enno": "[softly] Nele hält sich die Hand vor den Mund. Diesen Satz hat sie nicht erfunden. Keinen davon. [sad] Jeden einzelnen hat sie schon mal GEHÖRT."
+  },
+  {
+   "text": "Papa kennt ihn auch. Er weiß sogar noch, wann. Am Dienstag. Und am Mittwoch. Und am Donnerstag.",
+   "enno": "[softly] Papa kennt ihn auch. Er weiß sogar noch, WANN. Am Dienstag. Und am Mittwoch. Und am Donnerstag."
+  },
+  {
+   "text": "Nele klappt den Laptop zu. Sie setzt sich auf die Bettkante. Und liest. Nach drei Seiten schläft einer ein. Es ist nicht Papa.",
+   "enno": "[warmly] Nele klappt den Laptop zu. Sie setzt sich auf die Bettkante. Und liest. Nach drei Seiten schläft einer ein. [laughs softly] Es ist NICHT Papa."
+  },
+  {
+   "text": "Tag sieben. Sechs Uhr abends. Der Vertrag ist zu Ende. Wer hat aufgegeben? Keiner. Und wer hat gewonnen?",
+   "enno": "[happily] TAG SIEBEN. Sechs Uhr abends. Der Vertrag ist zu Ende. Wer hat aufgegeben? KEINER. Und wer hat gewonnen?"
+  },
+  {
+   "text": "Das Vogelhaus steht jetzt auf dem Fernseher. Und am Kühlschrank hängt ein neuer Zettel. „Gleich“ heißt: in zehn Minuten. Und wer fragt, ob man vorliest, bekommt eine Seite. Immer.",
+   "enno": "[warmly] Das Vogelhaus steht jetzt auf dem Fernseher. Und am Kühlschrank hängt ein neuer Zettel. „Gleich“ heißt: in ZEHN Minuten. Und wer fragt, ob man vorliest, bekommt EINE Seite. Immer."
+  },
+  {
+   "text": "Mama erzählt endlich ihre Geschichte. Alle hören zu. Sie ist ziemlich langweilig. Alle hören trotzdem zu.",
+   "enno": "[amused] Mama erzählt endlich ihre Geschichte. Alle hören zu. [laughs] Sie ist ziemlich LANGWEILIG. Alle hören trotzdem zu."
+  },
+  {
+   "text": "Und Papa? Der ist wieder erwachsen. Vernünftig. Ruhig. Bis Samstag. Im Supermarkt.",
+   "enno": "[cheerfully] Und Papa? Der ist wieder erwachsen. Vernünftig. Ruhig. [mischievously] Bis Samstag. Im Supermarkt."
+  },
+  {
+   "text": "„Die rote Bohrmaschine! Nur eine!“ Und dann sagen drei Stimmen auf einmal: „Du hast schon eine zu Hause!“",
+   "enno": "[pleading] „Die ROTE Bohrmaschine! Nur EINE!“ [strict] Und dann sagen drei Stimmen auf einmal: „Du hast schon eine zu HAUSE!“"
+  },
+  {
+   "text": "Papa guckt nach links. Papa guckt nach rechts. Und legt sich auf den Boden.",
+   "enno": "[laughs] Papa guckt nach links. Papa guckt nach rechts. Und legt sich auf den BODEN."
+  }
+ ]
+}

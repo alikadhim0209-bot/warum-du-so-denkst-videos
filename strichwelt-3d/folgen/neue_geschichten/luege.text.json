@@ -1,0 +1,19 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 1.3,
+ "held": {"besetzung": {}},
+ "saetze": [
+  {"text": "Seine Tochter lügt ihm ins Gesicht. Und Papa holt die Konfettikanone!", "enno": "[amazed] Seine Tochter LÜGT ihm ins Gesicht. [excited] Und Papa holt die KONFETTIKANONE!"},
+  {"text": "Eine Stunde vorher. Omas Torte. „Nicht anfassen! Nicht mal gucken!“ Tür zu.", "enno": "[mischievously] Eine Stunde vorher. Omas TORTE. [stern] „NICHT anfassen! Nicht mal GUCKEN!“ [dramatic] Tür zu."},
+  {"text": "Nach drei Sekunden guckt Lilli. Dann ein Finger. Dann das ganze Gesicht.", "enno": "[whispers] Nach DREI Sekunden guckt Lilli. [mischievously] Dann ein Finger. [laughs] Dann das GANZE Gesicht."},
+  {"text": "Jetzt hat die Torte ein Loch. In der Form von Lilli.", "enno": "[shocked] Jetzt hat die Torte ein LOCH. [deadpan] In der Form von Lilli."},
+  {"text": "Papa kommt rein. „Warst du das?“ „Nein!“, sagt Lilli. Mit einer Kirsche auf dem Kopf. „Das war der Hund!“ Der Hund ist aus Plüsch.", "enno": "[tense] Papa kommt rein. [stern] „Warst DU das?“ [innocently] „Nein!“, sagt Lilli. [laughs] Mit einer KIRSCHE auf dem Kopf. [innocently] „Das war der HUND!“ [deadpan] Der Hund ist aus Plüsch."},
+  {"text": "Da knallt es. Konfetti! Papa tanzt um die Torte. Ist der verrückt?", "enno": "[excited] Da KNALLT es. [shouting] KONFETTI! [laughs] Papa tanzt um die Torte. [confused] Ist der verrückt?"},
+  {"text": "Nein. Denn zum Lügen muss so ein kleiner Kopf drei Sachen auf einmal schaffen. Die Wahrheit festhalten. Etwas anderes erfinden. Und wissen: Papa war nicht dabei.", "enno": "[warmly] Nein. Denn zum Lügen muss so ein kleiner Kopf DREI Sachen auf einmal schaffen. [straining] Die Wahrheit FESTHALTEN. [excited] Etwas anderes ERFINDEN. [mischievously] Und wissen: Papa war NICHT dabei."},
+  {"text": "Im Versuch sollten Kinder nicht nach einem Spielzeug gucken. Vier von fünf guckten. Und wer danach log, war bei Denkaufgaben oft besser!", "enno": "[curious] Im Versuch sollten Kinder NICHT nach einem Spielzeug gucken. [laughs] VIER von fünf guckten. [amazed] Und wer danach LOG, war bei Denkaufgaben oft BESSER!"},
+  {"text": "Nur das Durchhalten üben sie noch. „Und? Wie hat die Torte geschmeckt?“ „Lecker!“", "enno": "[mischievously] Nur das DURCHHALTEN üben sie noch. [slyly] „Und? Wie hat die Torte geschmeckt?“ [happily] „LECKER!“"},
+  {"text": "Da kommt Oma. „Wer war an meiner Torte?!“ Papa hat Sahne am Finger. Und er zeigt auf den Hund.", "enno": "[tense] Da kommt OMA. [angry] „WER war an meiner TORTE?!“ [nervously] Papa hat Sahne am Finger. [deadpan] Und er zeigt auf den Hund."}
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 2.0,
+ "held": {
+  "besetzung": {}
+ },
+ "saetze": [
+  {
+   "text": "Diese Familie isst Suppe aus der Gießkanne. Weil Papa einen Satz gesagt hat. Einen!",
+   "enno": "[amazed] Diese Familie isst Suppe aus der GIESSKANNE. [deadpan] Weil Papa EINEN Satz gesagt hat. [laughs] EINEN!"
+  },
+  {
+   "text": "Fünf Tage vorher. Der Geschirrberg wackelt. Papa sagt: „Ach, das bisschen Abwasch!“",
+   "enno": "[amused] Fünf Tage vorher. Der Geschirrberg WACKELT. [carefree] Papa sagt: „Ach, das BISSCHEN Abwasch!“"
+  },
+  {
+   "text": "Mama lächelt. Sie legt den Schwamm hin. Und geht.",
+   "enno": "[sweetly] Mama lächelt. [ominous] Sie legt den Schwamm hin. Und GEHT."
+  },
+  {
+   "text": "Tag eins: Keiner merkt was. Tag zwei: keine Gabeln mehr. Papa isst Nudeln mit dem Schraubenzieher.",
+   "enno": "[deadpan] Tag EINS: Keiner merkt was. [amused] Tag ZWEI: keine Gabeln mehr. [laughs] Papa isst Nudeln mit dem SCHRAUBENZIEHER."
+  },
+  {
+   "text": "Tag drei: keine Teller. Also Spiegelei auf dem Frisbee. Und das fliegt weg!",
+   "enno": "[excited] Tag DREI: keine Teller. Also Spiegelei auf dem FRISBEE. [laughs] Und das fliegt WEG!"
+  },
+  {
+   "text": "Tag vier: Der Topf hat Haare. Und er hat geblinzelt!",
+   "enno": "[disgusted] Tag VIER: Der Topf hat HAARE. [scared] Und er hat GEBLINZELT!"
+  },
+  {
+   "text": "Tag fünf: die Gießkanne. Nur eins ist komisch. Mama hat nie Hunger. Und jeden Abend um sieben geht sie in die Garage.",
+   "enno": "[exhausted] Tag FÜNF: die Gießkanne. [suspicious] Nur eins ist komisch. Mama hat NIE Hunger. [whispers] Und jeden Abend um SIEBEN geht sie in die GARAGE."
+  },
+  {
+   "text": "Heute schleicht Papa hinterher. Er reißt die Tür auf. Kerzen! Ein Braten! Und ein sauberer Teller!",
+   "enno": "[whispers] Heute schleicht Papa hinterher. [shouting] Er REISST die Tür auf. [amazed] KERZEN! Ein BRATEN! Und ein SAUBERER Teller!"
+  },
+  {
+   "text": "Und wer sitzt daneben? Oma. Papas eigene Mutter!",
+   "enno": "[curious] Und wer sitzt daneben? [amazed] OMA. Papas EIGENE Mutter!"
+  },
+  {
+   "text": "„Setz dich“, sagt sie. „Dein Vater hat genauso geguckt. Auch an Tag fünf.“",
+   "enno": "[calmly] „Setz dich“, sagt sie. [amused] „Dein VATER hat GENAUSO geguckt. Auch an Tag FÜNF.“"
+  },
+  {
+   "text": "Papa spült die ganze Nacht. Auch den Topf mit den Haaren. Der wehrt sich!",
+   "enno": "[exhausted] Papa spült die GANZE Nacht. Auch den Topf mit den Haaren. [laughs] Der WEHRT sich!"
+  },
+  {
+   "text": "Am nächsten Morgen sagt der Sohn: „Ach, das bisschen Wäsche!“ Mama und Papa gucken sich an. Und legen die Socken hin.",
+   "enno": "[cheerfully] Am nächsten Morgen sagt der SOHN: [carefree] „Ach, das BISSCHEN Wäsche!“ [ominous] Mama und Papa gucken sich an. [mischievously] Und legen die SOCKEN hin."
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 2.0,
+ "held": {
+  "besetzung": {}
+ },
+ "saetze": [
+  {
+   "text": "Papa sichert ein Spielzeug mit einer Alarmanlage. Gegen einen Fünfjährigen! Und Oma? Flüstert nur.",
+   "enno": "[amazed] Papa sichert ein Spielzeug mit einer ALARMANLAGE. [laughs] Gegen einen FÜNFJÄHRIGEN! [whispers] Und Oma? Flüstert nur."
+  },
+  {
+   "text": "Das ist Papas Roboter. Sauteuer! Tom hat ihn nie beachtet. Bis heute.",
+   "enno": "[proudly] Das ist Papas ROBOTER. [amazed] SAUTEUER! [deadpan] Tom hat ihn nie beachtet. [mischievously] Bis HEUTE."
+  },
+  {
+   "text": "„Wehe, du fasst den an! Sonst Hausarrest, bis du dreißig bist!“ Absperrband. Kamera. Sirene.",
+   "enno": "[angry] „WEHE, du fasst den an! Sonst HAUSARREST, bis du DREISSIG bist!“ [dramatic] Absperrband. Kamera. SIRENE."
+  },
+  {
+   "text": "Ab jetzt sieht Tom nur noch Roboter. Beim Essen. Beim Baden. Sogar im Traum.",
+   "enno": "[obsessed] Ab jetzt sieht Tom NUR noch Roboter. [laughs] Beim Essen. Beim Baden. [whispers] Sogar im TRAUM."
+  },
+  {
+   "text": "Am dritten Tag kommt er. Von der Decke! Nur noch ein Zentimeter. Alarm! Papa rennt los. Und hängt selbst im Absperrband.",
+   "enno": "[tense] Am dritten Tag kommt er. [amazed] Von der DECKE! [whispers] Nur noch EIN Zentimeter. [shouting] ALARM! [excited] Papa rennt los. [laughs] Und hängt SELBST im Absperrband."
+  },
+  {
+   "text": "Dann kommt Oma. Kein Band. Keine Kamera. Sie sagt nur ganz leise: „Lass den lieber stehen.“ Und Tom? Zuckt mit den Schultern. Und malt.",
+   "enno": "[warmly] Dann kommt Oma. Kein Band. Keine Kamera. [softly] Sie sagt nur ganz leise: [whispers] „Lass den lieber stehen.“ [curious] Und Tom? [deadpan] Zuckt mit den Schultern. Und MALT."
+  },
+  {
+   "text": "Warum klappt das? Bei der Riesendrohung denkt der Kopf: So viel Ärger? Dann muss der ja der Hammer sein! Beim leisen Nein fehlt der große Grund. Also denkt er: So toll ist der wohl gar nicht.",
+   "enno": "[curious] WARUM klappt das? [excited] Bei der RIESENDROHUNG denkt der Kopf: [amazed] So viel Ärger? Dann muss der ja der HAMMER sein! [softly] Beim leisen Nein fehlt der große Grund. [shrugging] Also denkt er: So toll ist der wohl gar nicht."
+  },
+  {
+   "text": "Im Versuch war auch ein Roboter verboten. Wochen später passte keiner mehr auf. Wer nur leise gebeten wurde, ließ ihn viel öfter stehen!",
+   "enno": "[curious] Im Versuch war AUCH ein Roboter verboten. [mischievously] Wochen später passte KEINER mehr auf. [amazed] Wer nur LEISE gebeten wurde, ließ ihn VIEL öfter stehen!"
+  },
+  {
+   "text": "Abends klebt Oma ein Schild auf ihre Kekse: „Papa, Finger weg!“",
+   "enno": "[mischievously] Abends klebt Oma ein Schild auf ihre Kekse: [stern] „PAPA, Finger WEG!“"
+  },
+  {
+   "text": "Und wer hängt nachts an der Decke?",
+   "enno": "[slyly] Und WER hängt nachts an der DECKE?"
+  }
+ ]
+}
