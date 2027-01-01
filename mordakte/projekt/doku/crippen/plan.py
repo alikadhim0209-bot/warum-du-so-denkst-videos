@@ -1,0 +1,54 @@
+# python3 crippen/plan.py : Schnittplan kurz/crippen/plan.json. Ohne Stimme mit GESCHAETZTEN Wortzeiten.
+# Liegt kurz/crippen/stimme_worte.json vor ([["Dieser",start,ende],…] in Sekunden, gleiche Woerter), wird alles auf die echte Stimme umgerechnet.
+import json,re,os
+H=os.path.dirname(os.path.abspath(__file__));D=H+'/../kurz/crippen';os.makedirs(D,exist_ok=True)
+T=' '.join(re.sub(r'\[[^\]]*\]','',l).strip() for l in open(H+'/skript.txt').read().split('\n\n',1)[1].split('\n') if l.strip())
+roh=[];
+for x in T.split():
+    if x=='…':roh[-1]+=' …'
+    else:roh.append(x)
+V=.12;w=[];t=V
+F=D+'/stimme_worte.json';echt=os.path.exists(F)
+if echt:
+    R=json.load(open(F));nk=lambda x:re.sub(r'\W','',x).lower();assert len(R)==len(roh) and all(nk(a)==nk(b[0]) for a,b in zip(roh,R)),'Woerter passen nicht'
+    w=[[a,V+b[1],V+b[2]] for a,b in zip(roh,R)]
+else:
+    SP={'1910.':1.15,'CRIPPEN.':.62,'WETTRENNEN.':.8,'SCHNELLERES':.72}
+    for a in roh:
+        n=len(re.sub(r'\W','',a));d=SP.get(a,.085+.043*n+(.1 if a.isupper() and n>3 else 0));w.append([a,t,t+d]);t+=d+.025
+        t+=.34 if a.endswith('…') else .30 if a[-1] in '.?!' else .2 if a[-1]==':' else .12 if a[-1]==',' else 0
+total=round(w[-1][2]+.75,2)
+def finde(ph,ab=0):
+    p=ph.split()
+    for i in range(ab,len(roh)-len(p)+1):
+        if all(re.sub(r'\W','',roh[i+j])==re.sub(r'\W','',p[j]) for j in range(len(p))):return i
+    raise SystemExit('nicht gefunden: '+ph)
+D3=lambda ab,ort,m,von,dauer,**k:dict(ab=ab,ort=ort,m=m,von=von,dauer=dauer,o='REKONSTRUKTION',**k)
+FO=lambda ab,f,**k:dict(ab=ab,foto=f,**k)
+exec(open(H+'/schnitt.py').read())
+sh=[];i=0
+for s in SHOTS:
+    i=finde(s['ab'],i);a=0 if not sh else round(max(0,w[i][1]-.06),3)
+    if sh:sh[-1]['b']=a
+    s=dict(s);s.pop('ab')
+    if s.pop('nurkarte',0):s['o']='KARTE · Route vereinfacht'
+    s=dict(s);s['a']=a;s['snd']=[[q[0],round(q[1] if not isinstance(q[1],str) else w[finde(q[1],i)][1]-a,3),*q[2:]] for q in s.get('snd',[])];sh.append(s)
+sh[-1]['b']=total
+g=[];c=[]
+an=lambda q:q[0].replace(' …','…')
+for q in w:
+    if c and (len(' '.join(an(x) for x in c+[q]))>25 or len(c)>=4 or q[1]-c[-1][2]>.33):g.append(c);c=[]
+    c.append(q)
+    if q[0][-1] in '.?!:…,':g.append(c);c=[]
+if c:g.append(c)
+G=[]
+for i,c in enumerate(g):
+    L=[an(q) for q in c];k=len(L)
+    if len(' '.join(L))>13 and k>1:k=min(range(1,len(L)),key=lambda j:abs(len(' '.join(L[:j]))-len(' '.join(L[j:]))))
+    e=min(c[-1][2]+.35,g[i+1][0][1]-.05 if i+1<len(g) else 99)
+    z=lambda a,b:[[L[j],round(c[j][1],3),round(c[j][2],3),round(c[j+1][1] if j+1<len(c) else e,3)] for j in range(a,b)]
+    G.append(dict(a=round(c[0][1]-.05,3),b=round(e,3),zeilen=[y for y in(z(0,k),z(k,len(L))) if y]))
+q={k:v['kurz'] for k,v in json.load(open(H+'/bilder/quellen.json')).items()} if os.path.exists(H+'/bilder/quellen.json') else {}
+json.dump(dict(key='crippen',film='crippen',titel='Der Fall Crippen, 1910',doku=False,geschaetzt=not echt,haken=['WER IST','DAS WIRKLICH?'],hakenBis=2.0,ende=99,total=total,shots=sh,gruppen=G,quellen=q,worte=w),open(D+'/plan.json','w'),ensure_ascii=False,indent=1)
+print('Woerter',len(w),'Laenge',total,'echt' if echt else 'GESCHAETZT')
+for s in sh:print(round(s['a'],2),round(s['b']-s['a'],2),s.get('foto') or s['ort']+' '+s['m'])
