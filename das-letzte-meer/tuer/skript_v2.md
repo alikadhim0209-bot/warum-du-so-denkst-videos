@@ -1,6 +1,6 @@
 # „Mach die Tür NICHT auf. Egal, wer draußen steht“ (Ani.Verse, Ich-Perspektive, 64,6 Sekunden)
 
-Ein Film ohne Schnitt aus deinen Augen. Das Ende läuft in den Anfang hinein. Haken-Text (0 bis 1,9 s): **DU HAST 60 SEKUNDEN**
+Ein Film ohne Schnitt aus deinen Augen. Das Ende läuft in den Anfang hinein. Haken-Text (0 bis 1,9 s): **ER ODER DU?**
 
 | Nr | Zeit | Wer | Text | Bild |
 |---|---|---|---|---|

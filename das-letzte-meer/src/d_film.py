@@ -3,7 +3,7 @@ Alle Zeiten sind Skriptzeit t; ZEITWARP macht spaeter aus echter Sprechdauer die
 import sys,os,json,time; from scipy.interpolate import PchipInterpolator as PC
 from d_raum import *; from d_figuren import *; from scene import render_setup,cam_info,quit_
 import anime_kopf as AK
-FPS=30; DAUER=64.6; from d_text import LANG; NB=int(round(LANG*FPS)); EX=WD+'/exr_d'; os.makedirs(EX,exist_ok=True); RES,SMP=(1080,1920),2
+FPS=30; DAUER=64.6; KLX,KLY,KLZ=.06,.187,-.075; from d_text import LANG; NB=int(round(LANG*FPS)); EX=WD+'/exr_d'; os.makedirs(EX,exist_ok=True); RES,SMP=(1080,1920),2
 from d_text import TEXT,WARP,st,LANG
 ez=lambda x:(lambda q:q*q*(3-2*q))(min(1.,max(0.,x)))
 def th(t,a,b): return ez((t-a)/(b-a))
@@ -37,6 +37,14 @@ KAM=[(0.,(-.54,-1.19,1.645),KP,29,0.),(1.6,(-.57,-1.20,1.64),KP,30,-.6),(3.3,(-.
  (12.45,(-.33,-1.05,1.61),(-.02,TY,1.42),24,-1.6),(13.1,(-.26,-.72,1.62),(-.06,TY,1.40),24,.8),(14.3,(-.22,-.62,1.625),(-.03,TY,1.50),32,0),(16.9,(-.18,-.70,1.625),(.0,TY,1.58),47,-.3),(18.3,(-.16,-.76,1.62),(.0,TY,1.58),46,0),(21.,(-.09,-1.20,1.625),(-.01,TY,1.56),34,.5),(23.8,(-.02,-1.72,1.62),(0,TY,1.56),27,-.4),(24.9,(.02,-1.88,1.615),(.01,TY,1.57),27,0),(25.8,(.05,-1.91,1.60),(.17,TY,1.25),25,.8),(26.7,(.02,-1.93,1.61),(.03,TY,1.52),27,.2),(28.6,(.02,-1.95,1.61),(.01,TY,1.56),29,0),
  (29.5,(.02,-1.92,1.54),(.02,TY,.55),25,-.8),(30.4,(.02,-1.84,.82),(.02,TY,.14),23,.8),(31.05,(.02,-1.945,.150),(.02,TY-.5,.110),20,.5),(32.8,(.03,-1.965,.138),(.01,TY-.5,.112),21,-.6),(33.5,(.01,-1.90,.86),(0,TY,.8),25,0),(34.3,(.02,-1.90,1.59),(.01,TY,1.55),27,.3),(36.5,(.02,-1.96,1.61),(.01,TY,1.58),31,0),(37.3,(.03,-1.94,1.61),(.01,TY,1.50),28,-.4),(38.7,(.03,-1.90,1.61),(.01,TY+.1,1.47),27,0),(41.8,(.02,-1.93,1.61),(.01,TY,1.52),29,.3),(43.1,(.02,-1.90,1.61),(.01,TY,1.50),28,.9),(46.4,(.01,-1.97,1.61),(.01,TY,1.55),32,0),
  (47.6,(.02,-1.90,1.61),(.0,TY,1.52),27,-.3),(48.3,(.05,-1.84,1.62),(-.03,-2.25,1.42),25,-.8),(49.6,(.06,-1.83,1.62),(-.05,-2.25,1.56),26,0),(51.0,(.06,-1.84,1.62),(-.05,-2.25,1.62),28,.4),(51.6,(.0,-1.80,1.60),(-1.0,-1.40,1.02),28,1.0),(53.6,(-.10,-1.74,1.52),(-1.04,-1.34,.97),46,-.4),(54.25,(.0,-1.84,1.60),(-.35,TY,1.45),25,0),(54.6,(.02,-1.82,1.61),(-.02,TY,1.50),25,-1.),(56.2,(.02,-1.86,1.61),(-.02,TY,1.50),25.5,.5),(56.75,(.03,-1.66,1.60),(-.05,TY,1.50),24,-2.),(57.8,(.02,-1.70,1.61),(-.03,TY,1.48),25,.4),(58.7,(.03,-1.84,1.60),(.12,TY,1.30),25,.2),(59.5,(.0,-1.88,1.61),(-.05,TY,1.53),27,0),(61.,(-.02,-1.92,1.61),(-.06,TY,1.56),29,.2),(63.5,(-.03,-1.96,1.61),(-.06,TY,1.58),32,-.2),(63.85,(-.02,-1.94,1.61),(-.04,TY,1.52),29,.4),(64.1,(-.06,-1.86,1.62),(-.5,-2.2,1.50),26,1.5),(64.4,(-.38,-1.40,1.65),(-1.2,-1.45,1.55),25,1.),(64.6,(-.54,-1.19,1.645),KP,29,0)]
+HEBE=.10; GX,GY=-.045,.004         # Buendel anheben; Haende weiter vor, damit die Finger um die Kante greifen
+GRIFF=dict(json.load(open(os.path.dirname(os.path.abspath(__file__))+'/d_griff.json'))) if os.path.exists(os.path.dirname(os.path.abspath(__file__))+'/d_griff.json') else {}
+def umgreifen(m,q,w,ang,dau,wer,dw=None):
+    """Finger kruemmen sich um die Kante des Buendels (Winkel aus d_griff.py), w 0..1"""
+    G=GRIFF.get(wer+q)
+    dw=w if dw is None else dw
+    if max(w,dw)<=.001 or not G: return
+    e={k:tuple(mix(ang,G[k],w)) for k in('index','middle','ring','pinky')}; m.p.curl(q,ang,tuple(mix(dau,G['thumb'],dw)),each=e)
 def winkel(a,b): d=Vector(b)-Vector(a); return math.degrees(math.atan2(-d.x,-d.y)),math.degrees(math.atan2(d.z,math.hypot(d.x,d.y)))
 _KK=Kurve([(t,o,winkel(o,z),l,r) for t,o,z,l,r in KAM]); _w=np.array([_KK(x)[:2] for x in np.arange(0,DAUER+.05,.02)]); _W=np.r_[0,np.cumsum(np.linalg.norm(np.diff(_w,axis=0),axis=1))]
 def ruhe(t,q): return sum(a*math.sin(t*w+q*p) for a,w,p in((.55,1.35,1.),(.28,2.9,2.3),(.17,5.3,3.7)))
@@ -129,12 +137,24 @@ def lid(t,zeiten,schnell=.23):
 class Film:
     def __init__(s):
         [bpy.data.objects.remove(o) for o in list(bpy.data.objects)]; t0=time.time(); s.R=raum(); TT=tuer(); s.tuer,s.stuecke=TT['tuer'],TT['stuecke']; s.riegel,s.buegel=riegel(); s.A=aussen(); s.fass=fass(FP.x,FP.y); s.zeichen=fass_zeichen(s.fass,FP.x,FP.y,az=69.); s.S=Schwert(); s.lat,s.fl=laterne(); h_=brettholz('DHocker',HOLZ['fass']); O=[dreh('Hocker',[(.001,.60),(.15,.60),(.158,.61),(.158,.625),(.15,.630),(.001,.630)],h_,22)]+[rohr([(math.cos(a)*.10,math.sin(a)*.10,.60),(math.cos(a)*.15,math.sin(a)*.15,0)],.016,h_,8) for a in(.5,2.6,4.7)]; [store_rest(o) for o in O if 'rest' not in o.data.attributes]; s.hocker=fertig(O,'DHocker',.0024); s.hocker.location=(-1.28,-1.66,-.005)
-        s.L=lehrer(); s.J=joss(); s.I=ich(); s.klinge2=s.fremde_klinge(); s.lichter(); s.teilchen(); s.koerper_du(); print('BAU Film',f'{time.time()-t0:.0f}s',flush=True)
+        s.L=lehrer(); s.J=joss(); s.grauhaar(); s.I=ich(); s.klinge2=s.fremde_klinge(); s.lichter(); s.teilchen(); s.koerper_du(); print('BAU Film',f'{time.time()-t0:.0f}s',flush=True)
+    def grauhaar(s):
+        """Joss' Haare ersetzen den Stoff 'Haar'; der Lehrer bekommt deshalb einen eigenen: gleiches Licht wie bisher, im Schatten neutral grau statt blau"""
+        m=mat_new('LehrerHaarM'); n=NT(m.node_tree); b=n.add('ShaderNodeBsdfPrincipled'); b.inputs['Base Color'].default_value=(.8,.8,.8,1); b.inputs['Roughness'].default_value=.5; c=n.add('ShaderNodeShaderToRGB',i={0:b.outputs[0]}).outputs[0]; q=n.add('ShaderNodeSeparateColor',i={0:c}).outputs; hell=n.math('MAXIMUM',n.math('MAXIMUM',q[0],q[1]),q[2]); blau=n.math('DIVIDE',n.math('SUBTRACT',q[2],q[0]),n.math('MAXIMUM',hell,.001)); v=n.math('ADD',n.math('MULTIPLY',hell,.62),.012); g=n.add('ShaderNodeCombineColor',i={0:v,1:n.math('MULTIPLY',v,.93),2:n.math('MULTIPLY',v,1.06)}).outputs[0]
+        e=n.add('ShaderNodeEmission',i={'Color':n.mix(n.step(blau,.06,.30),c,g)}); n.add('ShaderNodeOutputMaterial',i={0:e.outputs[0]})
+        for k in('Lehrer_Haare','Lehrer_Bart'): o=bpy.data.objects[k]; print('HAARSTOFF',k,[x.name if x else None for x in o.data.materials]); o.data.materials[0]=m
     def fremde_klinge(s):
-        V_=[];F_=[]
-        for j in range(15): u=j/14; x=-.42+.84*u; b=.026*(1 if u>.12 else .15+.85*u/.12); V_+=[(x,0,-b),(x,.004,0),(x,0,b*.72),(x,-.004,0)]
-        for j in range(14): F_+=[(j*4+i,j*4+(i+1)%4,(j+1)*4+(i+1)%4,(j+1)*4+i) for i in range(4)]
-        o=mesh_ob('FremdKlinge',V_,F_,False); fix_normals(o); m=toon('DFremdK','#c9d2e4','#5f6a8c','#232842',brush=.18,brush_scale=12,rim=1.,line_id=.64); n=NT(m.node_tree); out=[q for q in n.n if q.type=='OUTPUT_MATERIAL'][0]; sh=out.inputs[0].links[0].from_socket; r=n.add('ShaderNodeAttribute',attribute_name='rest').outputs['Vector']; x=n.add('ShaderNodeSeparateXYZ',i={0:r}).outputs[0]; gv=n.add('ShaderNodeValue'); gv.name='Blitz'; gv.outputs[0].default_value=-2; d=n.math('ABSOLUTE',n.math('SUBTRACT',x,gv.outputs[0])); e=n.add('ShaderNodeEmission',i={'Color':hexc('#fff2d8')}); n.l.new(n.step(d,.0,.07,2.6,0.),e.inputs[1]); ad=n.add('ShaderNodeAddShader',i={0:sh,1:e.outputs[0]}); n.l.new(ad.outputs[0],out.inputs[0]); o.data.materials.append(m); store_rest(o); outline(o,.0016); s.fkm=m; return o
+        """einschneidig, leicht gebogen: Spitze bei -x, Schneide oben (+z), dunkler Ruecken unten; die letzten 28 cm laufen geschwungen zu"""
+        V_=[];F_=[];QU=[]; L0,L1,SP,W=-.30,.56,.28,.050; n_=44; z0=lambda x:.030-.13*(x-.10)**2; Q=((0.,.0026),(.16,.0042),(.42,.0050),(.80,.0022),(1.,.0002)); N=8
+        for j in range(n_+1):
+            u=j/n_; x=L0+(L1-L0)*u**1.35; k=min(1.,(x-L0)/SP); w=W*max(.012,1-(1-k)**2.1); ru=z0(x)-W*.5+W*.10*(1-k)**2
+            for q,d in Q+tuple((q,-d) for q,d in Q[-2:0:-1]): V_.append((x,d*min(1,.25+k*1.4),ru+w*q)); QU.append(q)
+        for j in range(n_): F_+=[(j*N+i,j*N+(i+1)%N,(j+1)*N+(i+1)%N,(j+1)*N+i) for i in range(N)]
+        F_+=[tuple(range(N)),tuple(range(n_*N,(n_+1)*N))]; o=mesh_ob('FremdKlinge',V_,F_,False); at=o.data.attributes.new('quer','FLOAT','POINT'); at.data.foreach_set('value',np.array(QU,np.float32)); fix_normals(o)
+        def fn(n):
+            q=n.add('ShaderNodeAttribute',attribute_name='quer').outputs['Fac']; c=n.mix(n.step(q,.36,.44),hexc('#56617f'),hexc('#aab6cf')); return n.mix(n.step(q,.79,.82),c,hexc('#f6f9ff'))
+        m=toon('DFremdK','#aab6cf','#66729a','#39415f',brush=.10,brush_scale=12,rim=.6,line_id=.64,base_fn=fn); n=NT(m.node_tree); out=[q for q in n.n if q.type=='OUTPUT_MATERIAL'][0]; sh=out.inputs[0].links[0].from_socket; r=n.add('ShaderNodeAttribute',attribute_name='rest').outputs['Vector']; x=n.add('ShaderNodeSeparateXYZ',i={0:r}).outputs[0]; gv=n.add('ShaderNodeValue'); gv.name='Blitz'; gv.outputs[0].default_value=-2; d=n.math('ABSOLUTE',n.math('SUBTRACT',x,gv.outputs[0])); e=n.add('ShaderNodeEmission',i={'Color':hexc('#fff2d8')}); n.l.new(n.step(d,.0,.05,1.6,0.),e.inputs[1]); ad=n.add('ShaderNodeAddShader',i={0:sh,1:e.outputs[0]}); n.l.new(ad.outputs[0],out.inputs[0]); o.data.materials.append(m); store_rest(o); outline(o,.0014); s.fkm=m
+        q=o.copy(); q.name='FremdKlingeB'; bpy.context.scene.collection.objects.link(q); s.klinge3=q; return o
     def koerper_du(s): pass
     def lichter(s):
         sc=bpy.context.scene
@@ -145,7 +165,7 @@ class Film:
         for a,f in((12.0,1.),(12.45,1.),(12.9,1.2),(54.3,1.2),(55.3,1.4),(56.35,2.)):
             for _ in range(int(16*f)): y=r.choice((-2.05,-1.5,-.9,-2.3)); s.sand.dazu(a+r.uniform(0,.35),(r.uniform(-.9,.9),y+r.uniform(-.2,.2),DECK-.05),(r.uniform(-.1,.1),r.uniform(-.1,.1),-.2),r.uniform(.004,.011),.72)
         s.spl=Strom('DSpan',hm('tuer'),60,-9.,7)
-        for _ in range(46): s.spl.dazu(56.36+r.uniform(0,.05),(-.17+r.uniform(-.08,.08),TY+.05,r.uniform(1.30,1.78)),(r.uniform(-1.2,1.2),r.uniform(.8,3.4),r.uniform(-.3,2.)),r.uniform(.004,.013),r.uniform(.5,.9))
+        for _ in range(46): s.spl.dazu(56.36+r.uniform(0,.05),(-.17+r.uniform(-.08,.08),TY+.05,r.uniform(1.30,1.78)),(r.uniform(-2.2,.3),r.uniform(.4,1.5),r.uniform(-.6,1.4)),r.uniform(.004,.013),r.uniform(.5,.9))
         for me in {o.data for o in s.spl.B.O}:                               # Holzspaene: lang, schmal, kantig statt rund
             c=np.empty(len(me.vertices)*3,np.float32); me.vertices.foreach_get('co',c); c=c.reshape(-1,3); c=np.round(c*1.6)/1.6*(.30,.20,2.1); c[:,0]+=.10*np.sin(c[:,2]*3); me.vertices.foreach_set('co',c.astype(np.float32).ravel()); me.polygons.foreach_set('use_smooth',[False]*len(me.polygons)); me.update()
         s.spdreh=[(o.rotation_euler.copy(),r.uniform(-16,16),r.uniform(-16,16)) for o in s.spl.B.O]
@@ -160,7 +180,7 @@ class Film:
         o2=kam(t)[0]; f=richt(g,0); r=Vector((0,0,1)).cross(f)*-1.; return o2,r,Vector((0,0,1)),f,g
     def sparen(s,T,t):
         """was nicht im Bild ist und keinen sichtbaren Schatten wirft, wird nicht gerechnet"""
-        tuer=12.35<t<51.55 or 54.2<t<63.75; L=not tuer; J=11.95<t<51.9 or 53.7<t<=64.22; s.L.zeigen(L); s.J.zeigen(J); weg(s.hocker,tuer); weg(s.klinge2,not J or t<42.5 or t>63.95)
+        tuer=12.35<t<51.55 or 54.2<t<63.75; L=not tuer; J=11.95<t<51.9 or 53.7<t<=64.22; s.L.zeigen(L); s.J.zeigen(J); weg(s.hocker,tuer); weg(s.klinge2,not J or t<42.5 or t>63.95); weg(s.klinge3,not J or not 56.15<t<57.15)
         for g in s.A['gestalten']: weg(g,not J or t<33.2)
         for g in s.A['fuesse']: weg(g,not J if g.name.startswith('Fuss0') else not 28.5<t<34.5)
         for o in s.J.alles:
@@ -190,7 +210,7 @@ class Film:
         for k,(o,p) in enumerate(s.stuecke):
             u=t-56.35
             if u<0: o.location=p+Vector((0,.013*b,0)); o.rotation_euler=(0,0,0); weg(o,False); continue
-            v=Vector(((-.9,.35,-.55)[k],(1.9,2.9,2.3)[k],(.6,1.5,1.9)[k])); q=p+v*u+Vector((0,0,-4.905*u*u)); z=.03
+            v=Vector(((-1.3,-2.1,-1.7)[k],(.75,1.15,.95)[k],(.1,.3,.9)[k])); q=p+v*u+Vector((0,0,-4.905*u*u)); z=.03
             if q.z<z: tb=(v.z+math.sqrt(v.z**2+2*9.81*(p.z-z)))/9.81; q=p+v*tb; q.z=z; x=min(1,(u-tb)/.5); q+=Vector((v.x,v.y,0))*.16*(1-(1-x)**2); u=tb+.12*(1-(1-x)**2); fl=x
             else: fl=0
             o.location=q; e=Vector(((5.,-7.,3.)[k]*u,(4.,3.,-6.)[k]*u,(2.,5.,-4.)[k]*u)); z_=ez(fl*2.5); o.rotation_euler=(e.x*(1-z_)+0*z_,e.y*(1-z_)+math.pi/2*z_,e.z)
@@ -217,10 +237,10 @@ class Film:
         if gr>.02 or t>63.7: q=s.I.p; W=s.I.M; h_=W@q.P['hand_r']; e_=W@q.P['lowerarm_r']; ha=(h_-e_).normalized(); F=h_-ha*.048
         if t>63.7: gr=1.
         if gr>.02: hw(m,'l',F.lerp(Vector((-.95,-1.02,1.22)),1-gr),-ha+Vector((0,0,.25)),Vector((.35,-.35,.85)) if False else Vector((.25,-.75,.55)),(-.3,.8,-.6),(62*gr,70*gr,40*gr),(30*gr,30*gr,26*gr))
-        elif ub>.02: a=S_.p(.0,-.012,.24); hw(m,'l',a.lerp(Vector((-1.0,-.95,1.10)),1-ub),-S_.r(0,0,1),S_.r(1,0,0),(-.2,.9,-.5),(-12,-8,-4),(2,2,2))
+        elif ub>.02: lw=ub*th(t,4.5,5.0); a=S_.p(-GX*lw,-.012+(GY-.006)*lw,.24); hw(m,'l',a.lerp(Vector((-1.0,-.95,1.10)),1-ub),-S_.r(0,0,1),S_.r(1,0,0),(-.2,.9,-.5),(-12,-8,-4),(2,2,2)); umgreifen(m,'l',lw,(-12,-8,-4),(2,2,2),'L',th(t,3.95,4.2))
         else: q=th(t,8.9,11.2); lo=Vector((-1.02,-.96,.95)).lerp(Vector((-.92,-.90,.055)),q); hw(m,'l',lo,Vector((.1,-.75,.3)),Vector((.9,.2,-.25-.1*q)),(-.3,.9,.3),(22,30,20),(10,12,10))
         # rechte Hand: haelt das Schwert, legt es dir in die Haende, streift die Laterne
-        if t<8.35: q=th(t,3.9,4.9); a=S_.p(0,-.012,.56+.26*q); hw(m,'r',a,S_.r(0,0,1),s.fr(t),(-.3,-.9,-.5),(-12,-8,-4),(2,2,2))
+        if t<8.35: q=th(t,3.9,4.9); rw=th(t,4.5,5.0)*(1-th(t,7.95,8.3)); a=S_.p(-GX*rw,-.012+(GY-.006)*rw,.56+.26*q); hw(m,'r',a,S_.r(0,0,1),s.fr(t),(-.3,-.9,-.5),(-12,-8,-4),(2,2,2)); umgreifen(m,'r',rw,(-12,-8,-4),(2,2,2),'L',th(t,3.9,4.03))
         else:
             K=s.K_r(t); hw(m,'r',K[:3],K[3:6],K[6:9],(-.4,-.9,.2),(24,32,22),(10,12,12))
         g=self_mund(t,'L'); wach=1-th(t,10.6,11.4)+th(t,50.9,51.4)*(1-th(t,53.3,53.9)); zu=max(lid(t,(1.9,4.3,6.9,8.6,52.5)),1-max(0,wach)*(1-.35*th(t,8.4,10.6)*(t<12)-.30*(t>50)))
@@ -238,11 +258,11 @@ class Film:
         def rahmen(x,y,z,ax,fl): return w(x,y,z),re*ax[0]+ho*ax[1]+vo*ax[2],re*fl[0]+ho*fl[1]+vo*fl[2]
         HA=[(8.6,None),(9.5,rahmen(.50,-.72,.17,(-1,.05,.08),(0,.80,-.60))),(11.8,rahmen(.50,-.70,.17,(-1,.05,.08),(0,.80,-.60))),(13.1,rahmen(.17,-.41,.31,(-.34,-.02,.94),(.12,.95,.12))),(18.,rahmen(.17,-.41,.31,(-.30,.02,.95),(.12,.95,.1))),(20.4,rahmen(.150,-.37,.34,(.12,.95,.28),(-.30,.25,-.92))),(24.6,rahmen(.165,-.37,.33,(.14,.95,.26),(-.35,.2,-.9))),(29.2,rahmen(.205,-.37,.33,(.18,.95,.26),(-.35,.2,-.9))),(30.8,rahmen(.215,-.21,.37,(.42,.80,-.30),(-.5,.1,-.85))),(32.8,rahmen(.215,-.21,.37,(.42,.80,-.30),(-.5,.1,-.85))),(34.4,rahmen(.168,-.37,.33,(.14,.95,.26),(-.30,.2,-.9))),(47.3,rahmen(.160,-.365,.33,(.12,.95,.26),(-.30,.2,-.9))),(48.3,rahmen(.085,-.375,.36,(-.03,.99,.10),(0,.10,-1.))),(51.1,rahmen(.085,-.375,.36,(-.03,.99,.10),(0,.10,-1.))),(51.7,rahmen(.20,-.37,.33,(.20,.95,.20),(-.25,.2,-.95))),(53.9,rahmen(.20,-.37,.33,(.20,.95,.20),(-.25,.2,-.95))),(54.7,rahmen(.17,-.36,.34,(.10,.97,.20),(-.25,.2,-.95))),(63.7,rahmen(.175,-.36,.34,(.12,.97,.20),(-.25,.2,-.95))),(64.3,rahmen(.10,-.50,.30,(.12,.97,.20),(-.25,.2,-.95)))]
         if t>=8.6:
-            i=max(j for j,h in enumerate(HA) if h[0]<=t); i1=min(i+1,len(HA)-1); q=th(t,HA[i][0],HA[i1][0]) if i1>i else 1.; X0=(o,a,f) if HA[i][1] is None else HA[i][1]; X1=HA[i1][1]; o=X0[0].lerp(X1[0],q); a=X0[1].normalized().slerp(X1[1].normalized(),q); f=X0[2].normalized().lerp(X1[2].normalized(),q); o=o+Vector((0,0,z_*(.5+1.2*th(t,55,58))))
+            i=max(j for j,h in enumerate(HA) if h[0]<=t); i1=min(i+1,len(HA)-1); q=th(t,HA[i][0],HA[i1][0]) if i1>i else 1.; X0=(o,a,f) if HA[i][1] is None else HA[i][1]; X1=HA[i1][1]; o=X0[0].lerp(X1[0],q); a=X0[1].normalized().slerp(X1[1].normalized(),q); f=X0[2].normalized().lerp(X1[2].normalized(),q); o=o+Vector((0,0,z_*(.5+1.2*th(t,55,58)))); o=o+ho*HEBE*th(t,8.9,9.5)*(1-th(t,12.3,13.1))      # naeher, damit die Arme reichen
         S_.lege(o,a,f)
     # ---- Joss
     def joss_(s,t,C):
-        m=s.J; p=m.p; p.reset(); an=1; weit=th(t,56.4,57.6); da=th(t,13.7,14.6); hx=.033-.05*weit+.010*math.sin(t*.55)+.24*(1-da); nah=Vector((hx,TY-.245-.34*(1-da)-.16*th(t,36.4,37.4)*(1-th(t,41.9,42.8))-.03*th(t,42.9,43.3)+.0*weit,-.145+.008*math.sin(t*1.9))); zu_=.02*math.exp(-max(0,t-54.3)*3)*(t>54.3); m.stelle(nah+Vector((0,-zu_,0)),180,0); at=math.sin(t*(2.2+1.3*th(t,42,47))); p.rot('spine_03',X,1.5*at); w=mund('J',t)[0]; kopfzu(m,C+Vector((0,0,.0)),neig=5*math.sin(t*.8)+4*th(t,59,60)+5*th(t,18.5,20)*(1-th(t,24,26)),hals=.3); p.rot('head',X,-9*th(t,42.9,43.2)*(1-.5*th(t,44,45))-2*w*20*0)
+        m=s.J; p=m.p; p.reset(); an=1; weit=th(t,56.4,57.6); da=th(t,13.7,14.6); hx=.033-.05*weit+.010*math.sin(t*.55)+.24*(1-da); nah=Vector((hx,TY-.245-.34*(1-da)-.16*th(t,36.4,37.4)*(1-th(t,41.9,42.8))-.03*th(t,42.9,43.3)+.0*weit,-.145+.008*math.sin(t*1.9))); zu_=.02*math.exp(-max(0,t-54.3)*3)*(t>54.3); m.stelle(nah+Vector((0,-zu_,0)),180,0); at=math.sin(t*(2.2+1.3*th(t,42,47))); p.rot('spine_03',X,1.5*at); w=mund('J',t)[0]; kopfzu(m,C+Vector((0,0,.0)),neig=5*math.sin(t*.8)+4*th(t,59,60)+5*th(t,18.5,20)*(1-th(t,24,26)),hals=.3); p.rot('head',X,-15*th(t,42.9,43.2)*(1-.25*th(t,44,45))-2*w*20*0)
         # rechte Hand mit dem Brandzeichen: erst am Brettrand, dann durch den Spalt
         hin=th(t,36.7,38.3)*(1-th(t,42.0,42.9)); rand=0
         o=(Vector((.12,TY-.16,1.08)).lerp(Vector((-.005,TY-.10,1.385)),min(1,hin*2.2))).lerp(Vector((-.006,TY+.135,1.435)),max(0,(hin-.35)/.65)); dre=th(t,37.5,38.6)*(1-th(t,41.6,42.2)); ach=Vector((0,.0,1.)).slerp(Vector((-1.,.05,.12)).normalized(),dre); fi_=Vector((-.05,1.,-.10)).normalized().slerp(Vector((.05,.20,.97)).normalized(),dre); hw(m,'r',o+Vector((.003*math.sin(t*8),0,.004*math.sin(t*6.3)))*hin,ach,fi_,(.5,-.6,-.8),(13+4*math.sin(t*2.),16,12),(8,10,8)); hw(m,'l',(-.30,TY-.30,1.05),(0,0,1),(.2,1,0),(-.6,-.5,-.6))
@@ -258,24 +278,28 @@ class Film:
         hell=(round(.004*ruhe(t*1.4,9)*(1-th(t,61.,61.4)),3),round(-.010*ang,3)); m.gesicht(o=round(max(.04,(1-zu)*auf),2),runter=round(-.55-.25*nass+.25*lach,2),brauehoch=round(.35+.5*ang-.1*lach,2),blick=hell,**({'extra':ex} if ex else {}),hoch=round(.35*lach,2)) if (ex==[] or int(t*30)%1==0) else None
         m.an()
         # Klinge am Hals
-        k=th(t,42.55,43.1); kl=s.klinge2; kl.location=Vector((hx+.85*(1-k)+.06+.004*math.sin(t*3),TY-.055-.0,1.405+.003*math.sin(t*2.3)-.05*(1-k))); kl.rotation_euler=(rad(8),rad(-7),rad(6)); s.fkm.node_tree.nodes['Blitz'].outputs[0].default_value=-2 if t<43.1 else -.5+1.1*((t-43.1)/.5) if t<43.7 else -.5+1.1*(((t-43.7)%3.7)/.9)
+        k=th(t,42.55,43.1); kl=s.klinge2; hz=p.P['neck_01']; hw_=m.M@hz
+        kl.location=Vector((hx+.85*(1-k)+KLX+.003*math.sin(t*3),hw_.y+KLY+.06*(1-k),hw_.z+KLZ+.002*math.sin(t*2.3)-.05*(1-k))); kl.rotation_euler=(rad(6),rad(17),rad(3)); s.fkm.node_tree.nodes['Blitz'].outputs[0].default_value=-2 if t<43.1 else -.5+1.1*((t-43.1)/.5) if t<43.7 else -.5+1.1*(((t-43.7)%3.7)/.9)
+        # zweite Klinge: schlaegt in 0,12 s von draussen oben in die Latte, steckt kurz, wird zurueckgezogen
+        q=min(1.,max(0.,(t-56.23)/.12))**1.6; z_=th(t,56.50,56.95); na=.05*(1-math.exp(-max(0,t-56.35)*22)); q=q*(1-z_); A0,A1=Vector((-.75,-.50,.95)),Vector((-.80,-.40,.38)); K0=(Vector((-.22,TY-.12,2.06)),); K1=(Vector((-.115,TY+.03,1.60)),); sp=K0[0].lerp(K1[0],q)+Vector((0,0,-na*(1-z_))); sp.y=K0[0].y+(K1[0].y-K0[0].y)*q**3; ax=A0.normalized().lerp(A1.normalized(),q).normalized(); un=Vector((0,0,-1)); un=(un-ax*un.dot(ax)).normalized(); M=Matrix((ax,un.cross(ax),un)).transposed().to_4x4(); M.translation=sp+ax*.30-un*.0; s.klinge3.matrix_world=M
     # ---- deine Arme
     def ich_(s,t,w,re,ho,vo,gk,C):
         m=s.I; p=m.p; p.reset(); S_=s.S; tief=th(t,29.4,31)*(1-th(t,32.8,34.2)); M=Matrix.Rotation(rad(-gk),4,'Z'); M.translation=C; m.M=M@T_(0,.075-.05*tief,-1.765+.02); m.rig.matrix_world=m.M; m.Mi=m.M.inverted(); m.Ri=m.Mi.to_3x3(); p.rot('spine_03',X,4+16*tief); at=.0
         # rechte Hand
         R_=s.rechts(t,S_,w,re,ho,vo); hw(m,'r',*R_[:4],*R_[4:])
         # linke Hand
-        L_=s.links(t,S_,w,re,ho,vo); hw(m,'l',*L_[:4],*L_[4:]); m.an()
+        L_=s.links(t,S_,w,re,ho,vo); hw(m,'l',*L_[:4],*L_[4:]); umgreifen(m,'r',s.gw,R_[4],R_[5],'I'); umgreifen(m,'l',s.gl,L_[4],L_[5],'I'); m.an()
     def rechts(s,t,S_,w,re,ho,vo):
-        po=re*.65-ho*.85-vo*.25; offen=((-9,-7,-2),(2,2,2)); locker=((24,30,20),(12,14,12)); flach=((10,12,8),(4,6,6)); z=S_.r(0,0,1); unter=lambda x: (S_.p(0,-.018,x),-z,-S_.r(1,0,0),po,*offen); griff=lambda f: (S_.p(0,0,-.005),z,f,po,(64,78,48),(26,32,32)); zu=(s.hg+s.ha*.10,Vector((.15,-.10,.95)),s.ha,(.5,.7,-.6),(34,42,28),(14,16,14)); f1=-ho*.75-re*.35+vo*.3; f2=vo*.85-re*.5; f3=vo*.6-re*.8
-        return s.weich(t,[(0.,zu),(3.75,zu),(4.35,(w(.20,-.48,.24),re,vo*.9+ho*.1,po,*locker)),(5.05,unter(.36)),(11.8,unter(.36)),(12.35,(S_.p(.0,-.10,.16),ho*.9+re*.3,vo*.9-re*.2,po,*flach)),(12.95,griff(f1)),(18.,griff(f1)),(24.6,griff(f2)),(47.3,griff(f2)),(48.3,griff(f3)),(51.1,griff(f3)),(51.7,griff(f2)),(53.9,griff(f2)),(54.7,griff(f2)),(64.2,griff(f2)),(64.55,zu),(64.6,zu)])
+        po=re*.65-ho*.85-vo*.25; offen=((-9,-7,-2),(2,2,2)); locker=((24,30,20),(12,14,12)); flach=((10,12,8),(4,6,6)); z=S_.r(0,0,1); gw=th(t,4.76,4.97)*(1-th(t,11.95,12.28)); s.gw=gw; unter=lambda x: (S_.p(GX*gw,-.018+GY*gw,x+.06*gw),-z,-S_.r(1,0,0),po,*offen); um=lambda x,a,b: (S_.p(a,b,x),-z,-S_.r(1,0,0),po,*offen); griff=lambda f: (S_.p(0,0,-.005),z,f,po,(64,78,48),(26,32,32)); zu=(s.hg+s.ha*.10,Vector((.15,-.10,.95)),s.ha,(.5,.7,-.6),(34,42,28),(14,16,14)); f1=-ho*.75-re*.35+vo*.3; f2=vo*.85-re*.5; f3=vo*.6-re*.8
+        return s.weich(t,[(0.,zu),(3.75,zu),(4.35,(w(.20,-.48,.24),re,vo*.9+ho*.1,po,*locker)),(4.58,um(.40,.20,-.05)),(4.74,um(.42,.04,-.13)),(4.97,unter(.36)),(11.8,unter(.36)),(12.35,(S_.p(.0,-.10,.16),ho*.9+re*.3,vo*.9-re*.2,po,*flach)),(12.95,griff(f1)),(18.,griff(f1)),(24.6,griff(f2)),(47.3,griff(f2)),(48.3,griff(f3)),(51.1,griff(f3)),(51.7,griff(f2)),(53.9,griff(f2)),(54.7,griff(f2)),(64.2,griff(f2)),(64.55,zu),(64.6,zu)])
     def weich(s,t,K):
         i=max(j for j,h in enumerate(K) if h[0]<=t); j=min(i+1,len(K)-1); q=th(t,K[i][0],K[j][0]) if j>i else 1.; a,b=K[i][1],K[j][1]; v=lambda x,y: Vector(x).lerp(Vector(y),q); r=lambda x,y: Vector(x).normalized().slerp(Vector(y).normalized(),q,Vector(x).normalized()); return v(a[0],b[0]),r(a[1],b[1]),r(a[2],b[2]),v(a[3],b[3]),tuple(mix(a[4],b[4],q)),tuple(mix(a[5],b[5],q))
     def links(s,t,S_,w,re,ho,vo):
-        po=re*-.8-ho*.75-vo*.2; offen=((-9,-7,-2),(2,2,2)); faust=((66,80,48),(28,32,34)); flach=((8,10,8),(4,6,6))
-        unter=lambda z: (S_.p(0,-.018,z),S_.r(0,0,1),-S_.r(1,0,0),po,*offen)
+        po=re*-.8-ho*.75-vo*.2; offen=((-9,-7,-2),(2,2,2)); faust=((66,80,48),(28,32,34)); flach=((8,10,8),(4,6,6)); weichh=((14,24,16),(10,12,10))
+        gw=s.gl=th(t,4.76,4.97)*(1-th(t,12.42,12.56)); unter=lambda z: (S_.p(GX*gw,-.018+GY*gw,z+.03*gw),S_.r(0,0,1),-S_.r(1,0,0),po,*offen)
+        um=lambda z,a,b: (S_.p(a,b,z),S_.r(0,0,1),-S_.r(1,0,0),po,*offen)
         gr=s.riegel.location+Vector((0,.064,0)); am=(gr,Vector((0,0,1)),Vector((-.35,-.93,.05)),(.8,.3,-.8),*faust); haeng=(w(-.20,-.62,.22),ho*.2+vo*.9,vo*.5-ho*.8,po,(30,36,24),(12,14,12)); bod=(w(-.105,0,.40),0); b_=Vector((.225,-2.24,.040)); boden=(b_,Vector((-.9,-.25,.0)),Vector((-.15,-.98,-.10)),(.7,.5,.3),(3,4,4),(2,2,2)); stuetz=(S_.p(.0,-.02,.47),-S_.r(0,0,1),re*.9+vo*.15,po,*offen)
-        K=[(0.,(w(-.28,-.60,.20),ho*.2+vo*.9,vo*.6-ho*.7,po,(30,36,24),(12,14,12))),(3.9,(w(-.28,-.60,.20),ho*.2+vo*.9,vo*.6-ho*.7,po,(30,36,24),(12,14,12))),(5.05,unter(.69)),(12.0,unter(.69)),(13.1,unter(.40)),(17.9,unter(.40)),(18.8,haeng),(24.7,haeng),(25.2,(gr+Vector((.02,.12,-.02)),Vector((.1,.1,1)),Vector((-.25,-.95,.1)),(.8,.3,-.8),*flach)),(25.9,am),(29.0,am),(29.6,(gr+Vector((.03,.14,-.06)),Vector((.1,.1,1)),Vector((-.25,-.95,.1)),(.8,.3,-.8),*flach)),(30.9,boden),(32.9,boden),(33.8,haeng),(37.4,haeng),(38.6,(w(-.16,-.40,.34),ho*.9-re*.1,vo*.95+re*.2,po,*flach)),(41.6,(w(-.15,-.385,.36),ho*.9-re*.1,vo*.95+re*.2,po,*flach)),(42.8,haeng),(47.0,haeng),(48.0,haeng),(54.3,haeng),(54.8,(w(-.17,-.30,.34),ho*.95,vo*.8+re*.3,po,*flach)),(56.3,(w(-.17,-.30,.34),ho*.95,vo*.8+re*.3,po,*flach)),(56.55,(w(-.10,-.12,.32),re*.4+ho*.8,re*.75+ho*.5,po,*flach)),(57.4,(w(-.17,-.34,.32),ho*.95,vo*.8+re*.2,po,*flach)),(58.1,(gr+Vector((.02,.12,-.02)),Vector((.1,.1,1)),Vector((-.25,-.95,.1)),(.8,.3,-.8),*flach)),(58.7,am),(64.0,am),(64.3,haeng),(64.6,haeng)]
+        K=[(0.,(w(-.28,-.60,.20),ho*.2+vo*.9,vo*.6-ho*.7,po,(30,36,24),(12,14,12))),(3.9,(w(-.28,-.60,.20),ho*.2+vo*.9,vo*.6-ho*.7,po,(30,36,24),(12,14,12))),(4.50,um(.70,.16,-.10)),(4.74,um(.72,.04,-.14)),(4.97,unter(.69)),(12.0,unter(.69)),(12.38,unter(.37)),(12.62,um(.33,.10,-.13)),(12.85,um(.34,.12,-.11)),(13.1,unter(.40)),(17.9,unter(.40)),(18.8,haeng),(24.7,haeng),(25.2,(gr+Vector((.02,.12,-.02)),Vector((.1,.1,1)),Vector((-.25,-.95,.1)),(.8,.3,-.8),*flach)),(25.9,am),(29.0,am),(29.6,(gr+Vector((.03,.14,-.06)),Vector((.1,.1,1)),Vector((-.25,-.95,.1)),(.8,.3,-.8),*flach)),(30.9,boden),(32.9,boden),(33.8,haeng),(37.4,haeng),(38.6,(w(-.16,-.40,.34),ho*.9-re*.1,vo*.95+re*.2,po,*flach)),(41.6,(w(-.15,-.385,.36),ho*.9-re*.1,vo*.95+re*.2,po,*flach)),(42.8,haeng),(47.0,haeng),(48.0,haeng),(54.3,haeng),(54.8,(w(-.19,-.36,.44),ho*.95,vo*.8+re*.3,po,*weichh)),(56.3,(w(-.19,-.36,.44),ho*.95,vo*.8+re*.3,po,*weichh)),(56.55,(w(-.20,-.33,.43),ho*.9+re*.2,vo*.5+re*.5+ho*.4,po,*weichh)),(57.4,(w(-.19,-.38,.42),ho*.95,vo*.8+re*.2,po,*weichh)),(58.1,(gr+Vector((.02,.12,-.02)),Vector((.1,.1,1)),Vector((-.25,-.95,.1)),(.8,.3,-.8),*flach)),(58.7,am),(64.0,am),(64.3,haeng),(64.6,haeng)]
         return s.weich(t,K)
 def Kurve_sink(t): return _SI(t)[0] if t<63.75 else 0.
 _SI=Kurve([(0,0.),(8.5,0.),(9.1,.06),(10.0,.52),(10.75,.95),(11.0,1.0),(99,1.)])
@@ -311,7 +335,7 @@ if __name__=='__main__':
     if m=='test': os.makedirs(EX+'/t',exist_ok=True); render(I_(sys.argv[2]),(540,960),3,EX+'/t')
     if m=='fein': os.makedirs(EX+'/g',exist_ok=True); render(I_(sys.argv[2]),RES,SMP,EX+'/g')
     if m=='render':
-        I=[i for i in range(NB) if not os.path.exists(f'{EX}/{i:04d}.json')]; kl=lambda i: 0 if i%6==0 else 1 if i%6==3 else 2; I.sort(key=(lambda i:(kl(i),-i)) if sys.argv[2]=='rueck' else (lambda i:(kl(i),i)))
+        frei=json.load(open(WD+'/erlaubt.json')) if os.path.exists(WD+'/erlaubt.json') else [[0,NB]]; I=[i for i in range(NB) if not os.path.exists(f'{EX}/{i:04d}.json') and any(a<=i<b for a,b in frei)]; vor_=json.load(open(WD+'/vorrang.json')) if os.path.exists(WD+'/vorrang.json') else []; kl=lambda i: -1 if i in vor_ else 0 if i%6==0 else 1 if i%6==3 else 2; I.sort(key=(lambda i:(kl(i),-i)) if sys.argv[2]=='rueck' else (lambda i:(kl(i),i)))
         if I: render(I[:int(sys.argv[3]) if len(sys.argv)>3 else 28])
     if m=='plan':
         R_=[];p_=[];f_=[]; bpy.context.scene.render.resolution_y=1920
