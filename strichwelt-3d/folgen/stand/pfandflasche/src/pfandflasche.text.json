@@ -1,0 +1,46 @@
+{
+ "stimme": "de-DE-nur-elevenlabs-enno",
+ "nachlauf": 1.1,
+ "saetze": [
+  {
+   "text": "Rudi hat eine Flasche. Nur eine einzige. Und macht damit vierundvierzigtausend Euro!",
+   "enno": "[amazed] Rudi hat EINE Flasche. Nur eine EINZIGE. [excited] Und macht damit VIERUNDVIERZIGTAUSEND Euro!"
+  },
+  {
+   "text": "Flasche rein. Piep. Fünfundzwanzig Cent. Normal wird sie jetzt zerquetscht. Aber Rudi hat am Automaten gebastelt. Die Flasche kommt unten wieder raus!",
+   "enno": "[calmly] Flasche rein. Piep. [dryly] FÜNFUNDZWANZIG Cent. [matter-of-fact] Normal wird sie jetzt ZERQUETSCHT. [mischievously] Aber Rudi hat am Automaten GEBASTELT. [laughing] Die Flasche kommt unten wieder RAUS!"
+  },
+  {
+   "text": "Also noch mal. Piep! Und noch mal. Piep!",
+   "enno": "[mischievously] Also NOCH mal. Piep! [excited] Und NOCH mal. PIEP!"
+  },
+  {
+   "text": "Nach hundert Mal hat er fünfundzwanzig Euro. Nach tausend Mal tut der Arm weh. Nach zehntausend Mal piept er selbst.",
+   "enno": "[amused] Nach HUNDERT Mal hat er FÜNFUNDZWANZIG Euro. [sighs] Nach TAUSEND Mal tut der ARM weh. [exhausted] Nach ZEHNTAUSEND Mal piept er SELBST."
+  },
+  {
+   "text": "Hunderttausend Mal! Hundertfünfzigtausend Mal! Die Flasche hat schon Falten.",
+   "enno": "[excited] HUNDERTTAUSEND Mal! [shouting] HUNDERTFÜNFZIGTAUSEND Mal! [dryly] Die Flasche hat schon FALTEN."
+  },
+  {
+   "text": "Nur seine Nachbarin wundert sich. So ein winziger Laden. Und mehr Pfand als ein ganzes Fußballstadion!",
+   "enno": "[suspicious] Nur seine NACHBARIN wundert sich. [whispers] So ein WINZIGER Laden. [amazed] Und mehr Pfand als ein ganzes FUSSBALLSTADION!"
+  },
+  {
+   "text": "Dann rechnet jemand nach. „So viele Flaschen? Die passen hier doch gar nicht rein! Wo sind die alle?“",
+   "enno": "[suspenseful] Dann rechnet jemand NACH. [suspicious] „So VIELE Flaschen? [annoyed] Die passen hier doch gar nicht REIN! [shouting] WO sind die ALLE?“"
+  },
+  {
+   "text": "Rudi hält sie hoch. „Hier.“",
+   "enno": "[slowly] Rudi hält sie HOCH. [sheepishly] „HIER.“"
+  },
+  {
+   "text": "In Köln ist das wirklich passiert. Hundertsiebenundsiebzigtausend Mal dieselbe Flasche! Das Urteil: zehn Monate auf Bewährung.",
+   "enno": "[serious] In KÖLN ist das WIRKLICH passiert. [amazed] HUNDERTSIEBENUNDSIEBZIGTAUSEND Mal DIESELBE Flasche! [serious] Das Urteil: ZEHN Monate auf Bewährung."
+  },
+  {
+   "text": "Zu Hause macht Rudi den Kühlschrank auf. Und der macht: Piep!",
+   "enno": "[softly] Zu Hause macht Rudi den KÜHLSCHRANK auf. [suspenseful] Und der macht: [deadpan] PIEP!"
+  }
+ ]
+}
