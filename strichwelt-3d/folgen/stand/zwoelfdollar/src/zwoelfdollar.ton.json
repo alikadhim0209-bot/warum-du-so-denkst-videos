@@ -1,0 +1,737 @@
+[
+ {
+  "wort": "Sami",
+  "nr": 1,
+  "versatz": 0,
+  "name": "raum-grillen_nacht",
+  "laut": -31,
+  "dauer": 37.09,
+  "ein": 0.3,
+  "aus": 0.35
+ },
+ {
+  "wort": "Sami",
+  "nr": 3,
+  "versatz": 0,
+  "name": "raum-grillen_nacht",
+  "laut": -31,
+  "dauer": 26.22,
+  "ein": 0.3,
+  "aus": 0.35
+ },
+ {
+  "wort": "Und",
+  "nr": 7,
+  "versatz": 0,
+  "name": "raum-voegel_garten",
+  "laut": -28,
+  "dauer": 2.8,
+  "ein": 0.3,
+  "aus": 0.35
+ },
+ {
+  "wort": "Er",
+  "nr": 5,
+  "versatz": 0,
+  "name": "raum-klasse_still",
+  "laut": -27,
+  "dauer": 6.57,
+  "ein": 0.3,
+  "aus": 0.35
+ },
+ {
+  "wort": "Und",
+  "nr": 8,
+  "versatz": 0,
+  "name": "raum-grillen_nacht",
+  "laut": -30,
+  "dauer": 7.51,
+  "ein": 0.3,
+  "aus": 0.35
+ },
+ {
+  "wort": "Sami",
+  "nr": 1,
+  "versatz": 0,
+  "name": "musik-spiel_energie",
+  "laut": -19,
+  "dauer": 3.66,
+  "ein": 0.3,
+  "aus": 0.35
+ },
+ {
+  "wort": "Eigentlich",
+  "nr": 1,
+  "versatz": 0,
+  "name": "musik-verspielt_1",
+  "laut": -23,
+  "dauer": 11.51,
+  "ein": 0.3,
+  "aus": 0.35
+ },
+ {
+  "wort": "Aber",
+  "nr": 1,
+  "versatz": 0,
+  "name": "musik-schleich",
+  "laut": -22,
+  "dauer": 7.95,
+  "ein": 0.3,
+  "aus": 0.35
+ },
+ {
+  "wort": "Dann",
+  "nr": 1,
+  "versatz": 0,
+  "name": "musik-spiel_energie",
+  "laut": -20,
+  "dauer": 9.62,
+  "ein": 0.3,
+  "aus": 0.35
+ },
+ {
+  "wort": "Denk",
+  "nr": 1,
+  "versatz": 0,
+  "name": "musik-schleich",
+  "laut": -24,
+  "dauer": 1.54,
+  "ein": 0.3,
+  "aus": 0.35
+ },
+ {
+  "wort": "Die",
+  "nr": 1,
+  "versatz": 0,
+  "name": "musik-segeln_triumph",
+  "laut": -18,
+  "dauer": 5.64,
+  "ein": 0.3,
+  "aus": 0.35
+ },
+ {
+  "wort": "Sami",
+  "nr": 3,
+  "versatz": 0,
+  "name": "musik-verspielt_2",
+  "laut": -21,
+  "dauer": 4.93,
+  "ein": 0.3,
+  "aus": 0.03
+ },
+ {
+  "wort": "Die",
+  "nr": 2,
+  "versatz": 0,
+  "name": "musik-tuba",
+  "laut": -23,
+  "dauer": 2.06,
+  "ein": 0.3,
+  "aus": 0.35
+ },
+ {
+  "wort": "Aber",
+  "nr": 2,
+  "versatz": 0,
+  "name": "musik-warm_2",
+  "laut": -22,
+  "dauer": 7.03,
+  "ein": 0.3,
+  "aus": 0.35
+ },
+ {
+  "wort": "Schau",
+  "nr": 1,
+  "versatz": 0,
+  "name": "musik-spannung_1",
+  "laut": -21,
+  "dauer": 5.66,
+  "ein": 0.3,
+  "aus": 0.35
+ },
+ {
+  "wort": "Und",
+  "nr": 7,
+  "versatz": 0,
+  "name": "musik-warm_1",
+  "laut": -19,
+  "dauer": 9.37,
+  "ein": 0.3,
+  "aus": 0.35
+ },
+ {
+  "wort": "Und",
+  "nr": 8,
+  "versatz": 0,
+  "name": "musik-verspielt_1",
+  "laut": -21,
+  "dauer": 7.51,
+  "ein": 0.3,
+  "aus": 0.35
+ },
+ {
+  "wort": "google.com.",
+  "nr": 1,
+  "versatz": -0.2,
+  "name": "alltag-knopf_gross",
+  "laut": -3,
+  "vorn": true
+ },
+ {
+  "wort": "Für",
+  "nr": 1,
+  "versatz": 0,
+  "name": "effekt-kasse",
+  "laut": -9
+ },
+ {
+  "wort": "Eigentlich",
+  "nr": 1,
+  "versatz": -0.3,
+  "name": "effekt-whoosh_sanft",
+  "laut": -15
+ },
+ {
+  "wort": "tippt",
+  "nr": 1,
+  "versatz": 0,
+  "name": "alltag-tippen_tastatur",
+  "laut": -8
+ },
+ {
+  "wort": "berühmtesten",
+  "nr": 1,
+  "versatz": 0.35,
+  "name": "alltag-tippen_tastatur",
+  "laut": -9
+ },
+ {
+  "wort": "Da",
+  "nr": 1,
+  "versatz": 0,
+  "name": "alltag-taste_klick",
+  "laut": -8
+ },
+ {
+  "wort": "immer:",
+  "nr": 1,
+  "versatz": 0,
+  "name": "alltag-taste_klick",
+  "laut": -8
+ },
+ {
+  "wort": "vergeben.",
+  "nr": 1,
+  "versatz": 0,
+  "name": "effekt-stempel",
+  "laut": -7
+ },
+ {
+  "wort": "Aber",
+  "nr": 1,
+  "versatz": 0,
+  "name": "effekt-anstieg",
+  "laut": -16,
+  "dauer": 1.4
+ },
+ {
+  "wort": "frei!",
+  "nr": 1,
+  "versatz": 0,
+  "name": "effekt-ding",
+  "laut": -6
+ },
+ {
+  "wort": "lacht.",
+  "nr": 1,
+  "versatz": 0.1,
+  "name": "mensch-lachen_leise_mann",
+  "laut": -8,
+  "vorn": true
+ },
+ {
+  "wort": "Er",
+  "nr": 3,
+  "versatz": -0.2,
+  "name": "effekt-whoosh_sanft",
+  "laut": -14
+ },
+ {
+  "wort": "Kaufen.",
+  "nr": 1,
+  "versatz": 0.06,
+  "name": "alltag-knopf_gross",
+  "laut": -3,
+  "vorn": true
+ },
+ {
+  "wort": "Ding!",
+  "nr": 1,
+  "versatz": 0,
+  "name": "effekt-kasse",
+  "laut": -6
+ },
+ {
+  "wort": "Ding!",
+  "nr": 1,
+  "versatz": 0,
+  "name": "effekt-ding",
+  "laut": -4
+ },
+ {
+  "wort": "Einkauf!“",
+  "nr": 1,
+  "versatz": 0.35,
+  "name": "mensch-erschrecken_mann",
+  "laut": -9
+ },
+ {
+  "wort": "piept",
+  "nr": 1,
+  "versatz": 0,
+  "name": "alltag-nachricht_ton",
+  "laut": -2,
+  "vorn": true
+ },
+ {
+  "wort": "piept.",
+  "nr": 2,
+  "versatz": 0,
+  "name": "alltag-nachricht_ton",
+  "laut": -1,
+  "vorn": true
+ },
+ {
+  "wort": "piept!",
+  "nr": 3,
+  "versatz": 0,
+  "name": "alltag-nachricht_ton",
+  "laut": 0,
+  "vorn": true
+ },
+ {
+  "wort": "piept",
+  "nr": 1,
+  "versatz": 0.05,
+  "name": "alltag-papier_leicht",
+  "laut": -11
+ },
+ {
+  "wort": "piept.",
+  "nr": 2,
+  "versatz": 0.05,
+  "name": "alltag-papier_leicht",
+  "laut": -10
+ },
+ {
+  "wort": "piept!",
+  "nr": 3,
+  "versatz": 0.1,
+  "name": "effekt-flap",
+  "laut": -9
+ },
+ {
+  "wort": "Nachrichten",
+  "nr": 1,
+  "versatz": 0,
+  "name": "alltag-papier_schieben",
+  "laut": -8
+ },
+ {
+  "wort": "Nachrichten",
+  "nr": 1,
+  "versatz": 0.3,
+  "name": "alltag-nachricht_ton",
+  "laut": -9
+ },
+ {
+  "wort": "für",
+  "nr": 4,
+  "versatz": 0,
+  "name": "alltag-nachricht_ton",
+  "laut": -9
+ },
+ {
+  "wort": "für",
+  "nr": 4,
+  "versatz": 0.2,
+  "name": "effekt-flap",
+  "laut": -9
+ },
+ {
+  "wort": "von",
+  "nr": 1,
+  "versatz": 0,
+  "name": "alltag-nachricht_ton",
+  "laut": -10
+ },
+ {
+  "wort": "von",
+  "nr": 1,
+  "versatz": 0.1,
+  "name": "alltag-papier_schwer",
+  "laut": -8
+ },
+ {
+  "wort": "Und",
+  "nr": 3,
+  "versatz": 0.2,
+  "name": "alltag-papier_schwer",
+  "laut": -8
+ },
+ {
+  "wort": "Im",
+  "nr": 1,
+  "versatz": 0.15,
+  "name": "effekt-boing",
+  "laut": -10
+ },
+ {
+  "wort": "Die",
+  "nr": 1,
+  "versatz": -0.15,
+  "name": "effekt-glitzer",
+  "laut": -9
+ },
+ {
+  "wort": "halbe",
+  "nr": 1,
+  "versatz": 0,
+  "name": "effekt-plopp",
+  "laut": -10
+ },
+ {
+  "wort": "sucht",
+  "nr": 1,
+  "versatz": 0,
+  "name": "effekt-plopp_2",
+  "laut": -10
+ },
+ {
+  "wort": "dieser",
+  "nr": 1,
+  "versatz": 0,
+  "name": "effekt-plopp",
+  "laut": -10
+ },
+ {
+  "wort": "gehört",
+  "nr": 1,
+  "versatz": 0,
+  "name": "musik-fanfare",
+  "laut": -12,
+  "dauer": 1.6,
+  "aus": 0.4
+ },
+ {
+  "wort": "dir.",
+  "nr": 1,
+  "versatz": 0,
+  "name": "effekt-glitzer",
+  "laut": -9
+ },
+ {
+  "wort": "Foto.",
+  "nr": 1,
+  "versatz": 0,
+  "name": "effekt-shutter",
+  "laut": -3,
+  "vorn": true
+ },
+ {
+  "wort": "keiner!",
+  "nr": 1,
+  "versatz": 0,
+  "name": "effekt-shutter",
+  "laut": -3,
+  "vorn": true
+ },
+ {
+  "wort": "Und",
+  "nr": 5,
+  "versatz": 0,
+  "name": "effekt-anstieg",
+  "laut": -15,
+  "dauer": 0.6
+ },
+ {
+  "wort": "Plopp.",
+  "nr": 1,
+  "versatz": 0.06,
+  "name": "effekt-plopp",
+  "laut": 2,
+  "vorn": true
+ },
+ {
+  "wort": "Alles",
+  "nr": 1,
+  "versatz": 0.3,
+  "name": "alltag-papier_leicht",
+  "laut": -13
+ },
+ {
+  "wort": "Eine",
+  "nr": 1,
+  "versatz": 0,
+  "name": "alltag-uhr_tickt",
+  "laut": -10,
+  "dauer": 1.5,
+  "aus": 0.2
+ },
+ {
+  "wort": "Minute",
+  "nr": 1,
+  "versatz": 0.2,
+  "name": "effekt-ding",
+  "laut": -12
+ },
+ {
+  "wort": "Firma",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "effekt-squeak",
+  "laut": -12
+ },
+ {
+  "wort": "storniert",
+  "nr": 1,
+  "versatz": 0,
+  "name": "effekt-wisch_schnell",
+  "laut": -7
+ },
+ {
+  "wort": "den",
+  "nr": 4,
+  "versatz": 0,
+  "name": "effekt-stempel",
+  "laut": -9
+ },
+ {
+  "wort": "schickt",
+  "nr": 1,
+  "versatz": -0.3,
+  "name": "effekt-squeak",
+  "laut": -12
+ },
+ {
+  "wort": "Belohnung.",
+  "nr": 1,
+  "versatz": 0,
+  "name": "effekt-glitzer",
+  "laut": -7
+ },
+ {
+  "wort": "Sechstausendsechs",
+  "nr": 1,
+  "versatz": 0,
+  "name": "effekt-wucht",
+  "laut": -10
+ },
+ {
+  "wort": "Sechstausendsechs",
+  "nr": 1,
+  "versatz": 0.1,
+  "name": "effekt-kasse",
+  "laut": -8
+ },
+ {
+  "wort": "Komische",
+  "nr": 1,
+  "versatz": 0,
+  "name": "effekt-creak",
+  "laut": -15
+ },
+ {
+  "wort": "Schau",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "effekt-whoosh_sanft",
+  "laut": -14
+ },
+ {
+  "wort": "genau",
+  "nr": 1,
+  "versatz": 0.1,
+  "name": "musik-trommelwirbel_stopp",
+  "laut": -19,
+  "dauer": 0.6,
+  "aus": 0.1
+ },
+ {
+  "wort": "Sechs,",
+  "nr": 1,
+  "versatz": 0.02,
+  "name": "effekt-holz_treffer",
+  "laut": -8
+ },
+ {
+  "wort": "Sechs,",
+  "nr": 1,
+  "versatz": 0.14,
+  "name": "effekt-ding",
+  "laut": -13
+ },
+ {
+  "wort": "null,",
+  "nr": 1,
+  "versatz": 0.02,
+  "name": "effekt-holz_treffer",
+  "laut": -8
+ },
+ {
+  "wort": "null,",
+  "nr": 1,
+  "versatz": 0.14,
+  "name": "effekt-ding",
+  "laut": -13
+ },
+ {
+  "wort": "null,",
+  "nr": 2,
+  "versatz": 0.02,
+  "name": "effekt-holz_treffer",
+  "laut": -8
+ },
+ {
+  "wort": "null,",
+  "nr": 2,
+  "versatz": 0.14,
+  "name": "effekt-ding",
+  "laut": -13
+ },
+ {
+  "wort": "sechs,",
+  "nr": 2,
+  "versatz": 0.02,
+  "name": "effekt-holz_treffer",
+  "laut": -8
+ },
+ {
+  "wort": "sechs,",
+  "nr": 2,
+  "versatz": 0.14,
+  "name": "effekt-ding",
+  "laut": -13
+ },
+ {
+  "wort": "eins,",
+  "nr": 1,
+  "versatz": 0.02,
+  "name": "effekt-holz_treffer",
+  "laut": -8
+ },
+ {
+  "wort": "eins,",
+  "nr": 1,
+  "versatz": 0.14,
+  "name": "effekt-ding",
+  "laut": -13
+ },
+ {
+  "wort": "drei.",
+  "nr": 1,
+  "versatz": 0.02,
+  "name": "effekt-holz_treffer",
+  "laut": -8
+ },
+ {
+  "wort": "drei.",
+  "nr": 1,
+  "versatz": 0.14,
+  "name": "effekt-ding",
+  "laut": -13
+ },
+ {
+  "wort": "Da",
+  "nr": 3,
+  "versatz": 0,
+  "name": "effekt-whoosh_sanft",
+  "laut": -13
+ },
+ {
+  "wort": "Google!",
+  "nr": 2,
+  "versatz": 0,
+  "name": "effekt-tada",
+  "laut": -4
+ },
+ {
+  "wort": "Google!",
+  "nr": 2,
+  "versatz": 0,
+  "name": "effekt-wucht",
+  "laut": -11
+ },
+ {
+  "wort": "Will",
+  "nr": 1,
+  "versatz": 0,
+  "name": "effekt-whoosh_sanft",
+  "laut": -16
+ },
+ {
+  "wort": "Kindern,",
+  "nr": 1,
+  "versatz": 0,
+  "name": "mensch-kinder_jubeln_los",
+  "laut": -9
+ },
+ {
+  "wort": "lernen",
+  "nr": 1,
+  "versatz": 0.1,
+  "name": "mensch-kinder_lachen",
+  "laut": -15,
+  "dauer": 1.6,
+  "aus": 0.5
+ },
+ {
+  "wort": "legt",
+  "nr": 1,
+  "versatz": 0,
+  "name": "effekt-squeak",
+  "laut": -12
+ },
+ {
+  "wort": "noch",
+  "nr": 1,
+  "versatz": 0,
+  "name": "effekt-wucht",
+  "laut": -11
+ },
+ {
+  "wort": "noch",
+  "nr": 1,
+  "versatz": 0.1,
+  "name": "mensch-kinder_jubeln_los",
+  "laut": -9
+ },
+ {
+  "wort": "genau",
+  "nr": 1,
+  "versatz": 0.1,
+  "name": "effekt-ding",
+  "laut": -12
+ },
+ {
+  "wort": "Du",
+  "nr": 4,
+  "versatz": 0.5,
+  "name": "alltag-tippen_tastatur",
+  "laut": -9
+ },
+ {
+  "wort": "Man",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "effekt-whoosh_sanft",
+  "laut": -16
+ },
+ {
+  "wort": "ja",
+  "nr": 2,
+  "versatz": 0.5,
+  "name": "alltag-taste_klick",
+  "laut": -6
+ }
+]

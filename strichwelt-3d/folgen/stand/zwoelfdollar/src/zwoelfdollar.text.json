@@ -1,0 +1,42 @@
+{
+ "stimme": "de-DE-nur-elevenlabs-enno",
+ "nachlauf": 1.1,
+ "saetze": [
+  {
+   "text": "Sami kauft nachts google.com. Für zwölf Dollar!",
+   "enno": "[excited] SAMI kauft NACHTS GOOGLE.COM. [amazed] Für ZWÖLF Dollar!"
+  },
+  {
+   "text": "Eigentlich sucht er nur einen Namen für seine eigene Seite. Aus Spaß tippt er den berühmtesten ein, den es gibt. Du hättest das auch gemacht. Da steht immer: vergeben. Aber heute steht da: frei!",
+   "enno": "[calmly] Eigentlich sucht er nur einen NAMEN für seine eigene Seite. [mischievously] Aus Spaß tippt er den BERÜHMTESTEN ein, den es gibt. [amused] DU hättest das AUCH gemacht. [dryly] Da steht IMMER: VERGEBEN. [suspenseful] Aber HEUTE steht da: [amazed] FREI!"
+  },
+  {
+   "text": "Sami lacht. Bestimmt ein Fehler. Er drückt auf Kaufen. Zwölf Dollar. Ding! „Danke für Ihren Einkauf!“",
+   "enno": "[amused] Sami LACHT. Bestimmt ein FEHLER. [suspenseful] Er drückt auf KAUFEN. [dryly] ZWÖLF Dollar. [excited] DING! [cheerful] „DANKE für Ihren Einkauf!“"
+  },
+  {
+   "text": "Dann piept es. Und piept. Und piept! Nachrichten für den Chef von Google. Und der Chef ist jetzt: er. Im Schlafanzug.",
+   "enno": "[curious] Dann PIEPT es. [surprised] Und PIEPT. [excited] Und PIEPT! [amazed] Nachrichten für den CHEF von GOOGLE. [suspenseful] Und der Chef ist JETZT: [amazed] ER. [deadpan] Im SCHLAFANZUG."
+  },
+  {
+   "text": "Denk mal kurz nach. Die halbe Welt sucht auf dieser Seite. Und sie gehört dir. Was machst du?",
+   "enno": "[mysteriously] Denk mal KURZ nach. [amazed] Die HALBE WELT sucht auf DIESER Seite. [excited] Und sie gehört DIR. [mischievously] Was machst DU?"
+  },
+  {
+   "text": "Sami macht erst mal ein Foto. Glaubt ihm ja sonst keiner! Und dann: Plopp. Alles weg. Eine einzige Minute hat es gedauert.",
+   "enno": "[amused] Sami macht erst mal ein FOTO. [laughs] Glaubt ihm ja sonst KEINER! [suspenseful] Und DANN: [surprised] PLOPP. [disappointed] ALLES weg. [dryly] Eine EINZIGE MINUTE hat es gedauert."
+  },
+  {
+   "text": "Die Firma storniert den Kauf. Aber sie schickt ihm eine Belohnung. Sechstausendsechs Dollar und dreizehn Cent. Komische Zahl, oder? Schau mal genau hin. Sechs, null, null, sechs, eins, drei. Da steht: Google!",
+   "enno": "[matter-of-fact] Die Firma STORNIERT den Kauf. [curious] Aber sie schickt ihm eine BELOHNUNG. [amazed] SECHSTAUSENDSECHS Dollar und DREIZEHN Cent. [curious] KOMISCHE Zahl, oder? [whispers] Schau mal GENAU hin. [suspenseful] SECHS, NULL, NULL, SECHS, EINS, DREI. [excited] Da steht: GOOGLE!"
+  },
+  {
+   "text": "Und Sami? Will das Geld gar nicht. Er schenkt es Kindern, damit sie lernen können. Da legt Google dieselbe Summe noch mal drauf.",
+   "enno": "[curious] Und SAMI? [warmly] Will das Geld GAR NICHT. Er SCHENKT es KINDERN, damit sie LERNEN können. [excited] Da legt Google DIESELBE Summe noch mal DRAUF."
+  },
+  {
+   "text": "Und was machst du heute Nacht? Genau. Du tippst aus Spaß berühmte Namen ein. Man weiß ja nie.",
+   "enno": "[mischievously] Und was machst DU heute Nacht? [amused] GENAU. Du tippst aus Spaß berühmte NAMEN ein. [whispers] Man weiß ja NIE."
+  }
+ ]
+}
