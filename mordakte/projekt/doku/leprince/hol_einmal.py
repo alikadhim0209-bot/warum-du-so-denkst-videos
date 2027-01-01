@@ -5,7 +5,7 @@ W={'garten.webm':['Roundhay Garden Scene (1888).webm',0],'bruecke.ogv':['LePrinc
 def get(u):
     try:return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'documentary-image-fetch/1.0'}),timeout=60).read()
     except urllib.error.HTTPError as e:
-        print('HTTP',e.code,'retry-after',e.headers.get('retry-after'),flush=True);sys.exit(1)
+        print('HTTP',e.code,'retry-after',e.headers.get('retry-after'),flush=True);sys.exit(3 if e.code==429 else 1)
 f=O+'infos.json'
 if os.path.exists(f):I=json.load(open(f))
 else:
@@ -14,11 +14,11 @@ else:
     for p in j['query']['pages'].values():
         if 'imageinfo' not in p:print('fehlt',p['title']);continue
         i=p['imageinfo'][0];I['seiten'][p['title'][5:]]=dict(url=i['url'],thumb=i.get('thumburl'),w=i['width'],h=i['height'],seite=i['descriptionurl'],meta={k:re.sub('<[^>]*>','',str(v['value'])).strip()[:500] for k,v in i.get('extmetadata',{}).items() if k in('LicenseShortName','Artist','DateTimeOriginal','ImageDescription','Credit','UsageTerms','LicenseUrl')})
-    json.dump(I,open(f,'w'),ensure_ascii=False,indent=1);time.sleep(5)
+    json.dump(I,open(f,'w'),ensure_ascii=False,indent=1);time.sleep(22)
 um={b[5:]:a[5:] for a,b in I['um'].items()}
 for z,(n,g) in W.items():
     x=I['seiten'].get(n) or I['seiten'].get(um.get(n,''))
     if not x:print('keine Angaben',n);continue
     if os.path.exists(O+z):continue
-    b=get(x['thumb'] if g and x['w']>g else x['url']);open(O+z,'wb').write(b);print(z,len(b),x['w'],x['h'],x['meta'].get('LicenseShortName'),flush=True);time.sleep(8)
+    assert x['url'].startswith('https://upload.wikimedia.org/'),x['url'];b=get(x['url']);open(O+z,'wb').write(b);print(z,len(b),x['w'],x['h'],x['meta'].get('LicenseShortName'),flush=True);time.sleep(22)
 print('FERTIG')
