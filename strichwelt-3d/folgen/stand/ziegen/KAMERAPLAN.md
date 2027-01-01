@@ -6,6 +6,6 @@
 14 Wetterhahn dreht, Licht kippt · 15 Mira von hinten, alle Ziegen heben den Kopf, Glut am Kamm
 16 Feuer springt von Busch zu Busch · 17 Feuerwand rollt auf die Kamera zu · 18 Bodo von hinten vor der Wand · 19 Bodo von vorn mit Schlauch · 20 drei Tropfen, Blick in die Düse
 21 Kran über dem Haus, Flammen kommen · 22 Schild „10 m“ · 23 STÄRKSTER MOMENT: Schild „5 m“ (Wasserzeichen), Welle bricht an der Kante, Zeit hält an, Kamera fährt an der Kante entlang zu Mira und den Ziegen
-24 aufgeschnitten: ein Zug in die Erde, Flamme hüpft durch die Halme, geht an der Kante aus · 25 Mira und die Ziegen an der Kante, letzte Flammen aus
+24 dicht am Boden: Flamme frisst sich durch die Halme auf eine kauende Ziege zu und geht vor ihrer Nase aus (Mira schaut zu) · 25 Mira und die Ziegen an der Kante, letzte Flammen aus
 26 Museum von oben: grün, kahler Ring, schwarz · 27 Ziegen als Wachposten vor dem Museum
 28 Bodo bis zum Hals im Pool, langsam heran, Ruß · 29 Ziege mit der Unterhose am Rand, Kamera zu Bodos Gesicht (passt zum ersten Bild: lachendes Gesicht / leeres Gesicht)
