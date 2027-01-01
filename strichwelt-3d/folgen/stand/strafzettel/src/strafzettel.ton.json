@@ -27,13 +27,13 @@
 {
 "name": "vogelzwitschern",
 "von": 49.846,
-"bis": 59.039,
+"bis": 60.817,
 "laut": -21,
 "seed": 3
 },
 {
 "name": "wind",
-"von": 59.039,
+"von": 60.817,
 "bis": 64.576,
 "laut": -15,
 "seed": 2
@@ -691,19 +691,19 @@
 "dauer": 1.2
 },
 {
-"name": "wusch",
-"laut": -5,
-"t": 59.039
+"name": "schluckt",
+"laut": -4,
+"t": 60.039
 },
 {
 "name": "wusch",
 "laut": -2,
-"t": 60.135
+"t": 61.117
 },
 {
 "name": "papier",
 "laut": -5,
-"t": 60.235,
+"t": 61.217,
 "dauer": 0.5,
 "optionen": {
 "art": "zeitung"
@@ -711,14 +711,14 @@
 },
 {
 "name": "kippt",
-"laut": -3,
-"t": 61.167,
+"laut": -2,
+"t": 61.937,
 "vorn": 1
 },
 {
 "name": "wucht",
 "laut": -10,
-"t": 61.167
+"t": 61.937
 },
 {
 "name": "ding",

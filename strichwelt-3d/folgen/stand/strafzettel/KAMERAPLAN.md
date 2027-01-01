@@ -27,7 +27,8 @@ Er LACHT über den Strafzettel. Dann sieht er die ZAHL. Länge 73 s (Platzhalter
 | 49,1 | Die Zeit steht 1,45 s, die Kamera fährt um Henrik, dann fällt die Brille auf die Haube | Fahrt zur Seite |
 | 51,4 | Aino erklärt, Henrik schluckt | nah, Gegenschuss |
 | 55,8 | Zwei Finger für zwei Jachten, der Abschleppwagen zieht eine Jacht vorbei | halbweit, dann nah |
-| 59,1 | Zusteller im Schnee wirft die Zeitung auf die Matte (ohne Namen, ohne echtes Gesicht) | von der Haustür |
+| 59,1 | Henrik zeigt fassungslos auf die Zahl | schräg über die Haube |
+| 60,8 | Zusteller im Schnee wirft die Zeitung auf die Matte (ohne Namen, ohne echtes Gesicht) | von der Haustür |
 | 64,6 | Henrik hängt den Zettel im Goldrahmen auf | halbnah |
 | 67,6 | Der goldene Wagen schleicht, dahinter Elch, Fahrrad, Traktor und Autos | weit von vorn |
 | 69,2 | Anzeige 30 | innen wie bei 82 |

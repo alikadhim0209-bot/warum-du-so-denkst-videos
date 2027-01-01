@@ -28,7 +28,7 @@ def m(name,von,bis,laut,**o): k(name,laut,von,d=round(bis-von,3),**o)
 um=w('umdreht'); hr=w('Henrik'); rast=w('Also'); im=w('Im'); dr=w('drückt'); z82=w('Zweiundachtzig'); sf=nach('fünfzig',z82); sog=w('Sogar'); sp=w('springt')+.02; land=sp+.62; pol=w('Eine'); ruhig=w('Ganz'); wed=w('wedelt'); sti=w('Stimmt'); fr=w('fragt'); vi=w('Villa'); j1=w('Jacht'); j2=w('Jacht',2); sb=w('schreibt'); dn=w('Dann'); r1=w('rattert'); r2=w('rattert',2); li=w('liest'); gr=w('Grinsen'); k1=w('kleiner'); k2=w('kleiner',2); zahl=w('Hunderteinundzwanzigtausend'); eu=nach('Euro',zahl); fi=nach('In',eu); wer=w('Wer'); zt=w('zahlt'); gen=w('Genau'); bek=w('bekam'); den=w('Den'); tr=w('trotzdem'); ein=w('eingerahmt'); nh=nach('nach',ein); hin=w('Hinter'); hu=w('hupt'); el=w('Elch',2)
 schlag=[zahl+.06+d for d in (0,.3,.6,.86,1.06,1.32,1.58)]+[eu+.03]
 # Betten je Ort
-b('vogelzwitschern',0,hr-.1,-19); b('wind',im,pol,-21); b('vogelzwitschern',sog-.1,zahl-.9,-20,seed=2); b('moewen',vi,sb,-22); b('vogelzwitschern',eu+1.2,gen-.1,-21,seed=3); b('wind',gen-.1,den-.1,-15,seed=2); b('fahrgeraeusch',nh-.1,E,-20); b('vogelzwitschern',nh-.1,E,-20,seed=1)
+b('vogelzwitschern',0,hr-.1,-19); b('wind',im,pol,-21); b('vogelzwitschern',sog-.1,zahl-.9,-20,seed=2); b('moewen',vi,sb,-22); b('vogelzwitschern',eu+1.2,bek-.05,-21,seed=3); b('wind',bek-.05,den-.1,-15,seed=2); b('fahrgeraeusch',nh-.1,E,-20); b('vogelzwitschern',nh-.1,E,-20,seed=1)
 # Musik: frech, Spannung, Stille vor der Zahl, schleichend, wieder frech
 m('m_frech',.5,um+.1,-19,aus=.08); m('m_frech',hr-.05,pol-.1,-19,aus=.5,seed=1); m('m_spannung',pol,fr,-20,ein=.5,aus=.5); m('m_schleich',fr,dn-.1,-20,ein=.4,aus=.4); m('m_spannung',dn,k2+.1,-18,ein=.5,aus=.5,seed=2); m('m_schleich',fi,gen-.1,-20,ein=.3,aus=.3); m('m_frech',den-.05,E-.05,-20,aus=.06,seed=2)
 # 1 Haken
@@ -50,7 +50,7 @@ t=schlag[-1]; k('stempel',3,t,vorn=1); k('wucht',0,t,vorn=1); k('bass',-3,t); k(
 # 8 Antwort, Abschleppwagen
 k('zettel2',-9,fi-.05); k('schluckt',-5,nach('was',fi)+.5); k('motor',-7,wer-.2,d=3.6,art='lkw',ein=.4,aus=.5); k('hupekurz',-8,w('hat',1) if w('hat',1)>wer else nach('hat',wer)); k('knarrt',-7,zt+.1,d=.6); k('schreck2',-2,nach('Jacht',zt)-.05); k('moewen',-16,zt-.2,d=1.2)
 # 9 Zeitung
-k('wusch',-5,gen-.1); k('wusch',-2,nach('Strafe',gen)-.1); k('papier',-5,nach('Strafe',gen),art='zeitung',d=.5); k('kippt',-3,bek+.3,vorn=1); k('wucht',-10,bek+.3); k('ding',-9,w('wirklich'))
+k('schluckt',-4,gen+.9); k('wusch',-2,bek+.25); k('papier',-5,bek+.35,art='zeitung',d=.5); k('kippt',-2,bek+1.07,vorn=1); k('wucht',-10,bek+1.07); k('ding',-9,w('wirklich'))
 # 10 Rahmen und Schlange
 k('wusch',-4,den-.12); k('knarrt',-5,nach('Henrik',den)); k('abstellen',0,tr+.1,vorn=1); k('metall',-10,tr+.14); k('glitzer',-9,ein+.35,d=.9); k('emobil',-8,nh,d=1.8); k('klick',-5,nach('dreißig',nh)-.05); k('klingel',-7,hin-.25); k('schnaubt2',-4,hin+.15); k('hupekurz',0,hu+.04,vorn=1); k('hupelang',-1,hu+.66,vorn=1,aus=.15); k('bumm',-4,el+.32,vorn=1)
 json.dump(L,open('../src/strafzettel.ton.json','w'),ensure_ascii=False,indent=0); print(len(L),'Klaenge')
