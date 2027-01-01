@@ -56,3 +56,10 @@ Kein git, kein Netz, kein ElevenLabs, nichts veroeffentlichen. Nur eigene Progra
 
 ## Bericht an mich (kurz, hoechstens 200 Woerter)
 Dateien, Laenge, Messwerte, Wasserzeichen mit Sekunden, was nicht perfekt ist (ehrlich), `Gelernt: Fehler -> so von Anfang an` (hoechstens 3).
+
+## Gelernt aus schwester, kuchenteilen, kinderchef
+- Bild in einer Lupe: runde Flaeche (CircleGeometry), keine eckige, sonst ragt es ueber den Rand.
+- Arm quer ueber Mund, Schild oder Zeichen: tiefe Haende links `ellbogen: -1`, rechts `1`; erhobene umgekehrt.
+- Gleiche Woerter kommen mehrmals vor: bei `plan.an` Nummer oder Wortgruppe angeben.
+- Durchsichtige Tafel schneidet Figuren ab: `alphaTest` 0.5. Tortenstuecke: Schnittflaechen gleich mitbauen.
+- Klangnamen vorher in ton/sammlung.py pruefen (`schlurf` ist Trinken, `aufprall` braucht `art='dumpf'`).

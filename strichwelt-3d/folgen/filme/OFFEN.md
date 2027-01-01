@@ -6,3 +6,4 @@
 - vase: Kerzen auf dem Kuchen brennen schon (Geburtstag ist erst morgen): besser ohne Flamme; Papas schwarze Faust beim Zählen (0:50) heller machen; Mama und Papa im letzten Bild am Rand angeschnitten.
 - kuchenteilen: Untertitel berührt bei 0:29 die 22; Waage und Shirt zeigen das Zeichen zugleich groß (0:37); Plakat und Shirt am Schluss zugleich.
 - schwester: Arm beim Schildmalen (0:12) zeitweise gerader Strich über der Schrift; Hand mit Münze bei 0:21 verdeckt.
+- kinderchef: Papa schaut beim Gewitter (2:12) fröhlich statt ängstlich; Schafärmel wirken nah (0:03) wie gezackte Stäbe; Untertitel auf dem Shirt-Zeichen bei 4:00; „Stille“ wirklich ganz still; Rückblicke „Keine Zeit“ mit echter Stimme hörbar machen.

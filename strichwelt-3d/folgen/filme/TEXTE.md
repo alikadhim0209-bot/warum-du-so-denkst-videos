@@ -150,3 +150,12 @@ Weggelassen: der zweite Teil der Zweihundert-Stunden-Erklärung, die Studie zum 
 **Beschreibung:** Emma singt. Beim Essen, beim Zähneputzen, sogar auf dem Klo. Also malt Max ein Schild: Zwei Euro, fast neu. Und Oma von nebenan spielt mit. Doch am Abend ist es plötzlich sehr still. (Die Geschichte ist erfunden, ein Spaß unter Geschwistern.)
 **Erster Kommentar:** Für wie viel Euro hättest du deine Geschwister abgegeben? 😄 Schreib es in die Kommentare! Lass ein Like da, teile das Video mit deiner Schwester oder deinem Bruder und abonniere den Kanal.
 **Titelbild:** Bild aus dem Film (Sekunde 2,2). Text: „FAST NEU!“
+
+---
+
+## kinderchef (01.01.2027, LANG, Querformat, 4:06, für Die Psyche, Stimme fehlt noch)
+**Titel:** 7 Tage sind die KINDER die Eltern. Papa WEINT
+**Beschreibung:** Papa liegt im Supermarkt auf dem Boden und schreit. Sieben Tage lang haben Nele und Jonas das Sagen: Brokkoli, Kratzpulli, Handyzeit. Erst ist das lustig. Dann baut Papa ein Vogelhaus, und niemand schaut hin. Und am sechsten Abend sagt Nele einen Satz, den sie nicht erfunden hat. (Die Geschichte ist erfunden.)
+**Erster Kommentar:** Welchen Satz hast du als Kind am häufigsten gehört? 🏠 Schreib ihn in die Kommentare! Lass ein Like da, teile das Video mit deinen Eltern oder Kindern und abonniere den Kanal.
+**Titelbild:** quer, Bild aus dem Film: Papa schreit auf dem Supermarktboden. Text: „ICH WILL!“
+**Nicht** in Teile oder kurze Filme schneiden.
