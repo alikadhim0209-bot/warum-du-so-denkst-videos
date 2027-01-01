@@ -45,3 +45,10 @@ Die MakeHuman-Seite ist gesperrt, darum holt `hol_daten_paket.py` die Daten aus 
 - Nach jedem Schritt committen und pushen: `git push origin claude/k1-horror`. Wird er abgelehnt: `git fetch origin claude/k1-horror && git merge --no-edit FETCH_HEAD`, nie mit Gewalt.
 - **Nichts einplanen, nichts veröffentlichen.** Ali nicht anschreiben, Fragen gehen an den Boss.
 - Am Ende eine kurze Nachricht an den Boss (`send_message`, `@parent`): Link, Länge, was nicht geprüft ist, stille Hinweise, `Watchtime: x von 6`, `Gelernt: Fehler -> so von Anfang an` (höchstens 3).
+
+## Gelernt aus den ersten Filmen (von Anfang an so)
+- **Kriechende Wesen nie von hinten zwischen die Beine filmen.** Kamera höher und seitlich hinter die Schulter, Kopf und Rücken füllen das Bild. Nichts darf im Schritt hängen oder durch die Hose stechen, erst recht nicht, wenn ein Kind im Bild ist. Diese Stelle bei jeder Figur einmal von hinten ansehen.
+- Weste über Hemd auf das Hemd malen statt als zweite Schicht bauen, dann sticht nichts durch.
+- Untertitel und Zahlen am Schnitt hart beenden, sonst ragen sie in das nächste Bild.
+- Greift eine Hand ins Bild, muss der Arm mit zu sehen sein.
+- Hochladen in `fertige-videos` auf einem eigenen Zweig `claude/k1-<name>` (die README dort verlangt einen je Chat).
