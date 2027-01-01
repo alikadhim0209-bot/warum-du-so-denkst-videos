@@ -176,7 +176,7 @@ const a = [S.fr[0] - S.h[0], S.fr[1] - S.h[1]], b = [S.fl[0] - S.h[0], S.fl[1] -
   if (S.sitz) { bein(andere); if (hint) bein(nah); } else { bein(andere); bein(nah); }
   rumpfum(() => malRumpf(c, R, look));
   if (S.sitz && !hint) { if (Math.abs(z.koerper) < 0.35) bein(andere); bein(nah); }
-  if (z.gurt) rumpfum(() => malGurt(c, R, look, z.gurt));
+  if (typeof z.gurt === 'function') z.gurt(c, S, L); else if (z.gurt) rumpfum(() => malGurt(c, R, look, z.gurt)); // Funktion = Aufdruck unter den Armen
   rumpfum(() => malSchmuck(c, R, look, { goldkette: z.goldkette, medaille: z.medaille, halskrause: z.halskrause }));
   for (const k of ['l', 'r']) if (!fern(k) && !vorn(k)) arm(k);
   kopfum(() => malKopf(c, K, look));
