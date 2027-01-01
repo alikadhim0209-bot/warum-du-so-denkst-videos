@@ -1,0 +1,79 @@
+{
+ "titel": "Er will ein SCHIFF mit KÜGELCHEN heben. Der Kapitän wettet seine MÜTZE",
+ "thema": "Gesunkenes Schiff mit Schaumkugeln heben. Erfinder Nils (ruhig) und Kapitän Brack (frech, Bergungskran).",
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 0.9,
+ "held": {
+  "besetzung": {
+   "held": {
+    "krawatte": null,
+    "fliege": null,
+    "bart": null,
+    "brille": {
+     "art": "rund"
+    },
+    "haar": "kurz",
+    "haarfarbe": "#e3c16a",
+    "kleidung": "hoodie",
+    "farbe": "#e8742a",
+    "innen": "#ffffff",
+    "hose": "#2f3a4a"
+   }
+  }
+ },
+ "fakten": "Echt: Der Däne Karl Krøyer hob 1964 im Hafen von Kuwait einen gesunkenen Frachter mit Kugeln aus geschäumtem Kunststoff (dänische Quellen: rund 27 Millionen). Das Trinkwasser der Stadt kam aus dem Hafen, im Schiff lagen tausende Schafe. Comic „The Sunken Yacht“ von 1949 mit Tischtennisbällen. Quellen: da.wikipedia.org/wiki/Karl_Krøyer, en.wikipedia.org/wiki/The_Sunken_Yacht, historienet.dk. Nils, Brack, der reißende Kran, die Wette und die zwei Tage sind erfunden. Ob das Patent wegen des Comics scheiterte, ist unsicher: nicht behaupten.",
+ "saetze": [
+  {
+   "text": "Ein ganzes Schiff liegt auf dem Meeresgrund. Und dieser Mann will es hochholen. Mit kleinen weißen Kügelchen!",
+   "enno": "[amazed] Ein GANZES Schiff liegt auf dem MEERESGRUND. Und dieser Mann will es HOCHHOLEN. [laughs] Mit kleinen weißen KÜGELCHEN!",
+   "bild": "Bild 1: Nils mit Gesicht nah kippt einen Sack weißer Kügelchen über die Hafenkante, sie prasseln auf uns zu. Haken-Schrift 2 s: DAMIT?! Kamera folgt ins Wasser hinab: der Frachter liegt auf dem Grund."
+  },
+  {
+   "text": "Kapitän Brack prustet los. „Willst du das Schiff heben oder kitzeln?“ Er hat schließlich den größten Kran im Hafen.",
+   "enno": "[mischievously] Kapitän BRACK prustet los. [laughing] „Willst du das Schiff HEBEN oder KITZELN?“ [dryly] Er hat schließlich den GRÖSSTEN Kran im Hafen.",
+   "bild": "Brack mit Riesenmütze auf seinem Schwimmkran, schlägt sich auf die Knie. Kran von unten, riesig."
+  },
+  {
+   "text": "Und die Zeit drängt. Im Schiff vergammelt die Ladung. Und aus dem Hafen kommt das Trinkwasser der Stadt!",
+   "enno": "[tense] Und die ZEIT drängt. Im Schiff VERGAMMELT die Ladung. [shocked] Und aus dem Hafen kommt das TRINKWASSER der Stadt!",
+   "bild": "Grüne Blasen steigen auf, Kamera folgt dem Rohr vom Hafen bis zum Wasserhahn, ein Mädchen hält ein trübes Glas hoch. Keine toten Tiere zeigen."
+  },
+  {
+   "text": "Also zieht Brack. Das Seil knirscht. Es singt. Und dann: peng! Das Schiff bewegt sich keinen Millimeter.",
+   "enno": "[suspenseful] Also zieht BRACK. Das Seil KNIRSCHT. Es SINGT. [shouting] Und dann: PENG! [dryly] Das Schiff bewegt sich KEINEN Millimeter.",
+   "bild": "Seil ganz nah, einzelne Drähte reißen. Der Schwimmkran kippt nach vorn, Seil peitscht, Kran schaukelt zurück, Brack hängt am Geländer."
+  },
+  {
+   "text": "Jetzt ist Nils dran. Schlauch ins Schiff, Pumpe an. Erst tausend Kügelchen. Dann eine Million. Brack gähnt. „Wenn das hochkommt, fresse ich meine Mütze!“",
+   "enno": "[calmly] Jetzt ist NILS dran. Schlauch ins Schiff, PUMPE an. Erst TAUSEND Kügelchen. Dann eine MILLION! [dryly] Brack GÄHNT. [laughing] „Wenn DAS hochkommt, fresse ich meine MÜTZE!“",
+   "bild": "Taucher steckt den Schlauch in die Luke, Kugeln schießen durch den durchsichtigen Schlauch, sammeln sich unter der Decke des Laderaums."
+  },
+  {
+   "text": "Ein Tag vergeht. Nichts. Noch ein Tag. Nichts. Und dann: blubb.",
+   "enno": "[softly] Ein Tag vergeht. NICHTS. Noch ein Tag. NICHTS. [whispers] Und dann: BLUBB.",
+   "bild": "Zeitraffer Sonne und Mond über dem glatten Hafen, Nils wartet mit Thermoskanne, Brack schläft. Eine einzelne Blase. Fast still."
+  },
+  {
+   "text": "Das Wasser wölbt sich. Und ein ganzes Schiff bricht aus dem Meer!",
+   "enno": "[tense] Das Wasser WÖLBT sich. [shouting] Und ein GANZES Schiff BRICHT aus dem MEER!",
+   "bild": "Stärkster Moment, 5 bis 6 s: Wasserberg, Mast, dann der Rumpf, Wasser stürzt in Bächen herunter, Welle hebt den Kran. Schwer und langsam, kein Hüpfen. Einmal Zeit anhalten und herumfahren. Brack davor winzig."
+  },
+  {
+   "text": "Wie geht das? Jede Kugel ist fast nur Luft. Sie schiebt das Wasser aus dem Schiff. Eine allein hebt fast nichts. Millionen heben einen Frachter!",
+   "enno": "[curious] Wie GEHT das? Jede Kugel ist fast nur LUFT. Sie schiebt das WASSER aus dem Schiff. [softly] EINE allein hebt fast NICHTS. [excited] MILLIONEN heben einen FRACHTER!",
+   "bild": "Aufgeschnittenes Schiff in einem Zug: Kugeln füllen den Raum von oben nach unten, Wasser strömt unten hinaus, kleine Pfeile nach oben."
+  },
+  {
+   "text": "Vor über sechzig Jahren hat ein Däne so wirklich ein Schiff gehoben. Und wer hatte die Idee schon fünfzehn Jahre früher? Donald Duck, im Comic!",
+   "enno": "[amazed] Vor über SECHZIG Jahren hat ein DÄNE so WIRKLICH ein Schiff gehoben! [curious] Und wer hatte die Idee schon FÜNFZEHN Jahre früher? [laughs] DONALD DUCK, im COMIC!",
+   "bild": "Alte Zeitung „SCHIFF GEHOBEN!“, dann schlägt jemand ein altes Comicheft auf: nur ein Boot und weiße Bälle in eigenen Zeichnungen, KEINE Ente, keine Figur, kein Logo."
+  },
+  {
+   "text": "Und Brack? Der sitzt an Deck. Vor ihm Messer, Gabel und seine Mütze. Nils reicht ihm noch das Salz.",
+   "enno": "[dryly] Und BRACK? Der sitzt an DECK. Vor ihm MESSER, GABEL [amused] und seine MÜTZE. [laughs] Nils reicht ihm noch das SALZ!",
+   "bild": "Gedeckter Tisch auf dem nassen Deck, Algen am Geländer, eine Kugel kullert vorbei. Letztes Bild: Bracks Gesicht beim ersten Bissen."
+  }
+ ]
+}
