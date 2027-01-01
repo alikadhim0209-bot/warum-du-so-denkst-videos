@@ -78,3 +78,4 @@ render_folge.sh macht bei `vorschau` zwei Dateien: arbeit/KURZ_gut.mp4 (gut, zum
 4. Gegenstand oder Arm vor einem Gesicht, vor allem in Sekunde 0 bis 3.
 5. Nach dem Schnitt gleicher Stand: Schrift auf dem Schild, Fuellhoehe, Kleidung.
 6. Haende vor den Augen: zwei klare Kugeln, kein schwarzer Knoten.
+- Ellbogen springt: in einer Einstellung nur ein Vorzeichen. Offene Jacke verdeckt das Zeichen: Schrift schmaler.
