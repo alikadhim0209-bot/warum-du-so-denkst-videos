@@ -62,7 +62,7 @@ bett('sprudeln', jk, vor, -25); e(jk, 'druck', -11); e(lu - .5, 'plopp', -5, hoe
 for i in range(6): e(mi - .2 + i * .17, 'blubb', -12, seed=i, hoehe=.9 + .08 * (i % 5), pan=(i % 5 - 2) * .4)
 e(mi + .1, 'strahl', -9, 1.2); e(mi, 'sprudeln', -7, 1.2); e(mi + .1, 'wusch', -10, hoehe=.7); e(an('heben', 2), 'knarzen', -6, hoehe=.5); e(an('heben', 2) + .05, 'einschlag', -6, 1.2, art='tief'); e(an('Frachter'), 'grollen', -11, .8)
 # 9 Zeitung und Heft
-e(vor - .05, 'papier', -5, art='zeitung'); e(an('so wirklich'), 'wusch', -13); e(an('gehoben'), 'stempel', -5); e(wer, 'papier', -6, seed=0); e(wer + .1, 'wusch', -13); e(an('fünfzehn'), 'klick', -10); e(don - .3, 'blaettern', -4, seed=0); e(don + .2, 'aufprall', -12, .3, art='dumpf'); e(com, 'plopp', -3, vorn=0, hoehe=.8); e(com + .1, 'tada', -12, 1.)
+e(vor - .05, 'papier', -5, art='zeitung'); e(an('so wirklich'), 'wusch', -15); e(an('so wirklich') - .45, 'papier', -9, .6, seed=0); e(an('gehoben'), 'stempel', -5); e(wer + .17, 'wusch', -10); e(wer + .25, 'papier', -3, seed=0); e(an('fünfzehn'), 'klick', -10); e(don - .1, 'blaettern', -3, seed=0); e(don + .33, 'plopp', -5, vorn=0, hoehe=.8); e(com - .03, 'aufprall', -3, .4, art='dumpf'); e(com - .02, 'papier', -8, .4); e(com + .1, 'tada', -14, 1.)
 # 10 Muetze mit Salz
 e(ub, 'knarzen', -12); e(ub + .25, 'holzball', -13, 1.6); e(an('Deck'), 'metall', -13, hoehe=1.3); e(mes, 'besteck', -4); e(gab, 'besteck', -5, hoehe=1.1); e(mue + .1, 'wusch', -10); e(mue + .35, 'ding', -9); e(an('Mütze', 2) + .1, 'seufzer', -10, .8); e(nil + .2, 'wusch', -14)
 for i in range(4): e(sal - .05 + i * .16, 'rassel', -11, .14, seed=i, hoehe=1.5)

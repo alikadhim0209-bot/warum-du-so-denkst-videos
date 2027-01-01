@@ -7,5 +7,5 @@
 21 Brack gähnt · 22 Brack wettet, lupft die Mütze · 23 Zeitraffer Nils · 24 Zeitraffer Brack schläft
 25 eine Blase (tief am Wasser) · 26 das Wasser wölbt sich, über Nils' Schulter · 27 hinter Brack: Aufbau steigt · 28 STÄRKSTER MOMENT: Bug bricht hervor, Zeit hält fast an, Kamera umkreist, Name am Bug
 29 ein Zug, rund 3,5 s: Kugel aufgeschnitten (lauter Luft), Taucher hält sie hoch, hinter ihm füllt sich der Laderaum und der ganze Frachter hebt ab
-30 Zeitung 1964 · 31 Zeitung nah · 32 Heft 1949, klappt auf
+30 Brack liest an Deck die Zeitung · 31 näher, Augen werden groß · 32 Nils schiebt ihm das Heft hin · 33 Heft nah, Brack klappt auf (1,1 s) · 34 Kopf sinkt auf den Tisch
 33 Brack am Tisch an Deck · 34 von oben: Messer, Gabel · 35 Haube hoch: die Mütze · 36 Nils salzt · 37 Brack beißt hinein (Schluss)
