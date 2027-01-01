@@ -203,7 +203,7 @@
  {
   "name": "musik-spannung_1",
   "von": 78.6,
-  "bis": 80.34,
+  "bis": 80.52,
   "laut": -21,
   "ein": 0.08,
   "aus": 0.2,
@@ -895,7 +895,7 @@
  {
   "wort": "reißt",
   "nr": 1,
-  "versatz": 0.149,
+  "versatz": 0.099,
   "name": "effekt-tuerkrach",
   "laut": -3,
   "seed": 0,
