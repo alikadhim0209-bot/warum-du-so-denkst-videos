@@ -15,7 +15,7 @@ python3 diesel/plan.py && python3 diesel/ton.py && N=12 sh kurz_bau.sh diesel
 [sad] Diesels Sohn ERKENNT die Sachen aus den Taschen.
 [frustrated, quiet] Aber die Leiche wurde nie untersucht.
 [mysterious] Zu Hause hat seine Frau eine TASCHE von ihm.
-[low, slower] Erst in einer Woche öffnen.
+[low, slower] Erst nächste Woche öffnen.
 [shocked whisper] Darin … GELD.
 [questioning] Unfall? [softly] Selbsttötung? [tense] Ein Verbrechen?
 [firm] Nichts ist bewiesen.
