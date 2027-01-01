@@ -3,6 +3,7 @@
 #   liegt in neue_geschichten/ (im Projekt oder daneben) eine KURZ.text.json, wird sie samt Aussehen der Hauptfigur uebernommen
 # neue_folge.sh KURZ figuren [NAMEN]  Bogen der Besetzung dieser Folge -> arbeit/KURZ/figuren.jpg (Aussehen steht in KURZ.text.json unter held.besetzung)
 # neue_folge.sh KURZ stimme     Platzhalter-Sprecher (kostenlos) aus src/KURZ.text.json -> Tonspur, Wortzeiten, Untertitel: zum Bauen und Kuerzen, NICHT fuer den fertigen Film
+# neue_folge.sh KURZ stumm      geschaetzte Wortzeiten ohne jede Stimme (statt "stimme", Regel: nur ElevenLabs)
 # neue_folge.sh KURZ sprechtext zeigt den Text mit Regie-Woertern fuer ElevenLabs (Stimme Enno) und prueft ihn
 # neue_folge.sh KURZ enno AUFNAHME.mp3 [SEKUNDEN]   echte Sprecheraufnahme einbauen (schneiden, straffen, Wortzeiten, Untertitel), Ziellaenge 67 s; danach ton und ablegen
 #   (laesst sich faster-whisper nicht laden: WOERTER=zeiten.json davorsetzen, Format siehe ton/stimme_el.py)
@@ -34,6 +35,7 @@ anlegen)
 sprechtext) cd $A/ton; python3 stimme_el.py ../src/$K.text.json --text </dev/null ;;
 enno) M=$(realpath "$3"); WOERTER=${WOERTER:+$(realpath "$WOERTER")}; [ -n "$WOERTER" ] || python3 -c 'import faster_whisper' 2>/dev/null || pip install -q faster-whisper --break-system-packages; [ "$M" -ef $A/ton/$K.enno.mp3 ] || cp "$M" $A/ton/$K.enno.mp3; cd $A/ton; timeout 280 python3 stimme_el.py ../src/$K.text.json $K.enno.mp3 --ziel ${4:-67} ${WOERTER:+--woerter "$WOERTER"} </dev/null; mkdir -p $Z/stand/$K/ton; cp $K.enno.mp3 $Z/stand/$K/ton/ ;;
 stimme) grep -qs '"elevenlabs"' $A/src/$K.zeit.json && [ "${3:-}" != ueberschreiben ] && { echo "Diese Folge hat schon die echte Aufnahme. Nur mit: neue_folge.sh $K stimme ueberschreiben"; exit 1; }; cd $A/ton; python3 stimme.py ../src/$K.text.json </dev/null ;;
+stumm) grep -qs '"elevenlabs"' $A/src/$K.zeit.json && { echo "Diese Folge hat schon die echte Aufnahme"; exit 1; }; cd $A/ton; python3 stumm.py ../src/$K.text.json </dev/null ;;
 hoeren) python3 -c 'import faster_whisper' 2>/dev/null || pip install -q faster-whisper --break-system-packages; cd $A/ton; timeout 170 python3 $Z/deutsch/hoer_de.py $K </dev/null ;;
 kamera) cd $A/src; timeout 170 python3 kamera_pruefen.py $K ${3:+--bis $3} </dev/null ;;
 figuren) cd $A/src; timeout 170 python3 bild.py . figur_probe 0 ../figuren.jpg --w 1080 --hoch 1200 --q "s=raster&nur=${3:-dale,daleBrille,dalePelz,polizist,passant1,passant2,passant3,passant4}&besetzung=$K" </dev/null; echo $A/figuren.jpg ;;

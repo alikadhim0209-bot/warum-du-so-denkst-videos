@@ -1,7 +1,7 @@
 """Klaenge NUR aus ElevenLabs-Aufnahmen (Regel 6, Punkt 17). Ersetzt die selbst berechneten Klaenge aus geraeusche.py.
 klang(name, dauer, seed, **optionen) wie dort. Fehlt ein Klang: erst in zentrale/sounds (Claude-AI) nachsehen, sonst bei ElevenLabs machen,
 nach ton/sounds/ legen, in T eintragen und dem Buero melden. T: name[:art] -> Liste von (Datei, Anfang, Ende); mehrere = Varianten."""
-import os, subprocess
+import os, shutil, subprocess
 import numpy as np
 from scipy.signal import resample_poly
 from geraeusche import SR, N, pegel
@@ -40,10 +40,16 @@ def datei(f):
     if f not in _D:
         r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{O}/{f}.mp3', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout; _D[f] = np.frombuffer(r, np.float32).reshape(-1, 2).astype(float)
     return _D[f]
+def hole(f):
+    """Aufnahme aus der gemeinsamen ElevenLabs-Sammlung holen, wenn sie hier noch fehlt"""
+    Z = os.environ.get('SOUNDS', '/home/user/claude-ai/zentrale/sounds')
+    if not os.path.exists(f'{O}/{f}.mp3') and os.path.exists(f'{Z}/{f}.mp3'): shutil.copy(f'{Z}/{f}.mp3', f'{O}/{f}.mp3')
+    return os.path.exists(f'{O}/{f}.mp3')
 def rand(x, ein, aus):
     x = x.copy(); a, b = min(len(x), N(ein)), min(len(x), N(aus)); x[:a] *= np.linspace(0, 1, a)[:, None]; x[-b:] *= (np.cos(np.linspace(0, np.pi / 2, b)) ** 2)[:, None]; return x
 def klang(name, dauer=None, seed=0, **o):
     n = name.lower(); v = T.get(f"{n}:{o.get('art')}") or T.get(n)
+    if not v and hole(name): v = [(name, o.get('a', 0), o.get('b', 999))]  # jeder Dateiname aus zentrale/sounds geht direkt, a/b = Ausschnitt in s
     if not v: raise KeyError(f'Klang "{name}" {o} fehlt in der ElevenLabs-Sammlung: in zentrale/sounds suchen oder bei ElevenLabs machen und in ton/sammlung.py eintragen')
     f, a, b = v[seed % len(v)]; x = datei(f)[N(a):N(b)]
     if n in BETT or (dauer and n in ('motor', 'stoppuhr', 'malen') and dauer > len(x) / SR):

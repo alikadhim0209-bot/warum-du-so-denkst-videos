@@ -85,7 +85,9 @@ def mische(stimme, L, W, ziel=-14.0, abstand=4.5, senke=3.0, grund=True):
     e = ruf + bett; mitte = sosfiltfilt(butter(2, [350 / (SR / 2), 3600 / (SR / 2)], 'band', output='sos'), e, axis=0); e = e - mitte * (1 - lin(-senke * an))[:, None]
     zuviel = np.clip(huelle(e, 60) - (uniform_filter1d(maximum_filter1d(hv, N(.25)), N(.2)) - abstand), 0, 14) * an; ab = uniform_filter1d(maximum_filter1d(zuviel, N(.05)), N(.05)); e = e * lin(-ab)[:, None]
     m = v + e; g = 0.0
-    for _ in range(5): y = begrenzer(m * lin(g)); g += ziel - stumm(y)
+    still = np.abs(stimme).max() < 1e-5  # noch keine Aufnahme: Geraeusche im spaeteren Pegel lassen, nicht hochziehen
+    for _ in range(0 if still else 5): y = begrenzer(m * lin(g)); g += ziel - stumm(y)
+    if still: g = 1.0
     y = begrenzer(m * lin(g)); k = N(.02); y[:N(.003)] *= np.linspace(0, 1, N(.003))[:, None]; y[-k:] *= np.linspace(1, 0, k)[:, None]
     return y, dict(v=v, e=e, liste=liste, an=an, ab=ab, g=g)
 def messen(p):
@@ -105,5 +107,5 @@ if __name__ == '__main__':
     s, r = sf.read(ps); s = s if s.ndim == 1 else s.mean(1); s = s if r == SR else resample_poly(s, SR, r); L = json.load(open(pt)) if pt else print('keine ton.json: nur Stimme') or []; L = L if isinstance(L, list) else L['klaenge']; W = json.load(open(pz))['woerter'] if pz else []
     if a.sprache: L = umrechnen(L, W, json.load(open(finde(f'{src}/{f}{sp_}.json')))); W = []
     y, I = mische(s, L, W, abstand=a.abstand, grund=not a.ohne_grund); z = a.ziel or f'{HIER}/{f}{sp_}.mix.wav'; sf.write(z, {'effekte': I['e'], 'stimme': I['v']}.get(a.nur, y), SR, subtype='PCM_24'); i, lra, tp = messen(z); sp = I['an'] > .5; hv, he = huelle(I['v'], 400), huelle(I['e'], 400)
-    print(f'{os.path.relpath(z)}: {len(y) / SR:.2f} s, {len(I["liste"])} Klaenge | {i:.1f} LUFS, LRA {lra:.1f}, wahre Spitze {tp:.1f} dBTP | bei Sprache liegen die Geraeusche im Mittel {np.median((hv - he)[sp]):.0f} dB unter der Stimme, staerkste Absenkung {I["ab"].max():.1f} dB')
+    print(f'{os.path.relpath(z)}: {len(y) / SR:.2f} s, {len(I["liste"])} Klaenge | {i:.1f} LUFS, LRA {lra:.1f}, wahre Spitze {tp:.1f} dBTP | bei Sprache liegen die Geraeusche im Mittel {(np.median((hv - he)[sp]) if sp.any() else 0):.0f} dB unter der Stimme, staerkste Absenkung {I["ab"].max():.1f} dB')
     if a.bild: bild(y, I, z[:-4] + '.png')
