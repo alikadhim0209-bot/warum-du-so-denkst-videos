@@ -1,19 +1,19 @@
 # Rudolf Diesel, 29./30. September 1913 · Dossier
 
-**Ehrlich vorweg:** Die Webseiten waren in dieser Umgebung gesperrt. Ich habe nur die Zusammenfassungen und Auszüge aus der Suche gesehen, nicht die ganzen Seiten. Vor dem Hochladen bitte einmal die Seiten mit ★ öffnen.
+**Ehrlich vorweg:** Alle Angaben stehen auf „nur Suchauszug“. Keine Originalseite wurde gelesen, weil die Webseiten in dieser Umgebung gesperrt sind. Zweite Prüfung am 1.1.2027 über die Websuche. Seiten mit ★ nach der Freigabe öffnen.
 
 ## Was der Film sagt
 | Aussage | Quellen | Sicherheit |
 |---|---|---|
 | Dampfer Dresden, Antwerpen nach Harwich, Abend des 29.9.1913 | Wikipedia (Rudolf Diesel ★, SS Dresden 1896), history.com, Smithsonian | fest |
 | Abendessen an Bord, gegen 22 Uhr in die Kabine, Wecken um 6:15 Uhr bestellt | Wikipedia ★, history.com ★ | fest |
-| Kabine leer, Bett unbenutzt, Nachthemd bereitgelegt, Uhr vom Bett aus sichtbar | Wikipedia ★, New York Times 1913 (zitiert) | fest. Ob die Uhr hing oder lag, ist nicht überall gleich: im Bild, nicht im Text |
-| Hut und ordentlich gefalteter Mantel an Deck, hinten unter der Reling | Wikipedia ★, automotivehistory.org | fest |
+| Bett unbenutzt, Nachthemd bereitgelegt, Uhr vom Bett aus sichtbar | New York Times 1913 (zitiert bei Smithsonian ★), Historic Mysteries, Wikipedia ★ | fest. Wo die Uhr war, ist uneinheitlich (Haken, Nachttisch, Frisiertisch): nur im Bild, nicht im Text |
+| Hut und gefalteter Mantel an Deck, hinten unter der Reling | Historic Mysteries, automotivehistory.org, Air Cargo Week, Wikipedia ★ | fest |
 | Tage später findet die Besatzung des niederländischen Lotsenboots Coertsen einen Toten | Wikipedia ★, Tagesspiegel ★ | Datum schwankt (9. bis 11. Oktober), darum „Tage später“, im Bild „etwa zehn Tage später“ |
-| Nur Sachen aus den Taschen mitgenommen, Leiche blieb im Meer | Wikipedia ★, Tagesspiegel ★ | fest. Ob sie kurz an Bord war, ist umstritten: kommt im Film nicht vor |
+| Leiche nie untersucht: nur Sachen aus den Taschen geborgen, der Tote blieb im Meer und wurde nie selbst identifiziert | Wikipedia ★, Power & Motoryacht, Historic Mysteries | fest. Ob er kurz an Bord war, ist umstritten und kommt nicht vor |
 | Sachen: Pillendose, Brieftasche, Ausweis, Taschenmesser, Brillenetui | Wikipedia ★ | Listen schwanken leicht |
 | Sohn Eugen erkennt die Sachen | Wikipedia ★, Tagesspiegel ★ | fest |
-| Tasche für seine Frau Martha, erst in der folgenden Woche zu öffnen, darin Bargeld | Wikipedia ★, Time, Smithsonian, automotivehistory.org | fest. Die Summe ist umstritten (20.000 oder 200.000 Mark), darum nennt der Film keine. Dass die Konten fast leer waren, steht dort auch, kommt aber nicht vor |
+| Tasche für seine Frau, erst in der folgenden Woche öffnen, darin Bargeld | Time ★, The Lineup, Historic Mysteries, Wikipedia ★ | **unsicher:** Laut Suchauszug geht alles auf den Autor Greg Pahl zurück, also keine zwei unabhängigen Quellen. Im Film „es heißt“, im Bild „überliefert, nicht sicher belegt“. Summe umstritten (20.000 oder 200.000 Mark), wird nicht genannt |
 | Nichts bewiesen: Unfall, Selbsttötung oder Verbrechen | Smithsonian ★, Time, Wikipedia ★ | offen, so gesagt |
 
 ## Bewusst weggelassen
