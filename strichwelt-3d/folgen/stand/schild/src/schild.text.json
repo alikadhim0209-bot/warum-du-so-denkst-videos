@@ -1,0 +1,80 @@
+{
+ "titel": "Er baut heimlich ein AUTOBAHNSCHILD. Keiner MERKT es",
+ "thema": "Rudi (freundlich, verfährt sich immer) schraubt ein selbst gemaltes Schild an. Wird er erwischt? Dazu ein Polizist und zwei Männer vom Amt.",
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 0.9,
+ "held": {
+  "besetzung": {
+   "held": {
+    "krawatte": null,
+    "fliege": null,
+    "bart": null,
+    "brille": null,
+    "haar": "lockig",
+    "haarfarbe": "#b5532a",
+    "kleidung": "warnweste",
+    "farbe": "#ff8a1f",
+    "hose": "#3b4660"
+   }
+  }
+ },
+ "fakten": "Echt: Los Angeles, August 2001: Ein Künstler hängte verkleidet ein selbst gebautes Hinweisschild über die Autobahn, genau nach Vorschrift gebaut. Monatelang fiel es dem Amt nicht auf, dann stand es in der Zeitung. Das Schild blieb rund acht Jahre hängen (99percentinvisible.org, abc7.com, laist.com). Keine Namen, keine echten Straßennummern. Rudi, der Polizist und das Ende sind erfunden. In die Beschreibung: Bitte nie nachmachen, das ist gefährlich und verboten, falsche Schilder dem Amt melden.",
+ "saetze": [
+  {
+   "text": "Dieser Mann klettert über die Autobahn. Am helllichten Tag! Und schraubt ein falsches Schild an.",
+   "enno": "[tense] Dieser Mann klettert über die AUTOBAHN. Am HELLLICHTEN Tag! [whispers] Und schraubt ein FALSCHES Schild an.",
+   "bild": "Bild 1: Rudi mit Gesicht nah, Schweißtropfen, Schraubenschlüssel in der Fingerhand, unter ihm rauschen Laster durch. Haken-Schrift 2 s: WIRD ER ERWISCHT?"
+  },
+  {
+   "text": "Warum? Weil er sich hier immer verfährt. Jeden. Einzelnen. Tag. Die Ausfahrt steht nämlich nirgends. Kennst du auch so eine?",
+   "enno": "[annoyed] WARUM? Weil er sich hier immer VERFÄHRT. Jeden. Einzelnen. TAG. [dryly] Die Ausfahrt steht nämlich NIRGENDS. Kennst DU auch so eine?",
+   "bild": "Dreimal dieselbe Gabelung, jedes Mal anderes Wetter und Rudi genervter, am Ende sitzt ein Schaf auf dem Beifahrersitz."
+  },
+  {
+   "text": "Rudi ruft beim Amt an. Einmal. Zehnmal. „Bitte bleiben Sie dran.“ Er bleibt dran. Bis Weihnachten.",
+   "enno": "[calmly] Rudi ruft beim AMT an. Einmal. ZEHNMAL. „Bitte bleiben Sie dran.“ [dryly] Er bleibt dran. Bis WEIHNACHTEN.",
+   "bild": "Hörer in der Hand, Warteschleife als Musik, hinter ihm wechselt das Fenster von Sommer zu Schnee, Weihnachtsmütze wächst ihm auf."
+  },
+  {
+   "text": "Dann malt er das Schild eben selbst. Jeder Buchstabe auf den Millimeter. Sogar Dreck kommt drauf, damit es echt aussieht!",
+   "enno": "[mischievously] Dann malt er das Schild eben SELBST. Jeder Buchstabe auf den MILLIMETER. Sogar DRECK kommt drauf, damit es echt aussieht!",
+   "bild": "Garage nachts, Lineal, Pinsel, Zunge im Mundwinkel. Er pustet Staub drauf und schmiert mit dem Daumen."
+  },
+  {
+   "text": "Helm auf, Weste an, Leiter hoch. Da hält unten ein Polizeiauto. Rudi hört auf zu atmen. Das Fenster geht runter. „Na endlich macht das mal einer!“",
+   "enno": "[suspenseful] Helm auf, Weste an, LEITER hoch. Da hält unten ein POLIZEIAUTO. Rudi hört auf zu ATMEN. [calmly] Das Fenster geht runter. [excited] „NA ENDLICH macht das mal einer!“",
+   "bild": "Stärkster Moment, 5 bis 6 s: Alles wird still, nur das Blinklicht. Langsame Fahrt auf Rudis Gesicht, das Fenster surrt quälend langsam. Dann Daumen hoch vom Polizisten."
+  },
+  {
+   "text": "Eine Woche. Ein Monat. Neun Monate. Keiner merkt etwas! Nur komisch: Plötzlich findet jeder die Ausfahrt.",
+   "enno": "[whispers] Eine Woche. Ein Monat. NEUN Monate. KEINER merkt etwas! [amused] Nur komisch: Plötzlich findet JEDER die Ausfahrt.",
+   "bild": "Zeitraffer unter dem Schild, Autos biegen wie Perlen ab, Blätter, Schnee, Blüten. Rudi fährt jedes Mal pfeifend durch."
+  },
+  {
+   "text": "Dann verplappert sich ein Freund. In der Zeitung! Am nächsten Morgen stehen zwei Männer vom Amt unter dem Schild. Sie messen. Sie flüstern. Rudi schwitzt.",
+   "enno": "[shocked] Dann verplappert sich ein FREUND. In der ZEITUNG! [tense] Am nächsten Morgen stehen zwei Männer vom AMT unter dem Schild. Sie MESSEN. Sie FLÜSTERN. Rudi schwitzt.",
+   "bild": "Zeitung in beiden Händen, Augen darüber. Zwei Gutachter mit Maßband auf einer Hebebühne, Rudi versteckt sich hinter einem viel zu dünnen Baum."
+  },
+  {
+   "text": "In Los Angeles war das wirklich so. Da blieb das falsche Schild acht Jahre hängen!",
+   "enno": "[curious] In LOS ANGELES war das wirklich so. [excited] Da blieb das falsche Schild ACHT JAHRE hängen!",
+   "bild": "Höchstens 4 s: breite Autobahn mit Palmen, Nacht wird Tag, auf dem Schild baut ein Vogel jedes Jahr ein neues Nest, genau acht Nester."
+  },
+  {
+   "text": "„Das Schild bleibt“, sagt der Chef. „Es ist besser als unsere.“ Rudi fährt los. Ganz langsam. Er schaut nach oben. So schön. Und zack. Ausfahrt verpasst.",
+   "enno": "[dryly] „Das Schild BLEIBT“, sagt der Chef. „Es ist BESSER als unsere.“ [relieved] Rudi fährt los. Ganz langsam. Er schaut nach oben. [softly] So SCHÖN. [laughs] Und zack. Ausfahrt VERPASST.",
+   "bild": "Händedruck. Abendsonne, sein Schild spiegelt sich in seinen Augen, der Wagen rollt geradeaus vorbei. Letztes Bild: Rudis Gesicht im Rückspiegel, das Lächeln fällt herunter, hinten das Schild."
+  }
+ ],
+ "pruefung": {
+  "beweis": "Ali.Clips-Muster: Einer repariert selbst die Straße (Bürgermeister-Straße YT 361.000), neu: Wird er erwischt?",
+  "ein_satz": "Ein Mann hängt heimlich ein eigenes Schild über die Autobahn",
+  "sekunde_0_bis_3": "Dieser Mann klettert über die Autobahn. Er schraubt ein falsches Schild an!",
+  "wendung": "Das Schild darf bleiben, aber er schaut es so stolz an, dass er die Ausfahrt verpasst",
+  "allein_stark": "ja, kein Teil davor oder danach",
+  "blickwinkel": "Manchmal hilft der, der sich nicht ans Warten hält",
+  "ausloeser": "Verstanden fühlen: Jeder kennt so eine Ausfahrt"
+ }
+}
