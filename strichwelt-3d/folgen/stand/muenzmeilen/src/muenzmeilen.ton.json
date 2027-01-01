@@ -1,0 +1,1037 @@
+[
+ {
+  "wort": "Tim",
+  "nr": 1,
+  "versatz": 0,
+  "name": "raum-voegel_garten",
+  "laut": -27,
+  "dauer": 17.33
+ },
+ {
+  "wort": "und",
+  "nr": 3,
+  "versatz": -0.1,
+  "name": "alltag-amb_buero",
+  "laut": -27,
+  "dauer": 2.24
+ },
+ {
+  "wort": "Am",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "raum-voegel_garten",
+  "laut": -27,
+  "dauer": 24.39
+ },
+ {
+  "wort": "Mit",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "alltag-amb_buero",
+  "laut": -27,
+  "dauer": 4.8
+ },
+ {
+  "wort": "Dem",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "raum-voegel_garten",
+  "laut": -27,
+  "dauer": 5.97
+ },
+ {
+  "wort": "Bis",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "alltag-laufband_flaeschchen",
+  "laut": -24,
+  "dauer": 3.58
+ },
+ {
+  "wort": "Aber",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "raum-flugzeug_kabine",
+  "laut": -30,
+  "dauer": 10.35
+ },
+ {
+  "wort": "Der",
+  "nr": 4,
+  "versatz": 1.0,
+  "name": "raum-flugzeug_kabine",
+  "laut": -31,
+  "dauer": 3.98
+ },
+ {
+  "wort": "Tim",
+  "nr": 1,
+  "versatz": 0,
+  "name": "musik-froehlich_ukulele",
+  "laut": -25,
+  "dauer": 26.66
+ },
+ {
+  "wort": "Irgendwann",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "musik-schleich",
+  "laut": -22,
+  "dauer": 6.11
+ },
+ {
+  "wort": "Neue",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "musik-verspielt_1",
+  "laut": -21,
+  "dauer": 15.99
+ },
+ {
+  "wort": "Das",
+  "nr": 2,
+  "versatz": -0.1,
+  "name": "musik-spannung_1",
+  "laut": -21,
+  "dauer": 6.98
+ },
+ {
+  "wort": "Aber",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "musik-warm_1",
+  "laut": -27,
+  "dauer": 10.35
+ },
+ {
+  "wort": "Tim",
+  "nr": 1,
+  "versatz": 0.02,
+  "name": "mensch-held_kraft",
+  "laut": -13,
+  "optionen": {
+   "a": 0.33
+  }
+ },
+ {
+  "wort": "tausend",
+  "nr": 1,
+  "versatz": 0.07,
+  "name": "alltag-muenzen_rasseln",
+  "laut": -13,
+  "optionen": {
+   "a": 0.17
+  }
+ },
+ {
+  "wort": "Für",
+  "nr": 1,
+  "versatz": 0.1,
+  "name": "alltag-scheine_zaehlen",
+  "laut": -15,
+  "dauer": 0.9
+ },
+ {
+  "wort": "Und",
+  "nr": 1,
+  "versatz": -0.05,
+  "name": "effekt-wisch_schnell",
+  "laut": -15
+ },
+ {
+  "wort": "Und",
+  "nr": 1,
+  "versatz": 0.11,
+  "name": "effekt-thud",
+  "laut": -4,
+  "optionen": {
+   "a": 0.65
+  }
+ },
+ {
+  "wort": "Und",
+  "nr": 1,
+  "versatz": 0.15,
+  "name": "alltag-karton_muenzen_2",
+  "laut": -6
+ },
+ {
+  "wort": "dabei",
+  "nr": 1,
+  "versatz": -0.03,
+  "name": "effekt-kasse",
+  "laut": -11,
+  "optionen": {
+   "a": 0.05
+  },
+  "dauer": 1.1
+ },
+ {
+  "wort": "versteht",
+  "nr": 1,
+  "versatz": -0.03,
+  "name": "alltag-papier_leicht",
+  "laut": -15,
+  "optionen": {
+   "a": 0.21
+  }
+ },
+ {
+  "wort": "nichts",
+  "nr": 1,
+  "versatz": -0.03,
+  "name": "effekt-plopp",
+  "laut": -14,
+  "optionen": {
+   "a": 0.07
+  }
+ },
+ {
+  "wort": "Jeden",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "alltag-schritte_gras",
+  "laut": -6,
+  "optionen": {
+   "a": 1.5
+  },
+  "dauer": 0.86
+ },
+ {
+  "wort": "Jeden",
+  "nr": 1,
+  "versatz": 0.828,
+  "name": "alltag-karton_muenzen_2",
+  "laut": -8
+ },
+ {
+  "wort": "Jeden",
+  "nr": 1,
+  "versatz": 0.798,
+  "name": "effekt-thud",
+  "laut": -11,
+  "optionen": {
+   "a": 0.65
+  }
+ },
+ {
+  "wort": "Jeden",
+  "nr": 1,
+  "versatz": 0.979,
+  "name": "alltag-schritte_gras",
+  "laut": -6,
+  "optionen": {
+   "a": 2.5
+  },
+  "dauer": 0.86
+ },
+ {
+  "wort": "Jeden",
+  "nr": 1,
+  "versatz": 1.907,
+  "name": "alltag-karton_muenzen",
+  "laut": -7
+ },
+ {
+  "wort": "Jeden",
+  "nr": 1,
+  "versatz": 1.877,
+  "name": "effekt-thud",
+  "laut": -10,
+  "optionen": {
+   "a": 0.65
+  }
+ },
+ {
+  "wort": "Jeden",
+  "nr": 1,
+  "versatz": 2.058,
+  "name": "alltag-schritte_gras",
+  "laut": -6,
+  "optionen": {
+   "a": 3.5
+  },
+  "dauer": 0.86
+ },
+ {
+  "wort": "Jeden",
+  "nr": 1,
+  "versatz": 2.986,
+  "name": "alltag-karton_muenzen_2",
+  "laut": -6
+ },
+ {
+  "wort": "Jeden",
+  "nr": 1,
+  "versatz": 2.956,
+  "name": "effekt-thud",
+  "laut": -9,
+  "optionen": {
+   "a": 0.65
+  }
+ },
+ {
+  "wort": "Sein",
+  "nr": 1,
+  "versatz": -0.05,
+  "name": "mensch-held_kraft",
+  "laut": -16,
+  "optionen": {
+   "a": 0.33
+  },
+  "dauer": 0.6
+ },
+ {
+  "wort": "knackt",
+  "nr": 1,
+  "versatz": 0.05,
+  "name": "alltag-karotte_knackt",
+  "laut": -3,
+  "optionen": {
+   "a": 0.05
+  },
+  "dauer": 0.9,
+  "vorn": true
+ },
+ {
+  "wort": "knackt",
+  "nr": 1,
+  "versatz": 0.06,
+  "name": "effekt-crack",
+  "laut": -9,
+  "optionen": {
+   "a": 0.61
+  },
+  "dauer": 0.6
+ },
+ {
+  "wort": "Und",
+  "nr": 2,
+  "versatz": 0.15,
+  "name": "mensch-lachen_leise_mann",
+  "laut": -14
+ },
+ {
+  "wort": "nicht",
+  "nr": 1,
+  "versatz": -0.05,
+  "name": "effekt-whoosh_sanft",
+  "laut": -14
+ },
+ {
+  "wort": "nicht",
+  "nr": 1,
+  "versatz": 0.37,
+  "name": "alltag-karton_muenzen_2",
+  "laut": -6
+ },
+ {
+  "wort": "nicht",
+  "nr": 1,
+  "versatz": 0.34,
+  "name": "effekt-thud",
+  "laut": -9,
+  "optionen": {
+   "a": 0.65
+  }
+ },
+ {
+  "wort": "Er",
+  "nr": 2,
+  "versatz": 0,
+  "name": "alltag-putzwagen_quietscht",
+  "laut": -15,
+  "optionen": {
+   "a": 2.45
+  },
+  "dauer": 0.5
+ },
+ {
+  "wort": "Er",
+  "nr": 2,
+  "versatz": 0.62,
+  "name": "alltag-putzwagen_quietscht",
+  "laut": -16,
+  "optionen": {
+   "a": 2.45
+  },
+  "dauer": 0.5
+ },
+ {
+  "wort": "Er",
+  "nr": 2,
+  "versatz": -0.1,
+  "name": "alltag-kiste_rollt",
+  "laut": -4,
+  "optionen": {
+   "a": 3.9
+  },
+  "dauer": 1.3
+ },
+ {
+  "wort": "Er",
+  "nr": 2,
+  "versatz": 0.22,
+  "name": "alltag-muenzen_rasseln_2",
+  "laut": -16,
+  "optionen": {
+   "a": 0.07
+  }
+ },
+ {
+  "wort": "und",
+  "nr": 3,
+  "versatz": 0.244,
+  "name": "alltag-karton_muenzen_2",
+  "laut": -10
+ },
+ {
+  "wort": "und",
+  "nr": 3,
+  "versatz": 0.569,
+  "name": "alltag-karton_muenzen",
+  "laut": -12
+ },
+ {
+  "wort": "und",
+  "nr": 3,
+  "versatz": 0.894,
+  "name": "alltag-karton_muenzen_2",
+  "laut": -10
+ },
+ {
+  "wort": "und",
+  "nr": 3,
+  "versatz": 1.219,
+  "name": "alltag-karton_muenzen",
+  "laut": -12
+ },
+ {
+  "wort": "und",
+  "nr": 3,
+  "versatz": 1.544,
+  "name": "alltag-karton_muenzen_2",
+  "laut": -10
+ },
+ {
+  "wort": "wieder",
+  "nr": 1,
+  "versatz": 0.2,
+  "name": "effekt-stempel",
+  "laut": -9
+ },
+ {
+  "wort": "Am",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "alltag-schritte_gras",
+  "laut": -6,
+  "optionen": {
+   "a": 1.5
+  },
+  "dauer": 2.5
+ },
+ {
+  "wort": "Am",
+  "nr": 1,
+  "versatz": 0.32,
+  "name": "mensch-held_kraft",
+  "laut": -15,
+  "optionen": {
+   "a": 0.33
+  }
+ },
+ {
+  "wort": "mehr",
+  "nr": 1,
+  "versatz": 0.16,
+  "name": "alltag-karton_muenzen_2",
+  "laut": -12
+ },
+ {
+  "wort": "mehr",
+  "nr": 1,
+  "versatz": 0.26,
+  "name": "alltag-karton_muenzen",
+  "laut": -12
+ },
+ {
+  "wort": "mehr",
+  "nr": 1,
+  "versatz": 0.36,
+  "name": "alltag-karton_muenzen_2",
+  "laut": -12
+ },
+ {
+  "wort": "mehr",
+  "nr": 1,
+  "versatz": 0.46,
+  "name": "alltag-karton_muenzen",
+  "laut": -12
+ },
+ {
+  "wort": "mehr",
+  "nr": 1,
+  "versatz": 0.56,
+  "name": "alltag-karton_muenzen_2",
+  "laut": -12
+ },
+ {
+  "wort": "mehr",
+  "nr": 1,
+  "versatz": 0.66,
+  "name": "alltag-karton_muenzen",
+  "laut": -12
+ },
+ {
+  "wort": "Kisten",
+  "nr": 2,
+  "versatz": 0.22,
+  "name": "alltag-karotte_knackt",
+  "laut": -9,
+  "optionen": {
+   "a": 0.05
+  },
+  "dauer": 0.7
+ },
+ {
+  "wort": "fragt",
+  "nr": 1,
+  "versatz": 0.07,
+  "name": "mensch-schnauben_wut",
+  "laut": -13,
+  "optionen": {
+   "a": 0.05
+  }
+ },
+ {
+  "wort": "Tim",
+  "nr": 4,
+  "versatz": 0.35,
+  "name": "mensch-lachen_leise_mann",
+  "laut": -11
+ },
+ {
+  "wort": "grinst",
+  "nr": 1,
+  "versatz": 0.07,
+  "name": "effekt-glitzer",
+  "laut": -8,
+  "optionen": {
+   "a": 0.05
+  }
+ },
+ {
+  "wort": "hält",
+  "nr": 1,
+  "versatz": 0,
+  "name": "effekt-anstieg",
+  "laut": -16,
+  "optionen": {
+   "a": 0.9
+  },
+  "dauer": 2.22
+ },
+ {
+  "wort": "es",
+  "nr": 1,
+  "versatz": -0.03,
+  "name": "alltag-muenzen_rasseln",
+  "laut": -15,
+  "optionen": {
+   "a": 0.17
+  }
+ },
+ {
+  "wort": "aus",
+  "nr": 1,
+  "versatz": -0.03,
+  "name": "alltag-muenzen_rasseln_2",
+  "laut": -13,
+  "optionen": {
+   "a": 0.07
+  }
+ },
+ {
+  "wort": "Was",
+  "nr": 1,
+  "versatz": 0.01,
+  "name": "effekt-thud",
+  "laut": -5,
+  "optionen": {
+   "a": 0.65
+  }
+ },
+ {
+  "wort": "Was",
+  "nr": 1,
+  "versatz": 0.05,
+  "name": "alltag-karton_muenzen_2",
+  "laut": -7
+ },
+ {
+  "wort": "Tim",
+  "nr": 5,
+  "versatz": 0,
+  "name": "effekt-whoosh_sanft",
+  "laut": -15
+ },
+ {
+  "wort": "auf",
+  "nr": 2,
+  "versatz": -0.2,
+  "name": "effekt-anstieg",
+  "laut": -20,
+  "optionen": {
+   "a": 1.0
+  },
+  "dauer": 1.0
+ },
+ {
+  "wort": "Neue",
+  "nr": 1,
+  "versatz": 0.57,
+  "name": "alltag-muenzen_rasseln_2",
+  "laut": -10,
+  "optionen": {
+   "a": 0.07
+  }
+ },
+ {
+  "wort": "Neue",
+  "nr": 1,
+  "versatz": -0.03,
+  "name": "effekt-glitzer",
+  "laut": -5,
+  "optionen": {
+   "a": 0.05
+  }
+ },
+ {
+  "wort": "direkt",
+  "nr": 1,
+  "versatz": 0.07,
+  "name": "alltag-muenzen_rasseln",
+  "laut": -11,
+  "optionen": {
+   "a": 0.17
+  }
+ },
+ {
+  "wort": "Staat",
+  "nr": 1,
+  "versatz": 0.07,
+  "name": "effekt-kasse",
+  "laut": -15,
+  "optionen": {
+   "a": 0.05
+  },
+  "dauer": 0.9
+ },
+ {
+  "wort": "gleichen",
+  "nr": 1,
+  "versatz": -0.03,
+  "name": "effekt-plopp",
+  "laut": -11,
+  "optionen": {
+   "a": 0.07
+  }
+ },
+ {
+  "wort": "Versand",
+  "nr": 1,
+  "versatz": 0.05,
+  "name": "effekt-stempel",
+  "laut": -3
+ },
+ {
+  "wort": "Versand",
+  "nr": 1,
+  "versatz": 0.04,
+  "name": "effekt-wucht",
+  "laut": -12,
+  "dauer": 1.0
+ },
+ {
+  "wort": "gratis",
+  "nr": 1,
+  "versatz": 0.42,
+  "name": "mensch-schnauben_wut",
+  "laut": -12,
+  "optionen": {
+   "a": 0.05
+  }
+ },
+ {
+  "wort": "seine",
+  "nr": 1,
+  "versatz": -0.05,
+  "name": "effekt-wisch_schnell",
+  "laut": -14
+ },
+ {
+  "wort": "Kreditkarte",
+  "nr": 1,
+  "versatz": 0.02,
+  "name": "effekt-glitzer",
+  "laut": -5,
+  "optionen": {
+   "a": 0.05
+  }
+ },
+ {
+  "wort": "schenkt",
+  "nr": 1,
+  "versatz": -0.03,
+  "name": "effekt-plopp",
+  "laut": -9,
+  "optionen": {
+   "a": 0.07
+  }
+ },
+ {
+  "wort": "schenkt",
+  "nr": 1,
+  "versatz": 0.05,
+  "name": "effekt-flap",
+  "laut": -9,
+  "optionen": {
+   "a": 0.75
+  },
+  "dauer": 2.2
+ },
+ {
+  "wort": "die",
+  "nr": 3,
+  "versatz": 0.07,
+  "name": "alltag-papier_leicht",
+  "laut": -13,
+  "optionen": {
+   "a": 0.21
+  }
+ },
+ {
+  "wort": "Flugmeilen",
+  "nr": 1,
+  "versatz": 0.12,
+  "name": "alltag-papier_leicht",
+  "laut": -14,
+  "optionen": {
+   "a": 0.21
+  }
+ },
+ {
+  "wort": "Flugmeilen",
+  "nr": 1,
+  "versatz": 0.0,
+  "name": "effekt-ueberflug",
+  "laut": -20,
+  "optionen": {
+   "a": 0.9
+  },
+  "dauer": 1.0
+ },
+ {
+  "wort": "Mit",
+  "nr": 1,
+  "versatz": 0.3,
+  "name": "alltag-karton_muenzen",
+  "laut": -12
+ },
+ {
+  "wort": "die",
+  "nr": 4,
+  "versatz": 0,
+  "name": "alltag-kasse_piep",
+  "laut": -13
+ },
+ {
+  "wort": "wieder",
+  "nr": 2,
+  "versatz": 0,
+  "name": "effekt-anstieg",
+  "laut": -19,
+  "optionen": {
+   "a": 1.1
+  },
+  "dauer": 1.03
+ },
+ {
+  "wort": "Kosten",
+  "nr": 1,
+  "versatz": 0.1,
+  "name": "alltag-scheine_zaehlen",
+  "laut": -15,
+  "dauer": 0.45
+ },
+ {
+  "wort": "null",
+  "nr": 1,
+  "versatz": -0.03,
+  "name": "effekt-kasse",
+  "laut": -7,
+  "optionen": {
+   "a": 0.05
+  },
+  "dauer": 1.4
+ },
+ {
+  "wort": "Dem",
+  "nr": 1,
+  "versatz": -0.03,
+  "name": "alltag-muenzen_rasseln",
+  "laut": -15,
+  "optionen": {
+   "a": 0.17
+  }
+ },
+ {
+  "wort": "fällt",
+  "nr": 1,
+  "versatz": 0.9,
+  "name": "effekt-wisch_schnell",
+  "laut": -15
+ },
+ {
+  "wort": "auf",
+  "nr": 3,
+  "versatz": 0.28,
+  "name": "effekt-wucht",
+  "laut": -3,
+  "dauer": 1.2,
+  "vorn": true
+ },
+ {
+  "wort": "auf",
+  "nr": 3,
+  "versatz": 0.29,
+  "name": "alltag-karton_muenzen_2",
+  "laut": -5
+ },
+ {
+  "wort": "auf",
+  "nr": 3,
+  "versatz": 0.35,
+  "name": "mensch-schmerzensschrei_alter_mann",
+  "laut": -12,
+  "optionen": {
+   "a": 0.07
+  },
+  "dauer": 1.2
+ },
+ {
+  "wort": "Das",
+  "nr": 2,
+  "versatz": 0.1,
+  "name": "alltag-putzwagen_quietscht",
+  "laut": -17,
+  "optionen": {
+   "a": 2.45
+  },
+  "dauer": 0.5
+ },
+ {
+  "wort": "Das",
+  "nr": 2,
+  "versatz": 0,
+  "name": "alltag-kiste_rollt",
+  "laut": -5,
+  "optionen": {
+   "a": 3.9
+  },
+  "dauer": 2.1
+ },
+ {
+  "wort": "Leute",
+  "nr": 1,
+  "versatz": 0.17,
+  "name": "alltag-muenzen_rasseln_2",
+  "laut": -14,
+  "optionen": {
+   "a": 0.07
+  }
+ },
+ {
+  "wort": "USA",
+  "nr": 1,
+  "versatz": 0.1,
+  "name": "alltag-putzwagen_quietscht",
+  "laut": -18,
+  "optionen": {
+   "a": 2.45
+  },
+  "dauer": 0.5
+ },
+ {
+  "wort": "wirklich",
+  "nr": 1,
+  "versatz": 0,
+  "name": "alltag-karton_muenzen",
+  "laut": -13
+ },
+ {
+  "wort": "gemacht",
+  "nr": 1,
+  "versatz": 0,
+  "name": "mensch-lachen_leise_mann",
+  "laut": -15
+ },
+ {
+  "wort": "Bis",
+  "nr": 1,
+  "versatz": 0.5,
+  "name": "alltag-karton_muenzen_2",
+  "laut": -11
+ },
+ {
+  "wort": "Bis",
+  "nr": 1,
+  "versatz": 1.0,
+  "name": "alltag-karton_muenzen",
+  "laut": -11
+ },
+ {
+  "wort": "kommen",
+  "nr": 1,
+  "versatz": -0.03,
+  "name": "effekt-plopp",
+  "laut": -10,
+  "optionen": {
+   "a": 0.07
+  }
+ },
+ {
+  "wort": "ja",
+  "nr": 1,
+  "versatz": 0,
+  "name": "reel-metall_anstieg",
+  "laut": -17,
+  "optionen": {
+   "a": 0.9
+  },
+  "dauer": 1.42
+ },
+ {
+  "wort": "Schluss",
+  "nr": 1,
+  "versatz": -0.33,
+  "name": "alltag-knopf_gross",
+  "laut": -9
+ },
+ {
+  "wort": "Schluss",
+  "nr": 1,
+  "versatz": -0.23,
+  "name": "effekt-gitter",
+  "laut": -7,
+  "optionen": {
+   "a": 0.05
+  },
+  "dauer": 1.3
+ },
+ {
+  "wort": "Schluss",
+  "nr": 1,
+  "versatz": 0.0,
+  "name": "effekt-tuerkrach",
+  "laut": -3,
+  "vorn": true
+ },
+ {
+  "wort": "Aber",
+  "nr": 1,
+  "versatz": -0.05,
+  "name": "effekt-ueberflug",
+  "laut": -15,
+  "optionen": {
+   "a": 0.9
+  },
+  "dauer": 2.0
+ },
+ {
+  "wort": "Ans",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "raum-meer_moewen",
+  "laut": -13,
+  "dauer": 1.4
+ },
+ {
+  "wort": "Und",
+  "nr": 5,
+  "versatz": -0.1,
+  "name": "alltag-scheine_zaehlen",
+  "laut": -17,
+  "dauer": 1.4
+ },
+ {
+  "wort": "sitzt",
+  "nr": 2,
+  "versatz": 0,
+  "name": "effekt-anstieg",
+  "laut": -19,
+  "optionen": {
+   "a": 1.0
+  },
+  "dauer": 1.26
+ },
+ {
+  "wort": "Der",
+  "nr": 4,
+  "versatz": 0.0,
+  "name": "effekt-wucht",
+  "laut": -10,
+  "dauer": 0.9
+ },
+ {
+  "wort": "Der",
+  "nr": 4,
+  "versatz": 0.42,
+  "name": "alltag-muenzen_rasseln",
+  "laut": -12,
+  "optionen": {
+   "a": 0.17
+  }
+ },
+ {
+  "wort": "hab",
+  "nr": 1,
+  "versatz": 0.27,
+  "name": "alltag-muenzen_rasseln_2",
+  "laut": -16,
+  "optionen": {
+   "a": 0.07
+  }
+ },
+ {
+  "wort": "Knack",
+  "nr": 1,
+  "versatz": 0.01,
+  "name": "alltag-karotte_knackt",
+  "laut": -1,
+  "optionen": {
+   "a": 0.05
+  },
+  "dauer": 1.0,
+  "vorn": true
+ },
+ {
+  "wort": "Knack",
+  "nr": 1,
+  "versatz": 0.02,
+  "name": "effekt-crack",
+  "laut": -6,
+  "optionen": {
+   "a": 0.61
+  },
+  "dauer": 0.9
+ },
+ {
+  "wort": "Knack",
+  "nr": 1,
+  "versatz": 0.2,
+  "name": "alltag-karton_muenzen",
+  "laut": -10
+ }
+]

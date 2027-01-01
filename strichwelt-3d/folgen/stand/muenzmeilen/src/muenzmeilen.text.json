@@ -1,0 +1,57 @@
+{
+ "stimme": "de-DE-nur-elevenlabs-enno",
+ "nachlauf": 1.1,
+ "saetze": [
+  {
+   "text": "Tim kauft tausend Dollar. Für genau tausend Dollar. Und gewinnt dabei!",
+   "enno": "[excited] Tim kauft TAUSEND Dollar. Für genau TAUSEND Dollar. [shouting] Und GEWINNT dabei!"
+  },
+  {
+   "text": "Der Postbote versteht gar nichts. Jeden Tag schleppt er Kisten voller Münzen zu Tim. Sein Rücken knackt schon.",
+   "enno": "[confused] Der Postbote versteht GAR NICHTS. [exhausted] JEDEN Tag schleppt er KISTEN voller Münzen zu Tim. [painfully] Sein Rücken KNACKT schon."
+  },
+  {
+   "text": "Und Tim? Macht die Kisten nicht mal auf! Er karrt sie zur Bank und zahlt alles wieder ein.",
+   "enno": "[curious] Und TIM? [amazed] Macht die Kisten nicht mal AUF! [amused] Er karrt sie zur BANK und zahlt ALLES wieder ein."
+  },
+  {
+   "text": "Am nächsten Tag: noch mehr Kisten! „Sind Sie verrückt?“, fragt der Postbote. Tim grinst nur.",
+   "enno": "[excited] Am NÄCHSTEN Tag: noch MEHR Kisten! [shouting] „Sind Sie VERRÜCKT?“, [annoyed] fragt der Postbote. [mischievously] Tim GRINST nur."
+  },
+  {
+   "text": "Irgendwann hält der Postbote es nicht mehr aus. „Was soll das?“ Tim zeigt auf die Kisten. Neue Ein-Dollar-Münzen, direkt vom Staat. Zum gleichen Preis. Versand gratis!",
+   "enno": "[suspenseful] Irgendwann hält der Postbote es nicht MEHR aus. [angry] „Was SOLL das?“ [calm] Tim zeigt auf die KISTEN. [proudly] Neue EIN-DOLLAR-MÜNZEN, direkt vom STAAT. Zum GLEICHEN Preis. [excited] Versand GRATIS!"
+  },
+  {
+   "text": "Dann zeigt er seine Kreditkarte. „Und für jeden Dollar schenkt die mir Flugmeilen!“ Mit den Münzen zahlt er die Karte gleich wieder ab. Kosten: null. Dem Postboten fällt die Kiste auf den Fuß.",
+   "enno": "[mischievously] Dann zeigt er seine KREDITKARTE. [delighted] „Und für JEDEN Dollar schenkt die mir FLUGMEILEN!“ [quickly] Mit den Münzen zahlt er die Karte gleich wieder AB. [dryly] Kosten: NULL. [wincing] Dem Postboten fällt die Kiste auf den Fuß."
+  },
+  {
+   "text": "Das haben Leute in den USA wirklich gemacht. Bis jemand merkt: Die Münzen kommen ja alle zurück! 2011 ist Schluss damit.",
+   "enno": "[serious] Das haben Leute in den USA WIRKLICH gemacht. [suspenseful] Bis jemand MERKT: [amazed] Die Münzen kommen ja ALLE zurück! [firmly] 2011 ist SCHLUSS damit."
+  },
+  {
+   "text": "Aber da sitzt Tim schon im Flugzeug. Ans Meer! Und wer sitzt neben ihm? Der Postbote. „Ich hab mitbestellt“, sagt er. Knack!",
+   "enno": "[amused] Aber da sitzt Tim schon im FLUGZEUG. [happily] Ans MEER! [curious] Und WER sitzt neben ihm? [surprised] Der POSTBOTE. [proudly] „Ich hab MITBESTELLT“, [chuckles] sagt er. [shouting] KNACK!"
+  }
+ ],
+ "held": {
+  "besetzung": {
+   "held": {
+    "haar": "lockig",
+    "haarfarbe": "#9a5626",
+    "kleidung": "hemd",
+    "farbe": "#ff8a2b",
+    "knoepfe": 0,
+    "hose": "#fdf6f5",
+    "guertel": null,
+    "krawatte": null,
+    "bart": null,
+    "brille": null,
+    "brillensitz": "weg",
+    "schuhfarbe": "#26b6c6",
+    "saat": 0.3
+   }
+  }
+ }
+}
