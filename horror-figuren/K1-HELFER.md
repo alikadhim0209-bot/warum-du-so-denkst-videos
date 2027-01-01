@@ -56,3 +56,9 @@ Die MakeHuman-Seite ist gesperrt, darum holt `hol_daten_paket.py` die Daten aus 
 - Hände, die aus einem Schlitz oder Rand kommen, von Anfang an mit Unterarm bauen.
 - Farben von Augen, Haut und Kleidung gleich im Alarmlicht testen, rotes Licht färbt alles um.
 - Die Laufprüfung meldet auch bei 0 Schritten „bestanden“: immer auf die Schrittzahl sehen. `window.szenen` braucht Sekunden, keine Bildnummern.
+
+## Neu gelernt am 1.1. abends
+- Einzelne Zuckbilder sieht man auf Bögen nicht: `film/zuck.py` über alle Bilder laufen lassen.
+- Datei mit fester Datenmenge in zwei Durchgängen packen (rund 6900k bei 100 Sekunden), sonst über 95 MB.
+- Beim Schluss immer prüfen, was hinter dem Kopf steht, und dass der Schreck groß im Bild ist, nicht nur ein Lächeln.
+- Geht eine Hand aus dem Bild, muss ihr Schatten mit.

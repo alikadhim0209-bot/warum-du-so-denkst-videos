@@ -43,7 +43,7 @@ E = [
  (1.30,.45,'nah',[('arzt','Ihnen passiert hier nichts.','sanft',0),('schwester','Das hat er gestern auch gesagt.','tonlos',-.25)],
   '**6.** Er kommt dir sehr nah. Hinter ihm, unscharf, ihr Gesicht. Sie schaut wieder nach unten.',
   'Seine Hand liegt auf deiner Schulter, nur am Bildrand.','zu sanft','Piepen und Herz'),
- (1.30,1.75,'halb',[('arzt','Ganz ruhig. Augen zu.','wie ein Schlaflied',0)],
+ (1.30,1.60,'halb',[('arzt','Ganz ruhig. Augen zu.','wie ein Schlaflied',0)],
   '**5.** Das Bild wird weich, die Lider werden schwer und fallen zu. Dunkel. Ein Ruck geht durch den Tisch.',
   '–','müde','alles wird dumpf, im Dunkeln rollt etwas Schweres, Räder quietschen'),
  (1.55,.45,'weit',[('schwester','Wir haben uns nicht bewegt.','starr',0)],

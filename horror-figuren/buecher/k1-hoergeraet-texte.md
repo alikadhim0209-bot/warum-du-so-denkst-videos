@@ -12,4 +12,4 @@ Hättest du das zweite Gerät angefasst?
 **Erster Kommentar (anheften):**
 Schaut euch noch einmal nur die Ohren an der Wand an. Ab wann drehen sie sich?
 
-**Titelbild (1080 x 1920, Schrift DM Serif Display, frei nach OFL):** @LINK@
+**Titelbild (1080 x 1920, Schrift DM Serif Display, frei nach OFL):** https://raw.githubusercontent.com/alikadhim0209-bot/fertige-videos/3f684bb66b856db8fc7c974bdcc390c2f75397cf/horror-k1/hoergeraet-titelbild.jpg
