@@ -1,0 +1,998 @@
+[
+ {
+  "name": "raum-menge_murmelt",
+  "von": 0,
+  "bis": 4.35,
+  "laut": -27,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "raum-klasse_still",
+  "von": 4.35,
+  "bis": 6.74,
+  "laut": -28,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "alltag-amb_buero",
+  "von": 6.74,
+  "bis": 18.99,
+  "laut": -28,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "effekt-hiss",
+  "von": 18.99,
+  "bis": 23.24,
+  "laut": -30,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "raum-voegel_garten",
+  "von": 23.24,
+  "bis": 24.93,
+  "laut": -22,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "alltag-amb_buero",
+  "von": 24.93,
+  "bis": 30.64,
+  "laut": -28,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "raum-menge_murmelt",
+  "von": 30.64,
+  "bis": 38.39,
+  "laut": -30,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "raum-klasse_still",
+  "von": 38.39,
+  "bis": 46.63,
+  "laut": -29,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "alltag-amb_wohnung",
+  "von": 46.63,
+  "bis": 53.3,
+  "laut": -28,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "raum-klasse_still",
+  "von": 53.3,
+  "bis": 64.93,
+  "laut": -27,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "alltag-amb_wohnung",
+  "von": 64.93,
+  "bis": 74.05,
+  "laut": -29,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "alltag-amb_flur",
+  "von": 74.05,
+  "bis": 80.14,
+  "laut": -26,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "effekt-wind",
+  "von": 80.14,
+  "bis": 88.17,
+  "laut": -31,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "musik-blaskapelle_tusch",
+  "von": 0,
+  "bis": 4.3,
+  "laut": -17,
+  "ein": 0.02,
+  "aus": 0.1
+ },
+ {
+  "name": "musik-schleich",
+  "von": 4.45,
+  "bis": 18.99,
+  "laut": -23,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "musik-verspielt_1",
+  "von": 18.99,
+  "bis": 24.93,
+  "laut": -22,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "musik-spiel_energie",
+  "von": 24.93,
+  "bis": 30.64,
+  "laut": -21,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "musik-spannung_1",
+  "von": 30.64,
+  "bis": 42.65,
+  "laut": -22,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "musik-spannung_1",
+  "von": 43.5,
+  "bis": 44.95,
+  "laut": -22,
+  "ein": 0.08,
+  "aus": 0.2,
+  "optionen": {
+   "a": 6
+  }
+ },
+ {
+  "name": "musik-warm_1",
+  "von": 46.63,
+  "bis": 53.3,
+  "laut": -21,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "musik-schleich",
+  "von": 53.3,
+  "bis": 60.08,
+  "laut": -23,
+  "ein": 0.08,
+  "aus": 0.2,
+  "optionen": {
+   "a": 8
+  }
+ },
+ {
+  "name": "musik-traurig_1",
+  "von": 62.91,
+  "bis": 68.76,
+  "laut": -22,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "musik-schleich",
+  "von": 68.76,
+  "bis": 72.45,
+  "laut": -22,
+  "ein": 0.08,
+  "aus": 0.2,
+  "optionen": {
+   "a": 14
+  }
+ },
+ {
+  "name": "musik-marsch",
+  "von": 74.05,
+  "bis": 76.72,
+  "laut": -18,
+  "ein": 0.04,
+  "aus": 0.08
+ },
+ {
+  "name": "musik-spannung_1",
+  "von": 78.6,
+  "bis": 80.34,
+  "laut": -21,
+  "ein": 0.08,
+  "aus": 0.2,
+  "optionen": {
+   "a": 10
+  }
+ },
+ {
+  "name": "musik-verspielt_1",
+  "von": 86.23,
+  "bis": 88.17,
+  "laut": -16,
+  "ein": 0.05,
+  "aus": 0.3
+ },
+ {
+  "wort": "Der",
+  "nr": 1,
+  "versatz": -0.001,
+  "name": "effekt-tada",
+  "laut": -11,
+  "seed": 0,
+  "dauer": 1.6,
+  "aus": 0.4
+ },
+ {
+  "wort": "Orden",
+  "nr": 1,
+  "versatz": -0.0,
+  "name": "effekt-ding",
+  "laut": -11,
+  "seed": 0,
+  "dauer": 1.0,
+  "aus": 0.4
+ },
+ {
+  "wort": "Zwanzig",
+  "nr": 1,
+  "versatz": -0.445,
+  "name": "mensch-applaus_menge",
+  "laut": -9,
+  "seed": 0,
+  "dauer": 1.97,
+  "aus": 0.15
+ },
+ {
+  "wort": "Zwanzig",
+  "nr": 1,
+  "versatz": -0.112,
+  "name": "effekt-plopp",
+  "laut": -7,
+  "seed": 0,
+  "vorn": true
+ },
+ {
+  "wort": "einer",
+  "nr": 1,
+  "versatz": -0.338,
+  "name": "alltag-stuhl_knarrt",
+  "laut": -11,
+  "seed": 0
+ },
+ {
+  "wort": "Paco",
+  "nr": 1,
+  "versatz": -0.215,
+  "name": "effekt-plopp_2",
+  "laut": -6,
+  "seed": 0,
+  "vorn": true
+ },
+ {
+  "wort": "Sag",
+  "nr": 1,
+  "versatz": 0.142,
+  "name": "alltag-tasse_ab",
+  "laut": -11,
+  "seed": 0
+ },
+ {
+  "wort": "Kollege",
+  "nr": 1,
+  "versatz": -0.057,
+  "name": "alltag-stuhl_rollt",
+  "laut": -14,
+  "seed": 0,
+  "dauer": 0.7,
+  "aus": 0.2
+ },
+ {
+  "wort": "morgen",
+  "nr": 1,
+  "versatz": -0.341,
+  "name": "alltag-papier_schwer",
+  "laut": -6,
+  "seed": 0
+ },
+ {
+  "wort": "Übermorgen",
+  "nr": 1,
+  "versatz": -0.341,
+  "name": "alltag-papier_schwer",
+  "laut": -6,
+  "seed": 1
+ },
+ {
+  "wort": "Wann",
+  "nr": 1,
+  "versatz": -0.15,
+  "name": "effekt-whoosh_sanft",
+  "laut": -14,
+  "seed": 0
+ },
+ {
+  "wort": "sagst",
+  "nr": 1,
+  "versatz": -0.0,
+  "name": "effekt-ding",
+  "laut": -14,
+  "seed": 0,
+  "dauer": 0.8,
+  "aus": 0.3
+ },
+ {
+  "wort": "Im",
+  "nr": 1,
+  "versatz": -0.128,
+  "name": "alltag-schritte_stein",
+  "laut": -14,
+  "seed": 0,
+  "dauer": 0.6,
+  "aus": 0.1
+ },
+ {
+  "wort": "eigentlich",
+  "nr": 1,
+  "versatz": -0.161,
+  "name": "alltag-stuhl_knarrt_2",
+  "laut": -14,
+  "seed": 0
+ },
+ {
+  "wort": "drüben",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "effekt-whoosh_sanft",
+  "laut": -8,
+  "seed": 0
+ },
+ {
+  "wort": "drüben",
+  "nr": 1,
+  "versatz": 0.012,
+  "name": "effekt-boing",
+  "laut": -11,
+  "seed": 0
+ },
+ {
+  "wort": "Und",
+  "nr": 1,
+  "versatz": -0.179,
+  "name": "alltag-rad_quietscht_1",
+  "laut": -8,
+  "seed": 0,
+  "dauer": 1.0,
+  "aus": 0.1
+ },
+ {
+  "wort": "Wasserwerk",
+  "nr": 2,
+  "versatz": -0.043,
+  "name": "effekt-metal",
+  "laut": -11,
+  "seed": 0,
+  "dauer": 0.7,
+  "aus": 0.2
+ },
+ {
+  "wort": "Der",
+  "nr": 2,
+  "versatz": -0.05,
+  "name": "effekt-whoosh_sanft",
+  "laut": -8,
+  "seed": 0
+ },
+ {
+  "wort": "Der",
+  "nr": 2,
+  "versatz": 0.062,
+  "name": "effekt-boing",
+  "laut": -11,
+  "seed": 1
+ },
+ {
+  "wort": "Also",
+  "nr": 1,
+  "versatz": 0.012,
+  "name": "effekt-boing",
+  "laut": -7,
+  "seed": 0
+ },
+ {
+  "wort": "keiner",
+  "nr": 1,
+  "versatz": -0.112,
+  "name": "effekt-plopp",
+  "laut": -9,
+  "seed": 0
+ },
+ {
+  "wort": "Ein",
+  "nr": 1,
+  "versatz": 0.0,
+  "name": "effekt-anstieg",
+  "laut": -17,
+  "seed": 0,
+  "dauer": 2.26
+ },
+ {
+  "wort": "Ein",
+  "nr": 1,
+  "versatz": -0.241,
+  "name": "alltag-papier_schwer",
+  "laut": -5,
+  "seed": 0
+ },
+ {
+  "wort": "Zwei",
+  "nr": 1,
+  "versatz": -0.241,
+  "name": "alltag-papier_schwer",
+  "laut": -5,
+  "seed": 0
+ },
+ {
+  "wort": "Sechs",
+  "nr": 1,
+  "versatz": -0.477,
+  "name": "alltag-papier_leicht",
+  "laut": -6,
+  "seed": 0
+ },
+ {
+  "wort": "Sechs",
+  "nr": 1,
+  "versatz": -0.357,
+  "name": "alltag-papier_leicht",
+  "laut": -6,
+  "seed": 1
+ },
+ {
+  "wort": "Sechs",
+  "nr": 1,
+  "versatz": -0.237,
+  "name": "alltag-papier_leicht",
+  "laut": -6,
+  "seed": 2
+ },
+ {
+  "wort": "Sechs",
+  "nr": 1,
+  "versatz": -0.117,
+  "name": "alltag-papier_leicht",
+  "laut": -6,
+  "seed": 3
+ },
+ {
+  "wort": "Sechs",
+  "nr": 1,
+  "versatz": 0.212,
+  "name": "effekt-wucht",
+  "laut": -7,
+  "seed": 0,
+  "dauer": 1.0,
+  "vorn": true,
+  "aus": 0.4
+ },
+ {
+  "wort": "seinem",
+  "nr": 1,
+  "versatz": -0.087,
+  "name": "alltag-schritte_stein",
+  "laut": -11,
+  "seed": 0,
+  "dauer": 1.6,
+  "aus": 0.3
+ },
+ {
+  "wort": "wächst",
+  "nr": 1,
+  "versatz": -0.488,
+  "name": "effekt-creak",
+  "laut": -7,
+  "seed": 0,
+  "dauer": 1.02,
+  "aus": 0.1
+ },
+ {
+  "wort": "wächst",
+  "nr": 1,
+  "versatz": 0.088,
+  "name": "effekt-plopp",
+  "laut": -9,
+  "seed": 0
+ },
+ {
+  "wort": "Decke",
+  "nr": 1,
+  "versatz": -0.038,
+  "name": "effekt-wucht",
+  "laut": -9,
+  "seed": 0,
+  "dauer": 0.7,
+  "aus": 0.3
+ },
+ {
+  "wort": "Decke",
+  "nr": 1,
+  "versatz": 0.085,
+  "name": "effekt-plopp_2",
+  "laut": -7,
+  "seed": 0
+ },
+ {
+  "wort": "Decke.",
+  "nr": 1,
+  "versatz": 0.261,
+  "name": "alltag-papier_schwer",
+  "laut": -6,
+  "seed": 0
+ },
+ {
+  "wort": "Decke.",
+  "nr": 1,
+  "versatz": -0.099,
+  "name": "alltag-papier_schwer",
+  "laut": -6,
+  "seed": 1
+ },
+ {
+  "wort": "die",
+  "nr": 1,
+  "versatz": -0.23,
+  "name": "alltag-papier_schwer",
+  "laut": -6,
+  "seed": 2
+ },
+ {
+  "wort": "bis",
+  "nr": 1,
+  "versatz": -0.179,
+  "name": "alltag-papier_schwer",
+  "laut": -6,
+  "seed": 3
+ },
+ {
+  "wort": "Gehalt",
+  "nr": 1,
+  "versatz": -0.081,
+  "name": "effekt-kasse",
+  "laut": -9,
+  "seed": 0,
+  "dauer": 1.0,
+  "aus": 0.3
+ },
+ {
+  "wort": "Orden",
+  "nr": 2,
+  "versatz": -0.0,
+  "name": "effekt-ding",
+  "laut": -13,
+  "seed": 0,
+  "dauer": 0.9,
+  "aus": 0.3
+ },
+ {
+  "wort": "greift",
+  "nr": 1,
+  "versatz": 0.278,
+  "name": "alltag-holz_klopf",
+  "laut": -9,
+  "seed": 0
+ },
+ {
+  "wort": "Telefon",
+  "nr": 1,
+  "versatz": -0.024,
+  "name": "110-freizeichen",
+  "laut": -12,
+  "seed": 0,
+  "dauer": 1.1,
+  "aus": 0.1
+ },
+ {
+  "wort": "Paco",
+  "nr": 4,
+  "versatz": -0.2,
+  "name": "effekt-whoosh_sanft",
+  "laut": -13,
+  "seed": 0
+ },
+ {
+  "wort": "Stille",
+  "nr": 1,
+  "versatz": -0.038,
+  "name": "effekt-wucht",
+  "laut": -10,
+  "seed": 0,
+  "dauer": 0.7,
+  "aus": 0.3
+ },
+ {
+  "wort": "Noch",
+  "nr": 1,
+  "versatz": 0.0,
+  "name": "alltag-uhr_tickt",
+  "laut": -9,
+  "seed": 0,
+  "dauer": 1.6,
+  "aus": 0.1
+ },
+ {
+  "wort": "Noch",
+  "nr": 1,
+  "versatz": -0.028,
+  "name": "alltag-schritte_stein",
+  "laut": -13,
+  "seed": 0,
+  "dauer": 0.5,
+  "aus": 0.1
+ },
+ {
+  "wort": "sitzt",
+  "nr": 1,
+  "versatz": -0.5,
+  "name": "alltag-buchseite",
+  "laut": -6,
+  "seed": 0
+ },
+ {
+  "wort": "Sessel",
+  "nr": 1,
+  "versatz": -0.161,
+  "name": "alltag-stuhl_knarrt_2",
+  "laut": -11,
+  "seed": 0
+ },
+ {
+  "wort": "Um",
+  "nr": 1,
+  "versatz": 0.1,
+  "name": "effekt-whoosh_sanft",
+  "laut": -12,
+  "seed": 0
+ },
+ {
+  "wort": "Dach",
+  "nr": 1,
+  "versatz": -0.7,
+  "name": "alltag-buchseite",
+  "laut": -6,
+  "seed": 1
+ },
+ {
+  "wort": "habe",
+  "nr": 1,
+  "versatz": -0.012,
+  "name": "effekt-plopp",
+  "laut": -12,
+  "seed": 0
+ },
+ {
+  "wort": "gelesen",
+  "nr": 1,
+  "versatz": 0.15,
+  "name": "effekt-whoosh_sanft",
+  "laut": -11,
+  "seed": 0
+ },
+ {
+  "wort": "gelesen",
+  "nr": 1,
+  "versatz": 0.518,
+  "name": "alltag-holz_klopf",
+  "laut": -4,
+  "seed": 0,
+  "vorn": true
+ },
+ {
+  "wort": "gelesen",
+  "nr": 1,
+  "versatz": 0.442,
+  "name": "effekt-boing",
+  "laut": -7,
+  "seed": 0
+ },
+ {
+  "wort": "Gericht",
+  "nr": 1,
+  "versatz": -0.079,
+  "name": "alltag-rad_quietscht_1",
+  "laut": -14,
+  "seed": 0,
+  "dauer": 0.6,
+  "aus": 0.2
+ },
+ {
+  "wort": "war",
+  "nr": 1,
+  "versatz": -0.022,
+  "name": "alltag-holz_klopf",
+  "laut": -10,
+  "seed": 0
+ },
+ {
+  "wort": "nichts",
+  "nr": 1,
+  "versatz": -0.215,
+  "name": "effekt-plopp_2",
+  "laut": -12,
+  "seed": 0
+ },
+ {
+  "wort": "ihm",
+  "nr": 1,
+  "versatz": 0.199,
+  "name": "alltag-auktion_hammer",
+  "laut": -2,
+  "seed": 0,
+  "vorn": true
+ },
+ {
+  "wort": "Siebenundzwanzigtausend",
+  "nr": 1,
+  "versatz": -0.75,
+  "name": "effekt-anstieg",
+  "laut": -16,
+  "seed": 0,
+  "dauer": 0.9
+ },
+ {
+  "wort": "Siebenundzwanzigtausend",
+  "nr": 1,
+  "versatz": 0.062,
+  "name": "effekt-wucht",
+  "laut": -5,
+  "seed": 0,
+  "dauer": 1.2,
+  "vorn": true,
+  "aus": 0.4
+ },
+ {
+  "wort": "zahlen",
+  "nr": 1,
+  "versatz": -0.081,
+  "name": "effekt-kasse",
+  "laut": -9,
+  "seed": 0,
+  "dauer": 1.0,
+  "aus": 0.3
+ },
+ {
+  "wort": "ganzes",
+  "nr": 1,
+  "versatz": -0.08,
+  "name": "alltag-papier_schieben",
+  "laut": -6,
+  "seed": 0
+ },
+ {
+  "wort": "Jahresgehalt",
+  "nr": 1,
+  "versatz": 0.22,
+  "name": "alltag-papier_schieben",
+  "laut": -7,
+  "seed": 1
+ },
+ {
+  "wort": "Orden",
+  "nr": 3,
+  "versatz": -0.0,
+  "name": "effekt-ding",
+  "laut": -14,
+  "seed": 0,
+  "dauer": 0.9,
+  "aus": 0.3
+ },
+ {
+  "wort": "geht",
+  "nr": 1,
+  "versatz": -0.707,
+  "name": "alltag-schublade_auf",
+  "laut": -6,
+  "seed": 0
+ },
+ {
+  "wort": "zurück",
+  "nr": 1,
+  "versatz": 0.007,
+  "name": "effekt-metal",
+  "laut": -10,
+  "seed": 0,
+  "dauer": 0.5,
+  "aus": 0.2
+ },
+ {
+  "wort": "Schublade",
+  "nr": 1,
+  "versatz": -0.4,
+  "name": "alltag-schublade_zu",
+  "laut": -3,
+  "seed": 0,
+  "vorn": true
+ },
+ {
+  "wort": "Bleibt",
+  "nr": 1,
+  "versatz": -0.058,
+  "name": "alltag-seufzer_mann",
+  "laut": -12,
+  "seed": 0
+ },
+ {
+  "wort": "hätte",
+  "nr": 1,
+  "versatz": -0.2,
+  "name": "effekt-whoosh_sanft",
+  "laut": -14,
+  "seed": 0
+ },
+ {
+  "wort": "Pacos",
+  "nr": 1,
+  "versatz": 0.05,
+  "name": "effekt-ding",
+  "laut": -6,
+  "seed": 0,
+  "dauer": 1.0,
+  "vorn": true,
+  "aus": 0.4
+ },
+ {
+  "wort": "Der",
+  "nr": 7,
+  "versatz": -0.137,
+  "name": "alltag-schritte_stein",
+  "laut": -6,
+  "seed": 0,
+  "dauer": 2.67,
+  "aus": 0.1
+ },
+ {
+  "wort": "klopft",
+  "nr": 1,
+  "versatz": -0.075,
+  "name": "alltag-klopf_innen",
+  "laut": -3,
+  "seed": 0,
+  "vorn": true
+ },
+ {
+  "wort": "Nichts",
+  "nr": 2,
+  "versatz": 0.0,
+  "name": "alltag-uhr_tickt",
+  "laut": -14,
+  "seed": 0,
+  "dauer": 0.7,
+  "aus": 0.1
+ },
+ {
+  "wort": "klopft",
+  "nr": 2,
+  "versatz": -0.001,
+  "name": "alltag-faust_tuer",
+  "laut": -2,
+  "seed": 0,
+  "vorn": true
+ },
+ {
+  "wort": "mal",
+  "nr": 2,
+  "versatz": -0.3,
+  "name": "effekt-anstieg",
+  "laut": -14,
+  "seed": 0,
+  "dauer": 1.19
+ },
+ {
+  "wort": "reißt",
+  "nr": 1,
+  "versatz": 0.149,
+  "name": "effekt-tuerkrach",
+  "laut": -3,
+  "seed": 0,
+  "vorn": true
+ },
+ {
+  "wort": "leerer",
+  "nr": 1,
+  "versatz": -0.438,
+  "name": "alltag-stuhl_knarrt",
+  "laut": -7,
+  "seed": 0
+ },
+ {
+  "wort": "Stuhl",
+  "nr": 1,
+  "versatz": -0.438,
+  "name": "effekt-creak",
+  "laut": -10,
+  "seed": 0,
+  "dauer": 0.9,
+  "aus": 0.3
+ },
+ {
+  "wort": "viel",
+  "nr": 1,
+  "versatz": -0.204,
+  "name": "alltag-metall_wischen",
+  "laut": -11,
+  "seed": 0,
+  "dauer": 0.7,
+  "aus": 0.2
+ },
+ {
+  "wort": "Staub",
+  "nr": 1,
+  "versatz": 0.314,
+  "name": "mensch-husten_kurz",
+  "laut": -9,
+  "seed": 0
+ },
+ {
+  "wort": "Und",
+  "nr": 5,
+  "versatz": 0.1,
+  "name": "effekt-whoosh_sanft",
+  "laut": -10,
+  "seed": 0
+ },
+ {
+  "wort": "großer",
+  "nr": 1,
+  "versatz": 0.062,
+  "name": "effekt-wucht",
+  "laut": -8,
+  "seed": 0,
+  "dauer": 1.0,
+  "aus": 0.4
+ },
+ {
+  "wort": "Kaktus",
+  "nr": 2,
+  "versatz": -0.135,
+  "name": "effekt-plopp_2",
+  "laut": -6,
+  "seed": 0
+ },
+ {
+  "wort": "Kaktus",
+  "nr": 2,
+  "versatz": 0.068,
+  "name": "effekt-plopp",
+  "laut": -6,
+  "seed": 1
+ },
+ {
+  "wort": "Kaktus",
+  "nr": 2,
+  "versatz": 0.065,
+  "name": "effekt-plopp_2",
+  "laut": -6,
+  "seed": 2
+ },
+ {
+  "wort": "Kaktus",
+  "nr": 2,
+  "versatz": 0.268,
+  "name": "effekt-plopp",
+  "laut": -6,
+  "seed": 3
+ },
+ {
+  "wort": "Kaktus",
+  "nr": 2,
+  "versatz": 0.462,
+  "name": "effekt-boing",
+  "laut": -8,
+  "seed": 0
+ }
+]
