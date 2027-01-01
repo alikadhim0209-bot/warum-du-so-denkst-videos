@@ -12,12 +12,16 @@ T.teppich('turm_sturm', t(3), T.SZ[3][1], -35, auf=.3, ab=.4, lo=90, hi=4500); T
 T.teppich('wind', t(11), T.SZ[11][1], -37, auf=.3, ab=.5, von=5, hi=2500); T.teppich('drone_dunkel', t(11, .3), T.SZ[11][1], -38, auf=1.0, ab=.4, von=3, hoch=4)
 T.teppich('turm_sturm', t(12), t(12, 1.45), -27, auf=.15, ab=.45, lo=90, hi=4500, von=6); T.teppich('wind', t(12, 2.9), T.SZ[12][1], -33, auf=.5, ab=.3, von=8, hi=2500)
 T.teppich('turm_sturm', t(18), T.SZ[18][1], -26, auf=.2, ab=.3, lo=90, hi=5000, von=10); T.teppich('wind', t(23), T.SZ[23][1], -42, auf=.8, ab=.9, von=12, hi=1800)
-# ---- Herz ab E4, langsam lauter; in E16 schlaegt es im Takt seines Fingers
-H0, H1, H2 = a('du2'), t(16), t(17)
-T.teppich('mensch-herzrasen_handy', H0, t(12), -40, auf=1.5, ab=.6, hoch=5); T.teppich('mensch-herzrasen_handy', t(13), T.SZ[14][1] - .7, -39, auf=.6, ab=.3); T.teppich('mensch-herzrasen_handy', t(15, 1.2), H1, -36, auf=.8, ab=.3)
-T.teppich('mensch-herzrasen_handy', H2, T.SZ[17][1], -35, auf=.3, ab=.3, hoch=4); T.teppich('mensch-herzrasen_handy', t(19), t(21, .3), -37, auf=.4, ab=.25, hoch=6)
-n = 0
-while .82*n < T.SZ[16][1] - t(16) - .15: T.setz('herzschlag_handy', 16, .82*n, -37, nr=2.05, d=.55); T.setz('turm_klopfen', 16, .82*n, -35 if n else -30, nr=1.34, d=.3); n += 1
+# ---- Herz ab E4, Schlag fuer Schlag (Regel 16 in zentrale/bewegung.md: in den Sprechpausen laut und vorn, mit der Angst schneller, danach ruhiger); unter Saetzen leise
+def herz(t0, t1, a0, a1, laut):   # a0 -> a1 = Abstand der Schlaege am Anfang und Ende
+    x = t0
+    while x < t1 - .2:
+        ab = a0 + (a1 - a0)*(x - t0)/(t1 - t0); nah = min([max(p - x - .3, x - q, 0) for p, q, _ in T.sz]); T.setz('herzschlag_handy', 1, x - t(1), -43 + (laut + 43)*min(1, nah/.3), nr=2.05, d=round(min(.55, ab), 2)); x += ab
+herz(a('du2'), t(8), .88, .76, -27); herz(t(8), t(12), .74, .62, -25); herz(t(13), T.SZ[14][1] - .55, .46, .60, -24); herz(t(15, 1.2), t(16) - .1, .43, .56, -23)
+herz(t(17), T.SZ[17][1], .66, .54, -25); herz(t(19), t(20), .58, .52, -25); herz(t(20), t(21, .3), .52, .42, -28)
+n = 0   # E16: im Takt seines Fingers
+while .82*n < T.SZ[16][1] - t(16) - .15:
+    x = t(16, .82*n); nah = min([max(p - x - .3, x - q, 0) for p, q, _ in T.sz]); T.setz('herzschlag_handy', 16, .82*n, -43 + 18*min(1, nah/.3), nr=2.05, d=.55); T.setz('turm_klopfen', 16, .82*n, -35 if n else -30, nr=1.34, d=.3); n += 1
 # ---- E1 bis E3
 T.schreck(1, 0.0, [('schreck_schlag_2', None, 0, 1.2), ('klopfen', 1.24, 0, .3), ('faust_tuer_1', None, 0, .4)], .72, weg=.6, laut=[.6, 1.3, .7])
 for s, l, nr in [(.26, -15, .60), (.52, -15, 1.24)]: T.setz('klopfen', 1, s, l, nr=nr, d=.3, pan=.1)
