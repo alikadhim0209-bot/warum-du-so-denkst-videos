@@ -1,0 +1,1271 @@
+[
+{
+"name": "r_bach",
+"von": 0,
+"bis": 6.508,
+"laut": -20
+},
+{
+"name": "r_voegel",
+"von": 0,
+"bis": 14.599,
+"laut": -20
+},
+{
+"name": "r_menge",
+"von": 14.599,
+"bis": 36.669,
+"laut": -25
+},
+{
+"name": "r_grillen",
+"von": 36.669,
+"bis": 42.679,
+"laut": -17
+},
+{
+"name": "r_bach",
+"von": 36.669,
+"bis": 42.699,
+"laut": -22,
+"seed": 1
+},
+{
+"name": "r_voegel",
+"von": 42.679,
+"bis": 71.833,
+"laut": -20,
+"seed": 1
+},
+{
+"name": "r_bach",
+"von": 47.988,
+"bis": 71.833,
+"laut": -21,
+"seed": 2
+},
+{
+"name": "m_schleich",
+"laut": -18,
+"t": 0.3,
+"dauer": 6.158,
+"aus": 0.2
+},
+{
+"name": "m_warm",
+"laut": -19,
+"t": 6.458,
+"dauer": 4.913,
+"ein": 0.2,
+"aus": 0.3
+},
+{
+"name": "m_verspielt",
+"laut": -19,
+"t": 11.271,
+"dauer": 18.589,
+"ein": 0.2,
+"aus": 0.2
+},
+{
+"name": "m_spannung",
+"laut": -17,
+"t": 29.91,
+"dauer": 1.746,
+"aus": 0.05
+},
+{
+"name": "m_verspielt2",
+"laut": -19,
+"t": 33.126,
+"dauer": 3.443,
+"ein": 0.2,
+"aus": 0.3
+},
+{
+"name": "m_schleich",
+"laut": -19,
+"t": 37.069,
+"dauer": 2.083,
+"ein": 0.3,
+"aus": 0.15,
+"seed": 1
+},
+{
+"name": "m_warm",
+"laut": -19,
+"t": 48.088,
+"dauer": 2.27,
+"ein": 0.4,
+"aus": 0.1,
+"seed": 1
+},
+{
+"name": "m_verspielt",
+"laut": -19,
+"t": 50.758,
+"dauer": 8.564,
+"ein": 0.2,
+"aus": 0.15,
+"seed": 1
+},
+{
+"name": "m_spannung",
+"laut": -18,
+"t": 61.322,
+"dauer": 3.877,
+"ein": 0.2,
+"aus": 0.05,
+"seed": 1
+},
+{
+"name": "m_verspielt2",
+"laut": -17,
+"t": 68.435,
+"dauer": 3.348,
+"ein": 0.05,
+"aus": 0.05,
+"seed": 1
+},
+{
+"name": "schreck1",
+"laut": -2,
+"t": 0.06,
+"vorn": 1
+},
+{
+"name": "papierschwer",
+"laut": -5,
+"t": 0.38
+},
+{
+"name": "holzhit",
+"laut": -5,
+"t": 0.63,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"name": "knarz",
+"laut": -7,
+"t": 0.85
+},
+{
+"name": "einschlag",
+"laut": -4,
+"t": 1.51,
+"optionen": {
+"art": "tief"
+},
+"vorn": 1
+},
+{
+"name": "holzhit",
+"laut": -3,
+"t": 1.51
+},
+{
+"name": "bass",
+"laut": -7,
+"t": 1.51
+},
+{
+"name": "plopp1",
+"laut": -5,
+"t": 1.78
+},
+{
+"name": "wusch",
+"laut": -6,
+"t": 2.691
+},
+{
+"name": "erschrickt",
+"laut": -4,
+"t": 4.395,
+"vorn": 1
+},
+{
+"name": "wusch",
+"laut": -8,
+"t": 4.891
+},
+{
+"name": "plopp1",
+"laut": 0,
+"t": 5.141,
+"vorn": 1
+},
+{
+"name": "blubb",
+"laut": -6,
+"t": 5.241,
+"dauer": 0.8
+},
+{
+"name": "plopp2",
+"laut": 1,
+"t": 5.745,
+"optionen": {
+"hoehe": 1.15
+},
+"vorn": 1
+},
+{
+"name": "blubb",
+"laut": -6,
+"t": 6.558,
+"dauer": 1.5,
+"aus": 0.3
+},
+{
+"name": "schlamm",
+"laut": -4,
+"t": 7.894
+},
+{
+"name": "knack",
+"laut": -3,
+"t": 8.335,
+"optionen": {
+"hoehe": 1.2
+},
+"vorn": 1
+},
+{
+"name": "schreck2",
+"laut": -7,
+"t": 8.585,
+"optionen": {
+"hoehe": 1.5
+}
+},
+{
+"name": "plopp2",
+"laut": -4,
+"t": 9.361,
+"optionen": {
+"hoehe": 0.85
+}
+},
+{
+"name": "plopp2",
+"laut": -3,
+"t": 9.861,
+"optionen": {
+"hoehe": 0.95
+}
+},
+{
+"name": "plopp2",
+"laut": -4,
+"t": 10.361,
+"optionen": {
+"hoehe": 1.05
+}
+},
+{
+"name": "plopp2",
+"laut": -3,
+"t": 10.861,
+"optionen": {
+"hoehe": 0.85
+}
+},
+{
+"name": "klopf",
+"laut": -3,
+"t": 10.814,
+"vorn": 1
+},
+{
+"name": "wusch",
+"laut": -6,
+"t": 11.251
+},
+{
+"name": "papierschwer",
+"laut": -1,
+"t": 11.95,
+"vorn": 1
+},
+{
+"name": "klopf",
+"laut": -4,
+"t": 12.25
+},
+{
+"name": "wusch",
+"laut": -6,
+"t": 12.779
+},
+{
+"name": "tuba",
+"laut": -5,
+"t": 13.079,
+"dauer": 0.6
+},
+{
+"name": "stempel2",
+"laut": 1,
+"t": 13.695,
+"vorn": 1
+},
+{
+"name": "einschlag",
+"laut": -9,
+"t": 13.695,
+"optionen": {
+"art": "tief"
+}
+},
+{
+"name": "kasse",
+"laut": -7,
+"t": 13.945
+},
+{
+"name": "wusch",
+"laut": -6,
+"t": 14.599,
+"optionen": {
+"hoehe": 1.0
+}
+},
+{
+"name": "tickt",
+"laut": -7,
+"t": 14.699,
+"dauer": 1.5,
+"seed": 0
+},
+{
+"name": "wusch",
+"laut": -6,
+"t": 16.425,
+"optionen": {
+"hoehe": 1.08
+}
+},
+{
+"name": "tickt",
+"laut": -7,
+"t": 16.525,
+"dauer": 1.5,
+"seed": 1
+},
+{
+"name": "wusch",
+"laut": -6,
+"t": 19.331,
+"optionen": {
+"hoehe": 1.16
+}
+},
+{
+"name": "tickt",
+"laut": -7,
+"t": 19.431,
+"dauer": 1.5,
+"seed": 2
+},
+{
+"name": "klopf",
+"laut": -1,
+"t": 15.029,
+"vorn": 1
+},
+{
+"name": "papierschwer",
+"laut": -7,
+"t": 14.999
+},
+{
+"name": "stuhlk",
+"laut": -5,
+"t": 15.847
+},
+{
+"name": "plopp1",
+"laut": -3,
+"t": 16.575,
+"vorn": 1
+},
+{
+"name": "mhm",
+"laut": -5,
+"t": 17.825
+},
+{
+"name": "seufzt",
+"laut": -5,
+"t": 18.725
+},
+{
+"name": "klopf",
+"laut": -4,
+"t": 19.581
+},
+{
+"name": "papierschwer",
+"laut": -7,
+"t": 20.323
+},
+{
+"name": "klopf",
+"laut": -2,
+"t": 20.823
+},
+{
+"name": "klopf",
+"laut": -3,
+"t": 21.023,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"name": "falsch",
+"laut": -7,
+"t": 21.324,
+"vorn": 1
+},
+{
+"name": "wusch",
+"laut": -7,
+"t": 21.81
+},
+{
+"name": "klopf",
+"laut": -6,
+"t": 22.43
+},
+{
+"name": "klopf",
+"laut": -6,
+"t": 22.88
+},
+{
+"name": "mhm",
+"laut": -6,
+"t": 23.438
+},
+{
+"name": "wusch",
+"laut": -8,
+"t": 23.638
+},
+{
+"name": "einschlag",
+"laut": -7,
+"t": 25.604,
+"optionen": {
+"art": "tief",
+"hoehe": 1.2
+}
+},
+{
+"name": "holzhit",
+"laut": -4,
+"t": 25.624,
+"optionen": {
+"hoehe": 1.15
+},
+"vorn": 1
+},
+{
+"name": "papierschwer",
+"laut": -6,
+"t": 25.604,
+"dauer": 0.35
+},
+{
+"name": "einschlag",
+"laut": -6,
+"t": 26.027,
+"optionen": {
+"art": "tief",
+"hoehe": 1.06
+}
+},
+{
+"name": "holzhit",
+"laut": -3,
+"t": 26.047,
+"optionen": {
+"hoehe": 1.02
+},
+"vorn": 1
+},
+{
+"name": "papierschwer",
+"laut": -6,
+"t": 26.027,
+"dauer": 0.35
+},
+{
+"name": "einschlag",
+"laut": -5,
+"t": 26.451,
+"optionen": {
+"art": "tief",
+"hoehe": 0.9199999999999999
+}
+},
+{
+"name": "holzhit",
+"laut": -2,
+"t": 26.471,
+"optionen": {
+"hoehe": 0.8899999999999999
+},
+"vorn": 1
+},
+{
+"name": "papierschwer",
+"laut": -6,
+"t": 26.451,
+"dauer": 0.35
+},
+{
+"name": "wusch",
+"laut": -6,
+"t": 27.29
+},
+{
+"name": "stuhlk",
+"laut": -6,
+"t": 27.89,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"name": "wirbel",
+"laut": -12,
+"t": 27.886,
+"dauer": 0.9,
+"aus": 0.05
+},
+{
+"name": "richtig",
+"laut": -7,
+"t": 28.906,
+"vorn": 1
+},
+{
+"name": "wusch",
+"laut": -7,
+"t": 29.86
+},
+{
+"name": "wirbel",
+"laut": -6,
+"t": 30.106,
+"dauer": 1.55,
+"aus": 0.05
+},
+{
+"name": "anstieg",
+"laut": -9,
+"t": 30.506,
+"dauer": 1.55,
+"aus": 0.03
+},
+{
+"name": "wusch",
+"laut": 0,
+"t": 31.706,
+"optionen": {
+"hoehe": 0.8
+},
+"vorn": 1
+},
+{
+"name": "stuhlk",
+"laut": -3,
+"t": 32.126,
+"optionen": {
+"hoehe": 1.5
+},
+"vorn": 1
+},
+{
+"name": "schreck2",
+"laut": -8,
+"t": 32.306
+},
+{
+"name": "falsch",
+"laut": -8,
+"t": 32.668
+},
+{
+"name": "stoehnt",
+"laut": -1,
+"t": 33.146,
+"vorn": 1
+},
+{
+"name": "blatt",
+"laut": -1,
+"t": 33.891,
+"vorn": 1
+},
+{
+"name": "bumm",
+"laut": -7,
+"t": 34.341
+},
+{
+"name": "wusch",
+"laut": -6,
+"t": 35.105
+},
+{
+"name": "leiter",
+"laut": -4,
+"t": 35.255
+},
+{
+"name": "blaettert",
+"laut": -3,
+"t": 35.305,
+"dauer": 0.45,
+"optionen": {
+"hoehe": 1.0
+}
+},
+{
+"name": "blaettert",
+"laut": -2,
+"t": 35.455,
+"dauer": 0.45,
+"optionen": {
+"hoehe": 1.07
+}
+},
+{
+"name": "blaettert",
+"laut": -3,
+"t": 35.605,
+"dauer": 0.45,
+"optionen": {
+"hoehe": 1.1400000000000001
+}
+},
+{
+"name": "blaettert",
+"laut": -2,
+"t": 35.755,
+"dauer": 0.45,
+"optionen": {
+"hoehe": 1.21
+}
+},
+{
+"name": "blaettert",
+"laut": -3,
+"t": 35.905,
+"dauer": 0.45,
+"optionen": {
+"hoehe": 1.0
+}
+},
+{
+"name": "blaettert",
+"laut": -2,
+"t": 36.055,
+"dauer": 0.45,
+"optionen": {
+"hoehe": 1.07
+}
+},
+{
+"name": "blaettert",
+"laut": -3,
+"t": 36.205,
+"dauer": 0.45,
+"optionen": {
+"hoehe": 1.1400000000000001
+}
+},
+{
+"name": "blaettert",
+"laut": -2,
+"t": 36.355,
+"dauer": 0.45,
+"optionen": {
+"hoehe": 1.21
+}
+},
+{
+"name": "blaettert",
+"laut": -3,
+"t": 36.505,
+"dauer": 0.45,
+"optionen": {
+"hoehe": 1.0
+}
+},
+{
+"name": "schnarcht",
+"laut": -4,
+"t": 37.269,
+"vorn": 1
+},
+{
+"name": "blubb",
+"laut": -10,
+"t": 37.969,
+"dauer": 1.0
+},
+{
+"name": "knack",
+"laut": 1,
+"t": 39.252,
+"vorn": 1
+},
+{
+"name": "stuhlk",
+"laut": -8,
+"t": 39.402
+},
+{
+"name": "knack",
+"laut": 2,
+"t": 39.941,
+"optionen": {
+"hoehe": 0.85
+},
+"vorn": 1
+},
+{
+"name": "nagt",
+"laut": -5,
+"t": 39.591,
+"dauer": 0.9
+},
+{
+"name": "biegt",
+"laut": -1,
+"t": 40.175,
+"dauer": 1.113,
+"vorn": 1,
+"aus": 0.06
+},
+{
+"name": "krach",
+"laut": -2,
+"t": 40.275
+},
+{
+"name": "wusch",
+"laut": -2,
+"t": 40.988,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"name": "einschlag",
+"laut": -1,
+"t": 41.338,
+"optionen": {
+"art": "tief"
+},
+"vorn": 1
+},
+{
+"name": "splash",
+"laut": 1,
+"t": 41.318,
+"vorn": 1
+},
+{
+"name": "platsch2",
+"laut": -1,
+"t": 41.338
+},
+{
+"name": "bass",
+"laut": -4,
+"t": 41.338
+},
+{
+"name": "blubb",
+"laut": -8,
+"t": 41.458,
+"dauer": 0.35
+},
+{
+"name": "wusch",
+"laut": -7,
+"t": 41.798
+},
+{
+"name": "holzhit",
+"laut": -3,
+"t": 41.958,
+"optionen": {
+"hoehe": 0.8
+},
+"vorn": 1
+},
+{
+"name": "splash",
+"laut": 1,
+"t": 41.958,
+"optionen": {
+"hoehe": 1.25
+},
+"vorn": 1
+},
+{
+"name": "platsch2",
+"laut": -3,
+"t": 41.968
+},
+{
+"name": "glitzer",
+"laut": -7,
+"t": 42.338,
+"dauer": 0.4,
+"vorn": 1
+},
+{
+"name": "wusch",
+"laut": -5,
+"t": 42.579
+},
+{
+"name": "kapelle",
+"laut": -10,
+"t": 42.719,
+"dauer": 2.599,
+"ein": 0.1,
+"aus": 0.06
+},
+{
+"name": "laub1",
+"laut": -7,
+"t": 42.779,
+"optionen": {
+"hoehe": 0.88
+}
+},
+{
+"name": "laub1",
+"laut": -6,
+"t": 43.199,
+"optionen": {
+"hoehe": 1.0
+}
+},
+{
+"name": "laub1",
+"laut": -5,
+"t": 43.619,
+"optionen": {
+"hoehe": 1.12
+}
+},
+{
+"name": "klopf",
+"laut": 0,
+"t": 43.942,
+"vorn": 1
+},
+{
+"name": "metall",
+"laut": -7,
+"t": 44.618
+},
+{
+"name": "kapelle",
+"laut": -6,
+"t": 45.248,
+"dauer": 1.227,
+"aus": 0.08,
+"vorn": 1,
+"seed": 1
+},
+{
+"name": "tuba",
+"laut": -5,
+"t": 46.505,
+"dauer": 0.45,
+"optionen": {
+"hoehe": 0.9
+},
+"aus": 0.1
+},
+{
+"name": "trommel2",
+"laut": -7,
+"t": 46.505,
+"dauer": 0.82,
+"aus": 0.06
+},
+{
+"name": "fanfare",
+"laut": -9,
+"t": 46.305,
+"dauer": 0.3,
+"aus": 0.08
+},
+{
+"name": "klopf",
+"laut": -5,
+"t": 47.485
+},
+{
+"name": "schreck1",
+"laut": -4,
+"t": 47.101,
+"vorn": 1
+},
+{
+"name": "wusch",
+"laut": -7,
+"t": 47.888
+},
+{
+"name": "papierschwer",
+"laut": -2,
+"t": 47.988,
+"vorn": 1
+},
+{
+"name": "richtig",
+"laut": -7,
+"t": 48.438
+},
+{
+"name": "anstieg",
+"laut": -12,
+"t": 48.056,
+"dauer": 1.6,
+"aus": 0.04
+},
+{
+"name": "glitzer",
+"laut": -9,
+"t": 49.606,
+"dauer": 0.6
+},
+{
+"name": "papierschwer",
+"laut": -7,
+"t": 49.656
+},
+{
+"name": "erschrickt",
+"laut": -5,
+"t": 49.856,
+"vorn": 1
+},
+{
+"name": "schlamm",
+"laut": -5,
+"t": 50.258
+},
+{
+"name": "plopp1",
+"laut": -1,
+"t": 50.458,
+"vorn": 1
+},
+{
+"name": "bumm",
+"laut": -7,
+"t": 50.558
+},
+{
+"name": "nagt",
+"laut": -1,
+"t": 50.808,
+"dauer": 1.3
+},
+{
+"name": "mampf",
+"laut": 0,
+"t": 52.038,
+"dauer": 0.44,
+"vorn": 1,
+"aus": 0.1
+},
+{
+"name": "wusch",
+"laut": -5,
+"t": 52.528
+},
+{
+"name": "klopf",
+"laut": -3,
+"t": 52.748
+},
+{
+"name": "blubb",
+"laut": -6,
+"t": 52.948,
+"dauer": 2.0
+},
+{
+"name": "wusch",
+"laut": -7,
+"t": 54.96
+},
+{
+"name": "plopp1",
+"laut": -3,
+"t": 55.18
+},
+{
+"name": "klopf",
+"laut": -4,
+"t": 55.26
+},
+{
+"name": "kasse",
+"laut": -6,
+"t": 56.111,
+"vorn": 1
+},
+{
+"name": "wusch",
+"laut": -7,
+"t": 57.114
+},
+{
+"name": "gras",
+"laut": -8,
+"t": 57.214,
+"dauer": 0.8
+},
+{
+"name": "mampf",
+"laut": 0,
+"t": 58.312,
+"dauer": 1.1,
+"optionen": {
+"hoehe": 1.15
+},
+"vorn": 1
+},
+{
+"name": "frauhm",
+"laut": -5,
+"t": 59.112
+},
+{
+"name": "wusch",
+"laut": -7,
+"t": 59.322
+},
+{
+"name": "zischen",
+"laut": -8,
+"t": 59.841,
+"dauer": 0.7
+},
+{
+"name": "falsch",
+"laut": -9,
+"t": 60.781,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"name": "papierschwer",
+"laut": -3,
+"t": 61.372,
+"vorn": 1
+},
+{
+"name": "stuhlk",
+"laut": -5,
+"t": 61.822,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"name": "leiter",
+"laut": -8,
+"t": 62.99,
+"dauer": 0.5
+},
+{
+"name": "anstieg",
+"laut": -9,
+"t": 63.499,
+"dauer": 1.6,
+"aus": 0.03
+},
+{
+"name": "papierschwer",
+"laut": -5,
+"t": 64.819
+},
+{
+"name": "mampf",
+"laut": -2,
+"t": 65.149,
+"dauer": 0.65,
+"aus": 0.05
+},
+{
+"name": "tickt",
+"laut": -5,
+"t": 65.899,
+"dauer": 2.336,
+"seed": 2,
+"vorn": 1
+},
+{
+"name": "plopp2",
+"laut": -7,
+"t": 67.317
+},
+{
+"name": "mhm",
+"laut": -7,
+"t": 67.917,
+"optionen": {
+"hoehe": 1.5
+}
+},
+{
+"name": "krach",
+"laut": -3.0,
+"t": 68.495,
+"dauer": 0.45,
+"optionen": {
+"hoehe": 1.2
+},
+"vorn": 1
+},
+{
+"name": "reisst",
+"laut": -4,
+"t": 68.545,
+"dauer": 0.5
+},
+{
+"name": "nagt",
+"laut": -5,
+"t": 68.615,
+"dauer": 0.4,
+"seed": 0
+},
+{
+"name": "krach",
+"laut": -2.3,
+"t": 68.93,
+"dauer": 0.45,
+"optionen": {
+"hoehe": 1.13
+},
+"vorn": 1
+},
+{
+"name": "reisst",
+"laut": -4,
+"t": 68.98,
+"dauer": 0.5
+},
+{
+"name": "nagt",
+"laut": -5,
+"t": 69.05,
+"dauer": 0.4,
+"seed": 1
+},
+{
+"name": "krach",
+"laut": -1.6,
+"t": 69.449,
+"dauer": 0.45,
+"optionen": {
+"hoehe": 1.06
+},
+"vorn": 1
+},
+{
+"name": "reisst",
+"laut": -4,
+"t": 69.499,
+"dauer": 0.5
+},
+{
+"name": "nagt",
+"laut": -5,
+"t": 69.569,
+"dauer": 0.4,
+"seed": 2
+},
+{
+"name": "krach",
+"laut": -0.9000000000000004,
+"t": 69.899,
+"dauer": 0.45,
+"optionen": {
+"hoehe": 0.99
+},
+"vorn": 1
+},
+{
+"name": "reisst",
+"laut": -4,
+"t": 69.949,
+"dauer": 0.5
+},
+{
+"name": "nagt",
+"laut": -5,
+"t": 70.019,
+"dauer": 0.4,
+"seed": 3
+},
+{
+"name": "holzhit",
+"laut": -2,
+"t": 70.349,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"name": "einschlag",
+"laut": -7,
+"t": 70.349,
+"optionen": {
+"art": "tief"
+}
+},
+{
+"name": "bumm",
+"laut": -4,
+"t": 70.335,
+"vorn": 1
+},
+{
+"name": "mampf",
+"laut": -3,
+"t": 70.685,
+"dauer": 0.9
+},
+{
+"name": "plopp1",
+"laut": -4,
+"t": 71.085
+},
+{
+"name": "plopp2",
+"laut": -4,
+"t": 71.385
+}
+]

@@ -1,0 +1,82 @@
+{
+ "titel": "7 JAHRE planen sie den Damm. Dann kommen die BIBER",
+ "thema": "Chefplaner Kurz (eitel, Ordner) und sein Amt gegen eine Biberfamilie, die nicht weiß, dass es ein Amt gibt.",
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 0.9,
+ "held": {
+  "besetzung": {
+   "held": {
+    "krawatte": "#d9a520",
+    "fliege": null,
+    "bart": null,
+    "brille": {
+     "art": "rund"
+    },
+    "haar": "seite",
+    "haarfarbe": "#3a3a3a",
+    "kleidung": "anzug",
+    "farbe": "#3f5f8a",
+    "hose": "#2f4564"
+   }
+  }
+ },
+ "fakten": "Echt: Brdy, Tschechien, gemeldet Anfang 2025: Ein geplanter Damm hing rund sieben Jahre an Genehmigungen, dann bauten Biber Dämme an fast genau derselben Stelle. Ersparnis laut Naturschutzbehörde rund 30 Millionen Kronen, etwa 1,2 Millionen Euro (aopk.gov.cz, english.radio.cz). Wie viele Nächte die Biber brauchten, weiß niemand genau: Die eine Nacht gehört zur erfundenen Geschichte, das in die Beschreibung schreiben. Kurz und sein Ordner sind erfunden.",
+ "saetze": [
+  {
+   "text": "Sieben Jahre planen diese Leute einen Damm. Und in einer Nacht ist er fertig! Von wem? Rate mal.",
+   "enno": "[amazed] SIEBEN Jahre planen diese Leute einen DAMM. Und in EINER Nacht ist er FERTIG! [mischievously] Von wem? RATE mal.",
+   "bild": "Bild 1: Kurz mit Gesicht nah, Helm schief, Mund offen, vor ihm ein fertiger Damm aus Ästen, der Ordner rutscht ihm aus den Händen. Im Wasser nur zwei Luftblasen, kein Biber zu sehen. Haken-Schrift 2 s: WER WAR DAS?"
+  },
+  {
+   "text": "Der Bach läuft weg, der Sumpf wird trocken, die Frösche packen schon die Koffer. Also muss ein Damm her. Für über eine Million Euro!",
+   "enno": "[compassionately] Der Bach läuft WEG, der Sumpf wird TROCKEN, die Frösche packen schon die KOFFER. [calmly] Also muss ein DAMM her. Für über eine MILLION Euro!",
+   "bild": "Risse im Schlamm, ein Frosch mit Köfferchen schaut vorwurfsvoll, Kurz rollt einen Riesenplan aus, der Preis springt auf das Wort."
+  },
+  {
+   "text": "Jahr eins: eine Sitzung. Jahr zwei: eine Sitzung über die Sitzung. Jahr drei: Das Formular ist alle.",
+   "enno": "[dryly] Jahr EINS: eine Sitzung. Jahr ZWEI: eine Sitzung über die SITZUNG. Jahr DREI: Das Formular ist ALLE.",
+   "bild": "Derselbe Tisch, jedes Jahr ein Sprung: Jahreszeit vor dem Fenster, Pflanze wächst, Bärte wachsen, Kamera jedes Mal näher."
+  },
+  {
+   "text": "Chefplaner Kurz ist stolz. „Gründlich geht vor schnell!“ Vier, fünf, sechs Jahre. Sein Ordner ist jetzt größer als er.",
+   "enno": "[mischievously] Chefplaner Kurz ist STOLZ. „Gründlich geht vor SCHNELL!“ [amused] Vier, fünf, SECHS Jahre. Sein Ordner ist jetzt GRÖSSER als er.",
+   "bild": "Ordner wächst mit jeder Zahl, Kurz steigt auf eine Leiter, um die oberste Seite umzublättern."
+  },
+  {
+   "text": "Im siebten Jahr kommt endlich der Stempel! Fast. Es fehlt noch eine Unterschrift. Auf Seite neunhundert.",
+   "enno": "[excited] Im SIEBTEN Jahr kommt endlich der STEMPEL! [dryly] Fast. Es fehlt noch eine UNTERSCHRIFT. Auf Seite NEUNHUNDERT.",
+   "bild": "Stempel saust herab und bremst einen Zentimeter über dem Papier. Alle stöhnen. Blättern wie ein Wirbelwind."
+  },
+  {
+   "text": "Und in dieser Nacht hört man am Bach ein Knacken. Noch eins. Und dann: Platsch!",
+   "enno": "[whispers] Und in DIESER Nacht hört man am Bach ein KNACKEN. Noch eins. Und dann: [excited] PLATSCH!",
+   "bild": "Mondlicht, nur Schatten und Augenpaare. Ein Baum neigt sich, fällt, Wasser spritzt. Erst beim Platsch ein Biberschwanz."
+  },
+  {
+   "text": "Am Morgen stehen alle da. Mit Helm, mit Spaten, mit Kapelle. Und der Damm steht schon! Genau da, wo sie ihn geplant haben. Oben sitzt ein Biber und kaut.",
+   "enno": "[suspenseful] Am Morgen stehen ALLE da. Mit Helm, mit Spaten, mit Kapelle. [shocked] Und der Damm steht SCHON! [amused] Genau da, wo sie ihn GEPLANT haben. Oben sitzt ein BIBER und kaut.",
+   "bild": "Stärkster Moment, 5 s: Die Kapelle verstummt Instrument für Instrument. Kurz hält den Plan hoch, Plan und Damm passen genau aufeinander. Der Biber kaut weiter."
+  },
+  {
+   "text": "In Tschechien ist das wirklich passiert. Gespart: dreißig Millionen Kronen! Die Biber wollten nicht mal Danke.",
+   "enno": "[curious] In TSCHECHIEN ist das wirklich passiert. [excited] Gespart: DREISSIG Millionen Kronen! [mischievously] Die Biber wollten nicht mal DANKE.",
+   "bild": "Höchstens 4 s: anderer Bach, Wasser steigt, Frosch packt den Koffer wieder aus, drei Biber ziehen mit einem Ast vorbei, ohne jemanden anzusehen."
+  },
+  {
+   "text": "Kurz wird rot. Dann blass. Dann hebt er den Ordner. „Ohne Genehmigung geht das nicht!“ Der Biber schaut ihn an. Er schaut den Ordner an. Tausend Seiten, bestes Holz. Mahlzeit!",
+   "enno": "[annoyed] Kurz wird ROT. Dann BLASS. Dann hebt er den Ordner. [shouting] „OHNE Genehmigung geht das NICHT!“ [calmly] Der Biber schaut ihn an. Er schaut den ORDNER an. [amused] Tausend Seiten, bestes HOLZ. [laughs] MAHLZEIT!",
+   "bild": "Duell Gesicht gegen Gesicht. Der Biber beißt in die Ecke, Papier fliegt wie Sägespäne, der Ordner wird zum Nagebaum. Letztes Bild: Kurz mit offenem Mund, leerer Ordnerdeckel in den Händen, dahinter der Damm, passt zu Bild 1."
+  }
+ ],
+ "pruefung": {
+  "beweis": "Ali.Clips-Muster: Amt gegen gesunden Verstand (Bürgermeister-Straße YT 361.000)",
+  "ein_satz": "Ein Amt plant sieben Jahre einen Damm, Biber bauen ihn in einer Nacht",
+  "sekunde_0_bis_3": "Sieben Jahre planen diese Leute einen Damm. Und in einer Nacht ist er fertig. Von wem?",
+  "wendung": "Der Damm steht, der Chef will eine Genehmigung, und der Biber frisst den Ordner",
+  "allein_stark": "ja, kein Teil davor oder danach",
+  "blickwinkel": "Wer nur plant, wird von dem überholt, der einfach anfängt",
+  "ausloeser": "Verstanden fühlen: So ist das mit Ämtern"
+ }
+}
