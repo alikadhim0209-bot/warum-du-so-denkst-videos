@@ -43,6 +43,22 @@ Nicht im Film: Händchenhalten und Sicherheitsnadeln (je eine Zeitung), „Guten
 4. Wendung: Auch der Lotse ist nicht, was er scheint. Beide Seiten waren verkleidet.
 5. Allein stark: ja, keine Doku davor oder danach.
 
+## Fotos noch einsetzen
+**Sperre: Ohne das echte Foto von Cora Crippen wird der Film nicht freigegeben** (Entscheidung Boss-Chat, 1.1.2027). Zeiten gelten für die stumme Fassung und verschieben sich mit der echten Stimme.
+
+| Rang | Datei hier (`crippen/bilder/`) | Commons-Dateiname | Lizenz | Stelle im Film, Textanker |
+|---|---|---|---|---|
+| **1, Pflicht** | `belle.jpg` | `Belle-Elmore LCCN2014685158.jpg` | Bain News Service / Library of Congress, „No known restrictions on publication“ (Commons-Dateiseite gelesen 1.1.2027) | 0:16,7–0:18,4, „Mord an“ |
+| 2 | `beide.jpg` | `Dr. Crippen and Ethel Leneve on trial.jpg` | noch zu bestätigen (laut Suche Bain / LoC, gemeinfrei) | 0:18,4–0:20,8, „Und der“ |
+| 3 | `laurentic.jpg` | `Laurentic, hq.jpg` | noch zu bestätigen (laut Suche gemeinfrei in den USA, Urheber unbekannt) | 0:24,4–0:27,8, „In Liverpool“ |
+| 4 | `zeitung30.jpg` (Seite 1, sinnvoll beschnitten) | `Victoria Daily Times (1910-07-30) (IA victoriadailytimes19100730).pdf` | noch zu bestätigen | 0:31,3–0:33,1, „Die halbe“ |
+
+Einsetzen: Foto ansehen, Lizenz auf der Dateiseite bestätigen, unter dem Namen oben ablegen (höchstens 2400 px), in `bilder/quellen.json` (datei, url, urheber, lizenz, kurz) und unter BILDER in `BESCHREIBUNG.txt` eintragen. Die 3D-Ersatzszene fällt dann von selbst weg. Danach im Ordner `mordakte/projekt/doku`:
+
+`python3 crippen/plan.py && python3 crippen/ton.py && P=3 sh kurz_bau.sh crippen`
+
+Dann prüfen, dass kein Titel über einem Gesicht steht.
+
 ## Anschluss-Liste
 Mann (cr1): dunkelgrauer Anzug, Melone, kein Bart. „Junge“ (cr2): brauner Anzug, karierte Mütze, kurze Haare. Kapitän (cr3): dunkelblaue Jacke, Kapitänsmütze, Schnurrbart. Funker (cr4): graublaue Uniformjacke, Kopfhörer. Lotse/Dew (cr5): dunkler Überzieher, Lotsenmütze, Schnurrbart. Gesichter frei erfunden.
 Licht: Tag, kühl, leichte Wolken; Funkraum Lampe warm; letzter Tag heller Morgen mit Dunst.
