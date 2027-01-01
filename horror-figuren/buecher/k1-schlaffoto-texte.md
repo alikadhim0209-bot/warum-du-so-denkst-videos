@@ -3,8 +3,8 @@
 Kanal Horror Stories (@horror.storys_22). **Nicht eingeplant.** Ein Termin nur, wenn Ali es für genau dieses Video erlaubt.
 
 ## Dateien
-Stummer Film (1:05,2, noch ohne Ton): <!--FILM-->
-Titelbild: <!--BILD-->
+Stummer Film (1:05,2, noch ohne Ton): https://raw.githubusercontent.com/alikadhim0209-bot/fertige-videos/2467895b46e43862c0ab210bf5a862be90552fb1/horror-k1/schlaffoto-stumm.mp4
+Titelbild: https://raw.githubusercontent.com/alikadhim0209-bot/fertige-videos/2467895b46e43862c0ab210bf5a862be90552fb1/horror-k1/schlaffoto-titelbild.jpg
 
 ## Titel
 Dein Handy zeigt dich. Schlafend. Gerade eben.
@@ -12,7 +12,7 @@ Dein Handy zeigt dich. Schlafend. Gerade eben.
 Zweite Zeile, wo Platz ist: 3:12 Uhr, fünf Fotos von oben
 
 ## Vorschaubild
-`schlaffoto-titelbild.jpg` (1080 × 1920), liegt neben dem Film im Repo `fertige-videos` unter `horror-k1/`. Als eigenes Titelbild hochladen, nicht in den Film schneiden.
+`schlaffoto-titelbild.jpg` (1080 × 1920), liegt neben dem Film im Repo `fertige-videos` unter `horror-k1/`. Das Gesicht kopfüber mit der Linse im Mund, darunter dein Handy mit dem Foto von dir, Schrift „ÜBER DIR“. Als eigenes Titelbild hochladen, nicht in den Film schneiden.
 
 ## Text unter dem Video
 3:12 Uhr. Deine Nachbarin von unten ruft an: Warum läufst du seit einer Stunde hin und her? Aber du liegst im Bett. Und dein Handy bekommt Fotos von dir, von oben.
