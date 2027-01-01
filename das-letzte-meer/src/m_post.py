@@ -51,9 +51,34 @@ def wischen(im,i,z,a):
     g=(970,1048,2020); i0,i1=max(0,i-1),min(NB-1,i+1)
     if any(i0<c<=i1 for c in(967,1048,2020)) or max(np.linalg.norm(Z['p'][i]-Z['p'][i0]),np.linalg.norm(Z['p'][i1]-Z['p'][i]))>3: return im
     return K.wischen(im,i,z,a)
+_X=[None]
+def extra():
+    if _X[0] is None: _X[0]=dict(np.load(WD+'/m_extra.npz'))
+    return _X[0]
+def bodenschatten(im,i,z,a,T):
+    """weicher Schatten dort, wo der Unterkiefer auf dem Boden liegt, damit das Ungeheuer nicht schwebt"""
+    if see(T) or T>67.2: return im
+    h,w=im.shape[:2]; q=2; E=extra(); R=Z['R'][i]; f=Z['f'][i]*h/q; hh,ww=h//q,w//q; zz=cv2.resize(np.where(a>.02,z,1e4),(ww,hh),interpolation=cv2.INTER_NEAREST).astype(np.float32); X,Y=np.meshgrid((np.arange(ww,dtype=np.float32)-ww/2)/f,-(np.arange(hh,dtype=np.float32)-hh/2)/f)
+    W=(np.stack([X*zz,Y*zz,-zz],-1)@R.T.astype(np.float32))+Z['p'][i].astype(np.float32); y=W[...,1]; x=W[...,0]; ss=lambda v,lo,hi: (lambda t: t*t*(3-2*t))(np.clip((v-lo)/(hi-lo),0,1)); bo=3.1*ss(-y,15.5,19.8)*(1-.25*ss(np.abs(x),18,40))-7.*ss(y,37.5,43.); g=(zz<200)*(1-np.clip((np.abs(W[...,2]-bo)-.30)/.25,0,1))
+    K_=E['kief'][i]; c=K_@np.array((0,-3.4,-.9,1.)); ho=max(0.,c[2]-float(3.1*ss(-c[1],15.5,19.8))); st=.86*math.exp(-ho/4.)
+    if st<.03 or g.max()<.05: return im
+    L=(np.stack([x-c[0],y-c[1]],-1))@np.linalg.inv(K_[:2,:2]).T; r=np.hypot(L[...,0]/3.1,L[...,1]/5.9); k=(1-post.sm(r,.50-.06*min(4,ho),1.12+.16*ho))*g*st
+    k=cv2.resize(cv2.GaussianBlur(k.astype(np.float32),(0,0),1.0),(w,h),interpolation=cv2.INTER_LINEAR)[...,None]; return np.clip(im*(1-k*np.array((.72,.95,1.),np.float32)),0,255).astype(np.uint8)
+def klingenspur(im,i,z,a,T):
+    """helle Mondspur hinter der geworfenen Klinge"""
+    if not 53.74<=T<=56.42: return im
+    h,w=im.shape[:2]; E=extra(); TT=E['TT']; S=E['S'].copy(); c=np.array([np.interp(T,TT,S[:,2,k]) for k in range(3)]); S=S+(c-S[:,2:3])*.90; D=.30; J=[j for j in range(len(TT)) if T-D<=TT[j]<=T+1e-4]
+    if len(J)<3: return im
+    R,f,p=Z['R'][i],Z['f'][i]*h,Z['p'][i]; pr=lambda P: (lambda c: (w/2+f*c[0]/max(.2,-c[2]),h/2-f*c[1]/max(.2,-c[2]),-c[2]))((P-p)@R); m=np.zeros((h,w),np.float32); ra=np.zeros((h,w),np.float32); t8=np.zeros((h,w),np.uint8)
+    for j0,j1 in zip(J[:-1],J[1:]):
+        q=[pr(S[j0][0]),pr(S[j0][1]),pr(S[j1][1]),pr(S[j1][0])]; d=sum(x[2] for x in q)/4
+        if min(x[2] for x in q)<.25: continue
+        u=1-(T-TT[j1])/D; t8[:]=0; cv2.fillConvexPoly(t8,cv2.convexHull(np.int32([[x[0]*16,x[1]*16] for x in q])),255,cv2.LINE_AA,4); v=t8.astype(np.float32)/255*(u**1.3)*np.clip((np.where(a>.02,z,1e4)-d+.45)/.3,0,1); m=np.maximum(m,v)
+        t8[:]=0; cv2.line(t8,*[tuple(int(c*16) for c in x[:2]) for x in(q[0],q[3])],255,max(2,int(h*.0022)),cv2.LINE_AA,4); ra=np.maximum(ra,t8.astype(np.float32)/255*(u**.7)*np.clip((np.where(a>.02,z,1e4)-d+.45)/.3,0,1))
+    k=(1-.5*th(T,56.27,56.42)); m=cv2.GaussianBlur(m,(0,0),1.2); gl=cv2.GaussianBlur(np.maximum(m,ra),(0,0),h*.008); o=im.astype(np.float32)/255; al=(np.clip(.62*m+.95*ra,0,1)*k)[...,None]; o=o*(1-al)+np.array((1.,.95,.84),np.float32)*al+np.array((.62,.46,.34),np.float32)*(np.minimum(1,gl*1.5)*k)[...,None]; return (np.clip(o,0,1)*255).astype(np.uint8)
 def do(i,out,res=(1080,1920),d=EX):
     b=f'{d}/{i:04d}'; J=json.load(open(b+'.json')); P,(zo,dx,dy),S=look(i); w,h=res; P['res']=res; tr=P.pop('treffer',0); post.sky_plate=lambda *a: None; post.sky_view=lambda _,h_,w_,cam,**k: himmel(h_,w_,cam,S)
-    P['skyp']={}; P['korn1']=1; im=post.finish(b+'.exr',WD,(np.array(J['R']),J['f']),np.array(J['p']),P,S['T']); _,a,z,_,_=post.read_exr(b+'.exr'); im=wischen(im,i,z,a)
+    P['skyp']={}; P['korn1']=1; im=post.finish(b+'.exr',WD,(np.array(J['R']),J['f']),np.array(J['p']),P,S['T']); _,a,z,_,_=post.read_exr(b+'.exr'); im=klingenspur(wischen(bodenschatten(im,i,z,a,S['T']),i,z,a),i,z,a,S['T'])
     M=np.float32([[zo,0,w/2*(1-zo)+dx*w],[0,zo,h/2*(1-zo)+dy*h]]); im=cv2.warpAffine(im,M,(w,h),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
     if S['wand']>.01: im=wand(im,S['wand'],S['T'])
     if tr: im=K.schlagbild(im,tr)

@@ -9,7 +9,7 @@ WD=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); FR=WD+'/fr_m'; F
 HAKEN=('WÜRDEST DU','REINSPRINGEN?'); HAKEN_Y=300; HAKEN_ENDE=1.9; HAKEN_GR=132; HAKEN_AB=150
 WEISS=(246,250,252); SONNE=(70,176,255); MOND=(255,232,178)          # BGR: Sonnengold, Mondsilber
 WORTE={SONNE:('glut','sonne','sechzig','sekunden','dreißig','zwanzig','zehn','brennt','drei','zwei','schnitt'),MOND:('ebbe','meer','salzwasser','mond','wasser','brunnen')}
-LAGE=[(44.35,52.55,1130)]                                                             # (von, bis, y) Ausnahmen, wo unten Gesicht, Haende oder Wasserzeichen sind
+LAGE=[(1.95,3.35,1655),(44.35,52.55,1130)]                                                             # (von, bis, y) Ausnahmen, wo unten Gesicht, Haende oder Wasserzeichen sind
 Y0=1500; GR=86
 def farbe(w): q=re.sub(r'[^a-zäöüß]','',w.lower()); return next((c for c,L in WORTE.items() if q in L),WEISS)
 def stuecke():
@@ -48,10 +48,19 @@ def malen(im,g,y,gr,t,d):
     if z>1.004: M=np.float32([[z,0,W/2*(1-z)],[0,z,(y-y0)*(1-z)]]); m,r,s=[cv2.warpAffine(x,M,(W,y1-y0)) for x in(m,r,s)]
     b*=1-.45*a*s[...,None]; b=b*(1-a*r[...,None])+np.array((14,8,10),np.float32)*a*r[...,None]; al=a*m[...,3:4]; b=b*(1-al)+np.divide(m[...,:3],np.maximum(m[...,3:4],1e-3))*al; im=im.copy(); im[y0:y1]=np.clip(b,0,255).astype(np.uint8); return im
 ST=None
+UEB=7; _A=[None]
+def schleife(im,i):
+    """letzte Bilder gehen weich in das allererste ueber: gleiche Haltung, nur die Welt dahinter wechselt (Kopf und Brust liegen uebereinander)"""
+    n=NB-i
+    if TON!='m_ton' or n>UEB or not os.path.exists(f'{FR}/0000.jpg'): return im
+    if _A[0] is None: _A[0]=cv2.imread(f'{FR}/0000.jpg')
+    k=ez((UEB-n+1)/(UEB+1)); P1=np.float32([[630,1110],[537,1590]]); P0=np.float32([[745,1095],[677,1600]])          # Nasenwurzel, Guertelschnalle: Ende, Anfang
+    P=P1*(1-k)+P0*k; q=lambda A,B: cv2.estimateAffinePartial2D(A.reshape(-1,1,2),B.reshape(-1,1,2))[0]
+    a=cv2.warpAffine(im,q(P1,P),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT).astype(np.float32); b=cv2.warpAffine(_A[0],q(P0,P),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT).astype(np.float32); return np.clip(a*(1-k)+b*k,0,255).astype(np.uint8)
 def bild(im,i):
     global ST
     if ST is None: ST=stuecke()
-    T=i/30.
+    T=i/30.; im=schleife(im,i)
     if T<HAKEN_ENDE:
         for k,z in enumerate(HAKEN): im=malen(im,[(z,WEISS if k==0 else SONNE)],HAKEN_Y+k*HAKEN_AB,HAKEN_GR,T+.2,HAKEN_ENDE+.2)
     for a,b,g in ST:
