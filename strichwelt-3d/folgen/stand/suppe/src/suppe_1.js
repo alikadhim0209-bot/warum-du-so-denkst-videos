@@ -32,9 +32,9 @@ const anfang = (plan) => ({ id: 'anfang', ab: 0, bau(R, plan, S) {
     r.zeige(cam, t, P, { nur: i === 2 || i === 3 ? [] : i >= 6 ? ['ronny'] : null });
     // Loeffel kratzt in der leeren Schale
     const kr = i === 2 ? Math.sin((t - tD) * 9) * klemm((t - tD) * 2) : 0; o.loeffel.position.x = 0.01 + 0.022 * kr; o.loeffel.rotation.y = 0.25 * kr;
-    if (i === 2) { const p = o.loeffel.localToWorld(new V(0.13, 0.055, 0.03)); hd.zeige({ r: { ziel: p, form: 'faust', zeig: 2.2, von: [0.95, -1.5], bogen: 0.2 }, l: { ziel: new V(-0.085, TY + 0.03, -0.69), form: 'offen', zeig: 0.5, von: [-0.95, -1.5], bogen: -0.2 } }, cam, t); }
-    else if (i === 3) hd.rechnung(cam, t, { m: [0.0, misch(0.0, 0.04, weich(tDe, tA, t))], gr: misch(1.17, 1.22, weich(tDe, tA, t)), rech: 0, dreh: 0.008 * Math.sin(t * 2) });
-    else if (i === 4) { const u = weich(tA - 0.1, tDr, t), w = weich(tAl - 0.35, tAl + 0.25, t); hd.rechnung(cam, t, { m: [0, misch(misch(-0.06, -0.03, u), 0.12, w) + 0.01 * stoss(t, tDr, 0.5, 4)], gr: misch(0.94, misch(0.98, 1.2, w), u), rech: 0.6 * klemm((t - tAl + 0.35) / 0.4) + 0.4 * klemm((t - tAl - 0.12) / 0.2), dreh: 0.008 * Math.sin(t * 2) }); }
+    if (i === 2) { const p = o.loeffel.localToWorld(new V(0.13, 0.055, 0.03)); hd.zeige({ r: { ziel: p, form: 'faust', zeig: 2.2, von: [0.95, -1.5], bogen: 0.2 }, l: { ziel: new V(-0.135, TY + 0.02, -0.655), form: 'faust', zeig: 1.2, von: [-0.95, -1.5], bogen: -0.2 } }, cam, t); }
+    else if (i === 3) hd.rechnung(cam, t, { m: [0.0, misch(-0.1, -0.136, weich(tDe, tA, t))], gr: misch(1.12, 1.16, weich(tDe, tA, t)), rech: 0, dreh: 0.008 * Math.sin(t * 2) });
+    else if (i === 4) { const u = weich(tA - 0.1, tDr, t), w = weich(tAl - 0.35, tAl + 0.25, t); hd.rechnung(cam, t, { m: [0, misch(misch(0.03, 0.0, u), -0.035, w) + 0.01 * stoss(t, tDr, 0.5, 4)], gr: misch(0.96, misch(0.99, 1.05, w), u), rech: 0.6 * klemm((t - tAl + 0.35) / 0.4) + 0.4 * klemm((t - tAl - 0.12) / 0.2), dreh: 0.008 * Math.sin(t * 2) }); }
     else if (i >= 6) hd.zeige({}, cam, t); else hd.ruhig(cam, t);
     sp.g.visible = i === 6; sp.zeige(t, cam); o.zeige(t, cam);
   } };

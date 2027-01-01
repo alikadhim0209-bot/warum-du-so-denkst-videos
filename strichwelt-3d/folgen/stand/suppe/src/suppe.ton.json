@@ -575,7 +575,7 @@
  {
   "wort": "dreht",
   "nr": 1,
-  "versatz": 0,
+  "versatz": 0.42,
   "name": "alltag-drehteller_langsam",
   "laut": -7,
   "dauer": 1.8
