@@ -12,11 +12,11 @@ Alle suchen einen MANN. Er hilft MIT. Er ist es SELBST. Länge 74 s (Platzhalter
 | 13,5 | Gerti am Fenster, Wanduhr | halbweit |
 | 15,0 / 16,0 / 16,8 | Mitternacht, Ein Uhr, Zwei Uhr: verschränkte Arme, Hände in den Hüften, große Augen | jedes Mal näher |
 | 17,7 | Telefonhörer in der Fingerhand | halbnah |
-| 19,8 | Bruno reißt die Augen auf, Lampen streifen durch den Nebel | tief, heran |
+| 19,8 / 20,7 | Bruno wacht auf, dann 1 s sein Gesicht mit großen Augen, Lampen streifen durch den Nebel | tief, dann ganz nah |
 | 21,7 | Lampen von allen Seiten, der Suchhund rennt vorbei, alle rufen | weit |
 | 23,9 / 25,6 | „Was ist denn hier los?“, die Helferin hält ihm das Flugblatt mit seinem Gesicht hin | Schuss und Gegenschuss |
 | 27,6 / 28,8 | Tränen und Hand aufs Herz, dann geht seine Lampe an | ganz nah, dann ganze Figur |
-| 30,3 | Er schaut links und rechts hinter den Baum | Schwenk |
+| 30,3 / 31,5 | Er schaut links, dann rechts hinter dem Baum hervor | halbweit, dann näher |
 | 32,4 | Kaffeetisch, er gibt Kommissar Falk einen Becher | halbweit |
 | 34,2 | Er sucht unter der Mütze eines Helfers | nah |
 | 35,2 | Der Hund schnüffelt am Boden bis zu Bruno, schaut ihn an, schaut dann in die Kamera | tief, dann Hundegesicht |
@@ -29,7 +29,7 @@ Alle suchen einen MANN. Er hilft MIT. Er ist es SELBST. Länge 74 s (Platzhalter
 | 58,0 | Bruno sucht weiter, der Hund gibt auf und schaut in die Kamera | tief |
 | 60,5 / 62,5 / 64,4 | Gerti rennt her, Umarmung, dann Zeigefinger | halbweit, nah, halbweit |
 | 66,1 | Sonnenaufgang, alle zählen durch | Fahrt an der Reihe entlang |
-| 68,3 | Lücke mit Fußspuren, alle starren hin | von oben |
+| 68,3 | Lücke mit Fußspuren, alle starren hin | leicht von oben, beide Nachbarn ganz im Bild |
 | 70,3 | Wie Bild 1: Bruno neben dem neuen Plakat mit Falk, Lampe an, hinten irrt der Kommissar genau durch den Lichtkegel | langsam zurück |
 
 Wasserzeichen `@alis.clips_22` mit `22`: Suchplakat (0 s, 45 s, 53 s, 70 s), Schild am Kaffeetisch (33 s).
