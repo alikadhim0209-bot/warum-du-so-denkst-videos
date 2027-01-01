@@ -65,7 +65,7 @@ export function teil(plan) {
   { id: 'morgen', ab: t10, bau(R, p, S) {
     const o = H.raum(R), cam = new H.Kamera(50), P = new H.Figur(H.PROTZ, { licht: o.li }), I = new H.Figur(H.PIET, { licht: o.li }), ST = H.requisite('klappstuhl', { farbe: 0x2f8f6a }); o.scene.add(P.g, I.g, ST);
     // frischer Flicken in Lochform
-    const fg = H.flicken(o); fg.scale.set(1.1, 1, 1.1); fg.position.set(H.LM[0], 0.004, 0); o.scene.add(fg);
+    const fg = H.flicken(o); fg.scale.set(1.1, 1, 1.1); fg.position.set(H.LM[0], 0.004, 0); o.scene.add(fg); { const B = new H.Bau(o.W); for (const z of [-0.11, 0.11]) B.kasten('farbe', [2.75, 0.004, 0.1], [H.LM[0], 0.0175, z], { c: 0xffc020 }); o.scene.add(B.fertig()); } // frisch gemalte Mittellinie
     // neue Loecher mit Anglern: [x, z, R, p]
     const LO = [[-3.1, 0, 0.72, 3.1], [-5.9, 2.5, 0.68, 4.4], [-5.6, -2.5, 0.7, 5.2], [-8.9, 0.2, 0.8, 6.1], [-11.6, 2.7, 0.7, 7.3], [-11.8, -2.4, 0.74, 8.2], [-15, 0.3, 0.8, 9.1], [-18, 2.6, 0.75, 10.4], [-18.2, -2.3, 0.75, 11.2], [-21.5, 0, 0.8, 12.6]], LL = LO.map(([x, z, r, q]) => new H.Loch(o, { ort: [x, z], R: r, p: q, kruemel: 14 })), ps = H.PASSANTEN, WER = [H.PIET, H.POSTBOTE, H.REPORTERIN, ps[0], H.KIND(1), ps[3], H.KAMERAMANN, ps[5], H.RADLERIN, ps[2]], AN = LO.map((q, i) => new H.Angler(o, WER[i], { farbe: [0xd8452a, 0x2f8fd0, 0x8a3ab0, 0xf2a51c][i % 4], stuhlfarbe: [0x2f8f6a, 0xd8452a, 0x2f6fb0, 0xf2a51c][i % 4], L: 1.7 })), BK = H.baustelle(o); BK.position.set(-1.9, 0, 1.55); BK.rotation.y = PI / 2 + 0.6; o.scene.add(BK); const PX2 = LO[0][0] - 1.15; // Piet sitzt jenseits des Lochs, Blick +x
     const auf = a('wieder auf') + 0.12;
