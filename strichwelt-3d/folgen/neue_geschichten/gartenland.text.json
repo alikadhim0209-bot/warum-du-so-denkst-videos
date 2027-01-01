@@ -74,15 +74,9 @@
   },
   {
    "kapitel": "2 Das Land",
-   "text": "Das haben schon echte Leute versucht. Vor England steht eine alte Plattform im Meer. Seit 1967 sagt eine Familie: Das ist unser Land. Es ist etwa so groß wie ein Fußballfeld.",
-   "enno": "[amazed] Das haben schon ECHTE Leute versucht. Vor ENGLAND steht eine alte PLATTFORM im MEER. Seit 1967 sagt eine FAMILIE: [excited] Das ist UNSER Land! [amused] Es ist etwa so groß wie ein FUSSBALLFELD.",
-   "bild": "Großer Weltmoment: Flug über das Meer zu einer Plattform auf zwei dicken Säulen, Wellen, Möwen. Eigener Entwurf, kein Wappen."
-  },
-  {
-   "kapitel": "2 Das Land",
-   "text": "Eine echte Fahne, eigene Briefmarken, sogar ein Fürst. Nur anerkannt hat es bis heute kein Land der Welt.",
-   "enno": "[excited] Eine ECHTE Fahne, eigene BRIEFMARKEN, sogar ein FÜRST! [dryly] Nur ANERKANNT hat es bis heute KEIN Land der Welt.",
-   "bild": "Briefmarke wird gestempelt, daneben ein leerer Stuhl am runden Tisch der Länder."
+   "text": "Aber Fred hat ein Vorbild. Vor England steht eine alte Plattform im Meer. Seit 1967 sagt eine Familie: Das ist unser Land! Anerkannt hat es bis heute keiner. „Na und?“, sagt Fred und bügelt seine Fahne.",
+   "enno": "[mischievously] Aber Fred hat ein VORBILD. [amazed] Vor ENGLAND steht eine alte PLATTFORM im MEER. Seit 1967 sagt eine FAMILIE: [excited] Das ist UNSER Land! [dryly] ANERKANNT hat es bis heute KEINER. [amused] „NA UND?“, sagt Fred und BÜGELT seine Fahne.",
+   "bild": "Foto an der Schuppenwand, die Kamera fliegt hinein: über das Meer zu einer Plattform auf zwei dicken Säulen, Wellen, Möwen (eigener Entwurf, kein Wappen), und wieder heraus zu Fred am Bügelbrett."
   },
   {
    "kapitel": "3 Der Zoll",
@@ -186,5 +180,12 @@
    "enno": "[suspenseful] FAST. Denn PLÖTZLICH steht Herr STEMPEL vor dem Garten. Mit KOFFER. [softly] Er schaut nach LINKS. Er schaut nach RECHTS. [whispers] Und dann FLÜSTERT er: „Ist in FREDONIEN noch ein ZIMMER frei? [laughs] Bei MIR zu Hause ist die HECKE zu hoch!“",
    "bild": "Die Katze lässt langsam die Schranke herunter: „Pass?“-Blick. Letztes Bild: Stempels Gesicht, passt zu Bild 1 (Postbote vor der Schranke)."
   }
- ]
+ ],
+ "pruefung": {
+  "beweis": "lang: „Was wäre, wenn es keine Kleidung gäbe“ (YT 5.557, bestes langes): eine verrückte Idee, die ein Kind sofort versteht",
+  "ein_satz": "Er macht aus seinem Garten ein eigenes Land",
+  "sekunde_0_bis_3": "Dieser Mann lässt den Postboten nicht in seinen Garten. Denn das hier ist kein Garten mehr. Das ist ein eigenes Land! Mit Grenze, König und einer sehr strengen Katze.",
+  "wendung": "Die Grenzen, die ihn schützen sollten, halten die Feuerwehr auf, und Herr Stempel will einziehen",
+  "allein_stark": "ja, kein Teil davor oder danach"
+ }
 }

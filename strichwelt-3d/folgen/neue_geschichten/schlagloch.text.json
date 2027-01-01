@@ -1,6 +1,6 @@
 {
  "titel": "Er ANGELT im Schlagloch. Dann BEISST etwas an",
- "thema": "Piet (ruhig, Klappstuhl, Angel) gegen Bürgermeister Protz (feiner Anzug).",
+ "thema": "Piet (ruhig, Klappstuhl, Angel) gegen Protz, Chef vom Straßenamt (feiner Anzug).",
  "stimme": "de-DE-ChristophNeural",
  "tempo": "+26%",
  "hoehe": "+22Hz",
@@ -24,7 +24,7 @@
    }
   }
  },
- "fakten": "Echt: Ein 19-jähriger Student angelte in Malmesbury (Wiltshire, England) aus Protest in Schlaglöchern (Februar 2024; uk.news.yahoo.com, wiltshire999s.co.uk; laut BBC wurden die Löcher danach geflickt, die Stadt sagt aber, das habe nichts damit zu tun, deshalb sagt der Text das nicht). Frost und Tauwetter sind die übliche Ursache. Piet und Protz sind erfunden. Der Film „Der Bürgermeister und die Straße“ lief schon: Protz muss ganz anders aussehen und heißen.",
+ "fakten": "Echt: Ein 19-jähriger Student angelte in Malmesbury (Wiltshire, England) aus Protest in Schlaglöchern (Februar 2024; uk.news.yahoo.com, wiltshire999s.co.uk; laut BBC wurden die Löcher danach geflickt, die Stadt sagt aber, das habe nichts damit zu tun, deshalb sagt der Text das nicht). Frost und Tauwetter sind die übliche Ursache. Piet und Protz sind erfunden. Der Film „Der Bürgermeister und die Straße“ lief schon: Protz ist deshalb Chef vom Straßenamt, kein Bürgermeister, und sieht ganz anders aus.",
  "saetze": [
   {
    "text": "Dieser Mann angelt mitten auf der Straße. In einem Schlagloch! Und gleich fängt er etwas richtig Großes.",
@@ -37,9 +37,9 @@
    "bild": "Jahreszeiten laufen durch, das Loch wächst. Genau zwei Reifen, ein Rad, ein Postbote, der sich am Rand hochzieht."
   },
   {
-   "text": "Achtzehn Briefe hat Piet geschrieben. Bürgermeister Protz antwortet immer dasselbe: „Welches Loch?“",
-   "enno": "[sighs] ACHTZEHN Briefe hat Piet geschrieben. [mischievously] Bürgermeister PROTZ antwortet immer DASSELBE: [laughing] „WELCHES Loch?“",
-   "bild": "Briefstapel im Rathaus, Protz baut daraus Papierflieger. Aus seinem Fenster sieht man genau das Loch."
+   "text": "Achtzehn Briefe hat Piet geschrieben. Protz vom Straßenamt antwortet immer dasselbe: „Welches Loch?“",
+   "enno": "[sighs] ACHTZEHN Briefe hat Piet geschrieben. [mischievously] PROTZ vom STRASSENAMT antwortet immer DASSELBE: [laughing] „WELCHES Loch?“",
+   "bild": "Briefstapel im Straßenamt, Protz baut daraus Papierflieger. Aus seinem Fenster sieht man genau das Loch."
   },
   {
    "text": "Also holt Piet den Klappstuhl. Am ersten Tag lachen alle. Am zweiten bringt jemand ein Schlauchboot. Am dritten gibt es Schwimmkurse.",
@@ -57,14 +57,14 @@
    "bild": "Nur noch der Zylinder schwimmt auf der Pfütze. Alle schauen hin. Eine Blase. Fast still, 2 s."
   },
   {
-   "text": "Piets Angel biegt sich. Er kurbelt. Er zieht. Und heraus kommt der größte Fang seines Lebens: ein ganzer Bürgermeister!",
-   "enno": "[excited] Piets ANGEL biegt sich. Er KURBELT. Er ZIEHT! [shouting] Und heraus kommt der GRÖSSTE Fang seines Lebens: [laughs] ein GANZER BÜRGERMEISTER!",
+   "text": "Piets Angel biegt sich. Er kurbelt. Er zieht. Und heraus kommt der größte Fang seines Lebens: der Chef vom Straßenamt!",
+   "enno": "[excited] Piets ANGEL biegt sich. Er KURBELT. Er ZIEHT! [shouting] Und heraus kommt der GRÖSSTE Fang seines Lebens: [laughs] der CHEF vom STRASSENAMT!",
    "bild": "Stärkster Moment, 5 s: Protz fliegt im Bogen aus dem Loch, Haken sicher hinten am Jackett, Wasserschweif. Einmal Zeit anhalten und herumfahren. Landet im Schlauchboot."
   },
   {
-   "text": "Warum werden Schlaglöcher so groß? Wasser kriecht in einen winzigen Riss. Es friert und drückt den Asphalt hoch. Dann taut es. Und darunter ist nichts mehr.",
-   "enno": "[curious] Warum werden SCHLAGLÖCHER so groß? Wasser kriecht in einen WINZIGEN Riss. Es FRIERT und drückt den Asphalt HOCH. [softly] Dann TAUT es. [suspenseful] Und darunter ist NICHTS mehr.",
-   "bild": "Aufgeschnittene Straße in einem Zug: Tropfen, Riss, Eis wächst, Buckel, Tauwetter, Hohlraum, ein Reifen bricht ein."
+   "text": "Protz tropft. „Wie wird so ein Loch denn so tief?“ Piet zählt an den Fingern ab: „Regen. Frost. Und achtzehn Briefe.“",
+   "enno": "[dryly] Protz TROPFT. [annoyed] „Wie wird so ein LOCH denn so TIEF?“ [calmly] Piet ZÄHLT an den Fingern ab: „REGEN. FROST. [amused] Und ACHTZEHN Briefe.“",
+   "bild": "Protz im Schlauchboot, Fisch im Jackett. Auf „Regen“ und „Frost“ je ein schneller Blick in die aufgeschnittene Straße (Tropfen im Riss, Eis drückt hoch), auf „Briefe“ weicht der nasse Briefstapel auf. Finger genau auf dem Wort."
   },
   {
    "text": "In England hat ein Student wirklich in Schlaglöchern geangelt, damit die Stadt sie endlich repariert.",
@@ -76,5 +76,12 @@
    "enno": "[calmly] Am nächsten MORGEN ist das Loch WEG. Ganz GLATT. [amused] Piet NICKT und klappt seinen Stuhl wieder AUF. ZWEI Meter weiter. [laughs] Da ist nämlich noch EINS!",
    "bild": "Morgensonne auf frischem Asphalt, Protz mit Schaufel und nassen Haaren. Kamera fährt hoch: die Straße ist voller Löcher, an jedem sitzt jemand mit Angel. Letztes Bild: Protz' Gesicht."
   }
- ]
+ ],
+ "pruefung": {
+  "beweis": "Bürgermeister-Straße (YT 361.000): alle lachen über einen, dann hat er recht",
+  "ein_satz": "Er angelt im Schlagloch und fängt den Chef vom Straßenamt",
+  "sekunde_0_bis_3": "Dieser Mann angelt mitten auf der Straße. In einem Schlagloch! Und gleich fängt er etwas richtig Großes.",
+  "wendung": "Der Mann, der das Loch leugnet, fällt hinein",
+  "allein_stark": "ja, kein Teil davor oder danach"
+ }
 }

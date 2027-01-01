@@ -76,5 +76,12 @@
    "enno": "[softly] Marko steht KLATSCHNASS vor seinem Auto. [whispers] „DANKE“, flüstert er. [calmly] Jule klebt ihm etwas an die SCHEIBE. [amused] Na ja, an den RAHMEN. [laughs] Einen STRAFZETTEL!",
    "bild": "Dampfendes Haus, Pfütze mit Blaulicht. Hand geht durch das fehlende Glas, klebt dann am Rahmen. Letztes Bild: Markos Gesicht."
   }
- ]
+ ],
+ "pruefung": {
+  "beweis": "Parkkralle und Dashcam (YT 325.000): frecher Autofahrer gegen ruhigen Gegner",
+  "ein_satz": "Die Feuerwehr legt den Schlauch quer durch sein Auto",
+  "sekunde_0_bis_3": "Diese Feuerwehrfrau schlägt ihm die Autoscheiben ein. Und gleich wird er sich dafür bedanken!",
+  "wendung": "Er bedankt sich für die kaputten Scheiben, denn es brannte bei ihm",
+  "allein_stark": "ja, kein Teil davor oder danach"
+ }
 }
