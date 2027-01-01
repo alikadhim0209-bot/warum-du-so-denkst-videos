@@ -29,6 +29,8 @@ Ein Chat = ein Film. KURZ steht in deinem Auftrag, das Drehbuch in `neue_geschic
 - Keine echten Marken, keine echten Personen, keine Waffen, keine toten Tiere, kein Blut.
 
 ## Ton
+- Zusätzlich erlaubt: die ganze Sammlung `zentrale/sounds/` in Claude-AI (per `gh api` holen), aber nur Dateien, bei denen in `index.json` unter `quelle` ElevenLabs steht. Dort zuerst suchen, bevor ein Geräusch auf die Fehlliste kommt. Nur in den Ton mischen: Die einzelnen Dateien nie in dieses öffentliche Repo legen (`ton/sounds` der Folge nicht pushen), die Namen in den KAMERAPLAN schreiben. Aus `reel-*`: Wechsel `reel-kamerablitz`, Spannung `reel-metall_anstieg` und danach kurz still, klappt/klappt nicht `reel-richtig`/`reel-falsch`, Witz `reel-bumm_witz`, vor der Auflösung `reel-bass_einschlag`. Höchstens 3 bis 5 je Film, nie denselben zweimal kurz hintereinander.
+- Übergänge, Anstiege und Musik in derselben Tonart. Die Stimmung wechselt, ohne dass die Musik neu anfängt.
 Etwa alle 3 bis 4 Sekunden ein deutliches Geräusch genau auf dem Bild, schwere Dinge in drei Schichten, vor dem Höhepunkt ansteigen, kurz fast still, dann der Schlag. Leises Bett je Ort. Die Musik wechselt mit der Geschichte und bleibt unter der Stimme. Ganze Mischung um −14 LUFS, Spitze höchstens −1 dBTP.
 
 ## Ablauf
@@ -60,3 +62,11 @@ An den Boss (`send_message`), nie an Ali: fertig oder Frage. Fertig-Meldung höc
 - Ein Geräusch sitzt bildgenau auf einer Bewegung, die Figur reagiert sofort und übertrieben (Anlauf, Ausschlag, Nachschwingen).
 - Alle acht Geräusche kommen neu von ElevenLabs, sobald das bezahlte Konto da ist (`elevenlabs_prompt`). Bis dahin stille Stellen mit fester Zeit vorbereiten, Dateien heißen wie `dateiname`. Keine Dateien aus dem Netz.
 - Wasserzeichen zweimal reicht (Plakat an der Wand, Kissen).
+
+## Nur für Ich-Perspektive (KURZ = koffer)
+Zuerst `zentrale/vorbild/ich-perspektive.md` lesen. Der Held ist „du“ und nie von außen zu sehen: kein Gesicht, kein Spiegelbild, auch nicht auf dem Titelbild. Nur Hände, Knie, Schatten.
+- Die Kamera ist ein Mensch: Augenhöhe, weiter Blickwinkel, Schritte und Atem, kleines Zögern, nie so wackelig, dass einem schlecht wird. Harte Schnitte nur als schneller Blick (Kopf dreht sich), der Film wirkt wie ein Stück. Die Regel mit den ständig wechselnden Bildgrößen gilt hier nicht: näher herangehen heißt, den Kopf vorbeugen.
+- Alle Figuren schauen genau in die Kameramitte. Nach jeder Frage 1 bis 2 s Blick und Stille.
+- Hände groß im Bild: jeden Griff einzeln ansehen (Koffergriff, Klapphandy).
+- Der Zug bewegt sich immer: Landschaft vor dem Fenster, Haltegriffe schwingen, Licht wandert, alles neigt sich beim Anfahren und Bremsen.
+- Letzter Satz „Was machst du?“, dann sofort Ende.

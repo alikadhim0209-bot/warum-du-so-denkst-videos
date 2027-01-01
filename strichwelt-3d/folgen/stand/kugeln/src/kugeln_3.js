@@ -65,7 +65,7 @@ const schnitt = (plan) => ({ id: 'schnitt', ab: plan.an('fast nur') - 0.12, bau(
     schnitte(cam, [[S.ab, c, { boden: -99 }]], t);
     // Heldenkugel
     const of = weich(tL - 0.5, tL - 0.05, t) * (1 - weich(tM + 0.05, tM + 0.4, t)); held.position.copy(hp); held.rotation.set(0.1 * Math.sin(t), 0.25 * Math.sin(t * 1.3) * (1 - of), 0); vorn.position.set(-0.5 * of, 0.07 * of, 0.12 * of); vorn.rotation.set(0, -1.1 * of, 0.3 * of); sch.visible = of > 0.02;
-    const g = sh.g, w = (x, yy, z) => g.localToWorld(new V(x, yy, z)), f = 0.34 + 0.66 * weich(S.ab, tH + 0.2, t); F.zeige(t, f, 0.035); sl.zeige([w(0.9, 11, 0.6), w(0.7, 8, 0.1), w(0.5, 5.6, -0.5), w(...H.MUND)], t, { tempo: 8, dicht: 0.15 });
+    const g = sh.g, w = (x, yy, z) => g.localToWorld(new V(x, yy, z)), f = 0.34 + 0.66 * weich(S.ab, tH + 0.2, t); F.zeige(t, f, 0.12); sl.zeige([w(0.9, 11, 0.6), w(0.7, 8, 0.1), w(0.5, 5.6, -0.5), w(...H.MUND)], t, { tempo: 8, dicht: 0.15 });
     // Wasser stroemt durch die Lecks hinaus
     const au = weich(S.ab, S.ab + 0.3, t) * (1 - weich(tH + 0.3, tH + 0.8, t));
     wa.zeige(t, (i, q, z) => { if (au < 0.05) return; const L = sh.lecks[i % 4], u = (t * (0.8 + 0.4 * z[1]) + z[0]) % 1, p = w(L + (z[2] - 0.5) * (1 + 3.4 * u), 0.5 - 0.75 * Math.min(1, u * 2.5) + 0.4 * u * z[3], 0.3 + 2.2 * u * z[1]); q.x = p.x; q.y = p.y; q.z = p.z; q.g = 0.2 + 0.8 * u; q.a = 0.6 * au * (1 - u); });
