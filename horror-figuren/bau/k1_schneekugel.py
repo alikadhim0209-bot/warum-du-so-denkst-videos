@@ -22,11 +22,14 @@ def vollbart(f, farben):   # dichter Vollbart samt Schnurrbart und Koteletten, L
         if np.hypot(a/.25, (y - 6.615)/.085) < 1: continue
         if y > 6.60 + max(0, a - .30)*1.9 and not (a < .33 and 6.715 < y < 6.83): continue
         if y < 6.08 + max(0, a - .26)*1.2: continue
-        f.st.strich([(x, y), (x*1.01, y - .040), (x*1.03, y - .085)], .022, farben[i % len(farben)], 4, 'ende')
+        oben_ = y > 6.70 and a < .36; l = .030 if oben_ else .075
+        if oben_ and (a < .05 or i % 2): continue
+        if y > 6.55 and a > .36 and i % 3: continue
+        f.st.strich([(x, y), (x*1.01, y - l*.5), (x*1.03, y - l)], .012, farben[i % len(farben)], 4, 'ende')
     return f
 def mann():
     f = Figur(dict(id='k1_schneekugel.mann', name='Mann', kopf=1.04, makro=dict(gender=1, age=.56, muscle=.50, weight=.56, height=.60), farben=dict(ringstark=0)))
-    f.striche_gesicht(); vollbart(f, ['#2e1e17', '#3a2820', '#211510', '#5a4a40']); f.augen(weiss='#f4efe9', licht=.10).mund(zahn='#f2ece0')
+    f.striche_gesicht(); vollbart(f, ['#33231b', '#3a2820', '#2e1e17', '#5a4a40']); f.augen(weiss='#f4efe9', licht=.10).mund(zahn='#f2ece0')
     f.haar(dict(weich=1, welle=.05, schwung=.6, stirn=36, pony=34, seite=4, hinten=-22, dicke=.15, farbe='#2c1d17', reihen=4, breite=8, wild=.9, kante=.4, scheitel=24))
     f.kleid('toigo_wool_pants', ['#4a3f38']).kleid('shoes03', ['#6a4428']); f.kleid('toigo_fisherman_sweater', ['#1f6b45'], falten=.04); ny = f.g('Neck')[1]; f.huelle(lambda V: region(f, 'Spine2', 'Spine1', 'Shoulder', ab=.55) & (V[:, 1] > ny - 1.3), .035, '#e9e0c8', glatt=3, weg=False, kante=.5); kragenring(f, '#e9e0c8', .30, 0, .46, .62); f.fertig(AUS + 'mann.glb')
 def frau():
