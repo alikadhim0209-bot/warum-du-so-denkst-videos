@@ -8,7 +8,7 @@ Sag NIEMALS nach, was sie flüstert!
 Ersatz: Der Kasten ist seit 30 Jahren zugenagelt. Wer flüstert da?
 
 ## Vorschaubild
-`buecher/k1-souffleuse-vorschaubild.jpg` (1280 × 720): Mara groß, graue Finger greifen aus dem Bühnenboden nach ihrem Textbuch, Rot und Blau, „SPRICH NICHT NACH!“.
+`souffleuse-titelbild.jpg` (1280 × 720), liegt neben dem Film im Repo `fertige-videos` unter `horror-k1/` und hier als `buecher/k1-souffleuse-vorschaubild.jpg`: Mara groß, graue Finger greifen aus dem Bühnenboden nach ihrem Textbuch, Rot und Blau, „SPRICH NICHT NACH!“.
 
 ## Text unter dem Video
 Mara probt nachts allein im alten Stadttheater. Mitten im Satz vergisst sie ihren Text, und jemand flüstert ihn ihr zu. Es kommt aus dem Souffleurkasten. Der ist seit dreißig Jahren zugenagelt.
