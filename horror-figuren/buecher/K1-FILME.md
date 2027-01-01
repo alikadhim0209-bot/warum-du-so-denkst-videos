@@ -1,6 +1,6 @@
 # Zehn neue Filme für Horror Stories über Konto 1 (1.1.2027)
 
-Neun sind selbst erfunden, `supermarkt` ist ein Reel, das Ali geschickt hat. Kurzfilme 40 bis 90 Sekunden, 9:16. Der lange Film 6 bis 10 Minuten, 16:9, wird nie geteilt. Titel unter 60 Zeichen. Hier steht der Kern. Der Helfer schreibt daraus das Drehbuch `buecher/k1-<name>.md` im Aufbau von `was-waehlst-du/buecher/waschanlage.md` und darf Einzelheiten verbessern, nicht aber Kniff, Regel und Ende.
+Neun sind selbst erfunden, `supermarkt` ist ein Reel, das Ali geschickt hat. Kurzfilme 100 bis 130 Sekunden (neue Zahlen vom 1.1.: Horror läuft mit 100 bis 200 Sekunden am besten, unter 180 bleibt es ein Short), `supermarkt` rund 71 Sekunden, 9:16. Länger heißt: mehr Wendungen, keine längeren Pausen. In Sekunde 0 passiert schon etwas. Der lange Film 6 bis 10 Minuten, 16:9, wird nie geteilt. Titel unter 60 Zeichen. Hier steht der Kern. Der Helfer schreibt daraus das Drehbuch `buecher/k1-<name>.md` im Aufbau von `was-waehlst-du/buecher/waschanlage.md` und darf Einzelheiten verbessern, nicht aber Kniff, Regel und Ende.
 
 | Kennwort | Titel | Art | Wasserzeichen (@horror.storys_22 und 22) |
 |---|---|---|---|
