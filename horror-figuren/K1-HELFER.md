@@ -7,6 +7,13 @@ Ein Helfer, ein Film. Geschichte: `buecher/K1-FILME.md`. Zweig: `claude/k1-horro
 ## Vorher lesen, in dieser Reihenfolge
 `REGELN-NATUERLICH.md`, `FILMREGELN.md`, `../was-waehlst-du/REGELN.md`, `../was-waehlst-du/buecher/waschanlage.md` samt `waschanlage_plan.py` und `waschanlage-ton.md`, dann `web/film-waschanlage.js`, `web/ort-waschanlage.js`, `bau/waschanlage.py`. Aus dem privaten Repo Claude-AI (Zweig `claude/bold-cerf-z1u105`, nur lesen) `zentrale/`: `watchtime.md`, `schnitt.md`, `lernen.md`, `figuren.md`, `physik.md`, `pruefer.md`, `vorschaubilder.md`, `was-funktioniert.md` (oben und Horror Stories), `README.md` Regel 17 und das passende `vorbild/`. **Widerspruch: Die neueren Regeln der Zentrale gehen vor.** Lange Filme werden nie geteilt.
 
+## Neu seit 1.1.2027 (Ali, über die Zentrale)
+- Oben im Drehbuch sechs Zeilen: Thema, Blickwinkel, Ort, Form, Geschichte, Was bleibt (`zentrale/viral.md`, „Plan vor dem Drehbuch“). Mindestens ein Auslöser, der stärkste in der ersten Sekunde.
+- Titel höchstens 55 Zeichen, Wörter für die 4. Klasse. Titelbild: ein Gesicht, ein Ding, höchstens 3 Wörter, 3 Entwürfe klein vergleichen.
+- Große Titel nie in Büro-Schrift (Arial, Helvetica, Times). Nur freie Schrift mit OFL-Lizenz, auf Horror Stories immer **DM Serif Display**. Untertitel bleiben wie bisher.
+- Ton-Liste: 3 bis 5 Klänge aus `zentrale/sounds/reel-….mp3` nach der Tabelle in `viral.md`, kein Witz-Klang.
+- Ich-Perspektive nur, wo es in `K1-FILME.md` steht, dann `zentrale/vorbild/ich-perspektive.md` lesen.
+
 ## Einrichten (rund 1 Minute)
 ```
 pip install -q numpy scipy pillow soundfile trimesh
