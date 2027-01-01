@@ -124,3 +124,7 @@ Die Sekundenpunkte laufen in jeder Einstellung weiter. Ab dem Schalter (19) läu
 
 Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regie-Wörter. Dazu kommen beim Aufnehmen kurze Regie-Angaben und Pausen.
 <!--/ZEICHEN-->
+
+## Beim Neurechnen mit echten Stimmen mit beheben (Abnahme vom 1.1.2027)
+- Die Finger aus dem Mund liegen wie Stäbe nebeneinander. Gelenke beugen, jeden Finger etwas anders und nacheinander greifen lassen, wie auf dem Titelbild.
+- Beim Schreiben auf der Scheibe (ab 1:30) wirkt die Fingerkuppe wie ein heller Punkt: wenigstens den Schatten der Hand dahinter zeigen.
