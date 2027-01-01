@@ -81,7 +81,7 @@
 @foto {"f":"seeon","c":"Kloster Seeon in Bayern","c2":"1927 ein Schloss mit Gästen","zz":0.1,"kk":[{"z":1.35,"x":0.6}]}
 [curious] Zur selben Zeit wohnt sie hier, in Seeon. Und da taucht Gleb Botkin auf. ^Sein Vater war der Leibarzt des Zaren und starb mit der Familie.
 @3d {"f":"gasthaus","m":"tiere","dd":14,"l":"SEEON, MAI 1927","amb":"gast","kk":[{"w":14,"n":0.75},{"w":-10,"n":0.6}]}
-[warm] Als Junge hat Gleb für Anastasia Tiere gezeichnet, in komischen Kleidern. ^Und so erzählt er es selbst: Bevor er sie überhaupt sieht, lässt sie fragen, ^ob er seine LUSTIGEN TIERE dabei hat.
+[warm] Als Junge hat Gleb für Anastasia Tiere gezeichnet, in komischen Kleidern. ^Und so erzählt er es selbst: Sie lässt ihn fragen, ^ob er seine LUSTIGEN TIERE dabei hat.
 @3d {"f":"gasthaus","m":"tiere","ab":7,"dd":14,"amb":"gast","kk":[{"w":-14,"n":0.7}]}
 [awed] Woher kann sie das wissen? Gleb ist überzeugt. Er hält zu ihr, sein Leben lang. [low] ^Nur: Diese Geschichte haben wir allein von ihm.
 @3d {"f":"schiff","m":"reling","dd":12,"l":"NEW YORK, FEBRUAR 1928","amb":"see","kk":[{"w":14,"n":0.75,"r":4}]}
