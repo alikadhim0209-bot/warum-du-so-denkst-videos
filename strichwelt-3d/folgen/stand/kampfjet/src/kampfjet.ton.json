@@ -1,0 +1,899 @@
+[
+{
+"wort": "Leo",
+"nr": 1,
+"versatz": 0,
+"name": "raum-voegel_garten",
+"laut": -28,
+"dauer": 3.89,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Du",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-amb_wohnung",
+"laut": -32,
+"dauer": 7.47,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Und",
+"nr": 2,
+"versatz": -0.1,
+"name": "raum-pool_kinder",
+"laut": -30,
+"dauer": 4.51,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Alle",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-amb_wohnung",
+"laut": -32,
+"dauer": 13.53,
+"ein": 0.3,
+"aus": 0.5,
+"optionen": {
+"a": 2
+}
+},
+{
+"wort": "Also",
+"nr": 1,
+"versatz": -0.1,
+"name": "raum-voegel_garten",
+"laut": -28,
+"dauer": 24.78,
+"ein": 0.3,
+"aus": 0.5,
+"optionen": {
+"a": 1
+}
+},
+{
+"wort": "Aber",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-amb_wohnung",
+"laut": -32,
+"dauer": 14.44,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Leo",
+"nr": 1,
+"versatz": 0,
+"name": "musik-verspielt_1",
+"laut": -22,
+"dauer": 11.11,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Und",
+"nr": 2,
+"versatz": -0.1,
+"name": "musik-segeln_triumph",
+"laut": -20,
+"dauer": 4.51,
+"ein": 0.3,
+"aus": 0.5,
+"optionen": {
+"a": 1
+}
+},
+{
+"wort": "Alle",
+"nr": 1,
+"versatz": -0.1,
+"name": "musik-verspielt_2",
+"laut": -23,
+"dauer": 7.32,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Dann",
+"nr": 1,
+"versatz": -0.1,
+"name": "musik-schleich",
+"laut": -22,
+"dauer": 12.37,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Leo",
+"nr": 3,
+"versatz": -0.1,
+"name": "musik-spiel_energie",
+"laut": -22,
+"dauer": 10.66,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Dann",
+"nr": 2,
+"versatz": -0.1,
+"name": "musik-spannung_1",
+"laut": -22,
+"dauer": 5.95,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Dabei",
+"nr": 1,
+"versatz": -0.1,
+"name": "musik-traurig_1",
+"laut": -24,
+"dauer": 2.77,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Leo",
+"nr": 4,
+"versatz": -0.1,
+"name": "musik-spannung_1",
+"laut": -23,
+"dauer": 6.18,
+"ein": 0.3,
+"aus": 0.5,
+"optionen": {
+"a": 6
+}
+},
+{
+"wort": "Da",
+"nr": 2,
+"versatz": -0.1,
+"name": "musik-segeln_triumph",
+"laut": -20,
+"dauer": 3.47,
+"ein": 0.3,
+"aus": 0.5,
+"optionen": {
+"a": 5
+}
+},
+{
+"wort": "Aber",
+"nr": 1,
+"versatz": -0.1,
+"name": "musik-schleich",
+"laut": -22,
+"dauer": 9.36,
+"ein": 0.3,
+"aus": 0.5,
+"optionen": {
+"a": 5
+}
+},
+{
+"wort": "Wenn",
+"nr": 1,
+"versatz": -0.1,
+"name": "musik-verspielt_1",
+"laut": -22,
+"dauer": 5.33,
+"ein": 0.3,
+"aus": 0.5,
+"optionen": {
+"a": 6
+}
+},
+{
+"wort": "Leo",
+"nr": 4,
+"versatz": -0.1,
+"name": "raum-klasse_still",
+"laut": -32,
+"dauer": 6.18,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Da",
+"nr": 2,
+"versatz": -0.1,
+"name": "raum-pool_kinder",
+"laut": -32,
+"dauer": 3.47,
+"ein": 0.3,
+"aus": 0.5
+},
+{
+"wort": "Das",
+"nr": 4,
+"versatz": -0.1,
+"name": "raum-klasse_still",
+"laut": -32,
+"dauer": 3.71,
+"ein": 0.3,
+"aus": 0.5,
+"optionen": {
+"a": 8
+}
+},
+{
+"wort": "Leo",
+"nr": 1,
+"versatz": 0.5,
+"name": "alltag-muenze",
+"laut": -13
+},
+{
+"wort": "Leo",
+"nr": 1,
+"versatz": 0.56,
+"name": "effekt-metal",
+"laut": -15
+},
+{
+"wort": "Kampfjet",
+"nr": 1,
+"versatz": 0.05,
+"name": "alltag-waesche_flattert",
+"laut": -22
+},
+{
+"wort": "Limo",
+"nr": 1,
+"versatz": -0.05,
+"name": "effekt-plopp",
+"laut": -15
+},
+{
+"wort": "Limo",
+"nr": 1,
+"versatz": 0.1,
+"name": "alltag-prost",
+"laut": -20
+},
+{
+"wort": "Limo",
+"nr": 2,
+"versatz": 0.0,
+"name": "effekt-sip",
+"laut": -17
+},
+{
+"wort": "Punkte",
+"nr": 1,
+"versatz": -0.22,
+"name": "alltag-papier_schieben",
+"laut": -16,
+"optionen": {
+"a": 0,
+"b": 0.5
+}
+},
+{
+"wort": "sammeln",
+"nr": 1,
+"versatz": 0.0,
+"name": "effekt-ding",
+"laut": -18
+},
+{
+"wort": "Werbung",
+"nr": 1,
+"versatz": -0.35,
+"name": "alltag-hebelschalter",
+"laut": -18
+},
+{
+"wort": "Shirt",
+"nr": 1,
+"versatz": -0.45,
+"name": "effekt-plopp_2",
+"laut": -14
+},
+{
+"wort": "Jacke",
+"nr": 1,
+"versatz": -0.4,
+"name": "effekt-wisch_schnell",
+"laut": -16
+},
+{
+"wort": "Jacke",
+"nr": 1,
+"versatz": -0.1,
+"name": "effekt-plopp",
+"laut": -15
+},
+{
+"wort": "Ende",
+"nr": 1,
+"versatz": -0.25,
+"name": "effekt-landung_motoren",
+"laut": -13,
+"vorn": true
+},
+{
+"wort": "landet",
+"nr": 1,
+"versatz": 0.1,
+"name": "effekt-skid",
+"laut": -15,
+"optionen": {
+"a": 0.27,
+"b": 1.2
+}
+},
+{
+"wort": "landet",
+"nr": 1,
+"versatz": 0.14,
+"name": "effekt-wucht",
+"laut": -13,
+"vorn": true
+},
+{
+"wort": "Kampfjet",
+"nr": 2,
+"versatz": 0.25,
+"name": "effekt-luftbremse",
+"laut": -17
+},
+{
+"wort": "Kampfjet",
+"nr": 2,
+"versatz": 0.5,
+"name": "mensch-kinder_jubeln_los",
+"laut": -17
+},
+{
+"wort": "Sieben",
+"nr": 1,
+"versatz": -0.2,
+"name": "effekt-flap",
+"laut": -15,
+"optionen": {
+"a": 0.74,
+"b": 1.6
+}
+},
+{
+"wort": "Sieben",
+"nr": 1,
+"versatz": 0.2,
+"name": "effekt-tada",
+"laut": -15,
+"vorn": true
+},
+{
+"wort": "Alle",
+"nr": 1,
+"versatz": -0.05,
+"name": "mensch-gelaechter",
+"laut": -12,
+"optionen": {
+"a": 0,
+"b": 1.5
+},
+"vorn": true
+},
+{
+"wort": "Nur",
+"nr": 1,
+"versatz": 0.05,
+"name": "effekt-laugh",
+"laut": -20,
+"optionen": {
+"a": 0.3,
+"b": 1.4
+}
+},
+{
+"wort": "rechnet",
+"nr": 1,
+"versatz": -0.3,
+"name": "alltag-stift_schreibt",
+"laut": -15,
+"optionen": {
+"a": 0.1,
+"b": 1.2
+}
+},
+{
+"wort": "Sieben",
+"nr": 2,
+"versatz": 0.0,
+"name": "effekt-becherturm",
+"laut": -16,
+"optionen": {
+"a": 0.0,
+"b": 2.4
+}
+},
+{
+"wort": "viel",
+"nr": 1,
+"versatz": -0.05,
+"name": "effekt-sip",
+"laut": -16
+},
+{
+"wort": "Mensch",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-bauch_knurren",
+"laut": -17
+},
+{
+"wort": "trinken",
+"nr": 1,
+"versatz": 0.1,
+"name": "alltag-seufzer_mann",
+"laut": -17
+},
+{
+"wort": "liest",
+"nr": 1,
+"versatz": -0.3,
+"name": "alltag-buchseite",
+"laut": -16,
+"optionen": {
+"a": 0.0,
+"b": 1.0
+}
+},
+{
+"wort": "Man",
+"nr": 1,
+"versatz": -0.15,
+"name": "alltag-papier_leicht",
+"laut": -14,
+"optionen": {
+"a": 0.22,
+"b": 0.88
+}
+},
+{
+"wort": "kaufen",
+"nr": 1,
+"versatz": -0.05,
+"name": "effekt-ding",
+"laut": -15,
+"vorn": true
+},
+{
+"wort": "zehn",
+"nr": 1,
+"versatz": 0.16,
+"name": "effekt-muenze_hell",
+"laut": -13,
+"vorn": true
+},
+{
+"wort": "Also",
+"nr": 1,
+"versatz": 0.1,
+"name": "alltag-holzklotz",
+"laut": -15,
+"optionen": {
+"a": 0.5,
+"b": 0.9
+}
+},
+{
+"wort": "siebenhunderttausend",
+"nr": 1,
+"versatz": 0.05,
+"name": "effekt-kasse",
+"laut": -16
+},
+{
+"wort": "Dollar",
+"nr": 1,
+"versatz": -0.35,
+"name": "effekt-anstieg",
+"laut": -19
+},
+{
+"wort": "echte",
+"nr": 1,
+"versatz": -0.16,
+"name": "effekt-einschlag",
+"laut": -13,
+"optionen": {
+"a": 0.13,
+"b": 1.6
+},
+"vorn": true
+},
+{
+"wort": "zwanzig",
+"nr": 1,
+"versatz": -0.05,
+"name": "effekt-gasp",
+"laut": -17,
+"optionen": {
+"a": 0.5,
+"b": 1.6
+}
+},
+{
+"wort": "Millionen",
+"nr": 3,
+"versatz": 0.15,
+"name": "effekt-creak",
+"laut": -20,
+"optionen": {
+"a": 0.15,
+"b": 0.95
+}
+},
+{
+"wort": "Leute",
+"nr": 1,
+"versatz": 0.0,
+"name": "mensch-mann_mhm",
+"laut": -17
+},
+{
+"wort": "Geld",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-schein",
+"laut": -13,
+"vorn": true
+},
+{
+"wort": "Geld",
+"nr": 1,
+"versatz": 0.35,
+"name": "effekt-kasse",
+"laut": -18
+},
+{
+"wort": "Punkte",
+"nr": 5,
+"versatz": 0.05,
+"name": "alltag-papier_schieben",
+"laut": -14
+},
+{
+"wort": "dicker",
+"nr": 1,
+"versatz": 0.05,
+"name": "alltag-papier_leicht",
+"laut": -16,
+"optionen": {
+"a": 0.22,
+"b": 0.88
+}
+},
+{
+"wort": "Scheck",
+"nr": 1,
+"versatz": 0.2,
+"name": "alltag-papier_schieben",
+"laut": -13
+},
+{
+"wort": "Umschlag",
+"nr": 1,
+"versatz": 0.2,
+"name": "alltag-papier_schwer",
+"laut": -19
+},
+{
+"wort": "Post",
+"nr": 1,
+"versatz": -0.35,
+"name": "alltag-briefschlitz",
+"laut": -12,
+"optionen": {
+"a": 0.0,
+"b": 1.2
+},
+"vorn": true
+},
+{
+"wort": "Haus",
+"nr": 1,
+"versatz": -0.2,
+"name": "alltag-pinsel_wand",
+"laut": -14,
+"optionen": {
+"a": 0,
+"b": 2.2
+}
+},
+{
+"wort": "einen",
+"nr": 2,
+"versatz": -0.1,
+"name": "mensch-hauch",
+"laut": -18
+},
+{
+"wort": "Landeplatz",
+"nr": 1,
+"versatz": 0.3,
+"name": "effekt-ding",
+"laut": -19
+},
+{
+"wort": "kommt",
+"nr": 1,
+"versatz": -0.1,
+"name": "effekt-wind",
+"laut": -26,
+"optionen": {
+"a": 0.5,
+"b": 1.8
+}
+},
+{
+"wort": "Antwort",
+"nr": 1,
+"versatz": -0.25,
+"name": "alltag-schritte_gras",
+"laut": -15,
+"optionen": {
+"a": 2.05,
+"b": 3.6
+}
+},
+{
+"wort": "Kein",
+"nr": 2,
+"versatz": -0.02,
+"name": "reel-falsch",
+"laut": -17
+},
+{
+"wort": "Brief",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-papier_leicht",
+"laut": -15,
+"optionen": {
+"a": 0.22,
+"b": 0.88
+}
+},
+{
+"wort": "Das",
+"nr": 3,
+"versatz": -0.15,
+"name": "alltag-papier_schwer",
+"laut": -16
+},
+{
+"wort": "Witz",
+"nr": 1,
+"versatz": 0.0,
+"name": "reel-bumm_witz",
+"laut": -14,
+"vorn": true
+},
+{
+"wort": "Gutscheine",
+"nr": 1,
+"versatz": -0.15,
+"name": "alltag-scheine_zaehlen",
+"laut": -15,
+"optionen": {
+"a": 0,
+"b": 0.8
+}
+},
+{
+"wort": "Limo",
+"nr": 4,
+"versatz": 0.1,
+"name": "alltag-seufzer_mann",
+"laut": -17
+},
+{
+"wort": "zieht",
+"nr": 1,
+"versatz": 0.0,
+"name": "alltag-stuhl_knarrt_2",
+"laut": -18
+},
+{
+"wort": "Gericht",
+"nr": 1,
+"versatz": 0.1,
+"name": "alltag-treffer_tief",
+"laut": -18
+},
+{
+"wort": "stand",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-faust_tuer",
+"laut": -17,
+"optionen": {
+"a": 0,
+"b": 0.4
+}
+},
+{
+"wort": "Preis",
+"nr": 1,
+"versatz": 0.3,
+"name": "mensch-tuscheln",
+"laut": -18,
+"optionen": {
+"a": 0,
+"b": 1.6
+}
+},
+{
+"wort": "schaut",
+"nr": 1,
+"versatz": -0.1,
+"name": "alltag-hebelschalter",
+"laut": -17
+},
+{
+"wort": "schaut",
+"nr": 1,
+"versatz": 0.3,
+"name": "alltag-projektor",
+"laut": -25,
+"optionen": {
+"a": 0,
+"b": 1.8
+}
+},
+{
+"wort": "Da",
+"nr": 2,
+"versatz": -0.15,
+"name": "effekt-ueberflug",
+"laut": -13,
+"vorn": true
+},
+{
+"wort": "Kampfjet",
+"nr": 3,
+"versatz": 0.1,
+"name": "mensch-kinder_jubeln_los",
+"laut": -18
+},
+{
+"wort": "glaubt",
+"nr": 1,
+"versatz": 0.0,
+"name": "mensch-lachen_leise_frau",
+"laut": -19
+},
+{
+"wort": "Mensch",
+"nr": 2,
+"versatz": 0.1,
+"name": "effekt-anstieg",
+"laut": -19,
+"optionen": {
+"b": 0.75
+}
+},
+{
+"wort": "verliert",
+"nr": 1,
+"versatz": 0.08,
+"name": "alltag-auktion_hammer",
+"laut": -10,
+"optionen": {
+"a": 0,
+"b": 0.8
+},
+"vorn": true
+},
+{
+"wort": "verliert",
+"nr": 1,
+"versatz": 0.1,
+"name": "effekt-wucht",
+"laut": -15
+},
+{
+"wort": "verliert",
+"nr": 1,
+"versatz": 0.35,
+"name": "mensch-menge_stoehnt",
+"laut": -17,
+"optionen": {
+"a": 0,
+"b": 1.4
+}
+},
+{
+"wort": "guck",
+"nr": 1,
+"versatz": 0.0,
+"name": "effekt-wisch_schnell",
+"laut": -18
+},
+{
+"wort": "Werbung",
+"nr": 3,
+"versatz": -0.2,
+"name": "alltag-hebelschalter",
+"laut": -17
+},
+{
+"wort": "pltzlich",
+"nr": 1,
+"versatz": -0.1,
+"name": "effekt-anstieg",
+"laut": -17,
+"optionen": {
+"b": 0.8
+}
+},
+{
+"wort": "siebenhundert",
+"nr": 1,
+"versatz": -0.15,
+"name": "effekt-wucht",
+"laut": -12,
+"vorn": true
+},
+{
+"wort": "siebenhundert",
+"nr": 1,
+"versatz": 0.0,
+"name": "effekt-kasse",
+"laut": -15
+},
+{
+"wort": "darunter",
+"nr": 1,
+"versatz": 0.1,
+"name": "effekt-wisch_schnell",
+"laut": -17
+},
+{
+"wort": "Nur",
+"nr": 3,
+"versatz": -0.2,
+"name": "effekt-laterne_bong",
+"laut": -14,
+"vorn": true
+},
+{
+"wort": "Scherz",
+"nr": 1,
+"versatz": 0.2,
+"name": "mensch-lachen_leise_mann",
+"laut": -18
+},
+{
+"wort": "wirklich",
+"nr": 1,
+"versatz": 0.0,
+"name": "effekt-sip",
+"laut": -18
+},
+{
+"wort": "Warum",
+"nr": 1,
+"versatz": -0.1,
+"name": "effekt-ding",
+"laut": -18
+},
+{
+"wort": "gendert",
+"nr": 1,
+"versatz": 0.5,
+"name": "effekt-plopp_2",
+"laut": -14
+}
+]

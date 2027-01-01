@@ -1,0 +1,42 @@
+{
+ "stimme": "de-DE-nur-elevenlabs-enno",
+ "nachlauf": 1.1,
+ "saetze": [
+  {
+   "text": "Leo kauft einen Kampfjet. Und bezahlt mit Limo!",
+   "enno": "[excited] Leo kauft einen KAMPFJET. [mischievously] Und bezahlt mit LIMO!"
+  },
+  {
+   "text": "Du kennst das: Limo trinken, Punkte sammeln. In der Werbung gibt es dafür ein Shirt. Eine Jacke. Und am Ende landet ein Kampfjet. Sieben Millionen Punkte!",
+   "enno": "[calmly] Du kennst das: Limo TRINKEN, Punkte SAMMELN. In der WERBUNG gibt es dafür ein SHIRT. Eine JACKE. [excited] Und am ENDE landet ein KAMPFJET. [amazed] SIEBEN MILLIONEN Punkte!"
+  },
+  {
+   "text": "Alle lachen. Nur Leo rechnet. Sieben Millionen Punkte. So viel Limo kann kein Mensch trinken.",
+   "enno": "[amused] ALLE lachen. [suspenseful] Nur LEO rechnet. [calmly] Sieben MILLIONEN Punkte. [dryly] SO viel Limo kann KEIN Mensch trinken."
+  },
+  {
+   "text": "Dann liest er das Kleingedruckte. Man darf Punkte auch kaufen. Ein Punkt, zehn Cent. Also kostet der Jet siebenhunderttausend Dollar. Der echte kostet über zwanzig Millionen!",
+   "enno": "[curious] Dann liest er das KLEINGEDRUCKTE. [excited] Man darf Punkte auch KAUFEN. [calmly] EIN Punkt, ZEHN Cent. Also kostet der Jet SIEBENHUNDERTTAUSEND Dollar. [amazed] Der ECHTE kostet über ZWANZIG MILLIONEN!"
+  },
+  {
+   "text": "Leo überredet Leute mit Geld. Fünfzehn Punkte und ein dicker Scheck in den Umschlag. Ab die Post! Und vor seinem Haus malt er schon mal einen Landeplatz.",
+   "enno": "[mischievously] Leo überredet Leute mit GELD. [calmly] FÜNFZEHN Punkte und ein DICKER Scheck in den Umschlag. [excited] Ab die POST! [amused] Und vor seinem HAUS malt er schon mal einen LANDEPLATZ."
+  },
+  {
+   "text": "Dann kommt die Antwort. Kein Jet. Ein Brief. „Das war doch nur ein Witz!“ Dabei: Gutscheine für Limo.",
+   "enno": "[suspenseful] Dann kommt die ANTWORT. [disappointed] KEIN Jet. Ein BRIEF. [dismissively] „Das war doch nur ein WITZ!“ [dryly] Dabei: GUTSCHEINE für Limo."
+  },
+  {
+   "text": "Leo zieht vor Gericht. „Da stand ein Preis!“ Die Richterin schaut sich die Werbung an. Da fliegt ein Schüler mit dem Kampfjet zur Schule. „Das glaubt doch kein Mensch.“ Leo verliert.",
+   "enno": "[determined] Leo zieht vor GERICHT. [angry] „Da stand ein PREIS!“ [calmly] Die RICHTERIN schaut sich die Werbung an. [amused] Da fliegt ein SCHÜLER mit dem KAMPFJET zur Schule. [dryly] „Das glaubt doch KEIN Mensch.“ [sad] Leo VERLIERT."
+  },
+  {
+   "text": "Aber jetzt guck dir die neue Werbung an. Der Jet kostet plötzlich siebenhundert Millionen Punkte. Und darunter steht: Nur ein Scherz!",
+   "enno": "[mischievously] ABER jetzt guck dir die NEUE Werbung an. [amazed] Der Jet kostet plötzlich SIEBENHUNDERT Millionen Punkte. [suspenseful] Und DARUNTER steht: [dryly] Nur ein SCHERZ!"
+  },
+  {
+   "text": "Wenn das wirklich keiner glaubt: Warum haben sie es dann geändert?",
+   "enno": "[curious] Wenn das WIRKLICH keiner glaubt: [mischievously] WARUM haben sie es dann GEÄNDERT?"
+  }
+ ]
+}
