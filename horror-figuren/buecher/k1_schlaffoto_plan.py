@@ -48,7 +48,7 @@ E = [
   'Dein Daumen zittert am Rand.','–','Klick, diesmal weit weg und dumpf, dann tiefer Schlag'),
  (.20,.45,'nah',[('lea','Das … ist meine Küche.','bricht ab',0)],
   'Lea sieht das Bild. **Auf ihrer Schulter und im Haar liegt weißer Staub.** Langsam hebt sie die Augen.',
-  'Ihre Hand geht zum Mund und bleibt stehen.','pures Begreifen','Staub rieselt, jetzt aus dem Handy'),
+  'Der Kopf geht langsam nach hinten.','pures Begreifen','Staub rieselt, jetzt aus dem Handy'),
  (.20,.45,'weit',[('lea','Es läuft in der Decke.','flüstert',0),('lea','Zwischen uns.','haucht',-.20)],
   'Deine Zimmerdecke noch einmal, ganz ruhig. **Die Luke steht jetzt einen Spalt offen (H4).** Dahinter ist es schwarz.',
   '–','–','Holz knarrt, ganz kurz'),
