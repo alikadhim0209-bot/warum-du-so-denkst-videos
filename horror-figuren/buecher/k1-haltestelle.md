@@ -10,7 +10,7 @@ Kanal **Horror Stories** (@horror.storys_22), Kurzfilm 9:16, 30 Bilder je Sekund
 - **Was bleibt:** „Halten Sie mal die Luft an.“ Und einer atmet weiter.
 
 <!--LAENGE-->
-Länge geschätzt: **1:04,5**. Davon weit 17%, halb 36%, nah 47%. Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst.
+Länge geschätzt: **1:05,4**. Davon weit 17%, halb 36%, nah 47%. Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst.
 <!--/LAENGE-->
 
 **In einem Satz:** Eine blinde Frau hört auf der Bank drei Leute atmen, aber ihr seid nur zu zweit, und der Dritte will, dass du in den Bus steigst.
@@ -20,7 +20,7 @@ Auslöser: Zahl drei statt zwei, Mitmachen (Luft anhalten), Wahl A oder B. Der s
 Vorbild: Pizza-Notruf (YouTube, 179.000) | Muster: Jemand sagt etwas, das nicht zu dem passt, was du siehst, und du musst still mitspielen | neu: Du hältst selbst die Luft an, und die Blinde merkt es vor dir.
 
 ## Figuren
-- **DU:** der Zuschauer. Kein Name, kein Alter, kein Geschlecht, du sagst nie etwas. Man sieht nur Hände, Ärmel, Knie und Schuhe. In der Scheibe hängt der Fahrplan genau vor deinem Platz, du bist nie zu sehen.
+- **DU:** der Zuschauer. Kein Name, kein Alter, kein Geschlecht, du sagst nie etwas. Man sieht nur Hände, Ärmel, Knie und Schuhe. In der Scheibe hängt der Fahrplan genau vor deinem Gesicht, darunter sieht man nur die dunklen Umrisse deiner Beine.
 - **HEDDA:** um die 70, blind, elegant: tannengrüner Mantel, heller Schal, silbernes Haar hochgesteckt, weißer Stock. Klug, warm, trockener Humor. Sie führt dich durch die Nacht. Sie schaut nicht in die Kamera, sie wendet dir Ohr und Gesicht zu und wartet auf dich.
 - **DER DRITTE:** sitzt immer zwischen zweien. Darum schaut ein Auge nach links und eins nach rechts. Tropfnass, Hut, viel zu langer Hals und lange Finger. In seinem Mund sitzt noch ein Gesicht, das atmet. Bis zum Schreck nur Spuren und ein Bild in der Scheibe.
 
@@ -28,7 +28,7 @@ Hedda wird nie vorgeführt, und nie ist ihre Blindheit das Grauen. Der Film beha
 
 ## Logik
 - **Warum grüßt sie zwei?** Sie hört neben sich zweimal Atem und ist höflich.
-- **Warum „du“?** „Sie“ kann auch zwei meinen. Mit „du“ ist klar, dass sie nur dich meint. So bleibt der letzte Satz „Was machst du?“ richtig.
+- **Warum schadet das „Sie“ nicht?** Es passt auf einen und auf zwei. Der Dritte fühlt sich mitgemeint, darum sitzt er am Ende da, wo du sitzt.
 - **Warum sitzt er später neben ihr?** Sie hat ihn gegrüßt. Er geht zu dem, der ihn beachtet.
 - **Warum sitzt er am Ende auf dir?** Du hast ihn flüstern gehört und überlegst. Wer A oder B antwortet, antwortet auch ihm.
 - **Warum sieht man ihn nur in der Scheibe?** So ist seine Regel, der Film hält sie bis zum letzten Bild ein. Dann bricht er sie.
@@ -46,9 +46,9 @@ Hedda wird nie vorgeführt, und nie ist ihre Blindheit das Grauen. Der Film beha
 | Nr. | Hinweis | Heißt | Zu sehen |
 |---|---|---|---|
 | H1 | Das Regenwasser läuft auf der Bank um eine Stelle herum | Da sitzt schon jemand | <!--H1-->0:02,3 (E2)<!--/H1--> |
-| H2 | In der Scheibe sitzt er beim zweiten Blick neben ihr | Er geht zu dem, der ihn gegrüßt hat | <!--H2-->0:38,4 (E12)<!--/H2--> |
-| H3 | Drei nasse Abdrücke vor deinen Füßen, die Zehen zu dir | Er kommt auf dich zu | <!--H3-->0:42,2 (E13)<!--/H3--> |
-| H4 | Am Lenkrad sitzt keiner | Der Bus gehört ihm | <!--H4-->0:48,9 (E15)<!--/H4--> |
+| H2 | In der Scheibe sitzt er beim zweiten Blick neben ihr | Er geht zu dem, der ihn gegrüßt hat | <!--H2-->0:38,9 (E12)<!--/H2--> |
+| H3 | Drei nasse Abdrücke vor deinen Füßen, die Zehen zu dir | Er kommt auf dich zu | <!--H3-->0:42,7 (E13)<!--/H3--> |
+| H4 | Am Lenkrad sitzt keiner | Der Bus gehört ihm | <!--H4-->0:49,3 (E15)<!--/H4--> |
 
 ## Wasserzeichen (im Bild der Welt)
 Leuchtplakat an der rechten Wand des Wartehauses (E2, E5, E8, E16).
@@ -73,26 +73,26 @@ Leuchtplakat an der rechten Wand des Wartehauses (E2, E5, E8, E16).
 | 6 | 0:19,8–0:22,0 | nah | Hedda, ganz nah. Sie schaut nicht zu dir, sie hält dir das Ohr hin. Die Augen werden groß. | Ihre Hand sinkt. | Sie begreift, es stimmt | ein langes Ausatmen von rechts | **HEDDA** (flüstert): Einer atmet weiter. |
 | 7 | 0:22,0–0:24,3 | weit | **1. Schreck.** Die nasse Scheibe vor euch. Darin die Bank wie im Spiegel: links Hedda, in der Mitte hängt der Fahrplan genau vor dir, und **rechts sitzt einer**. Groß, tropfnass, Hut, der Kopf gesenkt. Die Brust hebt sich. | – | – | Stille, dann tiefer Schlag | – |
 | 8 | 0:24,3–0:26,6 | halb | Dein Blick reißt nach rechts. **Leer.** Vom Dach tropft es auf den Platz, aber **die Tropfen zerplatzen in der Luft**, in Schulterhöhe, und laufen an etwas herunter: Man erkennt nur aus Wasser Hut, Kopf und Schultern. | – | – | Tropfen auf nassem Stoff, kein Blech | – |
-| 9 | 0:26,6–0:30,8 | nah | Hedda greift nach deinem Arm und beugt sich zu dir. Ihr Gesicht ist fest, sie lässt dich nicht allein. | Ihre rechte Hand hält deinen linken Unterarm. | Angst, aber sie führt dich | Regen dumpf, Herzschlag beginnt | **HEDDA** (ganz leise, schnell): Ab jetzt sag ich du. Sonst denkt er, ich meine ihn. |
-| 10 | 0:30,8–0:35,3 | nah | Noch näher. Ein Finger an ihren Lippen, dann hebt sie ihn: die zweite Regel. | Zeigefinger vor dem Mund. | sehr ernst | nur ihr Flüstern | **HEDDA** (befiehlt): Sprich nicht mit ihm.<br>**HEDDA** (jedes Wort einzeln): Und sag nie, dass er da ist. |
-| 11 | 0:35,3–0:38,4 | halb | Die Anzeige: **1 MIN**. Sie flackert. **2 MIN.** Die Zeit geht rückwärts. | – | – | Klack der Anzeige, danach tiefes Brummen | **HEDDA** (fragt dich, sie sieht die Anzeige ja nicht): Wie lange noch? |
-| 12 | 0:38,4–0:42,2 | weit | Wieder die Scheibe. Rechts ist der Platz jetzt leer. **Er sitzt auf der anderen Seite, direkt neben IHR (H2)**, den Mund an ihrem Ohr. Sie merkt es nicht. Und du darfst es ihr nicht sagen. | – | Sie lächelt dir Mut zu | feuchtes Atmen, ganz nah | **HEDDA** (besorgt): Warum atmest du so schnell? |
-| 13 | 0:42,2–0:46,2 | halb | Dein Blick geht nach unten: deine Knie, deine Schuhe. Ihr Stock zeigt auf den Boden vor dir. Dort stehen **zwei nasse Fußabdrücke, der dritte entsteht gerade (H3)**, barfuß, viel zu lang, die Zehen zu dir. | Die Stockspitze tippt auf den Boden. | – | tock, tock, dann ein nasses Klatschen | **HEDDA** (horcht nach unten): Was tropft da vor deinen Füßen? |
-| 14 | 0:46,2–0:48,9 | weit | Licht von links. **Der Nachtbus kommt** durch den Regen, Scheinwerfer, Wischer, Wasser spritzt. Er bremst weich und nickt. | – | – | Motor, Reifen im Wasser, Bremse | – |
-| 15 | 0:48,9–0:53,9 | halb | Die Tür geht auf, warmes Licht fällt heraus. Leere Sitze. **Der Platz am Lenkrad ist leer (H4).** | Ihre Hand an deinem Ärmel. | – | Zischen der Tür, sonst nichts, auch kein Motor | **HEDDA** (hält dich fest): Steig nicht ein.<br>**HEDDA** (lauscht, flüstert): Ich höre darin niemanden atmen. |
-| 16 | 0:53,9–0:56,8 | halb | Dein Blick geht langsam nach rechts. Leer. Nur **eine Atemwolke, direkt vor deinem Gesicht**. | Deine Hand krallt sich in dein Knie. | – | **erstes Flüstern von rechts, ganz nah** | **ER** (gehaucht, genau am rechten Ohr): Einsteigen. |
-| 17 | 0:56,8–1:01,1 | nah | Hedda, so nah wie noch nie, und hinter dir steht die Tür offen. Schrift **A · Einsteigen**, dann **B · Sitzen bleiben**. Sie wartet auf deine Antwort. | Sie hält deinen Arm mit beiden Händen. | Flehen | alles weg, auch das Herz | **HEDDA** (fleht, wartet auf dich): Was machst du? |
-| 18 | 1:01,1–1:03,4 | weit | Im Bus geht das Licht aus, und **die Scheibe wird zum Spiegel**. Hedda sitzt links. In der Mitte, hinter dem Fahrplan, wo du sitzt, **wächst ein nasser Kopf mit Hut hoch. Er sitzt auf deinem Schoß.** Er schaut zu Hedda. Dann dreht er das Gesicht zu dir. | Lange Finger links und rechts neben dem Fahrplan. | – | ein Klacken, dann gar nichts | – |
-| 19 | 1:03,4–1:04,5 | nah | **Stärkster Schreck.** Er ist nicht mehr in der Scheibe. Er ist vor dir. Ein Auge schaut nach links, eins nach rechts, dann springen beide auf dich. Der Mund geht viel zu weit auf, und **im Mund sitzt noch ein Gesicht, das Luft holt**. Harter Schnitt. | Seine langen Finger greifen nach dir. | – | **der lauteste Moment:** Einatmen wie ein Schrei, Schlag, sofort Schluss | – |
+| 9 | 0:26,6–0:30,5 | nah | Hedda greift nach deinem Arm und beugt sich zu dir. Ihr Gesicht ist fest, sie lässt dich nicht allein. | Ihre rechte Hand hält deinen linken Unterarm. | Angst, aber sie führt dich | Regen dumpf, Herzschlag beginnt | **HEDDA** (hält dich fest, ganz leise): Bleiben Sie bei mir. Er sitzt auf Ihrer Seite. |
+| 10 | 0:30,5–0:35,8 | nah | Noch näher. Ein Finger an ihren Lippen, dann hebt sie ihn: die zweite Regel. | Zeigefinger vor dem Mund. | sehr ernst | nur ihr Flüstern | **HEDDA** (befiehlt): Sprechen Sie nicht mit ihm.<br>**HEDDA** (jedes Wort einzeln): Und sagen Sie nie, dass er da ist. |
+| 11 | 0:35,8–0:38,9 | halb | Die Anzeige: **1 MIN**. Sie flackert. **2 MIN.** Die Zeit geht rückwärts. | – | – | Klack der Anzeige, danach tiefes Brummen | **HEDDA** (fragt dich, sie sieht die Anzeige ja nicht): Wie lange noch? |
+| 12 | 0:38,9–0:42,7 | weit | Wieder die Scheibe. Rechts ist der Platz jetzt leer. **Er sitzt auf der anderen Seite, direkt neben IHR (H2)**, den Mund an ihrem Ohr. Sie merkt es nicht. Und du darfst es ihr nicht sagen. | – | Sie lächelt dir Mut zu | feuchtes Atmen, ganz nah | **HEDDA** (besorgt): Warum atmen Sie so schnell? |
+| 13 | 0:42,7–0:46,6 | halb | Dein Blick geht nach unten: deine Knie, deine Schuhe. Ihr Stock zeigt auf den Boden vor dir. Dort stehen **zwei nasse Fußabdrücke, der dritte entsteht gerade (H3)**, barfuß, viel zu lang, die Zehen zu dir. | Die Stockspitze tippt auf den Boden. | – | tock, tock, dann ein nasses Klatschen | **HEDDA** (horcht nach unten): Was tropft da vor Ihren Füßen? |
+| 14 | 0:46,6–0:49,3 | weit | Licht von links. **Der Nachtbus kommt** durch den Regen, Scheinwerfer, Wischer, Wasser spritzt. Er bremst weich und nickt. | – | – | Motor, Reifen im Wasser, Bremse | – |
+| 15 | 0:49,3–0:54,7 | halb | Die Tür geht auf, warmes Licht fällt heraus. Leere Sitze. **Der Platz am Lenkrad ist leer (H4).** | Ihre Hand an deinem Ärmel. | – | Zischen der Tür, sonst nichts, auch kein Motor | **HEDDA** (hält dich fest): Steigen Sie nicht ein.<br>**HEDDA** (lauscht, flüstert): Ich höre darin niemanden atmen. |
+| 16 | 0:54,7–0:57,6 | halb | Dein Blick geht langsam nach rechts. Leer. Nur **eine Atemwolke, direkt vor deinem Gesicht**. | Deine Hand krallt sich in dein Knie. | – | **erstes Flüstern von rechts, ganz nah** | **ER** (gehaucht, genau am rechten Ohr): Einsteigen. |
+| 17 | 0:57,6–1:02,0 | nah | Hedda, so nah wie noch nie, und hinter dir steht die Tür offen. Schrift **A · Einsteigen**, dann **B · Sitzen bleiben**. Sie wartet auf deine Antwort. | Sie hält deinen Arm mit beiden Händen. | Flehen | alles weg, auch das Herz | **HEDDA** (fleht, wartet auf dich): Was machen Sie? |
+| 18 | 1:02,0–1:04,3 | weit | Im Bus geht das Licht aus, und **die Scheibe wird zum Spiegel**. Hedda sitzt links. In der Mitte, hinter dem Fahrplan, wo du sitzt, **wächst ein nasser Kopf mit Hut hoch. Er sitzt auf deinem Schoß.** Er schaut zu Hedda. Dann dreht er das Gesicht zu dir. | Lange Finger links und rechts neben dem Fahrplan. | – | ein Klacken, dann gar nichts | – |
+| 19 | 1:04,3–1:05,4 | nah | **Stärkster Schreck.** Er ist nicht mehr in der Scheibe. Er ist vor dir. Ein Auge schaut nach links, eins nach rechts, dann springen beide auf dich. Der Mund geht viel zu weit auf, und **im Mund sitzt noch ein Gesicht, das Luft holt**. Harter Schnitt. | Seine langen Finger greifen nach dir. | – | **der lauteste Moment:** Einatmen wie ein Schrei, Schlag, sofort Schluss | – |
 <!--/TABELLE-->
 
 ## Zeichen
 <!--ZEICHEN-->
 | Rolle | Sätze (Einstellungen mit Text) | Zeichen |
 |---|---|---|
-| HEDDA | 16 | 396 |
+| HEDDA | 16 | 409 |
 | ER | 1 | 11 |
-| **zusammen** | 17 | **407** |
+| **zusammen** | 17 | **420** |
 
 Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regie-Wörter. Dazu kommen beim Aufnehmen kurze Regie-Angaben und Pausen.
 <!--/ZEICHEN-->
@@ -106,14 +106,14 @@ Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regi
 - 0:10,6 **HEDDA** (leise, neugierig): Halten Sie mal die Luft an.
 - 0:13,2 **HEDDA** (holt Luft): Ich auch.
 - 0:20,0 **HEDDA** (flüstert): Einer atmet weiter.
-- 0:26,8 **HEDDA** (ganz leise, schnell): Ab jetzt sag ich du. Sonst denkt er, ich meine ihn.
-- 0:30,9 **HEDDA** (befiehlt): Sprich nicht mit ihm.
-- 0:32,8 **HEDDA** (jedes Wort einzeln): Und sag nie, dass er da ist.
-- 0:35,6 **HEDDA** (fragt dich, sie sieht die Anzeige ja nicht): Wie lange noch?
-- 0:39,7 **HEDDA** (besorgt): Warum atmest du so schnell?
-- 0:42,4 **HEDDA** (horcht nach unten): Was tropft da vor deinen Füßen?
-- 0:49,4 **HEDDA** (hält dich fest): Steig nicht ein.
-- 0:51,1 **HEDDA** (lauscht, flüstert): Ich höre darin niemanden atmen.
-- 0:54,7 **ER** (gehaucht, genau am rechten Ohr): Einsteigen.
-- 0:57,0 **HEDDA** (fleht, wartet auf dich): Was machst du?
+- 0:26,8 **HEDDA** (hält dich fest, ganz leise): Bleiben Sie bei mir. Er sitzt auf Ihrer Seite.
+- 0:30,5 **HEDDA** (befiehlt): Sprechen Sie nicht mit ihm.
+- 0:32,9 **HEDDA** (jedes Wort einzeln): Und sagen Sie nie, dass er da ist.
+- 0:36,1 **HEDDA** (fragt dich, sie sieht die Anzeige ja nicht): Wie lange noch?
+- 0:40,1 **HEDDA** (besorgt): Warum atmen Sie so schnell?
+- 0:42,9 **HEDDA** (horcht nach unten): Was tropft da vor Ihren Füßen?
+- 0:49,8 **HEDDA** (hält dich fest): Steigen Sie nicht ein.
+- 0:51,9 **HEDDA** (lauscht, flüstert): Ich höre darin niemanden atmen.
+- 0:55,6 **ER** (gehaucht, genau am rechten Ohr): Einsteigen.
+- 0:57,8 **HEDDA** (fleht, wartet auf dich): Was machen Sie?
 <!--/DIALOG-->
