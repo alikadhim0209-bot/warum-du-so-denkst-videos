@@ -39,14 +39,7 @@
 },
 {
 "name": "r_bus",
-"von": 57.363,
-"bis": 58.691,
-"laut": -20,
-"seed": 2
-},
-{
-"name": "r_bus",
-"von": 59.943,
+"von": 60.113,
 "bis": 63.488,
 "laut": -20,
 "seed": 1
@@ -117,7 +110,7 @@
 "name": "m_warm",
 "laut": -18,
 "t": 57.413,
-"dauer": 2.58,
+"dauer": 2.75,
 "ein": 0.1,
 "aus": 0.3,
 "seed": 1
@@ -125,8 +118,8 @@
 {
 "name": "m_warm2",
 "laut": -21,
-"t": 60.143,
-"dauer": 3.345,
+"t": 60.313,
+"dauer": 3.175,
 "ein": 0.3,
 "aus": 0.3,
 "seed": 1
@@ -308,88 +301,128 @@
 },
 {
 "name": "haltgong",
-"laut": -6.0,
-"t": 16.041,
-"dauer": 0.5,
+"laut": -7.0,
+"t": 15.721,
+"dauer": 0.4,
 "optionen": {
 "hoehe": 0.9
-},
-"vorn": 1
+}
 },
 {
-"name": "luft",
-"laut": -13,
-"t": 16.101,
-"dauer": 0.3
+"name": "wusch",
+"laut": -5,
+"t": 16.445,
+"optionen": {
+"hoehe": 1.0
+}
+},
+{
+"name": "haltgong",
+"laut": -6.5,
+"t": 16.674,
+"dauer": 0.4,
+"optionen": {
+"hoehe": 1.0
+}
+},
+{
+"name": "wusch",
+"laut": -5,
+"t": 17.398,
+"optionen": {
+"hoehe": 1.06
+}
+},
+{
+"name": "haltgong",
+"laut": -6.0,
+"t": 17.628,
+"dauer": 0.4,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"name": "wusch",
+"laut": -5,
+"t": 18.352,
+"optionen": {
+"hoehe": 1.12
+}
 },
 {
 "name": "haltgong",
 "laut": -5.5,
-"t": 16.465,
-"dauer": 0.5,
-"optionen": {
-"hoehe": 1.0
-},
-"vorn": 1
-},
-{
-"name": "luft",
-"laut": -13,
-"t": 16.524,
-"dauer": 0.3
-},
-{
-"name": "haltgong",
-"laut": -5.0,
-"t": 16.888,
-"dauer": 0.5,
-"optionen": {
-"hoehe": 1.1
-},
-"vorn": 1
-},
-{
-"name": "luft",
-"laut": -13,
-"t": 16.948,
-"dauer": 0.3
-},
-{
-"name": "haltgong",
-"laut": -4.5,
-"t": 17.312,
-"dauer": 0.5,
+"t": 18.581,
+"dauer": 0.4,
 "optionen": {
 "hoehe": 1.2000000000000002
-},
-"vorn": 1
-},
-{
-"name": "luft",
-"laut": -13,
-"t": 17.372,
-"dauer": 0.3
-},
-{
-"name": "schreck3",
-"laut": -7,
-"t": 17.295
-},
-{
-"name": "gaehnt2",
-"laut": -7,
-"t": 16.241
+}
 },
 {
 "name": "wusch",
-"laut": -7,
-"t": 17.695
+"laut": -5,
+"t": 19.305,
+"optionen": {
+"hoehe": 1.18
+}
 },
 {
-"name": "schnuppert",
+"name": "pfoten",
+"laut": -6,
+"t": 15.751,
+"dauer": 0.7,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"name": "schreck2",
 "laut": -4,
-"t": 17.995,
-"dauer": 1.3
+"t": 15.851,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"name": "plopp",
+"laut": -4,
+"t": 16.954
+},
+{
+"name": "falsch",
+"laut": -9,
+"t": 17.204
+},
+{
+"name": "leckt",
+"laut": -6,
+"t": 17.005,
+"dauer": 0.4
+},
+{
+"name": "wusch",
+"laut": -4,
+"t": 17.758,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"name": "schreck3",
+"laut": -5,
+"t": 17.888
+},
+{
+"name": "miau",
+"laut": -2,
+"t": 18.761,
+"vorn": 1
+},
+{
+"name": "fiept",
+"laut": -8,
+"t": 19.011
 },
 {
 "name": "druck",
@@ -623,12 +656,6 @@
 "optionen": {
 "hoehe": 0.9
 }
-},
-{
-"name": "patsch",
-"laut": -9,
-"t": 36.976,
-"dauer": 0.4
 },
 {
 "name": "anstieg",
@@ -904,50 +931,62 @@
 "t": 57.913
 },
 {
+"name": "bremst",
+"laut": -6,
+"t": 57.713,
+"dauer": 0.7
+},
+{
+"name": "luft",
+"laut": -3,
+"t": 58.313
+},
+{
 "name": "bustuer",
-"laut": -7,
-"t": 58.591,
+"laut": -4,
+"t": 58.163,
 "dauer": 0.7
 },
 {
 "name": "patsch",
-"laut": -3,
-"t": 58.691,
+"laut": -2,
+"t": 58.713,
 "dauer": 0.5
+},
+{
+"name": "pfoten",
+"laut": -4,
+"t": 58.963,
+"dauer": 0.35
 },
 {
 "name": "wolle",
 "laut": 0,
-"t": 59.111,
+"t": 59.163,
 "vorn": 1
 },
 {
 "name": "geruehrt",
 "laut": -4,
-"t": 59.191,
-"dauer": 0.9
-},
-{
-"name": "rute",
-"laut": -8,
-"t": 58.991,
+"t": 59.263,
 "dauer": 0.8
 },
 {
-"name": "schirm",
-"laut": -9,
-"t": 58.741
+"name": "rute",
+"laut": -7,
+"t": 59.213,
+"dauer": 0.8
 },
 {
 "name": "pfuetze",
 "laut": -6,
-"t": 59.943,
+"t": 60.113,
 "dauer": 2.2
 },
 {
 "name": "fiept",
 "laut": -6,
-"t": 61.543
+"t": 61.713
 },
 {
 "name": "haltgong",
@@ -962,7 +1001,7 @@
 {
 "name": "leckt",
 "laut": -8,
-"t": 62.143,
+"t": 62.313,
 "dauer": 0.5
 },
 {
@@ -1107,31 +1146,62 @@
 "t": 69.693
 },
 {
+"name": "falsch",
+"laut": -7,
+"t": 69.743
+},
+{
 "name": "bark2",
 "laut": -4,
-"t": 69.54,
+"t": 70.307,
 "optionen": {
-"hoehe": 0.85
-}
+"hoehe": 0.72
+},
+"vorn": 1,
+"seed": 0
+},
+{
+"name": "bark2",
+"laut": -1,
+"t": 70.319,
+"optionen": {
+"hoehe": 0.95
+},
+"vorn": 1,
+"seed": 1
 },
 {
 "name": "bark2",
 "laut": -5,
-"t": 69.79,
+"t": 70.331,
 "optionen": {
-"hoehe": 1.2
+"hoehe": 1.3
+},
+"vorn": 1,
+"seed": 2
+},
+{
+"name": "bark2",
+"laut": -4,
+"t": 70.343,
+"optionen": {
+"hoehe": 1.1
+},
+"vorn": 1,
+"seed": 3
+},
+{
+"name": "wusch",
+"laut": -8,
+"t": 70.617,
+"optionen": {
+"hoehe": 1.3
 }
 },
 {
-"name": "fiept",
-"laut": -3,
-"t": 70.082,
-"vorn": 1
-},
-{
-"name": "falsch",
-"laut": -5,
-"t": 70.447,
+"name": "boing",
+"laut": -7,
+"t": 70.717,
 "vorn": 1
 }
 ]
