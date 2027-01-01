@@ -40,3 +40,11 @@ Nur eigene Dateien, Branch `claude/hopeful-thompson-dj65m5`, oft und klein: `sta
 
 ## Melden
 An den Boss (`send_message`), nie an Ali: fertig oder Frage. Fertig-Meldung höchstens 8 Zeilen: Länge, Prüfwerte, `Watchtime: x von 6`, schwächste Stelle, fehlende Geräusche, `Gelernt: Fehler -> so von Anfang an` (höchstens 3), Commit. Die Vorschau mit SendUserFile im eigenen Chat zeigen.
+
+## Nur für den langen Film (KURZ = gartenland)
+- Querformat 1920 x 1080 (`"quer": 1` steht im Drehbuch), rund 4:45 bis 5:15, Platzhalter-Stimme mit `--ziel 290`. `KAMERA.md` gilt ganz: ruhige, lange Fahrten, große Welt, Größe wechselt jedes Mal.
+- Sieben Kapitel (Feld `kapitel`), jedes mit eigenem Licht. Um Minute 3 und kurz vor Schluss eine große Überraschung. Die Musik wechselt je Kapitel.
+- Ort ist immer dieselbe Straße: einmal sauber bauen, dann nur Schranken, Fahnen und Licht ändern. Anschlussliste zuerst schreiben (Kronen, Fahnen, Schuppen, Hecke, Fahrzeuge, wer wo wohnt).
+- Eigenes Vorschaubild 1280 x 720: ein Gesicht, eine seltsame Sache, höchstens 4 Wörter, zwei klare Farben. Dazu Kapitelzeiten in `TEXTE.md`.
+- Der Film wird nie in Teile oder kurze Ausschnitte geschnitten (Ali, 1.1.2027).
+- In drei Etappen bauen und jede einzeln pushen: Kapitel Kalt auf bis 2, 3 bis 4, 5 bis 7.

@@ -1,0 +1,81 @@
+{
+ "titel": "Er LACHT über den Strafzettel. Dann sieht er die ZAHL",
+ "thema": "Reicher Raser Henrik (frech) gegen finnische Polizistin (ganz ruhig). Strafe nach Einkommen.",
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 0.9,
+ "held": {
+  "besetzung": {
+   "held": {
+    "krawatte": null,
+    "fliege": null,
+    "bart": null,
+    "brille": {
+     "art": "sonne",
+     "farbe": "#ffcf3a"
+    },
+    "haar": "seite",
+    "haarfarbe": "#d9b45a",
+    "kleidung": "anzug",
+    "farbe": "#6a3fa0",
+    "hose": "#6a3fa0",
+    "goldkette": true,
+    "brillensitz": "auf"
+   }
+  }
+ },
+ "fakten": "Echt: Juni 2023, Åland (Finnland), ein Unternehmer, 121.000 Euro, 82 statt 50 km/h (tips.at, de.motor1.com; manche englische Seiten nennen andere Überschreitungen), dazu 10 Tage Führerschein weg. Tagessätze richten sich nach dem Einkommen. Henrik ist erfunden und sieht dem echten Mann nicht ähnlich. 2023 wird „zweitausenddreiundzwanzig“ gesprochen. „zahlt eine Jacht“ ist ein Witz.",
+ "saetze": [
+  {
+   "text": "Dieser Mann freut sich über jeden Strafzettel. Er sammelt sie! Bis er diesen hier umdreht.",
+   "enno": "[laughing] Dieser Mann FREUT sich über jeden STRAFZETTEL. Er SAMMELT sie! [suspenseful] Bis er DIESEN hier umdreht.",
+   "bild": "Bild 1: Henrik mit Gesicht nah küsst lachend einen Strafzettel, dreht einen zweiten um, das Lachen friert ein. Zahl NICHT zeigen. Haken-Schrift 2 s: WIE VIEL?!"
+  },
+  {
+   "text": "Henrik ist steinreich. Fünfzig Euro Strafe findet er in der Sofaritze. Also rast er, wo er will.",
+   "enno": "[dryly] HENRIK ist STEINREICH. FÜNFZIG Euro Strafe findet er in der SOFARITZE. [mischievously] Also RAST er, wo er WILL!",
+   "bild": "Villa, Wand voller gerahmter Strafzettel. Hand in die Sofaritze, genau ein Fünfziger. Goldener Sportwagen schießt aus der Garage."
+  },
+  {
+   "text": "Im Urlaub in Finnland drückt er wieder drauf. Zweiundachtzig, wo fünfzig erlaubt ist. Sogar der Elch springt zur Seite.",
+   "enno": "[excited] Im Urlaub in FINNLAND drückt er wieder drauf. ZWEIUNDACHTZIG, wo FÜNFZIG erlaubt ist! [laughs] Sogar der ELCH springt zur Seite.",
+   "bild": "Weite Waldstraße mit See, Birken, rotes Holzhaus. Schild 50, Anzeige im Wagen 82. Elch hüpft in den Graben, schaut empört."
+  },
+  {
+   "text": "Eine Polizistin winkt ihn raus. Ganz ruhig. Henrik wedelt mit dem Fünfziger. „Stimmt so!“",
+   "enno": "[calmly] Eine POLIZISTIN winkt ihn raus. Ganz RUHIG. [mischievously] Henrik WEDELT mit dem Fünfziger. [laughing] „STIMMT so!“",
+   "bild": "Kelle hoch, Staub zieht an ihr vorbei, sie blinzelt nicht."
+  },
+  {
+   "text": "Sie fragt nur: „Was verdienen Sie denn?“ Und Henrik gibt an. Die Villa! Die Jacht! Die zweite Jacht! Sie schreibt alles auf.",
+   "enno": "[calmly] Sie fragt nur: „Was VERDIENEN Sie denn?“ [excited] Und Henrik gibt AN. Die VILLA! Die JACHT! Die ZWEITE Jacht! [dryly] Sie schreibt ALLES auf.",
+   "bild": "Henrik lehnt am Wagen, hinter ihm klappen Villa, Jacht, zweite Jacht wie Kulissen auf, genau auf das Wort. Block und Stift ganz nah, richtig gehalten."
+  },
+  {
+   "text": "Dann rattert der Drucker. Und rattert. Henrik liest. Sein Grinsen wird kleiner. Und kleiner.",
+   "enno": "[suspenseful] Dann RATTERT der Drucker. Und rattert. [softly] Henrik LIEST. Sein GRINSEN wird KLEINER. [whispers] Und KLEINER.",
+   "bild": "Papierstreifen läuft über die Motorhaube. Langsam heran auf Henriks Gesicht, Vögel verstummen."
+  },
+  {
+   "text": "Hunderteinundzwanzigtausend Euro!",
+   "enno": "[shouting] HUNDERTEINUNDZWANZIGTAUSEND EURO!",
+   "bild": "Stärkster Moment, 4 bis 5 s: Zettel groß, 121.000 €, Ziffern schlagen wie Stempel ein, Vögel fliegen aus dem ganzen Wald auf, Sonnenbrille fällt. Einmal Zeit anhalten und um Henrik fahren."
+  },
+  {
+   "text": "Denn in Finnland zählt auch, was du verdienst. Wer wenig hat, zahlt wenig. Wer zwei Jachten hat, zahlt eine Jacht.",
+   "enno": "[curious] Denn in FINNLAND zählt auch, was du VERDIENST. [softly] Wer WENIG hat, zahlt WENIG. [amused] Wer ZWEI Jachten hat, zahlt EINE Jacht!",
+   "bild": "Zwei Waagen nebeneinander: Student mit Münze und kleinem Zettel, Henrik mit Geldberg und Riesenzettel, beide gleich schwer. Ein Kran hebt eine der zwei Jachten weg."
+  },
+  {
+   "text": "Genau diese Strafe bekam dort 2023 wirklich ein Millionär.",
+   "enno": "[amazed] GENAU diese Strafe bekam dort 2023 WIRKLICH ein MILLIONÄR!",
+   "bild": "Zeitung „121.000 €“ klatscht auf eine Fußmatte im Schnee. Kein echtes Gesicht, kein Name."
+  },
+  {
+   "text": "Den Zettel hat Henrik trotzdem eingerahmt. Und nach Hause fährt er jetzt dreißig. Hinter ihm hupt der Elch.",
+   "enno": "[dryly] Den Zettel hat Henrik TROTZDEM eingerahmt. [calmly] Und nach Hause fährt er jetzt DREISSIG. [laughs] Hinter ihm HUPT der ELCH!",
+   "bild": "Goldener Wagen schleicht, Anzeige 30, dahinter lange Schlange: Traktor, Oma auf dem Rad, ganz vorn der Elch im Kleinwagen. Letztes Bild: Henriks Gesicht."
+  }
+ ]
+}
