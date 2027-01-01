@@ -26,11 +26,12 @@ export function schildTafel(text, dreh, o = {}) { const t = tafel(SB, SH, malSch
 // Schild mit Rueckseite und Trägern, schaut nach +z (lokal)
 export function schildKoerper(W, text, dreh, o = {}) { const g = new THREE.Group(), B = new Bau(W); B.kasten('metall', [SB, SH, 0.05], [0, 0, -0.035], { c: 0x9aa4b0 }); for (const y of [-0.9, 0, 0.9]) B.kasten('metall', [SB - 0.1, 0.09, 0.08], [0, y, -0.1], { c: 0x7f8a96 }); B.fertig({ ziel: g }); const T = schildTafel(text, dreh, o); g.add(T); g.userData.T = T; return g; }
 // ---------- Verkehr: jede Spur ein Fluss mit gleichem Tempo, Abstaende bleiben, nichts faehrt ineinander ----------
+const FREIGELB = LACK.map((c) => (c === 0xf0b428 ? 0x58b8e8 : c === 0xe87a2c ? 0xd8e4f0 : c)); // gelb faehrt nur Rudi
 const LEN = { limo: 4.6, gelaende: 4.7, kombi: 4.7, pritsche: 5.4, laster: 8.2 };
 export class Fluss {
   constructor(O, spuren, { seed = 11, licht = O.dunkel || O.nass } = {}) {
     this.g = new THREE.Group(); const R = rng(seed), G = { limo: [], gelaende: [], kombi: [], pritsche: [], laster: [] }; this.sp = {};
-    for (const s of spuren) { this.sp[s.id] = s; s.len = 600; s.L = []; let p = 4, letzt = ''; while (p < s.len - (s.min || 16)) { let a = s.art || ['limo', 'gelaende', 'kombi', 'limo', 'pritsche', 'laster', 'kombi', 'laster'][(R() * 8) | 0]; if (a === letzt && a === 'laster' && R() < 0.5) a = 'limo'; letzt = a; const q = { s, p: p + LEN[a] / 2, a, c: LACK[(R() * LACK.length) | 0], dz: (R() - 0.5) * 0.24, weg: false }; G[a].push(q); s.L.push(q); p += LEN[a] + (s.min || 16) + R() * (s.mehr ?? 18); } }
+    for (const s of spuren) { this.sp[s.id] = s; s.len = 600; s.L = []; let p = 4, letzt = ''; while (p < s.len - (s.min || 16)) { let a = s.art || ['limo', 'gelaende', 'kombi', 'limo', 'pritsche', 'laster', 'kombi', 'laster'][(R() * 8) | 0]; if (a === letzt && a === 'laster' && R() < 0.5) a = 'limo'; letzt = a; const q = { s, p: p + LEN[a] / 2, a, c: FREIGELB[(R() * LACK.length) | 0], dz: (R() - 0.5) * 0.24, weg: false }; G[a].push(q); s.L.push(q); p += LEN[a] + (s.min || 16) + R() * (s.mehr ?? 18); } }
     this.A = Object.keys(G).filter((a) => G[a].length).map((a) => { const g = vielfach(wagenBau(O.W, a, { licht }), G[a].map(() => ({ p: [0, -50, 0] }))); g.children.forEach((I) => { if (I.material.name === 'glanz') G[a].forEach((q, i) => I.setColorAt(i, new THREE.Color(q.c))); }); this.g.add(g); return { g, L: G[a] }; }); this.M = new THREE.Matrix4();
   }
   ort(q, T) { const s = q.s, l = (((q.p + s.v * T) % s.len) + s.len) % s.len - 300; return s.z === undefined ? ausfahrt(l) : { x: l, z: s.z, r: s.v < 0 ? Math.PI : 0 }; }

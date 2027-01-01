@@ -5,7 +5,7 @@ const E1 = new URLSearchParams(location.search).get('e') === '1' ? 1 : -1, LZ = 
 const anfang = (plan) => ({ id: 'anfang', ab: 0, ueber: (x, t, B) => H.haken(x, t, B, 0.15, 1.95, [['WIRD ER', '#fff', 0.9], ['ERWISCHT?', '#ffd21f', 1.12]], 0.13), bau(R, plan, Sz) {
   const s = H.dazuBruecke(H.buehne(R)), { cam, rudi } = s, t1 = plan.an('Am helllichten') - 0.06, t2 = plan.an('Und schraubt') - 0.05, t3 = plan.an('falsches') - 0.05;
   return { scene: s.scene, look: s.look, cam, zeige(t) {
-    const i = schnitte(cam, [[0, [[0, [-3.5, 9.5, 4.4], [-1.0, 7.6, 3.15], 58], [t1, [-3.4, 10.3, 4.1], [-1.0, 8.4, 3.1], 56]]], [t1, [[t1, [-25, 9.5, 11], [8, 4.6, 5], 46], [t2, [-22, 10.4, 10], [8, 4.8, 5], 45]]], [t2, [[t2, [-4.1, 8.0, 3.7], [-0.9, 7.34, 4.7], 49], [t3, [-4.2, 8.05, 3.8], [-0.9, 7.34, 4.75], 49], [t3 + 0.75, [-7.6, 8.5, 1.4], [-0.8, 7.55, 5.9], 54], [Sz.bis, [-7.9, 8.6, 1.2], [-0.8, 7.55, 5.95], 54]]]], t);
+    const i = schnitte(cam, [[0, [[0, [-3.3, 9.3, 4.3], [-1.0, 7.76, 3.1], 50], [t1, [-3.25, 10.2, 4.05], [-1.0, 8.8, 3.06], 50]]], [t1, [[t1, [-25, 9.5, 11], [8, 4.6, 5], 46], [t2, [-22, 10.4, 10], [8, 4.8, 5], 45]]], [t2, [[t2, [-4.1, 8.0, 3.7], [-0.9, 7.34, 4.7], 49], [t3, [-4.2, 8.05, 3.8], [-0.9, 7.34, 4.75], 49], [t3 + 0.75, [-7.6, 8.5, 1.4], [-0.8, 7.55, 5.9], 54], [Sz.bis, [-7.9, 8.6, 1.2], [-0.8, 7.55, 5.95], 54]]]], t);
     s.ruhe(t, { schild: true }); s.lasche.visible = true;
     if (i === 0) { // Steigleiter ueber den Spuren: Haende und Fuesse greifen abwechselnd um
       const T = 0.6, k = (t + 0.25) / T, n = Math.floor(k), u = weich(0.1, 0.75, k - n), st = 0.32, h = (j) => 6.5 + st * (Math.floor((n + j) / 2) * 2 - j + ((n + j) % 2 ? 2 * u : 0)), y = 6.42 + st * (n + u);
@@ -40,11 +40,11 @@ const taeglich = (plan, ab, st, nr) => ({ id: 'tag' + nr, ab, bau(R, plan2, Sz) 
 const nirgends = (plan) => ({ id: 'nirgends', ab: plan.an('steht nämlich') - 0.05, bau(R, plan, Sz) {
   const s = H.buehne(R), { cam } = s, t0 = Sz.ab, tk = plan.an('Kennst') - 0.05, tn = plan.an('nirgends');
   return { scene: s.scene, look: s.look, cam, zeige(t) {
-    s.ruhe(t, { schild: false }); const r = s.fig('rudi', H.RUDI), sch = s.dazu('schaf', () => new H.Schaf(0.8)), i = schnitte(cam, [[0, [[t0, [-15.9, 1.35, 17.1], [-6, 3.7, 10.6], 62], [tk, [-15.3, 1.3, 16.7], [-6, 3.9, 10.3], 60]]], [tk, [[tk, [-14.8, 1.55, 13.0], [-12.0, 1.3, 14.45], 40], [Sz.bis, [-14.3, 1.5, 13.2], [-12.0, 1.32, 14.45], 38]]]], t);
-    sch.g.position.set(i ? -12.6 : -12.6, -0.02, i ? 14.95 : 14.0); sch.g.rotation.y = i ? PI - 0.45 : 0.3;
-    if (i === 0) s.setz(r, -12.0, 0, 14.85, { haltung: 'steht', koerper: 0.5, gier: 0.7, nick: -0.5, gesicht: { augen: 'weit', brauen: t > tn ? 'wuetend' : 'hoch', mund: t > tn ? 'schrei' : 'o' }, hand: { r: [0.62, 1.02 + 0.08 * S(Math.max(0, t - tn) * 15) * Math.exp(-Math.max(0, t - tn) * 4)], l: [-0.42, 0.62] }, sprechen: 0 }, t);
-    else s.setz(r, -12.1, 0, 14.35, { haltung: 'inhueften', koerper: 0, gier: 0, neigung: 0.05 * S((t - tk) * 5), gesicht: { augen: 'offen', brauen: 'hoch', mund: t > plan.an('so eine') + 0.3 ? 'schief' : 'offen' }, hand: { r: { ziel: [0.3 + 0.03 * S(t * 11), 0.84], form: 'finger', winkel: 0.2 }, l: [-0.36, 0.5] }, kopfneig: 0.14 * weich(tk, tk + 0.3, t) }, t);
-    sch.zeige(t, { kau: 1, nick: i ? 0 : 0.35 * weich(tn, tn + 0.3, t) }); s.ende(t, t, { ab: true });
+    s.ruhe(t, { schild: false }); const r = s.fig('rudi', H.RUDI), sch = s.dazu('schaf', () => new H.Schaf(0.8)), i = schnitte(cam, [[0, [[t0, [-15.9, 1.35, 17.1], [-6, 3.7, 10.6], 62], [tk - 0.1, [-15.4, 1.35, 16.8], [-6, 3.6, 10.5], 61], [tk + 0.7, [-15.0, 1.5, 15.9], [-11.6, 1.55, 14.5], 46], [Sz.bis, [-14.8, 1.5, 15.7], [-11.6, 1.5, 14.55], 44]]]], t), j = t > tk ? 1 : 0;
+    sch.g.position.set(-12.6, -0.02, 14.0); sch.g.rotation.y = 0.3; void i;
+    if (!j) s.setz(r, -12.0, 0, 14.85, { haltung: 'steht', koerper: 0.5, gier: 0.7, nick: -0.5, gesicht: { augen: 'weit', brauen: t > tn ? 'wuetend' : 'hoch', mund: t > tn ? 'schrei' : 'o' }, hand: { r: [0.62, 1.02 + 0.08 * S(Math.max(0, t - tn) * 15) * Math.exp(-Math.max(0, t - tn) * 4)], l: [-0.42, 0.62] }, sprechen: 0 }, t);
+    else s.setz(r, -12.0, 0, 14.85, { haltung: 'steht', koerper: misch(0.5, 0, weich(tk, tk + 0.35, t)), gier: misch(0.7, 0, weich(tk, tk + 0.3, t)), neigung: 0.05 * S((t - tk) * 5), gesicht: { augen: 'offen', brauen: 'hoch', mund: t > plan.an('so eine') + 0.3 ? 'schief' : 'offen' }, hand: { r: { ziel: [0.3 + 0.03 * S(t * 11), 0.84], form: 'finger', winkel: 0.2 }, l: [-0.36, 0.5] }, kopfneig: 0.14 * weich(tk, tk + 0.3, t) }, t);
+    sch.zeige(t, { kau: 1, nick: 0.35 * weich(tn, tn + 0.3, t) * (1 - j) }); s.ende(t, t, { ab: true });
   } };
 } });
-export const teil = (plan) => [anfang(plan), taeglich(plan, plan.an('Warum') - 0.05, 'tag', 0), taeglich(plan, plan.an('Jeden') - 0.06, 'regen', 1), taeglich(plan, plan.an('Einzelnen') - 0.06, 'sonnenuntergang', 2), taeglich(plan, plan.an('Tag Die') - 0.06, 'tag', 3), nirgends(plan)];
+export const teil = (plan) => [anfang(plan), taeglich(plan, plan.an('Warum') - 0.05, 'tag', 0), taeglich(plan, plan.an('Jeden') - 0.06, 'regen', 1), taeglich(plan, plan.an('Tag Die') - 0.06, 'tag', 3), nirgends(plan)];
