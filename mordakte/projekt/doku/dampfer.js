@@ -32,6 +32,7 @@ export function gang(P,o={}){const m=stoffe(),G=G3(0,0,0,P),H=2.15,tb=.72,th=1.9
  const L=[-6.4,-3.4,-.1,2.6].map(x=>{const g=G3(x,H-.02,.625,G);zyl(.09,.1,.03,m.mess,0,-.015,0,0,g,20);const q=add(new T.Mesh(new T.SphereGeometry(.06,16,12),m.lampe),0,-.07,0,0,g);q.scale.y=.8;q.castShadow=false;const l=new T.PointLight('#ffca82',1.9,5.2,1.5);l.position.set(x,H-.24,.62);G.add(l);return l});
  box(.06,H,1.4,m.weiss,-8,H/2,.625,0,G);blind(-7.97,.62,0,' ');
  // Tür (dreht nach innen), Klinke
+ for(const[x,b]of[[x0-.018,.05],[x0+tb+.018,.05]])box(b,th+.04,.13,m.mahagD,x,(th+.04)/2,-.035,0,G);box(tb+.08,.045,.13,m.mahagD,x0+tb/2,th+.02,-.035,0,G);
  const tuer=G3(x0+.005,0,-.03,G);box(tb-.01,th-.01,.036,m.mahag,tb/2-.005,th/2,0,1,tuer);for(const s of[-1,1])for(const y of[.5,1.35])box(.5,y<1?.7:.72,.012,m.mahagD,tb/2,y,s*.022,0,tuer);schild(tuer,'14',tb/2,1.72,.03);const griff=G3(tb-.08,.98,0,tuer);for(const s of[-1,1]){const r=zyl(.026,.026,.012,m.mess,0,0,s*.022,0,griff,16);r.rotation.x=PI/2;const st=zyl(.008,.008,.045,m.mess,0,0,s*.042,0,griff,8);st.rotation.x=PI/2;add(new T.Mesh(new T.SphereGeometry(.026,16,12),m.mess),0,0,s*.07,1,griff)}
  /* Kabine */
  const C=G3(0,0,0,G),X0=-1.25,X1=1.15,Z1=-2.75,iw=m.weiss.clone();iw.map=m.weiss.map.clone();iw.map.repeat.set(1.6,1);
