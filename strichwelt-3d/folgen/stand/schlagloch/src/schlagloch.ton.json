@@ -167,20 +167,31 @@
 "t": 4.563
 },
 {
-"name": "blubb",
-"laut": -3,
-"t": 5.103
+"name": "schwapp",
+"laut": -7,
+"t": 4.26
 },
 {
-"name": "schwapp",
-"laut": -4,
-"t": 5.808
+"name": "bass",
+"laut": -9,
+"t": 5.003
+},
+{
+"name": "blubb",
+"laut": -1,
+"t": 5.393,
+"vorn": 1
 },
 {
 "name": "rutenspannt",
 "laut": -6,
-"t": 5.708,
+"t": 5.403,
 "dauer": 1.1
+},
+{
+"name": "wisch",
+"laut": -6,
+"t": 5.553
 },
 {
 "name": "wusch",
@@ -717,6 +728,12 @@
 "t": 49.541
 },
 {
+"name": "schwapp",
+"laut": -8,
+"t": 50.441,
+"seed": 1
+},
+{
 "name": "wusch",
 "laut": -7,
 "t": 51.397
@@ -782,9 +799,31 @@
 "t": 57.456
 },
 {
+"name": "motor",
+"laut": -8,
+"t": 58.088,
+"dauer": 1.0,
+"optionen": {
+"art": "pkw"
+},
+"ein": 0.15,
+"aus": 0.4
+},
+{
+"name": "splash",
+"laut": -1,
+"t": 58.458,
+"vorn": 1
+},
+{
+"name": "platsch",
+"laut": -4,
+"t": 58.638
+},
+{
 "name": "tropfen",
 "laut": -6,
-"t": 58.056
+"t": 59.388
 },
 {
 "name": "surrt",
@@ -801,6 +840,13 @@
 "name": "wusch",
 "laut": -5,
 "t": 60.194
+},
+{
+"name": "zischen",
+"laut": -14,
+"t": 60.344,
+"dauer": 1.9,
+"aus": 0.5
 },
 {
 "name": "kies",
@@ -846,18 +892,50 @@
 "seed": 1
 },
 {
-"name": "stein",
-"laut": -6,
-"t": 63.078,
+"name": "boing",
+"laut": -9,
+"t": 63.12,
 "optionen": {
-"art": "hart"
+"hoehe": 1.0
 },
-"seed": 2
+"seed": 0
+},
+{
+"name": "einschlag",
+"laut": -8,
+"t": 63.66,
+"optionen": {
+"art": "tief"
+},
+"seed": 0
+},
+{
+"name": "boing",
+"laut": -9,
+"t": 63.66,
+"optionen": {
+"hoehe": 1.12
+},
+"seed": 1
+},
+{
+"name": "einschlag",
+"laut": -8,
+"t": 64.2,
+"optionen": {
+"art": "tief"
+},
+"seed": 1
+},
+{
+"name": "wisch",
+"laut": -6,
+"t": 64.564
 },
 {
 "name": "ding",
 "laut": -9,
-"t": 64.664
+"t": 65.114
 },
 {
 "name": "mhm",
