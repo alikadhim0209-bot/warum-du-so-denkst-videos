@@ -7,3 +7,6 @@ Regennacht 9 Straße lang, Wasser kriecht heran · 10 Tonnen heben ab, weiter zu
 Erklärung (Morgenlicht, Wasser 0,73) 18 in den aufgeschnittenen Schlauch · 19 Waage: 20 Elefanten · 20 zwei Schläuche · 21 Pfeile, blockieren
 22 Texas aus der Luft · 23 Mann auf der Insel, Spötter auf dem Dach
 Morgen 24 Straße als See · 25 Toms trockener Rasen, Füße hoch · 26 Kalle paddelt vorbei · 27 Kalle nah · 28 Tom grinst · 29 letztes Bild: Kalles Gesicht
+
+## Änderung (1.1., Text gekürzt)
+Die Einstellungen zu „Wie geht das?“ (Schnitt, Waage, zwei Schläuche) fallen weg. Neu: Kalle schiebt in der Regennacht gegen den Schlauch und rutscht dreimal weg, Tom sitzt obendrauf (4 Einstellungen). Danach Texas (2) und der Morgen wie gehabt. Zeiten gelten nach schlauch.zeit.json.

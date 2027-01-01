@@ -8,7 +8,7 @@
 {
 "name": "wind",
 "von": 29.1,
-"bis": 57.6,
+"bis": 53.638,
 "laut": -12,
 "ein": 1.2
 },
@@ -22,8 +22,8 @@
 },
 {
 "name": "wind",
-"von": 57.6,
-"bis": 62.5,
+"von": 53.638,
+"bis": 57.538,
 "laut": -15
 },
 {
@@ -34,8 +34,8 @@
 },
 {
 "name": "vogelzwitschern",
-"von": 57.7,
-"bis": 70.63,
+"von": 53.638,
+"bis": 66.9333,
 "laut": -20,
 "seed": 3
 },
@@ -71,8 +71,8 @@
 },
 {
 "name": "klangteppich",
-"von": 50.3,
-"bis": 62.4,
+"von": 50.438,
+"bis": 57.538,
 "laut": -21,
 "optionen": {
 "art": "ruhig"
@@ -81,8 +81,8 @@
 },
 {
 "name": "klangteppich",
-"von": 62.5,
-"bis": 70.63,
+"von": 57.538,
+"bis": 66.9333,
 "laut": -21,
 "optionen": {
 "art": "verspielt"
@@ -295,10 +295,17 @@
 },
 {
 "name": "boing",
+"laut": -1,
+"wort": "Leine",
+"nr": 1,
+"versatz": 0.02
+},
+{
+"name": "klick",
 "laut": -3,
 "wort": "Leine",
 "nr": 1,
-"versatz": 0.1
+"versatz": 0
 },
 {
 "name": "schnappen",
@@ -460,7 +467,7 @@
 "name": "schritte",
 "laut": -6,
 "wort": "Bodo",
-"nr": 3,
+"nr": 2,
 "versatz": 0,
 "optionen": {
 "art": "stein"
@@ -605,6 +612,68 @@
 }
 },
 {
+"name": "feuerbett",
+"von": 30.9,
+"bis": 53.638,
+"laut": -9,
+"ein": 1.5
+},
+{
+"name": "feuerbett",
+"von": 33.3,
+"bis": 50.4,
+"laut": -5,
+"ein": 0.2,
+"seed": 3
+},
+{
+"name": "feuer_an",
+"laut": -1,
+"wort": "springt",
+"nr": 1,
+"versatz": 0.05
+},
+{
+"name": "feuer_an",
+"laut": 0,
+"wort": "Busch",
+"nr": 1,
+"versatz": 0.02,
+"optionen": {
+"hoehe": 0.9
+}
+},
+{
+"name": "feuer_an",
+"laut": 0,
+"wort": "Busch",
+"nr": 2,
+"versatz": 0.05,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"name": "feuer_an",
+"laut": -2,
+"wort": "rollen",
+"nr": 1,
+"versatz": 0,
+"optionen": {
+"hoehe": 0.75
+}
+},
+{
+"name": "feuer_an",
+"laut": 1,
+"wort": "plötzlich",
+"nr": 1,
+"versatz": 0.1,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
 "name": "einschlag",
 "laut": 3,
 "wort": "plötzlich",
@@ -661,54 +730,30 @@
 "versatz": 0.35
 },
 {
-"name": "kauen",
-"laut": -5,
-"t": 50.4
-},
-{
-"name": "zischen",
-"laut": -8,
-"wort": "Trockenes",
-"nr": 1,
-"versatz": 0,
-"dauer": 0.9
-},
-{
-"name": "papier",
-"laut": -3,
-"wort": "Papier",
-"nr": 1,
-"versatz": 0
-},
-{
 "name": "wusch",
 "laut": -5,
-"wort": "Papier",
-"nr": 1,
-"versatz": 0.2,
+"t": 50.438,
 "optionen": {
 "hoehe": 0.8
 }
 },
 {
+"name": "zischen",
+"laut": -8,
+"t": 50.438,
+"dauer": 1.0
+},
+{
 "name": "kauen",
-"laut": -3,
-"wort": "Kahle",
+"laut": -4,
+"wort": "haben",
 "nr": 1,
 "versatz": 0,
 "seed": 1
 },
 {
-"name": "dampf",
-"laut": -2,
-"wort": "nicht",
-"nr": 1,
-"versatz": -0.05,
-"dauer": 1.0
-},
-{
 "name": "schritte",
-"laut": -5,
+"laut": -7,
 "wort": "Ziegen",
 "nr": 2,
 "versatz": 0,
@@ -717,39 +762,32 @@
 }
 },
 {
-"name": "kauen",
-"laut": -5,
-"wort": "Essen",
-"nr": 1,
-"versatz": -0.35
-},
-{
-"name": "schnappen",
-"laut": 0,
-"wort": "weggefressen",
-"nr": 1,
-"versatz": 0
-},
-{
 "name": "dampf",
-"laut": -5,
+"laut": -2,
 "wort": "weggefressen",
 "nr": 1,
-"versatz": 0.1,
-"dauer": 0.8
+"versatz": 0,
+"dauer": 0.9
+},
+{
+"name": "kauen",
+"laut": -3,
+"wort": "weggefressen",
+"nr": 1,
+"versatz": 0.25
 },
 {
 "name": "tada",
 "laut": -7,
 "wort": "weggefressen",
 "nr": 1,
-"versatz": 0.3,
+"versatz": 0.35,
 "dauer": 0.9
 },
 {
 "name": "hubschrauber",
 "laut": -9,
-"t": 57.8,
+"t": 53.788,
 "dauer": 2.6,
 "ein": 0.5,
 "aus": 0.8
@@ -780,7 +818,7 @@
 "name": "platschen",
 "laut": -3,
 "wort": "Bodo",
-"nr": 4,
+"nr": 3,
 "versatz": -0.1
 },
 {
@@ -792,16 +830,16 @@
 },
 {
 "name": "dampf",
-"laut": -5,
-"wort": "schwarz",
+"laut": -3,
+"wort": "qualmt",
 "nr": 1,
 "versatz": 0,
-"dauer": 0.7
+"dauer": 0.9
 },
 {
 "name": "tropfen",
 "laut": -5,
-"wort": "Gesicht",
+"wort": "Schnurrbart",
 "nr": 1,
 "versatz": 0.35,
 "seed": 1
@@ -833,7 +871,7 @@
 {
 "name": "seufzer",
 "laut": -3,
-"t": 69.75,
+"t": 66.0333,
 "vorn": 1
 }
 ]
