@@ -70,3 +70,11 @@ render_folge.sh macht bei `vorschau` zwei Dateien: arbeit/KURZ_gut.mp4 (gut, zum
 - Zwei Wasserzeichen zugleich gross: einen Gegenstand aus der Geschichte davor halten.
 - Aufklappender Deckel verdeckt das Gesicht: wegfliegen lassen. Untertitel auf einem Schild: Kameraziel tiefer, Schild ins mittlere Drittel.
 - Bart „voll“ verdeckt den Mund: Schnauzer plus gezeichneter Kinnbart. Blatt oder Karte halten: Hand dahinter, Finger als eigene Teile vorn.
+
+## Die haeufigsten groben Fehler (Pruefer, 1.1.2027) – vor dem Rechnen gezielt ansehen
+1. Gegenstand schwebt: Schild, Lampe, Wurst, Turm immer in einer Hand, an einem Stab oder auf etwas.
+2. Der Text sagt „zeigt“, „nimmt“, „gibt“: die Hand tut es auch sichtbar.
+3. Ueberlanger, schnurgerader Arm: Figur naeher hinstellen, Ellbogen beugen.
+4. Gegenstand oder Arm vor einem Gesicht, vor allem in Sekunde 0 bis 3.
+5. Nach dem Schnitt gleicher Stand: Schrift auf dem Schild, Fuellhoehe, Kleidung.
+6. Haende vor den Augen: zwei klare Kugeln, kein schwarzer Knoten.
