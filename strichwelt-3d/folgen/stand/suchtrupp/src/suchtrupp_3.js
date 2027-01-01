@@ -6,8 +6,8 @@ const BX = -11.5, BZ = 0.2;
 const baum = (plan) => ({ id: 'baum', ab: plan.an('Er schaut') - 0.1, bau(R, plan, Sz) {
   const s = H.buehne(R), { cam } = s, ta = plan.an('hinter') - 0.25, tb = plan.an('jeden') + 0.1;
   return { scene: s.scene, get look() { return s.look; }, cam, zeige(t) {
-    s.neu(t, 'suchnacht', 1, { ferne: { x: -11, b: 22, z0: -7, z1: -16 }, plakat: null }); H.fliege(cam, [[Sz.ab, [-10.9, 1.35, 5.0], [BX, 1.25, 0], 50], [Sz.bis, [-11.9, 1.35, 4.5], [BX, 1.3, 0], 50]], t, { wackeln: 0.006 });
-    const links = t < tb, u = links ? weich(ta, ta + 0.16, t) * (1 - weich(tb - 0.2, tb - 0.04, t)) : weich(tb + 0.02, tb + 0.18, t), e = links ? -1 : 1, x = BX + e * misch(0.12, 0.74, u);
+    s.neu(t, 'suchnacht', 1, { ferne: { x: -11, b: 22, z0: -7, z1: -16 }, plakat: null }); schnitte(cam, [[0, [[Sz.ab, [BX - 0.5, 1.35, 4.9], [BX - 0.2, 1.25, 0], 50], [tb, [BX - 0.2, 1.35, 4.5], [BX - 0.2, 1.28, 0], 50]]], [tb, [[tb, [BX + 0.5, 1.45, 3.5], [BX + 0.3, 1.36, 0], 50], [Sz.bis, [BX + 0.2, 1.45, 3.15], [BX + 0.34, 1.38, 0], 50]]]], t);
+    const links = t < tb, u = links ? weich(ta, ta + 0.16, t) * (1 - 0.8 * weich(tb - 0.24, tb - 0.04, t)) : weich(tb + 0.1, tb + 0.28, t), e = links ? -1 : 1, x = BX + e * misch(0.44, 0.76, u);
     s.figur(s.bruno, x, BZ - 0.62, { hut: H.BLATT, gier: e * 0.35, kopfneig: e * 0.16 * u, neigung: e * 0.14 * u, blick: [e * S(t * 9), 0.1], gesicht: { augen: 'offen', brauen: links ? 'skeptisch' : 'hoch', mund: links ? 'klein' : 'o' }, ...mitLampe(e > 0 ? 'r' : 'l', e > 0 ? -0.15 : PI + 0.15, [e * 0.42, 0.95], { hand: { [e > 0 ? 'l' : 'r']: [-e * 0.3, 0.8] } }) }, t, { hand: e > 0 ? 'r' : 'l', k: u, tief: -0.5, l: 3.2, echt: 0, hell: 30 });
     s.geht(0, -14.6 + 0.7 * (t - Sz.ab), -3.4, 1, 0.7 * t, t); s.geht(3, -8.2 - 0.7 * (t - Sz.ab), -4.2, -1, 0.7 * t, t); s.schein(0, [-10.9, 1.6, 2.4], 6, 0xffe0b0); s.ende(t);
   } };
