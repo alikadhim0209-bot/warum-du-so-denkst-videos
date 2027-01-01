@@ -184,3 +184,33 @@ Weggelassen: der zweite Teil der Zweihundert-Stunden-Erklärung, die Studie zum 
 **Beschreibung:** Drei Enkel, drei Kisten, ein Verbot. Tom hält elf Minuten durch. Lea nimmt Handschuhe und Pinzette. Und Pia reißt sie einfach auf. Was in der Kiste liegt, ändert alles. (Die Geschichte ist erfunden.)
 **Erster Kommentar:** Wie lange hättest du durchgehalten? 📦 Schreib es in die Kommentare! Lass ein Like da, teile das Video mit deinen Geschwistern, abonniere den Kanal. Und ruf mal wieder an.
 **Nicht** in Teile oder kurze Filme schneiden.
+
+---
+
+# Runde drei (Themen gemeldet am 01.01.2027)
+
+## finder (kurz, Ich-Perspektive)
+**Titel:** 500 Euro GEFUNDEN. Sie gehören deinem FEIND
+**Beschreibung:** Du findest einen Umschlag mit fünfhundert Euro. Er gehört dem Jungen, der dich jeden Tag ärgert. Hinten drauf steht ein Satz, der alles schwerer macht. (Die Geschichte ist erfunden.)
+**Erster Kommentar:** Was würdest du machen: zurückgeben oder erst die Meinung sagen? 💶 Schreib es in die Kommentare! Lass ein Like da, teile das Video mit deinen Freunden und abonniere den Kanal.
+
+## lift (kurz)
+**Titel:** Alle LACHEN über die Putzfrau. Nur er kennt sie
+**Beschreibung:** Levin hat allen erzählt, seine Mama ist die Chefin. Dann wischt sie vor der ganzen Klasse den Boden. Und der Aufzug bleibt stecken. (Die Geschichte ist erfunden.)
+**Erster Kommentar:** Was macht deine Mama den ganzen Tag, das keiner sieht? ❤️ Schreib es in die Kommentare! Lass ein Like da, teile das Video mit ihr und abonniere den Kanal.
+
+## versteck (kurz)
+**Titel:** Papa zählt bis 1000. Dann ist sie WIRKLICH weg
+**Beschreibung:** Papa will nur kurz schlafen und zählt beim Verstecken bis tausend. Eine Stunde später sucht das ganze Haus. Findest du Romy vor ihm? (Die Geschichte ist erfunden.)
+**Erster Kommentar:** Bei welcher Sekunde hast du ihren Fuß gesehen? 👀 Schreib es in die Kommentare! Lass ein Like da, teile das Video mit deinem Papa und abonniere den Kanal.
+
+## elefant (kurz)
+**Titel:** Sie will einen ELEFANTEN. Papa fällt drauf rein
+**Beschreibung:** Finn will einen Hund und schreit drei Stunden. Lotte will einen Elefanten und bleibt ganz ruhig. Wer bekommt, was er will? Und was steht da hinter Oma? (Die Geschichte ist erfunden.)
+**Erster Kommentar:** Welches Tier hättest du zuerst verlangt? 🐘 Schreib es in die Kommentare! Lass ein Like da, teile das Video mit deinen Eltern und abonniere den Kanal.
+
+## dreimal (LANG, quer)
+**Titel:** Dasselbe Kind, 3 VÄTER. Dann fliegt der Ball
+**Beschreibung:** Mo schießt den Ball in die Scheibe der Nachbarin. Einmal kommt ein Vater, der schreit. Einmal einer, dem alles egal ist. Und einmal einer, der nur fragt: „Und jetzt?“ Dreißig Jahre später klirrt es wieder. (Die Geschichte ist erfunden.)
+**Erster Kommentar:** Was hat man bei dir gesagt, wenn etwas kaputtging? ⚽ Schreib es in die Kommentare! Lass ein Like da, teile das Video mit deinen Eltern und abonniere den Kanal.
+**Nicht** in Teile oder kurze Filme schneiden.

@@ -1,0 +1,152 @@
+{
+ "quer": 1,
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 2.0,
+ "held": {
+  "besetzung": {}
+ },
+ "saetze": [
+  {
+   "text": "Ein Ball. Eine Scheibe. Klirr! Und in dieser Sekunde teilt sich Mos Leben in drei.",
+   "enno": "[dramatically] Ein Ball. Eine Scheibe. KLIRR! Und in dieser Sekunde teilt sich Mos Leben in DREI."
+  },
+  {
+   "text": "Dasselbe Kind. Derselbe Ball. Nur kommt jedes Mal ein anderer Vater aus der Tür.",
+   "enno": "[intrigued] Dasselbe Kind. Derselbe Ball. Nur kommt jedes Mal ein anderer VATER aus der Tür."
+  },
+  {
+   "text": "Welcher davon war deiner? Pass gut auf.",
+   "enno": "[curious] Welcher davon war DEINER? Pass gut auf."
+  },
+  {
+   "text": "Mo ist sechs. Er steht im Garten von Frau Krause. In ihrem Fenster ist ein Loch. So groß wie ein Fußball.",
+   "enno": "[calm] Mo ist sechs. Er steht im Garten von Frau Krause. In ihrem Fenster ist ein Loch. So groß wie ein FUSSBALL."
+  },
+  {
+   "text": "Tür eins. Die rote. Papa kommt raus. Erst wird er laut. Dann wird er sehr laut. „Was hast du gemacht?! Ab in dein Zimmer!“",
+   "enno": "[tense] Tür eins. Die ROTE. Papa kommt raus. Erst wird er laut. Dann wird er SEHR laut. [shouting] „Was hast du GEMACHT?! Ab in dein Zimmer!“"
+  },
+  {
+   "text": "Mo lernt an diesem Tag etwas. Nicht: Pass auf mit dem Ball. Sondern: Lass dich nicht erwischen.",
+   "enno": "[softly] Mo lernt an diesem Tag etwas. Nicht: Pass auf mit dem Ball. [whispers] Sondern: Lass dich nicht ERWISCHEN."
+  },
+  {
+   "text": "Tür zwei. Die blaue. Papa guckt nicht mal vom Handy hoch. „Egal. Bezahl ich.“ Er wirft Frau Krause das Geld einfach durchs Loch.",
+   "enno": "[bored] Tür zwei. Die BLAUE. Papa guckt nicht mal vom Handy hoch. [casually] „Egal. BEZAHL ich.“ [amused] Er wirft Frau Krause das Geld einfach durchs Loch."
+  },
+  {
+   "text": "Auch hier lernt Mo etwas: Wenn was kaputtgeht, regelt das Papa.",
+   "enno": "[amused] Auch hier lernt Mo etwas: Wenn was kaputtgeht, regelt das PAPA."
+  },
+  {
+   "text": "Tür drei. Die grüne. Papa guckt auf das Loch. Er guckt auf Mo. Er atmet ganz tief ein. Und dann sagt er nur: „Oh. Und jetzt?“",
+   "enno": "[calm] Tür drei. Die GRÜNE. Papa guckt auf das Loch. Er guckt auf Mo. Er atmet ganz tief ein. [warmly] Und dann sagt er nur: „OH. Und jetzt?“"
+  },
+  {
+   "text": "Mo heult. Dann holt er den Besen.",
+   "enno": "[softly] Mo heult. Dann holt er den BESEN."
+  },
+  {
+   "text": "Sie fegen. Sie klingeln bei Frau Krause. Mo muss es selbst sagen. Seine Knie schlottern. Und vier Samstage lang gießt er ihre Blumen.",
+   "enno": "[amused] Sie fegen. Sie klingeln bei Frau Krause. Mo muss es SELBST sagen. Seine Knie schlottern. Und vier Samstage lang gießt er ihre Blumen."
+  },
+  {
+   "text": "Vier Jahre später. Mo ist zehn. In allen drei Häusern gibt es eine Fünf in Mathe.",
+   "enno": "[excited] Vier Jahre später. Mo ist ZEHN. In allen drei Häusern gibt es eine Fünf in Mathe."
+  },
+  {
+   "text": "Der rote Mo vergräbt sie im Garten. Da liegen schon elf.",
+   "enno": "[mischievously] Der rote Mo VERGRÄBT sie im Garten. [laughs] Da liegen schon elf."
+  },
+  {
+   "text": "Der blaue Mo sagt: „Papa, der Lehrer ist doof.“ Papa kauft ihm einen neuen Lehrer. Und ein Pony.",
+   "enno": "[smug] Der blaue Mo sagt: „Papa, der Lehrer ist DOOF.“ [deadpan] Papa kauft ihm einen neuen Lehrer. Und ein Pony."
+  },
+  {
+   "text": "Der grüne Mo legt sie auf den Küchentisch. Papa atmet tief ein. „Oh. Und jetzt?“",
+   "enno": "[calm] Der grüne Mo legt sie auf den Küchentisch. Papa atmet tief ein. [warmly] „Oh. Und JETZT?“"
+  },
+  {
+   "text": "Mo ist achtzehn. Papas Auto hat eine Beule. Eine große.",
+   "enno": "[excited] Mo ist achtzehn. Papas Auto hat eine BEULE. Eine große."
+  },
+  {
+   "text": "Der rote Mo parkt mit der Beule zur Wand. Drei Wochen lang. Er schläft keine einzige Nacht.",
+   "enno": "[nervous] Der rote Mo parkt mit der Beule zur Wand. Drei Wochen lang. Er schläft keine einzige NACHT."
+  },
+  {
+   "text": "Der blaue Mo ruft Papa an. „Kaputt. Bring mir das andere.“",
+   "enno": "[bored] Der blaue Mo ruft Papa an. [casually] „Kaputt. Bring mir das ANDERE.“"
+  },
+  {
+   "text": "Der grüne Mo steht im Flur, den Schlüssel in der Hand. Er sagt es selbst. Seine Knie schlottern immer noch.",
+   "enno": "[softly] Der grüne Mo steht im Flur, den Schlüssel in der Hand. Er sagt es SELBST. [amused] Seine Knie schlottern immer noch."
+  },
+  {
+   "text": "Jetzt denkst du: Klar. Grün gewinnt. Ende. Warte.",
+   "enno": "[casually] Jetzt denkst du: Klar. Grün gewinnt. Ende. [dramatically] WARTE."
+  },
+  {
+   "text": "Mo ist sechsunddreißig. Der grüne Mo hat eine eigene Firma. Er repariert Fenster. Frau Krause ist Stammkundin.",
+   "enno": "[calm] Mo ist sechsunddreißig. Der GRÜNE Mo hat eine eigene Firma. Er repariert Fenster. [amused] Frau Krause ist Stammkundin."
+  },
+  {
+   "text": "Der blaue Mo steht vor einem tropfenden Wasserhahn. Papa geht nicht ans Telefon. Zum ersten Mal im Leben. Der Keller ist jetzt ein Schwimmbad.",
+   "enno": "[amused] Der BLAUE Mo steht vor einem tropfenden Wasserhahn. Papa geht nicht ans Telefon. [deadpan] Zum ersten Mal im Leben. Der Keller ist jetzt ein SCHWIMMBAD."
+  },
+  {
+   "text": "Und der rote Mo? Der sieht perfekt aus. Anzug. Haus. Lächeln.",
+   "enno": "[impressed] Und der ROTE Mo? Der sieht perfekt aus. Anzug. Haus. Lächeln."
+  },
+  {
+   "text": "Keiner weiß, dass er vor drei Monaten seine Arbeit verloren hat. Nicht mal seine Frau. Jeden Morgen nimmt er seine Tasche. Und setzt sich acht Stunden in den Park.",
+   "enno": "[whispers] Keiner weiß, dass er vor drei Monaten seine ARBEIT verloren hat. Nicht mal seine Frau. [sad] Jeden Morgen nimmt er seine Tasche. Und setzt sich acht Stunden in den PARK."
+  },
+  {
+   "text": "Dann kommt dieser Samstag. Die Sonne scheint. Ein Ball fliegt. Klirr.",
+   "enno": "[tense] Dann kommt dieser Samstag. Die Sonne scheint. Ein Ball fliegt. [dramatically] KLIRR."
+  },
+  {
+   "text": "Im Garten steht seine Tochter. Ida. Sechs Jahre alt. Den Ball versteckt sie hinter dem Rücken. Genau wie er damals.",
+   "enno": "[softly] Im Garten steht seine Tochter. Ida. Sechs Jahre alt. Den Ball versteckt sie hinter dem RÜCKEN. Genau wie er damals."
+  },
+  {
+   "text": "Der rote Mo holt Luft. Ganz viel Luft. Er spürt schon, wie es laut wird.",
+   "enno": "[tense] Der rote Mo holt Luft. Ganz VIEL Luft. Er spürt schon, wie es laut wird."
+  },
+  {
+   "text": "Und dann sieht er ihre Knie. Sie schlottern.",
+   "enno": "[whispers] Und dann sieht er ihre KNIE. Sie schlottern."
+  },
+  {
+   "text": "Er geht in die Hocke. Er atmet aus. „Oh“, sagt er. „Und jetzt?“",
+   "enno": "[softly] Er geht in die Hocke. Er atmet aus. [moved] „OH“, sagt er. „Und jetzt?“"
+  },
+  {
+   "text": "Ida lässt den Ball fallen. Und fällt ihm um den Hals.",
+   "enno": "[warmly] Ida lässt den Ball fallen. Und fällt ihm um den HALS."
+  },
+  {
+   "text": "Sie fegen zusammen. Und mitten zwischen den Scherben sagt Mo plötzlich: „Ida? Papa hat auch was versteckt. Ich hab keine Arbeit mehr.“",
+   "enno": "[softly] Sie fegen zusammen. Und mitten zwischen den Scherben sagt Mo plötzlich: „Ida? Papa hat auch was VERSTECKT. Ich hab keine Arbeit mehr.“"
+  },
+  {
+   "text": "Ida denkt nach. Ganz lange. Dann nimmt sie seine Hand. „Oh. Und jetzt?“",
+   "enno": "[calm] Ida denkt nach. Ganz lange. Dann nimmt sie seine Hand. [moved] „OH. Und jetzt?“"
+  },
+  {
+   "text": "Am Montag kommt ein Mann wegen der Scheibe. Grüne Jacke. Freundliches Gesicht. „Sagen Sie mal. Sie können ja richtig gut fegen. Ich suche noch jemanden.“",
+   "enno": "[cheerful] Am Montag kommt ein Mann wegen der Scheibe. Grüne Jacke. Freundliches Gesicht. [friendly] „Sagen Sie mal. Sie können ja richtig gut FEGEN. Ich suche noch jemanden.“"
+  },
+  {
+   "text": "Die zwei gucken sich an. Ganz lange. Irgendwoher kennen sie sich.",
+   "enno": "[mischievously] Die zwei gucken sich an. Ganz lange. [curious] Irgendwoher KENNEN sie sich."
+  },
+  {
+   "text": "Und was hat man bei dir gesagt, wenn etwas kaputtging?",
+   "enno": "[warmly] Und was hat man bei DIR gesagt, wenn etwas kaputtging?"
+  }
+ ]
+}

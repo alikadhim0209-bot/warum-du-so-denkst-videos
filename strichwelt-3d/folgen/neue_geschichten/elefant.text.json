@@ -1,0 +1,67 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 2.0,
+ "held": {
+  "besetzung": {}
+ },
+ "saetze": [
+  {
+   "text": "Sie will einen Elefanten. Im Kinderzimmer! Papa sagt zum hundertsten Mal Nein.",
+   "enno": "[amazed] Sie will einen ELEFANTEN. Im Kinderzimmer! [exasperated] Papa sagt zum HUNDERTSTEN Mal Nein."
+  },
+  {
+   "text": "Dabei will Lotte gar keinen Elefanten. Wetten, du fällst auch darauf rein?",
+   "enno": "[mischievously] Dabei will Lotte gar keinen Elefanten. Wetten, DU fällst auch darauf rein?"
+  },
+  {
+   "text": "Alles fängt mit Finn an. Finn will einen Hund. „Nein“, sagt Papa. Finn schreit. Drei Stunden lang. Nein bleibt Nein.",
+   "enno": "[calm] Alles fängt mit Finn an. Finn will einen HUND. [strict] „Nein“, sagt Papa. [annoyed] Finn schreit. Drei Stunden lang. Nein bleibt NEIN."
+  },
+  {
+   "text": "Lotte isst in Ruhe ihr Eis. Dann geht sie zu Papa. „Ich will einen Elefanten.“",
+   "enno": "[calm] Lotte isst in Ruhe ihr Eis. Dann geht sie zu Papa. [sweetly] „Ich will einen ELEFANTEN.“"
+  },
+  {
+   "text": "„Nein!“ „Ein Krokodil? Nur für die Badewanne.“ „Nein!“",
+   "enno": "[shocked] „NEIN!“ [sweetly] „Ein Krokodil? Nur für die Badewanne.“ [shouting] „NEIN!“"
+  },
+  {
+   "text": "„Eine Giraffe? Wir machen ein Loch ins Dach.“ „Nein! Nein! Nein!“",
+   "enno": "[sweetly] „Eine Giraffe? Wir machen ein Loch ins DACH.“ [desperate] „Nein! Nein! NEIN!“"
+  },
+  {
+   "text": "Jeden Tag ein neues Tier. Papa schläft nicht mehr. Er träumt von Pinguinen im Kühlschrank.",
+   "enno": "[amused] Jeden Tag ein neues Tier. Papa schläft nicht mehr. Er träumt von PINGUINEN im Kühlschrank."
+  },
+  {
+   "text": "Am siebten Tag seufzt Lotte ganz tief. „Na gut. Dann eben nur ein kleiner Hund.“",
+   "enno": "[sighs] Am siebten Tag seufzt Lotte ganz tief. [innocently] „Na gut. Dann eben nur ein kleiner HUND.“"
+  },
+  {
+   "text": "„Ja!“, ruft Papa. „Ja! Bitte! Ein Hund!“ Er kauft sogar zwei.",
+   "enno": "[overjoyed] „JA!“, ruft Papa. „Ja! Bitte! Ein Hund!“ [laughs] Er kauft sogar ZWEI."
+  },
+  {
+   "text": "Finns Mund geht nicht mehr zu.",
+   "enno": "[amazed] Finns Mund geht nicht mehr zu."
+  },
+  {
+   "text": "Lotte zwinkert. „Du musst größer anfangen.“",
+   "enno": "[smug] Lotte zwinkert. „Du musst GRÖSSER anfangen.“"
+  },
+  {
+   "text": "Ende gut, alles gut? Fast. Da bebt der Boden. Die Tassen klirren.",
+   "enno": "[calm] Ende gut, alles gut? [nervous] Fast. Da BEBT der Boden. Die Tassen klirren."
+  },
+  {
+   "text": "Vor der Tür steht Oma. Und hinter Oma steht etwas Graues. Etwas sehr Großes.",
+   "enno": "[slowly] Vor der Tür steht Oma. Und hinter Oma steht etwas Graues. Etwas sehr GROSSES."
+  },
+  {
+   "text": "„Lotte hat mich auch gefragt“, sagt Oma. „Und ich kann doch nicht Nein sagen.“",
+   "enno": "[innocently] „Lotte hat MICH auch gefragt“, sagt Oma. [amused] „Und ich kann doch nicht NEIN sagen.“"
+  }
+ ]
+}
