@@ -6,7 +6,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); sys.path.insert(1
 from titel import zeile,setz,FA,W,H,ez
 from m_ton import STIMME,stimmen,STI,DF
 WD=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); FR=WD+'/fr_m'; FE=WD+'/fertig_m'; TON='m_ton'; VORN='m'; NB=int(round(DF*30))
-HAKEN=('WÜRDEST DU','REINSPRINGEN?'); HAKEN_Y=300; HAKEN_ENDE=1.9
+HAKEN=('WÜRDEST DU','REINSPRINGEN?'); HAKEN_Y=300; HAKEN_ENDE=1.9; HAKEN_GR=132; HAKEN_AB=150
 WEISS=(246,250,252); SONNE=(70,176,255); MOND=(255,232,178)          # BGR: Sonnengold, Mondsilber
 WORTE={SONNE:('glut','sonne','sechzig','sekunden','dreißig','zwanzig','zehn','brennt','drei','zwei','schnitt'),MOND:('ebbe','meer','salzwasser','mond','wasser','brunnen')}
 LAGE=[]                                                             # (von, bis, y) Ausnahmen, wo unten Gesicht, Haende oder Wasserzeichen sind
@@ -51,7 +51,7 @@ def bild(im,i):
     if ST is None: ST=stuecke()
     T=i/30.
     if T<HAKEN_ENDE:
-        for k,z in enumerate(HAKEN): im=malen(im,[(z,WEISS if k==0 else SONNE)],HAKEN_Y+k*150,132,T+.2,HAKEN_ENDE+.2)
+        for k,z in enumerate(HAKEN): im=malen(im,[(z,WEISS if k==0 else SONNE)],HAKEN_Y+k*HAKEN_AB,HAKEN_GR,T+.2,HAKEN_ENDE+.2)
     for a,b,g in ST:
         if a<=T<b: im=malen(im,g,next((y for p,q,y in LAGE if p<=T<q),Y0),GR,T-a,b-a)
     return im

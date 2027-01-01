@@ -94,9 +94,9 @@ def f_maehne(f):
         for el,L,o in((38,.66,.9),(26,.74,.8),(12,.72,.7)): f.str(q*78,el,vv(q*o,.05,.1),L,.16,(q*.2,.35,-1.1),seg=14,zacken=2)
         f.str(q*62,24,vv(q*.8,-.30,.30),.60,.12,(q*.12,.05,-1.5),auf=.03,ab=.06,seg=14)
     for az,L in((-24,.34),(-9,.40),(8,.30)): f.str(az,34,(.6,.8,-sn(az)*.3),L,.085,(sn(az)*.4,-.1,-1.2),auf=.03,ab=.035,jit=.05)
-def scheitel(f,L0,W=.15,seg=18,tip=2.8,weit=1.0):
+def scheitel(f,L0,W=.15,seg=18,tip=2.8,weit=1.0,seiten=(1,-1)):
     R_=((180,50,.60),(180,63,.52),(180,76,.42),(180,88,.35),(0,79,.27),(0,70,.18),(0,61,.09),(0,53,.02),(0,46,-.05),(0,39,-.12),(0,33,-.18),(0,27,-.24),(0,21,-.30))
-    for q in(1,-1):
+    for q in seiten:
         for i,(az,el,dy) in enumerate(R_):
             for m,(sx,dz) in enumerate(((1.0,.20),(.85,.36))):
                 if m and i%2: continue
@@ -139,6 +139,18 @@ def f_lang(f):
     for q in(1,-1): f.reihe(14,q*68,q*96,3,(.2,1,0),1.35,.14,(q*.05,0,-1.4),seg=20,flach=.28,jit=.02,tip=4)
     scheitel(f,1.70,.135,22,4,.6)
     f.str(5,30,vv(-.12,-.85,.42),.66,.050,(-.10,-.05,-2.0),auf=.03,ab=.045,seg=16,jit=.02); f.str(-3,28,vv(.10,-.85,.42),.46,.035,(.10,-.05,-2.0),auf=.03,ab=.045,seg=14,jit=.02)
+def f_mara(f):
+    """lange weiche Wellen, Scheitel; links offen ueber die Schulter, rechts hinter das Ohr gestrichen, darin die weisse Straehne"""
+    for el,n,L in((2,9,1.02),(16,10,1.16),(32,10,1.26),(50,9,1.34)): f.reihe(el,104,264,n,(.15,1,0),L,.20,(0,.14,-1.4),seg=22,auf=.012,ab=.06,flach=.30,jit=.03,tip=3,krumm=.0)
+    f.reihe(14,70,100,3,(.2,1,0),1.04,.15,(.05,0,-1.4),seg=20,flach=.30,jit=.02,tip=3); f.reihe(34,62,100,3,(.25,1,0),1.16,.16,(.04,0,-1.4),seg=20,flach=.30,jit=.03,tip=3)
+    scheitel(f,1.28,.140,22,3,.75,seiten=(1,))
+    H=[(a_,rand(f,a_,1.5)) for a_ in(-3,-11,-19,-27,-35,-43,-51,-59,-67,-76,-86)]      # rechts: vom Haaransatz nach hinten ueber das Ohr
+    for lage_ in(0,1,2,3):
+        for i,(az,el) in enumerate(H):
+            a=az-4*lage_; e=el+12*lage_; w=False; f.str(a,e,vv(-.34,1.0,.20-.02*i),1.30-.045*i,.135 if not w else .105,(-.10,.62-.02*i,-.95),auf=.020+.012*lage_,ab=.060,seg=24,jit=.012,tip=3,flach=.32,wurzel=.5,bauch=.22,kleb=.34,ton=1.0 if w else 0.)
+    for az,el in((180,58),(200,66),(222,70),(180,74)): f.str(az,el,vv(-.3,1,.1),1.30,.16,(0,.25,-1.4),auf=.030,ab=.07,seg=22,jit=.03,tip=3,flach=.32,wurzel=.5)
+    for az,W,L in((-19,.062,1.52),(-25,.050,1.46)): f.str(az,rand(f,az,4),vv(-.42,.95,.45),L,W,(-.16,.50,-1.05),auf=.078,ab=.105,seg=26,jit=.004,tip=3.2,flach=.34,wurzel=.5,bauch=.2,kleb=.30,ton=1.0)      # die weisse Straehne
+    f.str(9,50,vv(.55,-.60,.25),.72,.050,(.30,-.10,-1.9),auf=.03,ab=.05,seg=16,jit=.02,tip=3); f.str(-60,16,vv(-.2,-.5,-.6),.42,.022,(-.02,-.05,-1.6),auf=.012,ab=.03,seg=14,jit=.02)
 def f_iro(f):
     """9: rasierte Seiten, hoher wehender Kamm"""
     for el,a in((22,0),(32,0),(44,0),(58,0),(72,0),(86,0),(74,180),(60,180),(46,180),(32,180),(18,180),(4,180),(-10,180)):
@@ -273,7 +285,7 @@ def f_geltflach(f): f_gelt(f,False,.13,.42)
 def f_geltflachkurz(f): f_gelt(f,True,.13,.70)
 def f_geltmittel(f): f_gelt(f,False,.38,.55)
 def f_geltkurz(f): f_gelt(f,True)
-STIL=dict(geltflach=f_geltflach,geltflachkurz=f_geltflachkurz,geltmittel=f_geltmittel,gelt=f_gelt,geltkurz=f_geltkurz,wild=f_wild,samurai=f_samurai,kurz=f_kurz,maehne=f_maehne,scheitel=f_scheitel,dreads=f_dreads,zurueck=f_zurueck,zurueckglatt=lambda f:f_zurueck(f,False),grau=f_grau,lang=f_lang,iro=f_iro,jung=f_jung,dreadslang=f_dreadslang,flamme=f_flamme,dutt=f_dutt,zoepfe=f_zoepfe,seite=f_seite,dreadshoch=f_dreadshoch,wiking=f_wiking,locken=f_locken,glatze=f_glatze,halb=f_halb)
+STIL=dict(geltflach=f_geltflach,geltflachkurz=f_geltflachkurz,geltmittel=f_geltmittel,gelt=f_gelt,geltkurz=f_geltkurz,wild=f_wild,samurai=f_samurai,kurz=f_kurz,maehne=f_maehne,scheitel=f_scheitel,dreads=f_dreads,zurueck=f_zurueck,zurueckglatt=lambda f:f_zurueck(f,False),grau=f_grau,mara=f_mara,lang=f_lang,iro=f_iro,jung=f_jung,dreadslang=f_dreadslang,flamme=f_flamme,dutt=f_dutt,zoepfe=f_zoepfe,seite=f_seite,dreadshoch=f_dreadshoch,wiking=f_wiking,locken=f_locken,glatze=f_glatze,halb=f_halb)
 def haar_mat(name,c,st=.35,glanz=0.0):
     """grosse ruhige Flaechen, ein weicher Glanzbogen in fester Hoehe, kein Glitzern"""
     def fn(n):
@@ -281,7 +293,7 @@ def haar_mat(name,c,st=.35,glanz=0.0):
         if not glanz: return b
         g=n.add('ShaderNodeAttribute',attribute_name='haarglanz').outputs['Fac']; return n.mix(n.math('MULTIPLY',n.step(g,.35,.45),glanz),b,hexc(c[3]))
     return toon(name,c[0],c[1],c[2],t1=.40,t2=.10,soft=.02,brush=0,rim=st,base_fn=fn,line_id=.35)
-GLANZ=dict(gelt=0,geltkurz=0,samurai=.9,scheitel=.7,lang=.7,jung=.8,zurueck=.6,seite=.7,halb=.8,dutt=.6)
+GLANZ=dict(gelt=0,geltkurz=0,samurai=.9,scheitel=.7,lang=.7,jung=.8,zurueck=.6,seite=.7,halb=.8,dutt=.6,mara=.55)
 def strichstaerke(o,K):
     g=o.vertex_groups.new(name='strich'); K=np.round(np.array(K),2)
     for k in np.unique(K): g.add(np.where(K==k)[0].tolist(),float(k),'REPLACE')

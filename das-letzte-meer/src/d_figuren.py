@@ -18,6 +18,7 @@ def mit_blut(m,stellen,farbe='#6a0f1c'):
         if c.links: s_=c.links[0].from_socket; dk=n.mix(.72,s_,hexc(farbe),'MIX'); n.l.new(n.mix(k,s_,dk),c)
     return m
 class Mensch:
+    vorher=None                                          # Haken fuer eigene Kleidung, solange der Koerper noch da ist
     """kleid: Farben dict(aermel,weste,hose,stiefel,binde); teile='alles' oder 'arme' (Ich-Perspektive: nur Arme)"""
     def __init__(s,name,sp,kleid,macro=None,ziele=None,teile='alles',kopf=True,hand=1.0,altern=0.):
         s.name=name; s.sp=sp; src=make_body({**MT,**(macro or {})},{'hands/*-hand-scale-incr':.30,**(ziele or {})}); TargetService.bake_targets(src); rig=HumanService.add_builtin_rig(src,'game_engine'); rig.name=name+'_Rig'; s.rig=rig; bones={b.name for b in rig.data.bones}
@@ -45,7 +46,7 @@ class Mensch:
             P,N_,ax=ring_path(sk,(0,-.01,1.075),(0,0,1),64,.055,.5); g=band(name+'_Gurt',P,N_,ax,.075,.012,True,st('Gurt',kleid['stiefel'],sc=1.6,rim=.5,lid=.70)); sk.bind(g,6,('pelvis','spine_01')); s.T.append((g,.0016))
         # Haut nur dort, wo man sie sieht
         zeig=lambda i: D[i].startswith(('hand','index','middle','ring','pinky','thumb')) or (D[i].startswith('lowerarm') and am_arm(i,sk.co[i])>sa-.20) or (teile=='alles' and (D[i]=='neck_01' or D[i]=='head' or sk.co[i].z>1.50))
-        haut=sub_mesh(ko,name+'_Haut',[i for i in range(len(sk.co)) if zeig(i)]); dichter(haut,2 if teile!='alles' else 1); hm=toon(f'{name}_HautM',*cols,t1=.34,t2=.05,soft=.018,brush=0,rim=.35,line_id=.15); haut.data.materials.append(hm); sk.arm(haut); haut.data.shade_smooth(); s.haut=haut; s.T.append((haut,.0015 if teile!='alles' else .0019)); bpy.data.objects.remove(ko)
+        haut=sub_mesh(ko,name+'_Haut',[i for i in range(len(sk.co)) if zeig(i)]); dichter(haut,2 if teile!='alles' else 1); hm=toon(f'{name}_HautM',*cols,t1=.34,t2=.05,soft=.018,brush=0,rim=.35,line_id=.15); haut.data.materials.append(hm); sk.arm(haut); haut.data.shade_smooth(); s.haut=haut; s.T.append((haut,.0015 if teile!='alles' else .0019)); Mensch.vorher(s) if Mensch.vorher else None; bpy.data.objects.remove(ko)
         s.p=Pose(rig); s.S=None; s.bild_={}
         if kopf:
             k,augen,S=baue_kopf({**sp,'haaransatz':sp.get('ansatz',ANSATZ),'kappe':sp.get('kappe',sp['haar'][1])}); s.S=S; s.kopf=k; s.augen=augen; an_knochen(k,rig); s.T.append((k,.0012)); [an_knochen(o,rig) for o in augen]; o=ohren(src,rig,S,cols); o.name=name+'_Ohren'
