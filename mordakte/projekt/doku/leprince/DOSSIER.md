@@ -34,16 +34,16 @@ Der Bruder ist im Film der letzte Zeuge, kein Verdächtiger. So steht es auch in
 Bahnhöfe, Zug, Abteil, Archiv, Mappe und alle Gesichter. Le Prince ist nur von hinten zu sehen. Kein Toter im Bild. Alle Szenen tragen „REKONSTRUKTION“. Wasserzeichen nur auf Tasse und Plakat.
 
 ## Fotos noch einsetzen
-**Sperre: Ohne die echte Aufnahme (Rang 1) wird der Film nicht freigegeben, sie ist der Aufhänger.** Lizenzen auf den Dateiseiten noch bestätigen. Zeiten gelten für die stumme Fassung.
+**Sperre: Ohne die echte Aufnahme (Rang 1) wird der Film nicht freigegeben, sie ist der Aufhänger.** Alle sieben Dateien sind bei Commons als „Public domain“ eingetragen (Abfrage der Commons-Schnittstelle am 1.1.2027, 21:10 UTC, kein Suchauszug). Die Dateien selbst waren da noch gesperrt (429). Zeiten gelten für die stumme Fassung.
 
 | Rang | Datei hier (`leprince/bilder/`) | Commons-Dateiname | Lizenz | Stelle |
 |---|---|---|---|---|
-| **1, Pflicht** | `film_garten_NN.jpg` (Einzelbilder) | `Roundhay Garden Scene (1888).webm`, 980×720 | gemeinfrei laut Suchauszug der Dateiseite | 0:00–0:03,8 · 0:06,7–0:08,1 · Schluss |
-| 2 | `film_bruecke_NN.jpg` | `LePrince 1888 TrafficCrossingLeedsBridge.ogv`, 853×480 | gemeinfrei laut Kategorie, noch zu bestätigen | 0:08,1–0:10,8 |
-| 3 | `leprince.jpg` | `Louis Le Prince circa 1889.webp`, Ersatz `Louis Le Prince.jpg` | noch zu bestätigen | 0:03,8–0:06,7, „Leeds, 1888“ |
-| 4 | `edison.jpg` | `Edison2.jpg` (Thomas Edison, 1888) | gemeinfrei in den USA laut Suchauszug | 0:31,4–0:34,9, „Seine Frau“ |
-| 5 | `dijon.jpg` | `R1 2 - DIJON - Gare de Dijon-Ville, inaugurée le 1er juin 1851 … .JPG` | noch zu bestätigen | 0:14,6–0:17,1, „Vorher besucht“ |
-| 6 | `seine.jpg` | `Notre Dame, and St. Michael bridge, Paris, France, ca. 1890-1900.jpg` | Photochrom, Library of Congress, noch zu bestätigen | 0:36,2–0:37,8, „zeigt einen“ |
+| **1, Pflicht** | `film_garten_NN.jpg` (Einzelbilder) | `Roundhay Garden Scene (1888).webm`, 980×720 | gemeinfrei | 0:00–0:03,8 · 0:06,7–0:08,1 · Schluss |
+| 2 | `film_bruecke_NN.jpg` | `LePrince 1888 TrafficCrossingLeedsBridge.ogv`, 853×480 | gemeinfrei | 0:08,1–0:10,8 |
+| 3 | `leprince.jpg` | `Louis Le Prince circa 1889.webp` (1438×2048, Urheber unbekannt, über die New York Times), Ersatz `Louis Le Prince.jpg` (nur 363×454, New York Public Library) | gemeinfrei | 0:03,8–0:06,7, „Leeds, 1888“ |
+| 4 | `edison.jpg` | `Thomas Edison, 1888.jpg` (früher `Edison2.jpg`, 750×750, Gallica) | gemeinfrei | 0:31,4–0:34,9, „Seine Frau“ |
+| 5 | `dijon.jpg` | `R1 2 - DIJON - Gare de Dijon-Ville, inaugurée le 1er juin 1851 … .JPG` | gemeinfrei, Postkarte mit Stempel von 1916, also nicht von 1890 | 0:14,6–0:17,1, „Vorher besucht“ |
+| 6 | `seine.jpg` | `Notre Dame, and St. Michael bridge, Paris, France, ca. 1890-1900.jpg` | gemeinfrei, Photochrom, Library of Congress | 0:36,2–0:37,8, „zeigt einen“ |
 
 Ein freies Foto der Kamera wurde nicht gefunden.
 
@@ -51,3 +51,12 @@ Einsetzen, im Ordner `mordakte/projekt/doku`: `python3 -I leprince/hol_einmal.py
 
 ## Anschluss-Liste
 Reisender (lp1): dunkler Überrock, schwarze Melone, brauner Koffer immer in der rechten Hand. Bruder (lp2): brauner Anzug, braune Melone, Schnurrbart. Freund (lp3): blaugrauer Anzug, dunkle Melone. Freundin (lp4): dunkelrote Bluse, langer dunkler Rock, Haube. Licht: später Nachmittag, warm, lange Schatten. Zug dunkelgrün, fährt nach rechts.
+
+## Prüfer-Ergebnis (eine Runde, 1.1.2027)
+- Grob, behoben: Schuhspitze verzog sich in der Nahaufnahme bei 0:17 bis 0:20. Kamera jetzt auf Hand, Koffer und Mantel, die Schuhe sind nicht mehr nah im Bild.
+- Selbst gefunden, behoben: Die Faust schwebte knapp über dem Koffergriff.
+- Klein, behoben: Schild „PARIS“ war links angeschnitten (jetzt ohne Schild, der Titel nennt den Ort). Haken-Schrift lag auf dem Filmrahmen. Rahmen bei Leeds Bridge und Dijon liefen über den Bildrand.
+- Klein, bewusst gelassen: Kanal-Tasse im Archiv (Wasserzeichen, das Archiv spielt heute). Hintere Mantelkante bei 0:18 leicht gezackt.
+- Messwerte: 44,9 s, 1080×1920, 30 B/s, −22,7 LUFS ohne Stimme, Spitze −6 dBTP, kein Schwarzbild, kein Standbild ab 0,4 s, keine Stille.
+- Watchtime: 5 von 6. Offen ist „Sekunde 0: Figur in Handlung und Ton“, das löst erst die echte Aufnahme ein.
+- Gelernt: Bei Nahaufnahmen von gehenden Beinen verzieht sich die Schuhspitze der Baukasten-Figuren, Kamera darum über Knöchelhöhe halten. Kofferhöhe in der Hand immer einmal groß ansehen.
