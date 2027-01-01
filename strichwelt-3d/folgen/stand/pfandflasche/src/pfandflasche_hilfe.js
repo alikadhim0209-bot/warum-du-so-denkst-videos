@@ -108,7 +108,7 @@ export class Automat {
     this.lampe = mesh(new THREE.SphereGeometry(0.055, 18, 12, 0, 6.3, 0, 1.6), new THREE.MeshBasicMaterial({ color: 0x7a2018 }), { oid: newId() }); this.lampe.position.set(0.12, 1.95, 0.05); k.add(this.lampe);
     this.bon = tafel(0.14, 0.34, (c, w, h) => { c.fillStyle = '#fffdf5'; c.fillRect(0, 0, w, h); for (let i = 0; i < 9; i++) schrift(c, '0,25 €', w / 2, h * (0.07 + i * 0.108), w * 0.24, '#3a3540'); }, { px: 900, radius: 0 }); this.bon.geometry.translate(0, -0.17, 0); this.bon.position.set(0.35, 1.152, 0.39); this.bon.rotation.x = -0.06; k.add(this.bon);
     // Ablage: Getraenkekiste mit Kissen
-    { const q = new Bau(W), [x, y, z] = KORB, id2 = newId(), c = 0xb7402e; for (const s of [-1, 1]) { q.kasten('farbe', [0.5, 0.3, 0.03], [x + 0.06, 0.19, z + s * 0.17], { c, id: id2 }); q.kasten('farbe', [0.03, 0.3, 0.36], [x + 0.06 + s * 0.235, 0.19, z], { c, id: id2 }); q.kasten('farbe', [0.18, 0.05, 0.036], [x + 0.06, 0.28, z + s * 0.17], { c: 0x5a1810 }); } q.kasten('farbe', [0.48, 0.02, 0.35], [x + 0.06, 0.05, z], { c: 0x7a2a1e }); q.geo('farbe', new THREE.CapsuleGeometry(0.075, 0.34, 8, 20).rotateZ(Math.PI / 2), { p: [x + 0.06, 0.345, z], s: [1, 0.85, 2.15], c: 0xf0e2c2 }); g.add(q.fertig()); }
+    { const q = new Bau(W), [x, y, z] = KORB, id2 = newId(), c = 0xb7402e; for (const s of [-1, 1]) { q.kasten('farbe', [0.5, 0.3, 0.03], [x + 0.06, 0.19, z + s * 0.17], { c, id: id2 }); q.kasten('farbe', [0.03, 0.3, 0.36], [x + 0.06 + s * 0.235, 0.19, z], { c, id: id2 }); q.kasten('farbe', [0.18, 0.05, 0.036], [x + 0.06, 0.28, z + s * 0.17], { c: 0x5a1810 }); } q.kasten('farbe', [0.48, 0.02, 0.35], [x + 0.06, 0.05, z], { c: 0x7a2a1e }); q.geo('farbe', new THREE.CapsuleGeometry(0.075, 0.34, 8, 20).rotateZ(Math.PI / 2), { p: [x + 0.06, 0.345, z], s: [1, 1.13, 2.15], c: 0xf0e2c2 }); g.add(q.fertig()); }
     this.setze({ n: 0 });
   }
   // n Zaehler, led -1/0/1 (rot, aus, gruen), lauf = Drehung, zittern 0..1, heiss 0..1, bon 0..1; text = [oben, unten] statt Zaehler
@@ -120,18 +120,28 @@ export class Automat {
   }
 }
 // Ein Umlauf u 0..1: Ablage -> Loch -> (innen) -> Rohr -> Ablage. Liefert Ort, Drehung, Sichtbarkeit, Hand
-const RUHE = new V(KORB[0] + 0.05, KORB[1], KORB[2]), VORN = new V(0.1, 1.1, 0.86), TIEF = new V(0, LOCH[1], 0.0), WARTE = RUHE.clone().add(new V(0.14, 0.1, 0.1)), E3 = (x, y, z) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z)), QL = E3(0, 0, 1.42), QV = E3(Math.PI / 2, 0, 0), QH = E3(0.9, 0.2, 0.5);
+const RUHE = new V(KORB[0] + 0.05, KORB[1], KORB[2]), VORN = new V(0.1, 1.1, 0.86), TIEF = new V(0, LOCH[1], 0.0), WARTE = RUHE.clone().add(new V(0.14, 0.1, 0.1)), E3 = (x, y, z) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z)), QL = E3(0, 0, 1.52), QV = E3(Math.PI / 2, 0, 0), QH = E3(0.9, 0.2, 0.5);
 export const PIEPU = 0.4;
 export function umlauf(u) {
-  u = ((u % 1) + 1) % 1; const p = new V(), q = new THREE.Quaternion(), hand = WARTE.clone(); let da = true, griff = false, lang = 1;
-  if (u < 0.22) { const s = weich(0, 0.22, u); p.lerpVectors(RUHE, VORN, s); p.z += 0.12 * Math.sin(Math.PI * s); s < 0.5 ? q.slerpQuaternions(QL, QH, s * 2) : q.slerpQuaternions(QH, QV, s * 2 - 1); hand.copy(p); griff = true; }
+  u = ((u % 1) + 1) % 1; const p = new V(), q = new THREE.Quaternion(), hand = WARTE.clone(); let da = true, griff = false, lang = 1, auf = 0;
+  if (u < 0.22) { const s = weich(0, 0.22, u); p.lerpVectors(RUHE, VORN, s); p.z += 0.12 * Math.sin(Math.PI * s); s < 0.5 ? q.slerpQuaternions(QL, QH, s * 2) : q.slerpQuaternions(QH, QV, s * 2 - 1); hand.copy(p); griff = true; auf = 1 - weich(0, 0.05, u); }
   else if (u < 0.42) { const s = klemm((u - 0.22) / 0.2); p.lerpVectors(VORN, TIEF, s * s * (2 - s)); q.copy(QV); da = s < 0.97; hand.copy(p); hand.z = Math.max(0.52, p.z + 0.1); griff = s < 0.8; }
   else if (u < 0.68) { da = false; p.copy(TIEF); hand.lerpVectors(new V(0.02, LOCH[1], 0.55), WARTE, weich(0.44, 0.66, u)); }
-  else if (u < 0.92) { const s = (u - 0.68) / 0.24, A = new V(0.2, 0.655, 0.52), M = new V(0.58, 0.575, 0.57); if (s < 0.55) { const w = s / 0.55, b = misch(0.44, 0.81, w); lang = Math.min(1, (b - 0.34) / 0.46); p.lerpVectors(A, M, w); p.x = b - lang * 0.23; p.y = misch(0.64, 0.575, w); p.z = misch(0.555, 0.57, w); q.copy(E3(s * 9, 0, 1.45)); } else { const k = (s - 0.55) / 0.45; p.lerpVectors(M, RUHE, k); p.y += 0.07 * Math.abs(Math.sin(k * 6.283)) * (1 - k); q.copy(E3(6 * (1 - k) ** 2, 0, misch(1.45, 1.42, k))); } }
-  else { p.copy(RUHE); q.copy(QL); hand.lerpVectors(WARTE, RUHE, weich(0.92, 1, u)); }
-  return { p, q, da, hand, griff, lang };
+  else if (u < 0.92) { const s = (u - 0.68) / 0.24, A = new V(0.2, 0.655, 0.52), M = new V(0.58, 0.575, 0.57); if (s < 0.55) { const w = s / 0.55, b = misch(0.44, 0.81, w); lang = Math.min(1, (b - 0.34) / 0.46); p.lerpVectors(A, M, w); p.x = b - lang * 0.23; p.y = misch(0.64, 0.575, w); p.z = misch(0.555, 0.57, w); q.copy(E3(s * 9, 0, 1.45)); } else { const k = (s - 0.55) / 0.45; p.lerpVectors(M, RUHE, weich(0, 0.9, k)); p.y = misch(M.y, RUHE.y, Math.min(1, (k / 0.32) ** 2)) + (k > 0.32 && k < 0.62 ? 0.016 * Math.sin(Math.PI * (k - 0.32) / 0.3) : k > 0.62 && k < 0.8 ? 0.004 * Math.sin(Math.PI * (k - 0.62) / 0.18) : 0); auf = klemm((k - 0.1) / 0.22); q.copy(E3(6 * (1 - k) ** 2, 0, misch(1.45, 1.52, k))); } }
+  else { auf = 1; p.copy(RUHE); q.copy(QL); hand.lerpVectors(WARTE, RUHE, weich(0.92, 1, u)); }
+  return { p, q, da, hand, griff, lang, auf };
 }
 export function haltFlasche(f, k) { f.g.position.copy(k.p); f.g.quaternion.copy(k.q); f.g.visible = k.da; f.g.scale.y = k.lang ?? 1; }
+// Nach F.zeige(): Flasche wirklich auf das Polster legen (tiefster Punkt der Huelle = Polster, leicht eingesunken) und Kontaktschatten zeigen
+const KISSEN = { x: KORB[0] + 0.06, y: 0.345, z: KORB[2], r: 0.075, hy: 1.13, hz: 2.15, halb: 0.17 }, TOP = KISSEN.y + KISSEN.r * KISSEN.hy;
+const kissenY = (x, z) => { const a = Math.max(0, Math.abs(x - KISSEN.x) - KISSEN.halb), b = (z - KISSEN.z) / KISSEN.hz; return KISSEN.y + KISSEN.hy * Math.sqrt(Math.max(0, KISSEN.r ** 2 - a * a - b * b)); };
+export function legAuf(A, F, k) {
+  if (!A.ks) { const G = new THREE.PlaneGeometry(0.46, 0.31, 34, 40).rotateX(-Math.PI / 2), P = G.attributes.position; for (let i = 0; i < P.count; i++) P.setY(i, kissenY(KISSEN.x + P.getX(i), KISSEN.z + P.getZ(i)) + 0.004);
+    A.ks = new THREE.Mesh(G, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, uniforms: { k: { value: 0 } }, vertexShader: 'varying vec2 v; void main(){ v=position.xz/vec2(.23,.152); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'varying vec2 v; uniform float k; void main(){ float r=length(v); gl_FragColor=vec4(.16,.09,.12,k*smoothstep(1.,.35,r)); }' })); A.ks.position.set(KISSEN.x, 0, KISSEN.z); A.ks.userData.kind = 'noink'; A.ks.renderOrder = 3; A.g.add(A.ks); }
+  const a = k.da ? k.auf || 0 : 0; A.ks.visible = a > 0.01; A.ks.material.uniforms.k.value = 0.8 * a; if (!a) return;
+  F.g.updateMatrixWorld(true); const P = F.G1.attributes.position, v = new V(); let ab = 1e9; for (let i = 0; i < P.count; i += 3) { v.fromBufferAttribute(P, i).applyMatrix4(F.h.matrixWorld); if (Math.abs(v.x - KISSEN.x) < 0.23) ab = Math.min(ab, v.y - kissenY(v.x, v.z)); }
+  const ruh = k.p.y - RUHE.y; F.g.position.y += a * (Math.max(0, ruh) - 0.02 - ab);
+}
 
 // ---------- Laden. Kamera von +z. Fenster links (x = -2.5), z 0.6..2.7
 export const LX = -2.5, RX = 2.5, HZ = -0.5, VZ = 4.3;
@@ -188,11 +198,13 @@ export function presse(R) {
   const L = new THREE.PointLight(0xffd9a0, 5, 5, 1.6); L.position.set(0.1, 1.9, -1.0); o.scene.add(L); o.lampe = L; return o;
 }
 // Geldscheine (Euro, gezeichnet): Fontaene aus dem Loch, flattern zu Boden
-export function geldfontaene(o, { ort = [0, 1.15, 0.5], t0 = 0, dauer = 1.5, n = 150, seed = 4, hoch = 3.2, weit = 1.5, vor = 1.1 } = {}) {
+export function geldfontaene(o, { ort = [0, 1.15, 0.5], t0 = 0, dauer = 1.5, n = 150, seed = 4, hoch = 3.2, weit = 1.5, vor = 1.1, frei = null } = {}) {
   const tx = canvasTex(256, 128, (c, w, h) => { c.fillStyle = '#9fd6a4'; c.fillRect(0, 0, w, h); c.strokeStyle = '#2c7a4a'; c.lineWidth = 7; c.strokeRect(8, 8, w - 16, h - 16); c.fillStyle = '#c9ecc6'; c.beginPath(); c.ellipse(w / 2, h / 2, 46, 40, 0, 0, 7); c.fill(); c.stroke(); schrift(c, '€', w / 2, h / 2 + 3, 72, '#1f6a3e'); schrift(c, '50', 38, 32, 32, '#1f6a3e'); schrift(c, '50', w - 38, h - 30, 32, '#1f6a3e'); });
   const g = new THREE.PlaneGeometry(0.17, 0.085, 4, 1), P = g.attributes.position; for (let i = 0; i < P.count; i++) P.setZ(i, 0.014 * Math.sin(P.getX(i) * 40)); g.computeVertexNormals();
   const I = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ map: tx, side: THREE.DoubleSide, roughness: 0.8, emissive: 0xffffff, emissiveMap: tx, emissiveIntensity: 0.12 }), n); I.frustumCulled = false; I.castShadow = true; I.userData.oid = newId(); o.scene.add(I); const Z = rng(seed), L = Array.from({ length: n }, () => Array.from({ length: 9 }, Z)), D = new THREE.Object3D();
-  return { I, zeige(t) { L.forEach((q, i) => { const s = t - t0 - dauer * q[0]; D.scale.setScalar(s > 0 ? 1 : 0); const tu = Math.min(s, 0.55), vx = (q[1] - 0.5) * 2 * weit, vy = hoch * (0.45 + 0.55 * q[2]), vz = vor * (0.35 + q[3]), y1 = ort[1] + vy * tu - 4.9 * tu * tu, sp = s > 0.55 ? s - 0.55 : 0, y = Math.max(0.015 + 0.002 * (i % 9), y1 - (0.55 + 0.35 * q[4]) * sp), lieg = y < 0.04; const k = 1 - Math.exp(-s * 1.7), fl = lieg ? 0 : 1; D.position.set(ort[0] + vx * k + fl * 0.06 * Math.sin(s * 5 + i), Math.min(2.85, y), ort[2] + vz * k + fl * 0.05 * Math.cos(s * 4 + i)); D.rotation.set(lieg ? -1.57 : q[5] * 6 + s * (3 + 3 * q[6]), lieg ? 0 : q[7] * 6 + s * 2, q[8] * 6 + fl * s * 2.5); D.updateMatrix(); I.setMatrixAt(i, D.matrix); }); I.instanceMatrix.needsUpdate = true; } };
+  return { I, zeige(t, cam) { L.forEach((q, i) => { const s = t - t0 - dauer * q[0]; D.scale.setScalar(s > 0 ? 1 : 0); const tu = Math.min(s, 0.55), vx = (q[1] - 0.5) * 2 * weit, vy = hoch * (0.45 + 0.55 * q[2]), vz = vor * (0.35 + q[3]), y1 = ort[1] + vy * tu - 4.9 * tu * tu, sp = s > 0.55 ? s - 0.55 : 0, y = Math.max(0.015 + 0.002 * (i % 9), y1 - (0.55 + 0.35 * q[4]) * sp), lieg = y < 0.04; const k = 1 - Math.exp(-s * 1.7), fl = lieg ? 0 : 1; D.position.set(ort[0] + vx * k + fl * 0.06 * Math.sin(s * 5 + i), Math.min(2.85, y), ort[2] + vz * k + fl * 0.05 * Math.cos(s * 4 + i)); if (frei && cam) { // Sicht auf die Anzeige frei halten: Scheine, die davor laegen, rahmen sie ein
+      const C = cam.position, e = D.position, f = (frei.z - C.z) / (e.z - C.z), X = C.x + (e.x - C.x) * f, Y = C.y + (e.y - C.y) * f, a = (X - frei.x) / frei.b, b = (Y - frei.y) / frei.h, m = Math.max(Math.abs(a), Math.abs(b), 1e-3), M = 1.7; if (e.z > frei.z - 0.05 && m < M) { const n = (1 + (m * (M - 1)) / M) / m; e.x += (a * (n - 1) * frei.b) / f; e.y += (b * (n - 1) * frei.h) / f; } }
+      D.rotation.set(lieg ? -1.57 : q[5] * 6 + s * (3 + 3 * q[6]), lieg ? 0 : q[7] * 6 + s * 2, q[8] * 6 + fl * s * 2.5); D.updateMatrix(); I.setMatrixAt(i, D.matrix); }); I.instanceMatrix.needsUpdate = true; } };
 }
 
 // Aufnaeher am Latz (Pose-Feld vorne); r = richtung der Pose

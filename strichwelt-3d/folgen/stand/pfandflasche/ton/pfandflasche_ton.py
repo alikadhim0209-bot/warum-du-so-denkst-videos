@@ -28,7 +28,7 @@ k('alltag-ablegen_leicht', 'Flasche', .25, -9, 2); k('alltag-flaeschchen', 'rein
 # 5 Presse, 6 basteln, 7 Flasche kullert
 k('alltag-ruetteln', 'Normal', -.05, -13); k('effekt-muellpresse', 'zerquetscht', -.35, -7, dauer=1.4, a=.3, b=2.6); k('alltag-luftballon_quietscht_1', 'zerquetscht', .05, -11); k('mensch-erschrecken_mann', 'zerquetscht', .15, -13, a=0, b=.5)
 for i in range(3): k('effekt-metal', 'Aber', .25 + .4 * i, -9, dauer=.4, a=0, b=.6, seed=i, hoehe=1.1 + .05 * i)
-k('effekt-ding', 'gebastelt', .2, -12); k('alltag-ruetteln', 'Flasche', -.05, -12, 3, hoehe=.85); k('effekt-plopp', 'wieder', -.05, -6); k('alltag-zitrone_rollt', 'raus', -.25, -9); k('alltag-ablegen_weich', 'raus', .15, -9, a=0, b=.2)
+k('effekt-ding', 'gebastelt', .2, -12); k('alltag-ruetteln', 'Flasche', -.05, -12, 3, hoehe=.85); k('effekt-plopp', 'wieder', -.05, -6); k('alltag-zitrone_rollt', 'raus', -.25, -9); k('alltag-ablegen_weich', 'raus', -.03, -9, a=0, b=.2)
 # 8 noch mal
 k('effekt-swish', 'Also', 0, -12, a=.2, b=.8); piep('Piep', 0, -5, 2); k('effekt-plopp_2', 'Piep', .55, -11, 2); k('effekt-swish', 'noch', .05, -12, 2, a=.2, b=.8, hoehe=1.15); piep('Piep', 0, -5, 3, h=1.06); k('effekt-plopp_2', 'Piep', .6, -11, 3)
 # 9 hundert, 10 tausend, 11 zehntausend

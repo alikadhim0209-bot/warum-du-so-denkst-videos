@@ -9,7 +9,7 @@ export const FROH = { augen: 'strahlend', brauen: 'hoch', mund: 'offen' }, FRECH
 const eins = (plan) => ({ id: 'eins', ab: 0, ueber: (x, t, B, h) => H.haken(x, t, B, h, ['DARF DER DAS?'], Math.min(1.9, plan.an('einzige') - 0.1), 0.085), bau(R, plan, S) {
   const o = H.laden(R), li = licht(o), cam = new Kamera(44), A = new H.Automat(o), F = new H.Flasche(), r = new Figur(RUDI, { licht: li }); o.scene.add(A.g, F.g, r.g);
   const tN = plan.an('Nur') - 0.1, tU = plan.an('Und macht') - 0.1, tE = plan.an('vierundvierzigtausend'), tF = plan.an('Flasche rein') - 0.1, tP = plan.an('Piep'), tC = plan.an('Fünfundzwanzig') - 0.12, tG = tU + 0.45;
-  const geld = H.geldfontaene(o, { t0: tG + 0.12, dauer: 1.5 }), gl = effekt.glanz({ ort: () => F.g.localToWorld(new V(0.05, 0.13, 0.06)).toArray(), t0: tN + 0.45, groesse: 0.22 }); o.scene.add(gl.g);
+  const geld = H.geldfontaene(o, { t0: tG + 0.12, dauer: 1.5, frei: { x: 0, y: 1.61, z: 0.39, b: 0.5, h: 0.3 } }), gl = effekt.glanz({ ort: () => F.g.localToWorld(new V(0.05, 0.13, 0.06)).toArray(), t0: tN + 0.45, groesse: 0.22 }); o.scene.add(gl.g);
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const i = schnitte(cam, [[0, [[0, [-0.1, 1.3, 4.35], [0.36, 1.24, 0.5], 44], [tN, [0.05, 1.3, 4.0], [0.38, 1.24, 0.5], 44]]],
       [tN, [[tN, [0.5, 1.2, 3.0], [0.7, 1.27, 1.0], 36], [tU, [0.58, 1.22, 2.75], [0.7, 1.29, 1.0], 36]]],
@@ -23,7 +23,7 @@ const eins = (plan) => ({ id: 'eins', ab: 0, ueber: (x, t, B, h) => H.haken(x, t
     const jub = i === 2 ? weich(tG + 0.45, tG + 0.75, t) : 0, an = i === 2 ? 44000 * weich(tG + 0.1, tE + 0.35, t) : 0, pp = i === 3 && t > tP && t < tP + 0.55;
     A.setze(i === 2 ? { text: ['PFAND', H.zahl(an) + ' €'], led: t > tG ? 1 : 0, lauf: t * 9, zittern: t > tG ? 0.9 : 0, t, bon: weich(tG, tF, t) } : { n: i === 3 && t > tP ? 1 : 0, led: pp ? 1 : 0, blitz: pp ? 1 : 0, lauf: i === 3 ? t * 4 : t * 0.8, zittern: pp ? 0.5 : 0, t, bon: i === 3 ? 0.14 * weich(tP + 0.3, tP + 0.8, t) : 0 });
     r.zeige({ tiefe: i < 2 ? 0.22 : i === 3 ? 0.3 : 0, haltung: 'steht', arme: jub > 0.5 ? { l: 'haeltauf', r: 'haendehoch' } : { r: 'inhueften' }, richtung: i < 2 ? -0.3 : -0.55, vorne: H.latz(i < 2 ? -0.3 : -0.55), schaut: i < 2 ? cam : jub > 0.4 ? cam : H.blick(cam, F.g.position, 0.4), hand: jub > 0.5 ? undefined : { l: { ziel: hz, vor: true, form } }, gesicht: i === 2 ? (t > tG + 0.3 ? FROH : FRECH) : i === 1 ? 'zufrieden' : FRECH, versatz: [0, jub * 0.1 * Math.abs(Math.sin(t * 9))], kopfneig: 0.06 * Math.sin(t * 3.1), stoss: 0.1 * Math.sin(t * 6.5) * (i === 0 ? 1 : 0) }, cam, t);
-    geld.zeige(t); geld.I.visible = i === 2; gl.zeige(t, cam); gl.g.visible = i === 1; o.regeln(t); o.zeige(t, cam);
+    geld.zeige(t, cam); geld.I.visible = i === 2; gl.zeige(t, cam); gl.g.visible = i === 1; o.regeln(t); o.zeige(t, cam);
   } };
 } });
 
@@ -53,7 +53,7 @@ const rohr = (plan) => ({ id: 'rohr', ab: plan.an('Aber') - 0.1, bau(R, plan, S)
     let k, pose = {}; const n = i < 2 ? 1 : t > p2 ? 3 : t > p1 ? 2 : 1, pp = (i >= 2 && ((t > p1 && t < p1 + 0.4) || (t > p2 && t < p2 + 0.4)));
     if (i === 0) { r.g.position.set(1.26, 0, 0.72); const s = klopf(t), fer = t > tG - 0.1; k = { da: false }; F.g.visible = false; const z = fer ? null : new V(misch(0.72, 0.7, s), misch(1.18, 0.84, s), 0.74); pose = { tiefe: 0.4, haltung: 'steht', beine: 'hockt', arme: fer ? { r: 'daumen' } : undefined, richtung: -0.35, vorne: H.latz(-0.35), schaut: fer ? cam : new V(0.5, 0.65, 0.6), hand: { l: fer ? { ziel: new V(0.66, 0.74 + 0.04 * Math.max(0, Math.sin((t - tG) * 16)), 0.7), vor: true, form: 'offen' } : { ziel: new V(0.6, 0.57, 0.66), vor: true, form: 'faust' }, ...(fer ? {} : { r: { ziel: z, vor: true, form: 'faust', winkel: misch(0.1, -1.0, s) } }) }, haelt: fer ? null : { r: 'schlosserhammer' }, gesicht: fer ? { augenL: 'gekniffen', augen: 'offen', brauen: 'frech', mund: 'grinsen' } : { augen: 'halb', brauen: 'streng', mund: 'schief' } }; }
     else { r.g.position.set(i === 1 ? 1.62 : 1.02, 0, i === 1 ? 0.62 : 0.95); k = umlauf(i === 1 ? leiste([[tD, 0.55], [tU - 0.1, 0.68], [tW + 0.1, 0.81], [tR + 0.15, 0.9], [tR + 0.5, 0.95], [tA, 0.99]], t) : leiste([[tA, 0.98], [p1, 1 + PIEPU], [p1 + 0.5, 1.7], [tM + 0.05, 1.95], [p2, 2 + PIEPU], [S.bis, 2.82]], t)); haltFlasche(F, k); if (i === 1) { const gr = weich(tR + 0.25, tR + 0.5, t); k.hand = new V(misch(1.4, 1.02, gr), misch(0.75, 0.52, gr), 0.6); k.griff = gr > 0.8; k.u = 0; } pose = { haltung: 'steht', arme: { r: i > 1 ? 'inhueften' : 'haengt' }, richtung: -0.5, vorne: i > 1 ? H.latz(-0.5) : undefined, schaut: pp ? cam : H.blick(cam, k.hand, 0.5), hand: { l: { ziel: k.hand, vor: true, form: k.griff ? 'faust' : 'offen' } }, gesicht: pp ? FROH : FRECH, stoss: pp ? 0.2 : 0, neigung: i > 1 ? 0.05 * Math.sin(t * 5) : 0 }; }
-    F.zeige({ falten: i === 3 ? 0.06 : 0 }); A.setze({ n, led: pp ? 1 : 0, blitz: pp ? 1 : 0, lauf: t * 4, zittern: pp ? 0.5 : i === 1 && t < tW ? 0.8 : 0.5 * klopf(t) * (i === 0), t, bon: 0.14 * n });
+    F.zeige({ falten: i === 3 ? 0.06 : 0 }); H.legAuf(A, F, k); A.setze({ n, led: pp ? 1 : 0, blitz: pp ? 1 : 0, lauf: t * 4, zittern: pp ? 0.5 : i === 1 && t < tW ? 0.8 : 0.5 * klopf(t) * (i === 0), t, bon: 0.14 * n });
     r.zeige({ kopfneig: 0.05 * Math.sin(t * 3.3), ...pose }, cam, t); for (const e of fu) e.zeige(t, cam); o.regeln(t); o.zeige(t, cam);
   } };
 } });
