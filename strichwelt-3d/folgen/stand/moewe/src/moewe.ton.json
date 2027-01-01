@@ -1,0 +1,803 @@
+[
+{
+"name": "meer",
+"von": 0,
+"bis": 31.138,
+"laut": -19
+},
+{
+"name": "brise",
+"von": 31.138,
+"bis": 53.06,
+"laut": -19
+},
+{
+"name": "meer",
+"von": 31.138,
+"bis": 53.06,
+"laut": -25,
+"seed": 2
+},
+{
+"name": "brise",
+"von": 53.06,
+"bis": 59.599,
+"laut": -15,
+"seed": 3
+},
+{
+"name": "meer",
+"von": 53.06,
+"bis": 59.599,
+"laut": -22,
+"seed": 4
+},
+{
+"name": "meer",
+"von": 59.599,
+"bis": 70.2,
+"laut": -19,
+"seed": 5
+},
+{
+"name": "gemurmel",
+"von": 14.864,
+"bis": 23.188,
+"laut": -27
+},
+{
+"name": "m_frech",
+"laut": -20,
+"t": 0.45,
+"dauer": 14.364,
+"aus": 0.25
+},
+{
+"name": "m_spiel",
+"laut": -19,
+"t": 14.864,
+"dauer": 8.224,
+"aus": 0.25
+},
+{
+"name": "m_western",
+"laut": -17,
+"t": 31.138,
+"dauer": 17.825,
+"ein": 0.5,
+"aus": 0.12
+},
+{
+"name": "m_frech",
+"laut": -17,
+"t": 51.922,
+"dauer": 1.188,
+"aus": 0.25,
+"seed": 1
+},
+{
+"name": "m_spiel",
+"laut": -21,
+"t": 53.06,
+"dauer": 6.539,
+"aus": 0.2,
+"seed": 1
+},
+{
+"name": "m_frech",
+"laut": -17,
+"t": 64.38,
+"dauer": 1.028,
+"aus": 0.1,
+"seed": 2
+},
+{
+"name": "m_schleich",
+"laut": -18,
+"t": 65.508,
+"dauer": 3.692,
+"ein": 0.3,
+"aus": 0.05
+},
+{
+"name": "wusch",
+"laut": -2,
+"t": 0
+},
+{
+"name": "schnapp",
+"laut": 0,
+"t": 0,
+"vorn": 1
+},
+{
+"name": "rascheln",
+"laut": -7,
+"t": 0.03,
+"dauer": 0.3
+},
+{
+"name": "flap",
+"laut": -2,
+"t": 0.32,
+"vorn": 1
+},
+{
+"name": "bass",
+"laut": -7,
+"t": 0.3
+},
+{
+"name": "mannschrei",
+"laut": -1,
+"t": 0.72,
+"vorn": 1
+},
+{
+"name": "moewenruf",
+"laut": -4,
+"t": 1.75,
+"vorn": 1
+},
+{
+"name": "fluegel",
+"laut": -8,
+"t": 1.3,
+"dauer": 1.6
+},
+{
+"name": "wusch",
+"laut": -6,
+"t": 2.95
+},
+{
+"name": "fluegel",
+"laut": -10,
+"t": 3.3,
+"dauer": 1.1
+},
+{
+"name": "wusch",
+"laut": -5,
+"t": 4.35
+},
+{
+"name": "moewenruf2",
+"laut": -7,
+"t": 5.35
+},
+{
+"name": "boing",
+"laut": -9,
+"t": 6.717
+},
+{
+"name": "mhm",
+"laut": -6,
+"t": 8.258
+},
+{
+"name": "wusch",
+"laut": -5,
+"t": 8.968
+},
+{
+"name": "plopp2",
+"laut": -3,
+"t": 11.043,
+"optionen": {
+"hoehe": 1.0
+}
+},
+{
+"name": "abstellen",
+"laut": -12,
+"t": 11.063,
+"dauer": 0.3
+},
+{
+"name": "plopp2",
+"laut": -3,
+"t": 11.775,
+"optionen": {
+"hoehe": 1.12
+}
+},
+{
+"name": "abstellen",
+"laut": -12,
+"t": 11.795,
+"dauer": 0.3
+},
+{
+"name": "plopp2",
+"laut": -3,
+"t": 12.095,
+"optionen": {
+"hoehe": 1.24
+}
+},
+{
+"name": "abstellen",
+"laut": -12,
+"t": 12.115,
+"dauer": 0.3
+},
+{
+"name": "glibber",
+"laut": -4,
+"t": 13.236,
+"dauer": 0.4
+},
+{
+"name": "moewenruf2",
+"laut": -7,
+"t": 10.499,
+"seed": 1
+},
+{
+"name": "mannschrei2",
+"laut": -3,
+"t": 14.052,
+"vorn": 1
+},
+{
+"name": "falsch",
+"laut": -9,
+"t": 14.452
+},
+{
+"name": "bumm",
+"laut": -5,
+"t": 15.379
+},
+{
+"name": "aufspann",
+"laut": -2,
+"t": 16.487,
+"vorn": 1
+},
+{
+"name": "fluegel",
+"laut": -6,
+"t": 17.567,
+"dauer": 1.1
+},
+{
+"name": "umklapp",
+"laut": -3,
+"t": 18.533,
+"vorn": 1
+},
+{
+"name": "wusch",
+"laut": -4,
+"t": 18.673
+},
+{
+"name": "mannschrei3",
+"laut": -5,
+"t": 18.953
+},
+{
+"name": "kettenhemd",
+"laut": -3,
+"t": 19.316
+},
+{
+"name": "ruestschritt",
+"laut": -3,
+"t": 19.416,
+"seed": 0
+},
+{
+"name": "scheppern",
+"laut": -7,
+"t": 19.476,
+"optionen": {
+"hoehe": 1.0
+}
+},
+{
+"name": "ruestschritt",
+"laut": -3,
+"t": 19.686,
+"seed": 1
+},
+{
+"name": "scheppern",
+"laut": -7,
+"t": 19.746,
+"optionen": {
+"hoehe": 1.05
+}
+},
+{
+"name": "ruestschritt",
+"laut": -3,
+"t": 19.956,
+"seed": 2
+},
+{
+"name": "scheppern",
+"laut": -7,
+"t": 20.016,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"name": "ruestschritt",
+"laut": -3,
+"t": 20.226,
+"seed": 3
+},
+{
+"name": "scheppern",
+"laut": -7,
+"t": 20.286,
+"optionen": {
+"hoehe": 1.0
+}
+},
+{
+"name": "ruestschritt",
+"laut": -3,
+"t": 20.496,
+"seed": 4
+},
+{
+"name": "scheppern",
+"laut": -7,
+"t": 20.556,
+"optionen": {
+"hoehe": 1.05
+}
+},
+{
+"name": "fluegel",
+"laut": -7,
+"t": 20.619,
+"dauer": 0.9
+},
+{
+"name": "schnapp",
+"laut": -1,
+"t": 21.605,
+"vorn": 1
+},
+{
+"name": "klonk",
+"laut": -3,
+"t": 22.377,
+"vorn": 1
+},
+{
+"name": "blech",
+"laut": -4,
+"t": 22.517
+},
+{
+"name": "scheppern",
+"laut": -6,
+"t": 22.817,
+"optionen": {
+"hoehe": 0.85
+}
+},
+{
+"name": "wusch",
+"laut": -6,
+"t": 23.138
+},
+{
+"name": "uff",
+"laut": -4,
+"t": 24.413,
+"vorn": 1
+},
+{
+"name": "knarzen",
+"laut": -8,
+"t": 24.383,
+"dauer": 0.6
+},
+{
+"name": "menge_o",
+"laut": -4,
+"t": 25.292,
+"vorn": 1
+},
+{
+"name": "abstellen",
+"laut": -3,
+"t": 26.949
+},
+{
+"name": "papier",
+"laut": -8,
+"t": 26.999
+},
+{
+"name": "ding",
+"laut": -10,
+"t": 28.193
+},
+{
+"name": "bumm",
+"laut": -8,
+"t": 29.744
+},
+{
+"name": "fluegel",
+"laut": -3,
+"t": 30.988,
+"dauer": 0.9,
+"vorn": 1
+},
+{
+"name": "watschel",
+"laut": 0,
+"t": 31.615,
+"vorn": 1
+},
+{
+"name": "watschel",
+"laut": 2,
+"t": 32.495,
+"vorn": 1
+},
+{
+"name": "einschlag",
+"laut": -12,
+"t": 32.495,
+"optionen": {
+"art": "tief"
+}
+},
+{
+"name": "watschel",
+"laut": 2,
+"t": 33.751,
+"vorn": 1
+},
+{
+"name": "einschlag",
+"laut": -12,
+"t": 33.751,
+"optionen": {
+"art": "tief"
+}
+},
+{
+"name": "rad_rollt",
+"laut": -9,
+"t": 32.768,
+"dauer": 1.5
+},
+{
+"name": "boing",
+"laut": -13,
+"t": 33.168,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"name": "bass",
+"laut": -9,
+"t": 35.117
+},
+{
+"name": "einschlag",
+"laut": -8,
+"t": 36.795,
+"optionen": {
+"art": "tief"
+}
+},
+{
+"name": "wusch",
+"laut": -6,
+"t": 38.459,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"name": "rascheln",
+"laut": -5,
+"t": 39.527,
+"dauer": 1.2
+},
+{
+"name": "plopp2",
+"laut": -9,
+"t": 40.755,
+"optionen": {
+"hoehe": 1.4
+}
+},
+{
+"name": "wusch",
+"laut": -5,
+"t": 41.425,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"name": "moewenruf2",
+"laut": -10,
+"t": 42.189
+},
+{
+"name": "bass",
+"laut": -8,
+"t": 42.479
+},
+{
+"name": "uhr",
+"laut": -5,
+"t": 43.931,
+"dauer": 2.206,
+"vorn": 1
+},
+{
+"name": "ding",
+"laut": -9,
+"t": 44.081
+},
+{
+"name": "ding",
+"laut": -9,
+"t": 45.244,
+"optionen": {
+"hoehe": 1.12
+}
+},
+{
+"name": "luftholen",
+"laut": -2,
+"t": 46.787,
+"dauer": 0.8,
+"vorn": 1
+},
+{
+"name": "luftholen",
+"laut": -5,
+"t": 47.304,
+"dauer": 0.6,
+"seed": 1
+},
+{
+"name": "flattern",
+"laut": -9,
+"t": 49.083
+},
+{
+"name": "wusch",
+"laut": -7,
+"t": 49.857,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"name": "watschel2",
+"laut": -2,
+"t": 51.295,
+"seed": 0,
+"vorn": 1
+},
+{
+"name": "watschel",
+"laut": -2,
+"t": 51.575,
+"seed": 1,
+"vorn": 1
+},
+{
+"name": "watschel2",
+"laut": -2,
+"t": 51.855,
+"seed": 2,
+"vorn": 1
+},
+{
+"name": "watschel",
+"laut": -2,
+"t": 52.135,
+"seed": 3,
+"vorn": 1
+},
+{
+"name": "watschel2",
+"laut": -2,
+"t": 52.415,
+"seed": 4,
+"vorn": 1
+},
+{
+"name": "watschel",
+"laut": -2,
+"t": 52.695,
+"seed": 5,
+"vorn": 1
+},
+{
+"name": "moewenruf2",
+"laut": -8,
+"t": 51.195,
+"optionen": {
+"hoehe": 0.85
+}
+},
+{
+"name": "applausm",
+"laut": -4,
+"t": 51.902,
+"dauer": 1.238,
+"aus": 0.25
+},
+{
+"name": "jubel",
+"laut": -3,
+"t": 52.022,
+"dauer": 1.038
+},
+{
+"name": "motor",
+"laut": -26,
+"t": 49.113,
+"dauer": 3.847,
+"optionen": {
+"art": "alt"
+}
+},
+{
+"name": "wusch",
+"laut": -4,
+"t": 53.01
+},
+{
+"name": "klick",
+"laut": -3,
+"t": 53.41,
+"vorn": 1
+},
+{
+"name": "uhr",
+"laut": -9,
+"t": 53.56,
+"dauer": 3.2
+},
+{
+"name": "ding",
+"laut": -5,
+"t": 57.964,
+"vorn": 1
+},
+{
+"name": "schnapp",
+"laut": -1,
+"t": 59.019,
+"vorn": 1
+},
+{
+"name": "fluegel",
+"laut": -4,
+"t": 59.129,
+"dauer": 0.55
+},
+{
+"name": "wusch",
+"laut": -4,
+"t": 59.559
+},
+{
+"name": "mampf",
+"laut": -5,
+"t": 59.949
+},
+{
+"name": "papier",
+"laut": -7,
+"t": 60.262
+},
+{
+"name": "bass",
+"laut": -9,
+"t": 61.934
+},
+{
+"name": "metall",
+"laut": -15,
+"t": 62.194,
+"dauer": 0.3
+},
+{
+"name": "watschel",
+"laut": -2,
+"t": 63.765
+},
+{
+"name": "watschel2",
+"laut": -2,
+"t": 63.841
+},
+{
+"name": "jubel",
+"laut": -2,
+"t": 64.353,
+"vorn": 1
+},
+{
+"name": "tada",
+"laut": -11,
+"t": 64.73
+},
+{
+"name": "wirbel",
+"laut": -17,
+"t": 66.058,
+"dauer": 1.5,
+"aus": 0.1
+},
+{
+"name": "bumm",
+"laut": -4,
+"t": 67.204
+},
+{
+"name": "bass",
+"laut": -5,
+"t": 67.803
+},
+{
+"name": "einschlag",
+"laut": -7,
+"t": 67.803,
+"optionen": {
+"art": "tief"
+}
+},
+{
+"name": "moewenruf",
+"laut": -9,
+"t": 68.151,
+"dauer": 0.9,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"name": "wirbel",
+"laut": -12,
+"t": 68.45,
+"dauer": 1.15,
+"aus": 0.02
+},
+{
+"name": "wusch",
+"laut": -2,
+"t": 69.6
+},
+{
+"name": "schnapp",
+"laut": 0,
+"t": 69.73,
+"vorn": 1
+},
+{
+"name": "flap",
+"laut": -2,
+"t": 69.79,
+"vorn": 1
+},
+{
+"name": "bass",
+"laut": -7,
+"t": 69.75
+}
+]
