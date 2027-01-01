@@ -3,7 +3,9 @@
 Kanal Horror Stories (@horror.storys_22). **Nicht eingeplant.** Ein Termin nur, wenn Ali es für genau dieses Video erlaubt.
 
 ## Dateien
-<!-- LINKS -->
+- **Film, noch stumm (1:05,4, 1080 × 1920, 30 Bilder je Sekunde, 83 MB):** https://raw.githubusercontent.com/alikadhim0209-bot/fertige-videos/00fbca13395bdb1cd649405a98fe8c836ff3ded9/horror-k1/haltestelle-stumm.mp4
+- **Titelbild:** https://raw.githubusercontent.com/alikadhim0209-bot/fertige-videos/00fbca13395bdb1cd649405a98fe8c836ff3ded9/horror-k1/haltestelle-titelbild.jpg
+- Stimme und Geräusche fehlen noch, siehe `k1-haltestelle-ton.md`. Ohne Stimme nicht veröffentlichen.
 
 ## Titel
 Die Blinde grüßt jemanden neben mir. Da sitzt keiner.
