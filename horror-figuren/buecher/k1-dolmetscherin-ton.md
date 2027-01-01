@@ -38,7 +38,7 @@
 | 23 | 1:54,7 | Besteck, niemand redet | 1:54,7 · geschirr_tablett_1 · 2<br>1:54,7 · restaurant_1 (nur Besteck, keine Stimmen) · 1 |
 | 24 | 1:58,4 | Löffel auf Teller | 2:00,3 · alltag-glas_abstellen · 2 |
 | 25 | 2:03,0 | Kreidestaub, tiefer Ton | 2:03,0 · drone_dunkel · 2 |
-| 26 | 2:07,1 | eine Wanduhr tickt, seine nicht | 2:07,1 · turm_ticken · 2<br>2:09,1 · (Ticken bleibt stehen) · 0 |
+| 26 | 2:07,1 | eine Wanduhr tickt | 2:07,1 · turm_ticken · 2<br>2:09,1 · (Ticken bleibt stehen) · 0 |
 | 27 | 2:10,3 | Besteck reißt ab | 2:12,9 · alltag-gabel_fliesen (kurz) · 3 |
 | 28 | 2:16,5 | Wind, Wellen | 2:16,5 · turm_sturm · 3 |
 | 29 | 2:22,2 | Welle, Gischt | 2:22,6 · turm_welle + brandung_3 · 5<br>2:22,9 · effekt-hiss · 2 |
