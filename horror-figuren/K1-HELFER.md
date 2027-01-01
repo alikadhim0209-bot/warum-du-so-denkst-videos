@@ -40,6 +40,7 @@ Die MakeHuman-Seite ist gesperrt, darum holt `hol_daten_paket.py` die Daten aus 
 - Alle Zeiten hängen an den Sätzen, nie an festen Sekunden. `k1_<name>_plan.py` liest später `k1-<name>-zeiten.json` mit den echten Wortzeiten, dann rechnen sich Mund, Untertitel und Schnitt neu. Das einmal mit einer erfundenen Zeitendatei prüfen (Sätze 15 % länger) und dabei Testbilder ansehen.
 
 ## Abgeben
+- **Jeder Film braucht ein eigenes Titelbild** (kurz: 1080 x 1920, lang: 1280 x 720, JPG unter 400 KB) als `horror-k1/<name>-titelbild.jpg` neben dem Film. Link in die Texte-Datei.
 - Stummer Film ins öffentliche Repo `alikadhim0209-bot/fertige-videos` (mit `add_repo`, push), Ordner `horror-k1/<name>-stumm.mp4`, unter 95 MB. Name trägt „stumm“, damit ihn niemand einplant. Link mit Commit: `https://raw.githubusercontent.com/alikadhim0209-bot/fertige-videos/<commit>/horror-k1/<name>-stumm.mp4`.
 - Hier keine Videos und keine Bilder über 300 KB, das Repo ist fast voll.
 - Nach jedem Schritt committen und pushen: `git push origin claude/k1-horror`. Wird er abgelehnt: `git fetch origin claude/k1-horror && git merge --no-edit FETCH_HEAD`, nie mit Gewalt.
@@ -52,3 +53,6 @@ Die MakeHuman-Seite ist gesperrt, darum holt `hol_daten_paket.py` die Daten aus 
 - Untertitel und Zahlen am Schnitt hart beenden, sonst ragen sie in das nächste Bild.
 - Greift eine Hand ins Bild, muss der Arm mit zu sehen sein.
 - Hochladen in `fertige-videos` auf einem eigenen Zweig `claude/k1-<name>` (die README dort verlangt einen je Chat).
+- Hände, die aus einem Schlitz oder Rand kommen, von Anfang an mit Unterarm bauen.
+- Farben von Augen, Haut und Kleidung gleich im Alarmlicht testen, rotes Licht färbt alles um.
+- Die Laufprüfung meldet auch bei 0 Schritten „bestanden“: immer auf die Schrittzahl sehen. `window.szenen` braucht Sekunden, keine Bildnummern.
