@@ -1,0 +1,91 @@
+# Neun neue Filme für Horror Stories über Konto 1 (1.1.2027)
+
+Alle erfunden. Kurzfilme 40 bis 90 Sekunden, 9:16. Der lange Film 6 bis 10 Minuten, 16:9, wird nie geteilt. Titel unter 60 Zeichen. Hier steht der Kern. Der Helfer schreibt daraus das Drehbuch `buecher/k1-<name>.md` im Aufbau von `was-waehlst-du/buecher/waschanlage.md` und darf Einzelheiten verbessern, nicht aber Kniff, Regel und Ende.
+
+| Kennwort | Titel | Art | Wasserzeichen (@horror.storys_22 und 22) |
+|---|---|---|---|
+| `geldautomat` | Der Geldautomat schreibt: Drehen Sie sich nicht um. | Wahl | Aufkleber am Automaten |
+| `waage` | Die Waage zeigt 140 Kilo. Ich wiege 71. | geschlossen, Sage | Stoffbeutel an der Garderobe |
+| `haltestelle` | Die Blinde grüßt jemanden neben mir. Da sitzt keiner. | Wahl | Plakat im Wartehaus |
+| `schneekugel` | In der Schneekugel brennt Licht. Bei uns ist keiner. | geschlossen | Tasse auf dem Tisch |
+| `drohne` | Die Drohne zeigt: Ich bin nicht allein im Mais. | Wahl | Aufkleber auf der Fernbedienung |
+| `gemaelde` | Unter der Farbe steht: Hör auf zu wischen. | geschlossen | Schürze |
+| `waschsalon` | Atme nur, wenn die Maschine schleudert. | Wahl | T-Shirt |
+| `staub` | Das Monster unter meinem Bett hat Stauballergie. | geschlossen, lustig | Poster |
+| `souffleuse` | Die Stimme unter der Bühne kennt meinen nächsten Satz | lang, geschlossen | Theaterplakat, Textbuch |
+
+## geldautomat (Wahl)
+**Ort:** kleiner Vorraum einer Bank, 23:47, Regen. Ein Automat, Glastür, Spiegelkugel in der Ecke, Papierkorb voller Belege. Kein echter Bankname. **Du:** Frau, 29, gelber Regenmantel, nass.
+**Ablauf:** Bild 1: ihr Gesicht im Licht des Bildschirms, darauf steht „Drehen Sie sich nicht um.“ Dann „Der Mann hinter Ihnen hat keine Karte.“ Die Tür ging nur mit Karte auf. In der Spiegelkugel sitzt ein Mann in der Ecke, bei jedem Blick steht er näher. Der Automat verlangt: „Tun Sie so, als ob Sie tippen.“ Er zeigt das Bild seiner Kamera. Der Mann flüstert: „Lesen Sie nicht weiter. Mir hat er auch geschrieben. Am Dienstag.“ Aus dem Schlitz kommt ein Beleg mit ihrem Namen: „Abhebung: 1 Person.“
+**Uhr:** „Vorgang endet in 30 Sekunden“, läuft auf dem Bildschirm mit (30, 20, 10).
+**Kniff:** Der Automat ist nicht der Retter. Oder doch? **Stille Hinweise:** Schuhe des Mannes sind trocken, obwohl es seit Stunden regnet · alle Belege im Papierkorb zeigen dieselbe Abhebung „1 Person“ · in der Spiegelkugel hat der Mann Angst, er schaut auf den Automaten, nicht auf sie · hinter dem Geldschlitz bewegt sich etwas Feuchtes.
+**Wahl:** Auf dem Bildschirm: „Soll ich die Tür öffnen? JA / NEIN“. Der Mann: „Drück Nein!“ Genau dann greift sie nach der Taste. **Letzter Schreck:** Der Geldschlitz geht auf, und lange Finger aus Papier und Haut schnappen nach ihrer Hand. Ihre Hand ist noch davor. Schluss.
+**Nie zeigen:** PIN, echte Karten, eine Anleitung zum Betrug.
+
+## waage (geschlossen, nach der Sage vom Aufhocker)
+**Sage, geprüft am 1.1.:** Druckgeist, springt nachts Wanderern auf den Rücken, wird mit jedem Schritt schwerer, man kann sich nicht umdrehen. Morgenlicht, Gebet oder Glocken vertreiben ihn. In den Beitrag: „Erfundene Geschichte nach einer alten Sage.“
+**Ort:** Flur und Bad in einem alten Bauernhaus, kurzer Rückblick auf einen Feldweg im Nebel. **Du:** Mann, 24, rostrote Strickjacke. **Opa:** 81, ging immer tief gebückt.
+**Ablauf:** Bild 1: nackte Füße auf einer alten Zeigerwaage, der Zeiger steigt über 71, 90, 110, er selbst steht still. Gestern war Opas Beerdigung, er ging Opas alten Weg nach Hause, und etwas wurde schwer. Dielen biegen sich, Stufen knacken, die Schritte im Flur klingen wie von zweien. Opas Regel: „Dreh dich nie um. Und setz dich nie hin.“ Im Spiegel sieht er nur, dass sein Hemd an den Schultern eingedrückt ist, von zehn Fingern. Glocken vertreiben ihn, also rennt er zu Opas Wanduhr, aber das Schlagwerk hat jemand mit Stoff umwickelt.
+**Zähler:** die Waage und danach die Küchenwaage im Kopf des Zuschauers: 71, 92, 118, 140.
+**Gegenstand von Anfang an:** das Foto von Opa als jungem Mann, kerzengerade, daneben sein Vater, tief gebückt.
+**Wendung:** Opa hat die Uhr selbst zugebunden. Solange das Ding auf einem aus der Familie sitzt, geht es nicht ins Dorf. Auf dem Zettel im Uhrkasten: „Einer muss ihn tragen. Verzeih.“ Er reißt den Stoff ab, die Uhr schlägt, der Zeiger fällt auf 71. Erleichterung. **Letzter Schreck:** Die kleine Schwester im Türrahmen sinkt langsam in die Knie. „Du … warum bin ich so schwer?“ Über ihr richtet sich etwas auf. (Die Schwester ist 19, damit kein Kind gequält wird.)
+**Eigenes Geräusch:** feuchtes, zufriedenes Ausatmen dicht am Ohr, bei jeder Zahl einmal.
+
+## haltestelle (Wahl)
+**Ort:** Wartehaus aus Glas an einer Landstraße, Nacht, Regen, eine Laterne, Anzeige „Nachtbus 3 Min.“ **Du:** Frau, 34, rosa Steppjacke, kurze schwarze Locken. **Die Blinde:** 70, elegant, weißer Stock, kluge und warme Frau, nie unheimlich wegen ihrer Blindheit.
+**Ablauf:** Bild 1: Die Blinde nickt freundlich an dir vorbei: „Guten Abend, Sie beide.“ Du bist allein. Sie erklärt es ruhig: Sie hört drei Leute atmen. Du hältst die Luft an (Mitmachen, 5 Sekunden gezählt), sie auch. Einer atmet weiter. Im nassen Glas spiegeln sich drei auf der Bank. Sie nennt zwei Regeln: nicht ansprechen, nicht sagen, dass er da ist.
+**Uhr:** Die Anzeige: 3, 2, 1 Minute. Bei 1 springt sie auf 2 zurück.
+**Stille Hinweise:** Die Regentropfen laufen auf der Bank um eine Stelle herum · die Spiegelung des Dritten sitzt beim zweiten Blick auf der anderen Seite, neben IHR · der Bus hat innen Licht, aber kein Fahrer ist zu erkennen · ihr Stock zeigt auf deine Füße: Dort stehen drei nasse Abdrücke.
+**Wahl:** Der Bus hält, die Tür geht auf. Sie: „Steigen Sie nicht ein. Ich höre darin niemanden atmen.“ Neben dir flüstert es zum ersten Mal: „Einsteigen.“ A: einsteigen. B: sitzen bleiben. **Letzter Schreck:** In der Busscheibe sitzt er auf deinem Schoß und dreht das Gesicht zu uns.
+**Nicht:** keine erfundenen Aussagen über Blinde als Tatsache.
+
+## schneekugel (geschlossen)
+**Ort:** Ferienhütte im Schnee, warmes Wohnzimmer. In der Kugel: das eigene Haus in der Stadt, genau nachgebaut. **Du:** Mann, 41, grüner Norwegerpulli, Bart. Dazu **seine Frau**, 38.
+**Ablauf:** Bild 1: riesiges Auge hinter Glas, davor das winzige Haus, im Flur geht Licht an. „Da ist keiner zu Hause.“ Geschenk ohne Absender. Jedes Mal, wenn er hineinsieht, ist die winzige Gestalt ein Stück weiter: Gartentor, Haustür, Treppe. Er ruft die Nachbarin an, sie geht nachsehen, in der Kugel erscheint eine zweite kleine Figur mit Taschenlampe. Die Gestalt ist hinter ihr. Er schüttelt die Kugel, um sie aufzuhalten: Am Telefon schreit sie, bei ihr fällt alles um.
+**Zähler:** Räume bis zum Schlafzimmer: 4, 3, 2, 1.
+**Gegenstand von Anfang an:** Auf dem Boden der Kugel klebt ein Schild „2 von 2“.
+**Wendung:** Die Nachbarin ist draußen, die Gestalt steht im Schlafzimmer und hält selbst etwas Rundes in der Hand: eine Schneekugel mit dieser Hütte. **Letzter Schreck:** Alles in der Hütte kippt, Möbel rutschen, Schnee wirbelt IM Zimmer, und am Fenster geht ein riesiges Auge auf.
+**Keine Kinder in Gefahr.** Das Fallen mit `zentrale/physik.py` rechnen.
+
+## drohne (Wahl)
+**Ort:** Maisfeld im Herbst, Abenddämmerung, Feldweg mit Auto. **Du:** Frau, 46, Landwirtin, blaue Arbeitsjacke, graue Strähne. Sie sucht nach ihrem Hund, mit einer Drohne, die Wärme zeigt.
+**Ablauf:** Bild 1: Bildschirm von oben: zwei helle Punkte dicht hintereinander im Mais. „Ich bin allein hier drin.“ Sie geht drei Schritte, der zweite Punkt auch. Sie bleibt stehen, er auch. Erst hofft sie: der Hund. Dann bellt er weit links. Sie dreht sich um: nur Mais, der sich bewegt. Auf dem Bild werden es kalte Flecken, dunkler als der Boden, im Kreis um sie.
+**Zähler:** Akku der Drohne 12 %, 8 %, 4 %, 1 %. Ohne sie ist sie blind.
+**Regel:** Sie bewegen sich nur, wenn du dich bewegst.
+**Stille Hinweise:** Das Halsband liegt am Feldrand, aufgeknöpft, nicht zerrissen · der bellende Punkt links ist kalt · das Auto zeigt innen einen hellen Punkt auf dem Fahrersitz · die Kolben hängen alle geknickt auf Kopfhöhe.
+**Wahl:** Akku 1 %. A: zum Hund. B: zum Auto. **Letzter Schreck:** Der Bildschirm wird dunkel und spiegelt: Hinter ihrer Schulter öffnet sich im Mais ein Gesicht aus Blättern und Zähnen und bellt.
+
+## gemaelde (geschlossen)
+**Ort:** Werkstatt einer Restauratorin unter dem Dach, Lampe, Wattestäbchen, Lösungsmittel, ein großes dunkles Ölbild: ein leeres Zimmer mit einer Tür. **Du:** Frau, 52, graue Locken hochgesteckt, Brille, weiße Schürze mit Farbflecken.
+**Ablauf:** Bild 1: Wattestäbchen wischt braunen Firnis fort, darunter erscheint ein Auge und blinzelt. Darunter steht klein „Hör auf zu wischen“, in ihrer eigenen Handschrift. Mit jedem Zug ist mehr von ihm da: Auge, Hand, Mund. Fünf Schichten, jede mit einer anderen gemalten Tür, jede mit Unterschrift und Jahr. Fünf Leute haben ihn immer wieder zugemalt. Sie hat gerade die letzte Tür abgewischt.
+**Zähler:** Jahreszahlen 1988, 1951, 1913, 1874, 1822.
+**Gegenstand von Anfang an:** ein kleiner, nasser Pinsel, den sie nie benutzt hat. Und ihr Spiegel.
+**Wendung:** Das Bild ist leer, das Zimmer darin ist jetzt ihre Werkstatt. Sie malt hastig eine Tür darüber, schafft es, atmet auf. Dann sieht sie, dass die Klinke auf IHRER Seite gemalt ist. **Letzter Schreck:** Ein Wattestäbchen, groß wie ein Arm, kommt ins Bild und wischt über ihr Gesicht. Es verschmiert wie nasse Farbe. (Ohne Blut.)
+
+## waschsalon (Wahl)
+**Ort:** Waschsalon, 0:20 Uhr, Neonlicht, zwölf Trommeln, drei laufen. **Du:** Mann, 22, schwarzes Kanal-T-Shirt, blonde kurze Haare, versteckt hinter der Trocknerreihe.
+**Ablauf:** Bild 1: sein Gesicht ganz nah, Backen voll Luft. „Atme nur, wenn sie schleudert.“ Zwischen den Maschinen geht etwas Großes, Augen zugewachsen, der Kopf ein einziges nasses Ohr. Es hört Atem, aber nicht, solange eine Trommel schleudert.
+**Uhr:** drei Restzeiten an den Maschinen: 0:40, 0:20, 0:05. Der Zuschauer hält mit die Luft an (gezählt 5, 4, 3, 2, 1). Jede Maschine endet lauter und lässt es stiller zurück.
+**Vergessenes Ding, nur für den Zuschauer:** In seiner eigenen Trommel liegt sein Handy, und es leuchtet.
+**Stille Hinweise:** Vor jeder leeren Maschine steht ein Paar Schuhe · es geht immer um die Pfützen herum · über der Tür hängt eine Glocke · beim Piepen der fertigen Maschine hält es sich den Kopf.
+**Wahl:** Die letzte Trommel steht. Ein Euro in der Hand. A: Münze einwerfen, sie klackert laut. B: zur Tür, darüber die Glocke. **Letzter Schreck:** Stille, er hält die Luft an, das Handy in der Trommel klingelt, und das Ohr dreht sich nicht zum Handy. Es dreht sich zu uns.
+
+## staub (geschlossen, lustig und am Ende gruselig)
+**Der einzige lustige Film in zwei Wochen.** Mit dem Boss abstimmen, wann er kommt (Entscheidung der Zentrale). Ohne Schimpfwörter, ohne Waffen.
+**Ort:** Zimmer einer Studentin, 3:00 Uhr. **Du:** Frau, 23, türkiser Schlafanzug, Dutt, todmüde.
+**Ablauf:** Bild 1: Eine lange graue Hand schiebt sich unter dem Bett hervor und greift nach ihrem Fuß. Dann: Niesen. Wie eine Trompete. Das Monster ist beleidigt: „Wann hast du hier zuletzt gesaugt?“ Trockener Streit, es zählt auf, was dort unten liegt: drei Socken, eine Pizza, ein Brief vom Amt. Sie holt um 3 Uhr den Staubsauger und saugt, es hebt höflich die Füße.
+**Gegenstand von Anfang an:** der Kleiderschrank, einen Spalt offen, in jedem Bild ein Stück weiter.
+**Wendung:** Sie sagt Gute Nacht: „Dann bist du das auch, der nachts im Schrank atmet?“ Lange Pause. Das Monster, ganz klein: „Ich dachte, das bist du.“ Es zieht die Bettdecke zu sich herunter. **Letzter Schreck:** Die Schranktür fliegt auf.
+
+## souffleuse (lang, 6:30 bis 8:30)
+**Ort:** altes Stadttheater, nachts: Bühne, Zuschauerraum mit rotem Samt, Garderobe, Unterbühne, Schnürboden. Alles Teile eines Hauses, gut wiederverwendbar. **Figuren:** **Mara**, 31, Schauspielerin, weinrotes Kleid, Sommersprossen. **Bruno**, 58, Techniker oben in der Kabine, nur über Lautsprecher, zweimal im Bild. **Frau Lenz**, die Souffleuse, seit 30 Jahren tot, erst nur Stimme und Finger am Kasten.
+**Haken:** Mara probt allein und hat ihren Satz vergessen. Aus dem Kasten flüstert es ihn. Der Kasten ist seit 30 Jahren zugenagelt. **Große Frage:** Wer sagt vor, und was steht im letzten Akt?
+**Aufbau:**
+1. 0:00 bis 1:00: Das Flüstern stimmt Wort für Wort. Dann flüstert es einen Satz, der nicht im Stück steht: „Bruno, mach das Licht nicht aus.“ Zehn Sekunden später sagt sie ihn wirklich.
+2. bis 3:00: Im Textbuch steht, was gerade passiert, die Tinte ist nass. Regel: Was vorgesagt wird, passiert, wenn du es nachsprichst. Sie testet es mit Kleinigkeiten. Regieanweisung: „Mara geht ab nach unten.“
+3. **Minute 3, Überraschung:** Das Saallicht geht an. Die erste Reihe ist besetzt, alle unter weißen Tüchern, und sie klatschen.
+4. bis 6:00: Hinaus geht es nicht, jede Tür führt auf die Bühne. Bruno hilft über Lautsprecher, seine Sätze stehen aber auch schon im Buch. Unter der Bühne findet sie den Kasten von innen: die Wände voll mit Namen früherer Hauptrollen, jeder mit letztem Satz. Der letzte freie Platz ist ihrer.
+5. **Minute 6, Überraschung:** Bruno kommt auf die Bühne, um sie zu holen. Aus dem Lautsprecher spricht Bruno weiter.
+6. Schluss: Die Regel umdrehen. Sie sagt absichtlich den falschen Text und gibt der Souffleuse deren eigenen letzten Satz zurück, den sie im Kasten gelesen hat: „Ich darf jetzt gehen.“ Stille. Die Tücher fallen leer zusammen. Der Ausgang ist offen. Sie tritt auf die Straße. Dort hängt das Plakat mit dem Stück von heute Abend, ihr Bild, darunter: „Letzte Vorstellung“. Sie will etwas sagen und hat ihren Satz vergessen. **Letzter Schreck:** Aus dem Gully zu ihren Füßen flüstert es ihn.
+**Gegenstand von Anfang an:** ein Nagel mit rotem Faden, der aus dem Kasten ragt, und das Plakat, das am Anfang im Foyer noch ohne Gesicht hängt.
+**Vorschaubild:** 1280 x 720, Rot und Blau: Mara groß, aus dem Bühnenboden greifen Finger nach dem Textbuch. Höchstens 4 Wörter.

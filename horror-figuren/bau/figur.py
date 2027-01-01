@@ -479,6 +479,7 @@ class Figur:
 
     def kleid(s, name, farben, k=None, weg=True, name2='kleidung', lift=0., nur=None, falten=0., kante=1., muster=None, teile=False, ueber=None, teilung=None, mu=None):
         """Kleidungsstueck anziehen. farben: Liste nach Flaechengroesse der Textur-Gruppen."""
+        if name.startswith(('toigo_', 'cortu_', 'namuhekam_')) and not hat_clo(name): return s.ersatz(name, farben, lift, falten, kante, muster, mu, name2)
         c = clo(name); P = c.fit(s.V); T = dreiecke(c.F); uv = c.T[np.array([t for f in c.FT for t in [f[0]]*(len(f)-2)])]
         if isinstance(farben, str): farben = [farben]
         k = k or len(farben); tex = textur(c); L = kluster(tex, np.array([c.T[list(f)].mean(0) for f in c.FT for _ in range(len(f)-2)]), k) if (tex is not None and k > 1) else np.zeros(len(T), int)
@@ -497,6 +498,21 @@ class Figur:
             if muster: col = muster(P[u], col, i)
             t = s.dazu(name2, Teil(P[u], inv.reshape(-1, 3), col, W[u], N=N[u], kante=kante)); t.mu = (mu or {}).get(i)
         return s
+
+    def ersatz(s, name, farben, lift=0., falten=0., kante=1., muster=None, mu=None, name2='kleidung'):
+        """Selbst gebaute Kleider, wenn die toigo-Pakete fehlen (gesperrte Seite, siehe hol_daten_paket.py): Hose, Pullover, Hemd, Schuhe."""
+        f = [farben] if isinstance(farben, str) else list(farben); saum = (lambda P, c: muster(P, c, 0)) if muster else None; m = (mu or {}).get(0)
+        if re.search('pants', name):   # Hose: vom Bund bis zum Knoechel, unten gerade
+            hy, kn = s.g('Hips')[1], s.g('LeftFoot')[1]; ho = region(s, 'Hips', 'UpLeg', 'Leg', 'Spine', ab=.5); oben, unten = hy + .55, kn + .12
+            def form(P): P = P.copy(); P[:, 1] = np.where(P[:, 1] > oben - .18, oben, np.where(P[:, 1] < unten + .22, unten, P[:, 1])); return P
+            return s.huelle(lambda V: ho & (V[:, 1] < oben) & (V[:, 1] > unten), (lambda P: .09 + lift + .07*np.clip((s.g('LeftLeg')[1] - P[:, 1])/3, 0, 1)), f[0], saum=saum, glatt=5, falten=falten or .035, name=name2, kante=kante, form=form, mu=m)
+        if re.search('sweater|shirt', name):   # Pullover: Hals bis Huefte, Aermel bis zum Handgelenk
+            hy, ny = s.g('Hips')[1], s.g('Neck')[1]; ob = region(s, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', ab=.5)
+            if re.search('polo', name): ob = region(s, 'Spine', 'Spine1', 'Spine2', 'Arm', 'Shoulder', 'Hips', ab=.5)
+            unten = hy - .30
+            def form(P): P = P.copy(); q = P[:, 1] < unten + .20; P[q, 1] = unten; return P
+            return s.huelle(lambda V: ob & (V[:, 1] > unten) & (V[:, 1] < ny + .22), .135 + lift, f[0], saum=saum, glatt=6, falten=falten or .03, name=name2, kante=kante, form=form, mu=m)
+        return s.kleid('shoes03' if re.search('boots', name) else 'shoes01' if re.search('mj|ballet|flats', name) else 'shoes05', f, lift=lift, name2=name2, kante=kante, mu=mu)
 
     def huelle(s, maske, abstand, farbe, saum=None, glatt=6, falten=0., name='kleidung', quelle='body', kante=1., form=None, mu=None, weg=True):
         """Eigene Kleidung: Koerperflaechen auswaehlen, aufblasen, glaetten. maske(P0)->bool auf Grundform in dm."""

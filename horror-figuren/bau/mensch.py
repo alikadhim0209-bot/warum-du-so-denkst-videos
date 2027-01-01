@@ -193,6 +193,8 @@ class Clo:
     def skin(s, W):
         w = (W[s.i]*np.abs(s.w[..., None])).sum(1); return w/np.maximum(w.sum(1, keepdims=True), 1e-9)
 
+def hat_clo(name): return bool(glob.glob(f'{MH}/packs/*/*/*{name}/*{name}.mhclo'))
+
 @lru_cache(None)
 def clo(name):
     p = glob.glob(f'{MH}/packs/*/*/*{name}/*{name}.mhclo'); assert p, name

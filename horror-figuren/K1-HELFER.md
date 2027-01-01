@@ -1,0 +1,38 @@
+# Leitfaden für einen Film auf Konto 1
+
+Ein Helfer, ein Film. Geschichte: `buecher/K1-FILME.md`. Zweig: `claude/k1-horror`, sonst keiner.
+
+## Vorher lesen, in dieser Reihenfolge
+`REGELN-NATUERLICH.md`, `FILMREGELN.md`, `was-waehlst-du/REGELN.md`, `was-waehlst-du/buecher/waschanlage.md` samt `waschanlage_plan.py` und `waschanlage-ton.md`, dann `web/film-waschanlage.js`, `web/ort-waschanlage.js`, `bau/waschanlage.py`. Aus dem privaten Repo Claude-AI (Zweig `claude/bold-cerf-z1u105`, nur lesen) `zentrale/`: `watchtime.md`, `schnitt.md`, `lernen.md`, `figuren.md`, `physik.md`, `pruefer.md`, `vorschaubilder.md` und das passende `vorbild/`. **Widerspruch: Die neueren Regeln der Zentrale gehen vor.** Lange Filme werden nie geteilt.
+
+## Einrichten (rund 1 Minute)
+```
+pip install -q numpy scipy pillow soundfile trimesh
+cd horror-figuren && python3 bau/hol_daten_paket.py /tmp/mhdata
+(cd web && npm i three@0.170.0 --no-save --silent)
+export MH_DATA=/tmp/mhdata NODE_PATH=$(npm root -g)
+```
+Die MakeHuman-Seite ist gesperrt, darum holt `hol_daten_paket.py` die Daten aus Paketen. Die `toigo_`-Kleider gibt es hier nicht: `kleid('toigo_…')` baut von selbst einen Ersatz (`ersatz()` in `bau/figur.py`). Jacken, Kleider und Mäntel mit `huelle`, `rock`, `jacke` aus `bau/gondel.py`. Eine Figurendatei (`*.glb`) nie ins Repo legen.
+
+## Dateien je Film (nur eigene anlegen, `<name>` = Kennwort)
+`buecher/k1-<name>.md` Drehbuch · `buecher/k1-<name>-ton.md` Ton-Liste · `buecher/k1-<name>-texte.md` Titel, Beschreibung, Hashtags, erster Kommentar · `buecher/k1_<name>_plan.py` Zeitplan · `bau/k1_<name>.py` Figuren · `web/ort-<name>.js` · `web/film-<name>.js`. Gemeinsame Bausteine (`figur.py`, `bewegung.js` …) nur für echte Fehler ändern, kurz halten, sofort pushen.
+
+## Ablauf
+1. Drehbuch mit Einstellungstabelle (Zeit, Größe, Bild, Hände, Gefühl, Geräusch, Text), Satz für Satz auf Logik lesen. Schnelltest aus `watchtime.md`, 6 von 6.
+2. Figuren bauen, `film/vergleich.py` ansehen. Jede Figur ist neu und steht in keinem anderen Film. `bau/koepfe.py` und die anderen K1-Figuren vergleichen.
+3. Ort bauen, groß ansehen. Testbild je Einstellung: `FILM=<name> node film/szenen-bilder.js <build> <ordner> '[{"n":"1","nr":1,"s":1.0}]'` (`klein: .5` in der plan.json halbiert die Größe).
+4. Bewegung: `FILM=<name> node film/szenen-probe.js <build> <Nr> <von> <bis> aus.mp4`. Jeden Griff in 8 Bildern ansehen.
+5. Ganze Vorschau in halber Größe, dann **ein** Prüfer nach `pruefer.md` (Sonnet, eine Runde). Grobes beheben.
+6. Endfassung 1080 x 1920 (lang: 1920 x 1080), 30 Bilder je Sekunde: `FILM=<name> node film/szenen-film.js <build> <ordner>`. Kein Standbild, kein Schwarz.
+
+## Stimme und Ton: NICHT herstellen
+- Es gibt gerade kein bezahltes ElevenLabs-Konto. **Keine Stimme, kein Geräusch, keine Musik erzeugen. Kein Gratis-Guthaben, kein vidIQ, kein edge-tts.**
+- Fertig machen: Sprechertext je Rolle mit Regie und Pausen, Vorschlag der Stimme, Ton-Liste mit Sekunde, Stärke und vorhandenem Klang aus der Sammlung (`zentrale/sounds/index.json`), Fehlendes markieren.
+- Alle Zeiten hängen an den Sätzen, nie an festen Sekunden. `k1_<name>_plan.py` liest später `k1-<name>-zeiten.json` mit den echten Wortzeiten, dann rechnen sich Mund, Untertitel und Schnitt neu. Das einmal mit einer erfundenen Zeitendatei prüfen (Sätze 15 % länger) und dabei Testbilder ansehen.
+
+## Abgeben
+- Stummer Film ins öffentliche Repo `alikadhim0209-bot/fertige-videos` (mit `add_repo`, push), Ordner `horror-k1/<name>-stumm.mp4`, unter 95 MB. Name trägt „stumm“, damit ihn niemand einplant. Link mit Commit: `https://raw.githubusercontent.com/alikadhim0209-bot/fertige-videos/<commit>/horror-k1/<name>-stumm.mp4`.
+- Hier keine Videos und keine Bilder über 300 KB, das Repo ist fast voll.
+- Nach jedem Schritt committen und pushen: `git push origin claude/k1-horror`. Wird er abgelehnt: `git fetch origin claude/k1-horror && git merge --no-edit FETCH_HEAD`, nie mit Gewalt.
+- **Nichts einplanen, nichts veröffentlichen.** Ali nicht anschreiben, Fragen gehen an den Boss.
+- Am Ende eine kurze Nachricht an den Boss (`send_message`, `@parent`): Link, Länge, was nicht geprüft ist, stille Hinweise, `Watchtime: x von 6`, `Gelernt: Fehler -> so von Anfang an` (höchstens 3).
