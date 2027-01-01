@@ -44,3 +44,6 @@ Holen: genau ein Versuch je halbe Stunde mit `python3 -I christie/hol_einmal.py`
 
 ## Links
 en.wikipedia.org/wiki/Disappearance_of_Agatha_Christie · smithsonianmag.com/history/agatha-christie-disappeared-for-11-days-in-december-1926-what-really-happened-when-the-beloved-novelist-went-missing-180989926 · history.com/articles/agatha-christie-disappearance-mystery · nationalgeographic.com/history/article/agatha-christie-mystery-disappearance-theories · aetv.com/articles/agatha-christie-disappearance-1926
+
+## Prüfer (1.1.2027, eine Runde)
+Watchtime 5 von 6 (Polizist in Sekunde 0 nur von hinten). Behoben: Frau verschwand an der Tapete statt im Flur, Mantel war nicht als Mantel zu erkennen, Schrift im Gästebuch lief der Feder davon, Polizist schien über dem Gras zu stehen, Kanalzeichen beim Medium zu groß. Gemerkt (klein): Laterne hängt etwas unklar an den Fingern.
