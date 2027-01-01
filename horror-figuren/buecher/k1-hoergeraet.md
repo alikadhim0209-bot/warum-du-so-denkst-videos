@@ -10,7 +10,7 @@ Kennwort `hoergeraet`, Kanal Horror Stories (@horror.storys_22), hochkant, gesch
 - **Was bleibt:** Eine Wand aus Ohren, die sich gedreht hat. Und der Gedanke: Gut, dass ich das nicht höre.
 
 <!--LAENGE-->
-Länge geschätzt: **1:39,2**. Davon weit 13%, halb 14%, nah 74%. Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst.
+Länge geschätzt: **1:41,0**. Davon weit 12%, halb 14%, nah 73%. Satzlängen sind geschätzt (14,5 Zeichen je Sekunde) und werden an die echte Aufnahme angepasst.
 <!--/LAENGE-->
 
 ## Die fünf Punkte vorab
@@ -54,18 +54,18 @@ Herr Aydın, 72, lässt sich ein Hörgerät anpassen. Die Akustikerin, 33, setzt
 | 13 | 0:44,9–0:48,5 | – | nah | **1. Schreck.** Das Regenfenster, ganz nah. Nichts. Dann wächst innen auf der Scheibe ein Hauch, daneben sofort ein zweiter, auf Kopfhöhe. **Zwei beschlagene Flecken, innen (H4).** Da atmet jemand im Laden. | – | – | der Hauch wächst, zieht sich zurück, wächst | **0,5 s Stille, dann ein tiefer Schlag auf den zweiten Fleck** | **FLÜSTERN 2** (geflüstert, überrascht): Der Alte hört uns. |
 | 14 | 0:48,5–0:53,5 | SIE NEHMEN NUR, WER SIE HÖRT | nah | Sein Gesicht, sehr nah, warm von der Lampe. Der wichtigste Satz, groß zu lesen. | – | er erinnert sich | Lampe wird ruhiger | **kein Geräusch unter dem Satz** | **HERR AYDIN** (langsam, **die Regel des Films**): Meine Oma hat immer gesagt: Sie nehmen nur, wer sie hört. |
 | 15 | 0:53,5–0:58,7 | – | halb | Beide am Tisch. Er tippt an das Gerät hinter seinem Ohr und merkt, was er gerade trägt. | Zeigefinger der rechten Hand tippt an das Gerät. | erst ruhig, dann begreift er | Ohren hinten drehen sich weiter | Ton steigt | **HERR AYDIN** (ohne Stolz): Im Dorf haben sie alle geholt. Nur mich nie. Ich höre schlecht. |
-| 16 | 0:58,7–1:02,7 | – | halb | **2. Schreck.** Ein Ruck: Sein Stuhl fährt mit ihm rückwärts, weg vom Tisch, auf die Wand mit den Ohren zu. Niemand zieht. Die Lampe schlägt aus. | Seine Hände greifen nach der Tischkante und rutschen ab. | Schreck | Lampe schwingt, Licht springt | **Stuhlbeine kreischen, harter Schlag** | **FLÜSTERN 1** (geflüstert, entschieden): Dann nehmen wir ihn. |
-| 17 | 1:02,7–1:05,0 | – | nah | Sein Kopf von der Seite. Er greift hinter das Ohr und zieht das Gerät heraus. | Daumen und Zeigefinger der rechten Hand ziehen das Gerät ab, der Arm ist im Bild. | Zähne zusammen | Licht flackert | ein Klick, **dann ist alles still** | **AKUSTIKERIN** (ruft): Raus damit! |
-| 18 | 1:05,0–1:10,6 | – | nah | Er sitzt kerzengerade vor der Ohrenwand und strahlt an ihr vorbei ins Leere. Nur an seinen Augen sieht man, dass er spielt. | Er legt die Hand hinter das Ohr. Das Gerät steckt in der anderen Faust. | Strahlen, darunter Angst | Lampe schwingt aus | nur seine Stimme, sonst nichts | **HERR AYDIN** (laut und fröhlich, gespielt): Ich versteh Sie nicht, junge Frau!<br>**HERR AYDIN** (noch fröhlicher, in die leere Luft): Sie müssen lauter reden! |
-| 19 | 1:10,6–1:15,6 | – | weit | Der ganze Laden. Beide sitzen still und atmen nicht. **Keiner der beiden hört das Flüstern, nur wir lesen es.** | Beide Hände im Schoß, niemand bewegt sich. | sie lauschen ins Leere | Lampe kommt zur Ruhe, das Licht wird wieder warm | Flüstern, dann **1 s nichts** | **FLÜSTERN 2** (geflüstert, enttäuscht): Er hört uns nicht mehr.<br>**FLÜSTERN 1** (geflüstert): Schade. |
-| 20 | 1:15,6–1:20,5 | – | nah | Er wartet noch kurz. Dann zwinkert er ihr zu. Er hat gewonnen. | – | Sieg, ein echtes Lächeln | warmes Licht | Regen kommt zurück | **HERR AYDIN** (leise, er zwinkert): Sehen Sie? Weg sind sie. Schlecht hören kann ich gut. |
-| 21 | 1:20,5–1:25,1 | – | nah | Sie atmet aus und lacht zum ersten Mal wieder. Dann geht ihr Blick nach unten auf den Tisch. | Ihre Hand streicht über die Stirn. | Erleichterung | hinter ihr stehen die Ohren still | Ausatmen, Regen | **AKUSTIKERIN** (atmet aus, lacht fast): Die Dinger schicke ich zurück. Alle beide. |
-| 22 | 1:25,1–1:27,0 | – | nah | **Die Schachtel von oben.** RECHTS leer, LINKS liegt das zweite Gerät. Ihre Finger nehmen es heraus. Jetzt ist die Schachtel leer. | Daumen und Zeigefinger der linken Hand heben das Gerät an. | – | Wasserzeichen auf dem Deckel | Pappe, kleines Klicken | – |
-| 23 | 1:27,0–1:29,3 | – | halb | Herr Aydın schaut auf das Gerät in seiner Hand und putzt es mit einem Tuch. Er hört sie nicht. Hinter seinem Rücken hebt sie das andere ans Ohr. | Er reibt mit dem Tuch, sie hebt die linke Hand. | er zufrieden | die Ohren hinten haben sich fast ganz gedreht | sein Tuch, leises Summen aus alter Gewohnheit | – |
-| 24 | 1:29,3–1:33,3 | – | nah | Sie hält das Gerät prüfend an ihr linkes Ohr. Mitten im Satz hört sie auf zu sprechen. Nur ihre Augen bewegen sich noch. | Linke Hand am Ohr, Daumen und Zeigefinger halten das Gerät. | aus dem Lächeln wird Eis | hinter ihr, noch unbewegt, die Ohrenwand | **alles weg, 2 s wirklich nichts** | **AKUSTIKERIN** (ganz normal, dann bricht es ab): Sehen Sie, da ist … |
-| 25 | 1:33,3–1:34,9 | – | nah | Herr Aydın hebt den Kopf und sieht sie. Sein Lächeln fällt. Er schaut auf seine Hand, dann auf ihre. | Das Tuch bleibt stehen. | er begreift es zu spät | – | **immer noch nichts** | – |
-| 26 | 1:34,9–1:36,4 | – | nah | **Stärkster Schreck.** Die Wand. Alle Ohrmodelle drehen sich auf einmal, ein einziger Ruck, und stehen genau auf sie gerichtet. | – | – | alle Ohren drehen sich zugleich, das Licht springt | **der lauteste Schlag des Films** | – |
-| 27 | 1:36,4–1:39,2 | – | nah | Ihr Ohr, riesig. Im Dunkeln dahinter **bewegen sich zwei Lippen**. Die Kamera fährt auf sie zu. Schluss mitten in der Bewegung. | Ihre Hand am Ohr zittert. | sie kann sich nicht rühren | die Lippen sprechen, dann ziehen sie sich zu einem Lächeln | geflüstert, ganz nah, dann hart abgeschnitten | **FLÜSTERN 1** (geflüstert, direkt an ihrem Ohr): Also die Junge. |
+| 16 | 0:58,7–1:02,9 | – | halb | **2. Schreck.** Ein Ruck: Sein Stuhl fährt mit ihm rückwärts, weg vom Tisch, auf die Wand mit den Ohren zu. Niemand zieht. Die Lampe schlägt aus. | Seine Hände greifen nach der Tischkante und rutschen ab. | Schreck | Lampe schwingt, Licht springt | **Stuhlbeine kreischen, harter Schlag** | **FLÜSTERN 1** (geflüstert, entschieden): Dann nehmen wir ihn. |
+| 17 | 1:02,9–1:05,3 | – | nah | Sein Kopf von der Seite. Er greift hinter das Ohr und zieht das Gerät heraus. | Daumen und Zeigefinger der rechten Hand ziehen das Gerät ab, der Arm ist im Bild. | Zähne zusammen | Licht flackert | ein Klick, **dann ist alles still** | **AKUSTIKERIN** (ruft): Raus damit! |
+| 18 | 1:05,3–1:10,8 | – | nah | Er sitzt kerzengerade vor der Ohrenwand und strahlt an ihr vorbei ins Leere. Nur an seinen Augen sieht man, dass er spielt. | Er legt die Hand hinter das Ohr. Das Gerät steckt in der anderen Faust. | Strahlen, darunter Angst | Lampe schwingt aus | nur seine Stimme, sonst nichts | **HERR AYDIN** (laut und fröhlich, gespielt): Ich versteh Sie nicht, junge Frau!<br>**HERR AYDIN** (noch fröhlicher, in die leere Luft): Sie müssen lauter reden! |
+| 19 | 1:10,8–1:15,8 | – | weit | Der ganze Laden. Beide sitzen still und atmen nicht. **Keiner der beiden hört das Flüstern, nur wir lesen es.** | Beide Hände im Schoß, niemand bewegt sich. | sie lauschen ins Leere | Lampe kommt zur Ruhe, das Licht wird wieder warm | Flüstern, dann **1 s nichts** | **FLÜSTERN 2** (geflüstert, enttäuscht): Er hört uns nicht mehr.<br>**FLÜSTERN 1** (geflüstert): Schade. |
+| 20 | 1:15,8–1:20,7 | – | nah | Er wartet noch kurz. Dann zwinkert er ihr zu. Er hat gewonnen. | – | Sieg, ein echtes Lächeln | warmes Licht | Regen kommt zurück | **HERR AYDIN** (leise, er zwinkert): Sehen Sie? Weg sind sie. Schlecht hören kann ich gut. |
+| 21 | 1:20,7–1:25,4 | – | nah | Sie atmet aus und lacht zum ersten Mal wieder. Dann geht ihr Blick nach unten auf den Tisch. | Ihre Hand liegt auf der Brust und sinkt dann herunter. | Erleichterung | hinter ihr stehen die Ohren still | Ausatmen, Regen | **AKUSTIKERIN** (atmet aus, lacht fast): Die Dinger schicke ich zurück. Alle beide. |
+| 22 | 1:25,4–1:27,6 | – | nah | **Die Schachtel von oben.** RECHTS leer, LINKS liegt das zweite Gerät. Ihre Finger nehmen es heraus. Jetzt ist die Schachtel leer. | Daumen und Zeigefinger der linken Hand heben das Gerät an. | – | Wasserzeichen auf dem Deckel | Pappe, kleines Klicken | – |
+| 23 | 1:27,6–1:30,5 | – | halb | Herr Aydın schaut auf das Gerät in seiner Hand und putzt es mit einem Tuch. Er hört sie nicht. Hinter seinem Rücken hebt sie das andere ans Ohr. | Er reibt mit dem Tuch, sie hebt die linke Hand. | er zufrieden | die Ohren hinten haben sich fast ganz gedreht | sein Tuch, leises Summen aus alter Gewohnheit | – |
+| 24 | 1:30,5–1:34,5 | – | nah | Sie hält das Gerät prüfend an ihr linkes Ohr. Mitten im Satz hört sie auf zu sprechen. Nur ihre Augen bewegen sich noch. | Linke Hand am Ohr, Daumen und Zeigefinger halten das Gerät. | aus dem Lächeln wird Eis | hinter ihr, noch unbewegt, die Ohrenwand | **alles weg, 2 s wirklich nichts** | **AKUSTIKERIN** (ganz normal, dann bricht es ab): Sehen Sie, da ist … |
+| 25 | 1:34,5–1:36,0 | – | nah | Herr Aydın hebt den Kopf und sieht sie. Sein Lächeln fällt. Er schaut auf seine Hand, dann auf ihre. | Das Tuch bleibt stehen. | er begreift es zu spät | – | **immer noch nichts** | – |
+| 26 | 1:36,0–1:37,8 | – | nah | **Stärkster Schreck.** Die Wand. Alle Ohrmodelle drehen sich auf einmal, ein einziger Ruck, und stehen genau auf sie gerichtet. | – | – | alle Ohren drehen sich zugleich, das Licht springt | **der lauteste Schlag des Films** | – |
+| 27 | 1:37,8–1:41,0 | – | nah | Ihr Ohr, riesig. Im Dunkeln dahinter **bewegen sich zwei Lippen**. Die Kamera fährt auf sie zu. Schluss mitten in der Bewegung. | Ihre Hand am Ohr zittert. | sie kann sich nicht rühren | die Lippen sprechen, dann ziehen sie sich zu einem Lächeln | geflüstert, ganz nah, dann hart abgeschnitten | **FLÜSTERN 1** (geflüstert, direkt an ihrem Ohr): Also die Junge. |
 <!--/TABELLE-->
 
 ## Sprechtext in Reihenfolge
@@ -90,15 +90,15 @@ Herr Aydın, 72, lässt sich ein Hörgerät anpassen. Die Akustikerin, 33, setzt
 - 0:48,7 **HERR AYDIN** (langsam, **die Regel des Films**): Meine Oma hat immer gesagt: Sie nehmen nur, wer sie hört.
 - 0:53,7 **HERR AYDIN** (ohne Stolz): Im Dorf haben sie alle geholt. Nur mich nie. Ich höre schlecht.
 - 0:59,1 **FLÜSTERN 1** (geflüstert, entschieden): Dann nehmen wir ihn.
-- 1:02,8 **AKUSTIKERIN** (ruft): Raus damit!
-- 1:05,5 **HERR AYDIN** (laut und fröhlich, gespielt): Ich versteh Sie nicht, junge Frau!
-- 1:08,3 **HERR AYDIN** (noch fröhlicher, in die leere Luft): Sie müssen lauter reden!
-- 1:11,1 **FLÜSTERN 2** (geflüstert, enttäuscht): Er hört uns nicht mehr.
-- 1:13,6 **FLÜSTERN 1** (geflüstert): Schade.
-- 1:16,1 **HERR AYDIN** (leise, er zwinkert): Sehen Sie? Weg sind sie. Schlecht hören kann ich gut.
-- 1:21,5 **AKUSTIKERIN** (atmet aus, lacht fast): Die Dinger schicke ich zurück. Alle beide.
-- 1:29,7 **AKUSTIKERIN** (ganz normal, dann bricht es ab): Sehen Sie, da ist …
-- 1:36,7 **FLÜSTERN 1** (geflüstert, direkt an ihrem Ohr): Also die Junge.
+- 1:03,0 **AKUSTIKERIN** (ruft): Raus damit!
+- 1:05,7 **HERR AYDIN** (laut und fröhlich, gespielt): Ich versteh Sie nicht, junge Frau!
+- 1:08,5 **HERR AYDIN** (noch fröhlicher, in die leere Luft): Sie müssen lauter reden!
+- 1:11,4 **FLÜSTERN 2** (geflüstert, enttäuscht): Er hört uns nicht mehr.
+- 1:13,9 **FLÜSTERN 1** (geflüstert): Schade.
+- 1:16,3 **HERR AYDIN** (leise, er zwinkert): Sehen Sie? Weg sind sie. Schlecht hören kann ich gut.
+- 1:21,8 **AKUSTIKERIN** (atmet aus, lacht fast): Die Dinger schicke ich zurück. Alle beide.
+- 1:30,8 **AKUSTIKERIN** (ganz normal, dann bricht es ab): Sehen Sie, da ist …
+- 1:38,4 **FLÜSTERN 1** (geflüstert, direkt an ihrem Ohr): Also die Junge.
 <!--/DIALOG-->
 
 ## Zeichen
