@@ -60,11 +60,11 @@ def latzhose(f, farbe, naht):   # Latz vorn, Traeger ueber die Schultern; folgt 
 def strick(f): hut(f, [(1.16, -.24), (1.21, -.21), (1.225, -.12), (1.22, .02), (1.18, .07), (1.17, .10), (1.19, .18), (1.16, .32), (1.08, .46), (.94, .57), (.74, .67), (.50, .74), (.25, .77), (0, .78)], [GELB]*3 + ['#fff3d0'] + [GELB]*10, e=24, neig=-10, n=60); return bommel(f, '#fff3d0')
 def bommel(f, farbe):
     K_ = f.kf; S = K_.skal; p = K_.p(np.pi, np.radians(84), .60); r = np.random.default_rng(3); V, T, C = dreh([(.30*S*np.sin(t)*(1 + .10*np.sin(t*9)), -.30*S*np.cos(t)) for t in np.linspace(0, np.pi, 18)], 26, p=p, farbe=farbe); V = V + (V - p)*r.uniform(-.10, .14, (len(V), 1)); f.an('Head', (V, T, C*r.uniform(.86, 1.06, (len(V), 1))), name='bommel', kante=.6); return f
-def bandana(f, farbe, hell):   # breites Tuch um den Kopf, Knoten oben
-    hut(f, [(1.10, -.06), (1.24, -.05), (1.27, .02), (1.27, .15), (1.24, .26), (1.18, .31), (1.05, .31)], [farbe, farbe, farbe, farbe, farbe, farbe, farbe], e=17, neig=-20, n=64, name='bandana', kante=.7); K_ = f.kf; S = K_.skal; p = K_.p(np.radians(14), np.radians(50), .34)
+def bandana(f, farbe, hell):   # schmales Haarband mit Knoten, darf von vorn nicht wie eine Muetze aussehen
+    hut(f, [(1.06, -.01), (1.205, .0), (1.225, .03), (1.225, .10), (1.205, .13), (1.06, .14)], [farbe]*6, e=17, neig=-20, n=64, name='bandana', kante=.7); K_ = f.kf; S = K_.skal; p = K_.p(np.radians(14), np.radians(50), .34)
     V, T, C = dreh([(.13*S*np.sin(t), -.11*S*np.cos(t)) for t in np.linspace(0, np.pi, 10)], 14, p=p, farbe=farbe); f.an('Head', (V, T, C), name='bandana', kante=.6)
     for sg in (1, -1):   # zwei Zipfel: flache Ohren
-        V, T, C = dreh([(.155*S*np.sin(t)*(1 - .35*np.cos(t)), -.20*S*np.cos(t)) for t in np.linspace(0, np.pi, 14)], 18, farbe=farbe if sg > 0 else hell); w = np.radians(-58*sg); R_ = np.array([[np.cos(w), -np.sin(w), 0], [np.sin(w), np.cos(w), 0], [0, 0, 1.]]); f.an('Head', ((V*[1, 1, .42]) @ R_.T + p + [sg*.22*S, .09*S, 0], T, C), name='bandana', kante=.5)
+        V, T, C = dreh([(.155*S*np.sin(t)*(1 - .35*np.cos(t)), -.20*S*np.cos(t)) for t in np.linspace(0, np.pi, 14)], 18, farbe=farbe); w = np.radians(-58*sg); R_ = np.array([[np.cos(w), -np.sin(w), 0], [np.sin(w), np.cos(w), 0], [0, 0, 1.]]); f.an('Head', ((V*[1, 1, .42]) @ R_.T + p + [sg*.22*S, .09*S, 0], T, C), name='bandana', kante=.5)
     return f
 def klebeband(f, farbe='#b98d54'):   # breites Paketband quer ueber dem Mund, liegt auf der Haut
     from scipy.spatial import cKDTree
@@ -86,9 +86,12 @@ def nele():
 def nelem():
     f = Figur(dict(id='k1_umzug.nelem', name='Nele', kopf=1.06, makro=dict(gender=0, age=.47, muscle=.50, weight=.46, height=.48), farben=dict())); nele_(f, True)
     f.kleid('toigo_wool_pants', ['#33415c']); f.kleid('toigo_fisherman_sweater', ['#2f6d6a']); jacke(f, '#2f6d6a'); kragenring(f, '#255a57', .42, 0, .56, .78); strick(f); f.fertig(AUS + 'nelem.glb')
+def kinnbart(f, farben):   # wie vollbart, aber Ohr und Schlaefe bleiben frei, Uebergang weich
+    P = base()[0]; x, y, z = abs(P[:, 0]), P[:, 1], P[:, 2]; weich = lambda a, b, v: np.clip((v - a)/(b - a), 0, 1)
+    halt = f.hautfarbe.copy(); vollbart(f, farben); m = weich(.24, .52, z)*(1 - weich(6.78, 7.02, y))*.72; f.hautfarbe[:] = halt*(1 - m[:, None]) + f.hautfarbe*m[:, None]; return f
 def rolf():
     f = Figur(dict(id='k1_umzug.rolf', name='Rolf', kopf=1.05, makro=dict(gender=1, age=.61, muscle=.70, weight=.66, height=.66), farben=dict()))
-    f.striche_gesicht(); vollbart(f, ['#6b4c36', '#8a6c52', '#57402f', '#a99682']); f.augen(weiss='#f4eee6', licht=.10).mund(zahn='#efe8d8'); f.haar(dict(glatze=True, stirn=50, dicke=.02, farbe='#c99a7c', weich=1, kante=.1)); f.teile.pop('haare', None)
+    f.striche_gesicht(); kinnbart(f, ['#7a5a45', '#8a6c52', '#57402f', '#a99682']); f.augen(weiss='#f4eee6', licht=.10).mund(zahn='#efe8d8'); f.haar(dict(glatze=True, stirn=50, dicke=.02, farbe='#c99a7c', weich=1, kante=.1)); f.teile.pop('haare', None)
     f.kleid('toigo_wool_pants', ['#4a5560']).kleid('toigo_ankle_boots_male', ['#4b3427']); tshirt(f, ORANGE, .02); f.fertig(AUS + 'rolf.glb')
 def timo():
     f = Figur(dict(id='k1_umzug.timo', name='Timo', kopf=1.05, makro=dict(gender=1, age=.45, muscle=.52, weight=.38, height=.62), farben=dict()))
