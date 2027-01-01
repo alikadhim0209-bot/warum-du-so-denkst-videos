@@ -1,0 +1,765 @@
+[
+{
+"wort": "Gregor",
+"nr": 1,
+"versatz": 0,
+"name": "alltag-amb_supermarkt",
+"laut": -31,
+"dauer": 44.6,
+"ein": 0.3,
+"aus": 0.35
+},
+{
+"wort": "Vor",
+"nr": 2,
+"versatz": -0.07,
+"name": "alltag-amb_buero",
+"laut": -33,
+"dauer": 37.39,
+"ein": 0.3,
+"aus": 0.35
+},
+{
+"wort": "Am",
+"nr": 1,
+"versatz": -0.07,
+"name": "alltag-amb_supermarkt",
+"laut": -31,
+"dauer": 10.0,
+"ein": 0.3,
+"aus": 0.35
+},
+{
+"wort": "Gregor",
+"nr": 1,
+"versatz": 0,
+"name": "musik-verspielt_1",
+"laut": -22,
+"dauer": 13.26,
+"ein": 0.3,
+"aus": 0.35
+},
+{
+"wort": "Fast",
+"nr": 1,
+"versatz": -0.07,
+"name": "musik-tuba",
+"laut": -23,
+"dauer": 6.1,
+"ein": 0.3,
+"aus": 0.35
+},
+{
+"wort": "Beim",
+"nr": 1,
+"versatz": -0.07,
+"name": "musik-spiel_energie",
+"laut": -21,
+"dauer": 8.18,
+"ein": 0.3,
+"aus": 0.35
+},
+{
+"wort": "Nur",
+"nr": 1,
+"versatz": -0.07,
+"name": "musik-schleich",
+"laut": -22,
+"dauer": 12.53,
+"ein": 0.3,
+"aus": 0.35
+},
+{
+"wort": "Gregor",
+"nr": 3,
+"versatz": -0.07,
+"name": "musik-spannung_1",
+"laut": -22,
+"dauer": 4.61,
+"ein": 0.3,
+"aus": 0.35
+},
+{
+"wort": "Vor",
+"nr": 2,
+"versatz": -0.07,
+"name": "musik-traurig_1",
+"laut": -22,
+"dauer": 2.39,
+"ein": 0.3,
+"aus": 0.35
+},
+{
+"wort": "Und",
+"nr": 4,
+"versatz": -0.07,
+"name": "musik-verspielt_2",
+"laut": -22,
+"dauer": 14.55,
+"ein": 0.3,
+"aus": 0.35
+},
+{
+"wort": "Blöd",
+"nr": 1,
+"versatz": -0.07,
+"name": "musik-spannung_2",
+"laut": -21,
+"dauer": 14.04,
+"ein": 0.3,
+"aus": 0.35
+},
+{
+"wort": "Und",
+"nr": 5,
+"versatz": -0.07,
+"name": "musik-warm_1",
+"laut": -23,
+"dauer": 7.31,
+"ein": 0.3,
+"aus": 0.35
+},
+{
+"wort": "Am",
+"nr": 1,
+"versatz": -0.07,
+"name": "musik-schleich",
+"laut": -22,
+"dauer": 6.23,
+"ein": 0.3,
+"aus": 0.35
+},
+{
+"wort": "Und",
+"nr": 6,
+"versatz": -0.07,
+"name": "musik-tuba",
+"laut": -22,
+"dauer": 4.07,
+"ein": 0.3,
+"aus": 0.35
+},
+{
+"wort": "Gregor",
+"nr": 1,
+"versatz": 0.1,
+"name": "alltag-papier_leicht",
+"laut": -10
+},
+{
+"wort": "Waage",
+"nr": 1,
+"versatz": -0.25,
+"name": "alltag-paketwaage",
+"laut": -9
+},
+{
+"wort": "Waage",
+"nr": 1,
+"versatz": -0.22,
+"name": "effekt-splat",
+"laut": -15
+},
+{
+"wort": "Obst",
+"nr": 1,
+"versatz": 0,
+"name": "alltag-knopf_gross",
+"laut": -4
+},
+{
+"wort": "Obst",
+"nr": 1,
+"versatz": 0.15,
+"name": "alltag-kasse_piep",
+"laut": -9
+},
+{
+"wort": "Stell",
+"nr": 1,
+"versatz": -0.07,
+"name": "effekt-whoosh_sanft",
+"laut": -15
+},
+{
+"wort": "Feiner",
+"nr": 1,
+"versatz": -0.07,
+"name": "effekt-swish",
+"laut": -15
+},
+{
+"wort": "Dicke",
+"nr": 1,
+"versatz": 0.15,
+"name": "effekt-glitzer",
+"laut": -10
+},
+{
+"wort": "Vielen",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-tada",
+"laut": -13
+},
+{
+"wort": "Vielen",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-plopp",
+"laut": -10
+},
+{
+"wort": "Fast",
+"nr": 1,
+"versatz": -0.07,
+"name": "effekt-whoosh_sanft",
+"laut": -16
+},
+{
+"wort": "Leber",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-squeak",
+"laut": -15
+},
+{
+"wort": "Gregor",
+"nr": 2,
+"versatz": -0.05,
+"name": "effekt-kasse",
+"laut": -14
+},
+{
+"wort": "ein",
+"nr": 1,
+"versatz": 0.1,
+"name": "alltag-muenze",
+"laut": -9
+},
+{
+"wort": "Münzen",
+"nr": 1,
+"versatz": 0,
+"name": "alltag-muenzen_kasse",
+"laut": -9
+},
+{
+"wort": "grinst",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-ding",
+"laut": -10
+},
+{
+"wort": "Beim",
+"nr": 1,
+"versatz": 0.3,
+"name": "mensch-herzschlag_laut",
+"laut": -13
+},
+{
+"wort": "geschwitzt",
+"nr": 1,
+"versatz": 0,
+"name": "alltag-kasse_piept",
+"laut": -9
+},
+{
+"wort": "Beim",
+"nr": 2,
+"versatz": 0,
+"name": "alltag-schritte_stein",
+"laut": -14
+},
+{
+"wort": "Mal",
+"nr": 2,
+"versatz": 0,
+"name": "effekt-swish",
+"laut": -12
+},
+{
+"wort": "Mal",
+"nr": 2,
+"versatz": 0.42,
+"name": "effekt-plopp_2",
+"laut": -9
+},
+{
+"wort": "pfeift",
+"nr": 1,
+"versatz": 0.15,
+"name": "alltag-kasse_piep",
+"laut": -11
+},
+{
+"wort": "pfeift",
+"nr": 1,
+"versatz": 0.1,
+"name": "mensch-mann_pfeift_unschuldig",
+"laut": -10
+},
+{
+"wort": "Beim",
+"nr": 3,
+"versatz": -0.07,
+"name": "effekt-aufnahme_ton",
+"laut": -11
+},
+{
+"wort": "dritten",
+"nr": 1,
+"versatz": 0.35,
+"name": "alltag-kasse_piep",
+"laut": -9
+},
+{
+"wort": "winkt",
+"nr": 1,
+"versatz": -0.1,
+"name": "effekt-boing",
+"laut": -13
+},
+{
+"wort": "Kamera",
+"nr": 1,
+"versatz": 0,
+"name": "mensch-lachen_leise_mann",
+"laut": -13
+},
+{
+"wort": "Nur",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-plopp",
+"laut": -10
+},
+{
+"wort": "wundert",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-squeak",
+"laut": -14
+},
+{
+"wort": "Jede",
+"nr": 1,
+"versatz": 0,
+"name": "alltag-stift_schreibt",
+"laut": -10
+},
+{
+"wort": "Mann",
+"nr": 1,
+"versatz": 0.2,
+"name": "alltag-stift_schreibt",
+"laut": -11
+},
+{
+"wort": "Birne",
+"nr": 1,
+"versatz": 0,
+"name": "alltag-wassertropfen",
+"laut": -7
+},
+{
+"wort": "tropft",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-drip",
+"laut": -5
+},
+{
+"wort": "tropft",
+"nr": 1,
+"versatz": 0.3,
+"name": "effekt-boing",
+"laut": -15
+},
+{
+"wort": "Beim",
+"nr": 4,
+"versatz": 0.1,
+"name": "effekt-anstieg",
+"laut": -14
+},
+{
+"wort": "Mal",
+"nr": 4,
+"versatz": -0.1,
+"name": "alltag-kasse_piep",
+"laut": -9
+},
+{
+"wort": "plötzlich",
+"nr": 1,
+"versatz": -0.05,
+"name": "alltag-schuh_bremst",
+"laut": -9
+},
+{
+"wort": "plötzlich",
+"nr": 1,
+"versatz": 0.25,
+"name": "mensch-erschrecken_mann",
+"laut": -8
+},
+{
+"wort": "Darf",
+"nr": 1,
+"versatz": -0.05,
+"name": "effekt-swish",
+"laut": -16
+},
+{
+"wort": "Stille",
+"nr": 1,
+"versatz": 0.1,
+"name": "effekt-squeak",
+"laut": -14
+},
+{
+"wort": "Stille",
+"nr": 1,
+"versatz": 0.75,
+"name": "effekt-drip",
+"laut": -5
+},
+{
+"wort": "Gregor",
+"nr": 3,
+"versatz": 0,
+"name": "mensch-herzschlag_laut",
+"laut": -10
+},
+{
+"wort": "kreidebleich",
+"nr": 1,
+"versatz": 0.3,
+"name": "mensch-schlucken",
+"laut": -9
+},
+{
+"wort": "Pflaume",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-splat",
+"laut": -7
+},
+{
+"wort": "Pflaume",
+"nr": 1,
+"versatz": 0.5,
+"name": "effekt-wucht",
+"laut": -13
+},
+{
+"wort": "Vor",
+"nr": 1,
+"versatz": 0,
+"name": "alltag-auktion_hammer",
+"laut": -7
+},
+{
+"wort": "alles",
+"nr": 1,
+"versatz": 0,
+"name": "alltag-seufzer_mann",
+"laut": -12
+},
+{
+"wort": "lächelt",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-ding",
+"laut": -11
+},
+{
+"wort": "Vier",
+"nr": 1,
+"versatz": 0.05,
+"name": "effekt-plopp",
+"laut": -11
+},
+{
+"wort": "Vier",
+"nr": 1,
+"versatz": 0.21,
+"name": "effekt-plopp_2",
+"laut": -11
+},
+{
+"wort": "Vier",
+"nr": 1,
+"versatz": 0.37,
+"name": "effekt-plopp",
+"laut": -11
+},
+{
+"wort": "Vier",
+"nr": 1,
+"versatz": 0.53,
+"name": "effekt-plopp_2",
+"laut": -11
+},
+{
+"wort": "Was",
+"nr": 1,
+"versatz": 0.1,
+"name": "effekt-swish",
+"laut": -14
+},
+{
+"wort": "Der",
+"nr": 3,
+"versatz": 0,
+"name": "effekt-whoosh_sanft",
+"laut": -16
+},
+{
+"wort": "nur",
+"nr": 2,
+"versatz": 0,
+"name": "alltag-stift_schreibt",
+"laut": -13
+},
+{
+"wort": "Gregor",
+"nr": 4,
+"versatz": 0.1,
+"name": "alltag-papier_leicht",
+"laut": -13
+},
+{
+"wort": "Krawatte",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-squeak",
+"laut": -13
+},
+{
+"wort": "Vierundzwanzigtausend",
+"nr": 1,
+"versatz": 0,
+"name": "alltag-papier_schwer",
+"laut": -9
+},
+{
+"wort": "Im",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-tada",
+"laut": -13
+},
+{
+"wort": "Blöd",
+"nr": 1,
+"versatz": 0.1,
+"name": "jeder-fehler",
+"laut": -12
+},
+{
+"wort": "richtet",
+"nr": 2,
+"versatz": 0,
+"name": "alltag-papier_schwer",
+"laut": -9
+},
+{
+"wort": "richtet",
+"nr": 2,
+"versatz": 0.1,
+"name": "alltag-paketwaage",
+"laut": -10
+},
+{
+"wort": "danach",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-anstieg",
+"laut": -13
+},
+{
+"wort": "verdienst",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-ding",
+"laut": -9
+},
+{
+"wort": "fällt",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-boing",
+"laut": -12
+},
+{
+"wort": "Stift",
+"nr": 1,
+"versatz": 0,
+"name": "alltag-stift_kullert",
+"laut": -8
+},
+{
+"wort": "Achthundert",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-kette",
+"laut": -10
+},
+{
+"wort": "Achthundert",
+"nr": 1,
+"versatz": 0.2,
+"name": "effekt-wucht",
+"laut": -8
+},
+{
+"wort": "Mal",
+"nr": 6,
+"versatz": 0,
+"name": "effekt-stempel",
+"laut": -5
+},
+{
+"wort": "Macht",
+"nr": 1,
+"versatz": 0,
+"name": "musik-trommelwirbel_stopp",
+"laut": -13
+},
+{
+"wort": "Macht",
+"nr": 1,
+"versatz": 0.05,
+"name": "alltag-telegraf_tickt",
+"laut": -12
+},
+{
+"wort": "Euro",
+"nr": 4,
+"versatz": -0.1,
+"name": "reel-bass_einschlag",
+"laut": -4
+},
+{
+"wort": "Euro",
+"nr": 4,
+"versatz": -0.05,
+"name": "alltag-auktion_hammer",
+"laut": -6
+},
+{
+"wort": "Euro",
+"nr": 4,
+"versatz": 0.15,
+"name": "mensch-erschrecken_mann_2",
+"laut": -9
+},
+{
+"wort": "Und",
+"nr": 5,
+"versatz": 0,
+"name": "effekt-whoosh_sanft",
+"laut": -15
+},
+{
+"wort": "viel",
+"nr": 1,
+"versatz": 0.1,
+"name": "effekt-muenze_hell",
+"laut": -8
+},
+{
+"wort": "viel",
+"nr": 1,
+"versatz": 0.5,
+"name": "effekt-ding",
+"laut": -13
+},
+{
+"wort": "Aber",
+"nr": 2,
+"versatz": 0,
+"name": "effekt-plopp",
+"laut": -11
+},
+{
+"wort": "bezahlt",
+"nr": 1,
+"versatz": 0,
+"name": "alltag-kasse_piept",
+"laut": -16
+},
+{
+"wort": "Oder",
+"nr": 1,
+"versatz": 0,
+"name": "effekt-boing",
+"laut": -10
+},
+{
+"wort": "Am",
+"nr": 1,
+"versatz": 0.1,
+"name": "alltag-schritte_stein",
+"laut": -12
+},
+{
+"wort": "Laden",
+"nr": 1,
+"versatz": 0,
+"name": "mensch-schlucken",
+"laut": -11
+},
+{
+"wort": "Er",
+"nr": 5,
+"versatz": 0,
+"name": "mensch-herzschlag_laut",
+"laut": -15
+},
+{
+"wort": "Apfel",
+"nr": 1,
+"versatz": 0.1,
+"name": "alltag-paketwaage",
+"laut": -11
+},
+{
+"wort": "Apfel",
+"nr": 2,
+"versatz": 0.05,
+"name": "alltag-knopf_gross",
+"laut": -6
+},
+{
+"wort": "Und",
+"nr": 6,
+"versatz": 0.1,
+"name": "effekt-anstieg",
+"laut": -14
+},
+{
+"wort": "Ist",
+"nr": 2,
+"versatz": 0,
+"name": "alltag-melder_piep",
+"laut": -9
+},
+{
+"wort": "Obst",
+"nr": 4,
+"versatz": 0,
+"name": "effekt-wucht",
+"laut": -7
+},
+{
+"wort": "Obst",
+"nr": 4,
+"versatz": 0.5,
+"name": "effekt-drip",
+"laut": -10
+}
+]

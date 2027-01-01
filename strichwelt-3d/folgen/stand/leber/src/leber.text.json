@@ -1,0 +1,58 @@
+{
+ "stimme": "de-DE-nur-elevenlabs-enno",
+ "nachlauf": 1.1,
+ "saetze": [
+  {
+   "text": "Gregor legt Kalbsleber auf die Waage. Und drückt auf Obst!",
+   "enno": "[casual, amused] Gregor legt KALBSLEBER auf die Waage. [deadpan] Und drückt auf OBST!"
+  },
+  {
+   "text": "Stell dir vor, du stehst hinter ihm. Feiner Mantel. Dicke Uhr. Und die Kasse sagt: „Vielen Dank für Ihr Obst.“",
+   "enno": "[conspiratorial] Stell dir vor, du stehst HINTER ihm. [dry] Feiner Mantel. Dicke Uhr. [cheerful, robotic] Und die Kasse sagt: „Vielen DANK für Ihr OBST.“"
+  },
+  {
+   "text": "Fast fünfzig Euro kostet die Leber. Gregor zahlt ein paar Münzen. Und grinst.",
+   "enno": "[matter-of-fact] Fast FÜNFZIG Euro kostet die Leber. [amused] Gregor zahlt ein paar MÜNZEN. [smug] Und GRINST."
+  },
+  {
+   "text": "Beim ersten Mal hat er noch geschwitzt. Beim zweiten Mal pfeift er schon. Beim dritten Mal winkt er in die Kamera.",
+   "enno": "[quick, building] Beim ERSTEN Mal hat er noch geschwitzt. Beim ZWEITEN Mal pfeift er schon. [laughing] Beim DRITTEN Mal winkt er in die KAMERA."
+  },
+  {
+   "text": "Nur Kurt, der Detektiv, wundert sich. Jede Woche kauft der Mann Obst. Aber diese Birne … tropft.",
+   "enno": "[lower, suspicious] Nur KURT, der Detektiv, wundert sich. Jede Woche kauft der Mann OBST. [slowly, suspicious] Aber diese Birne … [whispers] TROPFT."
+  },
+  {
+   "text": "Beim vierten Mal steht Kurt plötzlich neben ihm. „Darf ich mal reinbeißen?“ Stille.",
+   "enno": "[tense] Beim VIERTEN Mal steht Kurt PLÖTZLICH neben ihm. [innocent, friendly] „Darf ich mal reinbeißen?“ [flat] STILLE."
+  },
+  {
+   "text": "Gregor wird kreidebleich. „Das ist … eine sehr reife Pflaume.“",
+   "enno": "[amused] Gregor wird KREIDEBLEICH. [nervous, stammering] „Das ist … eine sehr REIFE Pflaume.“"
+  },
+  {
+   "text": "Vor Gericht gibt er alles zu. Und lächelt schon wieder. Vier Tüten Leber. Was soll das schon kosten?",
+   "enno": "[serious] Vor Gericht gibt er ALLES zu. [surprised] Und LÄCHELT schon wieder. [smug] Vier Tüten Leber. Was soll das schon KOSTEN?"
+  },
+  {
+   "text": "Der Richter fragt nur eins. „Was verdienen Sie?“ Gregor richtet stolz die Krawatte. „Vierundzwanzigtausend Euro. Im Monat!“",
+   "enno": "[calm] Der Richter fragt nur EINS. [stern] „Was VERDIENEN Sie?“ [amused] Gregor richtet STOLZ die Krawatte. [proud, showing off] „VIERUNDZWANZIGTAUSEND Euro. Im MONAT!“"
+  },
+  {
+   "text": "Blöd. Denn in Deutschland richtet sich die Strafe danach, was du verdienst. Dem Richter fällt fast der Stift runter.",
+   "enno": "[dry] BLÖD. [explaining] Denn in Deutschland richtet sich die Strafe danach, was DU verdienst. [amused] Dem Richter fällt fast der STIFT runter."
+  },
+  {
+   "text": "Achthundert Euro. Mal zweihundertsechzig. Macht zweihundertachttausend Euro!",
+   "enno": "[slow, building] ACHTHUNDERT Euro. Mal ZWEIHUNDERTSECHZIG. [shocked] Macht ZWEIHUNDERTACHTTAUSEND Euro!"
+  },
+  {
+   "text": "Und du? Dich hätte es viel weniger gekostet. Aber du hättest ja auch richtig bezahlt. Oder?",
+   "enno": "[direct, warm] Und DU? Dich hätte es viel WENIGER gekostet. Aber du hättest ja auch richtig BEZAHLT. [teasing] ODER?"
+  },
+  {
+   "text": "Am nächsten Tag steht Gregor wieder im Laden. Er kauft einen Apfel. Nur einen Apfel. Und die Kasse fragt: „Ist das wirklich Obst?“",
+   "enno": "[calm] Am nächsten Tag steht Gregor WIEDER im Laden. Er kauft einen APFEL. [deadpan] Nur EINEN Apfel. [suspicious, robotic] Und die Kasse fragt: „Ist das WIRKLICH Obst?“"
+  }
+ ]
+}
