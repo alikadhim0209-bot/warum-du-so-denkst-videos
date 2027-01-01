@@ -93,6 +93,7 @@ E = [
 ]
 NAMEN = {'aydin':'HERR AYDIN','sie':'AKUSTIKERIN','a':'FLÜSTERN 1','b':'FLÜSTERN 2'}
 def laenge(w,i,t): return ZEITEN[f'{w}{i}']['dauer'] if f'{w}{i}' in ZEITEN else DAUER.get((w,i), len(t)/TEMPO*FLUEST.get(w,1)+LUFT)
+def teile(s): return s.replace(' …','\u2060…').split()   # „ist …“ bleibt ein Wort, sonst passt keine Wortzeiten-Datei
 def nur(x): return re.sub(r'[^a-zäöüß0-9]','',x.lower())
 def lies_zeiten(pfad):  # prüft Wort für Wort gegen das Drehbuch und bricht mit klarer Meldung ab, bevor etwas falsch gerechnet wird
     roh=json.load(open(pfad,encoding='utf8')); n={}; soll={}; F=[]
@@ -100,7 +101,7 @@ def lies_zeiten(pfad):  # prüft Wort für Wort gegen das Drehbuch und bricht mi
         for w,s,*_ in e[3]: i=n.get(w,0); n[w]=i+1; soll[f'{w}{i}']=s
     for k in roh:
         if k not in soll: F.append(f'{k}: diesen Satz gibt es nicht'); continue
-        L=[(str(a),float(b),float(c)) for a,b,c in roh[k]['w'] if nur(str(a))]; W=soll[k].split(); d=float(roh[k]['dauer'])
+        L=[(str(a),float(b),float(c)) for a,b,c in roh[k]['w'] if nur(str(a))]; W=teile(soll[k]); d=float(roh[k]['dauer'])
         if [nur(x[0]) for x in L]!=[nur(x) for x in W]: F.append(f"{k}: Wörter passen nicht. Buch: {' '.join(W)} | Datei: {' '.join(x[0] for x in L)}"); continue
         for (x,a,b),nach in zip(L,L[1:]+[None]):
             if not 0<=a<b<=d+.02: F.append(f'{k}: „{x}“ hat falsche Zeiten {a} bis {b} (Datei {d} s)')
@@ -109,7 +110,7 @@ def lies_zeiten(pfad):  # prüft Wort für Wort gegen das Drehbuch und bricht mi
     if F: sys.exit('FEHLER in '+pfad+':\n'+'\n'.join(F))
     return [k for k in soll if k not in ZEITEN]
 def woerter(s,a,b):  # Pause nach Satzende .28 s, Rest nach Buchstaben
-    W=s.split(); p=[.28 if x[-1] in '.!?' else .10 if x[-1]==',' else 0 for x in W[:-1]]+[0]; g=[len(x)+1.5 for x in W]; k=max(.4,(b-a-sum(p)))/sum(g); q=(b-a)/(k*sum(g)+sum(p)); o=[]; t=a
+    W=teile(s); p=[.28 if x[-1] in '.!?' else .10 if x[-1]==',' else 0 for x in W[:-1]]+[0]; g=[len(x)+1.5 for x in W]; k=max(.4,(b-a-sum(p)))/sum(g); q=(b-a)/(k*sum(g)+sum(p)); o=[]; t=a
     for x,y,z in zip(W,g,p): o.append(dict(t=x,a=round(t,3),b=round(t+y*k*q,3))); t+=(y*k+z)*q
     return o
 def zeit(s): s=round(s+1e-6,1); return f"{int(s//60)}:{s%60:04.1f}".replace('.',',')
