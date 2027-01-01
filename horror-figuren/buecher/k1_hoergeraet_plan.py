@@ -54,7 +54,7 @@ E = [
  (.20,.45,'halb',[('aydin','Im Dorf haben sie alle geholt. Nur mich nie. Ich höre schlecht.','ohne Stolz',0)],'–',
   'Beide am Tisch. Er tippt an das Gerät hinter seinem Ohr und merkt, was er gerade trägt.',
   'Zeigefinger der rechten Hand tippt an das Gerät.','erst ruhig, dann begreift er','Ohren hinten drehen sich weiter','Ton steigt'),
- (.35,1.7,'halb',[('a','Dann nehmen wir ihn.','geflüstert, entschieden',0)],'–',
+ (.35,1.95,'halb',[('a','Dann nehmen wir ihn.','geflüstert, entschieden',0)],'–',
   '**2. Schreck.** Ein Ruck: Sein Stuhl fährt mit ihm rückwärts, weg vom Tisch, auf die Wand mit den Ohren zu. Niemand zieht. Die Lampe schlägt aus.',
   'Seine Hände greifen nach der Tischkante und rutschen ab.','Schreck','Lampe schwingt, Licht springt','**Stuhlbeine kreischen, harter Schlag**'),
  (.10,1.25,'nah',[('sie','Raus damit!','ruft',0)],'–',
@@ -71,11 +71,11 @@ E = [
   '–','Sieg, ein echtes Lächeln','warmes Licht','Regen kommt zurück'),
  (1.05,.45,'nah',[('sie','Die Dinger schicke ich zurück. Alle beide.','atmet aus, lacht fast',0)],'–',
   'Sie atmet aus und lacht zum ersten Mal wieder. Dann geht ihr Blick nach unten auf den Tisch.',
-  'Ihre Hand streicht über die Stirn.','Erleichterung','hinter ihr stehen die Ohren still','Ausatmen, Regen'),
- (1.90,0,'nah',[],'–',
+  'Ihre Hand liegt auf der Brust und sinkt dann herunter.','Erleichterung','hinter ihr stehen die Ohren still','Ausatmen, Regen'),
+ (2.2,0,'nah',[],'–',
   '**Die Schachtel von oben.** RECHTS leer, LINKS liegt das zweite Gerät. Ihre Finger nehmen es heraus. Jetzt ist die Schachtel leer.',
   'Daumen und Zeigefinger der linken Hand heben das Gerät an.','–','Wasserzeichen auf dem Deckel','Pappe, kleines Klicken'),
- (2.3,0,'halb',[],'–',
+ (2.9,0,'halb',[],'–',
   'Herr Aydın schaut auf das Gerät in seiner Hand und putzt es mit einem Tuch. Er hört sie nicht. Hinter seinem Rücken hebt sie das andere ans Ohr.',
   'Er reibt mit dem Tuch, sie hebt die linke Hand.','er zufrieden','die Ohren hinten haben sich fast ganz gedreht','sein Tuch, leises Summen aus alter Gewohnheit'),
  (.35,2.10,'nah',[('sie','Sehen Sie, da ist …','ganz normal, dann bricht es ab',0)],'–',
@@ -84,15 +84,16 @@ E = [
  (1.55,0,'nah',[],'–',
   'Herr Aydın hebt den Kopf und sieht sie. Sein Lächeln fällt. Er schaut auf seine Hand, dann auf ihre.',
   'Das Tuch bleibt stehen.','er begreift es zu spät','–','**immer noch nichts**'),
- (1.55,0,'nah',[],'–',
+ (1.8,0,'nah',[],'–',
   '**Stärkster Schreck.** Die Wand. Alle Ohrmodelle drehen sich auf einmal, ein einziger Ruck, und stehen genau auf sie gerichtet.',
   '–','–','alle Ohren drehen sich zugleich, das Licht springt','**der lauteste Schlag des Films**'),
- (.30,1.00,'nah',[('a','Also die Junge.','geflüstert, direkt an ihrem Ohr',0)],'–',
+ (.55,1.10,'nah',[('a','Also die Junge.','geflüstert, direkt an ihrem Ohr',0)],'–',
   'Ihr Ohr, riesig. Im Dunkeln dahinter **bewegen sich zwei Lippen**. Die Kamera fährt auf sie zu. Schluss mitten in der Bewegung.',
   'Ihre Hand am Ohr zittert.','sie kann sich nicht rühren','die Lippen sprechen, dann ziehen sie sich zu einem Lächeln','geflüstert, ganz nah, dann hart abgeschnitten'),
 ]
 NAMEN = {'aydin':'HERR AYDIN','sie':'AKUSTIKERIN','a':'FLÜSTERN 1','b':'FLÜSTERN 2'}
 def laenge(w,i,t): return ZEITEN[f'{w}{i}']['dauer'] if f'{w}{i}' in ZEITEN else DAUER.get((w,i), len(t)/TEMPO*FLUEST.get(w,1)+LUFT)
+def teile(s): return s.replace(' …','\u2060…').split()   # „ist …“ bleibt ein Wort, sonst passt keine Wortzeiten-Datei
 def nur(x): return re.sub(r'[^a-zäöüß0-9]','',x.lower())
 def lies_zeiten(pfad):  # prüft Wort für Wort gegen das Drehbuch und bricht mit klarer Meldung ab, bevor etwas falsch gerechnet wird
     roh=json.load(open(pfad,encoding='utf8')); n={}; soll={}; F=[]
@@ -100,7 +101,7 @@ def lies_zeiten(pfad):  # prüft Wort für Wort gegen das Drehbuch und bricht mi
         for w,s,*_ in e[3]: i=n.get(w,0); n[w]=i+1; soll[f'{w}{i}']=s
     for k in roh:
         if k not in soll: F.append(f'{k}: diesen Satz gibt es nicht'); continue
-        L=[(str(a),float(b),float(c)) for a,b,c in roh[k]['w'] if nur(str(a))]; W=soll[k].split(); d=float(roh[k]['dauer'])
+        L=[(str(a),float(b),float(c)) for a,b,c in roh[k]['w'] if nur(str(a))]; W=teile(soll[k]); d=float(roh[k]['dauer'])
         if [nur(x[0]) for x in L]!=[nur(x) for x in W]: F.append(f"{k}: Wörter passen nicht. Buch: {' '.join(W)} | Datei: {' '.join(x[0] for x in L)}"); continue
         for (x,a,b),nach in zip(L,L[1:]+[None]):
             if not 0<=a<b<=d+.02: F.append(f'{k}: „{x}“ hat falsche Zeiten {a} bis {b} (Datei {d} s)')
@@ -109,7 +110,7 @@ def lies_zeiten(pfad):  # prüft Wort für Wort gegen das Drehbuch und bricht mi
     if F: sys.exit('FEHLER in '+pfad+':\n'+'\n'.join(F))
     return [k for k in soll if k not in ZEITEN]
 def woerter(s,a,b):  # Pause nach Satzende .28 s, Rest nach Buchstaben
-    W=s.split(); p=[.28 if x[-1] in '.!?' else .10 if x[-1]==',' else 0 for x in W[:-1]]+[0]; g=[len(x)+1.5 for x in W]; k=max(.4,(b-a-sum(p)))/sum(g); q=(b-a)/(k*sum(g)+sum(p)); o=[]; t=a
+    W=teile(s); p=[.28 if x[-1] in '.!?' else .10 if x[-1]==',' else 0 for x in W[:-1]]+[0]; g=[len(x)+1.5 for x in W]; k=max(.4,(b-a-sum(p)))/sum(g); q=(b-a)/(k*sum(g)+sum(p)); o=[]; t=a
     for x,y,z in zip(W,g,p): o.append(dict(t=x,a=round(t,3),b=round(t+y*k*q,3))); t+=(y*k+z)*q
     return o
 def zeit(s): s=round(s+1e-6,1); return f"{int(s//60)}:{s%60:04.1f}".replace('.',',')
