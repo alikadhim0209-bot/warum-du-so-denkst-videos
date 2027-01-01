@@ -37,6 +37,10 @@ Ein Chat = ein Film. KURZ steht in deinem Auftrag, das Drehbuch in `neue_geschic
 - Kein Zettel, Werkzeug oder Arm vor einem Gesicht, auch nicht im ersten Bild.
 - Bei Aufzählungen ändert sich mit jedem Wort Kameranähe und Gesicht, nicht nur die Blase. Zeitsprünge zeigen: Uhr, Licht, ein Tier.
 - Einstellungen beginnen und enden nie leer: Die Figur ist vom ersten bis zum letzten Bild da.
+- (Aus suchtrupp, marathon) Umarmung: Köpfe fast aneinander, eine Figur etwas weiter vorn, Arme verschwinden hinter dem Rücken. Zettel an der unteren Ecke greifen, nie in der Mitte. Lampe nah an der Kamera: Lichtkegel ausblenden, sonst Schleier.
+- Nahbilder: Hut und Kinn bleiben im Bild, nie Köpfe angeschnitten. Hunde brauchen kurze Beine, dicke Köpfe, Schnauze und Schlappohren, sonst wirken sie wie Rehe.
+- Was auf dem Boden liegt (Essen, Papier, Werkzeug), liegt in der nächsten Szene am selben Ort noch da. Keine weichen Überblendungen mit Gesichtern.
+- Gegensatz-Witz (einer schläft, andere rennen): beides gleichzeitig und groß genug in einem Bild.
 - `plan.an('Wort')` nimmt das erste Vorkommen, groß und klein egal: bei doppelten Wörtern zwei Wörter angeben.
 
 ## Ton
