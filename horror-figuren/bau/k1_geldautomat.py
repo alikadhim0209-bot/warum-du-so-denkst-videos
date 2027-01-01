@@ -39,7 +39,7 @@ def frau():
     f.haar(dict(weich=1, welle=.03, schwung=.3, stirn=30, pony=22, seite=-22, hinten=-40, langvorn=1.5, lang=.5, farbe='#2e1d18', breite=8, wild=.7, scheitel=18, dicke=.10, bausch=.05, reihen=4, kante=.4))
     f.kleid('toigo_wool_pants', ['#2b3144']).kleid('toigo_ankle_boots_male', ['#31403a']); mantel(f, GELB, .20, 4.9, .09); f.teile['kleidung'][-1].kante = .1; weiter(f); haube(f, GELB, GELB2); f.fertig(AUS + 'frau.glb')
 def mann():
-    f = Figur(dict(id='k1_geldautomat.mann', name='Mann', kopf=1.04, makro=dict(gender=1, age=.60, muscle=.38, weight=.26, height=.72)))
+    f = Figur(dict(id='k1_geldautomat.mann', name='Mann', kopf=1.04, makro=dict(gender=1, age=.60, muscle=.38, weight=.26, height=.56)))
     f.striche_gesicht().augen(weiss='#e9e2da', licht=.09).mund(zahn='#e6dcc6'); f.haar(dict(weich=1, stirn=40, pony=20, seite=-16, hinten=-40, langvorn=.3, lang=.35, dicke=.11, farbe='#6e675f', reihen=3, breite=8, wild=1.3, kante=.4, scheitel=10)); kurzbart(f, ['#6b645c', '#8a837a', '#57514b', '#a19a90'])
     f.kleid('toigo_wool_pants', ['#3d3a36']).kleid('shoes01', ['#8a8378', '#5f5a52']).kleid('toigo_fisherman_sweater', ['#6a3232', '#6a3232'], teilung=lambda c, y=f.g('Neck')[1]: 1 - ((abs(c[:, 0]) < 1.25) & (c[:, 1] > y - .95)), nur=[0], weg=False); kragenring(f, '#6a3232', .34, 0, .46, .60); jacke(f, '#56594c'); leiste(f); f.fertig(AUS + 'mann.glb')
 def leiste(f):   # Reissverschluss vorn auf der Jacke
