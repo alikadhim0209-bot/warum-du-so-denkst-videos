@@ -118,3 +118,11 @@ Weggelassen: der zweite Teil der Zweihundert-Stunden-Erklärung, die Studie zum 
 **Beschreibung:** „Das hab ich im Gefühl!“, sagt Papa und wirft das Navi nach hinten. Neun Stunden später steht die Familie am Wasser. Nur ist das nicht die Ostsee. Und warum hat Mama einen Sonnenhut und ein Italienischbuch dabei? (Die Geschichte ist erfunden.)
 **Erster Kommentar:** Wer fragt bei euch nie nach dem Weg? 🚗 Schreib es in die Kommentare! Lass ein Like da, teile das Video mit genau dieser Person und abonniere den Kanal.
 **Titelbild:** Bild aus dem Film (Sekunde 3,7). Text: „FALSCHES MEER!“
+
+---
+
+## camping (01.01.2027, Hochformat, 1:04, für Die Psyche, Stimme fehlt noch)
+**Titel:** Reicher Papa, armer Papa. Dann kommt der STURM
+**Beschreibung:** Bens Papa bringt einen Kronleuchter mit. Zum Zelten! Dazu Beamer, Kühlschrank und ein Klo mit Sitzheizung. Leas Papa hat zwei Stöcke und eine Plane. Ben fragt: „Papa, spielst du mit?“ Und dann kommt die Nacht mit dem Sturm. (Die Geschichte ist erfunden.)
+**Erster Kommentar:** Was war dein schönster Urlaub, und hat er viel gekostet? ⛺ Schreib es in die Kommentare! Lass ein Like da, teile das Video mit deinem Papa und abonniere den Kanal.
+**Titelbild:** Bild aus dem Film. Text: „ZUM ZELTEN?!“

@@ -2,3 +2,4 @@
 - Alle Filme: einmal der unabhaengige Pruefer (Regel 15), nur Grobes beheben.
 - abwasch: Giesskanne verdeckt bei 0:29 kurz Papas Gesicht; Papa ist bei 0:55 (Topfkampf) rechts angeschnitten; Shirt und Karton bei 0:46 bis 0:50 zugleich gross.
 - ostsee: Mia steht im Auto statt zu sitzen; Auto beim Abbiegen (0:15) vorn leicht angeschnitten; Wasserzeichen nah (0:30) unter Untertitel.
+- camping: Papas Arme im Flug (0:40) zu lang; beim Satz von Ben (0:54) sind beide Väter angeschnitten; Untertitel auf dem Shirt-Zeichen (0:56); Sturm darf lauter sein.
