@@ -5,10 +5,10 @@ Kanal Horror Stories (@horror.storys_22). **Es gibt noch keinen Ton, der Film is
 ## Stimmen (noch nicht ausgesucht)
 | Rolle | Alter | Klang | Sätze | Zeichen |
 |---|---|---|---|---|
-| MÖBELPACKER (`rolf`) | 52, Mann | tief, ruhig, todernst; der Witz kommt daher, dass er keinen macht; gern leichtes Ruhrgebiet, nie Comedy | 16 | 429 |
-| NELE (`nele`) | 32, Frau | wach, warm, erst müde-fröhlich, dann immer leiser | 14 | 386 |
+| MÖBELPACKER (`rolf`) | 48, Mann | tief, ruhig, todernst; der Witz kommt daher, dass er keinen macht; gern leichtes Ruhrgebiet, nie Comedy | 16 | 429 |
+| NELE (`nele`) | 31, Frau | wach, warm, erst müde-fröhlich, dann immer leiser | 14 | 386 |
 | DER FALSCHE KOLLEGE (`timo20`) | 35, Mann | freundlicher Ruf von unten, ganz normal, genau das ist das Schlimme | 1 | 28 |
-| TIMO (`timo0`) | 24, Mann | jung, atemlos, Panik; **andere Stimme** als der falsche Kollege | 1 | 18 |
+| TIMO (`timo0`) | 26, Mann | jung, atemlos, Panik; **andere Stimme** als der falsche Kollege | 1 | 18 |
 
 **Ein Durchgang: 861 Zeichen** ohne Regie-Wörter. Nele und der Möbelpacker bleiben beim „Sie“.
 
@@ -71,7 +71,7 @@ S = Sammlung `zentrale/sounds` im privaten Repo, H = Horror-Sammlung `klaenge/` 
 | E5 | 0:20,9 | **Radio weg**, `spannung_teppich_1` | H | 14 % | hier kippt es; der Teppich geht vor jedem Schreck ganz weg |
 | E6 | 0:24,3 | `alltag-tuer_auf`, dann `alltag-tuer_aus_angeln` leise | S | 60 % | die schmale Tür geht auf |
 | E7 | 0:28,2 | dasselbe Lied, blechern und leise | – | 18 % | das zweite Radio (Hinweis nur zum Hören) |
-| E8 | 0:35,0 | `alltag-wusch_leise` oder `alltag-stoff_wolle` | S | 25 % | die Kamera fährt am Regal weiter |
+| E8 | 0:35,0 | `alltag-stoff_wolle` | S | 25 % | die Kamera fährt am Regal weiter |
 | E9 | 0:39,0 | `schlag_tief` | H | 40 % | das leere Fach |
 | E11 | 0:43,6 | `mensch-herzschlag_handy` | S | 30 % | das Auge im Loch |
 | E11 | 0:46,1 | `alltag-kiste_rollt` ganz leise, von links nach rechts wandernd | S | 30 % | **der Schatten mit Mütze und Sackkarre**, keiner im Film hört es |
@@ -80,7 +80,7 @@ S = Sammlung `zentrale/sounds` im privaten Repo, H = Horror-Sammlung `klaenge/` 
 | E14 | 0:54,9 | **Stille**, dann `schlag_tief` nach „ausgezogen“ | H | 50 % | der Satz muss allein stehen |
 | E15 | 0:59,3 | `alltag-papier_schwer` | S | 45 % | sie hebt den Block auf |
 | E16–17 | 1:02,0 | `geigen_steigen_1` sehr leise | H | 18 % | steigt bis zu „Zweiundzwanzig“ in E18 |
-| E18 | 1:13,6 | **Stille, 0.9 s** | – | – | kein Herz, kein Radio |
+| E18 | 1:13,6 | **Stille, 0,9 s** | – | – | kein Herz, kein Radio |
 | E19 | 1:14,4 | der Ruf von unten, dazu `schreck_schlag_1` | H | **105 %** | **1. Schreck:** jemand ruft die Zahl zu Ende |
 | E20 | 1:17,1 | `raum-einkaufsstrasse` sehr leise | S | 12 % | draußen ist ein ganz normaler Tag |
 | E20 | 1:19,4 | `alltag-waggontuer_schiebt`, `alltag-autotuer_zu`, `geigen_reissen_1` | S, H | **115 %** | **2. Schreck:** die Klappe kracht herunter |
@@ -89,7 +89,7 @@ S = Sammlung `zentrale/sounds` im privaten Repo, H = Horror-Sammlung `klaenge/` 
 | E23 | 1:26,9 | `110-freizeichen` im Takt | S | 40 % | sein Anruf |
 | E24 | 1:30,0 | `alltag-handy_vibriert`, dumpf, von hinten | S | 45 % | **es klingelt hier oben** |
 | E25 | 1:32,7 | `alltag-handy_vibriert` lauter, auf Holz | S | 70 % | wir kommen näher |
-| E26 | 1:36,3 | **alles weg, 1.5 s wirklich nichts** | – | – | das Licht im Spalt geht aus |
+| E26 | 1:36,3 | **alles weg, 1,5 s wirklich nichts** | – | – | das Licht im Spalt geht aus |
 | E27 | 1:37,8 | `schreck_schlag_2`, `geigen_reissen_2`, `schrei_verzerrt_2`, `reel-bass_einschlag`, `reel-metall_anstieg` | H, S | **140 %** | **3. Schreck, der lauteste im Film:** die Matratze fliegt hoch |
 | E27 | 1:38,7 | `alltag-klebeband`, ein Ruck | S | 90 % | er reißt das Band ab |
 | E27 | 1:40,8 | mit „zweit!“ hart abreißen | – | – | kein Nachklang, der Film springt auf Sekunde 0 zurück |
