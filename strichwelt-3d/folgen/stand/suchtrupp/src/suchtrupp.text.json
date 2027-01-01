@@ -1,0 +1,81 @@
+{
+ "titel": "Alle suchen einen MANN. Er hilft MIT. Er ist es SELBST",
+ "thema": "Bruno (gutmütig, verschlafen) hilft bei der Suche nach einem Vermissten. Dazu seine Frau Gerti, Kommissar Falk (streng) und ein Suchhund, der es als Einziger weiß.",
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 0.9,
+ "held": {
+  "besetzung": {
+   "held": {
+    "krawatte": null,
+    "fliege": null,
+    "bart": "schnauzer",
+    "brille": null,
+    "haar": "glatze",
+    "haarfarbe": "#6b4a2f",
+    "kleidung": "strickjacke",
+    "farbe": "#e0a526",
+    "hose": "#4b5a3c"
+   }
+  }
+ },
+ "fakten": "Echt: Türkei, Provinz Bursa, Ende September 2021: Ein Mann half mehrere Stunden bei der Suche nach einem Vermissten, bis sein eigener Name gerufen wurde (npr.org, bbc, snopes.com). Er sagte danach, man habe ihm zuerst nicht geglaubt. Bruno, Gerti, Kommissar Falk und das Ende sind erfunden. Kein Alkohol im Film, Bruno ist nur eingeschlafen.",
+ "saetze": [
+  {
+   "text": "Fünfzig Leute suchen diesen Mann im Wald. Und er sucht fleißig mit!",
+   "enno": "[amused] FÜNFZIG Leute suchen DIESEN Mann im Wald. [laughs] Und er sucht fleißig MIT!",
+   "bild": "Bild 1: Suchplakat mit Brunos Gesicht groß an einem Baum, direkt daneben Bruno selbst mit Taschenlampe, schaut eifrig in die falsche Richtung. Hinter ihm eine Kette von Lichtern. Haken-Schrift 2 s: ER MERKT ES NICHT."
+  },
+  {
+   "text": "Gestern Abend war Bruno noch beim Grillfest. Nur kurz in den Wald. Nur kurz hinsetzen. Und weg war er. Eingeschlafen.",
+   "enno": "[calmly] Gestern Abend war Bruno noch beim GRILLFEST. Nur kurz in den Wald. Nur kurz HINSETZEN. [whispers] Und weg war er. EINGESCHLAFEN.",
+   "bild": "Warmes Abendlicht, Lichterkette, Bruno geht gähnend zwischen die Bäume, lehnt sich an einen Stamm, rutscht hinunter. Ein Igel deckt ihn mit einem Blatt zu."
+  },
+  {
+   "text": "Seine Frau wartet. Mitternacht. Ein Uhr. Zwei Uhr. Dann ruft sie die Polizei.",
+   "enno": "[tense] Seine Frau wartet. MITTERNACHT. Ein Uhr. ZWEI Uhr. Dann ruft sie die POLIZEI.",
+   "bild": "Gerti am Fenster, mit jeder Uhrzeit eine andere Haltung und näher, die Wanduhr springt, am Ende Telefonhörer in der Fingerhand."
+  },
+  {
+   "text": "Um fünf wacht Bruno auf. Überall Lampen, Hunde, Rufe! „Was ist denn hier los?“ „Ein Mann ist verschwunden!“ Der arme Kerl! Klar hilft er mit.",
+   "enno": "[shocked] Um fünf wacht Bruno auf. Überall Lampen, HUNDE, Rufe! „Was ist denn HIER los?“ „Ein Mann ist VERSCHWUNDEN!“ [compassionately] Der ARME Kerl! Klar hilft er mit.",
+   "bild": "Lichtkegel streifen durch Nebel, Bruno mit Blatt auf dem Kopf reißt die Augen auf. Ein Helfer drückt ihm eine Lampe in die Hand, Bruno legt die Hand aufs Herz."
+  },
+  {
+   "text": "Er schaut hinter jeden Baum. Er verteilt sogar Kaffee. Stundenlang! Nur der Suchhund schaut ihn ganz komisch an.",
+   "enno": "[excited] Er schaut hinter JEDEN Baum. Er verteilt sogar KAFFEE. Stundenlang! [whispers] Nur der SUCHHUND schaut ihn ganz komisch an.",
+   "bild": "Schnelle kleine Gags: Bruno schaut in einen Hasenbau, unter einen Hut, in eine Thermoskanne. Der Hund schnüffelt an Gertis Socke, schnüffelt an Bruno, schaut in die Kamera."
+  },
+  {
+   "text": "Dann ruft einer laut in den Wald: „Bruno! Bruno Kleinschmidt!“ Bruno bleibt stehen. Moment. Das bin ja ich!",
+   "enno": "[suspenseful] Dann ruft einer laut in den Wald: [shouting] „BRUNO! Bruno KLEINSCHMIDT!“ [whispers] Bruno bleibt stehen. Moment. Das bin ja ICH!",
+   "bild": "Stärkster Moment, 4 bis 5 s: Alle laufen weiter, nur Bruno steht. Kamera langsam um ihn herum, hinter ihm taucht sein eigenes Plakat auf. Atem in der kalten Luft.",
+   "pause": 0.9
+  },
+  {
+   "text": "„Ich bin hier!“, ruft er. „Pssst“, zischt der Kommissar. „Wir suchen gerade!“ Keiner glaubt ihm!",
+   "enno": "[excited] „Ich bin HIER!“, ruft er. [annoyed] „PSSST“, zischt der Kommissar. „Wir SUCHEN gerade!“ [laughs] KEINER glaubt ihm!",
+   "bild": "Bruno hält sein Gesicht neben das Plakat und zieht dieselbe Grimasse. Kommissar Falk schaut Plakat an, Bruno an, schüttelt den Kopf, schiebt ihn zur Seite."
+  },
+  {
+   "text": "In der Türkei ist das wirklich einem Mann passiert. Er hat sich stundenlang selbst gesucht.",
+   "enno": "[curious] In der TÜRKEI ist das wirklich einem Mann passiert. [dryly] Er hat sich STUNDENLANG selbst gesucht.",
+   "bild": "Höchstens 4 s, mitten in Handlung: anderer Wald, Morgennebel, ein Mann in grüner Jacke zeigt auf sich selbst, zwei Helfer laufen links und rechts an ihm vorbei."
+  },
+  {
+   "text": "Erst seine Frau erkennt ihn. Sie drückt ihn ganz fest. Und dann gibt es Ärger. Alle zählen noch einmal durch. Einer fehlt. Der Kommissar! Bruno knipst die Lampe an. „Ich helfe mit!“",
+   "enno": "[relieved] Erst seine FRAU erkennt ihn. Sie drückt ihn ganz fest. [dryly] Und dann gibt es ÄRGER. Alle zählen noch einmal durch. [suspenseful] EINER fehlt. Der KOMMISSAR! [amused] Bruno knipst die Lampe an. „Ich helfe MIT!“",
+   "bild": "Gerti umarmt ihn, dann Zeigefinger. Sonnenaufgang, Reihe der Helfer, eine Lücke mit Fußspuren. Letztes Bild: Brunos Gesicht neben einem neuen Plakat mit dem Kommissar, Lampe an, wie Bild 1. Ganz hinten läuft der Kommissar verloren durchs Bild."
+  }
+ ],
+ "pruefung": {
+  "beweis": "Ali.Clips-Muster: Einer wirkt dumm, dann dreht es sich (Zug YT 352.000)",
+  "ein_satz": "Ein Mann sucht im Wald nach sich selbst",
+  "sekunde_0_bis_3": "Fünfzig Leute suchen diesen Mann im Wald. Und er sucht fleißig mit!",
+  "wendung": "Als er sich meldet, glaubt ihm keiner. Und dann fehlt der Kommissar",
+  "allein_stark": "ja, kein Teil davor oder danach",
+  "blickwinkel": "Wer alles richtig machen will, übersieht das Nächstliegende",
+  "ausloeser": "Klar werden: Der Zuschauer weiß es von Anfang an, die Figuren nicht"
+ }
+}
