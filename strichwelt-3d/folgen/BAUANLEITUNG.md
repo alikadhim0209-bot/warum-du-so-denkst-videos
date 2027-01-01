@@ -50,6 +50,8 @@ Kein git, kein Netz, kein ElevenLabs, nichts veroeffentlichen. Nur eigene Progra
 - Alle schauen genau in die Kameramitte. Nach einer Frage ein bis zwei Sekunden warten.
 - Nichts, was wie ein echter Anruf, eine Warnung oder ein Bedienfeld vom eigenen Handy des Zuschauers aussieht.
 
+- Flaechen nie genau aufeinander legen (gleiche Hoehe oder Tiefe): sie flackern. Immer mindestens 0,01 versetzen. Steht in der Pruefung etwas unter Aussetzer, diese Bilder einzeln ansehen.
+- Kleine Aenderung an einer einzigen Stelle: ablegen, dann `werkzeug/teil_neu.sh KURZ ERSTES_BILD LETZTES_BILD` statt alles neu zu rechnen.
 - Testskripte und Testbilder immer in einen eigenen Unterordner des Scratchpads legen (Name = Kuerzel), nie direkt hinein: andere Helfer arbeiten gleichzeitig.
 
 ## Bericht an mich (kurz, hoechstens 200 Woerter)
