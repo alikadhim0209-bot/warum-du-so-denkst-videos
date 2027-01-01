@@ -10,7 +10,7 @@ Ort: Vorraum der erfundenen BANK AM ECK, Abend, innen warm, draußen blaue Dämm
 ## Anschluss
 | Ding | 1–15 | 16–20 |
 |---|---|---|
-| Mann | brauner Mantel, dunkler Hut mit rotem Band, Haut rosig, rotes Gesichtsgrinsen; aus der rechten Tasche (im Bild) schaut nur eine weiße Ecke (Hinweis) | gleiche Kleidung, Haut weiß, Hut schief, Kassenzettel hängt ganz heraus |
+| Mann | brauner Mantel, dunkler Hut mit rotem Band, Haut rosig, rotes Gesichtsgrinsen; aus der rechten Tasche (im Bild) schaut nur eine weiße Ecke (Hinweis) | gleiche Kleidung, Haut weiß, Hut schief, bis „Fernseher“ nur die weiße Ecke, dann rutscht der Kassenzettel heraus |
 | Putzfrau | rotes Kopftuch, blaues Kleid, helle Schürze mit Herz, gelber Eimer | gleich, Umschlag in der Hand |
 | Geld | 20 Hunderter in beiden Händen, nur in 6 zweimal zehn | wieder ein Bündel |
 | Leuchtkästen über der Tür | @tradinggoat22 / 22 und BANK AM ECK | in 20 klappen sie um |
