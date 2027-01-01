@@ -25,15 +25,14 @@ def oberteil(f, farbe, ab, tief=.52, arm='lang'):   # Kleid-Oberteil aus der Koe
 def mara():
     f = Figur(dict(id='k1_souffleuse.mara', name='Mara', kopf=1.05, makro=dict(gender=0, age=.47, muscle=.44, weight=.36, height=.56), farben=dict(ringstark=0))); sprossen(f)
     f.striche_gesicht().augen(weiss='#f7f2ec', licht=.115).mund(zahn='#f7f3ea'); f.haar(dict(weich=1, welle=.10, schwung=.55, stirn=33, pony=30, seite=-14, hinten=-42, langvorn=1.15, lang=1.15, farbe='#3a211a', breite=9, wild=.55, scheitel=-24, dicke=.13, bausch=.35, reihen=4, kante=.35))
-    strumpf(f, '#2a1a22'); f.kleid('shoes01', ['#241018'], lift=.02); oberteil(f, WEIN, .075); rock(f, 2.9, .42, WEIN, falten=.9, glatt=2); hy = f.g('Hips')[1]
+    strumpf(f, '#2a1a22'); f.kleid('shoes01', ['#241018'], lift=.02); f.huelle(lambda V: region(f, 'Hips', 'UpLeg', ab=.5), .03, WEIND, glatt=2, kante=.2); oberteil(f, WEIN, .075); rock(f, 2.9, .42, WEIN, falten=.9, glatt=2); hy = f.g('Hips')[1]
     f.huelle(lambda V: region(f, 'Hips', 'Spine', 'Spine1', ab=.5) & (abs(V[:, 1] - hy - 1.15) < .26), .125, WEIND, glatt=3, kante=.9)   # Guertel
     f.fertig(AUS + 'mara.glb')
 def bruno():
     f = Figur(dict(id='k1_souffleuse.bruno', name='Bruno', kopf=1.04, makro=dict(gender=1, age=.74, muscle=.50, weight=.68, height=.54), farben=dict(ringstark=0)))
-    f.striche_gesicht().augen(weiss='#efe8de', licht=.09).mund(zahn='#ebe2cc'); f.haar(dict(weich=1, stirn=52, pony=50, seite=0, hinten=-26, dicke=.07, farbe='#8b8681', reihen=3, breite=9, wild=.7, kante=.4, scheitel=14)); kurzbart(f, ['#9a948e', '#837d78', '#aaa49d', '#6f6a66'])
+    f.striche_gesicht().augen(weiss='#efe8de', licht=.09).mund(zahn='#ebe2cc'); f.haar(dict(weich=1, stirn=52, pony=50, seite=0, hinten=-26, dicke=.07, farbe='#67696f', reihen=3, breite=9, wild=.7, kante=.4, scheitel=14)); kurzbart(f, ['#9a948e', '#837d78', '#aaa49d', '#6f6a66'])
     f.kleid('toigo_wool_pants', ['#35332f']).kleid('shoes03', ['#2c211b']); ny = f.g('Neck')[1]; hy = f.g('Hips')[1]
-    f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', ab=.5) & (V[:, 1] < ny + .1) & (V[:, 1] > hy - .35), .17, '#34565e', glatt=6, falten=.04); kragenring(f, '#2b474e', .30, 0, .56, .70)
-    f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Shoulder', 'Hips', ab=.72) & (V[:, 1] < f.g('Neck')[1] - .30) & (abs(V[:, 0]) < 1.45) & (V[:, 1] > f.g('Hips')[1] - .1) & ((abs(V[:, 0]) > .30) | (V[:, 2] < 0)), .30, '#6b4a2c', glatt=4, falten=.02, weg=False, kante=.9)   # offene Lederweste
+    f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', 'Neck', ab=.5) & (V[:, 1] < ny + .44 + .2*(V[:, 2] < 0)) & (V[:, 1] > hy - .35), .17, '#34565e', glatt=6, falten=.04); kragenring(f, '#2b474e', .16, 0, .50, .62)
     f.fertig(AUS + 'bruno.glb')
 def lenz():
     f = Figur(dict(id='k1_souffleuse.lenz', name='Lenz', kopf=1.02, makro=dict(gender=0, age=.97, muscle=.30, weight=.14, height=.56), farben=dict(ringstark=0), strecken=dict(Neck=1.15, ForeArm=1.16, **{f'Hand{n}{i}': 1.42 for n in ('Index', 'Middle', 'Ring', 'Pinky') for i in (1, 2, 3)}, **{f'HandThumb{i}': 1.25 for i in (2, 3)})))
