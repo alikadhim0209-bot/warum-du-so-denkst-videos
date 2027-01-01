@@ -2,7 +2,7 @@
 import * as H from './pappe_hilfe.js';
 import { THREE, V, PI, klemm, weich, misch, stoss } from './pappe_hilfe.js';
 import { wache, schwein, muenze, DX, DY, DZ, TH } from './pappe_wache.js';
-const LACHER = [H.variante(H.KOLLEGE, { bart: 'voll', haarfarbe: '#5a3a26', augenringe: false, saat: 0.9 }), H.variante(H.KIM, { haar: 'dutt', haarfarbe: '#2c2630', saat: 2.2 }), H.KOLLEGE];
+const LACHER = [H.variante(H.KOLLEGE, { bart: undefined, haarfarbe: '#5a3a26', augenringe: false, saat: 0.9 }), H.variante(H.KIM, { haar: 'dutt', haarfarbe: '#2c2630', saat: 2.2 }), H.KOLLEGE];
 export const lacht = (t, k = 0) => { const w = Math.sin(t * 19 + k), q = Math.sin(t * 2.1 + k * 2); return { arme: 'aufbauch', neigung: 0.1 * q + 0.03 * w, versatz: [0, 0.012 * Math.abs(w)], kopfneig: 0.12 * q, nick: -0.25 + 0.06 * w, blinzeln: false, gesicht: { augen: 'strahlend', brauen: 'hoch', mund: w > -0.2 ? 'schrei' : 'grinsen' } }; };
 export function teil(plan) {
   const a = (w, n) => plan.an(w, n), t0 = a('Viel zu'), t1 = a('Also'), t2 = a('Kollegen') - 0.1, t3 = a('Die ganze');
