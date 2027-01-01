@@ -45,7 +45,7 @@ E = [
   'Ihr Gesicht. Eine halbe Sekunde steht alles darin. Dann lächelt sie, aber nur mit dem Mund. Sie dreht den Bildschirm weg, das Licht auf ihrem Gesicht verschwindet.',
   'Linke Hand schiebt den Bildschirm am Rand zur Seite.','Entsetzen, dann Maske','Bildschirmlicht wandert weg','alle Töne weg, Gelenk quietscht'),
  (2.3,0,'nah',[],'POLIZEI',
-  'Unter dem Tablett: Auf ihrem Schoß leuchtet ein Handy. Ein Finger im Handschuh tippt schnell und lautlos.',
+  'Unter dem Tablett: Auf ihrem Schoß leuchtet ein Handy. Ein Finger im Handschuh tippt schnell und lautlos: **Bitte kommen Sie leise.**',
   'Linke Hand hält das Handy, der rechte Zeigefinger tippt.','–','Handylicht auf dem grünen Kasack','ganz leises Tippen, Herz'),
  (4.3,0,'nah',[],'HERR BERGER WIRD SEIT DREI WOCHEN VERMISST.',
   'Sein Blick nach oben in die Lampe: **In der spiegelnden Mitte steht groß ihr Handy. Er liest Wort für Wort mit.** Groß, richtig herum.',

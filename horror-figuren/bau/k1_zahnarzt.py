@@ -90,7 +90,7 @@ class Riss:
 
 def gebissreihen(f):   # zweite und dritte Reihe hinter dem normalen Gebiss (fuer den Blick in den offenen Mund)
     L = [t for t in f.teile['mund'][:2]]; z0 = f.V[[493, 523, 474, 520]].mean(0)
-    for nr, (g, zu, h) in enumerate(((.84, .0, -.055), (.68, .0, -.105))):
+    for nr, (g, zu, h) in enumerate(((.84, .0, -.072), (.68, .0, -.140))):
         for t in L[:1]:
             V = t.V.copy(); ob = np.array([not (abs(t.M['kiefer'][i]).max() > 1e-6) for i in range(len(V))]) if t.M.get('kiefer') is not None else np.ones(len(V), bool)
             zm = V[:, 2].max(); V[:, 0] *= g; V[:, 2] = zm - .15*(nr + 1)*f.ks[2] - (zm - V[:, 2])*g; V[:, 1] += np.where(ob, h, -h*.8)*f.ks[1]
