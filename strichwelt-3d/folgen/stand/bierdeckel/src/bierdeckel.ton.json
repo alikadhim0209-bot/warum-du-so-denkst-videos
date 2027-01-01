@@ -2451,5 +2451,51 @@
 "dauer": 1.6,
 "aus": 0.5,
 "ende": true
+},
+{
+"wort": "Kasse",
+"nr": 2,
+"versatz": 0.75,
+"name": "effekt-flap",
+"laut": -14,
+"dauer": 2.4,
+"aus": 0.5
+},
+{
+"wort": "ganz",
+"nr": 4,
+"versatz": 0.1,
+"name": "alltag-stoff_jacke",
+"laut": -13
+},
+{
+"wort": "liegt",
+"nr": 2,
+"versatz": 0.25,
+"name": "effekt-swish",
+"laut": -12
+},
+{
+"wort": "Es",
+"nr": 8,
+"versatz": 0.2,
+"name": "alltag-uhr_tickt",
+"laut": -13,
+"dauer": 2.6,
+"aus": 0.5
+},
+{
+"wort": "bis",
+"nr": 1,
+"versatz": -0.3,
+"name": "alltag-ablegen_leicht",
+"laut": -12
+},
+{
+"wort": "alles",
+"nr": 5,
+"versatz": 0.1,
+"name": "alltag-papier_leicht",
+"laut": -12
 }
 ]

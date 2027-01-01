@@ -106,3 +106,6 @@ Die Zeilen 66, 68, 69, 70, 71, 74, 75 haben innen noch Schnitte an ihren Wörter
 - **Geld**: erfundene Scheine ohne Porträt, grün, großes „5 £“; Fremder 50 £ (gelber Scheck ohne Fleck); letzter Schein „1 £“ nagelneu.
 - **Linksverkehr**: Trecker fährt nach +x auf der vorderen Kante der Häuserseite.
 - Erstes und letztes Bild: selber Tresen/Gastraum, Nora prüft erst einen Bierdeckel und nimmt ihn sofort, am Ende prüft sie den echten Schein ewig.
+
+## Nachbesserung
+- 241 s: Gegenschuss hinter dem Zettelberg, Noras Gesicht wird groß. 248 s: Declans Hand fischt seinen Bierdeckel aus dem Berg. 253 s: Zeitraffer von hinter dem Schalter, Stapel wachsen, Fenster Herbst zu Winter. Zahl der Schnitte unverändert.
