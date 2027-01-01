@@ -1,0 +1,69 @@
+{
+ "stimme": "de-DE-nur-elevenlabs-enno",
+ "nachlauf": 1.1,
+ "held": {
+  "besetzung": {
+   "held": {
+    "haar": "lockig",
+    "haarfarbe": "#33221c",
+    "glanz": "#a98a78",
+    "kleidung": "hoodie",
+    "farbe": "#17a79c",
+    "innen": "#ffffff",
+    "hose": "#33415f",
+    "krawatte": null,
+    "fliege": null,
+    "bart": null,
+    "guertel": null,
+    "brille": null,
+    "brillensitz": "weg",
+    "saat": 0.9,
+    "gesicht": {
+     "augen": "offen",
+     "brauen": "normal",
+     "mund": "laecheln"
+    }
+   },
+   "dreh": 70,
+   "haar": 4
+  }
+ },
+ "saetze": [
+  {
+   "text": "Dieser Mann will ein Haus kaufen. Mit einer Büroklammer! Die Maklerin lacht so laut, dass ihr Hund umfällt.",
+   "enno": "[excited, conspiratorial] Dieser Mann will ein HAUS kaufen. [deadpan] Mit einer BÜROKLAMMER! [amused] Die Maklerin lacht SO laut, dass ihr HUND umfällt."
+  },
+  {
+   "text": "Also geht er tauschen. Büroklammer gegen einen Stift, der aussieht wie ein Fisch. Fisch gegen Türknauf. Türknauf gegen Campingkocher.",
+   "enno": "[cheerful, fast] Also geht er TAUSCHEN. Büroklammer gegen einen STIFT, der aussieht wie ein FISCH. Fisch gegen TÜRKNAUF. Türknauf gegen CAMPINGKOCHER."
+  },
+  {
+   "text": "Alle lachen ihn aus. Und alle tauschen. Denn jeder hat etwas, das bei ihm nur rumliegt.",
+   "enno": "[mocking] Alle LACHEN ihn aus. [surprised] Und alle TAUSCHEN. [warm] Denn jeder hat etwas, das bei ihm nur RUMLIEGT."
+  },
+  {
+   "text": "Kocher gegen Stromgenerator. Und immer so weiter. Irgendwann hat er einen ganzen Nachmittag mit einem Rockstar!",
+   "enno": "[energetic] Kocher gegen STROMGENERATOR. Und immer so WEITER. [building up] Irgendwann hat er einen ganzen Nachmittag mit einem ROCKSTAR!"
+  },
+  {
+   "text": "Und was macht er? Er tauscht ihn gegen eine Schneekugel. Alle schreien: „Bist du verrückt?“",
+   "enno": "[curious] Und was macht er? [incredulous] Er TAUSCHT ihn gegen eine SCHNEEKUGEL. Alle schreien: [shouting] „Bist du VERRÜCKT?“"
+  },
+  {
+   "text": "Aber er kennt jemanden, der Schneekugeln sammelt. Tausende! Und der hat etwas, das man nicht kaufen kann. Eine Rolle in einem Film!",
+   "enno": "[sly] Aber er KENNT jemanden, der Schneekugeln SAMMELT. [amazed] TAUSENDE! [secretive] Und der hat etwas, das man nicht KAUFEN kann. [excited] Eine ROLLE in einem FILM!"
+  },
+  {
+   "text": "Und genau die will eine kleine Stadt in Kanada. Unbedingt! Sie bietet dafür: ein Haus.",
+   "enno": "[excited] Und genau DIE will eine kleine Stadt in KANADA. UNBEDINGT! [slow, suspenseful] Sie bietet dafür: [triumphant] ein HAUS."
+  },
+  {
+   "text": "Vierzehn Mal getauscht. In einem Jahr. Das ist wirklich passiert!",
+   "enno": "[proud] VIERZEHN Mal getauscht. In EINEM Jahr. [emphatic] Das ist WIRKLICH passiert!"
+  },
+  {
+   "text": "Jetzt steht er vor seiner Haustür. Die Maklerin bringt den Vertrag. Drei lose Blätter, und es ist windig. „Haben Sie vielleicht eine Büroklammer?“",
+   "enno": "[calm, satisfied] Jetzt steht er vor SEINER Haustür. Die Maklerin bringt den VERTRAG. [amused] Drei LOSE Blätter, und es ist WINDIG. [embarrassed] „Haben Sie vielleicht eine BÜROKLAMMER?“"
+  }
+ ]
+}
