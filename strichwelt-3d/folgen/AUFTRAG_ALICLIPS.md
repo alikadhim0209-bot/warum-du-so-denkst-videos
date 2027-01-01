@@ -48,3 +48,11 @@ An den Boss (`send_message`), nie an Ali: fertig oder Frage. Fertig-Meldung höc
 - Eigenes Vorschaubild 1280 x 720: ein Gesicht, eine seltsame Sache, höchstens 4 Wörter, zwei klare Farben. Dazu Kapitelzeiten in `TEXTE.md`.
 - Der Film wird nie in Teile oder kurze Ausschnitte geschnitten (Ali, 1.1.2027).
 - In drei Etappen bauen und jede einzeln pushen: Kapitel Kalt auf bis 2, 3 bis 4, 5 bis 7.
+
+## Nur für den Sketch (KURZ = geraeusche)
+- Rund 14 Sekunden, ein eigenes deutsches Wohnzimmer, Kamera schräg von oben (Bild 4 und 7 ganz nah). Acht **harte Schnitte**, Zeiten unter `akte` im Drehbuch. Hier gelten die Regeln zu 70 Sekunden und Platzhalter mit `--ziel 72` nicht: nur der eine Satz wird gesprochen, danach `nachlauf`.
+- Die Zeiten ab Bild 2 sind feste Sekunden. Bild 1 endet frühestens 0,9 s nach dem letzten gesprochenen Wort: ist die echte Stimme länger, rutscht alles gleich weit nach hinten.
+- Oben die ganze Zeit der Titel „Geräusche, die JEDER kennt“, darunter ein kleiner eigener Abspielbalken mit dem deutschen Dateinamen. Der Balken läuft in jedem Bild einmal durch. Nicht wie eine echte App aussehen lassen, Platz für die Knöpfe der Handy-Apps freihalten. Keine weiteren Untertitel.
+- Ein Geräusch sitzt bildgenau auf einer Bewegung, die Figur reagiert sofort und übertrieben (Anlauf, Ausschlag, Nachschwingen).
+- Alle acht Geräusche kommen neu von ElevenLabs, sobald das bezahlte Konto da ist (`elevenlabs_prompt`). Bis dahin stille Stellen mit fester Zeit vorbereiten, Dateien heißen wie `dateiname`. Keine Dateien aus dem Netz.
+- Wasserzeichen zweimal reicht (Plakat an der Wand, Kissen).
