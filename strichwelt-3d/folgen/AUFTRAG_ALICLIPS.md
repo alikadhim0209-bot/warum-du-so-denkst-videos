@@ -1,0 +1,42 @@
+# Auftrag: ein Stickman-Kurzfilm für Ali.Clips (ab 1.1.2027)
+
+Ein Chat = ein Film. KURZ steht in deinem Auftrag, das Drehbuch in `neue_geschichten/KURZ.text.json` (Text, Sprechfassung „enno“, Bildidee je Satz, geprüfte Fakten). Text nicht ändern; ist etwas falsch, den Boss fragen.
+
+## Zuerst lesen (nur das)
+`KIT.md`, `REGIE.md`, `KAMERA.md` (Absatz vom 29.12. geht vor), `BEWEGUNG.md`, `PHYSIK.md`, `stand/pudding/KAMERAPLAN.md` und `stand/pudding/src/pudding_2.js` als Muster. Die `doc_*.md` nur nach Stichwort. Im Repo Claude-AI, Branch `claude/bold-cerf-z1u105` (per `gh api`): `zentrale/vorbild/stickman-kino.md`, `zentrale/watchtime.md`, `zentrale/lernen.md`. Ist das nicht erreichbar, weiter mit dem, was hier steht.
+
+## Was entsteht
+1080 x 1920, 30 Bilder je Sekunde, rund 70 bis 75 Sekunden, fertig gebaute Szenen mit Geräuschen und einer **halb so großen Vorschau**. Der fertige große Film wird erst gerechnet, wenn die echte Stimme da ist (die Szenen hängen an den Wörtern und wandern dann mit).
+- Stimme: nur ElevenLabs, und die gibt es gerade nicht. Zum Bauen den Platzhalter nehmen: `cd arbeit/KURZ/ton && python3 stimme_ersatz.py ../src/KURZ.text.json --ziel 72` (braucht `espeak-ng`, mit apt-get). **Nie ein Video mit dem Platzhalter als fertig melden.** Nichts kaufen, keine andere Stimme.
+- Geräusche und Musik: nur aus `ton/sounds/`, dazu passende aus `film3d/` (dort auch alles ElevenLabs). Was fehlt, als Liste melden, nichts erzeugen.
+
+## Bild
+- Flache Strichfiguren in einer sehr detailreichen 3D-Welt, Schatten auf Boden und Dingen, warmes Seitenlicht, Dunst in der Ferne. Eine kräftige Farbe nur für das wichtigste Ding.
+- 17 bis 21 Einstellungen je Minute, meist 2 bis 3 s, der stärkste Moment 5 bis 6 s. Jede Einstellung genau eine weiche Kamerafahrt, jedes Mal eine andere Größe (weit, nah, von oben, am Boden).
+- Bild 1: Figur mit Gesicht mitten in der Handlung, sofort Ton und Stimme, kein schwarzes Bild. Haken-Schrift höchstens 2 s, nicht über dem Gesicht.
+- In jeder Einstellung bewegt sich immer etwas. Keine Standbilder, alle 3 Sekunden etwas Neues.
+- Einmal im Film darf die Zeit anhalten, während die Kamera um den stärksten Moment fährt (Teilchen treiben weiter).
+- Aufgeschnitten erklären: ein Zug in die Erde, ins Schiff oder in den Schlauch.
+- Hände greifen richtig, nichts geht durch Gegenstände, Füße rutschen nicht, Mund bewegt sich zur Stimme, Gesichter zeigen Gefühl. Wasser, Feuer, Rauch nach `PHYSIK.md`. Tiere haben ein eigenes Skelett und laufen richtig.
+- Untertitel verdecken nie Zahlen, Schilder, Hände. Zahl im Bild = gesprochene Zahl, im selben Moment. Die Handlung passiert genau auf ihrem Wort.
+- Anschluss: Kleidung, Ort, Licht, Gegenstände bleiben von Einstellung zu Einstellung gleich.
+- Wasserzeichen als Teil der Welt (Shirt, Plakat, Laster, Rettungsring): oben `@alis.clips_22`, darunter `22`. Einmal in den ersten 5 s, einmal in der Mitte, einmal im stärksten Moment, mindestens zwei verschiedene Gegenstände, nie gespiegelt, nie im Weg.
+- Ende direkt nach der Pointe, letztes Bild passt zum ersten, höchstens 1 s Nachlauf, kein schwarzes Bild.
+- Keine echten Marken, keine echten Personen, keine Waffen, keine toten Tiere, kein Blut.
+
+## Ton
+Etwa alle 3 bis 4 Sekunden ein deutliches Geräusch genau auf dem Bild, schwere Dinge in drei Schichten, vor dem Höhepunkt ansteigen, kurz fast still, dann der Schlag. Leises Bett je Ort. Die Musik wechselt mit der Geschichte und bleibt unter der Stimme. Ganze Mischung um −14 LUFS, Spitze höchstens −1 dBTP.
+
+## Ablauf
+1. `bash werkzeug/neue_folge.sh KURZ` (übernimmt das Drehbuch), Platzhalter-Stimme, `KAMERAPLAN.md` schreiben. **Den Plan nicht zur Freigabe schicken, gleich bauen.**
+2. Bauen in `arbeit/KURZ/src/KURZ_1.js` … Neue Tiere, Schiffe, Wasser, Feuer in `KURZ_hilfe.js`. Vorhandene Baukasten-Dateien nicht ändern.
+3. Je Einstellung Testbogen ansehen (`neue_folge.sh KURZ bild`), höchstens zwei Runden. Handgriffe und der stärkste Moment einmal groß ansehen.
+4. `neue_folge.sh KURZ ton`, `ablegen`, `render_folge.sh KURZ vorschau de`. Läuft im Hintergrund, nach 2 Stunden neu starten, fertige Bilder bleiben.
+5. `standbild_pruefen.sh`, einmal den ganzen Film als Bogen (alle 2 s) ansehen, Schnelltest aus `watchtime.md`. Genau eine Verbesserungsrunde.
+6. Dazu: `stand/KURZ/TEXTE.md` mit Titel, Beschreibung (sagt, was erfunden und was echt ist), erstem Kommentar, und ein Titelbild `stand/KURZ/titelbild.jpg` (1080 x 1920, höchstens 4 Wörter, Gesicht groß, zwei klare Farben).
+
+## Sichern
+Nur eigene Dateien, Branch `claude/hopeful-thompson-dj65m5`, oft und klein: `stand/KURZ/`. Beim Klonen klein bleiben: `git clone --depth 1 --filter=blob:none --sparse --branch claude/hopeful-thompson-dj65m5 …` und `git sparse-checkout set strichwelt-3d` (bei Bedarf einzelne Ordner aus `film3d` dazu). **Keine Bilder, keine Vorschau-Filme ins Repo** (es ist fast voll). Bei Ablehnung holen, zusammenführen, neu pushen, nie erzwingen.
+
+## Melden
+An den Boss (`send_message`), nie an Ali: fertig oder Frage. Fertig-Meldung höchstens 8 Zeilen: Länge, Prüfwerte, `Watchtime: x von 6`, schwächste Stelle, fehlende Geräusche, `Gelernt: Fehler -> so von Anfang an` (höchstens 3), Commit. Die Vorschau mit SendUserFile im eigenen Chat zeigen.
