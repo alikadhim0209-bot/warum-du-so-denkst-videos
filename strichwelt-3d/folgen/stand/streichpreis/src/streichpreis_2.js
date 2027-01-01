@@ -22,7 +22,7 @@ const nacht = (plan) => ({ id: 'nacht', ab: plan.an('Denn') - 0.14, bau(R, plan,
       [tM, [[tM, [1.95, 1.0, 2.7], [2.2, 1.36, 0.1], 44], [tT, [2.02, 1.08, 2.2], [2.22, 1.4, 0.1], 44]]],
       [tT, [[tT, [SCH[0] - 0.3, 1.76, 1.72], [SCH[0] + 0.02, 1.66, -0.3], 42], [tF, [SCH[0] - 0.16, 1.74, 1.6], [SCH[0] + 0.03, 1.66, -0.3], 42]]],
       [tF, [[tF, [SCH[0] + 0.15, 1.45, 3.0], [SCH[0] + 0.24, 1.42, -0.3], 46], [T, [SCH[0] + 0.25, 1.35, 3.6], [SCH[0] + 0.34, 1.32, -0.3], 46]], { schlag: 0.7 * stoss(t, tE, 0.35, 9) }]], t);
-    const schr = i < 2 ? 0 : i === 2 ? klemm((t - tT) / (tF - tT - 0.06)) : 1, str = i < 3 ? 0 : weich(tE, tE + 0.22, t); o.schild.mal({ schrift: schr, strich: str, stern: i < 3 ? 0 : 1 });
+    const schr = i < 2 ? 0 : i === 2 ? klemm((t - tT) / (tF - tT - 0.06)) : 1, str = i < 3 ? 0 : weich(tE, tE + 0.22, t); o.schild.mal({ klein: false, schrift: schr, strich: str, stern: i < 3 ? 0 : 1 });
     const s = Math.sin(t * 2.4); let hr, hl;
     if (i === 0) { const u = klemm((t - t0) / (tM - t0)), x = misch(2.55, 2.0, u); ver.g.position.set(x, 0, 0.25); const p = new V(x - 0.42, 1.0 + 0.04 * s, 0.5), z = new V(misch(2.0, 1.1, u) + 0.3 * Math.sin(t * 3.1), 1.35 + 0.15 * Math.sin(t * 2.3), -0.3); leuchte(p, z); st.visible = false;
       ver.zeige({ haltung: 'geht', beine: 'schleicht', laufphase: -x / 0.7, nach: -1, schaut: Math.sin(t * 4.2) > 0.3 ? cam : z, hand: { l: { ziel: p, vor: true, form: 'faust' } }, arme: { r: 'haelthoch' }, haelt: { r: H.stiftHand }, neigung: 0.1, gesicht: { augen: 'halb', brauen: 'frech', mund: 'grinsen' } }, cam, t); return ende(); }
