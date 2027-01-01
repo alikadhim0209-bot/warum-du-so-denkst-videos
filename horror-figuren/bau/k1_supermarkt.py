@@ -19,7 +19,7 @@ def frau():
     # Kittel ohne Aermel, weinrot, mit Knopfleiste
     hy, ny = f.g('Hips')[1], f.g('Neck')[1]; ru = region(f, 'Hips', 'Spine', 'Spine1', 'Spine2', 'Shoulder', 'LeftUpLeg', 'RightUpLeg', 'Arm', ab=.45); sch = abs(f.g('LeftArm')[0])
     hals = lambda V: (V[:, 1] > ny - .95 + 1.15*abs(V[:, 0])) & (V[:, 2] > 0)
-    f.huelle(lambda V: ru & (V[:, 1] > hy - .95) & (V[:, 1] < ny + .12) & (abs(V[:, 0]) < sch + .42) & ~hals(V), .36, '#7d1f31', glatt=7, falten=.035, weg=False); kragenring(f, '#e4dfd2', .30, 26, .56, .70); f.fertig(AUS + 'frau.glb')
+    f.huelle(lambda V: ru & (V[:, 1] > hy - .95) & (V[:, 1] < ny + .12) & (abs(V[:, 0]) < sch + .42) & ~hals(V), .36, '#7d1f31', glatt=7, falten=.035, weg=False); kragenring(f, '#e4dfd2', .24, 24, .52, .60); f.fertig(AUS + 'frau.glb')
 def du():
     f = Figur(dict(id='k1.supermarkt.du', name='Du', kopf=1.0, makro=dict(gender=1, age=.50, muscle=.5, weight=.42, height=.56), farben=dict(haut='#dcae8d', rosig=.7, nagel='#dca58f', ringstark=0)))
     f.striche_gesicht().augen().mund(); f.kleid('toigo_wool_pants', ['#34507a']).kleid('shoes01', ['#9aa0a6', '#e8e6df']).kleid('toigo_fisherman_sweater', ['#2f5a3c'], lift=.03, falten=.04); f.fertig(AUS + 'du.glb')
