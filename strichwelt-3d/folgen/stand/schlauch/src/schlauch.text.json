@@ -54,18 +54,13 @@
    "bild": "Stärkster Moment, 5 bis 6 s: Blick genau auf Wasserhöhe, außen braune Flut mit Treibholz, innen trockener Rasen. Ein Baumstamm rammt den Schlauch, er beult ein, federt zurück, hält. Einmal Zeit anhalten und um die Kante fahren."
   },
   {
-   "text": "Wie geht das? Wasser ist schwer! Der volle Schlauch wiegt mehr als hundert Tonnen.",
-   "enno": "[curious] Wie GEHT das? Wasser ist SCHWER! [amazed] Der volle Schlauch wiegt mehr als HUNDERT Tonnen!",
-   "bild": "Aufgeschnitten: Querschnitt durch den Schlauch, Waage mit zwanzig Elefanten auf der anderen Seite, genau im Gleichgewicht."
+   "text": "Kalle schiebt mit aller Kraft. Nichts. „Über hundert Tonnen Wasser“, sagt Tom. „Schieb ruhig.“",
+   "enno": "[annoyed] Kalle SCHIEBT mit ALLER Kraft. [dryly] NICHTS. [calmly] „Über HUNDERT Tonnen Wasser“, sagt Tom. [mischievously] „SCHIEB ruhig.“",
+   "bild": "Regennacht, Kalle bis zur Hüfte im Wasser stemmt sich mit beiden Händen und der Schulter gegen den Schlauch, Füße rutschen weg, Tom sitzt obendrauf."
   },
   {
-   "text": "Und innen stecken zwei Schläuche nebeneinander. Will der eine wegrollen, hält ihn der andere fest.",
-   "enno": "[curious] Und INNEN stecken ZWEI Schläuche nebeneinander. Will der eine WEGROLLEN, [excited] hält ihn der andere FEST!",
-   "bild": "Querschnitt weiter: zwei runde Schläuche mit Pfeilen, beide wollen sich drehen, reiben gegeneinander und blockieren."
-  },
-  {
-   "text": "In Texas hat ein Mann so wirklich sein Haus gerettet. Auch ihn haben alle ausgelacht.",
-   "enno": "[amazed] In TEXAS hat ein Mann so WIRKLICH sein Haus gerettet! [dryly] Auch ihn haben ALLE ausgelacht.",
+   "text": "In Texas hat ein Mann so wirklich sein Haus gerettet.",
+   "enno": "[amazed] In TEXAS hat ein Mann so WIRKLICH sein Haus gerettet!",
    "bild": "Aus der Luft: brauner See bis zum Horizont, mittendrin ein Haus auf einer grünen trockenen Insel. Eigenes Haus, kein Nachbau."
   },
   {
@@ -73,5 +68,12 @@
    "enno": "[calmly] Am Morgen ist die Straße ein SEE. Nur Toms Rasen ist TROCKEN. [amused] Da paddelt KALLE vorbei, in der BADEWANNE. [compassionately] „Hast du noch SO einen Schlauch?“ [mischievously] Tom GRINST. [calmly] „Klar. ZWANZIG Euro. [laughs] Der ZENTIMETER!“",
    "bild": "Morgensonne, Spiegelung. Tom im Liegestuhl, Füße hoch. Kalle paddelt mit einer Bratpfanne. Letztes Bild: Kalles Gesicht."
   }
- ]
+ ],
+ "pruefung": {
+  "beweis": "Zug (YT 352.000): einer wirkt dumm, am Ende hatte er recht",
+  "ein_satz": "Er hält Hochwasser mit noch mehr Wasser auf",
+  "sekunde_0_bis_3": "Das Hochwasser kommt. Und dieser Mann holt noch mehr Wasser! Er pumpt es in einen Riesenschlauch, einmal rund um sein Haus.",
+  "wendung": "Das Wasser selbst ist die Mauer, und der Spötter muss bei ihm kaufen",
+  "allein_stark": "ja, kein Teil davor oder danach"
+ }
 }
