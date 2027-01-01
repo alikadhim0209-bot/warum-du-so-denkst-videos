@@ -14,7 +14,9 @@ for b in P['T']:
         alt=b['k']
         if KAP.get(alt):O.append(dict(typ='kap',t=KAP[alt],a=round(b['t']+.35,3),b=round(b['t']+min(3.6,d-.1),3),y=880 if b['s']=='foto' and 0 else 250))
     for o in b['p'].pop('ov',[]):
-        o=dict(o);o['a']=round(b['t']+o['a'],3);o['b']=round(b['t']+min(o['b'],d-.05),3)
+        o=dict(o)
+        if isinstance(o['a'],str):o['a']=b['w'][b['x'].split().index(o['a'])][0]-.1;o['b']=min(o['b'],o['a']+3.4)  # Wort statt Sekunde: haengt an der Stimme
+        o['a']=round(b['t']+o['a'],3);o['b']=round(b['t']+min(o['b'],d-.05),3)
         if o['b']-o['a']>.6:O.append(o)
         else:print('ENTFAELLT, Szene zu kurz:',b['t'],o)
 for b in P['T']:

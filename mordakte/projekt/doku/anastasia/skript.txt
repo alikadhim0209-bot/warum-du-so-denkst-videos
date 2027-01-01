@@ -36,7 +36,7 @@
 [curious] Die Nachricht erreicht russische Flüchtlinge in Berlin. ^Und dann kommt eine Frau, die es wissen muss: Baronin Buxhoeveden. ^Sie war Hofdame der Zarin. Sie hat Tatjana jahrelang gesehen.
 @foto {"f":"standart","c":"Die Baronin mit den Zarentöchtern","c2":"Auf der Zarenjacht, 1912","zz":0.1}
 [calm] Hier ist sie auf der Jacht des Zaren, zusammen mit den Mädchen.
-@3d {"f":"klinik","m":"baronin","ab":8,"dd":16,"amb":"raum","ov":[{"typ":"haken","z":["ZU KLEIN"],"a":4.4,"b":7.6,"y":420,"s":170}],"kk":[{"w":18,"n":0.72}]}
+@3d {"f":"klinik","m":"baronin","ab":8,"dd":16,"amb":"raum","ov":[{"typ":"haken","z":["ZU KLEIN"],"a":"ZU","b":12,"y":420,"s":170}],"kk":[{"w":18,"n":0.72}]}
 [tense] Die Unbekannte sagt kein Wort. ^Die Baronin sieht genau hin, und ihr Urteil ist hart: Für Tatjana ist sie viel ZU KLEIN. [flat] Das ist keine Zarentochter.
 @foto {"f":"anna1922","c":"Die Unbekannte","c2":"1922","zz":0.16,"kk":[{"f":"otma1914","z":1.5,"x":0.9,"c":"Die Kleinste: Anastasia","c2":"1914, rechts im Bild"}]}
 [building] Damit wäre die Geschichte eigentlich zu Ende. Aber jetzt passiert etwas Seltsames. [surprised] ^Statt aufzugeben, sagen ihre Unterstützer: Gut, dann ist sie eben eine ANDERE. Die Kleinste der Schwestern. Anastasia.
@@ -44,15 +44,15 @@
 [curious] Ein russischer Baron nimmt sie bei sich auf. ^Und zum Abendessen kommt eine Dame, die sich unter falschem Namen vorstellt. ^In Wahrheit ist es Irene von Preußen, die Schwester der Zarin. Anastasias eigene Tante.
 @foto {"f":"irene","c":"Irene von Preußen","c2":"Schwester der letzten Zarin","zz":0.12}
 [low] Irene sagt später: Ich sah SOFORT, dass sie keine meiner Nichten sein konnte.
-@3d {"f":"essen","m":"weg","dd":10,"amb":"raum","kk":[{"w":12,"n":0.8},{"w":-14,"n":0.7}]}
-[tense] Und die Unbekannte? Sie steht auf und geht wortlos aus dem Zimmer. ^Ihre Anhänger sagen: Sie war beleidigt, weil ihre Tante sich verstellt hat. ^Ihre Gegner sagen: Sie hat sie gar nicht erkannt. [whispers] Wer hat recht?
+@3d {"f":"essen","m":"tafel","ab":4,"dd":16,"amb":"raum","kk":[{"w":-18,"n":0.72},{"w":-14,"n":0.55}]}
+[tense] Ist der Fall damit erledigt? Nein. ^Denn ihre Anhänger halten dagegen: Irene hat ihre Nichte zuletzt 1913 gesehen, neun Jahre vorher, als Kind. [whispers] ^Würdet ihr jemanden nach neun Jahren sicher wiedererkennen?
 ===
 ## fuesse | Die Füße | b
 @3d {"f":"klinik","m":"fuesse","dd":18,"l":"SOMMER 1925","amb":"raum","kk":[{"w":16,"n":0.75}]}
-[curious] Neunzehnhundertfünfundzwanzig liegt sie schwer krank in einer Klinik. ^An ihr Bett kommen zwei Menschen, die Anastasia fast täglich gesehen haben: ihr früherer Lehrer, und ihre Kinderfrau.
+[curious] Neunzehnhundertfünfundzwanzig ist sie schwer krank, in einer Berliner Klinik. ^An ihr Bett kommen zwei Menschen, die Anastasia fast täglich gesehen haben: ihr früherer Lehrer, und ihre Kinderfrau.
 @foto {"f":"gilliard","c":"Pierre Gilliard, der Lehrer","c2":"mit den Kindern des Zaren","zz":0.1}
 [calm] Der Lehrer heißt Pierre Gilliard. Er hat die Zarenkinder dreizehn Jahre lang unterrichtet.
-@3d {"f":"klinik","m":"fuesse","ab":7,"dd":18,"amb":"raum","ov":[{"typ":"haken","z":["DIE FÜSSE"],"a":5.2,"b":8.8,"y":420,"s":160}],"kk":[{"n":0.66,"w":10},{"n":0.8,"w":-16}]}
+@3d {"f":"klinik","m":"fussnah","ab":5,"dd":18,"amb":"raum","ov":[{"typ":"haken","z":["DIE FÜSSE"],"a":"FÜSSE.","b":17,"y":420,"s":160}],"kk":[{"n":1,"w":-11},{"n":0.98,"w":9}]}
 [whispers] Die Kinderfrau schaut nicht auf das Gesicht. Sie bittet, die Füße zu sehen. [shocked] ^Und sie sagt: Die sehen aus wie bei Anastasia. Merkt euch diese FÜSSE. ^Sie sind eines der stärksten Argumente für sie.
 @3d {"f":"klinik","m":"olga","dd":15,"l":"HERBST 1925","amb":"raum","kk":[{"w":14,"n":0.72}]}
 [warm] Im Herbst kommt noch jemand. Großfürstin Olga, die Schwester des Zaren. Die Lieblingstante. ^Sie bleibt mehrere Tage, und danach schickt sie ihr einen Schal und liebe Briefe.
@@ -98,7 +98,7 @@
 [tense] Neunzehnhundertachtunddreißig, sie ist zurück in Deutschland. In einem Amtszimmer sitzen vier Geschwister der vermissten Arbeiterin. ^Elf Jahre nach dem ersten Treffen sollen sie noch einmal hinsehen.
 @3d {"f":"amt38","m":"vier","ab":6,"dd":13,"amb":"raum"}
 [low] Drei sind vorsichtig. Sie sagen: eher nicht. Aber eine, Gertrude, schaut nicht mehr weg.
-@3d {"f":"amt38","m":"schlag","dd":8,"amb":"raum","snd":[["schlag",2.6,0.8]],"ov":[{"typ":"haken","z":["DU BIST MEINE","SCHWESTER!"],"a":3.0,"b":6.4,"y":730,"s":112}]}
+@3d {"f":"amt38","m":"schlag","dd":8,"amb":"raum","snd":[["schlag",3.3,0.8]],"ov":[{"typ":"haken","z":["DU BIST MEINE","SCHWESTER!"],"a":"Du","b":9,"y":730,"s":112}]}
 [urgent whisper] Dann schlägt sie mit der Faust auf den Tisch. [shouts] Du bist meine SCHWESTER!
 @3d {"f":"amt38","m":"allein","dd":12,"amb":"raum"}
 [sad, slower] Doch unterschreiben will am Ende keiner. Auch Gertrude nicht. Und die Frau auf der anderen Seite? Sie sagt nichts dazu.
@@ -119,7 +119,7 @@
 [serious] Neunzehnhunderteinundsechzig verliert sie. Siebenundsechzig verliert sie wieder. ^Und siebzig entscheidet der Bundesgerichtshof. Das Ergebnis, ganz vereinfacht: ^Sie hat es NICHT bewiesen. Aber widerlegt ist es auch nicht.
 @3d {"f":"gericht","m":"saal","ab":5,"dd":13,"amb":"saal"}
 [shocked] Nach zweiunddreißig Jahren. Kein Ja. Kein Nein.
-@3d {"f":"buero","m":"lupe","dd":13,"l":"1977","amb":"raum","ov":[{"typ":"haken","z":["17 PUNKTE"],"a":4.8,"b":8.2,"y":330,"s":140}],"kk":[{"n":0.8,"r":0.8,"w":8}]}
+@3d {"f":"buero","m":"lupe","dd":13,"l":"1977","amb":"raum","ov":[{"typ":"haken","z":["17 PUNKTE"],"a":"Siebzehn","b":14,"y":330,"s":140}],"kk":[{"n":0.8,"r":0.8,"w":8}]}
 [awed] Und sieben Jahre später kommt ein Gutachter und vergleicht ihr Ohr mit dem auf alten Fotos von Anastasia. ^Siebzehn Punkte. Alle siebzehn, sagt er, STIMMEN überein.
 @foto {"f":"anastasia","c":"Anastasia Nikolajewna","c2":"Die echte Großfürstin","zz":0.16}
 [whispers] War sie es am Ende doch?
@@ -132,7 +132,7 @@
 [surprised] Dann, neunzehnhundertachtundsechzig, der nächste Sprung: zurück nach Amerika.
 @foto {"f":"hochzeit","c":"Anna Anderson und Jack Manahan","c2":"Charlottesville, Virginia, 1969","zz":0.12,"y":0.25}
 [warm] Sie heiratet Jack Manahan, einen Historiker. Er glaubt ihr jedes Wort.
-@3d {"f":"huette","m":"weg","dd":11,"amb":"wald"}
+@3d {"f":"huette","m":"weg","dd":10,"amb":"wald"}
 [sad] Als man sie einmal fragt, wer sie wirklich ist, gibt sie eine Antwort, die ich euch ganz am Schluss sage.
 @foto {"f":"esszimmer","c":"Anna Anderson in Virginia","c2":"1968","zz":0.14,"y":0.3,"kk":[{"z":1.5,"y":0.25}]}
 [low] Im Februar neunzehnhundertvierundachtzig stirbt sie. ^Sie hat es nie zurückgenommen. Und niemand hat ihr das Gegenteil bewiesen. [whispers] Noch nicht.
@@ -140,7 +140,7 @@
 ## grab | Zwei fehlen | c
 @3d {"f":"wald","m":"suche","dd":13,"l":"BEI JEKATERINBURG","amb":"wald"}
 [mysterious] Sieben Jahre später, neunzehnhunderteinundneunzig, wird in einem Wald bei Jekaterinburg ein Grab geöffnet. Es ist das Grab der Zarenfamilie.
-@3d {"f":"wald","m":"grube","dd":13,"amb":"wald","ov":[{"typ":"gross","t":"11 ermordet. 9 gefunden.","a":3.6,"b":8.6,"y":300,"s":110}],"snd":[["riser",3,0.1,3]]}
+@3d {"f":"wald","m":"grube","dd":13,"amb":"wald","ov":[{"typ":"gross","t":"11 ermordet. 9 gefunden.","a":"liegen","b":9,"y":300,"s":110}],"snd":[["riser",3,0.1,3]]}
 [tense, slow] Elf Menschen wurden ermordet. Im Grab liegen neun. [shocked] Zwei FEHLEN. Der Sohn. Und eine der Töchter.
 @foto {"f":"otma1914","c":"Welche Tochter fehlt?","c2":"Maria oder Anastasia: die Forscher sind sich uneinig","zz":0.2,"x":0.7,"kk":[{"z":1.7,"x":0.95}]}
 [urgent whisper] Maria oder Anastasia, darüber streiten sogar die Forscher. ^Für alle, die an Anna Anderson glauben, ist das die größte Hoffnung überhaupt.

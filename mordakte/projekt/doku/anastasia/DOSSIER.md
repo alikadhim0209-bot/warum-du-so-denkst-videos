@@ -20,6 +20,7 @@ Februar 1920 wird in Berlin eine Frau ohne Papiere aus dem Landwehrkanal gerette
 - Baronin Sophie Buxhoeveden, frühere Hofdame, kommt: zu klein für Tatjana, geht überzeugt, dass sie keine Zarentochter ist. [SICHER]
 - Danach gilt sie Unterstützern als Anastasia. Baron Arthur von Kleist nimmt sie auf (1922). [SICHER]
 - Irene von Preußen, Schwester der Zarin, trifft sie 1922 unter falschem Namen: „Ich sah sofort, dass sie keine meiner Nichten sein konnte.“ [SICHER; Zitat übersetzt]
+- Irene hatte Anastasia zuletzt 1913 gesehen; darauf beriefen sich die Anhänger. [(S), Wikipedia „Irene of Hesse and by Rhine“; ein Abgang vom Esstisch ist NICHT belegt und kommt im Film nicht vor]
 - Irenes Sohn Sigismund schickt später Fragen, hält die Antworten für richtig. [AUSSAGE]
 
 ## 3. 1925
