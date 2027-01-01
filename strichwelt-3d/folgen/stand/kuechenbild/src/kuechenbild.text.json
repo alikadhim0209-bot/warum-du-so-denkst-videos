@@ -1,0 +1,46 @@
+{
+ "stimme": "de-DE-nur-elevenlabs-enno",
+ "nachlauf": 1.1,
+ "saetze": [
+  {
+   "text": "Über Omas Herd hängt ein altes Bild. Voller Fett. Und es ist vierundzwanzig Millionen Euro wert!",
+   "enno": "[mysterious] Über Omas HERD hängt ein ALTES Bild. [disgusted] Voller FETT. [amazed] Und es ist VIERUNDZWANZIG MILLIONEN Euro wert!"
+  },
+  {
+   "text": "Nur weiß das keiner. Seit Jahrzehnten brutzeln darunter Spiegeleier. Was hängt eigentlich bei deiner Oma in der Küche?",
+   "enno": "[whispers] Nur weiß das KEINER. [amused] Seit JAHRZEHNTEN brutzeln darunter SPIEGELEIER. [curious] Was hängt eigentlich bei DEINER Oma in der Küche?"
+  },
+  {
+   "text": "Jetzt zieht Oma um. Das Haus wird leer geräumt. Draußen steht schon der Container. „Das alte Ding?“, sagt ihr Enkel. „Kann weg.“",
+   "enno": "[neutral] Jetzt zieht Oma UM. Das Haus wird LEER geräumt. [ominous] Draußen steht schon der CONTAINER. [bored] „Das ALTE Ding?“, [deadpan] sagt ihr Enkel. [bored] „Kann WEG.“"
+  },
+  {
+   "text": "Da kommt Clara. Sie schätzt alte Möbel. Schrank, fünfzig Euro. Lampe, zehn Euro. Sie läuft durch die Küche. Am Herd vorbei. Und bleibt stehen.",
+   "enno": "[cheerful] Da kommt CLARA. Sie schätzt alte Möbel. [matter-of-fact] Schrank, FÜNFZIG Euro. Lampe, ZEHN Euro. [casual] Sie läuft durch die Küche. Am Herd VORBEI. [suspenseful] Und bleibt STEHEN."
+  },
+  {
+   "text": "Ganz vorsichtig wischt sie über eine Ecke. Darunter glänzt es. Gold! „Oma, woher haben Sie das?“ „Keine Ahnung. Das hing schon immer da.“",
+   "enno": "[whispers] Ganz VORSICHTIG wischt sie über eine ECKE. [suspenseful] Darunter GLÄNZT es. [amazed] GOLD! [excited] „Oma, WOHER haben Sie das?“ [old woman, relaxed] „Keine AHNUNG. Das hing schon IMMER da.“"
+  },
+  {
+   "text": "Im Labor finden sie winzige Tunnel im Holz. Von Holzwürmern! Und jetzt halt dich fest. Genau dieselben Tunnel gehen in einem anderen Bild weiter. Und das hängt im Museum. Über siebenhundert Jahre alt!",
+   "enno": "[curious] Im Labor finden sie winzige TUNNEL im Holz. [amused] Von HOLZWÜRMERN! [suspenseful] Und jetzt halt dich FEST. [amazed] GENAU dieselben Tunnel gehen in einem ANDEREN Bild WEITER. [impressed] Und das hängt im MUSEUM. Über SIEBENHUNDERT Jahre alt!"
+  },
+  {
+   "text": "Bei der Versteigerung fliegen die Hände hoch. Eine Million! Fünf! Zehn! Und zack. Vierundzwanzig Millionen!",
+   "enno": "[excited] Bei der Versteigerung fliegen die Hände HOCH. [auctioneer, fast] EINE Million! FÜNF! ZEHN! [suspenseful] Und ZACK. [shouting] VIERUNDZWANZIG MILLIONEN!"
+  },
+  {
+   "text": "Der Käufer strahlt. Er wickelt das Bild schon ein. Da tippt ihm jemand auf die Schulter. „Das bleibt hier.“ „Was? Ich habe gewonnen!“ „Ja. Aber das ist ein Schatz. Der darf das Land nicht verlassen.“",
+   "enno": "[cheerful] Der Käufer STRAHLT. Er wickelt das Bild schon EIN. [mischievously] Da TIPPT ihm jemand auf die SCHULTER. [calm, firm] „Das bleibt HIER.“ [indignant] „WAS? Ich habe GEWONNEN!“ [calm, firm] „Ja. ABER das ist ein SCHATZ. Der darf das Land NICHT verlassen.“"
+  },
+  {
+   "text": "Am Ende kauft es das größte Museum im Land. Da hängt es jetzt. Hinter dickem Glas. Mit Alarm.",
+   "enno": "[warm] Am Ende kauft es das GRÖSSTE Museum im Land. Da hängt es JETZT. [impressed] Hinter DICKEM Glas. Mit ALARM."
+  },
+  {
+   "text": "Und davor steht Oma. Sie legt den Kopf schief. „Über dem Herd sah es besser aus.“",
+   "enno": "[amused] Und davor steht OMA. Sie legt den Kopf SCHIEF. [old woman, dry] „Über dem HERD sah es BESSER aus.“"
+  }
+ ]
+}
