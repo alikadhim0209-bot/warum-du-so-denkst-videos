@@ -48,7 +48,7 @@ Kanal Horror Stories (@horror.storys_22). **Es gibt noch keinen Ton, der Film is
 2. `python3 buecher/k1_radio_plan.py` und `… --json <ordner>/plan.json`.
 3. Danach alle Einstellungen neu rechnen. Lippen, Blicke, Griffe und die Uhr hängen an den Sätzen und laufen mit.
 
-<!--PROBE-->
+**Schon geprobt** (1.1.): alle Sätze mit erfundenen Zeiten 15 % länger. Der Film wird dann 1:51,4, jeder Satz endet in seinem Bild, die Uhr bleibt richtig, kein Griff und kein Untertitel verrutscht.
 
 ## Geräusche
 S = Sammlung `zentrale/sounds` im privaten Repo, H = Horror-Sammlung `klaenge/` im privaten Repo. Nach Namen und Beschreibung ausgesucht, **noch nichts angehört**. Klangdateien nie in dieses öffentliche Repo legen. Stärke: 100 % = so laut wie Rafael. Keine Musik.
@@ -78,7 +78,7 @@ S = Sammlung `zentrale/sounds` im privaten Repo, H = Horror-Sammlung `klaenge/` 
 | E16 | 0:54,3 | `wanduhr`, etwas lauter | H | 40 % | 2:12 |
 | E17 | 0:57,6 | `spannung_teppich_1` | H | 18 % | alle Köpfe zum roten Licht |
 | E18 | 1:01,0 | `reel-metall_anstieg` ganz langsam, endet vor E19 mit Stille | S | 35 % | er greift zum Schalter |
-| E19 | 1:11,2 | `alltag-hebelschalter`, `reel-bass_einschlag` leise darunter | S | **95 %** | **das eine laute KLICK** |
+| E19 | 1:11,4 | `alltag-hebelschalter`, `reel-bass_einschlag` leise darunter | S | **95 %** | **das eine laute KLICK** |
 | E20 | 1:11,8 | `stromausfall_1`, das Brummen stirbt | H | 50 % | das rote Licht geht aus |
 | E21 | 1:13,5 | **3,5 s wirklich nichts** | – | – | wir warten mit ihm |
 | E22 | 1:17,2 | `mensch-aufatmen_mann`, `mensch-lachen_leise_mann` | S | 55 % | Erleichterung |

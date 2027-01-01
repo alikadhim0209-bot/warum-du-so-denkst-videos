@@ -1,5 +1,5 @@
 """Titelbild 1080 x 1920: python3 bau/k1_radio_titelbild.py <bild.jpg> <aus.jpg> [Entwurf 1 bis 3]
-Bilder aus film/szenen-bilder.js ohne Schrift: 1 = Einstellung 30 (eigenes Bild, nur fuer das Titelbild), 2 = Einstellung 29 bei 1,5 s, 3 = Einstellung 29 bei 0,75 s. Aus horror-figuren/ starten, braucht fonttools und brotli."""
+Bilder aus film/szenen-bilder.js ohne Schrift: 1 = Einstellung 30 (eigenes Bild, nur fuer das Titelbild), 2 = Einstellung 29 bei 1,345 s, 3 = Einstellung 29 bei 0,75 s. Aus horror-figuren/ starten, braucht fonttools und brotli."""
 import sys, os, io, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from fontTools.ttLib import TTFont
