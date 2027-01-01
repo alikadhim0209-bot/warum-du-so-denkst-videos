@@ -769,7 +769,7 @@
 {
 "wort": "nach",
 "nr": 1,
-"versatz": 0.45,
+"versatz": 0.28,
 "name": "alltag-filzstift",
 "laut": -5,
 "dauer": 0.45,
@@ -781,7 +781,7 @@
 {
 "wort": "nach",
 "nr": 1,
-"versatz": 0.62,
+"versatz": 0.55,
 "name": "musik-tuba",
 "laut": -9,
 "dauer": 0.8

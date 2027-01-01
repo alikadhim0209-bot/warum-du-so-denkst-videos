@@ -11,9 +11,9 @@ GARTEN, STRASSE (Tag)
 12 Gartentisch: Heinz halbnah, dann hinab zu „früher“ und „heute“ 29,3 · 13 Packung und Lupe, halbnah 34,0 · 14 Makro: in der Lupe „4 × 150 Blatt“ 36,8
 15 Heinz fragt empört, nah 40,3 · 16 Nachbarn am Zaun, Seitenfahrt 43,0 · 17 alle zählen, tief 47,4
 LADEN
-18 Einmarsch, Heinz vorneweg, tief 49,0 · 19 Heinz nah mit Lupe, Zähltafel 112, 113 52,6 · 20 Totale: der ganze Laden zählt 55,9 · 21 Filialleiter rennt zum Kunden-WC, Hand an der Klinke 58,4
+18 Einmarsch, Heinz vorneweg, tief 49,0 · 19 Heinz nah mit Lupe, Zähltafel zählt hoch, 112 und 113 erst beim Wort 52,6 · 20 Totale: der ganze Laden zählt 55,9 · 21 Filialleiter rennt zum Kunden-WC, Hand an der Klinke 58,4
 KABINE (gleiche Kacheln wie Bild 1)
-22 Schnitt durch die Wand: Filialleiter angezogen auf dem Deckel, leerer Kern 61,7 · 23 Kabine von der Seite, Heinz kniet draußen und schiebt ein Blatt unter der Tür durch 66,6 · 24 wie Bild 1: Filialleiter, ein Blatt, Kachelwand, erster Strich der Strichliste 69,7 bis Ende
+22 Schnitt durch die Wand: Filialleiter angezogen auf dem Deckel, leerer Kern 61,7 · 23 von außen: geschlossene Kabinentür „WC, BESETZT“, Heinz kniet davor und schiebt ein Blatt durch den Spalt 66,6 · 24 wie Bild 1: Filialleiter, ein Blatt, Kachelwand, erster Strich der Strichliste 69,7 bis Ende
 
 ## Anschluss
 | Ding | Bad | Keller, Flur | Garten | Laden, Kabine |
