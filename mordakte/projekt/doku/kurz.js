@@ -23,16 +23,16 @@ window.draw=t=>{const A=P.shots;let i=A.findIndex(s=>t<s.b);if(i<0)i=A.length-1;
  g.save();g.globalCompositeOperation='overlay';g.drawImage(gr[(t*25|0)%6],-rnd(t)*60,-rnd(t+3)*60,W+80,H+80);g.restore();
  if(l<.12&&i){g.fillStyle=`rgba(255,250,235,${.1*(1-l/.12)})`;g.fillRect(0,0,W,H)}
  const E=P.ende;
- // oben immer: Hinweis auf die ganze Doku
- if(t<E)pille('Ganze Doku auf YouTube – auf meinem Kanal',158,{s:36});
- const lab=s.foto?(s.q||P.quellen[s.foto]||''):(s.o||'NACHGESTELLTE SZENE');if(lab&&t<E)pille(lab,240,{s:24,w:600,f:MONO,b:'rgba(6,10,16,.7)',c:'#d5dde5',r:6,pad:28});
+ // oben: Hinweis auf die ganze Doku. "doku":false in plan.json = eigenständiger Film ohne Hinweis und ohne Endkarte
+ if(t<E&&P.doku!==false)pille('Ganze Doku auf YouTube – auf meinem Kanal',158,{s:36});
+ const lab=s.foto?(s.q||P.quellen[s.foto]||''):(s.o||'NACHGESTELLTE SZENE');if(lab&&t<E)pille(lab,P.doku===false?170:240,{s:24,w:600,f:MONO,b:'rgba(6,10,16,.7)',c:'#d5dde5',r:6,pad:28});
  // Aufhänger: steht ab dem ersten Bild
  const HK=P.haken,he=P.hakenBis;if(t<he){const o=1-ss(he-.25,he,t),k=1+.05*Math.exp(-t*8);g.save();g.globalAlpha=o;g.translate(W/2,430);g.scale(k,k);let y=0;HK.forEach((z,j)=>{const n=passt(z,150,960);y+=j?n*1.06:n*.35;strich(z,0,y,n,j===HK.length-1?G:'#fff')});g.restore()}
  if(s.t&&t>=he){const o=ss(.05,.3,l);g.save();g.globalAlpha=o;const n=passt(s.t,s.tz||92,960);strich(s.t,W/2,s.ty||385,n,G);if(s.t2)strich(s.t2,W/2,(s.ty||385)+n*.9,passt(s.t2,52,940),'#fff',undefined,.16,700);g.restore()}
  // Wort-Untertitel, das gesprochene Wort leuchtet
  const u=P.gruppen.find(x=>t>=x.a&&t<x.b);if(u&&t<E){const Z=u.zeilen;let n=104;for(const z of Z){n=Math.min(n,passt(z.map(x=>x[0]).join(' '),104,950))}const y0=1400-(Z.length-1)*n*.56;Z.forEach((z,j)=>{g.font=F(900,n,'Inter Display');const sp=g.measureText(' ').width*1.05,B=z.map(x=>g.measureText(x[0]).width),w=B.reduce((a,b)=>a+b,0)+sp*(z.length-1);let x=W/2-w/2;const y=y0+j*n*1.14;z.forEach((v,k)=>{const an=t>=v[1]-.03&&t<v[3],p=an?1+.09*Math.exp(-(t-v[1]+.03)*9):1;g.save();g.translate(x+B[k]/2,y);g.scale(p,p);strich(v[0],0,0,n,an?G:'#fff');g.restore();x+=B[k]+sp})})}
  // Schluss: Endkarte ueber dem laufenden Bild
- if(t>=E){const o=ss(E,E+.2,t),k=1+.08*Math.exp(-(t-E)*8);g.fillStyle=`rgba(3,6,10,${.5*o})`;g.fillRect(0,0,W,H);g.save();g.globalAlpha=o;g.translate(W/2,820);g.scale(k,k);strich('GANZE DOKU',0,-170,passt('GANZE DOKU',170,960),G);strich('auf YouTube – auf meinem Kanal',0,-60,60,'#fff',undefined,.16,800);strich('MORDAKTE',0,60,84,'#fff');g.restore();pille(P.titel,960,{s:36,w:800,o})}};
+ if(t>=E&&P.doku!==false){const o=ss(E,E+.2,t),k=1+.08*Math.exp(-(t-E)*8);g.fillStyle=`rgba(3,6,10,${.5*o})`;g.fillRect(0,0,W,H);g.save();g.globalAlpha=o;g.translate(W/2,820);g.scale(k,k);strich('GANZE DOKU',0,-170,passt('GANZE DOKU',170,960),G);strich('auf YouTube – auf meinem Kanal',0,-60,60,'#fff',undefined,.16,800);strich('MORDAKTE',0,60,84,'#fff');g.restore();pille(P.titel,960,{s:36,w:800,o})}};
 
 window.probe=(e)=>{const s=e;g.fillStyle='#000';g.fillRect(0,0,W,H);s.foto?bildF(s,s.L||0,3):bild3({...s,von:s.von||0},0,3)};
 window.foto=async(f,u)=>{IMG[u]=await img(`/${f}/bilder/${u}.jpg`)};
