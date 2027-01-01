@@ -16,5 +16,5 @@ paket() { v=$1; b=$((v+P)); [ $b -gt $N ] && b=$N; for versuch in 1 2 3; do f=$v
 export -f paket; T0=$SECONDS; seq 0 $P $((N-1)) | xargs -P 4 -I{} bash -c 'paket {}'
 da=$(ls $A/bilder/f_*.jpg | wc -l); echo "$K $ART: $da von $N Bildern in $((SECONDS-T0)) s"; grep ERR $A/protokoll.txt | head -5; [ $da -ge $N ] || { echo UNVOLLSTAENDIG; exit 1; }
 python3 $Z/werkzeug/film_pruefen.py $A/bilder | tee $Z/filme/${KL}_$ART.pruefung.txt
-CRF=17; S=""; MR=10; [ $ART = vorschau ] && { CRF=23; S=_vorschau; MR=5; }
+CRF=17; S=""; MR=10; [ $ART = vorschau ] && { CRF=29; S=_vorschau; MR=2; }
 ffmpeg -v error -y -framerate 30 -i $A/bilder/f_%05d.jpg -i $Z/stand/$K/$KL.mix.m4a -map 0:v -map 1:a -frames:v $N -c:v libx264 -preset medium -crf $CRF -maxrate ${MR}M -bufsize $((MR*2))M -pix_fmt yuv420p -c:a copy -movflags +faststart $Z/filme/$KL$S.mp4 && ffprobe -v error -show_entries format=duration,size:stream=width,height,nb_frames -of csv=p=0 $Z/filme/$KL$S.mp4 && echo FERTIG

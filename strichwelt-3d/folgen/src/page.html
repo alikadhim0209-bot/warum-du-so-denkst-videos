@@ -1,11 +1,11 @@
-<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Libre Franklin";font-weight:900;src:url(node_modules/@fontsource/libre-franklin/files/libre-franklin-latin-900-normal.woff2)}@font-face{font-family:"Libre Franklin";font-weight:700;src:url(node_modules/@fontsource/libre-franklin/files/libre-franklin-latin-700-normal.woff2)}body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden}canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}</style>
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Libre Franklin";font-weight:900;src:url(node_modules/@fontsource/libre-franklin/files/libre-franklin-latin-900-normal.woff2)}@font-face{font-family:"Libre Franklin";font-weight:700;src:url(node_modules/@fontsource/libre-franklin/files/libre-franklin-latin-700-normal.woff2)}@font-face{font-family:"Abril Fatface";font-weight:400;src:url(node_modules/@fontsource/abril-fatface/files/abril-fatface-latin-400-normal.woff2)}body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden}canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}</style>
 <canvas id=c width=1080 height=1920></canvas>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
 <script type=module>
 import {Engine} from './engine.js';import {Zeitplan} from './folge.js';
 const q=new URLSearchParams(location.search),QUER=q.get('quer')==='1',BW=QUER?1920:1080,BH=QUER?1080:1920,w=+(q.get('w')||BW),h=Math.round(w*BH/BW),name=q.get('scene');
 if(QUER){globalThis.BILDFORMAT=16/9;const c=document.getElementById('c');c.width=BW;c.height=BH;for(const e of [document.body,c]){e.style.width=BW+'px';e.style.height=BH+'px'}}
-await Promise.all([document.fonts.load('900 20px "Libre Franklin"'),document.fonts.load('700 20px "Libre Franklin"')]);
+await Promise.all([document.fonts.load('900 20px "Libre Franklin"'),document.fonts.load('700 20px "Libre Franklin"'),document.fonts.load('400 20px "Abril Fatface"').catch(()=>0)]);
 const E=new Engine(w,h);let plan=null,caps=[];
 try{plan=new Zeitplan(await (await fetch(name+'.zeit.json')).json())}catch(e){}
 try{caps=await (await fetch(name+'.untertitel.json')).json()}catch(e){}

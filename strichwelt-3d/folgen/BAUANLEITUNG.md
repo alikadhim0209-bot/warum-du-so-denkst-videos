@@ -24,7 +24,7 @@ Kein git, kein Netz, kein ElevenLabs, nichts veroeffentlichen. Nur eigene Progra
 
 ## Harte Regeln (Ali)
 - Jede Einstellung 2 bis 3 s, grosse Momente 4 bis 7 s, harte Schnitte, Bildgroesse wechselt jedes Mal, je Einstellung eine weiche Kamerabewegung. Nie ein stehendes Bild: Figuren atmen, blinzeln, tun etwas.
-- Sekunde 0: Figur mitten in der Handlung, mit Ton. Haken-Schrift 3 bis 6 Woerter in den ersten 2 s (Funktion `haken` in der Szene, wie alarm_1.js), nicht ueber dem Gesicht, wiederholt nicht den gesprochenen Satz.
+- Sekunde 0: Figur mitten in der Handlung, mit Ton. Haken-Schrift 3 bis 6 Woerter in den ersten 2 s (nicht mehr `haken`, sondern die bewegte Titelkarte `titelkarte(x, t, ['ZEILE 1','ZEILE 2'], [0, 2.0], y)` aus ./titelkarte.js, an derselben Stelle aufgerufen wie haken in alarm_1.js, 1 bis 3 Woerter je Zeile, zusammen hoechstens 3 bis 4), nicht ueber dem Gesicht, wiederholt nicht den gesprochenen Satz.
 - Handlung und Ton genau auf dem Wort. Zahl im Bild = gesprochene Zahl zur selben Zeit.
 - Untertitel stehen bei rund 77 % der Bildhoehe: dort nie Gesicht, Haende in Aktion, Schild, Zahl. Was gelesen werden muss, liegt darueber (bis 72 %) oder darunter (ab 82 %). Blickpunkt tiefer = Bild rutscht hoch.
 - Nichts Wichtiges am Bildrand abgeschnitten, Koepfe ganz im Bild (ausser sehr nah).
@@ -34,6 +34,13 @@ Kein git, kein Netz, kein ElevenLabs, nichts veroeffentlichen. Nur eigene Progra
 - Ton: alle 3 bis 4 s ein Klang genau aufs Bild, schwere Dinge drei Schichten, vor dem Knall fast still, Knall ist der lauteste Moment. Leises Bett je Ort, Musik wechselt mit der Geschichte.
 - Letztes Bild: das Gesicht, das die Pointe traegt. Endet direkt nach der Pointe, kein Schwarz.
 - Farben: jede Folge eigene, kraeftige Farben. Nur gezeichnete Stickman-Figuren, keine echten Marken.
+
+## Neu seit 1.1.2027
+- Grosse Schrift im Film (Titelkarte, grosse Schilder zum Titel) in Abril Fatface (TITELSCHRIFT aus titelkarte.js), nie Arial oder Helvetica. Untertitel bleiben wie sie sind.
+- Titelbild: 3 Zeitpunkte als Entwurf probieren, klein vergleichen, den besten nehmen: ein Gesicht, ein Ding, hoechstens 3 Woerter, Gesicht oder Ding fuellt etwa die Haelfte.
+- Jedes Bild auch ohne Ton sofort verstaendlich. Im Anfang muss etwas zu sehen sein, alles vor der ersten Handlung streichen.
+- Drei Klaenge an die richtige Stelle: metallisches Ansteigen vor der Wendung, dumpfer Schlag beim starken Satz, luftiges Wischen beim Ortswechsel (nicht bei jedem Schnitt).
+- Nur EINE kleine Vorschau-Datei je Film.
 
 ## Bericht an mich (kurz, hoechstens 200 Woerter)
 Dateien, Laenge, Messwerte, Wasserzeichen mit Sekunden, was nicht perfekt ist (ehrlich), `Gelernt: Fehler -> so von Anfang an` (hoechstens 3).

@@ -8,8 +8,8 @@
  },
  "saetze": [
   {
-   "text": "Er verkauft seine Schwester. Für zwei Euro! Und dann kommt wirklich jemand.",
-   "enno": "[amazed] Er verkauft seine SCHWESTER. [laughs] Für ZWEI Euro! [whispers] Und dann kommt wirklich JEMAND."
+   "text": "Er verkauft seine Schwester. Für zwei Euro! Und Oma holt schon den Geldbeutel.",
+   "enno": "[amazed] Er verkauft seine SCHWESTER. [laughs] Für ZWEI Euro! [amused] Und OMA holt schon den Geldbeutel."
   },
   {
    "text": "Max hat genug. Emma singt. Beim Essen. Beim Zähneputzen. Sogar auf dem Klo!",
@@ -20,8 +20,8 @@
    "enno": "[mischievously] Also malt er ein Schild: SCHWESTER. Zwei Euro. [laughs] Fast NEU."
   },
   {
-   "text": "Da kommt Oma. Sie guckt Emma in die Ohren. Sie prüft die Zähne. „Nehm ich!“",
-   "enno": "[curious] Da kommt OMA. [amused] Sie guckt Emma in die OHREN. Sie prüft die ZÄHNE. [decisively] „NEHM ich!“"
+   "text": "Oma prüft die Ware. Sie guckt Emma in die Ohren. Sie prüft die Zähne. „Nehm ich!“",
+   "enno": "[seriously] Oma prüft die WARE. [amused] Sie guckt Emma in die OHREN. Sie prüft die ZÄHNE. [decisively] „NEHM ich!“"
   },
   {
    "text": "Zwei Euro! Max kauft ein riesiges Eis. Endlich Ruhe.",
