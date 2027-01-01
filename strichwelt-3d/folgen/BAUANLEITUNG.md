@@ -83,3 +83,5 @@ render_folge.sh macht bei `vorschau` zwei Dateien: arbeit/KURZ_gut.mp4 (gut, zum
 - Dampf oder Schatten sehen manchmal wie ein Fehler der Figur aus: erst die Ursache suchen.
 - Ich-Perspektive: Karte am Rand greifen, Daumen als eigenes Teil vorn. Blick aus dem Fenster: Kamera hoch und nah, sonst fehlt der Boden. Blitz: zwei ruhige, kein Flackern.
 - Haartolle abgeschnitten: bei `zeige` gleich `raum` mindestens 0.95. Helle Halle ist schoen, aber weisse Gesichter brauchen dahinter etwas Farbe.
+- Gegenstand neben die Figur statt davor, Kamera etwas zurueck: loest verdeckte Gesichter und lange Arme zugleich.
+- Leere Kleidung: Buegel, Futter, offene Aermel. Keine haarfarbene Kopfstuetze unter dem Hut.

@@ -24,7 +24,7 @@ const falle = (plan) => ({ id: 'falle', ab: 0, ueber: (x, t) => H.titelkarte(x, 
 // ---------- 2: die Frage ----------
 const frage = (plan) => ({ id: 'frage', ab: plan.an('Wie teuer') - 0.08, bau(R, plan, S) {
   const o = H.wohn(R), cam = new Kamera(46), { T } = leute(o, 'T'), g = H.glas(o, { b: 0.24 });
-  return welt(o, cam, (t) => { schnitte(cam, [[-9, [[S.ab, [-0.12, 0.95, 2.4], [0.0, 0.58, 0.2], 46], [S.bis, [0.06, 0.92, 2.1], [0.0, 0.53, 0.2], 46]]]], t); o.scene.updateMatrixWorld();
+  return welt(o, cam, (t) => { schnitte(cam, [[-9, [[S.ab, [-0.12, 0.95, 2.62], [0.0, 0.5, 0.2], 46], [S.bis, [0.06, 0.92, 2.32], [0.0, 0.46, 0.2], 46]]]], t); o.scene.updateMatrixWorld();
     const ru = 0.03 * si(t * 24) * weich(S.ab + 0.9, S.ab + 1.1, t) * (1 - weich(S.ab + 1.5, S.ab + 1.7, t)), y = 0.36; g.g.position.set(0, y + Math.abs(ru), 0.52 + 0.1 * weich(S.ab, S.ab + 0.5, t)); g.g.rotation.z = ru; g.z.zeige(t, [[0, 1]]); g.n(1); g.wurf(t, []);
     T.da(0, 0, 0.2).zeige({ haltung: 'steht', richtung: 0, schaut: cam, kopfneig: 0.13 * si((t - S.ab) * 2.6), hand: { l: h(new V(-0.145, y + 0.24, 0.6), 'faust', { ellbogen: 1 }), r: h(new V(0.145, y + 0.24, 0.6), 'faust', { ellbogen: -1 }) }, gesicht: { ...F.frech, brauen: 'hoch', ...zwinker(t, S.ab + 1.55, 0.3) } }, cam, t);
   });
