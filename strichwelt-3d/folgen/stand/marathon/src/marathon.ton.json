@@ -202,7 +202,7 @@
 },
 {
 "name": "stadion",
-"von": 267.237,
+"von": 268.02,
 "bis": 276.311,
 "laut": -11,
 "seed": 3,
@@ -485,8 +485,8 @@
 {
 "name": "m_triumph",
 "laut": -17,
-"t": 267.487,
-"dauer": 4.964,
+"t": 268.07,
+"dauer": 4.381,
 "ein": 0.1,
 "aus": 0.4,
 "seed": 1
@@ -2183,9 +2183,22 @@
 },
 {
 "name": "schnarch",
-"laut": -3,
-"t": 168.178,
-"dauer": 2.3
+"laut": -2,
+"t": 167.978,
+"dauer": 2.4
+},
+{
+"name": "sprint",
+"laut": -10,
+"t": 168.428,
+"dauer": 1.9,
+"aus": 0.3
+},
+{
+"name": "wind",
+"laut": -14,
+"t": 168.328,
+"dauer": 2
 },
 {
 "name": "wusch",
@@ -2881,7 +2894,7 @@
 {
 "name": "klangauf",
 "laut": -6,
-"t": 264.737,
+"t": 265.22,
 "dauer": 2.0,
 "aus": 0.1
 },
@@ -2894,42 +2907,42 @@
 {
 "name": "luftholen",
 "laut": -8,
-"t": 266.737,
+"t": 267.22,
 "dauer": 0.45
 },
 {
 "name": "einschlag",
 "laut": 0,
-"t": 267.557,
+"t": 268.04,
 "vorn": 1
 },
 {
 "name": "wucht",
 "laut": -2,
-"t": 267.557
+"t": 268.04
 },
 {
 "name": "bass",
 "laut": -7,
-"t": 267.557
+"t": 268.04
 },
 {
 "name": "jubel",
 "laut": 0,
-"t": 267.587,
+"t": 268.07,
 "dauer": 5.2,
 "aus": 1.6
 },
 {
 "name": "familie",
 "laut": -4,
-"t": 267.687,
+"t": 268.17,
 "dauer": 3.6
 },
 {
 "name": "tusch",
 "laut": -5,
-"t": 267.737,
+"t": 268.22,
 "dauer": 2
 },
 {
@@ -2977,6 +2990,72 @@
 "name": "fiept",
 "laut": -7,
 "t": 275.616
+},
+{
+"name": "wusch",
+"laut": -4,
+"t": 273.823,
+"optionen": {
+"hoehe": 1.0
+}
+},
+{
+"name": "jubelf",
+"laut": -6,
+"t": 273.971,
+"optionen": {
+"hoehe": 1.0
+}
+},
+{
+"name": "abwind",
+"laut": -8,
+"t": 274.325,
+"dauer": 0.3
+},
+{
+"name": "wusch",
+"laut": -4,
+"t": 274.414,
+"optionen": {
+"hoehe": 1.08
+}
+},
+{
+"name": "jubelf",
+"laut": -6,
+"t": 274.562,
+"optionen": {
+"hoehe": 1.05
+}
+},
+{
+"name": "abwind",
+"laut": -8,
+"t": 274.916,
+"dauer": 0.3
+},
+{
+"name": "wusch",
+"laut": -4,
+"t": 275.005,
+"optionen": {
+"hoehe": 1.16
+}
+},
+{
+"name": "jubelf",
+"laut": -6,
+"t": 275.153,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"name": "abwind",
+"laut": -8,
+"t": 275.507,
+"dauer": 0.3
 },
 {
 "name": "hund",
@@ -3067,8 +3146,21 @@
 },
 {
 "name": "tuer_auf",
+"laut": -4,
+"t": 281.212
+},
+{
+"name": "boing",
+"laut": -9,
+"t": 282.144
+},
+{
+"name": "tuer_zu",
 "laut": -5,
-"t": 281.844
+"t": 283.7,
+"optionen": {
+"art": "auto"
+}
 },
 {
 "name": "jubel",
