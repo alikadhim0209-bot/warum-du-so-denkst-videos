@@ -40,7 +40,15 @@ Kein git, kein Netz, kein ElevenLabs, nichts veroeffentlichen. Nur eigene Progra
 - Titelbild: 3 Zeitpunkte als Entwurf probieren, klein vergleichen, den besten nehmen: ein Gesicht, ein Ding, hoechstens 3 Woerter, Gesicht oder Ding fuellt etwa die Haelfte.
 - Jedes Bild auch ohne Ton sofort verstaendlich. Im Anfang muss etwas zu sehen sein, alles vor der ersten Handlung streichen.
 - Drei Klaenge an die richtige Stelle: metallisches Ansteigen vor der Wendung, dumpfer Schlag beim starken Satz, luftiges Wischen beim Ortswechsel (nicht bei jedem Schnitt).
+- Reel-Klaenge (in ton/sammlung.py ab dem Film vase): reel_metall_anstieg (Spannung, danach kurz still), reel_bass_einschlag (direkt vor der Aufloesung), reel_bumm_witz (Witz), reel_richtig / reel_falsch, reel_kamerablitz (weicher Wechsel), reel_klang_uebergang_am / _anstieg_am / _klavier_a (Gefuehl). Hoechstens 3 bis 5 je Film, nie denselben zweimal kurz hintereinander.
+- Oben in KAMERAPLAN.md sechs Zeilen: Thema, Blickwinkel, Ort, Form, Geschichte, Was bleibt.
 - Nur EINE kleine Vorschau-Datei je Film.
+
+## Ich-Perspektive (nur Testfilm vase)
+- Die Kamera IST der Zuschauer: Augenhoehe, weiter Blickwinkel (rund 58 bis 62 Grad), ruhiger Kopf, Atem, kleines Zoegern, Blickwechsel statt Schnitt (schnelle Kopfdrehung mit Wischen), hoechstens wenige harte Schnitte (Rueckblende).
+- Der Held ist nie von aussen zu sehen, auch nicht im Spiegel, Schatten ohne erkennbare Figur. Nur Haende und Knie unten im Bild, schwarz wie die Arme der Figuren, mit klarer Aufgabe. Jeden Griff pruefen.
+- Alle schauen genau in die Kameramitte. Nach einer Frage ein bis zwei Sekunden warten.
+- Nichts, was wie ein echter Anruf, eine Warnung oder ein Bedienfeld vom eigenen Handy des Zuschauers aussieht.
 
 ## Bericht an mich (kurz, hoechstens 200 Woerter)
 Dateien, Laenge, Messwerte, Wasserzeichen mit Sekunden, was nicht perfekt ist (ehrlich), `Gelernt: Fehler -> so von Anfang an` (hoechstens 3).

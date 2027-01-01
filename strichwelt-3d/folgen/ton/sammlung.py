@@ -9,6 +9,7 @@ O = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sounds')
 if not os.path.isdir(O): O = os.path.normpath(os.path.join(O, '..', '..', '..', '..', 'ton', 'sounds'))
 S = 'alltag-schritte_gras'
 T = {
+ 'reel_aufmerksamkeit_ruf': [('reel-aufmerksamkeit_ruf', 0, 1.04)], 'reel_bass_einschlag': [('reel-bass_einschlag', 0, 3.03)], 'reel_bumm_witz': [('reel-bumm_witz', 0, 1.52)], 'reel_falsch': [('reel-falsch', 0, 1.04)], 'reel_kamerablitz': [('reel-kamerablitz', 0, 1.52)], 'reel_klang_anstieg_am': [('reel-klang_anstieg_am', 0, 4.05)], 'reel_klang_klavier_a': [('reel-klang_klavier_a', 0, 4.05)], 'reel_klang_uebergang_am': [('reel-klang_uebergang_am', 0, 4.05)], 'reel_metall_anstieg': [('reel-metall_anstieg', 0, 3.03)], 'reel_richtig': [('reel-richtig', 0, 1.04)],
  'klebeband': [('alltag-klebeband', 0, .4)], 'knarzen': [('effekt-creak', .15, .95)], 'glitzer': [('effekt-glitzer', .05, 1.9)], 'menge_erschrickt': [('mensch-klasse_erschrickt', .28, 1.5)], 'schluchzen': [('mensch-mann_schluchzer', .04, .42), ('mensch-schluchzen_mann', 1.85, 2.5), ('mensch-schluchzen_mann', .85, 1.35)], 'holzklotz': [('alltag-holzklotz', .52, .85)], 'klangteppich:traurig': [('musik-traurig_1', 0, 28)],
  'schritte': [(S, 2.09, 2.42), (S, 4.01, 4.36), (S, 4.71, 5.06), (S, 6.13, 6.48), (S, 7.05, 7.4)],
  'plopp': [('effekt-plopp', .1, .48), ('effekt-plopp_2', .2, .48)], 'wusch': [('effekt-swish', .2, 1), ('effekt-whoosh2', .3, 1.3)],

@@ -1,0 +1,63 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 1.2,
+ "held": {
+  "besetzung": {}
+ },
+ "saetze": [
+  {
+   "text": "„Das warst du!“ Dein Bruder zeigt auf dich. Und die ganze Familie dreht sich um.",
+   "enno": "[shouting] „Das warst DU!“ [shocked] Dein Bruder zeigt auf DICH. [tense] Und die GANZE Familie dreht sich um."
+  },
+  {
+   "text": "Auf dem Boden liegt Mamas Vase. In hundert Teilen. Die von Uroma!",
+   "enno": "[gasps] Auf dem Boden liegt Mamas VASE. In HUNDERT Teilen. [dismayed] Die von UROMA!"
+  },
+  {
+   "text": "Mama schreit nicht. Sie fragt ganz leise: „Warst du das?“ Leise ist viel schlimmer.",
+   "enno": "[tense] Mama schreit NICHT. Sie fragt ganz leise: [whispers] „Warst DU das?“ [nervous] Leise ist VIEL schlimmer."
+  },
+  {
+   "text": "Du sagst nichts? Aber du weißt es doch! Vor zehn Minuten. Dein Bruder. Mit Vase. Dann: ohne Vase.",
+   "enno": "[curious] Du sagst NICHTS? [urgent] Aber du WEISST es doch! Vor zehn Minuten. Dein Bruder. MIT Vase. [deadpan] Dann: OHNE Vase."
+  },
+  {
+   "text": "Du machst den Mund auf. Da tritt dich jemand unterm Tisch. Er schüttelt den Kopf. Ganz klein.",
+   "enno": "[determined] Du machst den Mund auf. [surprised] Da TRITT dich jemand unterm Tisch. [whispers] Er schüttelt den Kopf. Ganz klein."
+  },
+  {
+   "text": "Papa streckt die Hand aus. „Eine Woche kein Handy!“ Dein Handy! Für seine Vase!",
+   "enno": "[strict] Papa streckt die Hand aus. „Eine WOCHE kein Handy!“ [outraged] DEIN Handy! Für SEINE Vase!"
+  },
+  {
+   "text": "Oma schüttelt den Kopf. Sogar der Hund guckt weg.",
+   "enno": "[disappointed] Oma schüttelt den Kopf. [amused] Sogar der HUND guckt weg."
+  },
+  {
+   "text": "Jetzt reicht es. Du sagst alles! Da schiebt er dir einen Zettel zu.",
+   "enno": "[angry] Jetzt REICHT es. Du sagst ALLES! [surprised] Da schiebt er dir einen ZETTEL zu."
+  },
+  {
+   "text": "„Ich wollte sie nur putzen. Für Mamas Geburtstag. Guck hinter die Tür.“",
+   "enno": "[softly] „Ich wollte sie nur PUTZEN. Für Mamas GEBURTSTAG. [whispers] Guck hinter die Tür.“"
+  },
+  {
+   "text": "Du guckst. Da steht ein Kuchen. Ganz schief. Selbst gebacken. Die Überraschung ist erst morgen.",
+   "enno": "[amazed] Du guckst. Da steht ein KUCHEN. [touched] Ganz schief. SELBST gebacken. [softly] Die Überraschung ist erst MORGEN."
+  },
+  {
+   "text": "„Ich zähle bis drei“, sagt Papa. „Eins!“ Deinem Bruder läuft eine Träne runter. „Zwei!“",
+   "enno": "[strict] „Ich zähle bis DREI“, sagt Papa. „EINS!“ [sad] Deinem Bruder läuft eine Träne runter. [strict] „ZWEI!“"
+  },
+  {
+   "text": "Sagst du es, ist die Überraschung kaputt. Schweigst du, ist dein Handy weg.",
+   "enno": "[urgent] SAGST du es, ist die Überraschung kaputt. [tense] SCHWEIGST du, ist dein Handy weg."
+  },
+  {
+   "text": "Verraten? Oder schweigen? Was machst du?",
+   "enno": "[intense] VERRATEN? Oder SCHWEIGEN? [whispers] Was machst DU?"
+  }
+ ]
+}

@@ -5,3 +5,4 @@
 - schwester: Er verkauft seine SCHWESTER. Oma zahlt ZWEI Euro
 - kuchenteilen: Er misst Kuchen mit LASER. Und verliert trotzdem
 - kinderchef (lang, quer): 7 Tage sind die KINDER die Eltern. Papa WEINT
+- vase (Ich-Perspektive, Testfilm): Dein Bruder zeigt auf DICH. Verrätst du ihn?
