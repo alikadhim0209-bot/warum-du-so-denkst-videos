@@ -1,0 +1,16 @@
+// Echte Aufnahmen von 1888 als Bildfolge (bilder/film.json + bilder/film_<name>_NN.jpg) und graue Platzhalter, solange Bilder fehlen.
+import{W,H,cl,mix,eio,noise,rnd,cv,F}from'/lib.js';
+let D={},B={};const im=u=>new Promise((r,x)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>x(Error('Bild fehlt '+u));i.src=u});
+export const ladeFilm=async()=>{const r=await fetch('/leprince/bilder/film.json');D=r.ok?await r.json():{};for(const k in D)B[k]=await Promise.all(Array.from({length:D[k].n},(_,i)=>im(`/leprince/bilder/film_${k}_${String(i).padStart(2,'0')}.jpg`)))};
+let c,g,kl;const an=()=>{if(!c){c=cv(W,H);g=c.getContext('2d');kl=cv(108,192)}g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.filter='none';g.fillStyle='#15171a';g.fillRect(0,0,W,H);return c};
+// grauer Platzhalter in der Größe des echten Bildes
+const grau=(x,y,w,h,z,t)=>{g.save();g.beginPath();g.rect(x,y,w,h);g.clip();const q=g.createLinearGradient(x,y,x,y+h);q.addColorStop(0,'#8b8d90');q.addColorStop(1,'#5f6266');g.fillStyle=q;g.fillRect(x,y,w,h);g.strokeStyle='rgba(255,255,255,.13)';g.lineWidth=26;const o=(t*60)%110;for(let i=-h;i<w+h;i+=110){g.beginPath();g.moveTo(x+i+o,y+h);g.lineTo(x+i+o+h,y);g.stroke()}g.restore();g.textAlign='center';g.fillStyle='#101214';const mx=cl(x+w/2,300,W-300),my=y+h/2;z.forEach((s,i)=>{let n=i?38:54;g.font=F(i?700:900,n,'Inter');while(g.measureText(s).width>Math.min(w,W)*.88){n-=2;g.font=F(i?700:900,n,'Inter')}g.fillText(s,mx,my-20+i*56)})};
+const NAME={garten:['PLATZHALTER: ECHTER FILM','Roundhay Garden Scene, 1888'],bruecke:['PLATZHALTER: ECHTER FILM','Traffic Crossing Leeds Bridge, 1888']},GR={garten:[980,720],bruecke:[853,480]};
+// p.z0,p.z1 Vergrößerung · p.x,p.y Blickpunkt [von,bis] 0..1 · p.rahmen = ganzes Bild im Rahmen · p.start = Anfang im Film (s) · p.fps
+export function film(t,d,m,p={}){an();const A=B[m],[iw,ih]=A?[A[0].width,A[0].height]:GR[m],fps=p.fps||D[m]?.fps||12,n=A?A.length:24,i=Math.floor((t+(p.start||0))*fps+1e-6)%n,k=eio(cl(t/d)),z=mix(p.z0??1,p.z1??1.12,k);const ji=noise(i*3.7)*2.2,jy=noise(i*5.1+9)*2.2;
+ const mal=(x,y,w,h)=>A?g.drawImage(A[i],x,y,w,h):grau(x,y,w,h,NAME[m],t);
+ if(p.rahmen){const q=kl.getContext('2d');if(A){q.filter='blur(3px) brightness(.42)';const s=Math.max(108/iw,192/ih)*1.1;q.drawImage(A[i],(108-iw*s)/2,(192-ih*s)/2,iw*s,ih*s)}else{q.fillStyle='#2b2d30';q.fillRect(0,0,108,192)}g.imageSmoothingQuality='high';g.drawImage(kl,0,0,W,H);const w=(p.br||1000)*z,h=w*ih/iw,cy=p.cy||850;g.fillStyle='#0b0b0c';g.fillRect(W/2-w/2-16+ji,cy-h/2-16+jy,w+32,h+32);mal(W/2-w/2+ji,cy-h/2+jy,w,h)}
+ else{const s=Math.max(W/iw,H/ih)*z*1.01,w=iw*s,h=ih*s,x=mix(...(p.x||[.5,.5]),k),y=mix(...(p.y||[.5,.5]),k);mal(-(w-W)*x+ji,-(h-H)*y+jy,w,h)}
+ // leises Flackern wie bei einer alten Vorführung
+ g.fillStyle=`rgba(0,0,0,${.05+.05*rnd(i*1.7)})`;g.fillRect(0,0,W,H);return c}
+export function platz(t,d,m,p={}){an();const k=eio(cl(t/d)),z=mix(p.z0??1,p.z1??1.07,k),q=p.g||[3,4];if(p.rahmen){g.fillStyle='#26282b';g.fillRect(0,0,W,H);const w=Math.min(980,760*q[0]/q[1])*z,h=w*q[1]/q[0];g.save();g.translate(W/2,850);g.rotate(-.015);g.fillStyle='#ece8de';g.fillRect(-w/2-14,-h/2-14,w+28,h+28);g.translate(-W/2,-850);grau(W/2-w/2,850-h/2,w,h,p.z,t);g.restore()}else{const s=Math.max(W/q[0],H/q[1])*z;grau((W-q[0]*s)/2,(H-q[1]*s)/2,q[0]*s,q[1]*s,p.z,t)}return c}
