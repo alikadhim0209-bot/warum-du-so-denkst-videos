@@ -183,3 +183,7 @@ Sekunde 0 Figur in Handlung und Ton: ja · Frage bis Sekunde 3: ja („Übersetz
 | 90 | 6:57,5–7:00,1 | nah | Taxi | Der Fahrer dreht sich nicht um. Der Kragen rutscht. Im Nacken bewegt sich etwas. | Seine Hände bleiben am Lenkrad | – | Summen, Wischer bleibt stehen | **DER FAHRER:** Amo … laan. |
 | 91 | 7:00,1–7:02,9 | nah | Taxi | Der Mund im Nacken reißt auf, größer als der Kopf. | – | Grauen | **7. Schreck, der stärkste:** Stille, dann alles | **DER FAHRER:** ÜBERSETZ DAS! |
 <!--/TABELLE-->
+
+## Beim Neurechnen mit echten Stimmen mit beheben (Abnahme vom 1.1.2027)
+- 5:10: Der Griff an den Hals des Alten ist klein im Bild. Näher heran.
+- Kurz nach „AMOLUUN!“ sieht Brandts graues Haar unter der Lampe im Kasten fast blond aus, wie ein anderer Mann. Ebenso das Haar von Ilka und dem Alten in einzelnen warmen Einstellungen. Lampenfarbe auf dem Haar dämpfen.
