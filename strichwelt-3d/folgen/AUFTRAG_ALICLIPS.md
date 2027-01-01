@@ -58,12 +58,14 @@ Nur eigene Dateien, Branch `claude/hopeful-thompson-dj65m5`, oft und klein: `sta
 ## Melden
 An den Boss (`send_message`), nie an Ali: fertig oder Frage. Fertig-Meldung höchstens 8 Zeilen: Länge, Prüfwerte, `Watchtime: x von 6`, schwächste Stelle, fehlende Geräusche, `Gelernt: Fehler -> so von Anfang an` (höchstens 3), Commit. Die Vorschau mit SendUserFile im eigenen Chat zeigen.
 
-## Nur für den langen Film (KURZ = gartenland)
+## Nur für den langen Film (KURZ = gartenland, marathon)
 - Querformat 1920 x 1080 (`"quer": 1` steht im Drehbuch), rund 4:45 bis 5:15, Platzhalter-Stimme mit `--ziel 290`. `KAMERA.md` gilt ganz: ruhige, lange Fahrten, große Welt, Größe wechselt jedes Mal.
 - Sieben Kapitel (Feld `kapitel`), jedes mit eigenem Licht. Um Minute 3 und kurz vor Schluss eine große Überraschung. Die Musik wechselt je Kapitel.
-- Ort ist immer dieselbe Straße: einmal sauber bauen, dann nur Schranken, Fahnen und Licht ändern. Anschlussliste zuerst schreiben (Kronen, Fahnen, Schuppen, Hecke, Fahrzeuge, wer wo wohnt).
+- Nur gartenland: Ort ist immer dieselbe Straße: einmal sauber bauen, dann nur Schranken, Fahnen und Licht ändern. Anschlussliste zuerst schreiben (Kronen, Fahnen, Schuppen, Hecke, Fahrzeuge, wer wo wohnt).
 - Eigenes Vorschaubild 1280 x 720: ein Gesicht, eine seltsame Sache, höchstens 4 Wörter, zwei klare Farben. Dazu Kapitelzeiten in `TEXTE.md`.
 - Der Film wird nie in Teile oder kurze Ausschnitte geschnitten (Ali, 1.1.2027).
+- Testbogen quer ansehen (in `arbeit/KURZ/src`): `python3 bild.py . KURZ ZEITEN bogen.jpg --w 640 --hoch 360 --q "lang=de&quer=1"`. `neue_folge.sh KURZ bild` zeigt nur hochkant.
+- marathon: eine lange Landstraße, ein Stadion, ein Obstgarten, ein Maisfeld, dazu Kuba. Die Strecke einmal bauen und wiederverwenden. Jahr 1904: keine modernen Dinge, keine olympischen Ringe, keine Flaggen echter Länder, nur Vornamen. Anschlussliste: Startnummern, Hosenlänge von Felix, Kranz, Auto, wer wo auf der Strecke ist.
 - In drei Etappen bauen und jede einzeln pushen: Kapitel Kalt auf bis 2, 3 bis 4, 5 bis 7.
 
 ## Nur für den Sketch (KURZ = geraeusche)
@@ -74,10 +76,11 @@ An den Boss (`send_message`), nie an Ali: fertig oder Frage. Fertig-Meldung höc
 - Alle acht Geräusche kommen neu von ElevenLabs, sobald das bezahlte Konto da ist (`elevenlabs_prompt`). Bis dahin stille Stellen mit fester Zeit vorbereiten, Dateien heißen wie `dateiname`. Keine Dateien aus dem Netz.
 - Wasserzeichen zweimal reicht (Plakat an der Wand, Kissen).
 
-## Nur für Ich-Perspektive (KURZ = koffer)
+## Nur für Ich-Perspektive (KURZ = koffer, liveshow)
 Zuerst `zentrale/vorbild/ich-perspektive.md` lesen. Der Held ist „du“ und nie von außen zu sehen: kein Gesicht, kein Spiegelbild, auch nicht auf dem Titelbild. Nur Hände, Knie, Schatten.
 - Die Kamera ist ein Mensch: Augenhöhe, weiter Blickwinkel, Schritte und Atem, kleines Zögern, nie so wackelig, dass einem schlecht wird. Harte Schnitte nur als schneller Blick (Kopf dreht sich), der Film wirkt wie ein Stück. Die Regel mit den ständig wechselnden Bildgrößen gilt hier nicht: näher herangehen heißt, den Kopf vorbeugen.
 - Alle Figuren schauen genau in die Kameramitte. Nach jeder Frage 1 bis 2 s Blick und Stille.
 - Hände groß im Bild: jeden Griff einzeln ansehen (Koffergriff, Klapphandy).
-- Der Zug bewegt sich immer: Landschaft vor dem Fenster, Haltegriffe schwingen, Licht wandert, alles neigt sich beim Anfahren und Bremsen.
+- Nur koffer: Der Zug bewegt sich immer: Landschaft vor dem Fenster, Haltegriffe schwingen, Licht wandert, alles neigt sich beim Anfahren und Bremsen.
+- Nur liveshow: Rote Kameralampen, Monitore, Kabel und Leute hinter der Scheibe bewegen sich immer. Der Schraubenschlüssel in der Jacke ist der Anschluss durch den ganzen Film.
 - Letzter Satz „Was machst du?“, dann sofort Ende.
