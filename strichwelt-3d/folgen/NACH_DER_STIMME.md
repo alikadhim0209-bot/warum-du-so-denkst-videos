@@ -26,7 +26,7 @@ Alle Filme hier sind im Bild fertig und geprüft. Es fehlt nur die echte Stimme 
 | biber | – | `ton/biber_ton.py` | Ordner in Bild 1 kippt auf festen Sekunden |
 | schild | `schild_untertitel.py` | `ton/schild_ton.py` | |
 | gartenstuhl | `gartenstuhl_untertitel.py` | `ton/gartenstuhl_ton.py` | |
-| bushund | siehe KAMERAPLAN | `ton/bushund_ton.py` | |
+| bushund | – | `ton/bushund_ton.py` | |
 | liveshow | – | `ton/liveshow_ton.py` | vorher `LIVESHOW_SOUNDS` auf den Geräusche-Ordner setzen |
 
 ## Lange Filme (quer, mit Kapiteln und Vorschaubild)

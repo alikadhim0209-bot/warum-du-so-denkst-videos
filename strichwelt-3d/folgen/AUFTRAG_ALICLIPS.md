@@ -46,6 +46,11 @@ Ein Chat = ein Film. KURZ steht in deinem Auftrag, das Drehbuch in `neue_geschic
 - Etwa 20 bis 24 harte Schnitte je Minute. Der stärkste Moment hat höchstens drei Einstellungen und ist fast still.
 - Wasserzeichen höchstens dreimal im Film, nie im stärksten Moment. Schrift spiegelt sich nicht im Wasser.
 - Nur eine Szene geändert: nur deren Bilder löschen und die Datei `fassung` neu schreiben, das spart fast die ganze Rechenzeit.
+- (Aus gartenstuhl, bushund, liveshow) Wichtige Orte vor dem Fenster oder hinter der Tür selbst bauen, sonst steht dort irgendein Laden.
+- Scheibenwischer, Pfosten und Laternen fahren im Standbild unsichtbar vors Gesicht: gemeldete große Sprünge der Filmprüfung immer Bild für Bild ansehen.
+- Liegt ein Kopf oder eine Hand auf etwas, den Auflagepunkt ausrechnen (Beispiel `liegt()` in `bushund_5.js`).
+- Wer durch die Luft fliegt, hat keinen Garten und keinen Tisch neben sich: Dinge, die er braucht, fängt er in der Luft.
+- Bart und Zählfinger über `vorne` selbst zeichnen, dann bleibt der Mund sichtbar. Spannung im Sitzen: Figur rückt vor, Bildwinkel wird enger.
 - `plan.an('Wort')` nimmt das erste Vorkommen, groß und klein egal: bei doppelten Wörtern zwei Wörter angeben.
 
 ## Ton
