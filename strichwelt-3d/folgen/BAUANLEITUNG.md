@@ -79,3 +79,5 @@ render_folge.sh macht bei `vorschau` zwei Dateien: arbeit/KURZ_gut.mp4 (gut, zum
 5. Nach dem Schnitt gleicher Stand: Schrift auf dem Schild, Fuellhoehe, Kleidung.
 6. Haende vor den Augen: zwei klare Kugeln, kein schwarzer Knoten.
 - Ellbogen springt: in einer Einstellung nur ein Vorzeichen. Offene Jacke verdeckt das Zeichen: Schrift schmaler.
+- Schreibt jemand ueber einen Schnitt hinweg: Schriftstand aus einer gemeinsamen Zeitfunktion, nicht je Einstellung neu.
+- Dampf oder Schatten sehen manchmal wie ein Fehler der Figur aus: erst die Ursache suchen.

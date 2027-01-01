@@ -26,15 +26,15 @@ const klau = (plan) => ({ id: 'klau', ab: 0, ueber: (x, t) => H.haken(x, t, ['SI
       const u = klemm((t - tT - 0.05) / 0.62), q = u * 2; kal.userData.male(Math.round((tag0 + q) * 40) / 40); const i = tag0 + Math.min(1, Math.floor(q)), p = pos(i, q - Math.min(1, Math.floor(q))); b.g.position.set(1.16, 0, KZ + 0.34); m.weg(); b.zeige({ haltung: 'steht', richtung: 0.55, schaut: t > tT + 0.45 ? cam : p, hand: { r: h(p.clone().add(new V(-0.03, -0.03, 0.03)), 'faust'), l: [-0.24, 0.72] }, haelt: { r: { was: 'stift', farbe: '#e8323c', winkel: -0.6 } }, gesicht: F.frech, stoss: 0.07 * Math.sin(t * 15) }, cam, t, ''); return; }
     const zieh = weich(-0.35, 0.95, t), gr = weich(0.95, 1.2, t), gib = weich(1.2, 1.95, t), d = s === 0;
     dick.g.position.set(d ? misch(-0.2, 0.3, zieh) : 0.34, KT, 0.02); dick.saft(HK); const umarm = weich(tU - 0.2, tU + 0.3, t);
-    du.g.position.set(d ? misch(0.0, -0.27, gib) : -0.26, KT + (d ? 0 : 0.012 * Math.abs(Math.sin(t * 7)) * weich(tD, tD + 0.2, t)), d ? misch(-0.12, -0.05, gib) : -0.14); du.g.rotation.z = d ? 0.05 * Math.sin(Math.PI * gib) : 0.05 * Math.sin(t * 7) * weich(tD, tD + 0.2, t); du.saft(HD); o.scene.updateMatrixWorld();
-    b.g.position.set(0.3, 0, FZ); m.g.position.set(-0.3, MY, FZ + 0.02);
+    du.g.position.set(d ? misch(0.0, -0.27, gib) : -0.165, KT + (d ? 0 : 0.012 * Math.abs(Math.sin(t * 7)) * weich(tD, tD + 0.2, t)), d ? misch(-0.12, -0.05, gib) : -0.14); du.g.rotation.z = d ? 0.05 * Math.sin(Math.PI * gib) : 0.05 * Math.sin(t * 7) * weich(tD, tD + 0.2, t); du.saft(HD); o.scene.updateMatrixWorld();
+    b.g.position.set(0.3, 0, FZ); m.g.position.set(d ? -0.3 : -0.35, MY, FZ + 0.02);
     const lh = fass(dick, -1).ziel.clone().lerp(fass(du, 1).ziel, gr).lerp(new V(0.1, 0.78, -0.2), weich(1.95, 2.3, t));
     if (d) b.zeige({ haltung: 'steht', richtung: -0.25, schaut: t < 1.0 ? cam : m.g, hand: { l: h(lh, 'faust'), r: h(dick.ort(1.05, 0.55, 0.5).lerp(new V(0.62, 0.8, -0.2), 1 - weich(0.55, 0.95, t)), 'faust') }, gesicht: F.frech, neigung: -0.1 * (1 - zieh) - 0.06 * gib, stoss: 0.05 * Math.sin(t * 11), kopfneig: 0.06 * Math.sin(t * 4) }, cam, t, 'lr');
     else b.zeige({ haltung: 'steht', richtung: -0.3, blick: [-1, 0.1], hand: { l: h(dick.ort(-1.05, 0.5, 0.5), 'faust'), r: h(dick.ort(1.05, 0.5, 0.5), 'faust') }, gesicht: F.frech, nick: 0.1 }, cam, t, 'lr');
     const ver = weich(1.25, 1.75, t);
-    m.zeige({ haltung: 'steht', richtung: d ? 0.25 : 0.1, schaut: d ? (t < 1.2 ? dick.g : du.ort(0, 0.9)) : t > tD - 0.1 ? cam : du.ort(0, 0.9), hand: d ? { l: h([-0.17, 0.5 + 0.04 * ver]), r: h(new V(misch(-0.16, -0.19, zieh), KT + 0.1 + 0.12 * ver, 0.02)) } : { l: h(du.ort(-1.1, 0.42, 0.4), 'offen'), r: h(du.ort(1.1, 0.5, 0.4), 'offen') },
-      gesicht: d ? (t < 1.3 ? F.staunt : F.froh) : { ...F.froh, mund: 'grinsen' }, roetung: d ? 0 : 0.6, kopfneig: d ? 0 : 0.16 * umarm, stoss: d ? 0.1 * stoss(t, 1.5, 0.5, 4) : 0.06 * Math.sin(t * 14), sprechen: redet(plan, t, tD - 0.02, plan.ende('Danke')) }, cam, t, 'lr');
-    if (!d) { herz.g.visible = true; herz.g.position.set(-0.26, 0.72, -0.2); herz.zeige(weich(tD - 0.3, tD, t), t, cam); }
+    m.zeige({ haltung: 'steht', richtung: d ? 0.25 : 0.1, schaut: d ? (t < 1.2 ? dick.g : du.ort(0, 0.9)) : t > tD - 0.1 ? cam : du.ort(0, 0.9), hand: d ? { l: h([-0.17, 0.5 + 0.04 * ver]), r: h(new V(misch(-0.16, -0.19, zieh), KT + 0.1 + 0.12 * ver, 0.02)) } : { l: h(du.ort(-1.1, 0.36, 0.4), 'faust'), r: h(du.ort(1.25, 0.5, 0), 'faust') },
+      gesicht: d ? (t < 1.3 ? F.staunt : F.froh) : { ...F.froh, mund: 'grinsen' }, roetung: d ? 0 : 0.6, kopfneig: d ? 0 : 0.16 * umarm, stoss: d ? 0.1 * stoss(t, 1.5, 0.5, 4) : 0.06 * Math.sin(t * 14), sprechen: redet(plan, t, tD - 0.02, plan.ende('Danke')) }, cam, t, d ? 'lr' : 'l');
+    if (!d) { herz.g.visible = true; herz.g.position.set(-0.3, 0.76, -0.2); herz.zeige(weich(tD - 0.3, tD, t), t, cam); }
   } };
 } });
 

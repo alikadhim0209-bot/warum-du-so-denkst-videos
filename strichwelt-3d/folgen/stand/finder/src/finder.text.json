@@ -1,0 +1,71 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 2.0,
+ "held": {
+  "besetzung": {}
+ },
+ "saetze": [
+  {
+   "text": "Fünfhundert Euro! Du hast sie gerade gefunden. Und du weißt genau, wem sie gehören.",
+   "enno": "[amazed] FÜNFHUNDERT Euro! Du hast sie gerade gefunden. [whispers] Und du weißt genau, wem sie gehören."
+  },
+  {
+   "text": "Deinem größten Feind.",
+   "enno": "[dramatically] Deinem größten FEIND."
+  },
+  {
+   "text": "Niklas. Gestern hat er deinen Rucksack in die Mülltonne geworfen.",
+   "enno": "[annoyed] Niklas. Gestern hat er deinen Rucksack in die MÜLLTONNE geworfen."
+  },
+  {
+   "text": "Vorgestern hat er dein Pausenbrot gegessen. Vor deinen Augen. Ganz langsam.",
+   "enno": "[bitter] Vorgestern hat er dein Pausenbrot gegessen. Vor deinen Augen. Ganz LANGSAM."
+  },
+  {
+   "text": "Und jetzt liegt sein Umschlag im Bus. Direkt vor deinen Füßen. Keiner hat dich gesehen.",
+   "enno": "[tense] Und jetzt liegt sein Umschlag im Bus. Direkt vor deinen Füßen. [whispers] KEINER hat dich gesehen."
+  },
+  {
+   "text": "Fünfhundert Euro! Dein Handy hat seit Mai einen Riss.",
+   "enno": "[excited] Fünfhundert Euro! Dein Handy hat seit Mai einen RISS."
+  },
+  {
+   "text": "Da drehst du den Umschlag um. Hinten steht etwas. In schöner Schrift.",
+   "enno": "[curious] Da drehst du den Umschlag um. Hinten steht etwas. In schöner Schrift."
+  },
+  {
+   "text": "„Miete. Bitte gut aufpassen, mein Großer. Mama.“",
+   "enno": "[softly] „MIETE. Bitte gut aufpassen, mein Großer. Mama.“"
+  },
+  {
+   "text": "Du guckst raus. Da steht Niklas. Er kippt seine Tasche aus. Mitten in den Regen.",
+   "enno": "[surprised] Du guckst raus. Da steht Niklas. Er kippt seine Tasche aus. Mitten in den REGEN."
+  },
+  {
+   "text": "Der große Niklas. Er weint.",
+   "enno": "[sad] Der große Niklas. Er WEINT."
+  },
+  {
+   "text": "Da kommen die anderen. Sie lachen. Einer filmt sogar.",
+   "enno": "[nervous] Da kommen die anderen. Sie lachen. Einer FILMT sogar."
+  },
+  {
+   "text": "„Geschieht ihm recht“, sagt deine Freundin.",
+   "enno": "[coldly] „Geschieht ihm RECHT“, sagt deine Freundin."
+  },
+  {
+   "text": "Niklas sieht dich. Er kommt auf dich zu. „Hast du vielleicht was gesehen?“",
+   "enno": "[softly] Niklas sieht dich. Er kommt auf dich zu. [hesitant] „Hast du vielleicht was GESEHEN?“"
+  },
+  {
+   "text": "Der Umschlag ist hinter deinem Rücken.",
+   "enno": "[whispers] Der Umschlag ist hinter deinem RÜCKEN."
+  },
+  {
+   "text": "Gibst du ihn zurück? Einfach so? Oder sagst du ihm erst, was er dir angetan hat? Was würdest du machen?",
+   "enno": "[serious] Gibst du ihn zurück? Einfach SO? Oder sagst du ihm erst, was er dir angetan hat? [intense] Was würdest DU machen?"
+  }
+ ]
+}

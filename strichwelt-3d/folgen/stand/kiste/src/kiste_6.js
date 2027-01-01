@@ -5,7 +5,7 @@ import { THREE, mach, V, si, PI, klemm, weich, misch, h, F, P, redet, kiste, sch
 import { fest, ort, TX0, LX0, FZ, CX, FT } from './kiste_5.js';
 import { opaSitzt } from './kiste_3.js';
 const unten = { l: h([-0.3, 0.74], 'faust', { ellbogen: -1 }), r: h([0.3, 0.74], 'faust', { ellbogen: 1 }) };
-const drei = (plan) => { const S0 = plan.an('In allen drei') - 0.06; return mach(plan, 'drei', S0, (R) => O.stube(R, { modus: 'abend', fest: true }), (o, { z }) => { const K = ['tom', 'pia', 'lea'].map((n, i) => { const k = kiste(o, { deckel: DF[n], schild: 'verbot' }); k.ohne(); k.g.position.set(0.1 + i * 0.66, FT, -0.45); k.zt.male({ text: 'ruf' }); k.zt.scale.setScalar(1.25); k.zt.position.set(0, 0.21, 0.02); k.zt.rotation.x = -1.05; return k; }); return [
+const drei = (plan) => { const S0 = plan.an('In allen drei') - 0.06; return mach(plan, 'drei', S0, (R) => O.stube(R, { modus: 'abend', fest: true }), (o, { z }) => { const K = ['tom', 'pia', 'lea'].map((n, i) => { const k = kiste(o, { deckel: DF[n] }); k.ohne(); k.g.position.set(0.1 + i * 0.66, FT, -0.45); k.zt.male({ text: 'ruf' }); k.zt.scale.setScalar(1.25); k.zt.position.set(0, 0.21, 0.02); k.zt.rotation.x = -1.05; return k; }); return [
   [S0, [[0.2, 2.15, 0.5], [0.45, 0.8, -0.42], 40], [[1.1, 2.1, 0.45], [1.0, 0.8, -0.42], 40], (t) => K.forEach((k, i) => { k.zt.rotation.z = 0.05 * si(t * 1.5 + i * 2); })],
 ]; }); };
 const gelesen = (plan, id, w1, w2, W3) => { const a = (w, n) => plan.an(w, n) - 0.06, S0 = a(w1), t1 = a(w2); return mach(plan, id, S0, ort, (o, { z }) => { const q = fest(o, z); const tr = { augen: 'halb', brauen: 'traurig', mund: 'traurig' }; return W3 ? [
