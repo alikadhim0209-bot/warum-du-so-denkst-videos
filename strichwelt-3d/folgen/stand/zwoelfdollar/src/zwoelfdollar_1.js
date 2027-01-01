@@ -12,11 +12,11 @@ const kaufSz = (plan) => ({ id: 'kauf', ab: 0, bau(R, plan, S) {
       [tZ, [[tZ, [0.12, 1.2, 1.48], [-1.0, 1.02, -0.1], 46], [tE, [0.0, 1.22, 1.3], [-1.0, 1.04, -0.1], 46]]],
       [tE, [[tE, [1.0, 1.95, 3.25], [-0.06, 0.88, -0.1], 50], [tS, [0.65, 1.7, 2.95], [-0.14, 0.93, -0.1], 50]]],
       [tS, [[tS, [1.05, 1.0, 3.15], [-0.45, 1.05, 0], 44], [tD, [0.9, 1.06, 2.8], [-0.46, 1.08, 0], 44]]],
-      [tD, [[tD, [0.35, 1.38, 2.2], [0.06, 1.18, 0], 42], [tI, [0.25, 1.38, 1.85], [0.04, 1.22, 0], 42]]],
+      [tD, [[tD, [0.4, 1.3, 2.85], [0.06, 1.0, 0], 44], [tI, [0.28, 1.3, 2.5], [0.05, 0.98, 0], 44]]],
       [tI, [[tI, [0.28, 1.2, 1.55], [-1.0, 1.0, -0.1], 46], [tH, [0.0, 1.26, 1.34], [-1.0, 1.04, -0.1], 46]]],
       [tH, [[tH, [1.2, 1.5, 2.15], [-0.76, 1.06, -0.02], 46], [tL, [1.0, 1.45, 1.9], [-0.8, 1.08, -0.02], 46]]],
       [tL, [[tL, [-0.55, 0.95, 2.75], [0.1, 1.08, 0], 46], [tK, [-0.35, 1.05, 2.45], [0.08, 1.12, 0], 46]]],
-      [tK, [[tK, [-0.1, 1.2, 1.18], [-1.0, 1.0, -0.1], 44], [tW, [-0.32, 1.18, 0.88], [-1.0, 1.02, -0.1], 44]], { schlag: 0.25 * stoss(t, tKn + 0.1, 0.4, 8) }],
+      [tK, [[tK, [0.1, 1.42, 1.52], [-1.0, 1.06, -0.1], 46], [tW, [-0.02, 1.36, 1.36], [-1.0, 1.07, -0.1], 46]], { schlag: 0.25 * stoss(t, tKn + 0.1, 0.4, 8) }],
       [tW, [[tW, [1.35, 0.95, 2.8], [-0.44, 1.12, 0.02], 46], [S.bis, [1.2, 1.1, 2.5], [-0.45, 1.14, 0.02], 46]], { schlag: 0.3 * stoss(t, tG, 0.4, 7) }]], t);
     const pov = i === 1 || i === 5 || i === 8, tipp = i === 3 || i === 2, nS = i === 3 ? Math.floor(klemm((t - plan.an('tippt')) / (plan.ende('ein', 1) - plan.an('tippt'))) * 10.99) : 0, an = Math.sin(t * 9) > 0;
     // Bildschirm
@@ -35,7 +35,7 @@ const kaufSz = (plan) => ({ id: 'kauf', ab: 0, bau(R, plan, S) {
     else if (i === 9) { const e = t > tG; Object.assign(p, { richtung: -0.45, hand: { l: e ? { ziel: [-0.27, 0.72 + 0.01 * Math.sin(t * 14)], form: 'faust', vor: true } : { ziel: knopf().add(new V(0.12, 0.02, 0.1)), form: 'finger', zeig: 2.9, vor: true, ellbogen: 1 }, r: { ziel: [0.5, (e ? 0.93 : 0.74) + 0.02 * Math.sin(t * 13)], form: e ? 'offen' : 'faust' } }, ...(t > tB + 0.9 ? { schaut: cam } : ZS), gesicht: !e ? { augen: 'offen', brauen: 'hoch', mund: 'grinsen' } : { augen: 'weit', brauen: 'hoch', mund: t > tB + 0.9 ? 'zaehne' : 'staunen' }, versatz: [0, 0.1 * Math.max(0, stoss(t, tG, 0.5, 2))], schweiss: t > tB ? 0.8 : 0 }); }
     sa.zeige(p, cam, t);
     // eigene Hand am Knopf
-    ich.g.visible = i === 1 || i === 8; if (ich.g.visible) { const ab = i === 1 ? weich(tZ + 0.45, tZ + 0.9, t) : 1 - weich(tK + 0.05, tKn + 0.05, t), z = schirm.punkt(1010 + 160 * ab, 730 + 300 * ab, 0.01); ich.zeige({ r: { ziel: z, form: 'finger', zeig: 1.95, von: [0.9, -1.25], bogen: 0.18 } }, cam, t); }
+    ich.g.visible = i === 1 || i === 8; if (ich.g.visible) { const ab = i === 1 ? weich(tZ + 0.45, tZ + 0.9, t) : 1 - weich(tK + 0.05, tKn + 0.05, t), z = schirm.punkt(1170 + 160 * ab, 715 + 200 * ab, 0.01); ich.zeige({ r: { ziel: z, form: 'finger', zeig: 2.75, von: [1.5, -0.42], bogen: 0.1 } }, cam, t); }
     kf.zeige(t, cam);
   } };
 } });

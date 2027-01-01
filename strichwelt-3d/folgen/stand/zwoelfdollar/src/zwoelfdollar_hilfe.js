@@ -148,6 +148,8 @@ export class Scheck {
     const ko = new Bau(W); ko.rohr('farbe', 0.024, 0.024, 0.02, [0, 0, 0], { c: 0x1d2540, n: 16 }); ko.stange('farbe', 0.016, [0.006, 0, 0.01], [-0.02, 0, 0.06], { c: 0x1d2540 }); this.ko = ko.fertig(); this.ko.rotation.x = PI / 2; this.ko.rotation.x = PI / 2; this.g.add(this.ko); this.zeige([0, 0, 0, 0, 0, 0], 0);
   }
   zeige(U, zu = 0, huepf = 0) { const dx = KB + 0.012, ko = 0.06 * (1 - zu), b = 6 * dx + ko; this.k.forEach((q, i) => { q.position.set(-b / 2 + dx * (i + 0.5) + (i > 3 ? ko : 0), 0.0 + 0.05 * huepf * Math.sin(i * 0.9 + huepf * 9), 0.02 + 0.13 * Math.sin(PI * klemm(U[i])) + 0.02 * zu); q.rotation.y = PI * weich(0, 1, U[i]); }); this.ko.position.set(-b / 2 + 4 * dx + ko / 2, -KH / 2 + 0.03, 0.025); this.ko.scale.setScalar(Math.max(0.001, 1 - zu)); this.ko.visible = zu < 0.95; }
+  // sichtbarer Griff: Faust am Seitenrand, Finger greifen nach vorn ueber das Papier; y = Hoehe am Rand, an = [links, rechts]
+  griff(y = 0, an = [1, 1]) { if (!this.gr) { const m = new THREE.MeshStandardMaterial({ color: 0x1c1822, roughness: 0.35 }); this.gr = [-1, 1].map((s) => { const q = new THREE.Group(); q.add(mesh(new THREE.SphereGeometry(0.062, 20, 14), m, { p: [s * 0.022, 0, 0.0], oid: newId() })); for (let i = 0; i < 4; i++) q.add(mesh(new THREE.CapsuleGeometry(0.0165, 0.075, 6, 12).rotateZ(PI / 2), m, { p: [-s * (i % 3 ? 0.04 : 0.032), 0.05 - i * 0.034, 0.042], oid: newId() })); this.g.add(q); return q; }); } this.gr.forEach((q, i) => { q.visible = !!an[i]; q.position.set((i ? 1 : -1) * CB / 2, y, 0.005); q.scale.setScalar(1 / this.g.scale.x); }); }
   rand(s, y = -0.05) { this.g.updateMatrixWorld(true); return this.g.localToWorld(new V(s * (CB / 2 - 0.02), y, 0.03)); }
 }
 // Umschlag mit Gold-Band

@@ -17,7 +17,7 @@ def bett(a, b, name, laut, **mehr):
     A, B = a if isinstance(a, tuple) else (a, 1), b if isinstance(b, tuple) else (b, 1); s = W[finde(*A)]['t']; e = Z['dauer'] if b is None else W[finde(*B)]['t']
     k(A[0], name, laut, nr=A[1], dauer=e - s, **{'ein': 0.3, 'aus': 0.35, **mehr})
 # Raum
-bett('Sami kauft', 'Die halbe Welt', 'raum-grillen_nacht', -31); bett('Sami macht', 'Und Sami', 'raum-grillen_nacht', -31); bett('Und Sami', 'Er schenkt', 'raum-voegel_garten', -28); bett('Er schenkt', 'Und was machst', 'raum-klasse_still', -27); bett('Und was machst', None, 'raum-grillen_nacht', -30)
+bett('Sami kauft', 'Die halbe Welt', 'raum-grillen_nacht', -31); bett('Sami macht', 'Und Sami', 'raum-grillen_nacht', -31); bett('Und Sami', 'Er schenkt', 'raum-grillen_nacht', -31); bett('Er schenkt', 'Und was machst', 'raum-klasse_still', -27); bett('Und was machst', None, 'raum-grillen_nacht', -30)
 # Musik
 bett('Sami kauft', 'Eigentlich', 'musik-spiel_energie', -19); bett('Eigentlich', 'Aber heute', 'musik-verspielt_1', -23); bett('Aber heute', 'Ding', 'musik-schleich', -22); bett('Dann piept', 'Denk mal', 'musik-spiel_energie', -20); bett('Denk mal', 'Die halbe Welt', 'musik-schleich', -24); bett('Die halbe Welt', 'Sami macht', 'musik-segeln_triumph', -18)
 bett('Sami macht', 'Plopp', 'musik-verspielt_2', -21, aus=0.03); bett('Die Firma', 'Aber sie schickt', 'musik-tuba', -23); bett('Aber sie schickt', 'Schau mal', 'musik-warm_2', -22); bett('Schau mal', 'Da steht Google', 'musik-spannung_1', -21); bett('Und Sami', 'Und was machst', 'musik-warm_1', -19); bett('Und was machst', None, 'musik-verspielt_1', -21)

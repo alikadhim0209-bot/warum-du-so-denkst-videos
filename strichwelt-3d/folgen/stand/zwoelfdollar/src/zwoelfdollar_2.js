@@ -15,9 +15,9 @@ const flutSz = (plan) => ({ id: 'flut', ab: plan.an('Dann piept') - 0.05, bau(R,
     const i = schnitte(cam, [
       [S.ab, [[S.ab, [-0.1, 1.15, 3.0], [-0.42, 1.08, 0], 46], [tN, [-0.05, 1.2, 2.55], [-0.36, 1.12, 0], 46]]],
       [tN, [[tN, [0.9, 2.1, 4.1], [0.05, 1.05, -0.3], 50], [tC, [0.75, 1.8, 3.75], [0.05, 1.15, -0.3], 50]], { schlag: 0.12 * Math.sin(t * 31) * klemm((t - tN) * 3) }],
-      [tC, [[tC, [0.1, 1.5, 2.9], [0, 1.0, 0], 44], [tSch, [0.06, 1.4, 1.85], [0, 1.24, 0], 44]]],
+      [tC, [[tC, [0.1, 1.5, 2.9], [0, 1.0, 0], 44], [tSch, [0.06, 1.3, 2.5], [0, 0.98, 0], 44]]],
       [tSch, [[tSch, [-0.5, 1.75, 2.7], [0.02, 1.02, 0], 46], [tD, [-0.35, 1.65, 2.9], [0.02, 1.04, 0], 46]]],
-      [tD, [[tD, [0.34, 1.25, 2.5], [0.1, 1.16, 0], 44], [S.bis, [0.2, 1.32, 2.0], [0.1, 1.24, 0], 44]]]], t);
+      [tD, [[tD, [0.5, 1.2, 2.85], [0.1, 1.0, 0], 44], [S.bis, [0.34, 1.25, 2.5], [0.1, 0.98, 0], 44]]]], t);
     schirm.zeige('post', { n: t < p2 ? 1 : t < p3 ? 4 : t < tN ? 22 : Math.min(1000, 22 + Math.floor((t - tN) * 520)) }); fl.zeige(t);
     for (const e of E) { const s = klemm((t - e.a) / 0.6); e.g.visible = t > e.a && fl.lv < 0.5; e.g.position.set(misch(Q0[0], e.z[0], s), misch(Q0[1], e.z[1], s) + e.h * 4 * s * (1 - s), misch(Q0[2], e.z[2], s)); e.g.rotation.set(-PI / 2 * s + 6 * (1 - s), 5 * (1 - s), e.i + 7 * (1 - s)); e.g.scale.setScalar(0.3 + 0.8 * s); }
     const auf = weich(tC + 0.15, tC + 0.6, t), P = sitzt(t); H.setz(sa); // taucht aus dem Haufen auf
@@ -34,9 +34,9 @@ const traumSz = (plan) => ({ id: 'traum', ab: plan.an('Die halbe Welt') - 0.05, 
   const o = H.traum(R), cam = new Kamera(46), sa = new Figur(SAMI, { licht: LTRAUM }), tK = plan.an('Und sie gehört') - 0.05, tW = plan.an('Was machst du') - 0.05, tDir = plan.an('dir'); o.scene.add(sa.g); const gl = effekt.glanz({ ort: () => [0.05, 2.06, 0.3], t0: tDir, dauer: 0.8, groesse: 0.4 }), zs = H.suchfeld(o.W, '', 0.5, 0.2); o.scene.add(gl.g, zs);
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const i = schnitte(cam, [
-      [S.ab, [[S.ab, [-0.6, 1.5, 4.6], [0, 1.3, -0.2], 46], [tK, [0.45, 1.5, 3.9], [0, 1.32, -0.2], 46]]],
+      [S.ab, [[S.ab, [-0.6, 1.5, 4.6], [0, 1.3, -0.2], 46], [tK, [0.1, 1.5, 4.4], [0, 1.3, -0.2], 46]]],
       [tK, [[tK, [0.25, 0.7, 4.6], [0, 1.22, 0], 46], [tW, [0.05, 1.0, 3.3], [0, 1.28, 0], 46]]],
-      [tW, [[tW, [-0.35, 1.5, 3.0], [0.04, 1.2, 0], 46], [S.bis, [-0.1, 1.5, 2.5], [0.04, 1.26, 0], 46]]]], t);
+      [tW, [[tW, [-0.25, 1.4, 3.5], [0.04, 1.1, 0], 46], [S.bis, [-0.05, 1.4, 3.15], [0.02, 1.07, 0], 46]]]], t);
     o.zeige(t, i ? 1 : 0); // Suchfelder ploppen rund um die halbe Kugel auf
     o.felder.forEach(({ q, i: k }) => { q.visible = i === 0; const a = 0.35 + k * 0.62 + t * 0.12, u = klemm((t - S.ab - 0.1 - k * 0.13) / 0.25), y = 1.55 + [0.95, 0.5, 0.1, 0.72, -0.28][k % 5] * 1.0, x = (k % 2 ? 1 : -1) * (0.3 + 0.07 * (k % 3)) + 0.04 * Math.sin(t * 2 + k); q.position.set(x, y + (k > 4 ? -0.22 : 0) + 0.03 * Math.sin(t * 2.6 + a), 0.72 + 0.05 * (k % 4)); q.scale.setScalar(Math.max(0.001, 0.8 * u * (1 + 0.3 * Math.sin(u * PI)))); q.rotation.z = 0.05 * Math.sin(t * 2 + k); });
     sa.g.position.set(0, 0, 0.22); const vor = weich(tW, tW + 0.4, t); zs.visible = i > 0;
@@ -51,7 +51,7 @@ const fotoSz = (plan) => ({ id: 'foto', ab: plan.an('Sami macht') - 0.05, rein: 
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const i = schnitte(cam, [
       [S.ab, [[S.ab, [1.45, 1.5, 2.95], [-0.42, 1.14, 0], 44], [tG, [1.25, 1.45, 2.65], [-0.43, 1.15, 0], 44]]],
-      [tG, [[tG, [0.55, 1.5, 1.95], [-0.14, 1.2, -0.05], 50], [tU, [0.48, 1.5, 1.75], [-0.14, 1.21, -0.05], 50]]],
+      [tG, [[tG, [0.55, 1.4, 2.45], [-0.14, 1.0, -0.05], 50], [tU, [0.48, 1.4, 2.25], [-0.14, 0.99, -0.05], 50]]],
       [tU, [[tU, [0.5, 1.9, 4.0], [0.0, 1.05, -0.2], 50], [tM, [0.4, 1.55, 3.3], [-0.05, 1.05, -0.2], 50]], { schlag: 0.35 * stoss(t, tP, 0.5, 7) }],
       [tM, [[tM, [-0.55, 1.05, 2.25], [-0.34, 1.0, 0.3], 44], [tA, [-0.55, 1.03, 1.95], [-0.38, 1.0, 0.3], 44]]],
       [tA, [[tA, [1.25, 1.2, 2.9], [-0.42, 1.14, 0], 46], [tB, [1.1, 1.3, 2.65], [-0.44, 1.15, 0], 46]]],
