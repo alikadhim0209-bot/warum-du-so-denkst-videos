@@ -1,0 +1,868 @@
+[
+ {
+  "name": "raum-voegel_garten",
+  "von": 0,
+  "bis": 13.24,
+  "laut": -27,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "alltag-amb_wohnung",
+  "von": 13.24,
+  "bis": 16.51,
+  "laut": -30,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "alltag-amb_buero",
+  "von": 16.51,
+  "bis": 18.49,
+  "laut": -28,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "alltag-amb_wohnung",
+  "von": 18.49,
+  "bis": 23.82,
+  "laut": -30,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "alltag-amb_buero",
+  "von": 23.82,
+  "bis": 29.19,
+  "laut": -28,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "raum-klasse_still",
+  "von": 29.19,
+  "bis": 35.34,
+  "laut": -28,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "alltag-amb_buero",
+  "von": 35.34,
+  "bis": 37.96,
+  "laut": -28,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "alltag-amb_wohnung",
+  "von": 37.96,
+  "bis": 41.76,
+  "laut": -30,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "stadtbett",
+  "von": 41.76,
+  "bis": 49.85,
+  "laut": -26,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "alltag-amb_buero",
+  "von": 49.85,
+  "bis": 73.03,
+  "laut": -27,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "stadtbett",
+  "von": 73.03,
+  "bis": 77.63,
+  "laut": -27,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "musik-schleich",
+  "von": 0,
+  "bis": 8.72,
+  "laut": -21,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "musik-spannung_1",
+  "von": 8.72,
+  "bis": 13.24,
+  "laut": -22,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "musik-schleich",
+  "von": 13.24,
+  "bis": 16.61,
+  "laut": -25,
+  "ein": 0.08,
+  "aus": 0.2,
+  "optionen": {
+   "a": 8
+  }
+ },
+ {
+  "name": "musik-verspielt_1",
+  "von": 17.33,
+  "bis": 18.49,
+  "laut": -13,
+  "ein": 0.02,
+  "aus": 0.05,
+  "fern": 0.25,
+  "optionen": {
+   "a": 0.1
+  }
+ },
+ {
+  "name": "musik-verspielt_1",
+  "von": 20.8,
+  "bis": 23.82,
+  "laut": -13,
+  "ein": 0.02,
+  "aus": 0.08,
+  "fern": 0.25,
+  "optionen": {
+   "a": 0.1
+  }
+ },
+ {
+  "name": "musik-schleich",
+  "von": 23.82,
+  "bis": 25.86,
+  "laut": -22,
+  "ein": 0.08,
+  "aus": 0.2,
+  "optionen": {
+   "a": 3
+  }
+ },
+ {
+  "name": "musik-spannung_1",
+  "von": 27.69,
+  "bis": 35.34,
+  "laut": -24,
+  "ein": 0.08,
+  "aus": 0.2,
+  "optionen": {
+   "a": 8
+  }
+ },
+ {
+  "name": "musik-schleich",
+  "von": 35.34,
+  "bis": 37.01,
+  "laut": -23,
+  "ein": 0.08,
+  "aus": 0.2,
+  "optionen": {
+   "a": 12
+  }
+ },
+ {
+  "name": "musik-warm_1",
+  "von": 37.96,
+  "bis": 41.76,
+  "laut": -25,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "name": "musik-marsch",
+  "von": 41.76,
+  "bis": 59.94,
+  "laut": -20,
+  "ein": 0.05,
+  "aus": 0.1
+ },
+ {
+  "name": "musik-spannung_1",
+  "von": 59.94,
+  "bis": 62.43,
+  "laut": -23,
+  "ein": 0.08,
+  "aus": 0.2,
+  "optionen": {
+   "a": 4
+  }
+ },
+ {
+  "name": "musik-verspielt_1",
+  "von": 65.98,
+  "bis": 68.68,
+  "laut": -12,
+  "ein": 0.1,
+  "aus": 0.25,
+  "fern": 0.1,
+  "optionen": {
+   "a": 0.1
+  }
+ },
+ {
+  "name": "musik-warm_1",
+  "von": 68.68,
+  "bis": 75.39,
+  "laut": -23,
+  "ein": 0.08,
+  "aus": 0.2,
+  "optionen": {
+   "a": 6
+  }
+ },
+ {
+  "name": "musik-verspielt_1",
+  "von": 76.38,
+  "bis": 77.63,
+  "laut": -11,
+  "ein": 0.05,
+  "aus": 0.3,
+  "fern": 0.1,
+  "optionen": {
+   "a": 0.1
+  }
+ },
+ {
+  "wort": "Die",
+  "nr": 1,
+  "versatz": -0.01,
+  "name": "alltag-klebeband",
+  "laut": -6,
+  "seed": 0,
+  "vorn": true
+ },
+ {
+  "wort": "Bank",
+  "nr": 1,
+  "versatz": -0.022,
+  "name": "alltag-holz_klopf",
+  "laut": -8,
+  "seed": 0
+ },
+ {
+  "wort": "Walters",
+  "nr": 1,
+  "versatz": -0.072,
+  "name": "alltag-holz_klopf",
+  "laut": -8,
+  "seed": 2
+ },
+ {
+  "wort": "Haus",
+  "nr": 1,
+  "versatz": 0.065,
+  "name": "mensch-aufatmen_mann",
+  "laut": -12,
+  "seed": 0
+ },
+ {
+  "wort": "keinen",
+  "nr": 1,
+  "versatz": -0.112,
+  "name": "effekt-plopp",
+  "laut": -9,
+  "seed": 0
+ },
+ {
+  "wort": "Stell",
+  "nr": 1,
+  "versatz": -0.2,
+  "name": "effekt-whoosh_sanft",
+  "laut": -14,
+  "seed": 0
+ },
+ {
+  "wort": "bar",
+  "nr": 1,
+  "versatz": -0.105,
+  "name": "alltag-schein",
+  "laut": -7,
+  "seed": 0
+ },
+ {
+  "wort": "Komplett",
+  "nr": 1,
+  "versatz": 0.019,
+  "name": "effekt-kasse",
+  "laut": -9,
+  "seed": 0,
+  "dauer": 1.2,
+  "aus": 0.3
+ },
+ {
+  "wort": "klebt",
+  "nr": 1,
+  "versatz": -0.241,
+  "name": "alltag-papier_schwer",
+  "laut": -9,
+  "seed": 0
+ },
+ {
+  "wort": "an",
+  "nr": 1,
+  "versatz": -0.7,
+  "name": "effekt-anstieg",
+  "laut": -16,
+  "seed": 0,
+  "dauer": 1.8
+ },
+ {
+  "wort": "Zwangsversteigerung",
+  "nr": 1,
+  "versatz": -0.038,
+  "name": "effekt-wucht",
+  "laut": -4,
+  "seed": 0,
+  "dauer": 1.4,
+  "vorn": true,
+  "aus": 0.3
+ },
+ {
+  "wort": "Zwangsversteigerung",
+  "nr": 1,
+  "versatz": 0.457,
+  "name": "alltag-tasse_laut",
+  "laut": -5,
+  "seed": 0
+ },
+ {
+  "wort": "ruft",
+  "nr": 1,
+  "versatz": -0.224,
+  "name": "110-freizeichen",
+  "laut": -12,
+  "seed": 0,
+  "dauer": 1.0,
+  "aus": 0.1
+ },
+ {
+  "wort": "Kredit",
+  "nr": 1,
+  "versatz": -0.238,
+  "name": "alltag-stuhl_knarrt",
+  "laut": -14,
+  "seed": 0
+ },
+ {
+  "wort": "warten",
+  "nr": 1,
+  "versatz": -0.015,
+  "name": "effekt-plopp_2",
+  "laut": -8,
+  "seed": 0
+ },
+ {
+  "wort": "Musik",
+  "nr": 1,
+  "versatz": 0.442,
+  "name": "alltag-tasse_ab",
+  "laut": -13,
+  "seed": 0
+ },
+ {
+  "wort": "Er",
+  "nr": 2,
+  "versatz": 0.276,
+  "name": "110-freizeichen",
+  "laut": -12,
+  "seed": 0,
+  "dauer": 0.9,
+  "aus": 0.1
+ },
+ {
+  "wort": "Irgendwann",
+  "nr": 1,
+  "versatz": -0.456,
+  "name": "alltag-aufgelegt",
+  "laut": -12,
+  "seed": 0,
+  "dauer": 0.4,
+  "aus": 0.05
+ },
+ {
+  "wort": "warten",
+  "nr": 2,
+  "versatz": -0.015,
+  "name": "effekt-plopp_2",
+  "laut": -9,
+  "seed": 0
+ },
+ {
+  "wort": "kann",
+  "nr": 1,
+  "versatz": -0.161,
+  "name": "alltag-stuhl_knarrt_2",
+  "laut": -13,
+  "seed": 0
+ },
+ {
+  "wort": "auswendig",
+  "nr": 1,
+  "versatz": 0.092,
+  "name": "alltag-tasse_ab",
+  "laut": -14,
+  "seed": 0
+ },
+ {
+  "wort": "merkt",
+  "nr": 1,
+  "versatz": -0.257,
+  "name": "alltag-papier_leicht",
+  "laut": -11,
+  "seed": 0
+ },
+ {
+  "wort": "auch",
+  "nr": 1,
+  "versatz": 0.02,
+  "name": "alltag-papier_schieben",
+  "laut": -13,
+  "seed": 0
+ },
+ {
+  "wort": "Ups",
+  "nr": 1,
+  "versatz": -0.138,
+  "name": "effekt-boing",
+  "laut": -5,
+  "seed": 0,
+  "vorn": true
+ },
+ {
+  "wort": "Kein",
+  "nr": 1,
+  "versatz": -0.291,
+  "name": "alltag-papier_schwer",
+  "laut": -8,
+  "seed": 0
+ },
+ {
+  "wort": "Schulden",
+  "nr": 1,
+  "versatz": -0.112,
+  "name": "effekt-plopp",
+  "laut": -10,
+  "seed": 0
+ },
+ {
+  "wort": "viel",
+  "nr": 1,
+  "versatz": -0.241,
+  "name": "alltag-papier_schwer",
+  "laut": -6,
+  "seed": 1
+ },
+ {
+  "wort": "Geld",
+  "nr": 1,
+  "versatz": 0.17,
+  "name": "alltag-papier_schieben",
+  "laut": -7,
+  "seed": 0
+ },
+ {
+  "wort": "gekostet",
+  "nr": 1,
+  "versatz": 0.15,
+  "name": "effekt-ding",
+  "laut": -12,
+  "seed": 0,
+  "dauer": 1.0,
+  "aus": 0.4
+ },
+ {
+  "wort": "zahlt",
+  "nr": 1,
+  "versatz": -0.001,
+  "name": "alltag-auktion_hammer",
+  "laut": -2,
+  "seed": 0,
+  "dauer": 0.34,
+  "vorn": true,
+  "aus": 0.05
+ },
+ {
+  "wort": "Bank",
+  "nr": 3,
+  "versatz": -0.001,
+  "name": "alltag-auktion_hammer",
+  "laut": -1,
+  "seed": 0,
+  "vorn": true
+ },
+ {
+  "wort": "Nichts",
+  "nr": 1,
+  "versatz": -0.891,
+  "name": "alltag-papier_schwer",
+  "laut": -6,
+  "seed": 0
+ },
+ {
+  "wort": "Nichts",
+  "nr": 1,
+  "versatz": -0.3,
+  "name": "effekt-whoosh_sanft",
+  "laut": -13,
+  "seed": 0
+ },
+ {
+  "wort": "Nichts",
+  "nr": 1,
+  "versatz": 0.065,
+  "name": "effekt-plopp_2",
+  "laut": -5,
+  "seed": 0,
+  "vorn": true
+ },
+ {
+  "name": "alltag-uhr_tickt",
+  "von": 37.96,
+  "bis": 39.19,
+  "laut": -15,
+  "ein": 0.08,
+  "aus": 0.2
+ },
+ {
+  "wort": "Geld.",
+  "nr": 2,
+  "versatz": 0.396,
+  "name": "alltag-papier_leicht",
+  "laut": -7,
+  "seed": 0
+ },
+ {
+  "wort": "Anruf.",
+  "nr": 1,
+  "versatz": -0.152,
+  "name": "alltag-papier_leicht",
+  "laut": -7,
+  "seed": 1
+ },
+ {
+  "wort": "Anruf.",
+  "nr": 1,
+  "versatz": 0.331,
+  "name": "alltag-papier_leicht",
+  "laut": -7,
+  "seed": 2
+ },
+ {
+  "wort": "Monate",
+  "nr": 1,
+  "versatz": -0.265,
+  "name": "alltag-papier_leicht",
+  "laut": -7,
+  "seed": 3
+ },
+ {
+  "wort": "lang.",
+  "nr": 1,
+  "versatz": -0.157,
+  "name": "alltag-papier_leicht",
+  "laut": -7,
+  "seed": 4
+ },
+ {
+  "wort": "Dann",
+  "nr": 2,
+  "versatz": -0.1,
+  "name": "raum-muellauto_leerlauf",
+  "laut": -11,
+  "seed": 0,
+  "dauer": 3.51,
+  "aus": 0.5
+ },
+ {
+  "wort": "Möbelwagen",
+  "nr": 1,
+  "versatz": 0.549,
+  "name": "effekt-luftbremse",
+  "laut": -5,
+  "seed": 0,
+  "vorn": true
+ },
+ {
+  "wort": "Polizisten",
+  "nr": 1,
+  "versatz": -0.001,
+  "name": "alltag-autotuer_zu",
+  "laut": -7,
+  "seed": 0
+ },
+ {
+  "wort": "steigen",
+  "nr": 1,
+  "versatz": -0.185,
+  "name": "alltag-schritte_stein",
+  "laut": -9,
+  "seed": 0,
+  "dauer": 1.2,
+  "aus": 0.2
+ },
+ {
+  "wort": "Walters",
+  "nr": 3,
+  "versatz": -0.185,
+  "name": "alltag-schritte_stein",
+  "laut": -10,
+  "seed": 2,
+  "dauer": 0.9,
+  "aus": 0.2
+ },
+ {
+  "wort": "Mit",
+  "nr": 1,
+  "versatz": -0.191,
+  "name": "alltag-papier_schwer",
+  "laut": -7,
+  "seed": 0
+ },
+ {
+  "wort": "Guten",
+  "nr": 1,
+  "versatz": -0.059,
+  "name": "alltag-ladenglocke",
+  "laut": -6,
+  "seed": 0
+ },
+ {
+  "wort": "pfänden",
+  "nr": 1,
+  "versatz": -0.038,
+  "name": "effekt-wucht",
+  "laut": -6,
+  "seed": 0,
+  "dauer": 1.2,
+  "vorn": true,
+  "aus": 0.4
+ },
+ {
+  "wort": "Stühle",
+  "nr": 1,
+  "versatz": -0.157,
+  "name": "alltag-stuhl_rollt",
+  "laut": -6,
+  "seed": 0,
+  "dauer": 1.0,
+  "aus": 0.2
+ },
+ {
+  "wort": "Schreibtische",
+  "nr": 1,
+  "versatz": -0.438,
+  "name": "alltag-stuhl_knarrt",
+  "laut": -7,
+  "seed": 0
+ },
+ {
+  "wort": "Schreibtische",
+  "nr": 1,
+  "versatz": 0.478,
+  "name": "alltag-holz_klopf",
+  "laut": -8,
+  "seed": 0
+ },
+ {
+  "wort": "Sogar",
+  "nr": 1,
+  "versatz": 0.03,
+  "name": "alltag-geschirr_bebt",
+  "laut": -6,
+  "seed": 0,
+  "dauer": 1.5,
+  "aus": 0.2
+ },
+ {
+  "wort": "klammert",
+  "nr": 1,
+  "versatz": -0.1,
+  "name": "effekt-seil_ziehen",
+  "laut": -8,
+  "seed": 0,
+  "dauer": 1.6,
+  "aus": 0.3
+ },
+ {
+  "wort": "Sessel",
+  "nr": 1,
+  "versatz": -0.438,
+  "name": "alltag-stuhl_knarrt",
+  "laut": -8,
+  "seed": 1
+ },
+ {
+  "wort": "anrufen",
+  "nr": 1,
+  "versatz": -0.112,
+  "name": "effekt-plopp",
+  "laut": -11,
+  "seed": 0
+ },
+ {
+  "wort": "Bitte",
+  "nr": 3,
+  "versatz": -0.9,
+  "name": "effekt-anstieg",
+  "laut": -15,
+  "seed": 0,
+  "dauer": 1.43
+ },
+ {
+  "wort": "warten",
+  "nr": 3,
+  "versatz": 0.112,
+  "name": "effekt-wucht",
+  "laut": -6,
+  "seed": 0,
+  "dauer": 1.1,
+  "vorn": true,
+  "aus": 0.5
+ },
+ {
+  "wort": "Musik",
+  "nr": 3,
+  "versatz": -0.008,
+  "name": "alltag-tasse_ab",
+  "laut": -14,
+  "seed": 0
+ },
+ {
+  "wort": "kennt",
+  "nr": 1,
+  "versatz": -0.061,
+  "name": "alltag-stuhl_knarrt_2",
+  "laut": -14,
+  "seed": 0
+ },
+ {
+  "wort": "Walter",
+  "nr": 2,
+  "versatz": -0.459,
+  "name": "alltag-schritte_barfuss",
+  "laut": -11,
+  "seed": 0,
+  "dauer": 0.9,
+  "aus": 0.2
+ },
+ {
+  "wort": "hin",
+  "nr": 1,
+  "versatz": -0.538,
+  "name": "alltag-stuhl_knarrt",
+  "laut": -7,
+  "seed": 0
+ },
+ {
+  "wort": "Stunde",
+  "nr": 1,
+  "versatz": -0.0,
+  "name": "effekt-ding",
+  "laut": -9,
+  "seed": 0,
+  "dauer": 1.4,
+  "aus": 0.5
+ },
+ {
+  "wort": "Stunde",
+  "nr": 1,
+  "versatz": -0.028,
+  "name": "alltag-schritte_stein",
+  "laut": -13,
+  "seed": 0,
+  "dauer": 0.7,
+  "aus": 0.1
+ },
+ {
+  "wort": "Scheck",
+  "nr": 1,
+  "versatz": -0.005,
+  "name": "alltag-schein",
+  "laut": -5,
+  "seed": 0,
+  "vorn": true
+ },
+ {
+  "wort": "Scheck",
+  "nr": 1,
+  "versatz": 0.019,
+  "name": "effekt-kasse",
+  "laut": -7,
+  "seed": 0,
+  "dauer": 1.4,
+  "aus": 0.4
+ },
+ {
+  "wort": "bleiben",
+  "nr": 1,
+  "versatz": -0.038,
+  "name": "effekt-wucht",
+  "laut": -9,
+  "seed": 0,
+  "dauer": 0.8,
+  "aus": 0.3
+ },
+ {
+  "wort": "bleiben",
+  "nr": 1,
+  "versatz": 0.03,
+  "name": "alltag-geschirr_bebt",
+  "laut": -12,
+  "seed": 0,
+  "dauer": 0.5,
+  "aus": 0.2
+ },
+ {
+  "wort": "Nur",
+  "nr": 1,
+  "versatz": -0.141,
+  "name": "alltag-papier_schwer",
+  "laut": -10,
+  "seed": 0
+ },
+ {
+  "wort": "klebt",
+  "nr": 2,
+  "versatz": 0.04,
+  "name": "alltag-klebeband",
+  "laut": -4,
+  "seed": 0,
+  "vorn": true
+ },
+ {
+  "wort": "jetzt",
+  "nr": 2,
+  "versatz": -0.022,
+  "name": "alltag-holz_klopf",
+  "laut": -8,
+  "seed": 0
+ },
+ {
+  "wort": "Zettel",
+  "nr": 3,
+  "versatz": -0.022,
+  "name": "alltag-holz_klopf",
+  "laut": -8,
+  "seed": 2
+ },
+ {
+  "wort": "Bezahlt",
+  "nr": 2,
+  "versatz": -0.0,
+  "name": "effekt-stempel",
+  "laut": -3,
+  "seed": 0,
+  "vorn": true
+ }
+]

@@ -1,0 +1,42 @@
+{
+ "stimme": "de-DE-nur-elevenlabs-enno",
+ "nachlauf": 1.1,
+ "saetze": [
+  {
+   "text": "Die Bank will Walters Haus. Dabei schuldet er ihr keinen Cent!",
+   "enno": "[shocked] Die Bank will Walters HAUS. [deadpan] Dabei schuldet er ihr keinen CENT!"
+  },
+  {
+   "text": "Stell dir vor, du hast dein Haus bar bezahlt. Komplett. Und dann klebt da ein Zettel an deiner Tür: Zwangsversteigerung!",
+   "enno": "[warm] Stell dir vor, DU hast dein Haus BAR bezahlt. [proud] Komplett. [suspicious] Und dann klebt da ein ZETTEL an deiner Tür: [shocked] ZWANGSVERSTEIGERUNG!"
+  },
+  {
+   "text": "Walter ruft an. „Ich habe gar keinen Kredit!“ „Bitte warten.“ Musik. Er ruft wieder an. „Bitte warten.“ Diese Musik kann er bald auswendig.",
+   "enno": "[neutral] Walter ruft an. [indignant] „Ich habe GAR keinen Kredit!“ [bored, nasal] „Bitte warten.“ [deadpan] Musik. Er ruft WIEDER an. [bored, nasal] „Bitte warten.“ [tired] Diese Musik kann er bald AUSWENDIG."
+  },
+  {
+   "text": "Irgendwann merkt auch die Bank: Ups. Kein Kredit. Kein Cent Schulden. Aber Walters Anwalt hat viel Geld gekostet. Und der Richter sagt: Das zahlt die Bank.",
+   "enno": "[amused] Irgendwann merkt auch die BANK: [sheepish] UPS. Kein Kredit. Kein CENT Schulden. [serious] Aber Walters Anwalt hat VIEL Geld gekostet. Und der Richter sagt: [stern] Das zahlt die BANK."
+  },
+  {
+   "text": "Und was macht die Bank? Nichts. Kein Geld. Kein Anruf. Fünf Monate lang.",
+   "enno": "[curious] Und was macht die Bank? [deadpan] NICHTS. Kein Geld. Kein Anruf. [sighs] FÜNF Monate lang."
+  },
+  {
+   "text": "Dann hält ein Möbelwagen vor der Bank. Zwei Polizisten steigen aus. Und Walters Anwalt. Mit einem Zettel vom Richter. „Guten Tag. Wir pfänden jetzt.“",
+   "enno": "[building excitement] Dann hält ein MÖBELWAGEN vor der Bank. Zwei POLIZISTEN steigen aus. Und Walters ANWALT. [mischievous] Mit einem Zettel vom RICHTER. [friendly] „Guten Tag. [deadpan] Wir PFÄNDEN jetzt.“"
+  },
+  {
+   "text": "Die Stühle! Die Schreibtische! Sogar die Kaffeemaschine! Der Filialleiter klammert sich an seinen Sessel. „Da muss ich erst anrufen! Bitte warten!“",
+   "enno": "[excited] Die STÜHLE! Die SCHREIBTISCHE! Sogar die KAFFEEMASCHINE! [amused] Der Filialleiter KLAMMERT sich an seinen Sessel. [panicked] „Da muss ich erst ANRUFEN! Bitte WARTEN!“"
+  },
+  {
+   "text": "Und Walter? Setzt sich hin. Und summt. Die Musik kennt er ja.",
+   "enno": "[calm] Und WALTER? [relaxed] Setzt sich hin. [amused] Und SUMMT. [chuckles] Die Musik KENNT er ja."
+  },
+  {
+   "text": "Eine Stunde später ist der Scheck da. Die Möbel dürfen bleiben. Nur an der Tür der Bank klebt jetzt ein Zettel: Bezahlt.",
+   "enno": "[neutral] Eine STUNDE später ist der Scheck da. Die Möbel dürfen bleiben. [mischievous] Nur an der Tür der BANK klebt jetzt ein Zettel: [satisfied] BEZAHLT."
+  }
+ ]
+}
