@@ -40,7 +40,7 @@ function lager(R, plan, S) {
   return b.aus((t) => { const u = plan.an('Bergen'); schuesse(cam, [[S.ab, [[1.6, 1.3, 8.2], [0.2, 1.5, -2.6], 48], [[0.7, 5.0, 4.4], [0, 4.35, -2.4], 48]]], t, S.bis); c.p(t, { haltung: 'sitzt', sitzhoehe: 0.43, schaut: t > u ? cam : undefined, gesicht: { augen: 'muede', brauen: 'traurig', mund: 'traurig' }, arme: 'schultert', schweiss: 0.4, nick: 0.04 * Math.sin(t * 2.4) }); st.zeige(t, cam); });
 }
 export default (plan) => [
-  { id: 's1hof', ab: 0, bau: hof1, ueber(x, t, B, H_) { const e = plan.an('Mitten in seiner'); if (t > e) return; const u = 1, q = B / 1920; x.save(); x.scale(q, q); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.font = `900 128px ${F9}`; const s = 1 + 0.03 * Math.sin(t * 5); x.translate(960, 120); x.scale(s, s); x.lineWidth = 30; x.strokeStyle = '#17131c'; x.strokeText('LÖSEGELD: ZWEI FLÜGE', 0, 0); x.fillStyle = '#ffcf33'; x.fillText('LÖSEGELD: ZWEI FLÜGE', 0, 0); x.restore(); } },
+  { id: 's1hof', ab: 0, bau: hof1, ueber(x, t, B, H_) { const e = plan.an('Mitten in seiner'); if (t > e) return; const u = 1, q = B / 1920; x.save(); x.scale(q, q); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.font = `900 128px ${F9}`; const s = 1 + 0.03 * Math.sin(t * 5); x.translate(960, 152); x.scale(s, s); x.lineWidth = 30; x.strokeStyle = '#17131c'; x.strokeText('LÖSEGELD: ZWEI FLÜGE', 0, 0); x.fillStyle = '#ffcf33'; x.fillText('LÖSEGELD: ZWEI FLÜGE', 0, 0); x.restore(); } },
   { id: 's1laden', ab: plan.an('Dafür'), bau: laden1, rein: { art: 'reissrechts', dauer: 0.3 } },
   { id: 's1lager', ab: plan.an('Die Firma sitzt'), bau: lager },
 ];
