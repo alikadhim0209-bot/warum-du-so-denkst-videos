@@ -1,11 +1,13 @@
-// Titelbild: Rudi am falschen Schild, Schluessel an der Mutter, unten das Polizeiauto
+// Titelbild (Hochformat): Rudi gross und schwitzend, schielt zum Polizeiauto, dahinter das ganze Schild, oben grosse Schrift
 import * as H from './schild_hilfe.js';
 import { folge } from './folge.js';
-const { V, PI } = H;
 export async function build(R, plan) {
-  return folge(R, plan, [{ id: 'titel', ab: 0, bau(R) { const s = H.dazuBruecke(H.buehne(R)), a = s.dazu('pol', () => new H.Fahrzeug('polizei', { schild: 'STR 110', land: 'STRICHWELT', zweit: 0x1d4fc0 })); return { scene: s.scene, cam: s.cam, look: { line: 0.66, far: 130, bloom: 0.42, ...s.look, thick: 1.2 }, zeige(t) {
-    s.ruhe(t, {}); s.lasche.visible = true; H.fliege(s.cam, [[0, [-5.9, 9.6, 3.2], [-0.9, 6.95, 5.85], 56], [9, [-5.9, 9.6, 3.2], [-0.9, 6.95, 5.85], 56]], t);
-    a.g.visible = true; a.g.position.set(-1.4, 0, 10.9); a.zeige({ blaulicht: 1, bremslicht: 1 }, 0.35); s.rudi.g.visible = true; s.rudi.g.position.set(-1.08, H.STEG, 4.06);
-    H.schraubt(s.rudi, { koerper: 0.3, gier: 0.1, gesicht: { augen: 'gross', brauen: 'hoch', mund: 'zaehne' }, blinzeln: false, schweiss: 1, gurt: 'l', hand: { l: { ziel: [-0.44, 0.66], ellbogen: -1 } } }, H.MUT, s.cam, t, { w: 0.95, n: 0.4, ab: 0 }, { ellbogen: -1 }); H.amSeil(s, s.rudi, 3.5); s.ende(t, 2.2, { c: [-9, 6], ab: [-9, 5] });
-  } }; } }]);
+  return folge(R, plan, [{ id: 'titel', ab: 0, ueber: (x, t, B) => H.haken(x, 1, B, 0, 99, [['SELBST', '#fff', 1.15], ['GEBAUT?!', '#ffd21f', 1.34]], 0.105), bau(R) {
+    const s = H.dazuBruecke(H.buehne(R)), a = s.dazu('pol', () => new H.Fahrzeug('polizei', { schild: 'STR 110', land: 'STRICHWELT', zweit: 0x1d4fc0 }));
+    return { scene: s.scene, cam: s.cam, look: { line: 0.66, far: 130, bloom: 0.42, ...s.look, thick: 1.2 }, zeige(t) {
+      s.ruhe(t, {}); s.lasche.visible = true; H.fliege(s.cam, [[0, [-9, 8.2, 7.35], [0, 6.3, 7.35], 60], [99, [-9, 8.2, 7.35], [0, 6.3, 7.35], 60]], 0, { wackeln: 0 });
+      a.g.visible = true; a.g.position.set(5.6, 0, 9.55); a.g.rotation.y = 0.75; a.zeige({ blaulicht: 1, bremslicht: 1 }, 0.35);
+      s.setz(s.rudi, -6.55, 5.86, 7.04, { haltung: 'steht', koerper: 0.2, gier: 0.45, blick: [1, 0.55], gesicht: { augen: 'weit', brauen: 'traurig', mund: 'zaehne' }, blinzeln: false, schweiss: 1, gurt: 'l', haelt: { l: H.schluesselHand(0.25, 0, 1, 1) }, hand: { l: { ziel: [-0.4, 0.62], winkel: 0.25, ellbogen: -1 }, r: [0.36, 0.6] } }, 0.4);
+      s.ende(t, 2.2, { c: true, ab: true });
+    } }; } }]);
 }
