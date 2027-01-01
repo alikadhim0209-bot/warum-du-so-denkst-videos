@@ -3,8 +3,8 @@
 Kanal Horror Stories (@horror.storys_22). **Nicht eingeplant.** Ein Termin nur, wenn Ali es für genau dieses Video erlaubt.
 
 ## Dateien
-- **Film, noch stumm (@@LAENGE@@, 1080 × 1920, 30 Bilder je Sekunde, @@MB@@ MB):** @@FILM@@
-- **Titelbild:** @@BILD@@
+- **Film, noch stumm (1:41,4, 1080 × 1920, 30 Bilder je Sekunde, 83 MB):** https://raw.githubusercontent.com/alikadhim0209-bot/fertige-videos/a84ed0e8440820639bff1723f3cedc22c0461dba/horror-k1/narkose-stumm.mp4
+- **Titelbild:** https://raw.githubusercontent.com/alikadhim0209-bot/fertige-videos/a84ed0e8440820639bff1723f3cedc22c0461dba/horror-k1/narkose-titelbild.jpg
 - Stimme und Geräusche fehlen noch, siehe `k1-narkose-ton.md`. Ohne Stimme nicht veröffentlichen.
 
 ## Titel
