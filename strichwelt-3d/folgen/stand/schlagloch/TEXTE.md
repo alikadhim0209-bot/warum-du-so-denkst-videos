@@ -16,3 +16,5 @@ Bitte nicht nachmachen: Auf der Straße fahren echte Autos. Schlaglöcher kannst
 
 **Erster Kommentar (anheften):**
 Wie viele Schlaglöcher hat deine Straße? 🎣🕳️
+
+**Titelbild:** „WAS BEISST DA AN?“, Piet zieht, der Zylinder schwimmt. Befehl in `folgen/`: `bash werkzeug/titelbild.sh schlagloch ZIEL.jpg`.

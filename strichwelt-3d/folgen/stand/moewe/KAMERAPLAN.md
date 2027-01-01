@@ -11,7 +11,7 @@
 
 Die Möwe steht in `moewe_tier.js` und ist auch für andere Filme gedacht (Posen: `landung`, `flatter`, `putzt`, `beleidigt`, `ruck`). Gerdas Mann ist dieselbe Möwe, größer. Die dicke schwarze Kontur (`kontur`) folgt derselben Strichregel wie die Figuren.
 Untertitel: nach jeder neuen Stimme in src `python3 moewe_untertitel.py` (nur zwei feste Höhen).
-Titelbild: `python3 bild.py . moewe_titel 1 titel.jpg --w 1080`, Schrift „KLAUT ALLES!“ darüber.
+Titelbild mit Schrift „KLAUT ALLES!“: `bash werkzeug/titelbild.sh moewe ZIEL.jpg` (in `folgen/`).
 
 ## Ton
 In arbeit/moewe/ton `python3 moewe_ton.py` aufrufen (statt `neue_folge.sh moewe ton`), danach ablegen. Auch nach `neue_folge.sh moewe enno ...`.
