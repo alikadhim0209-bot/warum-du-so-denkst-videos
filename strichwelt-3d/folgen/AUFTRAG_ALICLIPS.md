@@ -41,6 +41,11 @@ Ein Chat = ein Film. KURZ steht in deinem Auftrag, das Drehbuch in `neue_geschic
 - Nahbilder: Hut und Kinn bleiben im Bild, nie Köpfe angeschnitten. Hunde brauchen kurze Beine, dicke Köpfe, Schnauze und Schlappohren, sonst wirken sie wie Rehe.
 - Was auf dem Boden liegt (Essen, Papier, Werkzeug), liegt in der nächsten Szene am selben Ort noch da. Keine weichen Überblendungen mit Gesichtern.
 - Gegensatz-Witz (einer schläft, andere rennen): beides gleichzeitig und groß genug in einem Bild.
+- (Aus marathon, biber, schild) Verfolger halten einen festen Abstand in Metern, sonst berühren sie sich in Kurven. Kamera auf die Mitte zwischen beiden.
+- Wer etwas hält und darauf schaut, ist mit Kopf und Schulter im Bild, nie nur zwei Arme vom Bildrand. Helm und Kleidung bleiben in jeder Szene gleich (Farbe, Form).
+- Etwa 20 bis 24 harte Schnitte je Minute. Der stärkste Moment hat höchstens drei Einstellungen und ist fast still.
+- Wasserzeichen höchstens dreimal im Film, nie im stärksten Moment. Schrift spiegelt sich nicht im Wasser.
+- Nur eine Szene geändert: nur deren Bilder löschen und die Datei `fassung` neu schreiben, das spart fast die ganze Rechenzeit.
 - `plan.an('Wort')` nimmt das erste Vorkommen, groß und klein egal: bei doppelten Wörtern zwei Wörter angeben.
 
 ## Ton
