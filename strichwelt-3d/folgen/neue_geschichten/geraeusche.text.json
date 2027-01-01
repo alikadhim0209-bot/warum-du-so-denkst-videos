@@ -1,0 +1,95 @@
+{
+ "titel": "Geräusche, die JEDER kennt",
+ "thema": "Kurzer Sketch fast ohne Worte, rund 14 Sekunden, nach einem Reel, das Ali geschickt hat. Ein Wohnzimmer, acht harte Schnitte, je ein Geräusch und eine übertriebene Reaktion.",
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+18%",
+ "hoehe": "+22Hz",
+ "nachlauf": 12.4,
+ "held": {
+  "besetzung": {
+   "held": {
+    "haar": "tuft",
+    "haarfarbe": "#3b2a20",
+    "kleidung": "hoodie",
+    "farbe": "#f2b632",
+    "innen": "#ffffff",
+    "hose": "#33415c",
+    "schuhe": "haus"
+   }
+  }
+ },
+ "saetze": [
+  {
+   "text": "Geräusche, die jeder kennt. Ton an!",
+   "enno": "[excited] GERÄUSCHE, die JEDER kennt. [mischievously] TON AN!",
+   "bild": "Einziger gesprochener Satz, liegt über Bild 1."
+  }
+ ],
+ "akte": [
+  {
+   "nr": 1,
+   "von": 0.0,
+   "bis": 2.9,
+   "dateiname": "gehauchter-ruf.mp3",
+   "bild": "Er liegt auf dem Sofa, greift zum Handy und starrt darauf. Der Satz läuft, direkt danach haucht es, seine Augen springen auf.",
+   "elevenlabs_prompt": "soft breathy human whisper calling 'heeey' close to the microphone, short, no music"
+  },
+  {
+   "nr": 2,
+   "von": 2.9,
+   "bis": 4.6,
+   "dateiname": "knochen-knack.mp3",
+   "bild": "Streckt sich auf dem Sofa, Knacken genau am weitesten Punkt, Gesicht erst Schmerz, dann Glück.",
+   "elevenlabs_prompt": "several human back and knuckle joints cracking in one quick row, dry, close"
+  },
+  {
+   "nr": 3,
+   "von": 4.6,
+   "bis": 6.2,
+   "dateiname": "wumms.mp3",
+   "bild": "Dumpfer Wumms, Lampe und Bilder wackeln, beide Hände an den Kopf, Mund offen.",
+   "elevenlabs_prompt": "single deep cinematic boom hit with short tail, also audible on phone speakers"
+  },
+  {
+   "nr": 4,
+   "von": 6.2,
+   "bis": 8.2,
+   "dateiname": "unheimlich.mp3",
+   "bild": "Licht wird kalt, er starrt ganz nah in die Kamera, nur die Augen zucken.",
+   "elevenlabs_prompt": "short eerie dissonant string swell, unsettling, two seconds"
+  },
+  {
+   "nr": 5,
+   "von": 8.2,
+   "bis": 9.8,
+   "dateiname": "geld-ist-da.mp3",
+   "bild": "Pling, Handy leuchtet, Sprung mit Jubelfaust, Kissen fliegt.",
+   "elevenlabs_prompt": "original cheerful two-note cash notification chime, bright, not resembling any known payment app"
+  },
+  {
+   "nr": 6,
+   "von": 9.8,
+   "bis": 11.4,
+   "dateiname": "fehler.mp3",
+   "bild": "Laptop, Fehlerton, er kratzt sich am Kopf, Mund schief.",
+   "elevenlabs_prompt": "original soft low computer error tone, one dull double beep, not resembling any known operating system"
+  },
+  {
+   "nr": 7,
+   "von": 11.4,
+   "bis": 12.8,
+   "dateiname": "schlag.mp3",
+   "bild": "Faust schießt genau in die Kamera, Bild zuckt, Faust füllt das Bild.",
+   "elevenlabs_prompt": "heavy comic punch impact with fast whoosh before it"
+  },
+  {
+   "nr": 8,
+   "von": 12.8,
+   "bis": 14.4,
+   "dateiname": "richtig.mp3",
+   "bild": "Zwei Daumen hoch, breites Grinsen, Konfetti. Letztes Bild schließt an Bild 1 an (er lässt sich wieder aufs Sofa fallen).",
+   "elevenlabs_prompt": "original bright correct-answer ding, two rising notes, happy"
+  }
+ ],
+ "fakten": "Keine Fakten. Ablauf, Reihenfolge, Länge und Tempo wie im Vorbild, alles andere eigen: Figur, Zimmer, Dateinamen, Geräusche. Kein Bild, Ton, Logo oder Gesicht daraus übernehmen."
+}
