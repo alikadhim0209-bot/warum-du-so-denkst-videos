@@ -117,17 +117,34 @@
    "b": 16.688
   },
   {
-   "foto": "belle",
-   "t": "CORA CRIPPEN",
+   "ort": "bruecke",
+   "m": "blatt",
+   "von": 0.8,
+   "dauer": 6,
+   "o": "REKONSTRUKTION",
+   "amb": "raum",
+   "snd": [
+    [
+     "papier",
+     0,
+     0.5
+    ]
+   ],
+   "t": "OPFER: CORA CRIPPEN",
    "t2": "Künstlername: Belle Elmore",
-   "tz": 84,
-   "ty": 1120,
+   "tz": 76,
+   "ty": 1110,
    "a": 16.688,
-   "snd": [],
    "b": 18.398
   },
   {
-   "foto": "beide",
+   "ort": "deck",
+   "m": "junge",
+   "von": 1.4,
+   "dauer": 5,
+   "o": "REKONSTRUKTION",
+   "amb": "see",
+   "rein": 0.35,
    "t": "ETHEL LE NEVE",
    "tz": 84,
    "a": 18.398,
@@ -185,11 +202,25 @@
    "b": 24.352
   },
   {
-   "foto": "laurentic",
+   "ort": "see",
+   "m": "schiff",
+   "von": 1,
+   "dauer": 5,
+   "o": "REKONSTRUKTION",
+   "p": {
+    "la": 1
+   },
+   "amb": "see",
+   "snd": [
+    [
+     "dampf",
+     0,
+     0.5
+    ]
+   ],
    "t": "DIE „LAURENTIC“",
    "tz": 84,
    "a": 24.352,
-   "snd": [],
    "b": 27.758
   },
   {
@@ -207,7 +238,12 @@
    "b": 31.347
   },
   {
-   "foto": "zeitung30",
+   "ort": "bruecke",
+   "m": "blatt",
+   "von": 2.9,
+   "dauer": 6,
+   "o": "REKONSTRUKTION",
+   "amb": "raum",
    "snd": [
     [
      "papier",
