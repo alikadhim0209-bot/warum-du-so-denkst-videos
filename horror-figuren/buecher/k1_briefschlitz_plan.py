@@ -59,7 +59,7 @@ E = [
  (4.6,0,'nah',[],'SIE KANN NICHT LESEN. ICH BIN DIE NACHBARIN.',
   'Er klappt die untere Hälfte auf und liest nur mit den Augen: **SIE KANN NICHT LESEN.** Darunter: **ICH BIN DIE NACHBARIN.**',
   'Ein Daumen schiebt den Knick auf.','–','eine Träne oder ein Wassertropfen auf dem Papier','**alles weg, nur Herz, dann ein tiefer Schlag je Zeile**'),
- (3.0,0,'nah',[],'–',
+ (3.8,0,'nah',[],'–',
   'Sein Blick wandert über den Zaun: **Die Zeitung steht auf dem Kopf (H1).** Weiter zum Handschuh: **Daumen und fünf Finger (H3).**',
   'Ein Finger nach dem anderen hebt sich und legt sich wieder hin.','–','–','sechs leise Tipper'),
  (3.4,0,'nah',[],'HILFE',
