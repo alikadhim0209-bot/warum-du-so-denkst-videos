@@ -34,6 +34,7 @@ for s in SHOTS:
     if s.pop('nurkarte',0):s['o']='KARTE · Route vereinfacht'
     s=dict(s);s['a']=a;s['snd']=[[q[0],round(q[1] if not isinstance(q[1],str) else w[finde(q[1],i)][1]-a,3),*q[2:]] for q in s.get('snd',[])];sh.append(s)
 sh[-1]['b']=total
+if sh[-1].pop('schleife',0):sh[-1]['von']=round(sh[0]['von']-(total-sh[-1]['a']),3)  # letztes Bild = erstes Bild
 g=[];c=[]
 an=lambda q:q[0].replace(' …','…')
 for q in w:

@@ -19,7 +19,6 @@
    "dauer": 8,
    "o": "REKONSTRUKTION",
    "amb": "see",
-   "rein": 0.55,
    "snd": [
     [
      "schritte",
@@ -112,6 +111,7 @@
    "foto": "crippen",
    "t": "HAWLEY CRIPPEN",
    "tz": 84,
+   "ty": 1150,
    "a": 13.421,
    "snd": [],
    "b": 16.688
@@ -121,6 +121,7 @@
    "t": "CORA CRIPPEN",
    "t2": "Künstlername: Belle Elmore",
    "tz": 84,
+   "ty": 1120,
    "a": 16.688,
    "snd": [],
    "b": 18.398
@@ -201,8 +202,6 @@
     "a": 2.8,
     "b": 9.2
    },
-   "t": "3 TAGE RÜCKSTAND",
-   "tz": 80,
    "a": 27.758,
    "snd": [],
    "b": 31.347
@@ -283,14 +282,13 @@
   {
    "ort": "deck",
    "m": "gang",
-   "von": 3.2,
+   "von": -1.508,
    "dauer": 8,
    "o": "REKONSTRUKTION",
    "amb": "see",
    "t": "ETHEL LE NEVE",
    "t2": "wurde später freigesprochen",
    "tz": 72,
-   "rein": 0.3,
    "snd": [
     [
      "schritte",
