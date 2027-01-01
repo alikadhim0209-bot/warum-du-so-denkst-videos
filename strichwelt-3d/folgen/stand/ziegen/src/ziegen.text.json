@@ -59,8 +59,8 @@
    "bild": "Stärkster Moment, 5 bis 6 s: Feuer rast auf die Kante zur kahlen Erde zu und bricht dort ab wie eine Welle an der Mauer. Kamera fährt an der Kante entlang, Mira und Ziegen auf der sicheren Seite. Fast still, dann der Schlag."
   },
   {
-   "text": "Denn Feuer braucht Futter. Trockenes Gras brennt wie Papier. Kahle Erde brennt gar nicht. Die Ziegen haben dem Feuer das Essen weggefressen!",
-   "enno": "[curious] Denn Feuer braucht FUTTER. Trockenes GRAS brennt wie PAPIER. Kahle ERDE brennt GAR nicht. [excited] Die Ziegen haben dem Feuer das ESSEN weggefressen!",
+   "text": "Denn Feuer braucht Futter. Und das haben die Ziegen schon weggefressen!",
+   "enno": "[curious] Denn Feuer braucht FUTTER. [excited] Und das haben die ZIEGEN schon WEGGEFRESSEN!",
    "bild": "Aufgeschnittener Boden in einem Zug: links Halme, die Flamme hüpft von Halm zu Halm; an der Kante findet sie nichts, wird klein, geht aus."
   },
   {
@@ -73,5 +73,12 @@
    "enno": "[dryly] Und BODO? Der steht im POOL, SCHWARZ im Gesicht. [amused] Neben ihm eine ZIEGE. [laughs] Die trägt seine UNTERHOSE!",
    "bild": "Langsam heran auf Bodo bis zum Hals im Wasser, verrußt. Die Ziege am Rand kaut, trägt die Herzchen-Hose auf dem Kopf über den Hörnern. Letztes Bild: Bodos Gesicht."
   }
- ]
+ ],
+ "pruefung": {
+  "beweis": "Bürgermeister-Straße (YT 361.000): alle lachen über einen, dann hat er recht",
+  "ein_satz": "500 Ziegen gegen ein Waldbrandfeuer",
+  "sekunde_0_bis_3": "Diese Frau bestellt fünfhundert Ziegen. Und die fressen ihr den ganzen Garten weg!",
+  "wendung": "Die Ziegen waren kein Unsinn, sie haben dem Feuer das Futter weggefressen",
+  "allein_stark": "ja, kein Teil davor oder danach"
+ }
 }
