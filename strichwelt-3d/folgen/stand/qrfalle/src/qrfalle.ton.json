@@ -309,7 +309,7 @@
 "wort": "kein",
 "nr": 1,
 "versatz": -0.1,
-"name": "alltag-stoff_jacke",
+"name": "alltag-korb_knarzen",
 "laut": -9,
 "dauer": 0.9
 },
@@ -485,24 +485,31 @@
 {
 "wort": "zahlt",
 "nr": 1,
-"versatz": 0.45,
+"versatz": 0.09,
 "name": "muenze",
 "laut": -7
 },
 {
 "wort": "Münzen",
 "nr": 1,
-"versatz": 0.38,
+"versatz": 0.66,
+"name": "muenze",
+"laut": -5
+},
+{
+"wort": "Münzen",
+"nr": 1,
+"versatz": 0.2,
 "name": "muenze",
 "laut": -6
 },
 {
 "wort": "Münzen",
 "nr": 1,
-"versatz": 0.55,
+"versatz": 0.72,
 "name": "alltag-muenzen_kasse",
 "laut": -11,
-"dauer": 0.9
+"dauer": 0.6
 },
 {
 "name": "raum-grillen_nacht",
