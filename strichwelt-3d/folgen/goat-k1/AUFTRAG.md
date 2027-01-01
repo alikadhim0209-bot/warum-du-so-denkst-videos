@@ -27,7 +27,7 @@ Den Sprechtext mit Regie ergänzen: in `KURZ.text.json` je Satz ein Feld `"enno"
 - Jede Einstellung: bauen, ansehen, einmal verbessern. Griffe und Übergaben genauer ansehen. Zum Schluss den ganzen Film einmal in 1-s-Schritten (in Teilen) mit frischen Augen: Versteht man ihn ohne Ton? Steckt, schwebt, fehlt etwas? Verdeckt der Untertitel etwas? Stimmen die Gags?
 - Gegenprobe Wortzeiten: in `text.json` kurz `"faktor": 0.92` setzen, `stumm` neu laufen lassen, 8 Bilder ansehen, ob alles noch passt, danach `faktor` wieder entfernen und `stumm` noch einmal.
 - Kein ganzes Video rechnen, das macht der Boss. Zum Schluss `werkzeug/neue_folge.sh KURZ ton` und `ablegen`. **Nicht committen und nicht pushen.** Nichts veröffentlichen, niemandem schreiben.
-- Dazu `stand/KURZ/TEXT.md`: Titel (unter 60 Zeichen), Beschreibung (mit „Die Geschichte ist erfunden. Echt ist: …“ und „Keine Anlageberatung.“), 5 Hashtags, erster Kommentar mit Bitte um Like, Teilen, Abo, Idee fürs Titelbild (Sekunde und höchstens 4 Wörter).
+- Dazu `stand/KURZ/TEXT.md`: Titel (höchstens 55 Zeichen), Beschreibung (mit „Die Geschichte ist erfunden. Echt ist: …“ und „Keine Anlageberatung.“), 5 Hashtags, erster Kommentar mit Bitte um Like, Teilen, Abo, Idee fürs Titelbild (Sekunde und höchstens 4 Wörter).
 
 ## Bericht (höchstens 150 Wörter)
 Was fertig ist, Wasserzeichen mit Sekunden, was nicht geklappt hat oder unsicher ist, fehlende Geräusche, eine Zeile `Vorbild: … | Muster: … | neu: …` (Muster steht unten in THEMEN.md), `Gelernt: Fehler -> so von Anfang an` (höchstens 3).

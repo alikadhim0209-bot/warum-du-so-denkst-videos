@@ -1,0 +1,45 @@
+{
+ "stimme": "de-DE-nur-elevenlabs-enno",
+ "nachlauf": 1.2,
+ "saetze": [
+  {
+   "text": "„Ich hab’s gesehen.“ Der Mann hinter dir flüstert. Und er zeigt auf deine Hände."
+  },
+  {
+   "text": "Da drin stecken zweitausend Euro. Du wolltest zwanzig!"
+  },
+  {
+   "text": "„Und? Was machst du jetzt?“",
+   "pause": 1.5
+  },
+  {
+   "text": "Du sagst nichts. Er grinst. „Halbe-halbe. Tausend für dich, tausend für mich. Dann war ich nie hier.“"
+  },
+  {
+   "text": "Auf dem Bildschirm steht: Auszahlung, zwanzig Euro. Das merkt doch keiner. Oder?"
+  },
+  {
+   "text": "Da quietscht ein Eimer. Die Putzfrau schaut dich an. „Letzte Woche hatte hier schon mal einer so viel Glück.“"
+  },
+  {
+   "text": "„Und was hat er gemacht?“, fragst du.",
+   "pause": 0.6
+  },
+  {
+   "text": "„Einen riesigen Fernseher gekauft.“ Sie wringt den Lappen aus. Ganz langsam. „Und dann kam der Brief.“"
+  },
+  {
+   "text": "Nachts zählt die Bank nämlich nach. Das Geld gehört dir nicht. Sie darf es zurückholen. Jeden Schein."
+  },
+  {
+   "text": "Hinter dir ist es plötzlich ganz still. Der Mann ist kreidebleich. „Der Fernseher“, murmelt er, „war im Angebot.“",
+   "pause": 0.5
+  },
+  {
+   "text": "Jetzt schauen dich beide an. A: einstecken, und auf den Brief warten. B: zur Bank, und alles wieder hergeben."
+  },
+  {
+   "text": "Was machst du?"
+  }
+ ]
+}

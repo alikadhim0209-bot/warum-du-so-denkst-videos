@@ -1,6 +1,6 @@
 # qrfalle
 
-**Titel:** EIN Aufkleber am Parkautomaten. Und 1.900 Euro sind WEG
+**Titel:** EIN Aufkleber am Parkautomaten. Und 1.900 € sind WEG
 
 **Beschreibung:**
 Lena hat es eilig, scannt den Code am Parkautomaten und mittags fehlen 1.900 €. Dann kommt Oma Hilde und holt ihren Fingernagel raus.

@@ -30,3 +30,13 @@ Muster B: Alle lachen über einen, dann hat er recht (Ali.Clips: Bürgermeister-
 | muenzmeilen | B | 1.000 Dollar für 1.000 Dollar, und er gewinnt | Kisten voller Münzen | Der Postbote hat mitbestellt |
 
 Schwächste zwei: klopapier und muenzmeilen. Sie kommen zuletzt; laufen die ersten schlecht, erst ein stärkeres Thema suchen. Reihenfolge: qrfalle, popcorn, kaesebank, klopapier, muenzmeilen.
+
+## zweitausend: Testfilm Ich-Perspektive (README Regel 30, `vorbild/ich-perspektive.md`), kommt vor klopapier und muenzmeilen
+- **Thema:** Zu viel Geld
+- **Blickwinkel:** Wer dir rät, das Geld zu behalten, hat selbst schon dafür bezahlt.
+- **Ort:** ein einziger, der Vorraum einer Bank am Abend
+- **Form:** Ich-Perspektive, eine Entscheidung, A oder B
+- **Geschichte:** Der Mann hinter dir will die Hälfte. Die Putzfrau kennt einen, der es behalten hat. Das war er.
+- **Was bleibt:** Das Geld gehört dir nicht, auch wenn der Automat es dir gibt.
+- **Auslöser:** Reizen (einstecken oder zurückbringen?), dazu Aha am Ende
+- **Fakten:** Zahlt der Automat zu viel aus, kann die Bank es zurückfordern (§ 812 BGB): haufe.de „Malheur am Geldautomat“; gleiche Regel beim Wechselgeld: ergo.de „Zu viel Wechselgeld kassiert“. Zur Strafbarkeit sind die Quellen uneinig, darum sagt der Film dazu nichts.

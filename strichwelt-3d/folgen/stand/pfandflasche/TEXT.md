@@ -1,6 +1,6 @@
 # pfandflasche
 
-**Titel:** EINE Flasche, 177.451 Mal PFAND. Dann rechnet jemand nach
+**Titel:** EINE Flasche, 177.451 Mal PFAND. Dann rechnet einer
 
 **Beschreibung:**
 Rudi hat eine einzige Pfandflasche und macht damit über 44.000 Euro. Bis jemand fragt: Wo sind die eigentlich alle?
