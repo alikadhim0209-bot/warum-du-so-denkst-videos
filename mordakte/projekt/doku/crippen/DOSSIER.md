@@ -1,0 +1,34 @@
+# Dossier Crippen (Stand 1.1.2027)
+Arbeitsweise, ehrlich: Dieser Rechner darf nur Wikimedia öffnen. Gelesen wurden Suchauszüge der unten genannten Seiten, nicht die ganzen Seiten. Was nur eine Quelle hat, steht nicht als Tatsache im Film.
+
+| Angabe | Quellen | Im Film |
+|---|---|---|
+| Montrose verlässt Antwerpen am 20.7.1910, Ziel Kanada, Crippen und Le Neve an Bord | Wikipedia „SS Montrose (1897)“; norwayheritage/maritimequest | ja |
+| In der Passagierliste: John Robinson und „Master Robinson“, angeblich Vater und Sohn | LRB „Two Ships“; 1910er Zeitungen (Papers Past, TS 1.8.1910) | ja |
+| Kendall wurde misstrauisch; Funkspruch nennt die Begleitung als Junge verkleidet, „voice, manner and build undoubtedly a girl“ | LRB (A. O'Hagan); Telegrammtext bei rootsweb/crippen; RMG-Blog | ja, sinngemäß |
+| Er vergleicht mit der Beschreibung in der Zeitung (Daily Mail) | LRB; Papers Past MT 18.2.1939 (Kendall sammelte alle englischen Zeitungen ein) | ja |
+| Funkspruch am 22.7.1910, 3 PM GMT, 130 Meilen westlich von Lizard | RMG-Blog; rootsweb (andere Quelle: 120 Meilen) | „am dritten Tag“, ohne Meilen |
+| Kurz bevor das Schiff außer Funkreichweite war | Britische Zeitungsarchive/Wikipedia „Crippen“; LR Foundation („just within range to reply“) | ja |
+| Dew ab Liverpool mit der Laurentic am 23.7., schnelleres Schiff | Wikipedia „Laurentic“ und „Walter Dew“; Utah Digital Newspapers; RMG | ja, „drei Tage Rückstand“ = 20. auf 23.7. gerechnet |
+| Laurentic überholt und ist zuerst da | Wikipedia; Papers Past (2 bis 3 Tage Vorsprung, Angaben schwanken) | ja, ohne Zahl |
+| Zeitungen drucken die Jagd laufend | NPR/Larson „Thunderstruck“; Atlas Obscura (Montreal Star); Papers Past 27. bis 30.7. | ja |
+| Crippen ahnt nichts | NPR/Larson: nichts gewusst. Funkspruch 1910: „scheint nicht zu ahnen“. ABER Zeitung 2.8.1910: Er habe zwei Tage vorher Verdacht geschöpft (viele Funksprüche, Beobachtung) | nur als Aussage des Kapitäns: „scheint nichts zu ahnen“ |
+| 31.7.1910, Father Point (Québec): Dew kommt als Lotse verkleidet an Bord, Festnahme | Spectator 6.8.1910; Wikipedia; RMG; Papers Past | ja |
+| Cora Crippen, Bühnenname Belle Elmore, Ehrenschatzmeisterin der Music Hall Ladies' Guild; ihre Freundinnen ließen nicht locker | intothelimelight.org; Sunday Telegraph 16.2.2020 | Name im Film, Rest in der Beschreibung |
+| Crippen: Schuldspruch 22.10.1910, hingerichtet 23.11.1910, beteuerte Unschuld | Spectator 29.10.1910; History Today; Papers Past 25.10.1910 | Beschreibung |
+| Ethel Le Neve: freigesprochen 25.10.1910 | Papers Past 27.10.1910; Wikipedia | Schlussbild und Beschreibung |
+| DNA 2007/2011 (Foran, Michigan State): Gewebe stamme nicht von Cora, sei männlich. Streit um Stammbaum (J. Menges) und Herkunft der Probe | phys.org; The Scientist; historicmysteries.com | Beschreibung, als umstritten |
+
+Nicht im Film: Händchenhalten und Sicherheitsnadeln (je eine Zeitung), „Guten Morgen, Dr. Crippen“ (nicht belegt), „erster Mörder per Funk gefasst“ (heißt nur „gilt als“), langsamer fahrende Montrose (eine Quelle).
+**Arbeitstitel geändert:** „funkte SOFORT“ stimmt nicht. Kendall beobachtete die beiden erst, der Funkspruch ging am dritten Reisetag raus.
+
+## Fünf-Punkte-Prüfung (zentrale/viral.md)
+1. Beweis: Muster „Mensch auf der Flucht, kurz erzählt“ lief auf Mordakte am besten bei Kurzfilmen (Cooper kurz 1.025, was-funktioniert.md). Ehrlich: kleiner Kanal, kein großer Beweis.
+2. Ein Satz: Ein Kapitän merkt, dass sein Fahrgast gesucht wird, und der Gesuchte soll es nicht merken.
+3. Sekunde 0 bis 3: „Dieser Junge ist kein Junge.“ Vater und „Sohn“ laufen auf die Kamera zu.
+4. Wendung: Auch der Lotse ist nicht, was er scheint. Beide Seiten waren verkleidet.
+5. Allein stark: ja, keine Doku davor oder danach.
+
+## Anschluss-Liste
+Mann (cr1): dunkelgrauer Anzug, Melone, kein Bart. „Junge“ (cr2): brauner Anzug, karierte Mütze, kurze Haare. Kapitän (cr3): dunkelblaue Jacke, Kapitänsmütze, Schnurrbart. Funker (cr4): graublaue Uniformjacke, Kopfhörer. Lotse/Dew (cr5): dunkler Überzieher, Lotsenmütze, Schnurrbart. Gesichter frei erfunden.
+Licht: Tag, kühl, leichte Wolken; Funkraum Lampe warm; letzter Tag heller Morgen mit Dunst.
