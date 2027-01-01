@@ -40,7 +40,7 @@ const helm = (plan) => ({ id: 'helm', ab: plan.an('Dann holt') - 0.06, bau(R, pl
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const s = schnitte(cam, [
       [-9, [[S.ab, [-0.5, 1.15, 1.5], [0.08, 0.86, -0.3], 46], [tH, [-0.3, 1.1, 1.2], [0.1, 0.86, -0.3], 46]]],
-      [tH, [[tH, [0.1, 1.0, 1.1], [0.02, 0.93, -0.6], 46], [tZ, [0.02, 1.0, 0.82], [0.0, 0.93, -0.6], 46]]],
+      [tH, [[tH, [0.1, 1.0, 1.1], [0.02, 0.88, -0.6], 46], [tZ, [0.02, 1.0, 0.86], [0.0, 0.85, -0.6], 46]]],
       [tZ, [[tZ, [0.05, 1.4, 1.45], [0.0, 0.86, -0.15], 46], [tE, [-0.04, 1.35, 1.25], [0.0, 0.86, -0.15], 46]]],
       [tE, [[tE, [0.0, 1.05, 1.5], [0.0, 1.05, -0.7], 46], [S.bis, [0.0, 1.05, 1.2], [0.0, 1.03, -0.7], 46]]]], t, { wackeln: 0.005, schlag: 0.35 * stoss(t, tB, 0.4, 7) });
     ku.g.visible = la.g.visible = s === 0; RE.visible = zt.visible = s === 2; L.forEach((m, i) => { m.visible = s === 3; m.userData.male(70 + 11 * i); }); la.g.position.set(0, 0, -0.56); o.scene.updateMatrixWorld(); li.zeige(s ? 0 : weich(tL - 0.1, tL + 0.45, t), t); la.licht.position.set(0, 0.95, 0.35); la.licht.intensity = s === 1 ? 0.3 : s ? 0 : 0.6 * weich(tL - 0.1, tL + 0.1, t);

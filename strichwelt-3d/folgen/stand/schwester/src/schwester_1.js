@@ -68,12 +68,12 @@ const malt = (plan) => ({ id: 'malt', ab: plan.an('Also malt') - 0.08, bau(R, pl
   return welt(o, cam, (t) => {
     const s = schnitte(cam, [
       [-9, [[S.ab, [0.1, 1.12, 1.7], [0.03, 0.9, -0.5], 46], [tS, [0.05, 1.08, 1.4], [0.03, 0.9, -0.5], 46]]],
-      [tS, [[tS, [0.05, 1.05, 2.0], [0.02, 0.86, 0.1], 46], [S.bis, [0.03, 1.02, 1.78], [0.02, 0.86, 0.1], 46]]]], t);
+      [tS, [[tS, [0.2, 1.05, 2.8], [0.24, 0.84, 0.1], 46], [S.bis, [0.2, 1.02, 2.6], [0.24, 0.84, 0.1], 46]]]], t);
     const u = [klemm((t - t1 + 0.1) / 0.72), klemm((t - tz + 0.02) / 0.62), klemm((t - t3 + 0.05) / 0.55)]; gl.zeige(t, cam); sc.g.visible = true;
     if (s === 0) { sc.male([0.42 + klemm((t - S.ab) / 3.5), 0, 0]); sc.g.position.set(0.02, KT + 0.13, -0.12); sc.g.rotation.set(-1.05, 0, 0); } else if (s === 1) { sc.male(u); sc.g.position.set(0, 0.8, 0.1); sc.g.rotation.set(-0.06, 0, 0.012 * Math.sin(t * 9)); } else { sc.male([1, 1, 1]); sc.g.position.set(0, 0.63 + 0.012 * Math.sin(t * 8), 0.1); sc.g.rotation.set(-0.05, 0, 0.02 * Math.sin(t * 6)); }
     o.tisch.visible = s < 2; o.scene.updateMatrixWorld(); const sp = sc.spitze();
     if (s === 0) { const k = sp.clone().add(new V(0.02 + 0.05 * Math.sin(t * 11), 0.03 + 0.015 * Math.sin(t * 17), 0.05)); M.da(0, 0, -0.62).zeige({ haltung: 'steht', richtung: 0, nick: 0.1, blick: [0.3 * Math.sin(t * 11), 0.8], kopfneig: 0.1, hand: { l: h(new V(-0.33, KT + 0.14, -0.1), 'offen', { ellbogen: 1 }), r: h(k, 'faust', { ellbogen: -1 }) }, haelt: { r: H.filzer(H.BLAU) }, gesicht: F.frech }, cam, t, 'lr'); E.weg(); }
-    else if (s === 1) { E.weg(); const f = t < tz - 0.08 ? H.BLAU : t < t3 - 0.08 ? H.ROT : H.GRUEN; M.da(0.37, 0.3, -0.2).zeige({ haltung: 'steht', richtung: -0.1, blick: [-0.2, 0.9], nick: 0.12, hand: { l: h(sp.clone().add(new V(0.055, 0.05, 0.05)), 'faust', { ellbogen: -1 }), r: h(M.R(0.3, 0.8), 'faust') }, haelt: { l: H.filzer(f) }, gesicht: F.frech }, cam, t, 'l'); }
+    else if (s === 1) { E.weg(); const f = t < tz - 0.08 ? H.BLAU : t < t3 - 0.08 ? H.ROT : H.GRUEN; M.da(0.6, 0.02, 0.2).zeige({ haltung: 'steht', richtung: -0.1, blick: [-0.5, 0.5], nick: 0.06, hand: { l: h(sp.clone().add(new V(0.05, -0.05, 0.06)), 'faust', { ellbogen: 1 }), r: h(M.R(0.3, 0.8), 'faust') }, haelt: { l: H.filzer(f) }, gesicht: F.frech }, cam, t, 'l'); }
     else { M.da(-0.27, 0.02, -0.15).zeige({ haltung: 'steht', richtung: 0.1, schaut: cam, hand: { l: h(new V(-0.32, 0.55, 0.12), 'faust', { ellbogen: 1 }), r: h(M.R(0.2, 0.8), 'faust') }, gesicht: F.frech }, cam, t, 'l'); E.da(0.27, 0.06, -0.15).zeige({ haltung: 'steht', richtung: -0.1, schaut: cam, kopfneig: 0.1 * Math.sin(t * 6), hand: { r: h(new V(0.32, 0.55, 0.12), 'faust', { ellbogen: -1 }), l: h(E.R(-0.2, 0.8), 'faust') }, gesicht: F.froh, stoss: 0.05 * Math.sin(t * 9) }, cam, t, 'r'); }
   });
 } });

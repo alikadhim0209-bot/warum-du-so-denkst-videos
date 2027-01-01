@@ -6,7 +6,7 @@ S2,S3,S4,S5,S6,S7,S8,S9,SB,S11 = an('Bens Papa baut')-.06, an('Leas Papa')-.06, 
 tH,tU,tT,tE = an('Und heute')-.05, an('Und dann fällt')-.06, an('Tropfen')+.12, an('Kronleuchter',3)+.05
 # Betten je Ort
 bett('vogelzwitschern',0,tH,-29); bett('wind',tH,S2,-20,ein=.1); bett('vogelzwitschern',S2,S4+4.5,-31); bett('grillen',an('Drei Stunden'),S6,-28); bett('grillen',S5,an('Endlich'),-27); bett('raumton',S6,S7,-38)
-bett('regen',S7,S9,-15,ein=.02); bett('wind',S7,S9,-11,ein=.02); bett('regen',S9,S11,-27); bett('vogelzwitschern',S11,E,-28)
+bett('regen',S7,S9,-11.5,ein=.02); bett('wind',S7,S9,-7.5,ein=.02); bett('regen',S9,S11,-27); bett('vogelzwitschern',S11,E,-28)
 # Musik
 bett('klangteppich',0,tH,-21,ein=.03,art='treibend'); bett('klangteppich',tH,S2,-18,art='spannung'); bett('klangteppich',S2,S3,-21,art='verspielt'); bett('klangteppich',S3,S4,-23,art='ruhig'); bett('klangteppich',S4,S5,-22,art='verspielt'); bett('klangteppich',S5,an('Endlich')-.05,-24,art='traurig'); bett('klangteppich',an('Endlich'),S6,-21,art='treibend')
 bett('klangteppich',S6,an('leuchtet')-.1,-22,art='spannung'); bett('klangteppich',an('leuchtet'),tU,-21,ein=.03,aus=.1,art='verspielt'); bett('klangteppich',S7,S8-.15,-17,ein=.02,aus=.08,art='treibend'); bett('klangteppich',S9,S11,-24,ein=.5,art='ruhig'); bett('klangteppich',S11,tE-.35,-22,aus=.1,art='verspielt'); bett('klangteppich',tE+.15,E,-20,ein=.05,art='treibend')
@@ -28,9 +28,9 @@ e(S5+.3,'seufzer',-10,.6,hoehe=1.5); e(an('Da lachen')-.05,'lachen',-7,.9,art='m
 # 6 Kronleuchter: dann fast still
 e(an('Knopf')-.02,'klick',-3,vorn=1); e(an('Knopf'),'einschlag',-9,.3,art='tief'); e(an('leuchtet')-.04,'schalter',-4); e(an('leuchtet'),'glitzer',-5,1.0); e(an('leuchtet')+.05,'ding',-9); e(an('fällt')+.05,'tropfen',-19); e(tT,'tropfen',-4,vorn=1)
 # 7 Sturm, lautester Teil
-e(S7,'donner',0,1.8,vorn=1); e(S7,'einschlag',-1,1.1,vorn=1,art='tief'); e(S7+.03,'wusch',-3,.8,hoehe=.7); e(S7+.15,'schreck',-8); z=an('Das Riesenzelt'); e(z,'knarzen',-5,.5); e(z+.1,'rascheln',-5,.7); e(an('bläht')-.05,'luftholen',-6,.6,hoehe=.6)
-for i in range(4): e(z+.6+i*.28,'plopp',-5,hoehe=1.3+.1*i); e(z+.61+i*.28,'metall',-9,.2,hoehe=1.3)
-e(an('bläht')+.25,'knarzen',-5,.6,hoehe=.8); h=an('Es hebt'); e(h+.15,'donner',-5,1.1); e(h+.2,'wusch',-2,.9,vorn=1,hoehe=.6); e(h+.2,'einschlag',-4,.7,art='tief'); e(an('Beamer',2)-.05,'plopp',-6); e(an('Beamer',2),'metall',-7,.4); e(an('Klo',2)-.05,'plopp',-6,hoehe=.8); e(an('Klo',2)+.02,'wasserstrahl',-7,.5); e(an('Und mit Papa'),'wusch',-4,.6); e(an('Papa',6),'schreck',-4); e(an('Papa',6)+.1,'sturzpfeifen',-5,.5)
+e(S7,'donner',0,1.8,vorn=1); e(S7,'einschlag',-1,1.1,vorn=1,art='tief'); e(S7+.03,'wusch',-1,.8,hoehe=.7); e(S7+.15,'schreck',-5); z=an('Das Riesenzelt'); e(z,'knarzen',-2,.5); e(z+.1,'rascheln',-2,.7); e(an('bläht')-.05,'luftholen',-3,.6,hoehe=.6)
+for i in range(4): e(z+.6+i*.28,'plopp',-2,hoehe=1.3+.1*i); e(z+.61+i*.28,'metall',-6,.2,hoehe=1.3)
+e(an('bläht')+.25,'knarzen',-2,.6,hoehe=.8); h=an('Es hebt'); e(h+.15,'donner',-2,1.1); e(h+.2,'wusch',-1,.9,vorn=1,hoehe=.6); e(h+.2,'einschlag',-1,.7,art='tief'); e(an('Beamer',2)-.05,'plopp',-3); e(an('Beamer',2),'metall',-4,.4); e(an('Klo',2)-.05,'plopp',-3,hoehe=.8); e(an('Klo',2)+.02,'wasserstrahl',-4,.5); e(an('Und mit Papa'),'wusch',-1,.6); e(an('Papa',6),'schreck',-1); e(an('Papa',6)+.1,'sturzpfeifen',-2,.5)
 # 8 Platsch
 e(S8+.1,'platschen',-1,1.0,vorn=1); e(S8+.1,'einschlag',-1,1.0,vorn=1,art='tief'); e(S8+.12,'glibber',-3,.9); e(S8+.5,'schlurf',-5,.9); e(an('Matsch'),'glibber',-6,.5,art='druck'); e(an('Genau')+.3,'glibber',-8,.4); e(an('Plane',3),'boing',-10,hoehe=.8); e(an('Und die')+.3,'donner',-10,1.2); e(an('Steht noch')-.02,'holzklotz',-5); e(an('noch')+.02,'holzklotz',-6,hoehe=1.15)
 # 9 Decke und Wurst

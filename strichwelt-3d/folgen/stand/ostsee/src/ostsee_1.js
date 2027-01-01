@@ -44,7 +44,7 @@ const wurf = (plan) => ({ id: 'wurf', ab: plan.an('Mama hält') - 0.06, bau(R, p
       [-9, [[S.ab, [-0.15, 1.25, 2.5], [-0.12, 1.06, -0.3], 47], [tP, [-0.1, 1.22, 2.0], [-0.1, 1.05, -0.3], 47]]],
       [tP, [[tP, [0.05, 1.3, 2.9], [0.02, 1.06, -0.3], 48], [tF, [0.05, 1.28, 2.7], [0.02, 1.06, -0.3], 48]]],
       [tF, [[tF, [0.0, 1.35, 0.75], [0, 0.95, -1.2], 48], [tG, [0, 1.2, 0.5], [0, 0.82, -1.2], 48]]],
-      [tG, [[tG, [0.15, 1.2, 1.5], [0.34, 1.04, -0.35], 47], [S.bis, [0.2, 1.18, 1.15], [0.38, 1.04, -0.35], 47]]]], t);
+      [tG, [[tG, [0.15, 1.24, 1.5], [0.34, 1.13, -0.35], 47], [S.bis, [0.2, 1.24, 1.15], [0.38, 1.13, -0.35], 47]]]], t);
     c.rumpel(t, 0.4); const P0 = new V(-0.1, 1.02, 0.14), hoch = weich(S.ab - 0.05, S.ab + 0.35, t), gr = weich(tP + 0.05, tP + 0.28, t), P1 = new V(0.22, 1.28, 0.05), fa = new V(0, 0.68, MZV), fl = klemm((t - tW) / (tC - tW)), ge = t >= tC;
     const q = t < tW ? P0.clone().setY(misch(0.55, 1.02, hoch)).lerp(P1, gr) : P1.clone().lerp(fa, fl).add(new V(0, 0.42 * Math.sin(Math.PI * fl), 0)); n.g.position.copy(q); n.g.rotation.set(t >= tW && !ge ? -fl * 12.566 : -0.08, 0, 0.05 * Math.sin(t * 6)); n.neu.visible = ge; n.g.visible = s < 3; const L = c.griff(0.05 * Math.sin(t * 2)); o.scene.updateMatrixWorld(); const an = (d) => n.g.localToWorld(new V(d, -0.06, 0.03));
     for (const f of [p, m]) if (s === 2) f.weg(); 
@@ -66,7 +66,7 @@ const kreuzung = (plan) => ({ id: 'kreuzung', ab: plan.an('Erste') - 0.06, bau(R
     const s = schnitte(cam, [
       [-9, [[S.ab, [0.8, 2.9, 11.5], [0.8, 1.1, -6], 47], [tL, [0.7, 2.7, 9.6], [0.6, 1.1, -8], 47]]],
       [tL, [[tL, [-0.5, 1.7, -4.4], [-0.95, 1.95, -10.2], 46], [tP, [-0.8, 1.75, -6.0], [-1.0, 2.0, -10.2], 46]]],
-      [tP, [[tP, [0.2, 2.5, 7.4], [1.0, 1.2, -5.5], 50], [tA, [0.6, 2.4, 6.4], [4.9, 1.2, -6.5], 50]]],
+      [tP, [[tP, [0.5, 2.5, 7.8], [1.3, 1.2, -5.5], 50], [tA, [1.9, 2.4, 7.9], [5.7, 1.2, -6.5], 50]]],
       [tA, [[tA, [8.6, 1.5, -2.3], [5.6, 1.25, -4.9], 44], [S.bis, [9.7, 1.45, -2.9], [6.9, 1.28, -4.9], 44]]]], t);
     // Auto: faehrt nach -z, dann Bogen nach +x
     const u = weich(tP + 0.1, tA - 0.05, t), z = s === 0 ? misch(5.2, 1.2, weich(S.ab - 0.4, tL, t)) : -0.3, w = (1 - u) * Math.PI / 2, r = 4.2; if (u <= 0) a.g.position.set(1.5, 0, z); else a.g.position.set(1.5 + r * (1 - Math.sin(w)) + 0.001, 0, -0.3 - r * Math.cos(w)); if (t > tA - 0.05) a.g.position.x = 5.7 + 1.1 * (t - tA); a.g.rotation.y = w;
@@ -86,7 +86,7 @@ const duenen = (plan) => ({ id: 'duenen', ab: plan.an('Mia fragt') - 0.06, bau(R
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const s = schnitte(cam, [
       [-9, [[S.ab, [0.0, 1.28, 0.7], [0, 0.92, -1.2], 48], [tD, [0.02, 1.24, 0.35], [0.03, 0.9, -1.2], 48]]],
-      [tD, [[tD, [0.05, 1.3, 2.35], [0.06, 1.07, -0.35], 47], [S.bis, [0.14, 1.27, 1.8], [0.2, 1.07, -0.35], 47]]]], t, { wackeln: 0.008 });
+      [tD, [[tD, [0.05, 1.3, 2.35], [0.06, 1.0, -0.35], 47], [S.bis, [0.14, 1.27, 1.8], [0.2, 1.0, -0.35], 47]]]], t, { wackeln: 0.008 });
     o.land.zeige(11 * t); c.rumpel(t); const L = c.griff(0.08 * Math.sin(t * 2.3)); o.scene.updateMatrixWorld(); const w = Math.sin(t * 13);
     if (s === 0) { p.weg(); m.weg(); k.zeige({ haltung: 'steht', richtung: t > tB ? 0.1 : -0.3, schaut: t > tB + 0.1 ? cam : undefined, blick: [-0.9, 0], hand: { l: h([-0.34, 0.78], 'finger', { zeig: 1.2, ellbogen: 1 }), r: h([0.2, 0.36], 'faust', { ellbogen: -1 }) }, gesicht: { augen: 'gross', brauen: 'hoch', mund: 'o' }, sprechen: redet(plan, t, plan.an('Warum'), tD), wind: 0.3 * Math.sin(t * 6) }, cam, t); return; }
     p.zeige({ haltung: 'steht', richtung: -0.1, schaut: cam, hand: { l: h(new V(0.16, 1.16 + 0.04 * w, 0.1), 'finger', { zeig: 1.57, ellbogen: 1 }), r: L.r }, gesicht: { augen: 'halb', brauen: 'wuetend', mund: 'zaehne' }, sprechen: redet(plan, t, tD, S.bis), stoss: 0.03 * w, roetung: 0.3 }, cam, t);

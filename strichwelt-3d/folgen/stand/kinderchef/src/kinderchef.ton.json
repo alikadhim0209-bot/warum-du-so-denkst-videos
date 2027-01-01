@@ -11,8 +11,9 @@
 {
 "name": "raumton",
 "von": 0,
-"bis": 246.233,
-"laut": -38
+"bis": 180.218,
+"laut": -38,
+"aus": 0.12
 },
 {
 "name": "klangteppich",
@@ -2334,6 +2335,13 @@
 "name": "reel_metall_anstieg",
 "laut": -11,
 "dauer": 1.3
+},
+{
+"name": "raumton",
+"von": 181.04,
+"bis": 246.233,
+"laut": -38,
+"ein": 1.2
 },
 {
 "t": 181.65,

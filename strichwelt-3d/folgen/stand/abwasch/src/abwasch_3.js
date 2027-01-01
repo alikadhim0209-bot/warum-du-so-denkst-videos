@@ -13,8 +13,8 @@ const nacht = (plan) => ({ id: 'nacht', ab: plan.an('Papa spült') - 0.06, bau(R
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const s = schnitte(cam, [
       [-9, [[S.ab, [0.15, 1.25, 1.95], [0.08, 1.05, -0.5], 46], [t2, [0.05, 1.22, 1.7], [0.05, 1.05, -0.5], 46]]],
-      [t2, [[t2, [-0.05, 1.15, 1.75], [0.0, 0.98, -0.2], 46], [t3, [-0.02, 1.1, 1.5], [0.0, 1.0, -0.2], 46]]],
-      [t3, [[t3, [0.05, 1.1, 1.55], [0.02, 0.82, -0.2], 46], [S.bis, [0.03, 1.08, 1.3], [0.02, 0.83, -0.2], 46]]]], t, { wackeln: t > t3 ? 0.012 : 0.005, schlag: 0.5 * stoss(t, tW, 0.5, 6) });
+      [t2, [[t2, [0.02, 1.15, 1.95], [0.06, 0.98, -0.2], 46], [t3, [0.05, 1.1, 1.75], [0.07, 1.0, -0.2], 46]]],
+      [t3, [[t3, [0.08, 1.1, 2.2], [0.13, 0.86, -0.2], 46], [S.bis, [0.08, 1.08, 1.95], [0.14, 0.87, -0.2], 46]]]], t, { wackeln: t > t3 ? 0.012 : 0.005, schlag: 0.5 * stoss(t, tW, 0.5, 6) });
     be.zeige(t, s === 0 ? misch(0.9, 0.72, weich(S.ab, t2, t)) : 0.4, 0.4); bk.blasen(t); { const d = (t - tW) % 0.62; sp.forEach((q, i) => { q.visible = t > tW && i % 2 === Math.floor((t - tW) / 0.62) % 2; const w = i * 2.4; q.position.set(0.05 + (0.5 + 0.25 * (i % 3)) * Math.cos(w) * d, 0.68 + (1.5 + 0.5 * (i % 4)) * d - 4.9 * d * d, 0.2 + 0.4 * Math.sin(w) * d); }); } te.visible = s === 0; to.g.visible = s > 0; const r = t * 9;
     if (s === 0) { te.position.set(-0.02, 0.86, 0.0); te.rotation.set(1.15, 0, 0.1 * Math.sin(r)); bu.position.set(0.02 + 0.07 * Math.cos(r), 0.9 + 0.06 * Math.sin(r), 0.08); bu.rotation.set(-1.2, 0, 0.35); }
     const zg = s === 2 ? Math.sin((t - t3) * 11) : 0, zi = s === 2 ? 0.05 * zg : 0; to.g.scale.setScalar(1.2); to.g.position.set((s === 1 ? -0.24 : -0.2) + zi * 1.2, 0.64 + (s === 2 ? 0.02 * Math.abs(zg) : 0), 0.04); to.g.rotation.set(0, s === 2 ? 0.55 : 0.1, s === 2 ? -0.16 + 0.1 * zg : 0); const bl = 1 - Math.max(0, 1 - Math.abs(t - t2 - 0.9) / 0.09); to.g.updateMatrixWorld();

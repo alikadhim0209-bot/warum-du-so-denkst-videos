@@ -19,9 +19,9 @@ const matsch = (plan) => ({ id: 'matsch', ab: plan.an('Platsch') - 0.1, bau(R, p
       [tV, [[tV, [PX - 0.3, 1.1, 4.03], [PX, 0.7, -0.17], 50], [tW, [PX - 0.1, 1.05, 3.43], [PX, 0.7, -0.17], 50]]],
       [tW, [[tW, [PX + 0.15, 0.95, 2.53], [PX - 0.08, 0.72, -0.07], 50], [tB, [PX + 0.3, 0.95, 2.43], [PX + 0.3, 0.72, -0.07], 50]]],
       [tB, [[tB, [PX + SB + 0.1, 0.85, 1.53], [PX + SB, 0.72, -0.17], 44], [tP, [PX + SB + 0.04, 0.85, 1.28], [PX + SB, 0.74, -0.17], 44]]],
-      [tP, [[tP, [PX + 0.3, 1.0, 2.28], [PX + 0.47, 0.82, -0.17], 46], [tK, [PX + 0.4, 0.98, 1.98], [PX + 0.47, 0.84, -0.17], 46]]],
-      [tK, [[tK, [PX + SB - 0.1, 0.85, 1.28], [PX + SB + 0.02, 0.73, -0.17], 42], [tE, [PX + SB, 0.84, 0.95], [PX + SB + 0.01, 0.74, -0.17], 42]]],
-      [tE, [[tE, [PX + SR - 0.05, 1.0, 1.48], [PX + SR, 0.92, -0.17], 44], [S.bis, [PX + SR, 1.0, 1.28], [PX + SR, 0.92, -0.17], 44]]]], t, { wackeln: 0.006, schlag: 0.8 * stoss(t, t0, 0.5, 8) });
+      [tP, [[tP, [PX + 0.45, 1.0, 2.28], [PX + 0.58, 0.82, -0.17], 46], [tK, [PX + 0.52, 0.98, 1.98], [PX + 0.56, 0.84, -0.17], 46]]],
+      [tK, [[tK, [PX + 0.1, 0.95, 3.15], [PX + 0.18, 0.78, -0.17], 50], [tE, [PX + 0.18, 0.92, 2.9], [PX + 0.18, 0.78, -0.17], 50]]],
+      [tE, [[tE, [PX + SR - 0.05, 1.0, 1.48], [PX + SR, 0.76, -0.17], 44], [S.bis, [PX + SR, 0.95, 1.35], [PX + SR, 0.76, -0.17], 44]]]], t, { wackeln: 0.006, schlag: 0.8 * stoss(t, t0, 0.5, 8) });
     const bl = H.blitze(t, [t0, tU + 0.35]), ruhe = weich(tR, tW, t); w.blitz.visible = bl > 0.3 && t > t0 + 0.5; o.K.sun.intensity = o.sonne0 * (1.3 + 5 * bl); fu.position.set(cam.position.x, cam.position.y + 0.9, cam.position.z + 0.3); fu.intensity = (s < 3 ? 12 : 4.5) + 25 * bl; la.intensity = 7 * (1 + 0.05 * Math.sin(t * 9)); lt.rotation.z = (1 - 0.8 * ruhe) * 0.25 * Math.sin(t * 4); lt.visible = s < 6;
     re.zeige(t, new V(cam.position.x, 0, 0.6), { schiefe: misch(0.9, 0.12, ruhe), k: misch(1, 0.35, ruhe), dach: (x, y, zz) => x > PX - 1.35 && x < PX + 1.35 && zz < PZ + 0.35 && zz > -3 && y < 1.7 || zz > cam.position.z - 0.5 || s > 2 && zz > -2.6 }); p.zeige({ wind: misch(0.9, 0.05, ruhe) }, t); sz.zeige(t, t0, new V(-0.55, 0.05, 0.75)); sz.I.visible = sz.I.visible && s < 3;
     pf.position.z = s < 3 ? 0.75 : 1.35; const rk = weich(tR + 0.35, tR + 0.95, t), du = s < 4 ? 0 : s > 4 ? 1 : feder(klemm((t - tD) / 0.5)); d.m.visible = du > 0.01; d.m.position.y = 0.7 * (1 - Math.min(1, du)); d.m.scale.y = s > 4 ? 1 : 1 + 0.9 * (1 - du); d.zeige(t, [[SL, 0.2], [SA, 0.34], [SB, 0.2], [SR, 0.34]]); wu.weg();
