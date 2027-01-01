@@ -1,0 +1,85 @@
+{
+ "titel": "Dieser HUND fährt allein BUS. Heute steigt er nicht AUS",
+ "thema": "Hund Kalle (schlau, ruhig), Busfahrer Brumm (streng, wird weich), eine Oma und der kleine Emil.",
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 0.9,
+ "held": {
+  "besetzung": {
+   "held": {
+    "krawatte": null,
+    "fliege": null,
+    "bart": "schnauzer",
+    "brille": null,
+    "haar": "kurz",
+    "haarfarbe": "#7d7d7d",
+    "kleidung": "uniform",
+    "farbe": "#2f5d8c",
+    "hose": "#26364a"
+   }
+  }
+ },
+ "fakten": "Echt: In Seattle fuhr die Labradorhündin Eclipse jahrelang allein mit dem Linienbus zum Hundepark und wusste, wo sie aussteigen muss. Eine Fahrkarte hing an ihrem Halsband (npr.org 2015 und 2022). Im Film keinen Namen und kein „lebt noch“: Sie ist 2022 gestorben. Kalle, Brumm und Emil sind erfunden. In die Beschreibung: Den eigenen Hund bitte nicht allein fahren lassen.",
+ "saetze": [
+  {
+   "text": "Dieser Hund steigt in den Bus. Ganz allein! Und jetzt schau mal, was um seinen Hals hängt. Eine Monatskarte!",
+   "enno": "[amazed] Dieser Hund steigt in den BUS. Ganz ALLEIN! [mischievously] Und jetzt schau mal, was um seinen HALS hängt. Eine MONATSKARTE!",
+   "bild": "Bild 1: Kalles Gesicht groß in der offenen Bustür, Fahrer Brumm beugt sich verblüfft vor. Kalle hebt das Kinn, die Karte baumelt ins Licht. Haken-Schrift 2 s: FAHRKARTEN, BITTE!"
+  },
+  {
+   "text": "Der neue Fahrer, Herr Brumm, schimpft. „Hunde nur mit Herrchen!“ Der ganze Bus dreht sich um. „Das ist Kalle“, sagt eine Oma. „Der fährt immer mit.“",
+   "enno": "[annoyed] Der neue Fahrer, Herr BRUMM, schimpft. „Hunde nur mit HERRCHEN!“ [calmly] Der ganze Bus dreht sich um. „Das ist KALLE“, sagt eine Oma. „Der fährt IMMER mit.“",
+   "bild": "Alle Köpfe drehen sich gleichzeitig, auch ein Baby. Brumm zieht langsam den Zeigefinger ein."
+  },
+  {
+   "text": "Jeden Morgen, Linie acht. Vier Haltestellen bis zum Park. Kalle schaut einfach aus dem Fenster und weiß Bescheid.",
+   "enno": "[calmly] Jeden Morgen, Linie ACHT. VIER Haltestellen bis zum Park. [amused] Kalle schaut einfach aus dem Fenster und weiß BESCHEID.",
+   "bild": "Kalle auf seinem Fensterplatz, die Stadt zieht vorbei, vier Haltestellen mit je einem kleinen Gag, an der vierten springt er auf."
+  },
+  {
+   "text": "Herr Brumm glaubt kein Wort. Er fährt extra langsam. Er fährt extra Umwege. Kalle steigt trotzdem richtig aus.",
+   "enno": "[mischievously] Herr Brumm glaubt KEIN Wort. Er fährt extra LANGSAM. Er fährt extra UMWEGE. [laughs] Kalle steigt TROTZDEM richtig aus.",
+   "bild": "Brumm schaut listig in den Spiegel, Kalle schaut gelangweilt zurück. Umweg durch eine Waschanlage."
+  },
+  {
+   "text": "Nach zwei Wochen wartet Herr Brumm schon auf ihn. Nach vier Wochen hat er Leckerli in der Tasche. Sag es keinem.",
+   "enno": "[softly] Nach zwei Wochen WARTET Herr Brumm schon auf ihn. Nach vier Wochen hat er LECKERLI in der Tasche. [whispers] Sag es KEINEM.",
+   "bild": "Brumm hält die Tür auf, schaut auf die Uhr, sieht sich um, Leckerli auf der flachen Hand. Zeigefinger vor der Schnauze."
+  },
+  {
+   "text": "Dann kommt der Donnerstag. Regen. Der Park. Die Tür geht auf. Kalle steigt nicht aus. Er schaut Herrn Brumm nur an.",
+   "enno": "[suspenseful] Dann kommt der DONNERSTAG. Regen. Der Park. Die Tür geht AUF. [whispers] Kalle steigt nicht AUS. Er schaut Herrn Brumm nur AN.",
+   "bild": "Stärkster Moment, 5 s: Regen prasselt, Tür offen, Scheibenwischer als Takt, Hundeaugen im Rückspiegel, Brumms Lächeln verschwindet."
+  },
+  {
+   "text": "Nächste Haltestelle. Nichts. Noch eine. Nichts. Endstation. Alle sind weg. Nur ganz hinten sitzt noch einer. Ein kleiner Junge mit Schulranzen.",
+   "enno": "[tense] Nächste Haltestelle. NICHTS. Noch eine. NICHTS. Endstation. Alle sind WEG. [softly] Nur ganz hinten sitzt noch EINER. Ein kleiner JUNGE mit Schulranzen.",
+   "bild": "Der Bus wird mit jedem Halt leerer und blauer. Kamera den Gang entlang, hinter der letzten Lehne zwei Gummistiefel."
+  },
+  {
+   "text": "Emil hat seine Haltestelle verpasst. Keiner hat es gemerkt. Nur Kalle. Der legt den Kopf auf seinen Schuh und bleibt einfach da.",
+   "enno": "[compassionately] Emil hat seine Haltestelle VERPASST. Keiner hat es gemerkt. [softly] Nur KALLE. Der legt den Kopf auf seinen Schuh und bleibt einfach DA.",
+   "bild": "Emils Gesicht, eine Träne, Kalles Kopf auf dem Gummistiefel, kleine Hand im Fell. Ganz ruhig, trotzdem Regen und Licht in Bewegung."
+  },
+  {
+   "text": "Herr Brumm macht das Licht wieder an. „Letzte Runde“, sagt er. „Nur für euch zwei.“ In Seattle fuhr wirklich ein Hund allein Bus. Mit eigener Karte!",
+   "enno": "[relieved] Herr Brumm macht das LICHT wieder an. „Letzte Runde“, sagt er. „Nur für euch ZWEI.“ [curious] In SEATTLE fuhr wirklich ein Hund allein Bus. Mit eigener KARTE!",
+   "bild": "Bus wie eine Laterne durch die Regennacht, Mama mit Schirm an der Haltestelle. Dann höchstens 4 s: andere Stadt, schwarzer Hund am Busfenster, Karte am Halsband."
+  },
+  {
+   "text": "Am nächsten Morgen steigt Kalle wieder ein. Und hinter ihm drei andere Hunde. Jeder mit Monatskarte. Herr Brumm braucht mehr Leckerli.",
+   "enno": "[calmly] Am nächsten Morgen steigt Kalle wieder EIN. [suspenseful] Und hinter ihm DREI andere Hunde. Jeder mit MONATSKARTE. [laughs] Herr Brumm braucht mehr LECKERLI.",
+   "bild": "Sonne. Genau drei Hunde in Reihe, Karten baumeln im selben Takt. Letztes Bild: Brumms Gesicht in der Tür, Leckerlitüte leer, wie Bild 1."
+  }
+ ],
+ "pruefung": {
+  "beweis": "Muster aus viral.md: „Verstanden fühlen“, wird weitergeschickt. Strenger Mann gegen freundlichen Regelbrecher (Zug YT 352.000)",
+  "ein_satz": "Ein Hund fährt allein Bus und steigt eines Tages nicht aus",
+  "sekunde_0_bis_3": "Dieser Hund steigt in den Bus. Ganz allein! Und schau mal, was um seinen Hals hängt.",
+  "wendung": "Er bleibt sitzen, weil ganz hinten ein Kind seine Haltestelle verpasst hat",
+  "allein_stark": "ja, kein Teil davor oder danach",
+  "blickwinkel": "Der Kleinste im Bus passt am besten auf",
+  "ausloeser": "Verstanden fühlen: erst lachen, dann schlucken, dann wieder lachen"
+ }
+}
