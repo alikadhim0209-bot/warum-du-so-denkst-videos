@@ -9,6 +9,7 @@ Ein Helfer baut genau einen Film, dessen Kürzel im Auftrag steht. Ziel: Bild, T
 4. Hier lesen: `CLAUDE.md` (oben im Repo), `BAUKASTEN.md`, `REGELN_NATUERLICH.md`, `REGELN_WELT3D.md`. Vorbild für neue Filme: `oetzi/` (lang), `kurz_spec4.py` (kurz).
 
 ## Regeln
+- Vor dem Bauen: Fünf-Punkte-Prüfung oben in `zentrale/viral.md` mit belegten Antworten ins Drehbuch. Fehlt ein Punkt, nicht bauen, sondern dem Boss melden. Nur Geschichten, keine Erklär-Filme. Muster des Kanals: `zentrale/was-funktioniert.md`, Mordakte. Kurzfilme bleiben bei rund 45 s.
 - Fakten: jede Angabe mit zwei guten Quellen ins `DOSSIER.md`. Was nur eine Quelle hat oder umstritten ist, heißt im Film auch so. Nichts erfinden, auch keine Zitate. Unschuldsvermutung, Respekt vor Opfern.
 - Bilder: nur gemeinfrei oder CC von Wikimedia Commons (`hol_wunsch.py`), jedes ansehen, Urheber und Lizenz in `quellen.json` und Beschreibung. Keine KI-Bilder. Echte Gesichter nie nachbauen. Nachgestelltes mit „REKONSTRUKTION“ kennzeichnen.
 - Alte Skizzen gelten: Antwort erst am Ende, keine Werbekarte, kein stehendes Bild, kein stilles Ende. Kurzfilme sind eigene Filme, 35 bis 45 s, hochkant 1080x1920, 30 Bilder/s. Lange Filme nie schneiden, eigenes Vorschaubild (echte Fotos, Alis Stil).
