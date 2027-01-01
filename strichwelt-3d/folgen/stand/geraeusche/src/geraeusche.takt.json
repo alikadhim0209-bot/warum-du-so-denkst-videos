@@ -1,0 +1,33 @@
+{
+ "dauer": 14.4,
+ "schnitte": [
+  0.0,
+  2.9,
+  4.6,
+  6.2,
+  8.2,
+  9.8,
+  11.4,
+  12.8
+ ],
+ "ereignis": [
+  2.0333,
+  3.6,
+  4.8,
+  6.2,
+  8.4,
+  10.0667,
+  11.9,
+  13.0667
+ ],
+ "dateien": [
+  "gehauchter-ruf.mp3",
+  "knochen-knack.mp3",
+  "wumms.mp3",
+  "unheimlich.mp3",
+  "geld-ist-da.mp3",
+  "fehler.mp3",
+  "schlag.mp3",
+  "richtig.mp3"
+ ]
+}
