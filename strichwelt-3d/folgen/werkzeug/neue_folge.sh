@@ -46,9 +46,9 @@ ablegen)
   [ -e $A/ton/$KL.mix.wav ] || { echo "Szenen abgelegt, Ton fehlt noch: neue_folge.sh $K ton"; exit 0; }
   grep -qs '"elevenlabs"' $A/src/$K.zeit.json || echo "ACHTUNG: noch der Platzhalter-Sprecher. Fuer den fertigen Film zuerst: neue_folge.sh $K enno AUFNAHME.mp3"
   # nach dem Packen messen: lauteste Spitze hoechstens -1, sonst um den Unterschied leiser
-  DB=0; for _ in 1 2 3; do ffmpeg -v error -y -i $A/ton/$KL.mix.wav -af volume=${DB}dB -c:a aac -b:a 256k $Z/stand/$K/$KL.mix.m4a </dev/null
+  for DB in 0 -0.2 -0.4 -0.7 -1 -1.4 -1.8 -2.4; do ffmpeg -v error -y -i $A/ton/$KL.mix.wav -af volume=${DB}dB -c:a aac -b:a 256k $Z/stand/$K/$KL.mix.m4a </dev/null
     SP=$(ffmpeg -hide_banner -i $Z/stand/$K/$KL.mix.m4a -af ebur128=peak=true -f null - 2>&1 </dev/null | awk '/Peak:/{p=$2} END{print p}')
-    N=$(awk -v p=$SP -v d=$DB 'BEGIN{print (p>-1.0)? d-(p+1.15) : "ok"}'); [ "$N" = ok ] && break; DB=$N; done; echo "Tonspitze gepackt: $SP"
+    awk -v p=$SP 'BEGIN{exit !(p<=-1.0)}' && break; done; echo "Tonspitze gepackt: $SP (Absenkung $DB dB)"
   echo "abgelegt. Sichern: (cd stand && zip -qr ../${K}_stand.zip $K) und die ZIP in den Chat schicken. Weiter: werkzeug/render_folge.sh $K vorschau ${L}" ;;
 *) echo "unbekannt: $W"; exit 1 ;;
 esac

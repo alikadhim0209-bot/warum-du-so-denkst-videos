@@ -1,0 +1,55 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 2.0,
+ "held": {
+  "besetzung": {}
+ },
+ "saetze": [
+  {
+   "text": "Er misst den Kuchen mit dem Laser. Und verliert trotzdem. Gegen seinen kleinen Bruder!",
+   "enno": "[amazed] Er misst den Kuchen mit dem LASER. [laughs] Und verliert TROTZDEM. Gegen seinen KLEINEN Bruder!"
+  },
+  {
+   "text": "Ein Kuchen, zwei Brüder. Paul ist zehn und teilt immer. Ein Krümel für Tim. Ein Berg für Paul.",
+   "enno": "[deadpan] Ein Kuchen, zwei Brüder. Paul ist zehn und teilt IMMER. [amused] Ein KRÜMEL für Tim. Ein BERG für Paul."
+  },
+  {
+   "text": "Tim weint. Paul kaut. Da kommt Oma. „Neue Regel! Paul teilt. Und Tim sucht aus.“",
+   "enno": "[sad] Tim weint. [smug] Paul kaut. [firmly] Da kommt OMA. „NEUE Regel! Paul TEILT. Und Tim sucht AUS.“"
+  },
+  {
+   "text": "Paul hört auf zu kauen.",
+   "enno": "[shocked] Paul hört auf zu KAUEN."
+  },
+  {
+   "text": "Ab jetzt wird gemessen. Mit dem Lineal. Mit der Waage. Mit der Lupe. Eine Kirsche zu viel? Drama!",
+   "enno": "[frantic] Ab jetzt wird GEMESSEN. Mit dem Lineal. Mit der WAAGE. Mit der LUPE. [dramatic] EINE Kirsche zu viel? DRAMA!"
+  },
+  {
+   "text": "Dann holt er den Laser. Und einen Bauhelm! Er zählt die Krümel. Einzeln!",
+   "enno": "[excited] Dann holt er den LASER. [laughs] Und einen BAUHELM! [obsessed] Er zählt die Krümel. EINZELN!"
+  },
+  {
+   "text": "Und Tim? Wartet. Und verschwindet kurz. Und wartet.",
+   "enno": "[curious] Und Tim? Wartet. [whispers] Und verschwindet kurz. [innocently] Und wartet."
+  },
+  {
+   "text": "Nach zwei Stunden: perfekt! Beide Hälften gleich. Bis auf den letzten Krümel. Paul hat gewonnen! Denkt er.",
+   "enno": "[exhausted] Nach ZWEI Stunden: [triumphant] PERFEKT! Beide Hälften GLEICH. Bis auf den letzten Krümel. Paul hat GEWONNEN! [mischievously] Denkt er."
+  },
+  {
+   "text": "Tim guckt links. Tim guckt rechts. Und sagt: „Nein danke. Ich bin satt.“",
+   "enno": "[tense] Tim guckt links. Tim guckt rechts. [politely] Und sagt: „Nein danke. Ich bin SATT.“"
+  },
+  {
+   "text": "Denn hinter der Tür stand noch eine Torte. Stand! Oma wischt sich gerade den Mund ab.",
+   "enno": "[whispers] Denn hinter der Tür stand noch eine TORTE. [laughs] STAND! [amused] Oma wischt sich gerade den Mund ab."
+  },
+  {
+   "text": "Abends streiten Mama und Papa um das Sofa. Tim bringt eine Säge. „Einer teilt. Der andere sucht aus.“ Und Paul? Holt schon den Laser.",
+   "enno": "[amused] Abends streiten Mama und Papa um das SOFA. [deadpan] Tim bringt eine SÄGE. [innocently] „Einer teilt. Der andere sucht AUS.“ [laughs] Und Paul? Holt schon den LASER."
+  }
+ ]
+}

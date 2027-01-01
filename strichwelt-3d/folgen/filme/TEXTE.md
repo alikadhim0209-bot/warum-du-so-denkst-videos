@@ -134,3 +134,19 @@ Weggelassen: der zweite Teil der Zweihundert-Stunden-Erklärung, die Studie zum 
 **Beschreibung:** Abendessen. Mamas Vase ist kaputt, und dein Bruder zeigt auf dich. Alle schauen dich an. Du weißt genau, wer es war. Aber dann schiebt er dir unter dem Tisch einen Zettel zu. Verraten oder schweigen? (Die Geschichte ist erfunden.)
 **Erster Kommentar:** A verraten oder B schweigen? 🏺 Schreib A oder B in die Kommentare! Lass ein Like da, teile das Video mit deinem Bruder oder deiner Schwester und abonniere den Kanal.
 **Titelbild:** Bild aus dem Film (Sekunde 0,1). Text: „ER LÜGT!“
+
+---
+
+## kuchenteilen (01.01.2027, Hochformat, 1:04, für Die Psyche, Stimme fehlt noch)
+**Titel:** Er misst Kuchen mit LASER. Und verliert trotzdem
+**Beschreibung:** Paul teilt immer. Ein Krümel für Tim, ein Berg für Paul. Dann kommt Oma mit einer neuen Regel: Einer teilt, der andere sucht aus. Also holt Paul Lineal, Waage und Laser. Zwei Stunden lang. Und Tim? Wartet ganz ruhig. (Die Geschichte ist erfunden.)
+**Erster Kommentar:** Wer hat bei euch immer das größere Stück bekommen? 🍰 Schreib es in die Kommentare! Lass ein Like da, teile das Video mit deinem Bruder oder deiner Schwester und abonniere den Kanal.
+**Titelbild:** Bild aus dem Film: Riesenauge in der Lupe. Text: „GENAU HALB?“
+
+---
+
+## schwester (01.01.2027, Hochformat, 1:04, für Die Psyche, Stimme fehlt noch)
+**Titel:** Er verkauft seine SCHWESTER. Oma zahlt ZWEI Euro
+**Beschreibung:** Emma singt. Beim Essen, beim Zähneputzen, sogar auf dem Klo. Also malt Max ein Schild: Zwei Euro, fast neu. Und Oma von nebenan spielt mit. Doch am Abend ist es plötzlich sehr still. (Die Geschichte ist erfunden, ein Spaß unter Geschwistern.)
+**Erster Kommentar:** Für wie viel Euro hättest du deine Geschwister abgegeben? 😄 Schreib es in die Kommentare! Lass ein Like da, teile das Video mit deiner Schwester oder deinem Bruder und abonniere den Kanal.
+**Titelbild:** Bild aus dem Film (Sekunde 2,2). Text: „FAST NEU!“
