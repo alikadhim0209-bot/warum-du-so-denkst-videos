@@ -1,0 +1,39 @@
+# Bauanleitung: ein kurzer Stickman-Film (neu) fuer Die Psyche
+Arbeitsordner: /home/user/warum-du-so-denkst-videos/strichwelt-3d/folgen (hier "F"). KURZ = Kuerzel des Films. Der Text steht fest in neue_geschichten/KURZ.text.json und wird nicht geaendert.
+
+## Ablauf
+1. `werkzeug/neue_folge.sh KURZ`, dann Zeiten ohne echte Stimme: `cd arbeit/KURZ/ton; python3 stimme_ersatz.py ../src/KURZ.text.json --ziel 65`. Wortzeiten: arbeit/KURZ/src/KURZ.zeit.json.
+2. Vorlage lesen: arbeit/alarm/src/alarm.js, alarm_1.js, alarm_2.js, alarm_3.js, alarm_hilfe.js, alarm_ton.py, arbeit/alarm/KAMERAPLAN.md. Bei Bedarf doc_figur.md, doc_aussen.md, doc_natur.md, doc_auto.md, doc_innen.md, doc_wirk.md (nur Abschnitte suchen, nicht alles lesen).
+3. arbeit/KURZ/src/KURZ_hilfe.js (Kopie von alarm_hilfe.js, Unnoetiges raus, neue Gegenstaende rein), KURZ.js, KURZ_1.js bis KURZ_3.js. Alle eigenen Dateien beginnen mit KURZ. Gemeinsame Dateien (src/, werkzeug/, ton/, filme/TEXTE.md, andere arbeit/-Ordner) NICHT aendern.
+4. Testbilder: `werkzeug/neue_folge.sh KURZ bild 0.3,1.5,3 300` schreibt arbeit/KURZ/bogen.jpg (hoechstens 14 Zeiten). Nach eigenem Namen kopieren und mit Read ansehen. Mehrere Szenen auf einmal schreiben, dann zusammen testen, das spart Tokens. Jede Einstellung mindestens einmal sehen.
+5. Ton: arbeit/KURZ/src/KURZ_ton.py (Vorlage alarm_ton.py), `python3 arbeit/KURZ/src/KURZ_ton.py && werkzeug/neue_folge.sh KURZ ton`. Nur Klaenge aus ton/sammlung.py (Namen stehen im Woerterbuch T; optional art=, siehe Schluessel "name:art"). Kein Klang dabei? Aus vorhandenen mischen, nie neue erzeugen.
+6. arbeit/KURZ/KAMERAPLAN.md (kurze Tabelle), `werkzeug/neue_folge.sh KURZ ablegen`.
+7. Vorschau: `flock /tmp/psyche_render.lock werkzeug/render_folge.sh KURZ vorschau de > arbeit/KURZ/render.log 2>&1` im Hintergrund (run_in_background, rund 8 Minuten; der flock sorgt dafuer, dass nur ein Film gleichzeitig rechnet). Danach filme/KURZ.de_vorschau.pruefung.txt ansehen: keine leeren Bilder, keine Standbilder, keine Aussetzer. `ffmpeg … freezedetect=n=-60dB:d=0.4` muss leer sein, Tonspitze hoechstens -1.
+8. `werkzeug/titelbild.sh KURZ SEKUNDE` -> filme/KURZ.titelbild.jpg.
+Kein git, kein Netz, kein ElevenLabs, nichts veroeffentlichen. Nur eigene Programme stoppen.
+
+## Technik kurz
+- Szene: `{id, ab, bau(R,plan,S) -> {scene, look, cam, zeige(t)}}`. `plan.an('Wort'[,n])` = Anfang, `plan.ende(...)` = Ende. Umlaute und Anfuehrungszeichen fallen beim Suchen weg, mehrere Woerter hintereinander gehen. `n` zaehlt das Vorkommen im ganzen Film.
+- `scene` wird einmal gelesen: anderer Ort = neue Szene (eigenes Objekt mit eigenem `ab`).
+- Kamera steht bei +z und schaut nach -z, +x ist rechts. Sichtbare Breite = rund 0,48 x Abstand, Hoehe = rund 0,85 x Abstand.
+- `schnitte(cam, [[ab, [[t0, ort, blick, fov], [t1, ort, blick, fov]]], ...], t)` gibt die Nummer der Einstellung zurueck.
+- Haende: `h(ziel, form, {zeig, ellbogen})`. ziel als [x,y] = am Koerper, als V(x,y,z) = Ort in der Welt. Vorher `o.scene.updateMatrixWorld()`. Linker Arm `ellbogen: 1`, rechter Arm `ellbogen: -1` haelt die Arme vom Gesicht weg. Ruhehaende Kind [±0.13, 0.34], Erwachsener [±0.26, 0.85]. Winken/Jubeln: weit aussen ([±0.27, 0.46] beim Kind), nie ueber die Wangen.
+- Kopfueber haengen: `kopfueber(...)` aus alarm_hilfe.js. Sich zum Kind beugen: haltung 'kniet' statt im Boden versenken.
+- `schaut: ort` dreht die Figur ganz hin. Liegt das Ziel hinter ihr, sieht man nur den Hinterkopf. Dann lieber `richtung: 0.25, blick: [0.9, 0.5]`.
+- `AmTisch`: Figur hinter einem Tisch, 4. Wert von zeige ('l','r','lr','') = welche Arme vor dem Tisch liegen.
+
+## Harte Regeln (Ali)
+- Jede Einstellung 2 bis 3 s, grosse Momente 4 bis 7 s, harte Schnitte, Bildgroesse wechselt jedes Mal, je Einstellung eine weiche Kamerabewegung. Nie ein stehendes Bild: Figuren atmen, blinzeln, tun etwas.
+- Sekunde 0: Figur mitten in der Handlung, mit Ton. Haken-Schrift 3 bis 6 Woerter in den ersten 2 s (Funktion `haken` in der Szene, wie alarm_1.js), nicht ueber dem Gesicht, wiederholt nicht den gesprochenen Satz.
+- Handlung und Ton genau auf dem Wort. Zahl im Bild = gesprochene Zahl zur selben Zeit.
+- Untertitel stehen bei rund 77 % der Bildhoehe: dort nie Gesicht, Haende in Aktion, Schild, Zahl. Was gelesen werden muss, liegt darueber (bis 72 %) oder darunter (ab 82 %). Blickpunkt tiefer = Bild rutscht hoch.
+- Nichts Wichtiges am Bildrand abgeschnitten, Koepfe ganz im Bild (ausser sehr nah).
+- Haende greifen wirklich, gehen nie durch Dinge. Arme nie ueber dem eigenen Gesicht. Echte Physik: Fallen, Gewicht, Wind, Wasser, Schatten.
+- Gefuehl: jedes Gesicht klar lesbar, Reaktion nach jeder Pointe. Haare glitzern nicht.
+- Wasserzeichen: `@die.psyche_22` und darunter `22` als Teil der Welt (Shirt der Hauptfigur wie PAPA in alarm_hilfe.js, dazu mindestens ein anderer Gegenstand: Plakat, Kiste, Kuehlbox, Autotuer). Einmal in den ersten 5 s, einmal in der Mitte, einmal in der staerksten Szene, nie gespiegelt, nie zwei grosse zugleich, nicht ueber Gesicht, Untertitel oder Zahlen.
+- Ton: alle 3 bis 4 s ein Klang genau aufs Bild, schwere Dinge drei Schichten, vor dem Knall fast still, Knall ist der lauteste Moment. Leises Bett je Ort, Musik wechselt mit der Geschichte.
+- Letztes Bild: das Gesicht, das die Pointe traegt. Endet direkt nach der Pointe, kein Schwarz.
+- Farben: jede Folge eigene, kraeftige Farben. Nur gezeichnete Stickman-Figuren, keine echten Marken.
+
+## Bericht an mich (kurz, hoechstens 200 Woerter)
+Dateien, Laenge, Messwerte, Wasserzeichen mit Sekunden, was nicht perfekt ist (ehrlich), `Gelernt: Fehler -> so von Anfang an` (hoechstens 3).
