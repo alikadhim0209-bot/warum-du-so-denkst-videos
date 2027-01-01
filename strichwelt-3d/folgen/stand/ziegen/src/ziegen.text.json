@@ -1,0 +1,77 @@
+{
+ "titel": "Sie bestellt 500 ZIEGEN. Der Nachbar lacht. Dann kommt das FEUER",
+ "thema": "Ziegen gegen Waldbrand. Mira (ruhig) und Nachbar Bodo (frech, Bademantel, Pool).",
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 0.9,
+ "held": {
+  "besetzung": {
+   "held": {
+    "krawatte": null,
+    "fliege": null,
+    "bart": null,
+    "brille": null,
+    "haar": "lang",
+    "haarfarbe": "#5a2f1a",
+    "kleidung": "hoodie",
+    "farbe": "#f2b21c",
+    "innen": "#ffffff",
+    "hose": "#33507a"
+   }
+  }
+ },
+ "fakten": "Echt: Reagan-Bibliothek und -Museum, Easy Fire, 30.10.2019. 400 bis 500 Ziegen hatten im Mai rund 13 Acre (5 Hektar) kahl gefressen, 3 bis 4 Wochen lang. Feuerwehr: Der Streifen half. Quellen: weforum.org, smithsonianmag.com, irishtimes.com. Dazu kamen Hubschrauber und Feuerwehr, deshalb nur „geholfen“. Geschichte, Mira und Bodo sind erfunden.",
+ "saetze": [
+  {
+   "text": "Diese Frau bestellt fünfhundert Ziegen. Und die fressen ihr den ganzen Garten weg!",
+   "enno": "[amazed] Diese Frau bestellt FÜNFHUNDERT Ziegen. [laughs] Und die fressen ihr den GANZEN Garten weg!",
+   "bild": "Bild 1: Mira steht lachend mitten in der heranstürmenden Herde, Laster-Klappe schlägt auf, Ziegen springen über die Kamera. Haken-Schrift 2 s: 500 ZIEGEN?! Ihr Haus am trockenen Hang, daneben Bodos Haus mit Pool."
+  },
+  {
+   "text": "Nachbar Bodo fällt vor Lachen fast in den Pool. „Rufst du auch Kühe zum Rasenmähen?“ Mira sagt nur: „Die sind noch nicht satt.“",
+   "enno": "[mischievously] Nachbar BODO fällt vor Lachen fast in den POOL. [laughing] „Rufst du auch KÜHE zum Rasenmähen?“ [calmly] Mira sagt nur: „Die sind noch nicht SATT.“",
+   "bild": "Bodo im Bademantel rudert am Poolrand mit den Armen. Mira ruhig, eine Ziege kaut neben ihr."
+  },
+  {
+   "text": "Drei Wochen lang wird gefressen. Erst das trockene Gras. Dann die Büsche. Dann Bodos Unterhose, direkt von der Leine.",
+   "enno": "[suspenseful] DREI WOCHEN lang wird gefressen. Erst das trockene GRAS. Dann die BÜSCHE. [amused] Dann Bodos UNTERHOSE, direkt von der LEINE!",
+   "bild": "Zeitraffer von oben: gelber Hang wird Streifen für Streifen kahl. Ziege zupft Herzchen-Unterhose von der Leine."
+  },
+  {
+   "text": "Bei Mira steht kein Halm mehr. Bodos Hang knistert in der Sonne. „Natur pur!“, sagt er.",
+   "enno": "[dryly] Bei Mira steht KEIN Halm mehr. [softly] Bodos Hang KNISTERT in der Sonne. [mischievously] „Natur PUR!“, sagt er.",
+   "bild": "Totale: Grenze genau zwischen den Grundstücken, links braune Erde, rechts hüfthohes trockenes Gras, darin Bodo mit Liege."
+  },
+  {
+   "text": "Dann dreht der Wind. Und über dem Berg wird der Himmel orange.",
+   "enno": "[whispers] Dann dreht der WIND. [tense] Und über dem BERG wird der Himmel ORANGE.",
+   "bild": "Wetterhahn dreht sich, Wäsche flattert um, Licht kippt, Glut am Bergkamm. Ziegen heben alle gleichzeitig den Kopf."
+  },
+  {
+   "text": "Das Feuer springt von Busch zu Busch, den Hang hinunter. Bodo hält den Gartenschlauch drauf. Heraus kommen drei Tropfen.",
+   "enno": "[shouting] Das Feuer SPRINGT von Busch zu Busch, den Hang HINUNTER! [tense] Bodo hält den GARTENSCHLAUCH drauf. [dryly] Heraus kommen DREI Tropfen.",
+   "bild": "Flammenwand tief am Boden, Funkenflug. Bodo mit Schlauch, drei Tropfen fallen, Blick in die Düse. Auf jeden Tropfen ein Plopp."
+  },
+  {
+   "text": "Die Flammen rollen auf Miras Haus zu. Zehn Meter. Fünf Meter. Und plötzlich bleiben sie stehen!",
+   "enno": "[tense] Die Flammen ROLLEN auf Miras Haus zu. ZEHN Meter. FÜNF Meter! [shouting] Und PLÖTZLICH bleiben sie STEHEN!",
+   "bild": "Stärkster Moment, 5 bis 6 s: Feuer rast auf die Kante zur kahlen Erde zu und bricht dort ab wie eine Welle an der Mauer. Kamera fährt an der Kante entlang, Mira und Ziegen auf der sicheren Seite. Fast still, dann der Schlag."
+  },
+  {
+   "text": "Denn Feuer braucht Futter. Trockenes Gras brennt wie Papier. Kahle Erde brennt gar nicht. Die Ziegen haben dem Feuer das Essen weggefressen!",
+   "enno": "[curious] Denn Feuer braucht FUTTER. Trockenes GRAS brennt wie PAPIER. Kahle ERDE brennt GAR nicht. [excited] Die Ziegen haben dem Feuer das ESSEN weggefressen!",
+   "bild": "Aufgeschnittener Boden in einem Zug: links Halme, die Flamme hüpft von Halm zu Halm; an der Kante findet sie nichts, wird klein, geht aus."
+  },
+  {
+   "text": "In Kalifornien haben Ziegen so wirklich geholfen, ein Museum zu retten.",
+   "enno": "[amazed] In KALIFORNIEN haben Ziegen so WIRKLICH geholfen, ein MUSEUM zu retten!",
+   "bild": "Hügel mit hellem Museum oben, schwarzer verbrannter Ring ringsum, davor Ziegen wie Wachposten. Kein echter Name, kein echtes Gebäude."
+  },
+  {
+   "text": "Und Bodo? Der steht im Pool, schwarz im Gesicht. Neben ihm eine Ziege. Die trägt seine Unterhose.",
+   "enno": "[dryly] Und BODO? Der steht im POOL, SCHWARZ im Gesicht. [amused] Neben ihm eine ZIEGE. [laughs] Die trägt seine UNTERHOSE!",
+   "bild": "Langsam heran auf Bodo bis zum Hals im Wasser, verrußt. Die Ziege am Rand kaut, trägt die Herzchen-Hose auf dem Kopf über den Hörnern. Letztes Bild: Bodos Gesicht."
+  }
+ ]
+}
