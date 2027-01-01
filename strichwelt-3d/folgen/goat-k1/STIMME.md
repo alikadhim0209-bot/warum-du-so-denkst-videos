@@ -33,4 +33,14 @@ Zweite Runde (die betonte Fassung mit den Klammern steht im Feld `enno` in `stan
 | zwoelfdollar | 86 | ebenso mit `zwoelfdollar_ton.py` |
 | staubsauger | 305 | ebenso mit `staubsauger_ton.py`; quer, lang, 1920x1080 |
 
+Dritte Runde (betonte Fassung wieder im Feld `enno` in `stand/KURZ/src/KURZ.text.json`):
+
+| KURZ | Länge s | Nach der Stimme besonders prüfen |
+|---|---|---|
+| leber | 82 | Hochzählen auf 208.000 passt zum Wort |
+| orden | 88 | nach Schritt 3 zuerst `python3 orden_ton.py` in `arbeit/orden/ton` |
+| kuechenbild | 97 | ebenso mit `kuechenbild_ton.py` |
+| suppe | 84 | die 2 Sekunden Stille nach „kauen“ erhalten |
+| bierdeckel | 286 | quer, lang, 1920x1080; leiser als die anderen (-31 LUFS) |
+
 Offen: Den Ton hat noch niemand angehört, nur gemessen.
