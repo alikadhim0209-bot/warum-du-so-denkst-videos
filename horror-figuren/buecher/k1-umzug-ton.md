@@ -71,7 +71,7 @@ S = Sammlung `zentrale/sounds` im privaten Repo, H = Horror-Sammlung `klaenge/` 
 | E5 | 0:20,9 | **Radio weg**, `spannung_teppich_1` | H | 14 % | hier kippt es; der Teppich geht vor jedem Schreck ganz weg |
 | E6 | 0:24,3 | `alltag-tuer_auf`, dann `alltag-tuer_aus_angeln` leise | S | 60 % | die schmale Tür geht auf |
 | E7 | 0:28,2 | dasselbe Lied, blechern und leise | – | 18 % | das zweite Radio (Hinweis nur zum Hören) |
-| E8 | 0:35,0 | `alltag-wusch_leise` oder `alltag-stoff_wolle` | S | 25 % | die Kamera fährt am Regal weiter |
+| E8 | 0:35,0 | `alltag-stoff_wolle` | S | 25 % | die Kamera fährt am Regal weiter |
 | E9 | 0:39,0 | `schlag_tief` | H | 40 % | das leere Fach |
 | E11 | 0:43,6 | `mensch-herzschlag_handy` | S | 30 % | das Auge im Loch |
 | E11 | 0:46,1 | `alltag-kiste_rollt` ganz leise, von links nach rechts wandernd | S | 30 % | **der Schatten mit Mütze und Sackkarre**, keiner im Film hört es |
