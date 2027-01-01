@@ -4,6 +4,8 @@ Ein Chat = ein Film. KURZ steht in deinem Auftrag, das Drehbuch in `neue_geschic
 
 **Immer eine Geschichte, nie ein Erklärfilm** (Ali, 1.1.2027: „Mach lieber nur Geschichten, keine Erklärvideos mehr“): ein Mensch, ein Problem, eine Wendung. Der echte Kern kommt höchstens in ein, zwei Sätzen vor und bleibt Teil der Handlung: kein Lehrbild, keine Tafel, die Figuren sind auch dort im Bild oder einen Schnitt entfernt.
 
+**Nur auf viral bauen** (Ali, 1.1.2027). Die Fünf-Punkte-Prüfung aus `zentrale/viral.md` steht im Drehbuch unter `pruefung`. Beim Bauen heißt das: Der Widerspruch ist in Bild 1 zu sehen, auch ohne Ton verständlich. Kein ruhiger Aufbau, kein Ort und kein Wetter vorher. Die Wendung bekommt das stärkste Bild. In der Fertig-Meldung eine Zeile `Vorbild: … | Muster: … | neu: …`.
+
 ## Zuerst lesen (nur das)
 `KIT.md`, `REGIE.md`, `KAMERA.md` (Absatz vom 29.12. geht vor), `BEWEGUNG.md`, `PHYSIK.md`, `stand/pudding/KAMERAPLAN.md` und `stand/pudding/src/pudding_2.js` als Muster. Die `doc_*.md` nur nach Stichwort. Im Repo Claude-AI, Branch `claude/bold-cerf-z1u105` (per `gh api`): `zentrale/vorbild/stickman-kino.md`, `zentrale/watchtime.md`, `zentrale/lernen.md`. Ist das nicht erreichbar, weiter mit dem, was hier steht.
 

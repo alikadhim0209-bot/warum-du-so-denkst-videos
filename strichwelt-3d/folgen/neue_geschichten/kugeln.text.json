@@ -75,5 +75,12 @@
    "enno": "[dryly] Und BRACK? Der sitzt an DECK. Vor ihm MESSER, GABEL [amused] und seine MÜTZE. [laughs] Nils reicht ihm noch das SALZ!",
    "bild": "Gedeckter Tisch auf dem nassen Deck, Algen am Geländer, eine Kugel kullert vorbei. Letztes Bild: Bracks Gesicht beim ersten Bissen."
   }
- ]
+ ],
+ "pruefung": {
+  "beweis": "Bürgermeister-Straße (YT 361.000): alle lachen über einen, dann hat er recht",
+  "ein_satz": "Er hebt ein Schiff mit kleinen Kugeln",
+  "sekunde_0_bis_3": "Ein ganzes Schiff liegt auf dem Meeresgrund. Und dieser Mann will es hochholen. Mit kleinen weißen Kügelchen!",
+  "wendung": "Der große Kran scheitert, die Kügelchen schaffen es, der Kapitän isst seine Mütze",
+  "allein_stark": "ja, kein Teil davor oder danach"
+ }
 }
