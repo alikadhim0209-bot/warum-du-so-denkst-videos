@@ -11,7 +11,7 @@ export const teil = (plan) => {
     { id: 'auf', ab: 0, bau: (R) => land(R, 'm_mittag').szene((t, s) => {
       const v = 2.75, X = (q) => -40 + v * q, x = X(t), vorn = t < tStr ? 0 : t < tGer - 0.1 ? 1 : 2;
       if (vorn === 0) mit(s.cam, x, 0, [[0, [2.5, 1.5, 0.95], [-1.5, 1.4, -0.05], 40], [tStr, [2.5, 1.5, 1.05], [-1.5, 1.36, -0.15], 42]], t);
-      else if (vorn === 1) mit(s.cam, x, 0, [[tStr, [1.5, 0.4, 2.7], [0.05, 0.27, 0.6], 26], [tHose, [1.7, 0.6, 3.2], [0.05, 0.36, 0.6], 26], [tBauch, [2.3, 1.15, 4.0], [0.05, 0.95, 0.5], 40], [tGer, [2.5, 1.25, 4.1], [0.0, 1.05, 0.5], 40]], t);
+      else if (vorn === 1) mit(s.cam, x, 0, [[tStr, [1.5, 0.4, 2.7], [0.05, 0.36, 0.6], 19], [tHose, [1.7, 0.6, 3.2], [0.05, 0.4, 0.6], 18], [tBauch, [2.3, 1.15, 4.0], [0.05, 0.95, 0.5], 40], [tGer, [2.5, 1.25, 4.1], [0.0, 1.05, 0.5], 40]], t);
       else mit(s.cam, x, 0, [[tGer - 0.1, [4.6, 1.75, 4.6], [-1.1, 1.15, -0.6], 42], [tAuto - 0.6, [4.3, 1.62, 3.9], [0.3, 1.2, -0.7], 40], [t32, [4.0, 1.5, 3.4], [0.55, 1.22, -0.8], 40]], t);
       const k = t < tStr ? 0 : t, staunt = weich(tAuto - 0.35, tAuto - 0.15, t), dt = klemm((t - (tGer + 0.9)) / 0.4);
       s.lauf('felix', FELIX, { weg: gerade(0, 0.6), s: x }, { ...K, schaut: vorn === 1 && t > tBauch ? s.cam : vorn === 2 && dt > 0 && !(t > tAuto - 1.1 && t < tAuto - 0.45) ? new V(x + 2, 1.7, -2) : undefined, gesicht: staunt > 0.5 ? { augen: 'weit', brauen: 'hoch', mund: 'staunen' } : t > tBauch && t < tGer ? { augen: 'offen', brauen: 'traurig', mund: 'wellig' } : { augen: 'offen', brauen: 'hoch', mund: 'laecheln' }, schweiss: 0.5 });
