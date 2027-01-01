@@ -1,0 +1,44 @@
+# Kameraplan „suchtrupp“
+Alle suchen einen MANN. Er hilft MIT. Er ist es SELBST. Länge 74 s (Platzhalter-Stimme). Alles hängt an den Wörtern, mit der echten Stimme verschiebt sich das Bild von selbst.
+
+| Zeit | Bild | Kamera |
+|---|---|---|
+| 0,0 | Suchplakat und Bruno mit demselben Gesicht nebeneinander, er leuchtet in die falsche Richtung. Schrift ER MERKT ES NICHT (2 s) | halbnah, langsam heran |
+| 2,8 | Er leuchtet sein eigenes Plakat an, schüttelt den Kopf, dreht sich weg | schräg, heran |
+| 4,7 | Grillfest am Abend, Lichterkette, Saft in Bechern, Bruno gähnt mit der Grillgabel in der Hand | weit, heran |
+| 7,9 | Er geht gähnend in den Wald, das Fest bleibt hinten | tief, fährt mit |
+| 9,6 | Er rutscht am Stamm hinunter | halbnah, sinkt mit |
+| 11,1 | Schläft, ein Blatt fällt auf die Glatze und bleibt den ganzen Film, ein Igel bringt ein zweites | tief am Boden |
+| 13,5 | Gerti am Fenster, Wanduhr | halbweit |
+| 15,0 / 16,0 / 16,8 | Mitternacht, Ein Uhr, Zwei Uhr: verschränkte Arme, Hände in den Hüften, große Augen | jedes Mal näher |
+| 17,7 | Telefonhörer in der Fingerhand | halbnah |
+| 19,8 | Bruno reißt die Augen auf, Lampen streifen durch den Nebel | tief, heran |
+| 21,7 | Lampen von allen Seiten, der Suchhund rennt vorbei, alle rufen | weit |
+| 23,9 / 25,6 | „Was ist denn hier los?“, die Helferin hält ihm das Flugblatt mit seinem Gesicht hin | Schuss und Gegenschuss |
+| 27,6 / 28,8 | Tränen und Hand aufs Herz, dann geht seine Lampe an | ganz nah, dann ganze Figur |
+| 30,3 | Er schaut links und rechts hinter den Baum | Schwenk |
+| 32,4 | Kaffeetisch, er gibt Kommissar Falk einen Becher | halbweit |
+| 34,2 | Er sucht unter der Mütze eines Helfers | nah |
+| 35,2 | Der Hund schnüffelt am Boden bis zu Bruno, schaut ihn an, schaut dann in die Kamera | tief, dann Hundegesicht |
+| 38,4 / 40,9 | Megafon, Bruno ruft eifrig seinen eigenen Namen mit | tief, dann fährt sie mit |
+| 42,7 | **Stärkster Moment (4,5 s):** alle laufen weiter, nur Bruno steht. Die Zeit friert ein, Blätter und Atem treiben weiter, hinter ihm taucht sein Plakat auf | Bogen um ihn herum |
+| 47,2 | „Ich bin hier!“, er hüpft und winkt, alle laufen vorbei | weit, tief |
+| 49,2 / 51,6 | Falk zischt mit erhobenem Finger, dann beide | nah, dann halbweit |
+| 53,2 | Dieselbe Grimasse neben dem Plakat, Falk schaut hin und her und schiebt ihn weg | halbnah |
+| 54,8 | Echt: Türkei (3,2 s), Mann in grüner Jacke zeigt auf sich, Helfer laufen vorbei | heran |
+| 58,0 | Bruno sucht weiter, der Hund gibt auf und schaut in die Kamera | tief |
+| 60,5 / 62,5 / 64,4 | Gerti rennt her, Umarmung, dann Zeigefinger | halbweit, nah, halbweit |
+| 66,1 | Sonnenaufgang, alle zählen durch | Fahrt an der Reihe entlang |
+| 68,3 | Lücke mit Fußspuren, alle starren hin | von oben |
+| 70,3 | Wie Bild 1: Bruno neben dem neuen Plakat mit Falk, Lampe an, hinten irrt der Kommissar genau durch den Lichtkegel | langsam zurück |
+
+Wasserzeichen `@alis.clips_22` mit `22`: Suchplakat (0 s, 45 s, 53 s, 70 s), Schild am Kaffeetisch (33 s).
+Ein Wald für vier Stimmungen (`suchtrupp_welt.js`), der Lichtkegel kommt aus der Linse und folgt der Hand (`linse`, `Strahl`), Hund mit eigenem Skelett (`suchtrupp_hund.js`).
+
+## Sobald die echte Stimme da ist
+`neue_folge.sh suchtrupp enno AUFNAHME.mp3`, dann in `src` `python3 suchtrupp_untertitel.py`, dann in `ton` `python3 suchtrupp_ton.py` (statt `neue_folge.sh suchtrupp ton`, der Ordner `ton/zusatz/` muss gefüllt sein), dann `ablegen`. Titelbild: Szene `suchtrupp_titel.js`.
+
+## Geräusche aus Claude-AI `zentrale/sounds` (ElevenLabs, nicht im öffentlichen Repo, nach `ton/zusatz/` holen)
+alltag-hund_schnuppert, alltag-hund_fiept, effekt-bark, alltag-schritt_laub, alltag-schritt_laub_2, alltag-laub_rascheln, alltag-schritte_gras, alltag-klick_trocken, alltag-funk, alltag-uhr_tickt, effekt-kirchenglocke, alltag-telefon_alt, mensch-gaehnen_mann, mensch-gaehnen_mann_2, mensch-schnarchen_zelt, mensch-erschrecken_mann (auch _2, _3), mensch-seufzer_frau, mensch-frau_hm, mensch-mann_mhm, mensch-schluck_tasse, alltag-papier_leicht, alltag-stoff_jacke (auch _2), alltag-stoff_wolle, mensch-held_atem, mensch-atem_geruehrt, mensch-herzschlag_handy, mensch-mann_pfeift_unschuldig, alltag-kraehe, jeder-gehauchter_ruf, reel-metall_anstieg, reel-bass_einschlag, reel-bumm_witz, reel-falsch, reel-aufmerksamkeit_ruf, raum-herbstwald, raum-grillen_nacht, raum-voegel_garten, raum-menge_murmelt, effekt-wind, musik-schleich, musik-verspielt_1, musik-spannung_1, musik-warm_1, musik-froehlich_ukulele
+
+Fehlt noch: Rufe einer Menschengruppe im Wald, Brutzeln auf dem Grill, Stimme durch ein Megafon.
