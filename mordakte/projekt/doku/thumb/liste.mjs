@@ -32,4 +32,7 @@ ripper:{bg:{src:'../ripper/bilder/gasse.jpg',k:[0,.2,1,.5],ay:.55,f:'brightness(
 earhart:{bg:{src:'../earhart/bilder/electra.jpg',k:[.3,.08,.7,.7],ax:1,ay:.3,f:'contrast(1.2) brightness(.6)',t:'#a9bbee'},unten:1,
  halb:[{src:'../earhart/bilder/portrait.jpg',k:[.22,.09,.6,.5],x0:0,x1:620,weich:150,f:'contrast(1.15)',t:'#d5ddf4'}],
  text:[{t:'AMELIA EARHART',a:'rot',x:660,y:135,w:560,r:-2},{t:'SPURLOS WEG',a:'gelb',x:400,y:655,w:830,r:-2}]},
+anastasia:{bg:{src:'../anastasia/bilder/anna1920.jpg',k:[.0,.0,1,.42],ay:0,f:'brightness(.45) contrast(1.2)',t:'#8fa4dc'},unten:1,
+ halb:[{src:'../anastasia/bilder/anna1920.jpg',k:[.08,0,.84,.64],ay:0,x0:0,x1:700,weich:150,f:'contrast(1.15) brightness(1.03)',t:'#dbe2f4'}],
+ text:[{t:'ANNA ANDERSON',a:'rot',x:700,y:140,w:520,r:-2},{t:'WER IST',a:'gelb',x:720,y:450,w:490,r:-2},{t:'SIE?',a:'gelb',x:720,y:655,w:350,r:-2}]},
 };

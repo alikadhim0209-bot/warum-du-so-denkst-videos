@@ -19,6 +19,20 @@ Arbeitsweise, ehrlich: Dieser Rechner darf nur Wikimedia öffnen. Gelesen wurden
 | Ethel Le Neve: freigesprochen 25.10.1910 | Papers Past 27.10.1910; Wikipedia | Schlussbild und Beschreibung |
 | DNA 2007/2011 (Foran, Michigan State): Gewebe stamme nicht von Cora, sei männlich. Streit um Stammbaum (J. Menges) und Herkunft der Probe | phys.org; The Scientist; historicmysteries.com | Beschreibung, als umstritten |
 
+## Zweite Prüfung am 1.1.2027 (Websuche)
+Stand bei allen Zeilen: **nur Suchauszug**, keine Originalseite gelesen (Netz noch gesperrt).
+| Aussage im Film | Stützen | Urteil |
+|---|---|---|
+| Montrose ab Antwerpen 20.7., Ziel Kanada | Wikipedia SS Montrose; RMG-Blog; maritimequest | bleibt |
+| „Mister Robinson und sein Sohn“ | Telegrammtext (rootsweb); maritimequest; Papers Past | bleibt |
+| Stimme, Haltung, Körperbau machten Kendall misstrauisch | Telegrammtext (rootsweb); LRB | bleibt |
+| Funkspruch 22.7., 130 Meilen westlich von Lizard | RMG-Blog; rootsweb | bleibt, im Film ohne Meilen |
+| Dew ab Liverpool 23.7., Laurentic schneller | Wikipedia Laurentic und Walter Dew; whitestarhistory | bleibt, „drei Tage“ stimmt |
+| Kapitän: Crippen ahnt nichts | Evening News per Papers Past; Taranaki Daily News; OAM 28.7.1910 | bleibt, als Meinung des Kapitäns |
+| Lotsenverkleidung, Festnahme 31.7. Father Point | RMG-Blog; Wikipedia Walter Dew; LR Foundation; crimeandinvestigation | bleibt |
+| DNA-Studie Foran 2007/2011 | MSU; phys.org; PBS; The Scientist | bleibt |
+| Kritik an der DNA-Studie | nur historicmysteries.com, keine zweite Quelle gefunden | „umstritten“ gestrichen, jetzt „endgültig geklärt ist das nicht“ (Foran sagt selbst, es bleibe ein Rätsel) |
+
 Nicht im Film: Händchenhalten und Sicherheitsnadeln (je eine Zeitung), „Guten Morgen, Dr. Crippen“ (nicht belegt), „erster Mörder per Funk gefasst“ (heißt nur „gilt als“), langsamer fahrende Montrose (eine Quelle).
 **Arbeitstitel geändert:** „funkte SOFORT“ stimmt nicht. Kendall beobachtete die beiden erst, der Funkspruch ging am dritten Reisetag raus.
 

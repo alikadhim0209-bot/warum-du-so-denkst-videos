@@ -1,5 +1,7 @@
 CRIPPEN · eigenständiger Kurzfilm · Sprecher Vincent Crowe (18X2yBovneA0q06wd8E9), Eleven v3, zwei Aufnahmen, lebendigere nehmen
 Regie in eckigen Klammern wird nicht gesprochen. Ziel: 42 bis 45 Sekunden nach dem Straffen.
+Neu rechnen, im Ordner mordakte/projekt/doku: python3 crippen/plan.py && python3 crippen/ton.py && P=3 sh kurz_bau.sh crippen   (Ergebnis: kurz/crippen/crippen.mp4, etwa 7 Minuten)
+Mit Stimme: vorher kurz/crippen/stimme.wav und stimme_worte.json ablegen, siehe STIMME.md. Figuren cr1 bis cr6 müssen gebacken sein: mensch/figuren_crippen.mjs
 
 [urgent whisper] Dieser Junge … ist KEIN Junge.
 [low, drawing closer] Sommer 1910. Die Montrose fährt nach KANADA.

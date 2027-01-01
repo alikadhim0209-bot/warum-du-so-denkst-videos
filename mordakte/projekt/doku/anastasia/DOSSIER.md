@@ -20,6 +20,7 @@ Februar 1920 wird in Berlin eine Frau ohne Papiere aus dem Landwehrkanal gerette
 - Baronin Sophie Buxhoeveden, frühere Hofdame, kommt: zu klein für Tatjana, geht überzeugt, dass sie keine Zarentochter ist. [SICHER]
 - Danach gilt sie Unterstützern als Anastasia. Baron Arthur von Kleist nimmt sie auf (1922). [SICHER]
 - Irene von Preußen, Schwester der Zarin, trifft sie 1922 unter falschem Namen: „Ich sah sofort, dass sie keine meiner Nichten sein konnte.“ [SICHER; Zitat übersetzt]
+- Irene hatte Anastasia zuletzt 1913 gesehen; darauf beriefen sich die Anhänger. [(S), Wikipedia „Irene of Hesse and by Rhine“; ein Abgang vom Esstisch ist NICHT belegt und kommt im Film nicht vor]
 - Irenes Sohn Sigismund schickt später Fragen, hält die Antworten für richtig. [AUSSAGE]
 
 ## 3. 1925
@@ -69,3 +70,32 @@ de.wikipedia „Franziska Schanzkowsky“, „Anastasia-Entscheidung“ · en.wi
 
 ## Nicht in den Film
 Sprung und Umstände am Kanal · Tatnacht im Detail · Behauptung eines Kindes/Vergewaltigung · Gerücht über Gold in der Bank von England als Tatsache · Genaue Orte mit widersprüchlichen Angaben.
+
+## Prüftabelle: Satz im Film → Beleg
+Alle Belege (S), siehe oben. „Kap.“ = Abschnitt in diesem Dossier.
+| Aussage im Film | Kap. | Stufe | Wie der Film damit umgeht |
+|---|---|---|---|
+| Februar 1920, Polizist rettet Frau aus dem Landwehrkanal | 1 | SICHER, Tag umstritten | nur „im Februar“ |
+| Dalldorf, etwa zwei Jahre, Fräulein Unbekannt, Narben, Akzent | 1 | SICHER | so gesagt |
+| Clara Peuthert hält sie 1922 für Tatjana | 2 | SICHER | so gesagt |
+| Mord in der Nacht zum 17. Juli 1918, elf Tote | 8 | SICHER | nur das Haus von außen |
+| Neues Regime gab nur den Tod des Zaren zu | 8 | SICHER | so gesagt |
+| Baronin Buxhoeveden: zu klein für Tatjana | 2 | SICHER | so gesagt |
+| Irene von Preußen unter falschem Namen, ihr Satz | 2 | SICHER, Satz übersetzt | „Irene sagt später“ |
+| Kinderfrau findet die Füße ähnlich | 3 | SICHER | so gesagt |
+| Olga: Schal, Briefe, dann Nein | 3 | SICHER | beide Seiten |
+| Ernst Ludwig heimlich in Russland | 3 | UMSTRITTEN | „Er bestreitet das. Bewiesen wurde es nie.“ |
+| Detektiv Knopf, vermisste Arbeiterin, Zeitung | 4 | SICHER | Name bis zum Schluss offen |
+| Bruder Felix: ähnlich, unterschreibt Nein | 4 | SICHER | so gesagt |
+| Gleb Botkin, lustige Tiere | 4 | nur von Botkin selbst | „haben wir allein von ihm“ |
+| New York 1928, Xenia, Rachmaninow, Name Anderson | 5 | SICHER | so gesagt |
+| 1938: „Du bist meine Schwester!“, keine Unterschrift | 5 | SICHER, Ort uneinheitlich | Ort: „Deutschland, 1938“ |
+| Verfahren 1938 bis 1970, Urteile 1961, 1967, 1970 | 6 | SICHER | „ganz vereinfacht“ |
+| Kleibenzetl sah ein verletztes Mädchen | 6 | AUSSAGE | „niemand sonst hat das je bestätigt“ |
+| Ohr, 17 Punkte (1977) | 6 | SICHER als Gutachten | „sagt er“ |
+| Schwarzwald, Heirat mit Jack Manahan, Tod Februar 1984 | 7 | SICHER | so gesagt |
+| 1991 neun Skelette, zwei Kinder fehlen | 8 | SICHER | Maria/Anastasia als Streit benannt |
+| 2007 zweite Stelle, etwa 70 Meter, Gentests | 8 | SICHER | so gesagt |
+| Gewebe 1979, Peter Gill 1994, Großneffe passt | 9 | SICHER | Streifenbild heißt „Schaubild, vereinfacht“ |
+| Franziska, geb. 1896, Munitionsfabrik, Granate 1916 | 9 | SICHER, eigene Verletzung umstritten | Verletzung nicht erwähnt |
+| Lüge oder Glaube? | 9 | OFFEN | „weiß bis heute niemand“ |
