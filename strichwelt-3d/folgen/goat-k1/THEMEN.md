@@ -40,3 +40,23 @@ Schwächste zwei: klopapier und muenzmeilen. Sie kommen zuletzt; laufen die erst
 - **Was bleibt:** Das Geld gehört dir nicht, auch wenn der Automat es dir gibt.
 - **Auslöser:** Reizen (einstecken oder zurückbringen?), dazu Aha am Ende
 - **Fakten:** Zahlt der Automat zu viel aus, kann die Bank es zurückfordern (§ 812 BGB): haufe.de „Malheur am Geldautomat“; gleiche Regel beim Wechselgeld: ergo.de „Zu viel Wechselgeld kassiert“. Zur Strafbarkeit sind die Quellen uneinig, darum sagt der Film dazu nichts.
+
+# Runde 2 (1.1.2027): 4 kurze und 1 langer Film
+Die Zentrale will andere Auflösungen als in Runde 1 und den Zuschauer direkt angesprochen („du“). Namen und Dialoge erfunden, echte Firmen nur genannt, wo es ohne sie nicht geht (google.com), nie ein Logo.
+Quellen wieder über die Websuche gefunden (Zusammenfassungen, Seiten selbst hier nicht erreichbar).
+
+| Film | Titel | Was wahr ist | Quellen |
+|---|---|---|---|
+| kampfjet | Er kauft einen KAMPFJET. Und bezahlt mit LIMO | USA 1996 bis 1999: 7 Mio. Punkte, zukaufbar für 10 Cent, 15 Punkte und Scheck über rund 700.000 Dollar von Geldgebern; Gericht: niemand konnte das ernst nehmen; Werbung danach mit 700 Mio. Punkten und „Just kidding“. Erfunden: Landeplatz, Dialoge | law.justia.com (210 F.3d 88), thehustle.co, cbsnews.com, military.com |
+| kleingedruckt | Er ändert den VERTRAG heimlich. Die Bank UNTERSCHREIBT | Russland 2008 bis 2013: Kunde schrieb Kartenvertrag um, Bank nahm ihn an; Klage über 45.000 Rubel, Gericht: nur 19.000 Rest; später Frieden und neue Karte. Erfunden: Lupe, Dialoge. Beschreibung: Nicht nachmachen | themoscowtimes.com (8. und 14.8.2013), scmp.com, finextra.com |
+| pfaendung | Die Bank will sein HAUS. Da pfändet er die BANK | Florida 2010/2011: Haus bar bezahlt, trotzdem Zwangsversteigerung, Bank zog zurück, sollte Anwalt zahlen, tat es fünf Monate nicht; Anwalt kam mit Polizisten und Möbelwagen, nach einer Stunde Scheck. Erfunden: Musik, Sessel, Zettel am Ende | nbcnews.com, foxnews.com, abajournal.com, cbsnews.com |
+| zwoelfdollar | Er kauft GOOGLE. Für 12 Dollar | September 2015: google.com für 12 Dollar gekauft, nach etwa einer Minute storniert, Belohnung 6.006,13 Dollar, verdoppelt für guten Zweck (Bildung). Erfunden: Schlafanzug, Dialoge | cnbc.com, abcnews.com, cbc.ca |
+| staubsauger (lang, quer) | 100 Pfund für einen STAUBSAUGER. Und 2 Flüge GRATIS | England 1992/1993: ab 100 Pfund zwei Flüge in die USA, 50.000 erwartet, rund 300.000 Anträge, fiese Bedingungen; Kunde parkte Laster hinter dem Lieferwagen („Idiot“), knapp zwei Wochen, Gericht; Kunden kauften Aktien und gingen zur Versammlung in Amerika; drei Chefs entlassen, rund 50 Mio. Pfund (Quellen schwanken), rund 200.000 flogen (Quellen schwanken: 180.000 bis 220.000), Europa-Teil 1995 verkauft. Erfunden: Putzfrau, Gerda, Kuchen, Waschmaschine am Ende | en.wikipedia.org/wiki/Hoover_free_flights_promotion, thehustle.co, todayifoundout.com, ukwhitegoods.co.uk |
+
+| Kürzel | Muster | Ein Satz | Sekunde 0 bis 3 | Wendung |
+|---|---|---|---|---|
+| kampfjet | Alle lachen über einen | Er bezahlt einen Kampfjet mit Limo-Punkten | Jet im Vorgarten, Leo stapelt Limo | Er verliert. Aber die Firma ändert heimlich den Preis |
+| kleingedruckt | Trickser mit Betrag | Er schreibt den Vertrag der Bank um | Anton tippt grinsend, Bank stempelt | „Sie auch.“ Dann liest der Direktor mit Lupe |
+| pfaendung | Alle lachen, dann hat er recht | Die Bank will sein Haus, er holt ihre Stühle | Zettel auf die Tür, Walter im Morgenmantel | „Bitte warten!“ Walter summt die Warteschleife |
+| zwoelfdollar | Ein Betrag, ein Irrtum | Er kauft google.com für 12 Dollar | Sami im Schlafanzug, Schreck am Rechner | 6006,13 liest sich wie Google |
+| staubsauger | Einer gegen den Großen | Er sperrt den Lieferwagen ein, bis er fliegen darf | Lieferwagen zwischen Haus und Laster | Waschmaschine ist noch kaputt |
