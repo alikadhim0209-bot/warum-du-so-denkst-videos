@@ -60,3 +60,22 @@ Quellen wieder über die Websuche gefunden (Zusammenfassungen, Seiten selbst hie
 | pfaendung | Alle lachen, dann hat er recht | Die Bank will sein Haus, er holt ihre Stühle | Zettel auf die Tür, Walter im Morgenmantel | „Bitte warten!“ Walter summt die Warteschleife |
 | zwoelfdollar | Ein Betrag, ein Irrtum | Er kauft google.com für 12 Dollar | Sami im Schlafanzug, Schreck am Rechner | 6006,13 liest sich wie Google |
 | staubsauger | Einer gegen den Großen | Er sperrt den Lieferwagen ein, bis er fliegen darf | Lieferwagen zwischen Haus und Laster | Waschmaschine ist noch kaputt |
+
+# Runde 3 (1.1.2027): 4 kurze und 1 langer Film, aus dem Alltag
+Familie, Wohnung, Arbeit, Einkauf statt „Kleiner besiegt Bank“. Namen und Dialoge erfunden, echte Orte und Firmen nicht genannt (außer Irland 1970). Quellen über die Websuche (Zusammenfassungen).
+
+| Film | Titel | Was wahr ist | Quellen |
+|---|---|---|---|
+| leber | Er wiegt LEBER als Obst. Das kostet ihn 208.000 € | München, Urteil vom 10.1.2018: viermal Kalbsleber (13 bis 47 Euro) als Obst gewogen, Geständnis, mindestens 24.000 Euro im Monat, 260 Tagessätze zu 800 Euro. Erfunden: Detektiv-Dialoge, Lächeln, Apfel am Ende | justiz.bayern.de (Pressemitteilung 14/2018), hogapage.de, theafricancourier.de |
+| orden | Er bekommt einen ORDEN. Dabei war er 6 JAHRE nicht da | Cádiz, 2010 aufgefallen, 2016 Urteil: Ehrung für 20 Jahre, Stadt und Wasserwerk dachten jeweils, er sei beim anderen, las viel Philosophie, rund 27.000 Euro (ein Netto-Jahresgehalt); er bestritt es. Erfunden: Kaktus, Dialoge, leeres Chefbüro am Ende | irishtimes.com, cbsnews.com, euronews.com, xataka.com |
+| kuechenbild | 24 MILLIONEN hängen in Omas KÜCHE. Keiner merkt es | Frankreich 2019: kleines Bild über der Kochplatte, beim Ausräumen entdeckt, Holzwurmgänge passen zu einer Tafel im Museum, rund 24 Mio. Euro mit Gebühren, Ausfuhr gesperrt (nationaler Schatz), 2023 im Louvre. Erfunden: Enkel, Goldglanz beim Wischen, Oma im Museum | theartnewspaper.com, smithsonianmag.com, apollo-magazine.com, news.artnet.com |
+| suppe (Ich-Perspektive) | Du isst nur SUPPE. Und sollst 50 EURO zahlen | Versuch bei Haifa (2004 erschienen), Sechsergruppen: einzeln 37, geteilt 51 Schekel, also rund 38 % mehr. Der Abend selbst ist erfunden | rady.ucsd.edu (Gneezy, Haruvy, Yafe), econpapers.repec.org, gizmodo.com |
+| bierdeckel (lang, quer) | Alle BANKEN zu. Sie bezahlen mit BIERDECKELN | Irland 1.5. bis 17.11.1970: Banken bestreikt, Schecks liefen von Hand zu Hand, rund 11.000 Kneipen und 12.000 Läden als Ersatzbanken, Schuldzettel auf Umschlägen, Schachteln, Bierdeckeln; die allermeisten wurden bezahlt, Aufarbeitung bis Anfang 1971. Erfunden: das Dorf, Nora, Liam, Declan, der Scheck-Kreis, der Fremde | en.wikipedia.org/wiki/Irish_bank_strikes_(1966–1976), bankunderground.co.uk, rte.ie, reason.com |
+
+| Kürzel | Muster | Ein Satz | Sekunde 0 bis 3 | Wendung |
+|---|---|---|---|---|
+| leber | Trickser mit Betrag, einer überführt ihn | Er spart 40 Euro und zahlt 208.000 | Leber auf der Waage, Finger auf „Obst“ | Sein Stolz auf das Gehalt macht die Strafe riesig |
+| orden | Trickser bei der Arbeit | Keiner merkt, dass er sechs Jahre fehlt | Orden in der Luft, leerer Platz | Der Chef, der es merken müsste, ist auch nicht da |
+| kuechenbild | Schatz im Alltag | Spiegeleier unter 24 Millionen | fettiges Bild über zischender Pfanne | Der Käufer darf es nicht mitnehmen, Oma vermisst es über dem Herd |
+| suppe | Streit, den jeder kennt | Du hattest nur Suppe und sollst 50 Euro zahlen | fünf Gesichter schauen dich an, Hummerberg | Drei von sechs geht es wie dir, und keiner sagt etwas |
+| bierdeckel | Großer Betrag, kleines Ding | Ein Dorf macht sein Geld selbst | Bierdeckel als Bezahlung, „stimmt so“ | Der stille Gast arbeitet selbst in der Bank |
