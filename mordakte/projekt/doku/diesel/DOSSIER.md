@@ -24,3 +24,23 @@ Kabinennummer 14, Aussehen von Gang, Kabine, Saal und Lotsenboot, alle Gesichter
 
 ## Links
 en.wikipedia.org/wiki/Rudolf_Diesel · en.wikipedia.org/wiki/SS_Dresden_(1896) · history.com/this-day-in-history/inventor-rudolf-diesel-vanishes · smithsonianmag.com/smart-news/when-inventor-diesel-engine-disappeared-180960635 · tagesspiegel.de/gesellschaft/der-antrieb-des-herrn-diesel-6644767.html · automotivehistory.org/rudolf-diesel-death-mystery · time.com/4049401/diesel-disappearance
+
+## Fotos noch einsetzen
+
+Im Film stehen an diesen Stellen graue Platzhalter. Ohne echte Fotos wird er nicht freigegeben. Lizenzen stammen aus den Commons-Daten zur jeweiligen Datei (Abfrage am 1.1.2027), die Dateiseite selbst ist noch nicht gelesen. Zeiten gelten für die geschätzte Fassung und verschieben sich mit der echten Stimme.
+
+| Datei in `diesel/bilder/` | Commons | Lizenz | Stelle |
+|---|---|---|---|
+| `diesel1.jpg` | File:Rudolf Diesel2.jpg | Public domain, Urheber: unbekannt | 7.0–8.9 s |
+| `diesel2.jpg` | File:Portret van Rudolf Diesel, uitvinder van de dieselmotor, SFA007001969.jpg | Public domain, Urheber: unbekannt | 33.9–35.7 s |
+| `diesel3.jpg` | File:Portret van dr, SFA007001970.jpg | Public domain, Urheber: unbekannt | 39.8–41.1 s |
+| `diesel1913.jpg` | File:Doctor R.Diesel (5774953779).jpg | CC BY-SA 2.0, Urheber: Harwich & Dovercourt from Dovercourt, United Kingdom | 37.7–38.6 s |
+| `motor.jpg` | File:First Diesel motor.jpg | CC BY-SA 3.0, Urheber: Vitold Muratov | 8.9–10.8 s |
+| `schiff1.jpg` | File:Great Eastern Railway Company's S.S. Dresden GER Dresden-01 700.jpg | Public domain, Urheber: unbekannt | Reserve, zurzeit nicht im Film |
+| `schiff2.jpg` | File:A. J. Jansen - SS 'Dresden' ESX COM COLEM 1963 614 4-001.jpg | Public domain, Urheber: Harry J. Jansen | 10.8–14.0 s |
+
+Alle 7 Bilder ansehen, unter 3 MB als `diesel/bilder/<name>.jpg` ablegen, Ausschnitt (`x`, `y`, `z0`, `z1`) in `diesel/plan.py` prüfen, dann in `mordakte/projekt/doku`:
+
+    python3 diesel/plan.py && python3 diesel/ton.py && sh kurz_bau.sh diesel
+
+Mit echter Stimme vorher `diesel/stimme.wav` und `diesel/worte.json` ablegen (Form siehe `skript.txt`). Ergebnis: `kurz/diesel/diesel.mp4`, dauert etwa 4 Minuten.
