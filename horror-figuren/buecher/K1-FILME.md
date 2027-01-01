@@ -24,7 +24,7 @@ Neun sind selbst erfunden, `supermarkt` ist ein Reel, das Ali geschickt hat. Kur
 **Kind:** Die Tochter steht draußen hinter der Glastür und klopft. Ihr passiert im Bild nichts.
 
 ## Reihenfolge (Zentrale, 1.1.2027)
-Erst `supermarkt`, dann die drei nach dem stärksten Muster des Kanals: `friseur`, `opa`, `zahnarzt`. Danach `geldautomat`, `haltestelle`, `waschsalon`, `drohne`. Das sind acht kurze, dazu der lange `souffleuse`. **Reserve, nicht bauen ohne Ansage vom Boss:** `schneekugel`, `gemaelde`, `staub`, `waage` (alte Sagen laufen bei uns schlecht).
+Erst `supermarkt`, dann die drei nach dem stärksten Muster des Kanals: `friseur`, `opa`, `zahnarzt`. Danach `geldautomat`, `haltestelle`, `schneekugel`, `drohne`. Das sind acht kurze, dazu der lange `souffleuse`. **Reserve, nicht bauen ohne Ansage vom Boss:** `gemaelde`, `staub`, `waschsalon` (zu nah an Hallenbad und Supermarkt), `waage` (alte Sagen laufen bei uns schlecht).
 
 **Muster der drei (Beweis: Pizza-Notruf, „Spiel mit“, Rettungswagen, Taxi, Zahlen in `zentrale/viral.md`):** Ein Fremder oder Vertrauter sagt einen Satz, der nicht stimmen kann. Zwei Leute, ein Ort, 60 bis 100 Sekunden. Der Widerspruch ist der erste Satz und schon im ersten Bild, kein Wetter, keine Vorstellung davor. Die Wendung ändert, was man vorher geglaubt hat. Der Film steht allein, ohne Teil davor oder danach.
 
