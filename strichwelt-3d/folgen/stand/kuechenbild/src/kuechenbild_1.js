@@ -19,7 +19,7 @@ function herd(R, plan, S) {
       [t5, [[t5, [0.26, 1.6, 3.5], [0.22, 1.5, 0], 50], [t6, [0.26, 1.6, 3.1], [0.22, 1.5, 0], 50]]],
       [t6, [[t6, [0.24, 1.42, 3.2], [0.26, 1.3, 0], 46], [E, [0.3, 1.42, 2.7], [0.32, 1.3, 0], 46]]],
     ], t, i2(cam));
-    om.g.visible = true; oj.g.visible = o2.g.visible = en.g.visible = false; tisch.visible = stuhl.visible = i === 3; o.kal.visible = i !== 4 || t > E2; jahr.forEach((q) => (q.visible = false)); om.g.position.set(OX, 0, OZ); sp.zeige(t); const HB = 0.06 * Math.max(0, si(t * 5.2)); o.bild.g.rotation.z = 0; if (i > 2) for (const q of sp.L) q.m.visible = false;
+    om.g.visible = true; oj.g.visible = o2.g.visible = en.g.visible = false; tisch.visible = stuhl.visible = i === 3; o.kal.visible = i !== 4 || t > E2; jahr.forEach((q) => (q.visible = false)); om.g.position.set(OX, 0, OZ); sp.zeige(t, i < 3); const HB = 0.06 * Math.max(0, si(t * 5.2)); o.bild.g.rotation.z = 0;
     if (i === 0) { o.bild.stelle(1); om.zeige(brutzelt(t, { schaut: t < 1.5 ? [0.0, 1.0, 1.8] : cam, gesicht: { augen: 'strahlend', brauen: 'hoch', mund: 'laecheln' }, kopfneig: 0.05 * si(t * 5), versatz: [0, 0.012 * Math.abs(si(t * 5))] }), cam, t); }
     else if (i === 1) { om.g.visible = false; }
     else if (i === 2) { // sie klopft das wertvolle Bild mit dem fettigen Wender gerade

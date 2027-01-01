@@ -1,4 +1,4 @@
-# Kameraplan „kuechenbild“ (32 Einstellungen, je eine weiche Fahrt, Größe wechselt)
+# Kameraplan „kuechenbild“ (31 Einstellungen, je eine weiche Fahrt, Größe wechselt)
 OMAS KÜCHE
 1 „Über Omas Herd“ halbnah: Oma brät, Spritzer fliegen (Haken-Schrift), heran · 2 „Voller Fett“ Bild ganz nah, Fett läuft · 3 „Und es ist“ von unten: Oma klopft das Bild mit dem Wender gerade · 4 „Nur weiß das“ Totale vom Esstisch, Enkel isst · 5 „Seit Jahrzehnten“ feste Sicht 1980, 2000, heute · 6 „Was hängt“ nah, Oma fragt uns
 UMZUG
@@ -10,9 +10,9 @@ GOLD
 DIE TUNNEL (stärkster Moment)
 21 „Im Labor“ halbtotal, Scanner zieht die Linien · 22 „Von Holzwürmern“ ganz nah, Würmer · 23 „Und jetzt“ beide zu uns, halten sich am Tisch fest · 24 „Genau dieselben“ Museum: linke Tafel dockt an, Linien laufen weiter, das Tauziehen bekommt seinen Gegner · 25 „Und das hängt“ Rückfahrt, Schild „Über 700 Jahre alt“
 VERSTEIGERUNG
-26 „Bei der“ vom Pult in den Saal, Kellen hoch · 27 „Eine Million“ über die Köpfe, Tafel 1, 5, 10 · 28 „Und zack“ näher, Tafel rattert bis 24, Hammer · 29 „Der Käufer“ nah, Papier klappt zu · 30 „Da tippt“ weiter, Beamtin von links, Fahrt läuft durch bis „gewonnen“, nah; 30b „Ja. Aber“ weiter, Papier geht wieder auf
+26 „Bei der“ vom Pult in den Saal, Kellen hoch · 27 „Eine Million“ über die Köpfe, Tafel 1, 5, 10 · 28 „Und zack“ Tafel rattert bis 24, Hammer senkrecht auf den Klotz · 29 „Der Käufer“ halbtotal, Gemälde über dem Untertitel, Papier klappt zu · 30 „Da tippt“ weiter, Beamtin von links, Fahrt läuft durch bis „gewonnen“; 30b „Ja. Aber“ weiter, Käufer klappt das Papier geht wieder auf
 MUSEUM
-31 „Am Ende“ Totale; 31b „Da hängt“ halbnah, Enkel tippt ans Glas, Alarm · 32 „Und davor“ nah, Oma, Kopf schief; 32b „Über dem Herd“ Rückfahrt: sie brät auf dem Campingkocher, Fett spritzt ans Glas (gleiche Sicht wie 1)
+31 „Am Ende“ Totale; 31b „Da hängt“ halbnah, Enkel tippt ans Glas, Alarm · 32 „Und davor“ Oma neben Klapptisch mit Kocher und Pfanne, Kopf schief; dieselbe Fahrt läuft bis zum Ende, bei „Über dem Herd“ geht die Flamme an, Fett spritzt ans Glas (gleiche Sicht wie 1)
 
 ## Anschluss
 | Ding | Küche (1–6) | Umzug, Clara (7–20) | Labor, Tafeln (21–25) | Auktion (26–30) | Museum (31–32) |
