@@ -113,3 +113,8 @@ Jonas, 28, ist neu als Zusteller. Er steckt einen Prospekt in die Tür eines lee
 
 Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regie-Wörter. Dazu kommen beim Aufnehmen kurze Regie-Angaben und Pausen.
 <!--/ZEICHEN-->
+
+<!--KAMERA-->
+## Kamera je Einstellung (Regel 31, aus `film/fahrten.py`)
+**1** Dolly In · **2** Side Tracking · **3** Dolly In · **4** Side Tracking · **5** Crane Down · **6** Backward Orbit · **7** Dolly In · **8** Side Tracking · **9** Dolly In · **10** Side Tracking · **11** Dolly In · **12** Crane Down · **13** Side Tracking · **14** Dolly In · **15** Vertical Arc · **16** Dolly In · **17** Crane Down · **18** Vertical Arc · **19** Dolly In · **20** Vertical Arc · **21** Side Tracking · **22** Dolly In · **23** Side Tracking · **24** Dolly In · **25** Side Tracking · **26** Dolly In
+<!--/KAMERA-->

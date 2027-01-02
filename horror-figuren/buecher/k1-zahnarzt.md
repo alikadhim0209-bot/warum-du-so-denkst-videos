@@ -95,3 +95,8 @@ Herr Berger, 44, liegt mit halb betäubtem Gesicht beim Zahnarzt. Die Zahnärzti
 
 Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regie-Wörter. Dazu kommen beim Aufnehmen kurze Regie-Angaben und Pausen.
 <!--/ZEICHEN-->
+
+<!--KAMERA-->
+## Kamera je Einstellung (Regel 31, aus `film/fahrten.py`)
+**1** Dolly In · **2** Vertical Arc · **3** Side Tracking · **4** Backward Orbit · **5** Dolly In · **6** Side Tracking · **7** Dolly In · **8** Vertical Arc · **9** Dolly In · **10** Side Tracking · **11** Dolly In · **12** Crane Down · **13** Side Tracking · **14** Dolly In · **15** Side Tracking · **16** Dolly In · **17** Backward Orbit · **18** Side Tracking · **19** Dolly In
+<!--/KAMERA-->

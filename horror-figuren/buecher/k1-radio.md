@@ -128,3 +128,8 @@ Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regi
 ## Beim Neurechnen mit echten Stimmen mit beheben (Abnahme vom 1.1.2027)
 - Die Finger aus dem Mund liegen wie Stäbe nebeneinander. Gelenke beugen, jeden Finger etwas anders und nacheinander greifen lassen, wie auf dem Titelbild.
 - Beim Schreiben auf der Scheibe (ab 1:30) wirkt die Fingerkuppe wie ein heller Punkt: wenigstens den Schatten der Hand dahinter zeigen.
+
+<!--KAMERA-->
+## Kamera je Einstellung (Regel 31, aus `film/fahrten.py`)
+**1** Dolly In · **2** Side Tracking · **3** Dolly In · **4** Crane Down · **5** Side Tracking · **6** Dolly In · **7** Backward Orbit · **8** Side Tracking · **9** Dolly In · **10** Side Tracking · **11** Dolly In · **12** Side Tracking · **13** Dolly In · **14** Backward Orbit · **15** Dolly In · **16** Side Tracking · **17** Dolly In · **18** Side Tracking · **18b** Dolly In · **19** Crane Down · **20** Dolly In · **21** Backward Orbit · **22** Dolly In · **23** Side Tracking · **24** Dolly In · **25** Side Tracking · **26** Backward Orbit · **27** Dolly In · **28** Side Tracking · **29** Dolly In
+<!--/KAMERA-->

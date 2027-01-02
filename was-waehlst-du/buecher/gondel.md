@@ -202,3 +202,8 @@ Keine Wunde, kein Blut, kein Sturz im Bild. Alle erwachsen. Kein „Teil 2 kommt
 - Atemwolken müssen deutlich sein, sonst fällt H1 am Handy nicht auf. Dazu kommt die kurze Bewegungsprobe.
 - Die Schrift auf dem Zettel muss auf 4 m Abstand lesbar sein, darum ist er groß (A3) und die Kamera nah am Fenster.
 - Die Fehlerliste habe ich vom Haupt-Zweig der Horrorfilme gelesen, auf diesem Zweig fehlt sie. `keller-ton.md` gab es noch nicht.
+
+<!--KAMERA-->
+## Kamera je Einstellung (Regel 31, aus `film/fahrten.py`)
+**1** Dolly In · **2** Dolly In · **3** Drone · **4** Dolly In · **5** Side Tracking · **6** Dolly In · **6b** Backward Orbit · **7** Side Tracking · **8** Backward Orbit · **9** Side Tracking · **10** Dolly In · **11** Drone · **12** Backward Orbit · **13** Dolly In · **14** Side Tracking · **15** Dolly In · **16** Side Tracking · **17** Dolly In · **18** Backward Orbit · **19** Dolly In · **20** Side Tracking · **20b** Dolly In · **20c** Backward Orbit · **21** Dolly In · **22** Backward Tracking · **23** Dolly In
+<!--/KAMERA-->

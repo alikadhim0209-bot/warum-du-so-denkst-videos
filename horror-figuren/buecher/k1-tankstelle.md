@@ -152,3 +152,8 @@ Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regi
 - 1:29,1 **KASSIERER** (fleht, leise): Bleiben Sie bei mir. Hier ist Licht.
 - 1:32,5 **KASSIERER** (wartet auf dich): Was machen Sie?
 <!--/DIALOG-->
+
+<!--KAMERA-->
+## Kamera je Einstellung (Regel 31, aus `film/fahrten.py`)
+**1** POV · **2** POV · **3** POV · **4** POV · **5** POV · **6** POV · **7** POV · **8** POV · **9** POV · **10** POV · **11** POV · **12** POV · **13** POV · **14** POV · **15** POV · **16** POV · **17** POV · **18** POV · **19** POV · **20** POV · **21** POV · **22** POV · **23** POV · **24** POV · **25** POV · **26** POV · **27** POV · **28** POV · **29** POV · **30** POV
+<!--/KAMERA-->

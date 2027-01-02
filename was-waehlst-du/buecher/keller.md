@@ -181,3 +181,8 @@ Keine Verletzung wird gezeigt, nur rote Haut. Kein Knoten wird erklärt. Kein �
 ## Ehrlich: noch offen
 - Satzlängen und Gesamtlänge sind geschätzt.
 - Doppelt? Horror Stories hat laut Boss-Chat das Büro seit 1.11. geprüft, nichts doppelt.
+
+<!--KAMERA-->
+## Kamera je Einstellung (Regel 31, aus `film/fahrten.py`)
+**1** Dolly In · **1b** Side Tracking · **2** Crane Down · **3** Dolly In · **4** Side Tracking · **5** Dolly In · **6** Backward Orbit · **7** Dolly In · **8** Vertical Arc · **9** Side Tracking · **10** Dolly In · **10b** Side Tracking · **11** Dolly In · **12** Side Tracking · **13** Dolly In · **14** Side Tracking · **15** Dolly In · **16** Side Tracking · **17** Dolly In · **18** Side Tracking · **19** Dolly In · **20** Vertical Arc · **21** Side Tracking · **22** Dolly In · **23** Side Tracking · **24** Dolly In · **25** Side Tracking · **25b** Dolly In · **25c** Side Tracking · **25d** Dolly In · **26** Side Tracking · **27** Dolly In · **28** Backward Tracking · **29** Dolly In
+<!--/KAMERA-->

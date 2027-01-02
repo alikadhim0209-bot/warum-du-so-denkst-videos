@@ -117,3 +117,8 @@ Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regi
 ## Beim Neurechnen mit echten Stimmen mit beheben (Abnahme vom 1.1.2027)
 - Der letzte Schreck ist im Bild zu ruhig: Die Lippen bleiben klein und lächeln nur. Nach „Also die Junge.“ eine halbe Sekunde Stille, dann springt der Mund in höchstens vier Bildern riesig vor die Kamera und reißt auf, mit dem lautesten Ton des Films. Direkt darauf Ende. Ohne Blut.
 - Einstellungen 17, 18, 23, 24, 25 und 27 mit längeren Sätzen noch einmal ansehen.
+
+<!--KAMERA-->
+## Kamera je Einstellung (Regel 31, aus `film/fahrten.py`)
+**1** Dolly In · **2** Side Tracking · **3** Crane Down · **4** Dolly In · **5** Side Tracking · **6** Dolly In · **7** Backward Orbit · **8** Dolly In · **9** Side Tracking · **10** Dolly In · **11** Side Tracking · **12** Dolly In · **13** Side Tracking · **14** Dolly In · **15** Crane Down · **16** Backward Orbit · **17** Dolly In · **18** Side Tracking · **19** Dolly In · **20** Side Tracking · **21** Dolly In · **22** Crane Down · **23** Backward Orbit · **24** Dolly In · **25** Side Tracking · **26** FPV · **27** Dolly In
+<!--/KAMERA-->

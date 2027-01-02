@@ -107,3 +107,8 @@ Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regi
 
 ## Nie im Bild
 Kein Blut, keine offene Wunde, die Schere zeigt nie auf jemanden und ist nie eine Waffe. Der Doppelgänger ist nur auf dem Foto und auf dem Selfie zu sehen. Auf dem Selfie sind beide angezogen und stehen im Wohnzimmer. Kein echter Markenname, keine echte App.
+
+<!--KAMERA-->
+## Kamera je Einstellung (Regel 31, aus `film/fahrten.py`)
+**1** Dolly In · **2** Side Tracking · **3** Crane Down · **4** Side Tracking · **5** Dolly In · **6** Backward Orbit · **7** Dolly In · **8** Side Tracking · **9** Backward Orbit · **10** Dolly In · **11** Vertical Arc · **12** Crane Down · **13** Side Tracking · **14** Dolly In · **15** Backward Orbit · **16** Dolly In · **17** Side Tracking · **18** Dolly In · **19** Backward Orbit · **20** Dolly In
+<!--/KAMERA-->

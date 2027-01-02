@@ -113,3 +113,8 @@ Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regi
 
 ## Nie im Bild
 Kein Blut, keine Verletzung, keine Kinder, keine Waffe. Die Nachbarin fällt nicht, sie hält sich fest und läuft danach heil aus dem Garten. Die Gestalt fasst niemanden an. Kein echter Markenname, keine echte App.
+
+<!--KAMERA-->
+## Kamera je Einstellung (Regel 31, aus `film/fahrten.py`)
+**1** Dolly In · **2** Side Tracking · **3** Dolly In · **4** Vertical Arc · **5** Backward Orbit · **6** Dolly In · **7** Side Tracking · **8** Dolly In · **9** Crane Down · **10** Dolly In · **11** Backward Orbit · **12** Side Tracking · **13** Vertical Arc · **14** Dolly In · **15** Backward Orbit · **16** Side Tracking · **17** Dolly In · **18** Vertical Arc · **19** Side Tracking · **20** Dolly In · **21** Side Tracking · **22** Dolly In · **23** FPV
+<!--/KAMERA-->

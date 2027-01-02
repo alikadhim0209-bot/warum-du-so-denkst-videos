@@ -225,3 +225,8 @@ Keine Wunde, kein Blut, niemand wird berührt oder verletzt. Alle erwachsen. Kei
 - Am schwersten: nasser Schaum auf Glas, der Stoff mit der Hand darunter (E16) und der Riss (E21).
 - Übertrieben: Eine Lüftung saugt in echt kaum so viel Wasser an. Dass eine Anlage alle Stationen am stehenden Auto prüft und mit einer Stimme mitzählt, ist erfunden. Ebenso die Lichtschranke für Hände.
 - Doppelte Titel: Das Büro hat Horror Stories seit 1.11. geprüft, das Thema ist frei. In den Büchern der Horrorfilme kommt keine Waschanlage vor.
+
+<!--KAMERA-->
+## Kamera je Einstellung (Regel 31, aus `film/fahrten.py`)
+**1** Dolly In · **2** Side Tracking · **3** Dolly In · **4** Side Tracking · **5** Dolly In · **6** Side Tracking · **6b** Dolly In · **7** Crane Down · **7b** Dolly In · **8** Side Tracking · **9** Dolly In · **10** Side Tracking · **11** Dolly In · **11b** Side Tracking · **11c** Dolly In · **12** Side Tracking · **12b** Dolly In · **13** Side Tracking · **14** Dolly In · **14b** Side Tracking · **14c** Dolly In · **14d** Side Tracking · **15** 360 Arc · **16** Dolly In · **16b** Side Tracking · **17** Dolly In · **18** Side Tracking · **18b** Tilt · **19** Dolly In · **19b** Side Tracking · **19c** Dolly In · **19d** Vertical Arc · **19e** Dolly In · **20** Side Tracking · **20b** Dolly In · **20c** Side Tracking · **21** Dolly In
+<!--/KAMERA-->

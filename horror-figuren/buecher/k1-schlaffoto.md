@@ -120,3 +120,8 @@ Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regi
 
 ## Vorbild
 Vorbild: Ich-Perspektive (Ali, 1.1.2027) und Pizza-Notruf | Muster: Eine Vertraute sagt einen Satz, der nicht stimmen kann | Neu: Fotos von oben, zwei Wohnungen, das Ding dazwischen.
+
+<!--KAMERA-->
+## Kamera je Einstellung (Regel 31, aus `film/fahrten.py`)
+**1** Dolly In · **2** Side Tracking · **3** POV · **4** Dolly In · **5** POV · **6** Side Tracking · **7** Dolly In · **8** Side Tracking · **9** Dolly In · **10** Vertical Arc · **11** POV · **12** Side Tracking · **13** Dolly In · **14** Side Tracking · **15** Dolly In · **16** Side Tracking · **17** Dolly In · **18** Side Tracking · **19** Dolly In · **20** POV
+<!--/KAMERA-->

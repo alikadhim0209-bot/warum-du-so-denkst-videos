@@ -123,3 +123,8 @@ Im Regal liegt nichts Anzügliches, an Kleidung nur eine Socke und die Stelle f�
 
 Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regie-Wörter. Dazu kommen beim Aufnehmen kurze Regie-Angaben und Pausen.
 <!--/ZEICHEN-->
+
+<!--KAMERA-->
+## Kamera je Einstellung (Regel 31, aus `film/fahrten.py`)
+**1** Dolly In · **2** Side Tracking · **3** Dolly In · **3b** Side Tracking · **4** Crane Down · **5** Side Tracking · **6** Backward Orbit · **7** Dolly In · **8** Side Tracking · **9** Dolly In · **10** Side Tracking · **11** Backward Tracking · **12** Dolly In · **13** Side Tracking · **14** Dolly In · **15** Crane Down · **16** Dolly In · **17** Side Tracking · **18** Dolly In · **18b** Backward Orbit · **19** Dolly In · **20** Crane Down · **21** Side Tracking · **21b** Dolly In · **22** Drone · **23** Side Tracking · **24** Backward Orbit · **25** Dolly In · **26** Side Tracking · **27** Dolly In
+<!--/KAMERA-->

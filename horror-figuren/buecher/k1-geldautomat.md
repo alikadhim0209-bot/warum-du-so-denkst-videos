@@ -105,3 +105,8 @@ Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regi
 
 ## Nie im Bild
 Kein Bankname, keine Ziffern-Eingabe, keine PIN, keine lesbare Karte, keine Anleitung zu Betrug. Der Schein ist ein Fantasieschein.
+
+<!--KAMERA-->
+## Kamera je Einstellung (Regel 31, aus `film/fahrten.py`)
+**1** Dolly In · **2** Crane Down · **3** Side Tracking · **4** Dolly In · **5** Side Tracking · **6** Vertical Arc · **7** Backward Orbit · **8** Dolly In · **9** Side Tracking · **10** Dolly In · **11** Side Tracking · **12** Backward Orbit · **13** Side Tracking · **14** Dolly In · **15** Vertical Arc · **16** Side Tracking · **17** Dolly In · **18** Crane Down · **19** Dolly In · **20** Side Tracking · **21** Dolly In · **22** Side Tracking · **23** Backward Orbit · **24** Vertical Arc · **25** Dolly In · **25b** Dolly In · **26** Dolly In · **27** Side Tracking · **28** Dolly In · **28b** Side Tracking · **28c** Dolly In · **28d** Side Tracking · **28e** Dolly In · **29** Side Tracking · **30** Backward Orbit
+<!--/KAMERA-->

@@ -289,3 +289,8 @@ Kein Tipp dazu, weil ich keinen an einer Quelle geprüft habe.
 - **Schwer zu bauen:** Geländer, das beim Schließen nirgends durch sich selbst geht, und Finger um zwei Stäbe (E22).
 - **Offene Frage:** Versteht man in rund 2 Sekunden, dass der lila Stuhl für sie ist? Darum trägt sie die lila Jacke ab Bild 1, der Koffer hat dieselbe Farbe, und in E20 und E22, direkt davor und danach, ist sie groß zu sehen. In E21 steht der Stuhl allein. Sicher weiß ich es erst an der Vorschau.
 - **Erfunden:** dass ein Vermieter so an ein Schloss kommt, dass innen kein Knauf hilft, und das Boot. Nichts davon ist als Alltag gemeint.
+
+<!--KAMERA-->
+## Kamera je Einstellung (Regel 31, aus `film/fahrten.py`)
+**1** Dolly In · **2** Side Tracking · **2b** Dolly In · **3** Side Tracking · **3b** Dolly In · **3c** Side Tracking · **4** Dolly In · **4b** Vertical Arc · **5** Dolly In · **5b** Side Tracking · **5c** Dolly In · **6** Backward Tracking · **6b** Side Tracking · **7** Dolly In · **7b** Vertical Arc · **8** Crane Down · **8b** Dolly In · **9** Side Tracking · **9b** Dolly In · **10** Side Tracking · **10b** Dolly In · **10c** Side Tracking · **11** Dolly In · **11b** Side Tracking · **12** Dolly In · **13** Side Tracking · **13b** Dolly In · **13c** Side Tracking · **14** Dolly In · **14b** Side Tracking · **14c** Dolly In · **15** Tilt · **15b** Dolly In · **16** Side Tracking · **16b** Dolly In · **16c** Side Tracking · **17** Dolly In · **17b** Side Tracking · **17c** Dolly In · **17d** Side Tracking · **17e** Dolly In · **17f** Side Tracking · **17g** Dolly In · **18** Side Tracking · **19** Dolly In · **20** Side Tracking · **21** Dolly In · **22** Side Tracking
+<!--/KAMERA-->

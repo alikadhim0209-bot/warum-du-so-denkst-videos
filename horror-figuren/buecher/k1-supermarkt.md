@@ -128,3 +128,8 @@ Für ElevenLabs, erst wenn der Boss-Chat das Zeichen gibt.
 
 Gezählt per Programm, mit Leerzeichen und Satzzeichen, ohne Namen und ohne Regie-Wörter. Dazu kommen beim Aufnehmen kurze Regie-Angaben und Pausen.
 <!--/ZEICHEN-->
+
+<!--KAMERA-->
+## Kamera je Einstellung (Regel 31, aus `film/fahrten.py`)
+**1** Dolly In · **2** POV · **3** Dolly In · **4** Side Tracking · **5** POV · **6** Side Tracking · **7** Dolly In · **8** Side Tracking · **9** POV · **10** Side Tracking · **11** Dolly In · **12** POV · **13** Side Tracking · **14** Dolly In · **15** Side Tracking · **16** Dolly In · **17** POV · **18** Dolly In · **19** Side Tracking · **20** Dolly In · **21** Backward Orbit · **22** Dolly In · **23** Side Tracking · **24** Dolly In · **25** Side Tracking · **26** POV · **27** Dolly In · **28** Vertical Arc
+<!--/KAMERA-->

@@ -279,3 +279,8 @@ Keine Wunde, kein Blut, niemand wird berührt, keine Waffe. Alle erwachsen. Kein
 - **E11, H2 bleibt der eine Schatten (31.12., abgenommen):** Er ist aus einer echten Figur gezeichnet, alles steht 1,6 s still.
 - E8: Gesicht, Handy, Ziffern und Finger zugleich in einem Bild sind schwer. Kommt früh als Testbild.
 - In Metricool habe ich nicht nach ähnlichen Titeln gesehen.
+
+<!--KAMERA-->
+## Kamera je Einstellung (Regel 31, aus `film/fahrten.py`)
+**1** Crane Down · **2** Vertical Arc · **3** Dolly In · **3b** Side Tracking · **3c** Dolly In · **4** Side Tracking · **4b** Dolly In · **5** Vertical Arc · **6** Side Tracking · **7** Dolly In · **8** Side Tracking · **9** Dolly In · **9b** Side Tracking · **10** Dolly In · **10b** Backward Orbit · **10c** Dolly In · **10d** Side Tracking · **11** Tilt · **11b** Vertical Arc · **12** Side Tracking · **12b** Dolly In · **12c** Side Tracking · **13** Dolly In · **14** FPV · **15** Dolly In · **15b** Side Tracking · **16** Dolly In · **16b** Side Tracking · **16c** Dolly In · **16d** Side Tracking · **16e** Dolly In · **17** Side Tracking · **17b** Dolly In · **18** Dolly In · **19** Side Tracking · **19b** Dolly In · **20** Crane Down
+<!--/KAMERA-->

@@ -222,3 +222,8 @@ Keine Wunde, kein Blut, niemand ertrinkt, niemand wird unter Wasser gezogen. All
 - Wasser, Ringe und die große Welle sind gebaut (`horror-figuren/web/wasser.js`). Noch nicht gebaut: Tropfen, Brett halten, Hand streicht das Wasser glatt, sinkender Wasserspiegel.
 - Dass ein Herzschlag sichtbare Ringe macht, ist übertrieben. Die Richtung stimmt, die Stärke nicht.
 - In Metricool habe ich nicht nach ähnlichen Titeln gesehen. In den Büchern der Horrorfilme kommt kein Hallenbad vor.
+
+<!--KAMERA-->
+## Kamera je Einstellung (Regel 31, aus `film/fahrten.py`)
+**1** Dolly In · **2** Side Tracking · **3** Dolly In · **4** Backward Orbit · **4b** Side Tracking · **5** Dolly In · **5b** Side Tracking · **5c** Dolly In · **5d** Side Tracking · **6** Dolly In · **7** Side Tracking · **8** Dolly In · **9** Side Tracking · **9b** Dolly In · **10** Side Tracking · **10b** Dolly In · **11** Backward Orbit · **12** Backward Tracking · **13** Side Tracking · **14** Dolly In · **15** Side Tracking · **16** Dolly In · **17** Side Tracking · **17b** Dolly In · **18** Side Tracking · **18b** Dolly In · **18c** Side Tracking · **19** Dolly In · **19b** Side Tracking · **20** Dolly In · **20b** Side Tracking · **20c** Dolly In · **20d** Side Tracking · **21** Dolly In · **22** Tilt
+<!--/KAMERA-->
