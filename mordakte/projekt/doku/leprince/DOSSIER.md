@@ -71,3 +71,16 @@ Reisender (lp1): dunkler Überrock, schwarze Melone, brauner Koffer immer in der
 - Messwerte: 44,9 s, 1080×1920, 30 B/s, −22,7 LUFS ohne Stimme, Spitze −6 dBTP, kein Schwarzbild, kein Standbild ab 0,4 s, keine Stille.
 - Watchtime: 5 von 6. Offen ist „Sekunde 0: Figur in Handlung und Ton“, das löst erst die echte Aufnahme ein.
 - Gelernt: Bei Nahaufnahmen von gehenden Beinen verzieht sich die Schuhspitze der Baukasten-Figuren, Kamera darum über Knöchelhöhe halten. Kofferhöhe in der Hand immer einmal groß ansehen.
+
+## Abgleich mit Alis Regeln (zentrale/alis-regeln.md, 2.1.2027)
+| Regel (Quelle) | Im Film |
+|---|---|
+| Kamera nie still, nur die 12 Bewegungen (Ali, DhU8XBiuAdd) | ja, Name je Einstellung am Ende von `skript.txt` |
+| Serifen-Schrift (DecJtYnuT0u) | ja, Bogen angesehen, keine Umbrüche oder Überlappungen |
+| Haken nicht sofort auflösen, zweiter Haken (DeXnbhxurWk) | ja: „verschwand spurlos“, danach „er NICHT“ und „NICHT BESTÄTIGT“ |
+| Zwei Aha-Momente (Doppel-Aha) | ja: „IST VON 1888“ am Anfang, „JE in diesen Zug gestiegen?“ am Ende |
+| Nach der Auflösung sofort Schluss (DeXnbhxurWk), kein schwarzes Schlussbild (Ali) | offener Fall: Der Film endet mit der Frage, danach 0,7 s echte Aufnahme als Kreis |
+| Hauptmotiv an derselben Stelle (DhdmVhaKala) | teilweise: bei seitlichen und kreisenden Fahrten wandert die Figur etwas |
+| Anschwellender Ton, am Ende ein Schlag (DhRSWvXNdf4) | ja, Anstieg bis „JE“, dort Schlag und Zischen (Schlag am 2.1. ergänzt) |
+| Musik leiser als die Stimme (DhdmVhaKala) | Musik weicht der Stimme in `ton.py`, prüfbar erst mit echter Stimme |
+| Titel höchstens 55 Zeichen (DhoUOpKqo0D) | ja |
