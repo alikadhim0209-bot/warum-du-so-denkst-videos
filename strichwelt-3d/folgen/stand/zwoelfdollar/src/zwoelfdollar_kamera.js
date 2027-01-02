@@ -8,7 +8,7 @@ globalThis.KAMERA31 = {
   'kauf/9': 'orbit-',
   'traum/2': 'seit+',
   'foto/1': 'bogen',
-  'foto/3': 'orbit+',
+  'foto/3': 'orbit+ 0.5',
   'foto/5': 'seit-',
   'scheck/3': 'kran',
   'ende/0': 'orbit-',

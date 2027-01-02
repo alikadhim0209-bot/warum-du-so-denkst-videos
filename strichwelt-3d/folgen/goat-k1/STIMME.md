@@ -8,7 +8,7 @@ Je Film (KURZ), im Ordner `strichwelt-3d/folgen`:
 2. Sprechertext: `goat-k1/KURZ.text.json`, mit ElevenLabs sprechen lassen.
 3. `bash werkzeug/neue_folge.sh KURZ enno AUFNAHME.mp3 SEKUNDEN` (Länge aus der Tabelle)
 4. `bash werkzeug/neue_folge.sh KURZ ton`, danach `ablegen`
-5. Messen und anhören, dann `bash werkzeug/render_folge.sh KURZ fertig de`
+5. `python3 werkzeug/kamera31.py KURZ --liste` (Kamera nie still, nur die 12 Bewegungen), messen und anhören, dann `bash werkzeug/render_folge.sh KURZ fertig de`
 6. Titelbild nach TEXT.md, Endfassung nach `fertige-videos/trading-goat/`
 
 | KURZ | Länge s | Nach der Stimme besonders prüfen |

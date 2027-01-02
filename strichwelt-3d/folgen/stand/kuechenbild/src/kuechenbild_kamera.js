@@ -3,7 +3,7 @@ globalThis.KAMERA31 = {
   'zweite/1': 'dreh+',
   'herd/1': 'seit+',
   'herd/3': 'bogen',
-  'herd/5': 'orbit+',
+  'herd/5': 'orbit-',
   'draussen/0': 'seit-',
   'kannweg/0': 'kran',
   'kommt/1': 'orbit-',

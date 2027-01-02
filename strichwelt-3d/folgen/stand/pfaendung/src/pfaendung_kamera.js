@@ -5,7 +5,7 @@ globalThis.KAMERA31 = {
   'warten/0': 'orbit+',
   'anruf3/0': 'seit-',
   'ups/1': 'kran',
-  'gericht/1': 'orbit-',
+  'gericht/1': 'bogen',
   'monate/0': 'seit+',
   'strasse/1': 'bogen',
   'pfaenden/0': 'orbit+',

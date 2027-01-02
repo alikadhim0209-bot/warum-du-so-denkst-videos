@@ -2,7 +2,7 @@
 globalThis.KAMERA31 = {
   'eins/0': 'seit+',
   'stall/1': 'bogen',
-  'eins/2': 'orbit+',
+  'eins/2': 'bogen',
   'pruefung/0': 'seit-',
   'pruefung/2': 'kran',
   'tresor/1': 'orbit-',

@@ -4,7 +4,7 @@ globalThis.KAMERA31 = {
   'chef/2': 'dreh-',
   'zeit/2': 'seit+',
   'schublade/1': 'bogen',
-  'fest/1': 'orbit+',
+  'fest/1': 'kran',
   'buero/1': 'seit-',
   'buero/3': 'kran',
   'zeit/0': 'seit+',

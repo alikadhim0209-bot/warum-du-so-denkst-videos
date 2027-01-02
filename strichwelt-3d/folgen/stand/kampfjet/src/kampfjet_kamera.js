@@ -1,7 +1,7 @@
 // Regel 31: Bewegung je Einstellung (szene/nummer). Erklaerung in fahrten.js, bewege31
 globalThis.KAMERA31 = {
   'garten/1': 'dreh+',
-  'garten/0': 'seit+',
+  'garten/0': 'kran',
   'schule/0': 'bogen',
   'wohn/0': 'orbit+',
   'wohn/4': 'seit-',

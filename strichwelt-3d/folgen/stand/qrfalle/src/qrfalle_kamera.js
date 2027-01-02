@@ -4,6 +4,6 @@ globalThis.KAMERA31 = {
   'mittag/0': 'orbit+',
   'auto/0': 'kran',
   'oma/2': 'orbit-',
-  'oma/4': 'seit+',
+  'oma/4': 'seit-',
   'abend/2': 'bogen',
 };
