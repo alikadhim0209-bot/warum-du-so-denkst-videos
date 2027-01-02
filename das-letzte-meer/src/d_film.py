@@ -321,12 +321,16 @@ def grob(ts,ziel,res=(216,384)):
     k=min(4 if res[0]>500 else 8 if res[0]>250 else 12,len(R)); R+=[np.zeros_like(R[0])]*((-len(R))%k); cv2.imwrite(ziel,np.vstack([np.hstack(R[j:j+k]) for j in range(0,len(R),k)]),[1,88]); print('GROB',len(ts),f'{time.time()-t0:.0f}s',flush=True)
 def render(idx,res=RES,smp=SMP,out=None):
     s=Film(); sp_=lambda w: print('SPEICHER',w,f"{int(open('/proc/self/statm').read().split()[1])*4096/1e9:.2f}",flush=True); sp_('gebaut'); import schattig; dop=schattig.Doppel(ausser=('DTuch','DSchnur')); sc=render_setup(res,smp); sc.eevee.shadow_step_count=2; sc.eevee.shadow_pool_size=os.environ.get('POOL','256'); sc.world.use_nodes=True; bg=sc.world.node_tree.nodes['Background']; bg.inputs[0].default_value=hexc('#3a4470'); bg.inputs[1].default_value=.40; print('BAU',flush=True)
+    # Nach Programmstart oder Lampenwechsel fehlt im naechsten Bild das Lampenlicht: dann zuerst ein Probebild, das weggeworfen wird
+    an_=None
     for i in idx:
         dst=f'{out or EX}/{i:04d}'
         if os.path.exists(dst+'.json') and not out: continue
-        T=i/FPS; t0=time.time(); s.setze(T); dop.folgen(); t1=time.time(); sc.render.filepath=dst+'.exr'; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); (R,f),cp=cam_info(sc.camera,sc)
+        T=i/FPS; t0=time.time(); s.setze(T); dop.folgen(); t1=time.time(); bpy.context.view_layer.update(); la=tuple(k for k,l in s.li.items() if not l.hide_render)
+        if la!=an_: pr=f'/dev/shm/probe_{os.getpid()}.exr'; sc.render.filepath=pr; bpy.ops.render.render(write_still=True); os.remove(pr); an_=la; print('PROBE',i,flush=True)
+        sc.render.filepath=dst+'.exr'; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); (R,f),cp=cam_info(sc.camera,sc)
         json.dump(dict(R=R.tolist(),f=f/res[1],p=cp.tolist(),t=T,tau=T,i=i,held=[0,0,-50]),open(dst+'.json','w')); print(f'R {i} T{T:.2f} {time.time()-t0:.1f}s bau {t1-t0:.1f} speicher {int(open("/proc/self/statm").read().split()[1])*4096/1e9:.2f}',flush=True)
-        if not out and int(open('/proc/self/statm').read().split()[1])*4096>3.7e9: print('NEUSTART wegen Speicher',flush=True); break
+        if not out and int(open('/proc/self/statm').read().split()[1])*4096>5.5e9: print('NEUSTART wegen Speicher',flush=True); break
 if __name__=='__main__':
     m=sys.argv[1]; I_=lambda x:[min(NB-1,int(round(float(q)*FPS))) for q in x.split(',')]
     if m=='grob': a,b,d=[float(x) for x in sys.argv[3:6]]; grob(list(np.arange(a,b+1e-6,d)),sys.argv[2])
