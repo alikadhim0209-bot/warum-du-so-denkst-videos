@@ -221,7 +221,7 @@ def start():
         for j_,i in enumerate(range(0,CFG.NB,c_)):
             if j_%n_!=k_ or os.path.exists(f'{o_}/{i:04d}.png'): continue
             s.setze(i/FPS); sc.render.filepath=f'{o_}/{i:04d}.png'; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); _trim(0)
-    if m=='reich': s=CFG.film(False); s.setze(0.); print('REICH\n'+s.reich(d=.2),flush=True)
+    if m=='reich': s=CFG.film(CFG.name=='e'); s.setze(0.); print('REICH\n'+s.reich(d=.2),flush=True)
     if m=='test': os.makedirs(CFG.EX+'/t',exist_ok=True); render(I_(sys.argv[2]),(540,960),2,CFG.EX+'/t')
     if m=='fein': os.makedirs(CFG.EX+'/g',exist_ok=True); render(I_(sys.argv[2]),RES,SMP,CFG.EX+'/g')
     if m=='render':
@@ -229,7 +229,7 @@ def start():
         if I: render(I[:int(sys.argv[3]) if len(sys.argv)>3 else 28])
     if m=='plan':
         R_=[];p_=[];f_=[]; bpy.context.scene.render.resolution_y=1920
-        for i in range(CFG.NB): CFG.kamera(CFG.st(i/FPS)); (R,f),cp=cam_info(bpy.context.scene.camera,bpy.context.scene); R_.append(np.array(R)); p_.append(np.array(cp)); f_.append(f/1920)
+        for i in range(CFG.NB): CFG.kamera(CFG.st(i/FPS)); bpy.context.view_layer.update(); (R,f),cp=cam_info(bpy.context.scene.camera,bpy.context.scene); R_.append(np.array(R)); p_.append(np.array(cp)); f_.append(f/1920)
         np.savez(WD+f'/{CFG.name}_kamera.npz',R=np.array(R_),p=np.array(p_),f=np.array(f_),held=np.zeros((CFG.NB,3))+(0,0,-50),tau=np.arange(CFG.NB)/FPS)
     quit_()
 def ein(name,text,dauer,st_,lang,film,kam,farben,himmel,ausser,fern,ohne):

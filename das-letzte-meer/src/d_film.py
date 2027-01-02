@@ -48,9 +48,10 @@ def umgreifen(m,q,w,ang,dau,wer,dw=None):
 def winkel(a,b): d=Vector(b)-Vector(a); return math.degrees(math.atan2(-d.x,-d.y)),math.degrees(math.atan2(d.z,math.hypot(d.x,d.y)))
 _KK=Kurve([(t,o,winkel(o,z),l,r) for t,o,z,l,r in KAM]); _w=np.array([_KK(x)[:2] for x in np.arange(0,DAUER+.05,.02)]); _W=np.r_[0,np.cumsum(np.linalg.norm(np.diff(_w,axis=0),axis=1))]
 def ruhe(t,q): return sum(a*math.sin(t*w+q*p) for a,w,p in((.55,1.35,1.),(.28,2.9,2.3),(.17,5.3,3.7)))
+from fahrt import fahrt
 def kam(t):
     """Ort, Gier, Nick, Brennweite, Rollen; mit Atem, Schritten, leichtem Handzittern"""
-    k=_KK(t); o=Vector(k[:3]); g,n,l,r=k[3:7]; w=float(np.interp(t,np.arange(len(_W))*.02,_W)); dv=float(np.interp(t+.15,np.arange(len(_W))*.02,_W)-np.interp(t-.15,np.arange(len(_W))*.02,_W))/.3; s=min(1.,dv/.35)*(1 if k[2]>1.3 else .3); ph=w/.60*math.pi; fr=1.+.9*th(t,42,47)*(1-th(t,47.5,49))+1.2*th(t,54,56)
+    k=_KK(t); o=Vector(k[:3]); g,n,l,r=k[3:7]; fo,fz=fahrt('d',t,o,o+richt(g,n)*1.5); g2,n2=winkel(fo,fz); o=Vector(fo); g+=(g2-g+180)%360-180; n=n2; w=float(np.interp(t,np.arange(len(_W))*.02,_W)); dv=float(np.interp(t+.15,np.arange(len(_W))*.02,_W)-np.interp(t-.15,np.arange(len(_W))*.02,_W))/.3; s=min(1.,dv/.35)*(1 if k[2]>1.3 else .3); ph=w/.60*math.pi; fr=1.+.9*th(t,42,47)*(1-th(t,47.5,49))+1.2*th(t,54,56)
     o+=Vector((.004*ruhe(t,1)+.011*s*math.sin(ph),.004*ruhe(t,2),.006*math.sin(t*1.75*(1+.0*fr))+.017*s*(abs(math.sin(ph))-.5)*-1.)); g+=.28*ruhe(t*1.1,3)*fr; n+=.24*ruhe(t*1.2,4)*fr+.5*s*math.sin(2*ph); r+=.35*s*math.sin(ph)+.2*ruhe(t,5)
     for a,f in((12.0,.5),(12.45,.5),(12.9,.5),(54.3,1.),(55.3,1.2),(56.35,2.2),(63.72,.6)):      # Schlaege
         u=t-a

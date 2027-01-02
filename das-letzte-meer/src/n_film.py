@@ -48,8 +48,9 @@ _KA=Kurve(KAM)
 KAM2=[(28.4,(.08,-1.56,1.26),(-.02,.3,1.48),26.5,0),(30.4,(.06,-1.60,1.25),(.05,.3,1.53),26.5,.3),(32.2,(.10,-1.56,1.25),(.10,.3,1.53),26.5,-.3),(33.8,(.12,-1.50,1.25),(.10,.3,1.53),27,0),(35.2,(.16,-1.38,1.26),(.12,.25,1.49),27.5,.4),(37.4,(.16,-1.34,1.26),(.11,.25,1.48),27.5,0),(38.9,(.14,-1.42,1.24),(.02,.3,1.52),27,-.4),(40.6,(.20,-1.48,1.14),(-.16,.6,1.70),26,-1.2),(42.2,(.26,-1.46,.98),(-.36,.9,1.92),25,-2.2),(44.6,(.22,-1.52,.96),(-.36,.9,1.98),25,-1.6)]
 _KN=Kurve(KAM2)
 def _KK(t): q=an_aus(t,28.3,29.4,41.4,42.3); return _KA(t) if q<=0 else _KA(t)*(1-q)+_KN(t)*q
+from fahrt import fahrt
 def stell_kamera(t):
-    k=_KK(t); o=Vector(k[:3])+Vector((.006*ruhe(t,1),.006*ruhe(t,2),.006*ruhe(t*1.,3))); z=Vector(k[3:6])+Vector((.007*ruhe(t,6),0,.007*ruhe(t,8))); r=k[7]+.25*ruhe(t,5)
+    k=_KK(t); fo,fz=fahrt('n',t,k[:3],k[3:6]); o=Vector(fo)+Vector((.006*ruhe(t,1),.006*ruhe(t,2),.006*ruhe(t*1.,3))); z=Vector(fz)+Vector((.007*ruhe(t,6),0,.007*ruhe(t,8))); r=k[7]+.25*ruhe(t,5)
     for a,f in((5.75,1.),(12.95,1.3),(47.75,.8)):
         u=t-a
         if 0<=u<.6: e=f*math.exp(-u*7); z.z+=.020*e*math.sin(u*46); z.x+=.013*e*math.sin(u*39+1)
@@ -308,9 +309,11 @@ def render(idx,res=RES,smp=SMP,out=None,s=None):
     for i in idx:
         dst=f'{out or EX}/{i:04d}'
         if os.path.exists(dst+'.json') and not out: continue
-        T=i/FPS; t0=time.time(); s.setze(T); dop.folgen(); t1=time.time(); sc.render.filepath=dst+'.exr'; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); (R,f),cp=cam_info(sc.camera,sc)
+        T=i/FPS; t0=time.time(); s.setze(T); dop.folgen(); t1=time.time(); bpy.context.view_layer.update()
+        if i==idx[0]: pr=f'/dev/shm/probe_{os.getpid()}.exr'; sc.render.filepath=pr; bpy.ops.render.render(write_still=True); os.remove(pr)   # nach dem Start fehlt im ersten Bild das Lampenlicht
+        sc.render.filepath=dst+'.exr'; bpy.ops.render.render(write_still=True); (R,f),cp=cam_info(sc.camera,sc)
         json.dump(dict(R=R.tolist(),f=f/res[1],p=cp.tolist(),t=T,tau=T,i=i,held=[0,0,-50]),open(dst+'.json','w')); sp=int(open("/proc/self/statm").read().split()[1])*4096/1e9; print(f'R {i} T{T:.2f} {time.time()-t0:.1f}s bau {t1-t0:.1f} speicher {sp:.2f}',flush=True)
-        if not out and sp>3.9: print('NEUSTART wegen Speicher',flush=True); break
+        if not out and sp>5.6: print('NEUSTART wegen Speicher',flush=True); break
 I_=lambda x:[min(NB-1,int(round(float(q)*FPS))) for q in x.split(',')]
 if __name__=='__main__':
     m=sys.argv[1]

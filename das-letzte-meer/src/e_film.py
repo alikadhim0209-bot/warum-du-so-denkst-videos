@@ -7,8 +7,9 @@ _d=os.path.dirname(os.path.abspath(__file__)); _s=open(_d+'/s_film.py').read(); 
 _s=open(_d+'/l_film.py').read(); _a=_s.index('class Stern_'); exec(_s[_a:_s.index('class Film',_a)]); _a=_s.index('def schau('); exec(_s[_a:_s.index('def spur_',_a)]); _a=_s.index('def kern_baelle'); exec(_s[_a:_s.index('FA={',_a)])
 _a=_s.index('    def P_('); _b=_s.index('    def _blick('); exec('class Gesten:\n'+_s[_a:_s.index('    # ---',_a)]+_s[_b:_s.index('    def wirtin_gesicht',_b)])
 FREI=eval(os.environ.get('FREI','None')); _KA=Kurve(KAM); GOLDF=(('#ff9a2a',1.2),('#ffd25a',1.6),('#fff6cf',2.0)); NACHT=(('#0a0514',1.),('#3a1466',1.1),('#a05cf0',1.35))
+from fahrt import fahrt
 def stell_kamera(t):
-    t=spiel(t); k=_KA(t); o=Vector(k[:3])+Vector((.007*ruhe(t,1),.006*ruhe(t,2),.006*ruhe(t,3))); z=Vector(k[3:6])+Vector((.008*ruhe(t,6),0,.008*ruhe(t,8))); r=k[7]+.25*ruhe(t,5); q=an_aus(t,47.3,48.2,55.8,56.6)
+    t=spiel(t); k=_KA(t); fo,fz=fahrt('e',t,k[:3],k[3:6]); o=Vector(fo)+Vector((.007*ruhe(t,1),.006*ruhe(t,2),.006*ruhe(t,3))); z=Vector(fz)+Vector((.008*ruhe(t,6),0,.008*ruhe(t,8))); r=k[7]+.25*ruhe(t,5); q=an_aus(t,47.3,48.2,55.8,56.6)
     for a,f in STOSS:
         u=t-a
         if 0<=u<.9: e=f*math.exp(-u*6.); z.z+=.026*e*math.sin(u*44); z.x+=.016*e*math.sin(u*37+1); r+=.5*e*math.sin(u*31)
@@ -119,7 +120,7 @@ class Film(Gesten):
     def _vater_(s,t):
         m=s.V; A=m.arm; an=an_aus; kn=an(t,24.62,25.06,46.95,47.45)+th(t,57.95,58.36); weg=nach(t,-.4,1.2)+nach(t,.55,.9); hell=an(t,23.9,24.15,24.5,24.8); warm=an(t,8.0,8.5,10.0,10.4)+an(t,15.5,16,21,21.5); ab=an(t,10.15,10.95,11.05,11.6); umarm=th(t,58.3,58.5)*(1-th(t,59.95,60.35)); schutz=an(t,48.0,48.5,56.2,57.0)
         fz={'l':((.10,.40,.13+.512),(.16,-1,-.9),-62,4,kn),'r':((-.10,.40,.13+.512),(-.16,-1,-.9),-62,-4,kn)} if kn>0 else None
-        m.gang(t,hock=.512*kn+.10*ab+.05*schutz,vor=-5*weg+7*an(t,7.8,8.3,10.,10.3)+24*ab+6*an(t,18.1,18.5,20.8,21.4)-7*hell+8*an(t,25.0,25.3,27.6,28.4)+5*an(t,28.2,28.8,47,47.4)+16*schutz+9*umarm+6*an(t,60.2,60.8,66,67),dreh=-7*weg+5*an(t,1.0,1.4,3.4,3.9)+10*an(t,18.0,18.6,21,21.6),fuss=fz); m.atmen(t,.3,1+.5*an(t,24,24.5,27,28)+.8*schutz)
+        m.gang(t,hock=.512*kn+.125*ab+.05*schutz,vor=-5*weg+7*an(t,7.8,8.3,10.,10.3)+28*ab+6*an(t,18.1,18.5,20.8,21.4)-7*hell+8*an(t,25.0,25.3,27.6,28.4)+5*an(t,28.2,28.8,47,47.4)+16*schutz+9*umarm+6*an(t,60.2,60.8,66,67),dreh=-7*weg+5*an(t,1.0,1.4,3.4,3.9)+10*an(t,18.0,18.6,21,21.6),fuss=fz); m.atmen(t,.3,1+.5*an(t,24,24.5,27,28)+.8*schutz)
         Mi=lambda: s.M.auge() if hasattr(s.M,'M') else V(.36,.36,1.05); G_=lambda: s.G.auge() if hasattr(s.G,'M') else V(-.5,.75,1.8); cam=V(.1,-2.0,1.3); E=lambda: eimer_M(t)@V(0,0,.2); mo=lambda: s.mon_kopf(t)
         z=schau(t,[(-1,V(-.10,-1.6,1.05)),(.22,Mi),(3.8,G_),(5.0,cam),(5.9,E),(7.45,Mi),(10.2,E),(11.1,Mi),(12.0,G_),(13.0,Mi),(13.5,V(-1.2,-.6,1.0)),(14.3,Mi),(15.9,G_),(16.9,Mi),(21.7,lambda: s.B.mund()),(23.3,lambda: s.A.mund()),(23.9,V(.1,-1.3,1.9)),(24.55,Mi),(29.6,Mi),(47.35,mo),(48.35,Mi),(48.9,mo),(50.5,Mi),(51.6,mo),(53.25,Mi),(54.6,V(0,.8,4.5)),(57.75,Mi),(58.25,V(.62,-.9,.98)),(60.15,Mi)],.36); m.kopf(z,an=.78,neig=3*ruhe(t,11)*.6+13*an(t,.20,.55,1.7,2.4)-7*an(t,2.4,2.9,3.6,4.0)+6*an(t,18.3,18.8,20.6,21.3)+9*umarm*0,nick=-5*weg-5*hell+3*an(t,18,18.5,21,21.5))
         P=s.P_; G=s.gesten(m,t); k5=F4((34,44,26))
@@ -171,8 +172,8 @@ class Film(Gesten):
         m.gang(t,hock=.335*si+.03*an(t,37.1,37.3,37.5,37.9),vor=13*si*(1-.5*th(t,36.0,36.5))+14*an(t,37.1,37.35,37.6,38.0)-7*zieh-4*wind+4*an(t,41.5,41.8,43.1,43.5)-5*zur,pel=-8*si,dreh=-6*an(t,41.5,41.9,43.2,43.6)+5*an(t,52.0,52.3,53.0,53.2),verl=(r_.x,r_.y,0),fuss=fz); m.atmen(t,0.,1+.5*zieh)
         Mi=lambda: s.M.auge(); Va=lambda: s.V.auge(); G_=lambda: s.G.auge(); mo=lambda: s.mon_kopf(t)
         z=schau(t,[(-1,V(.7,1.9,.2)),(3.,Mi),(5.5,V(.6,1.8,.3)),(11.6,Mi),(14.,V(.6,1.8,.3)),(20.2,Mi),(22.5,V(.6,1.9,.3)),(24.8,Va),(28.2,Mi),(30.5,V(.5,1.9,.25)),(33.4,G_),(36.3,V(-.1,1.,1.2)),(36.9,G_),(42.0,G_),(44.2,lambda: s.C.mund()),(46.2,G_),(47.8,mo),(49.9,G_),(52.9,mo),(56.8,V(.4,.9,1.2)),(60.0,V(.1,1.5,2.8)),(61.7,G_),(63.2,Mi),(65.,G_)],.34); m.kopf(z,an=.76,neig=3*ruhe(t,41)*.6+5*an(t,41.7,42.1,43.2,43.6)-4*an(t,52.2,52.5,53,53.2),nick=5*an(t,37.0,37.1,37.5,37.8)-5*zieh-6*zur)
-        P=s.P_; lo=lambda q:(lambda: m.lose(q)); kn=lambda q:P(m,q,((.20 if q=='l' else -.20),-.47,.905),((-.45 if q=='l' else .45),.1,1),((-.55 if q=='l' else .55),-1,-.25),F4((30,40,24)),(14,16,14),((.8 if q=='l' else -.8),.2,-.6)); T=s.narbe if hasattr(m,'M') else None; ti=.016*max(nach(t,42.05,.2)*(t<42.3),nach(t,42.5,.2)*(t<42.75),nach(t,42.9,.2))
-        def tipp(): f=m.R@V(-.62,-.72,.06); f.normalize(); return (kp(m,(.084+.014-ti,-.072-.012+ti,.120))-f*.104,(m.R@V(.25,-.1,1)).normalized(),f,m.R@V(.9,.45,-.55),ZEIG,(52,46,38))
+        P=s.P_; lo=lambda q:(lambda: m.lose(q)); zr_=.045*th(t,36.,36.5); kn=lambda q:P(m,q,((.20 if q=='l' else -.20),-.47+zr_,.905+.25*zr_),((-.45 if q=='l' else .45),.1,1),((-.55 if q=='l' else .55),-1,-.25),F4((30,40,24)),(14,16,14),((.8 if q=='l' else -.8),.2,-.6)); T=s.narbe if hasattr(m,'M') else None; ti=.016*max(nach(t,42.05,.2)*(t<42.3),nach(t,42.5,.2)*(t<42.75),nach(t,42.9,.2))
+        def tipp(): f=m.R@V(-.62,-.72,.06); f.normalize(); return (kp(m,(.064+.014-ti,-.098-.012+ti,.018))-f*.104,(m.R@V(.25,-.1,1)).normalized(),f,m.R@V(.9,.45,-.55),ZEIG,(52,46,38))
         faust=lambda q:P(m,q,((.30 if q=='l' else -.30),-.16,.96),((.2 if q=='l' else -.2),-1,.2),((-.12 if q=='l' else .12),-.25,-1),FAUST,(24,30,34)); kl=P(m,'l',(-.145,-.215,1.265),(.10,-.35,1),(-1,.15,.18),F4((26,30,18)),(10,12,10),(.9,-.25,-.6)); kr=P(m,'r',(.135,-.165,1.215),(-.1,-.3,1),(1,.20,.10),F4((26,30,18)),(10,12,10),(-.9,-.25,-.6))
         m.arm('l',t,[(-9,kn('l')),(37.1,kn('l')),(37.9,lo('l')),(41.45,lo('l')),(41.95,tipp),(43.2,tipp),(43.75,lo('l')),(44.2,faust('l')),(46.8,faust('l')),(47.4,lo('l')),(51.55,lo('l')),(52.15,kl),(56.6,kl),(57.3,lo('l'))]); m.arm('r',t,[(-9,kn('r')),(37.1,kn('r')),(37.9,lo('r')),(43.8,lo('r')),(44.2,faust('r')),(46.8,faust('r')),(47.4,lo('r')),(51.5,lo('r')),(52.1,kr),(56.6,kr),(57.3,lo('r'))]); m.fertig(); s.held.h.M=m.M.copy()
     # ---------------------------------------------------------------- Gesichter
@@ -290,10 +291,10 @@ class Film(Gesten):
                 for i in range(44): j=int((i/44+t*.10)%1*(len(C)-1)); w_=i*2.399+t*1.7; r_=(.10+.34*(1-j/len(C)))*k/.17; R_.append((Vector(C[j])+V(math.cos(w_),math.sin(w_),.4*math.sin(w_*1.7))*r_,(.05+.09*(i%4)/3)*(1-.6*j/len(C))*k/.17*da,.30+.25*(i%3)))
         s.nk.setze(R_[:44]); s.go.setze(L_[:26])
         # Ringe, Funken
-        for P,z,r0,f in((s.C.M.translation+V(0,0,.12),47.36,.9,s.kr),(s.C.M.translation+V(0,0,.12) if t<53.2 else V(.13,2.46,1.3),53.10,1.1,s.kr),(s.A.M.translation.lerp(s.B.M.translation,.5)+V(0,-.05,.1),23.43,.5,s.kg),(s.M.auge() if hasattr(s.M,'M') else V(0,0,0),57.78,1.1,s.kg)):
+        for P,z,r0,f in((s.C.M.translation+V(0,0,.12),47.36,.9,s.kr),(s.C.M.translation+V(0,0,.12) if t<53.2 else V(.13,2.46,1.3),53.10,1.1,s.kr),(s.A.M.translation.lerp(s.B.M.translation,.5)+V(0,-.05,.1),23.43,.5,s.kg),(s.M.auge() if hasattr(s.M,'M') else V(0,0,0),57.78,.55,s.kg)):
             u=((s.tf if 53<t<53.5 else t)-z)/.40
             if 0<u<1: bl=(cam-P).normalized(); f.setze(T_(*(P+bl*.15))@bl.to_track_quat('Y','Z').to_matrix().to_4x4(),r0*(.15+.85*(1-(1-u)**2.5)),.10*r0*(1-u)**1.3,.05,t)
-        s.fk.E=[(23.42,s.A.M.translation.lerp(s.B.M.translation,.5)+V(0,-.05,.10),.55,.35,.035),(57.78,V(.5,.2,1.3),1.3,.5,.06),(65.42,s.D.mund(),1.0,.6,.05),(65.9,s.D.mund(),1.6,.7,.06)]; s.fk.setze(t,cam); s.fn.E=[(47.36,V(.10,2.48,1.45),1.2,.4,.05),(61.45,s.narbe(),.6,.35,.04)]; s.fn.setze(t,cam); s.st.setze(t,cam)
+        s.fk.E=[(23.42,s.A.M.translation.lerp(s.B.M.translation,.5)+V(0,-.05,.10),.55,.35,.035),(57.78,V(.5,.80,1.25),.75,.45,.035),(65.42,s.D.mund(),.5,.45,.030),(65.9,s.D.mund(),.8,.6,.034)]; s.fk.setze(t,cam); s.fn.E=[(47.36,V(.10,2.48,1.45),1.2,.4,.05),(61.45,s.narbe(),.6,.35,.04)]; s.fn.setze(t,cam); s.st.setze(t,cam)
         if t>65.05: u=t-65.05; st1=stern(s.D.mund()+V(0,-.02,.03),.10+.16*u+.95*max(0,u-.45)**2.2,t*22); [L_.append(0) for _ in ()]
         for S,x in((s.s1,st1),(s.s2,st2),(s.s3,st3)):
             if x and x[1]>.004: S.setze(x[0],x[1],cam,x[2])

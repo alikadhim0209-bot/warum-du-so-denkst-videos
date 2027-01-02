@@ -7,8 +7,9 @@ from l_wesen import Wesen; from k2_wirkung import Strom,Splitter,staub_stoff
 import kern; from kern import *; from kern import _gr,_trim; from l_tanz import *
 _s=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'s_film.py')).read(); _a=_s.index('class Kettenteil'); exec(_s[_a:_s.index('class Sand',_a)].replace("'SKette'","'LKette'"))
 FREI=eval(os.environ.get('FREI','None')); _KA=Kurve(KAM)
+from fahrt import fahrt
 def stell_kamera(t):
-    k=_KA(t); o=Vector(k[:3])+Vector((.007*ruhe(t,1),.006*ruhe(t,2),.006*ruhe(t,3))); z=Vector(k[3:6])+Vector((.008*ruhe(t,6),0,.008*ruhe(t,8))); r=k[7]+.25*ruhe(t,5); q=an_aus(t,26.2,27.2,41.5,42.0)
+    k=_KA(t); fo,fz=fahrt('l',t,k[:3],k[3:6]); o=Vector(fo)+Vector((.007*ruhe(t,1),.006*ruhe(t,2),.006*ruhe(t,3))); z=Vector(fz)+Vector((.008*ruhe(t,6),0,.008*ruhe(t,8))); r=k[7]+.25*ruhe(t,5); q=an_aus(t,26.2,27.2,41.5,42.0)
     for a,f in STOSS:
         u=t-a if t>=a else t-a+DAUER if a>DAUER-1 else -1
         if 0<=u<.9: e=f*math.exp(-u*6.); z.z+=.026*e*math.sin(u*44); z.x+=.016*e*math.sin(u*37+1); r+=.5*e*math.sin(u*31)
