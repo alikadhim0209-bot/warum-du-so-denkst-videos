@@ -1,12 +1,12 @@
 """sucht je ruhiger Stelle die passende Fahrt: python fahrt_suchen.py n s l e d m"""
-import sys,json,numpy as np, kamera_weg as KW, fahrt as FA
+import os,sys,json,numpy as np, kamera_weg as KW, fahrt as FA
 W=KW.W; DA=dict(n=63.5,s=68.,l=61.4,e=67.,d=64.6,m=74.4); ZIEL=.062; K=15
 G=np.array([(x,y) for x in(-.2,0,.2) for y in(-.35,0,.35)])
 def weg(n,datei=None):
     """Ort, Ziel, Brennweite (Anteil der Hoehe) je Bild, ohne Wackeln"""
     N=int(round(DA[n]*30)); t=np.arange(N)/30; t=np.where(t>=66.62,t-67.,t) if n=='e' else t
     if n in 'dm':
-        z=np.load(f'{W}/{n}_kamera.npz',allow_pickle=True); return z['p'][:N],z['p'][:N]-z['R'][:N,:,2]*(1.5 if n=='d' else 2.),z['f'][:N]
+        z=np.load(next(p for p in(f'{W}/{n}_kamera_alt.npz',f'{W}/{n}_kamera.npz') if os.path.exists(p)),allow_pickle=True); return z['p'][:N],z['p'][:N]-z['R'][:N,:,2]*(1.5 if n=='d' else 2.),z['f'][:N]
     k=KW.weg(n,datei or dict(n='n_film.py',s='s_film.py',l='l_tanz.py',e='e_tanz.py')[n]); A=np.array([k[0](x) for x in t])
     if n=='n':
         ez=lambda x:(lambda u:u*u*(3-2*u))(np.clip(x,0,1)); q=(ez((t-28.3)/1.1)*(1-ez((t-41.4)/.9)))[:,None]; A=A*(1-q)+np.array([k[1](x) for x in t])*q

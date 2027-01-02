@@ -425,7 +425,7 @@ FA=dict(Koerper=(.85,.6,.45),Kopf=(.9,.65,.5),Haare=(.05,.05,.06),Bart=(.05,.05,
 def grob(ts,ziel,res=(216,384)):
     s=Film(); sc=render_setup(res,1); sc.render.engine='BLENDER_WORKBENCH'; sc.render.image_settings.file_format='JPEG'; sc.render.film_transparent=False; sh=sc.display.shading; sh.light='STUDIO'; sh.color_type='OBJECT'; sh.show_object_outline=True; sh.show_cavity=False; sc.display.render_aa='FXAA'; sc.world.color=(.32,.36,.5); sh.background_type='WORLD'; sc.use_nodes=False; import cv2; t0=time.time(); R=[]; print('GEBAUT',flush=True)
     for T in ts:
-        i=min(NB-1,int(round(T*FPS))); o,b,li,ro=s.K.film(i/FPS); kamera(o,b,li,ro); bpy.context.view_layer.update(); s.held(i); s.fx(i); s.licht_setzen(i/FPS)
+        i=min(NB-1,int(round(T*FPS))); o,b,li,ro=faehrt(i/FPS,*s.K.film(i/FPS)); kamera(o,b,li,ro); bpy.context.view_layer.update(); s.held(i); s.fx(i); s.licht_setzen(i/FPS)
         for q in sc.objects:
             if q.type!='MESH': continue
             if q.name.startswith(('Schalenden','Seil')): q.hide_render=True; continue
@@ -434,13 +434,17 @@ def grob(ts,ziel,res=(216,384)):
             if q.name.startswith(('Staub','Gischt')): q.hide_render=True
         f=f'/dev/shm/mg{T:.3f}_{os.getpid()}.jpg'; sc.render.filepath=f; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); q=cv2.imread(f); os.remove(f); cv2.putText(q,f'{T:.2f}',(4,16),0,.5,(255,255,255),1); R.append(q)
     k=min(10,len(R)); R+=[np.zeros_like(R[0])]*((-len(R))%k); cv2.imwrite(ziel,np.vstack([np.hstack(R[j:j+k]) for j in range(0,len(R),k)]),[1,88]); print('GROB',len(ts),f'{time.time()-t0:.0f}s',flush=True)
+from fahrt import fahrt
+def faehrt(T,o,b,li,ro):
+    """kleine Fahrten, damit die Kamera nie steht (Zeit = Filmzeit)"""
+    L=(b-o).length; fo,fz=fahrt('m',T,o,o+(b-o)/L*2); fo,fz=Vector(fo),Vector(fz); return fo,fo+(fz-fo)*(L/2),li,ro
 def render(idx,res=RES,smp=SMP,out=None):
     s=Film(); s.sparen_bau(); import schattig; dop=schattig.Doppel(ausser=('Mantelschoesse','Schalenden'),nur=('Koerper','KindKopf','Kopf','Haare','Bart','Stiefel','LeuteKopf','Mantel','Hose'),ziel=4500); sc=render_setup(res,smp); sc.eevee.shadow_step_count=2; sc.eevee.shadow_pool_size=os.environ.get('POOL','256'); C=dict(np.load(STOFF)) if os.path.exists(STOFF) else None; LB.kiefer_bauen(); bpy.data.objects['Boden'].visible_shadow=False; s.ge.data.use_shadow=False; import narben_an as NA; print('BAU',flush=True)
     if C is not None and (len(C['_F'])!=NB or abs(C['_F']-F).max()>.02): print('STOFF PASST NICHT',flush=True)
     for i in idx:
         dst=f'{out or EX}/{i:04d}'
         if os.path.exists(dst+'.json') and not out: continue
-        t=float(F[i]); T=i/FPS; t0=time.time(); o,b,li,ro=s.K.film(T); kamera(o,b,li,ro); bpy.context.view_layer.update(); a=s.held(i); p=s.O[i]
+        t=float(F[i]); T=i/FPS; t0=time.time(); o,b,li,ro=faehrt(T,*s.K.film(T)); kamera(o,b,li,ro); bpy.context.view_layer.update(); a=s.held(i); p=s.O[i]
         if C is not None:
             X={k:v[i]+p for k,v in C.items() if k[0]!='_'}; s.H.h.cloth_set(X); bpy.context.view_layer.update()
             if (o-(Vector(p)+V(0,0,1.5))).length<7: X['Schalenden']=LB.schal_frei(s.H,X['Schalenden'],sc); s.H.h.cloth_set(X)
@@ -464,6 +468,6 @@ if __name__=='__main__':
         if I: render(I[:int(sys.argv[3]) if len(sys.argv)>3 else 28])
     if m=='plan':
         s=Film(True); R_=[];p_=[];f_=[]
-        for i in range(NB): o,b,li,ro=s.K.film(i/FPS); q=(b-o).to_track_quat('-Z','Y')@Quaternion((0,0,1),math.radians(ro)); R_.append(np.array(q.to_matrix())); p_.append(tuple(o)); f_.append(li/36)
+        for i in range(NB): o,b,li,ro=faehrt(i/FPS,*s.K.film(i/FPS)); q=(b-o).to_track_quat('-Z','Y')@Quaternion((0,0,1),math.radians(ro)); R_.append(np.array(q.to_matrix())); p_.append(tuple(o)); f_.append(li/36)
         np.savez(WD+'/m_kamera.npz',R=np.array(R_),p=np.array(p_),f=np.array(f_),held=s.O,tau=F)
     quit_()
