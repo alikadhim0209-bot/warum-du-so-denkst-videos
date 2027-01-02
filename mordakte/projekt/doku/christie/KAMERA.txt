@@ -1,0 +1,29 @@
+Zeit, Dauer, Bewegung (Regel 31), Motiv
+   0.0 s   1.5 s  Dolly In          hang fund
+   1.5 s   1.5 s  Crane Down        hang mantel
+   3.0 s   1.8 s  Backward Orbit    hang leer
+   4.8 s   0.8 s  Side Tracking     hang front
+   5.6 s   2.2 s  Dolly In          Foto christie1964
+   7.9 s   2.9 s  Crane Down        zimmer kuss
+  10.8 s   1.7 s  Backward Tracking strasse vorn
+  12.4 s   1.6 s  Dolly In          Foto wagen
+  14.1 s   1.3 s  Vertical Arc      hang abhang
+  15.4 s   1.6 s  Backward Tracking suche kette
+  17.0 s   1.2 s  Dolly In          Foto newlands
+  18.2 s   0.8 s  Dolly In          Foto silentpool
+  19.0 s   1.5 s  Side Tracking     suche luft
+  20.5 s   1.9 s  Tilt              Foto doyle
+  22.4 s   1.1 s  Crane Down        tisch handschuh
+  23.5 s   1.3 s  Dolly In          tisch medium
+  24.8 s   1.9 s  Backward Orbit    salon mann
+  26.7 s   2.3 s  Crane Down        salon ring
+  29.0 s   1.5 s  Dolly In          salon ring
+  30.5 s   1.0 s  Backward Tracking suche abend
+  31.5 s   1.0 s  Backward Orbit    suche feld
+  32.5 s   1.6 s  Side Tracking     saal zeitung
+  34.1 s   1.7 s  Dolly In          Foto hotel
+  35.9 s   1.4 s  Vertical Arc      buch schreibt
+  37.3 s   1.5 s  Dolly In          buch name
+  38.8 s   2.1 s  Side Tracking     salon mann2
+  40.8 s   2.2 s  Crane Down        zimmer geht
+  43.0 s   1.7 s  Dolly In          hang fund
