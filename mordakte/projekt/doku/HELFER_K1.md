@@ -2,6 +2,8 @@
 
 Ein Helfer baut genau einen Film, dessen Kürzel im Auftrag steht. Ziel: Bild, Ton-Liste und Sprechertext ganz fertig. Die Stimme kommt später.
 
+**Vorrang seit 2.1.2027 (Regel 32):** Für die Gestaltung gelten nur Alis Worte und die Regeln aus seinen Videos: Claude-AI, Zweig `claude/bold-cerf-z1u105`, `zentrale/alis-regeln.md`, dazu `CLAUDE.md` in diesem Repo. Das geht vor `watchtime.md`, `viral.md`, `handwerk.md` und vor allen Gestaltungsregeln unten. Keine eigenen Regeln erfinden. Unverändert: Fakten mit Quellen, Bildrechte, „REKONSTRUKTION“, Respekt vor Opfern, technische Prüfung, nichts veröffentlichen.
+
 ## Einrichten
 1. Zweig `claude/k1-mordakte` holen, dann `sh mordakte/projekt/doku/aufbau.sh`. Danach in `/home/user/doku` arbeiten.
 2. Figuren im Repo sind nur Verweise. Jede gebrauchte Figur selbst backen: `FILM=<kürzel> node mensch/backen.mjs a1,b2` (4 s je Figur, ohne `FILM` für die alten). Fehlt eine, sagt `probe.mjs` „Figur fehlt“ oder „Unexpected token v“.
