@@ -57,7 +57,7 @@ def graete(m):
     stab(c+u*.42,c+u*.50,.030,.006,8); am_kopf(m,'Graete',V_,F,BEIN,sub=0,glatt=1,lid=.75,kont=.0012)
 def fischerin():
   with Beiseite():
-    m=_eigen(Mensch('Alte',ALTE,KL_A,dict(gender=0.,weight=.54,muscle=.20,height=NG.HOEHE,cupsize=.50,firmness=.45),{'hands/*-hand-scale-incr':.05})); weg_teile(m,'Wickel'); rock(m,'Rock',KL_A['weste'],1.10,.34,.12,9,.07,saumfarbe=('#f2e2c0',.90,.945),dreck='#1c2f64'); schal(m,('#e7b54a','#9a6230','#44261f'),1.592,(.116,.112),.034,3,11)
+    m=_eigen(Mensch('Alte',ALTE,KL_A,dict(gender=0.,weight=.54,muscle=.20,height=NG.HOEHE,cupsize=.50,firmness=.45),{'hands/*-hand-scale-incr':.05})); weg_teile(m,'Wickel','Gurt'); rock(m,'Rock',KL_A['weste'],1.17,.34,.12,9,.07,saumfarbe=('#f2e2c0',.90,.945),dreck='#1c2f64',ab=.036); schal(m,('#e7b54a','#9a6230','#44261f'),1.592,(.116,.112),.034,3,11)
     kette_(m,1.50,.120,17,toon('AlteKoralleM',*KORALLE,rim=.8,spec=.4,brush=.06,line_id=.77),.0125); graete(m); m.mass=.90; return m
 def mantel_c(m):
     W=KL_C['weste']; sk=m.sk; D=sk.dom
