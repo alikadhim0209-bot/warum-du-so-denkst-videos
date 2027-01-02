@@ -17,3 +17,25 @@ Mit Stimme: vorher kurz/crippen/stimme.wav und stimme_worte.json ablegen, siehe 
 [urgent whisper] Aber dieser Lotse … ist KEIN Lotse.
 [firm] Es ist Inspektor DEW.
 [calm, final] Die Flucht ist zu Ende.
+
+KAMERA (Regel 31, schreibt plan.py)
+  0.0 s  Backward Tracking deck gang
+  2.3 s  Drone             see schiff
+  4.4 s  Dolly In          Foto montrose
+  6.2 s  Side Tracking     deck seite
+  9.3 s  Dolly In          bruecke aussen
+ 11.6 s  Vertical Arc      deck junge
+ 13.4 s  Dolly In          Foto crippen
+ 16.7 s  Dolly In          bruecke blatt
+ 18.4 s  Dolly In          deck junge
+ 20.8 s  Tilt              funkraum auftrag
+ 22.4 s  Crane Down        funkraum taste
+ 23.0 s  Dolly In          funkraum funken
+ 24.4 s  Dolly In          see schiff
+ 27.8 s  Drone             karte 
+ 31.3 s  Dolly In          bruecke blatt
+ 33.1 s  Backward Orbit    deck reling
+ 36.0 s  Crane Down        see lotse
+ 39.3 s  Tilt              deck lotse
+ 41.8 s  Dolly In          Foto dew
+ 43.3 s  Dolly In          deck gang

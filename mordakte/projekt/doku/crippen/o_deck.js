@@ -24,7 +24,7 @@ const DB=()=>{huete();const we=mat('#dcdad0',.55),dk=mat('#4a2f1e',.6),me=mat('#
  // Schornstein und Masten hinter den Spaziergängern
  const sc=zyl(1.9,2,11,mat('#d2b070',.5),-36,8,-7,1,S,30);sc.rotation.z=.08;const s2=zyl(1.95,1.95,2.3,sw,-36.45,13.2,-7,1,S,30);s2.rotation.z=.08;for(const x of[-52,-66]){const m=zyl(.15,.3,26,mat('#a9793f',.6),x,13,-6,0,S,10);m.rotation.z=.06}
  const oz=rauch(S,3,'#fff');oz.forEach(q=>q.visible=false);return{ra,su,he,fu,tl:0}};
-export function deck(t,d,m,p={}){const o=ORT('deck',DB,.35),k=cl(t/d),q=eio(k),w=wetter(p.wetter||(m==='lotse'?'morgen':'tag')),v=m==='lotse'?0:6.5,hub=m==='lotse'?.3:.6;let e=1.04;sicht(.06,14000);wasser(w,t,v,hub);
+export function deck(t,d,m,p={}){const o=ORT('deck',DB,.35),k=cl(t/d),q=p.fahrt?.6:eio(k),w=wetter(p.wetter||(m==='lotse'?'morgen':'tag')),v=m==='lotse'?0:6.5,hub=m==='lotse'?.3:.6;let e=1.04;sicht(.06,14000);wasser(w,t,v,hub);
  const r=.014*Math.sin(t*.62),s=.008*Math.sin(t*.5+1);w.G.position.set(0,SE+.2*Math.sin(t*.5),0);w.G.rotation.set(-r,0,-s);w.G.updateMatrixWorld(true);w.w.loch.value.set(-14,-6.2,50,7.4);o.he.color.set(w.M.hf);o.he.groundColor.set('#8b7a60');o.he.intensity=w.M.he*1.05;o.su.color.set(w.M.sf);o.su.intensity=w.M.sl;o.fu.intensity=0;weit(o.su,9);
  const su=w.M.su.clone();if(su.z<.15)su.z=Math.abs(su.z)+.35;su.normalize();
  o.ra.forEach((x,i)=>{const P=6,u=((t+30)/P+i/o.ra.length)%1;x.visible=true;x.position.set(-36.6-u*26+1.5*noise(i+t*.2),15+5*Math.sqrt(u)+1.5*noise(i*3+t*.3)*u,-7+3*noise(i*5)*u);x.scale.setScalar(2+8*u);x.material.opacity=.6*Math.min(1,u*9)*Math.pow(1-u,1.3)});
