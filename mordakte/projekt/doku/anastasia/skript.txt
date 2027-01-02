@@ -1,3 +1,5 @@
+// NEU RECHNEN (im Ordner doku): Figuren: FILM=anastasia node mensch/backen.mjs <namen aus anastasia/figuren.js>; dann
+// python3 anastasia/plan_bau.py probe && python3 anastasia/ton_bau.py && sh lauf.sh anastasia 2 && sh fertig.sh anastasia anastasia/anna-anderson_OHNE-STIMME.mp4 900
 // FÜNF-PUNKTE-PRÜFUNG (zentrale/viral.md)
 // 1 Beweis: eigenes Mordakte-Muster „16 Minuten, 4 Tote“ (lang, 2.830 Aufrufe): belegte Zahl + Widerspruch. Hier: 32 Jahre vor Gericht, 0 Papiere.
 // 2 Ein Satz: Eine Frau ohne Namen sagt, sie sei die ermordete Zarentochter. Stimmt das?
@@ -171,7 +173,7 @@
 [awed, slow] Das ist Franziska Schanzkowska. Geboren achtzehnhundertsechsundneunzig, in einem Dorf in der Kaschubei. ^Keine Prinzessin. Eine Arbeiterin.
 @3d {"f":"amt38","m":"schlag","ab":1.6,"dd":8,"amb":"raum"}
 [shocked] Gertrude hatte recht. Sie saß wirklich vor ihrer Schwester.
-@3d {"f":"gasthaus","m":"unterschrift","ab":1,"dd":9,"amb":"gast"}
+@3d {"f":"gasthaus","m":"bruder","ab":1,"dd":10,"amb":"gast"}
 [sad, slower] Und Felix? Seine Familie sagt Jahre später: Er hat es gewusst. Er wollte ihr das neue Leben lassen.
 @3d {"f":"fabrik","m":"band","dd":13,"l":"MUNITIONSFABRIK, BERLIN 1916","amb":"fabrik"}
 [sad] Vielleicht erklärt das auch ihr Schweigen. Franziska arbeitete im Krieg in einer Munitionsfabrik.
