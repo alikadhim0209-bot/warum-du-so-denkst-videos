@@ -1,0 +1,17 @@
+LE PRINCE · eigenständiger Kurzfilm · Sprecher Vincent Crowe (18X2yBovneA0q06wd8E9), Eleven v3, zwei Aufnahmen, lebendigere nehmen
+Regie in eckigen Klammern wird nicht gesprochen. Ziel: 40 bis 45 Sekunden nach dem Straffen. Aussprache: „Lui Lö Präns“, „Dischong“, „Lümjär“.
+Neu rechnen, im Ordner mordakte/projekt/doku: python3 leprince/plan.py && python3 leprince/ton.py && P=3 sh kurz_bau.sh leprince   (Ergebnis: kurz/leprince/leprince.mp4)
+Mit Stimme: vorher kurz/leprince/stimme.wav und stimme_worte.json ablegen, siehe STIMME.md. Figuren lp1 bis lp5 müssen gebacken sein: mensch/figuren_leprince.mjs
+
+[hushed, intense] Der Mann, der DAS gefilmt hat … verschwand SPURLOS.
+[warm, quietly amazed] Leeds, 1888. Louis Le Prince filmt seine Familie.
+[impressed, building] VOR Edison. VOR den Brüdern Lumière.
+[curious] Zwei Jahre später will er seine Erfindung in NEW YORK zeigen.
+[calm, a little uneasy] Vorher besucht er seinen Bruder in Dijon.
+[low, tense] Am 16. September 1890 … will er nach PARIS.
+[suspenseful] Dort warten Freunde. Der Zug kommt an … er NICHT.
+[quiet, slower] Kein Koffer. Keine Leiche. Keine SPUR.
+[drawing closer] Der Letzte, der ihn sah … war sein BRUDER.
+[serious] Seine Frau verdächtigt Edison. BEWEISE gibt es keine.
+[mysterious] Ein Polizeifoto aus Paris zeigt einen Ertrunkenen. Er sieht ihm ÄHNLICH. [soft] Bestätigt ist nichts.
+[urgent whisper, then open] Ist Louis Le Prince … JE in diesen Zug GESTIEGEN?

@@ -14,7 +14,7 @@ python3 diesel/plan.py && python3 diesel/ton.py && N=12 sh kurz_bau.sh diesel
 [sad, slower] Tage später finden Seeleute einen Toten.
 [sad] Diesels Sohn ERKENNT die Sachen aus den Taschen.
 [frustrated, quiet] Aber die Leiche wurde nie untersucht.
-[mysterious] Zu Hause hat seine Frau eine TASCHE von ihm.
+[mysterious] Und es heißt, er gab seiner Frau eine TASCHE.
 [low, slower] Erst nächste Woche öffnen.
 [shocked whisper] Darin … GELD.
 [questioning] Unfall? [softly] Selbsttötung? [tense] Ein Verbrechen?
@@ -25,7 +25,7 @@ FÜNF PUNKTE (viral.md)
 1 Beweis: Auf Mordakte liefen kurze Rätsel mit einem klaren Mann und einer Uhrzeit oder Zahl am besten (was-funktioniert.md: Cooper kurz 1.025; Tipp „eigene Shorts um 45 s mit Zahl oder Uhrzeit“).
 2 Ein Satz: Ein berühmter Erfinder geht auf einem Schiff in seine Kabine, und am Morgen ist er weg.
 3 Sekunde 0 bis 3: Der Steward klopft, niemand macht auf.
-4 Wendung: Seine Frau hat eine Tasche von ihm, die sie erst später öffnen sollte. Darin liegt Bargeld (belegt, siehe Dossier). Hatte er etwas geplant? Der Film lässt es offen und nennt auch Unfall und Verbrechen.
+4 Wendung: Er soll seiner Frau eine Tasche gegeben haben, die sie erst später öffnen sollte. Darin Bargeld. Die Geschichte geht wohl auf einen einzigen Autor zurück, darum „es heißt“ und „überliefert“ im Bild. Hatte er etwas geplant? Der Film lässt es offen und nennt auch Unfall und Verbrechen.
 5 Allein stark: ja, kein Teil davor oder danach, kein Hinweis auf eine lange Doku.
 Vorbild: D. B. Cooper kurz | Muster: bekannter Name verschwindet auf einer Reise | neu: Schiff, Jahr, Gegenstände, Uhrzeiten, offenes Ende, Kreis-Schluss.
 
