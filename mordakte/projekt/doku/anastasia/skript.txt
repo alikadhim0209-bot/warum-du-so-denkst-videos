@@ -1,4 +1,4 @@
-// NEU RECHNEN (im Ordner doku): Figuren: FILM=anastasia node mensch/backen.mjs <namen aus anastasia/figuren.js>; dann
+// NEU RECHNEN (im Ordner doku): Figuren: node anastasia/backen_anastasia.mjs a1,a2,a3,a4,a5,a6; python3 anastasia/figuren_mim.py; dann
 // python3 anastasia/plan_bau.py probe && python3 anastasia/ton_bau.py && sh lauf.sh anastasia 2 && sh fertig.sh anastasia anastasia/anna-anderson_OHNE-STIMME.mp4 900
 // FÜNF-PUNKTE-PRÜFUNG (zentrale/viral.md)
 // 1 Beweis: eigenes Mordakte-Muster „16 Minuten, 4 Tote“ (lang, 2.830 Aufrufe): belegte Zahl + Widerspruch. Hier: 32 Jahre vor Gericht, 0 Papiere.
