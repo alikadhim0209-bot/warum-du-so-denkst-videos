@@ -73,3 +73,6 @@ Gilt für waschanlage, hallenbad, keller und ferienwohnung. Fertige Beispiele: a
 - Ein Befehl wie `gondel-fertig.sh vorschau|ende`, der neue Aufnahmen selbst merkt, die Wortzeiten nachmisst und Mund, Untertitel, Schnitte und Geräusche mitrückt. Dann geht die Endfassung später ohne Handarbeit.
 - Stimmen, Geräusche und jede Fassung mit Ton gehören nie in ein öffentliches Repo. Die Vorschau bleibt im Chat des Helfers.
 - Ins Repo kommen: Programme, Plan, Wortzeiten, Ablauf (`was-waehlst-du/buecher/<name>-ablauf.md`) und ein kleiner Bilderbogen ohne Ton (`was-waehlst-du/testbilder/<name>/vorschau-bogen.jpg`, unter 400 KB).
+
+## Für den nächsten neuen Film (Zentrale, 2.1.2027)
+Im privaten Repo `Claude-AI` (Zweig `claude/bold-cerf-z1u105`) den Abschnitt „Regen-Straße und Nacht-Kampf“ in `zentrale/welt3d.md` lesen. Für Horror passen: wenig, gezieltes Licht, Rauch, Regenringe, Schatten direkt unter Füßen und Dingen, kurz Tropfen auf der Linse. Nur bei neuen Filmen, fertige bleiben, wie sie sind.
