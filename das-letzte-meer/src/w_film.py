@@ -101,7 +101,7 @@ class Film:
     def welt(s):
         gelaende(); ru,sp_,L=wrack(); s.rumpf=[ru,sp_]; s.dach=L; [setattr(o,'location',m) for o,m in L]; s.kopie=[]
         for o in [ru,sp_]+[o for o,_ in L]: q=o.copy(); bpy.context.scene.collection.objects.link(q); q.location=Vector(o.location)+W1; q.name='KopieW_'+o.name; s.kopie.append(q)
-        s.gasse=gasse(); s.kalb=Kalb(); s.kw=leer('KalbWurzel'); s.kw.location=KV; s.KT=[o for o in s.kalb.alle if o.parent is None]+[s.kalb.ab,s.kalb.LL]; s.mast=Mast(); s.mast.setze(0)
+        s.gasse=gasse(); s.kalb=Kalb(); s.kw=leer('KalbWurzel'); s.kw.location=KV; s.KT=[o for o in s.kalb.alle if o.parent is None]+[s.kalb.ab,s.kalb.LL]; s.kalb.heben=-.07; s.kalb.form(); s.mast=Mast(); s.mast.neu(s.kalb,KV); s.kalb.heben=0.; s.kalb.form(); s.mast.setze(0)
         P=s.spitze('r',h(2.58),.85); s.pfahl=Pfahl(P.x,P.y,max(1.0,min(1.9,P.z))); print('PFAHL',P,flush=True)
         s.segel=[(segel_gasse(61.),lambda T:T<9.),(segel_aussen(),lambda T:9.5<T<56),(segel_wand('WSegelI',1.2,lambda z:-profil(.5,2)[0]-3.55+.28*z,2.0,2.3,1.25,'dunkel',1),lambda T:22<T<59.9)]; s.fl=flagge(); s.segel.append((s.fl,lambda T:50<T<56.5))
         rk=toon('Fels','#4b4a5f','#23243f','#0f1026',brush=.25,brush_scale=2,rim=.4,line_id=.12); r=random.Random(4);
@@ -151,7 +151,7 @@ class Film:
         while T<23.4: d(T,V(1.2+q.uniform(-1.15,1.15),4.6,q.uniform(.05,.30)),(q.uniform(-.8,.8),q.uniform(2.,5.)*(1-.6*th(T,22.5,23.4)),q.uniform(.0,.55)),q.uniform(.07,.20),q.uniform(.4,.8)); T+=.016          # der Ruf blaest Staub aus dem Eingang
         for T0,n,g in((22.45,20,.06),(30.0,16,.05),(42.8,26,.07),(49.7,14,.05),(51.2,34,.08)):                                                  # Staub rieselt aus den Planken
             for _ in range(n): x=q.uniform(-5,7.5); u=q.uniform(.12,.88); y,z=profil(u,x,.3); s.st_.dazu(h(T0+q.uniform(0,.5)),V(x,y,z),(0,0,-q.uniform(.4,1.4)),g*q.uniform(.7,1.6),q.uniform(.8,1.5))
-        S(h(43.55),V(-.3,.1,.1),16,2.6,.30,.8,.5,1.,1.2); S(h(43.28),V(1.5,1.6,.1),8,1.6,.2,.6,.5)
+        S(h(43.60),V(-.95,-.6,.1),16,2.6,.30,.8,.5,1.,1.2); S(h(43.28),V(1.5,1.6,.1),8,1.6,.2,.6,.5)
         # Atem des Kalbs
         s.kalb.setze(0.); BL=KV+s.kalb.ort(.195,0.); s.BL=BL
         T=49.55
@@ -199,6 +199,9 @@ class Film:
         K=[(30.8,4.,-4.),(31.6,-6.,6.),(33.2,-10.,8.),(37.,6.,4.),(41.,16.,10.),(43.,20.,8.),(44.5,-4.,10.),(47.,0.,14.),(50.,-6.,12.),(51.2,0.,20.),(56.,24.,8.),(61.,28.,4.)]; z=[k[0] for k in K]; bl=(float(np.interp(T,z,[k[1] for k in K]))+1.5*ruhe(T*1.3,11),float(np.interp(T,z,[k[2] for k in K]))+1.2*ruhe(T*1.1,12))
         front=-1.+misch(T,[(46.85,0.),(47.4,1.0),(48.6,2.4),(49.6,4.6),(50.6,8.8),(61,8.8)]); hell=1.+1.3*math.exp(-((T-49.7)/.5)**2)+1.6*nach(T,51.15,1.2)+.15*math.sin(T*2.2); li=.22+.06*math.sin(T*1.1)+.55*an_aus(T,30.8,31.6,37,39)+1.3*th(T,48.,50.5)*(1+.1*math.sin(T*2.6)); li*=1-.8*th(T,58.6,60.)
         mu=.05*max(0,math.sin(T*1.35))*th(T,31,32)+.10*an_aus(T,31.2,31.5,32.1,32.6)+.20*math.exp(-((T-49.65)/.3)**2)+.12*an_aus(T,50.9,51.1,52.,52.6)+.06*an_aus(T,56.7,57.,58.2,58.8); kopf=2.5*an_aus(T,31.1,31.7,35,37)+9.*an_aus(T,50.7,51.3,57.,58.6)+6.*th(T,49.2,50.)+.5*ruhe(T,13); knick=6.*an_aus(T,44.5,46,50,51)+7*th(T,53,55); froh=.8*an_aus(T,47.2,48.,49.,49.6)+.55*th(T,53.,54.5)
+        zu=math.exp(-((T-41.15)/.10)**2)+.8*math.exp(-((T-41.42)/.08)**2)+1.1*math.exp(-((T-41.85)/.13)**2); frei_=max(0.,T-42.745); s.kalb.stiel=float(T>37.)
+        s.kalb.heben=(-.07+.022*zu*math.sin(T*47) if T<42.745 else misch(T,[(42.745,-.07),(42.95,-.10),(43.55,.09),(44.1,.05),(45.2,0.)])) if T>40.35 else 0.
+        s.kalb.druck=(*s.mast.achse(KV),1.-min(1.,frei_/.35)) if 40.35<T<43.2 else None; kopf+=3.*zu*math.sin(T*31)*(T>40.35)+7.*an_aus(T,42.9,43.6,44.2,45.2); mu+=.09*an_aus(T,43.1,43.5,43.9,44.6); atem+=2.2*math.exp(-((T-43.55)/.35)**2)-1.0*math.exp(-((T-44.5)/.40)**2)
         s.kalb.setze(T,atem=atem,kopf=kopf,mund=mu,knick=knick,auf=auf,blick=bl,front=front,hell=hell,licht=li,flosse=.5+.5*math.sin(T*.9)+1.5*an_aus(T,50.8,51.2,52,53),pupille=misch(T,[(31.,1.15),(32.,.70),(34.,.95),(42.,.72),(44.,1.05),(50.,1.25),(61.,1.2)]),froh=froh)
         for o in s.KT:                                                             # Kalb liegt an seinem Platz im Wrack
             if o.type=='MESH' and o.name.startswith(('KalbLid','KalbStiel')) or o is s.kalb.o: o.matrix_world=T_(*KV)
@@ -216,7 +219,7 @@ class Film:
         s.kalb.LL.hide_render=not innen; [sicht(o,innen) for o in s.mast.teile]
         if innen: s.kalb_setzen(T)
         for tu,f in s.segel: sicht(tu.o,f(T)); f(T) and tu.setze(T)
-        sicht(s.fl.st,50<T<56.5); s.pfahl.setze(t-h(2.58)); sicht(s.pfahl.u,T<9); sicht(s.pfahl.o,T<9); s.mast.setze(t-h(42.745),.012*math.sin(T*1.35)*(T<42.7)+.03*an_aus(T,41.7,42.,42.5,42.7)*math.sin(T*30))
+        sicht(s.fl.st,50<T<56.5); s.pfahl.setze(t-h(2.58)); sicht(s.pfahl.u,T<9); sicht(s.pfahl.o,T<9); s.mast.setze(t-h(42.745),auf=s.kalb.P,KV=KV,hub=0.) if T>40.35 else s.mast.setze(t-h(42.745),.012*math.sin(T*1.35)*(T<42.7)+.03*an_aus(T,41.7,42.,42.5,42.7)*math.sin(T*30))
         # Dachbretter fliegen weg
         for k,((o,m),(v,ax,w)) in enumerate(zip(s.dach,s.flug)):
             u=t-h(51.27)-.004*k; sicht(o,T>9.3)
@@ -225,27 +228,29 @@ class Film:
         for sp,q in((s.sm,'r'),(s.ss,'l')): s.spur(sp,q,t,T)
         s.eimer_wasser(i,T,t); s.leute_setzen(T)
         # Wasser aus dem Eimer auf die Stirn
+        s.gj=None
         an=an_aus(T,46.72,46.95,48.95,49.35)
         if an>.02:
             lip=s.EM@V(0,-ER+.01,EH-.005) if 1 else None; L4=[s.EM@V(math.cos(a)*(ER-.012),math.sin(a)*(ER-.012),EH-.004) for a in np.linspace(0,2*math.pi,32,endpoint=False)]; lip=min(L4,key=lambda p:p.z); z=s.giess_ziel(); tf=math.sqrt(max(.02,2*(lip.z-z.z+.02)/9.81)); u_=min(1.,(T-46.72)/.28); K=[]
             for u in np.linspace(0,1,18)*u_: K.append(V(lip.x+(z.x-lip.x)*u,lip.y+(z.y-lip.y)*u,lip.z-(lip.z-z.z)*u*u))
-            s.guss.setze(K,.055*an*(1+.06*math.sin(T*40)),c,T,.16,.006,(9,14),26.,lambda u:.9+.35*u-.45*math.sin(math.pi*u))
+            s.gj=dict(an=an,u=u_,K=[list(q) for q in K],haut=[list(KV+s.kalb.ort(.208+.012*math.sin(j*.9),a)+s.kalb.normal(.208,a)*.02) for j,a in enumerate(np.linspace(1.40,2.25,10))],n=list(s.kalb.normal(*s.kalb.G0))); s.guss.aus()
+            if not weich(T): s.guss.setze(K,.055*an*(1+.06*math.sin(T*40)),c,T,.16,.006,(9,14),26.,lambda u:.9+.35*u-.45*math.sin(math.pi*u))
         else: s.guss.aus()
         # Fontaene
         an=an_aus(T,51.18,51.24,53.3,54.5)
-        if an>.02:
+        if an>.02 and not weich(T):
             H_=11.5*min(1.,(t-h(51.18))/.55)**.8*(1-.72*th(T,52.8,54.5)); s.saeule.setze(s.BL,H_,.60*an,t)
         else: s.saeule.aus()
         # Lichtschnitt am Mast
         if 42.70<T<42.98: u=(T-42.70)/.28; M_=WT.MASTP; s.hieb.setze([M_+V(.25,.15,1.0).lerp(V(-.15,-.1,-.9),x) for x in np.linspace(0,min(1,u*4),10)],.10*(1-u)**1.5,c,T,.2,.04,(17,23),20.,lambda v:math.sin(math.pi*min(1,max(.02,v)))**.4)
         else: s.hieb.aus()
         bes=set()
-        for a,p,r,b,k,art in((2.58,s.pfahl.p+V(0,0,s.pfahl.zs),.9,.10,0,1),(11.47,WT.HL+V(0,0,.05),3.0,.45,1,0),(42.745,WT.MASTP,1.9,.22,0,1),(49.66,s.BL+V(0,0,.1),1.0,.10,2,0),(51.24,V(5.1,-.95,5.4),3.6,.5,2,0)):
+        for a,p,r,b,k,art in((2.58,s.pfahl.p+V(0,0,s.pfahl.zs),.9,.10,0,1),(42.745,WT.MASTP,1.9,.22,0,1),(49.66,s.BL+V(0,0,.1),1.0,.10,2,0),(51.24,V(5.1,-.95,5.4),3.6,.5,2,0)):
             u=(T-a)/.45
             if 0<u<1: Mr=T_(*p)@(Matrix.Rotation(math.pi/2,4,'X') if not art else (p-c).to_track_quat('Y','Z').to_matrix().to_4x4()); s.rg[k].setze(Mr,.12+r*raus(u),b*(1-u)*(1. if art else .25),.05,T); bes.add(k)
         for k,x in enumerate(s.rg): x.aus() if k not in bes else None
         s.tr1.setze(V(5.1,-.95,5.3),t-h(51.25),5.,8.,1.2); s.tr2.setze(s.pfahl.p+V(0,0,s.pfahl.zs),t-h(2.58),2.2,2.6,.12) if T<8 else None; s.tr3.setze(WT.MASTP,t-h(42.745),3.,3.4,.16) if 42<T<59 else None; s.fu.setze(t,c)
-        for x in(s.st_,s.wa,s.gi): x.setze(t)
+        for x in(s.st_,s.wa,s.gi): x.setze(t if not weich(T) or (x is s.wa and not 46.<T<55.) else -99.)
         K0=s.H.kern_; s.LK.location=K0-(K0-c).normalized()*.5; s.LK.data.energy=misch(T,[(0,20.),(2.4,34.),(4.,18.),(10.,30.),(11.5,46.),(13.5,22.),(15.5,14.),(24,14.),(26.8,30.),(30.,32.),(31.9,46.),(34.,26.),(36.,12.),(42.,30.),(42.7,70.),(44.,14.),(47.,7.),(56.,10.),(61,20.)]); s.LX.data.energy=0
         for a,p,f,e,d in((2.58,s.pfahl.p+V(.2,-.4,s.pfahl.zs+.2),'#cdd8ff',90,.25),(11.47,WT.HL+V(0,.6,1.2),'#ffd9a0',90,.25),(42.74,WT.MASTP+V(.3,.3,.3),'#dfe6ff',260,.3),(49.6,KV+V(1.6,1.2,2.2),'#8fe8ff',260,1.0),(51.2,V(5.1,.2,4.2),'#a8f0ff',900,1.2)):
             if a<=T<a+d: s.LX.location=p; s.LX.data.color=rgb(f); s.LX.data.energy=e*nach(T,a,d)
@@ -255,10 +260,10 @@ class Film:
         """Fuellung, Neigung durch Beschleunigung, Blase in der Luft"""
         k=i+VB; M=s.EM; a=max(0,min(1,(T-s.KL0)/(s.KL1-s.KL0))); luft=s.KL0<T<s.KL1; voll=.72
         if luft: voll=.16
-        voll=voll*misch(T,[(46.7,1.),(47.6,.55),(49.0,0.),(61,0.)]) if T<55. else .74*misch(T,[(55.1,0.),(57.2,1.),(61,1.)])
+        voll=voll*misch(T,[(46.7,1.),(47.6,.55),(49.0,0.),(61,0.)]) if T<55. else misch(T,[(55.1,0.),(56.8,.60),(58.3,.97),(58.8,.95),(59.6,.74),(61,.74)])
         f=lambda q: s.BN.B[q] if 0 else None; R=M.to_3x3(); lot=R.transposed()@V(0,0,1)                       # Wasser bleibt waagrecht, auch wenn der Eimer kippt
         b=s._ort(s.ON,t+.06)-2*s._ort(s.ON,t)+s._ort(s.ON,t-.06); b=b/(.06**2); g=R.transposed()@(V(0,0,9.81)+V(b.x,b.y,0)*.35); n=(lot*.5+g.normalized()*.5); gx,gy=-n.x/max(.15,n.z),-n.y/max(.15,n.z); w=.28*min(1.,Vector((b.x,b.y,0)).length/25)+.9*nach(T,2.5,.7)+1.2*nach(T,7.1,.8)+.8*nach(T,11.,.9)+.6*an_aus(T,55.2,55.6,57.,57.6); gx+=.10*w*math.sin(T*9); gy+=.10*w*math.cos(T*8)
-        s.E.setze(M,(max(-2.,min(2.,gx)),max(-2.,min(2.,gy))),voll,T,min(1.,w))
+        s.voll=voll; s.E.setze(M,(max(-2.,min(2.,gx)),max(-2.,min(2.,gy))),voll,T,min(1.,w))
         weg(s.blase,not luft); L_=[]
         if luft:
             if not hasattr(s,'kb'): s.kb=(s.eimer_t(s.KL0)@V(0,0,EH),s.eimer_t(s.KL1)@V(0,0,EH-.05)); s.BN.pose(s.m.p,k); s.m.p.apply()
@@ -363,6 +368,8 @@ def stoff():
     C=dict(np.load(STOFF))
     if len(C['_F'])!=NB or abs(C['_F']-F).max()>.02: print('STOFF PASST NICHT',flush=True)
     return C
+WEICH=((10.,13.),(24.,27.),(37.,60.2))                                            # dort malt w_post.py Staub, Gischt, Guss und Fontaene (weich, mit Tiefe)
+weich=lambda T: any(a<=T<b for a,b in WEICH)
 def sparen_bau(s):
     """Koepfe der Leute grob fuer die Ferne; was nicht im Bild ist, wird je Bild ausgeblendet"""
     s.stein=[(o,o.matrix_world.translation.copy(),max(o.dimensions)*.6+.1) for o in bpy.data.objects if o.type=='MESH' and o.name.startswith('Fels')]; s.weg_=[]
@@ -383,8 +390,8 @@ def render(idx,res=RES,smp=SMP,out=None,s=None):
     for i in idx:
         dst=f'{out or EX}/{i:04d}'
         if os.path.exists(dst+'.json') and not out: continue
-        t0=time.time(); o,b,li=s.setze(i,C,sc); sparen(s,o,b,li); s.dop.folgen(); t1=time.time(); sc.render.filepath=dst+'.exr'; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); (R,f),cp=cam_info(sc.camera,sc); T=float(TT[i])
-        json.dump(dict(R=R.tolist(),f=f/res[1],p=cp.tolist(),t=T,tau=float(F[i]),i=i,held=list(s.O[i+VB]),nio=list(s.ortn(float(F[i])))),open(dst+'.json','w')); sp=int(open('/proc/self/statm').read().split()[1])*4096/1e9; print(f'R {i} T{T:.2f} {time.time()-t0:.1f}s bau {t1-t0:.1f} speicher {sp:.2f}',flush=True)
+        t0=time.time(); [setattr(x,'hide_render',False) for x in s.weg_]; s.weg_=[]; o,b,li=s.setze(i,C,sc); sparen(s,o,b,li); s.dop.folgen(); t1=time.time(); sc.render.filepath=dst+'.exr'; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); (R,f),cp=cam_info(sc.camera,sc); T=float(TT[i])
+        json.dump(dict(R=R.tolist(),f=f/res[1],p=cp.tolist(),t=T,tau=float(F[i]),i=i,held=list(s.O[i+VB]),nio=list(s.ortn(float(F[i]))),guss=s.gj,bl=list(s.BL),eimer=[list(r) for r in s.EM],voll=s.voll),open(dst+'.json','w')); sp=int(open('/proc/self/statm').read().split()[1])*4096/1e9; print(f'R {i} T{T:.2f} {time.time()-t0:.1f}s bau {t1-t0:.1f} speicher {sp:.2f}',flush=True)
         if not out and sp>6.3: print('NEUSTART wegen Speicher',flush=True); break
 I_=lambda x:[int(np.argmin(np.abs(TT-float(q)))) for q in x.split(',')]
 if __name__=='__main__':
@@ -394,7 +401,7 @@ if __name__=='__main__':
     if m=='test': os.makedirs(EX+'/t',exist_ok=True); render(I_(sys.argv[2]),(540,960),3,EX+'/t')
     if m=='fein': os.makedirs(EX+'/g',exist_ok=True); render(I_(sys.argv[2]),RES,SMP,EX+'/g')
     if m=='render':
-        I=[i for i in range(NB) if not os.path.exists(f'{EX}/{i:04d}.json')]; kl=lambda i: 0 if i%6==0 else 1 if i%6==3 else 2; I.sort(key=(lambda i:(kl(i),-i)) if sys.argv[2]=='rueck' else (lambda i:(kl(i),i)))
+        frei=[tuple(map(float,z.split())) for z in open(EX+'/FREI')] if os.path.exists(EX+'/FREI') else [(0,99)]; I=[i for i in range(NB) if not os.path.exists(f'{EX}/{i:04d}.json') and any(a<=i/30<b for a,b in frei)]; kl=lambda i: 0 if i%6==0 else 1 if i%6==3 else 2; I.sort(key=(lambda i:(kl(i),-i)) if sys.argv[2]=='rueck' else (lambda i:(kl(i),i)))
         if I: render(I[:int(sys.argv[3]) if len(sys.argv)>3 else 28])
     if m=='plan':
         A=WT.ablauf(Held().p,'h'); AN=WT.ablauf(nio().p,'n'); K=WT.KameraW(A,AN); ob=lambda A_,k: np.array([np.array(Matrix(A_.rig[min(A_.n-1,int(round(f*HZ)))].tolist())@V(0,0,1))-np.array((0,0,k)) for f in F]); R_=[];p_=[];f_=[]; render_setup(RES,1)

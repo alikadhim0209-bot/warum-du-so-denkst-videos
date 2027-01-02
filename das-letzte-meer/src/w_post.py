@@ -2,9 +2,9 @@
 import sys,os,json,math,numpy as np,cv2
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import k2_himmel; MOND=np.array((0,1,.46)); MOND=MOND/np.linalg.norm(MOND)
-import post, k2_post as K
+import post, k2_post as K, w_nass as NA_
 from skygen import hexv
-WD=K.WD; EX=WD+'/exr_w'; FR=WD+'/fr_w'; os.makedirs(FR,exist_ok=True); FPS=30; ZN=WD+'/w_kamera.npz'
+WD=K.WD; EX=WD+'/exr_w'; FR=WD+'/fr_w'; os.makedirs(FR,exist_ok=True); FPS=30; ZN=WD+('/w_kamera_t.npz' if os.path.exists(WD+'/w_kamera_t.npz') else '/w_kamera.npz')
 Z=dict(np.load(ZN)) if os.path.exists(ZN) else None; NB=len(Z['tau']) if Z else 0
 if Z: K.Z=Z; K.NB=NB
 W_=json.load(open(WD+'/w_warp.json')) if os.path.exists(WD+'/w_warp.json') else None
@@ -110,6 +110,7 @@ def do(i,out,res=(1080,1920),d=EX):
     b=f'{d}/{i:04d}'; J=json.load(open(b+'.json')); P,(zo,dx,dy),S=look(i); w,h=res; P['res']=res; tr=P.pop('treffer',0); post.sky_plate=lambda *a: None; post.sky_view=lambda _,h_,w_,cam,**k: himmel(h_,w_,cam,S)
     P['skyp']={}; P['korn1']=1; im=post.finish(b+'.exr',WD,(np.array(J['R']),J['f']),np.array(J['p']),P,S['T']); _,a,z,_,_=post.read_exr(b+'.exr')
     if Z and 0<i<NB-1: im=wischen(im,i,z,a)
+    im=NA_.nass(im,z,a,(np.array(J['R']),J['f']*h),np.array(J['p']),J,S['T'])
     g=strahlen(h,w,(np.array(J['R']),J['f']*h),np.array(J['p']),z,a,S['t'])
     if g is not None: im=(np.clip(1-(1-im/255.)*(1-g[...,None]*np.array((1.,.80,.66),np.float32)),0,1)*255).astype(np.uint8)
     im=regen(im,z,a,(np.array(J['R']),J['f']*h),np.array(J['p']),S['T'],S['t'])

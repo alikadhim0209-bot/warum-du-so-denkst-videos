@@ -28,14 +28,15 @@ class Kalb:
         # Flosse vorn, Schwanzflosse, Laterne, Rueckenhoecker
         s.fl=s.flosse('KalbFlosse',1.25,.50,s.haut); s.fl2=s.flosse('KalbSchwanzA',1.15,.46,s.haut); s.fl3=s.flosse('KalbSchwanzB',1.15,.46,s.haut)
         s.st=mesh_ob('KalbStiel',[(0,0,-90)]*(20*9),[(i*9+j,i*9+(j+1)%9,(i+1)*9+(j+1)%9,(i+1)*9+j) for i in range(19) for j in range(9)]); s.st.data.materials.append(s.haut); attr(s.st,'rest',np.random.RandomState(1).rand(180,3),'FLOAT_VECTOR'); attr(s.st,'weite',np.zeros(180)+1.0); outline(s.st,.007)
-        s.lmat=leuchtstoff('KalbLicht','#8ff4e4',1.5); s.la=uvkugel('KalbLaterne',.115,24,16); s.la.data.materials.append(s.lmat); outline(s.la,.008); s.LL=punktlicht('KalbSchein','#7fe8dc',.25); s.LL.data.use_shadow=False
+        s.stm=toon('KalbStielM','#9aa6e0','#5560a0','#2c3468',brush=.05,brush_scale=8,rim=.6,line_id=.56); s.lmat=leuchtstoff('KalbLicht','#8ff4e4',1.5); s.la=uvkugel('KalbLaterne',.115,24,16); s.la.data.materials.append(s.lmat); outline(s.la,.008); s.LL=punktlicht('KalbSchein','#7fe8dc',.25); s.LL.data.use_shadow=False
         s.ho=[]; hm=toon('KalbHoecker','#6a6e92','#33365c','#171a36',brush=.2,brush_scale=8,rim=.5,line_id=.58)
         for u in(.20,.28,.36,.44,.52,.60,.68): o=dreh('KalbHoecker',[(.075*(1.15-u*.6),-.04),(.068*(1.15-u*.6),.03),(.045*(1.15-u*.6),.10*(1.2-u*.5)),(.016,.15*(1.2-u*.5)),(.002,.16*(1.2-u*.5))],hm,14); store_rest(o); outline(o,.006); s.ho.append((o,u))
         s.alle=[s.o,me,s.lo,s.lu,s.fl,s.fl2,s.fl3,s.st,s.la]+[o for o,_ in s.ho]; s.setze(0.)
     # ---- Form
+    heben=0.; druck=None; stiel=0.
     def form(s,atem=0.,kopf=0.,mund=0.,knick=0.):
         """atem -1..1, kopf = Kopf heben in Grad, mund = Oeffnung in Metern, knick = Kopf zum Betrachter drehen in Grad"""
-        U=s.U; k=1+.030*atem*sst_(U,.16,.34)*(1-sst_(U,.55,.75)); b,h_=s.B*k,s.H*k; cz=s.H*.90*.985; z=cz+s.cz*h_; y=s.cy*b; x=(UA*0+.405-U)*LAENGE*1.
+        U=s.U; k=1+.030*atem*sst_(U,.16,.34)*(1-sst_(U,.55,.75)); q_=1+s.heben*sst_(U,.25,.45)*(1-sst_(U,.75,.95)); b,h_=s.B*k,s.H*k*q_; cz=s.H*q_*.90*.985; z=cz+s.cz*h_; y=s.cy*b; x=(UA*0+.405-U)*LAENGE*1.
         g=s.ende*np.exp(-(s.dm/.035)**2)*.050; lip=s.ende*np.exp(-((np.abs(s.dm)-.075)/.045)**2)*.022; n_y,n_z=s.cy/np.maximum(.3,b),s.cz/np.maximum(.3,h_); l=np.hypot(n_y,n_z)+1e-6; n_y,n_z=n_y/l,n_z/l
         f=sst_(s.seite,1.95,2.15)*sst_(U,.035,.09)*(1-sst_(U,.36,.50)); rill=-.022*f*(.5+.5*np.cos(s.seite*46))                      # Kehlfurchen
         q=lip-g+rill+.010*np.sin(U*31+1.3*np.cos(s.A*3))*sst_(U,.3,.5)*(1-sst_(U,.8,.95))
@@ -46,6 +47,8 @@ class Kalb:
         P=np.stack([x,y,z],-1)
         if kopf or knick:
             p=np.array([(.405-.36)*LAENGE,0,.55]); w=1-sst_(U,.16,.40); a=np.radians(kopf)*w; dx,dz=P[...,0]-p[0],P[...,2]-p[2]; P[...,0]=p[0]+dx*np.cos(a)-dz*np.sin(a); P[...,2]=p[2]+dx*np.sin(a)+dz*np.cos(a); a=np.radians(knick)*w; dx,dy=P[...,0]-p[0],P[...,1]-p[1]; P[...,0]=p[0]+dx*np.cos(a)-dy*np.sin(a); P[...,1]=p[1]+dx*np.sin(a)+dy*np.cos(a)
+        if s.druck:                                                                  # Mast drueckt die Haut ein: weiche Mulde, daneben leichte Wuelste
+            p,d,r,k_=s.druck; g=(P[...,1]-p[1])/d[1]; xa,za=p[0]+d[0]*g,p[2]+d[2]*g; dh=(P[...,0]-xa)*abs(d[1]); ob=sst_(-s.seite,-1.75,-1.05)*k_; z_=P[...,2]-ob*.11*np.exp(-(dh/.30)**2)+ob*.045*np.exp(-((np.abs(dh)-.48)/.14)**2); kap=za-np.sqrt(np.maximum(r*r-dh*dh,0))-.004; P[...,2]=np.where((np.abs(dh)<r)&(ob>.02),np.minimum(z_,kap),z_)
         P[...,2]=np.maximum(P[...,2],.012+.02*0); s.P=P
         return np.concatenate([P.reshape(-1,3),P[0].mean(0)[None]+np.array([[.03,0,0]]),P[-1].mean(0)[None]])
     def _ij(s,u,a): i=np.argmin(np.abs(s.U[:,0]-u)); j=int(round(a/(2*np.pi)*s.nv))%s.nv; return i,j
@@ -109,8 +112,8 @@ class Kalb:
         for i in range(20): u=i/19; K.append(a-d*.06+Vector((.62*u**1.9+.10*u,.16*u+sw*u*u,H_*math.sin(u*2.15))))
         V_=[]
         for i,q in enumerate(K):
-            T_d=(K[min(19,i+1)]-K[max(0,i-1)]).normalized(); x=T_d.cross(Vector((0,1,0))).normalized(); y=T_d.cross(x); r=.050*(1-i/19)**.8+.017; V_+=[q+x*math.cos(2*math.pi*j/9)*r+y*math.sin(2*math.pi*j/9)*r for j in range(9)]
-        netz(s.st,V_); e=K[-1]+Vector((0,0,-.085)); s.la.matrix_world=T_(*e)@Matrix.Scale(1+.10*licht,4); s.LL.location=e+Vector((.1,.5,0)); s.LL.data.energy=26*licht; [setattr(x.inputs[1],'default_value',.35+1.25*licht) for x in s.lmat.node_tree.nodes if x.type=='EMISSION']; s.lat=e
+            T_d=(K[min(19,i+1)]-K[max(0,i-1)]).normalized(); x=T_d.cross(Vector((0,1,0))).normalized(); y=T_d.cross(x); r=.050*(1-i/19)**.8+.017+.016*s.stiel*(i/19); V_+=[q+x*math.cos(2*math.pi*j/9)*r+y*math.sin(2*math.pi*j/9)*r for j in range(9)]
+        s.st.data.materials[0]=s.stm if s.stiel else s.haut; netz(s.st,V_); e=K[-1]+Vector((0,0,-.085)); s.la.matrix_world=T_(*e)@Matrix.Scale(1+.10*licht,4); s.LL.location=e+Vector((.1,.5,0)); s.LL.data.energy=26*licht; [setattr(x.inputs[1],'default_value',.35+1.25*licht) for x in s.lmat.node_tree.nodes if x.type=='EMISSION']; s.lat=e
         for o,u in s.ho: p=s.ort(u,0.); q=s.normal(u,0.); o.matrix_world=T_(*p)@Vector((0,0,1)).rotation_difference((q+Vector((-.45,0,0))).normalized()).to_matrix().to_4x4()
 def uvkugel(name,r,n=32,m=20):
     V_=[(0,0,r)]; F=[]

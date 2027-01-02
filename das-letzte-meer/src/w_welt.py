@@ -118,8 +118,21 @@ class Mast:
             for zz in([.09] if a==0 else [.42,.70]): e=dreh('MastReif',[(r*.93,zz*s.L-.05),(r*1.06,zz*s.L-.05),(r*1.06,zz*s.L+.05),(r*.93,zz*s.L+.05)],ei,18); store_rest(e); E.append(e)
             o=join([o]+E,nm); at=o.data.attributes.new('ton','FLOAT','POINT'); at.data.foreach_set('value',np.full(len(o.data.vertices),.6,np.float32)); fix_normals(o); outline(o,.007); s.teile.append(o)
         s.M0=T_(*s.B)@V(0,0,1).rotation_difference((s.A-s.B).normalized()).to_matrix().to_4x4(); s.C=s.B.lerp(s.A,s.k)
-    def setze(s,t,hub=0.):
+    def neu(s,kalb,KV):
+        """ab 40.35: Mast liegt wirklich quer auf dem Ruecken (Kalb dabei in seiner niedergedrueckten Form)"""
+        W=kalb.P+np.array(KV); s.Q=V(2.3,-1.25,0); m=(np.abs(W[...,0]-2.3)<.12)&(np.abs(W[...,1]+1.25)<.12); s.Q.z=float(W[...,2][m].max())+s.R_(.5)-.10; s.d=(s.Q-s.B).normalized(); s.M1=T_(*s.B)@V(0,0,1).rotation_difference(s.d).to_matrix().to_4x4(); s.sc=(s.Q-s.B).length-s.k*s.L
+    def R_(s,u): return .135*(1-.16*u)
+    def achse(s,KV): return np.array(s.Q-KV),np.array(s.d),s.R_(.5)
+    def rollen(s,t,P,KV):
+        """oberes Stueck rollt ueber den Schwanz vom Ruecken, faellt auf den Boden und wippt aus"""
+        u=max(0.,min(1.,(t-.05)/0.655)); e=.35*u*u+.65*u**3 if u<1 else 1.; xc=2.3-3.25*e; m0=-s.d.z/s.d.y; m=m0*(1-min(1.,e*1.25))**1.0; nx=(s.d.x/s.d.y)*(1-min(1.,e*1.5))-.05*e; dy=-1.; d=V(-nx,-1.,m).normalized(); r=s.R_(.5); W=P.reshape(-1,3)+np.array(KV); g=(W[:,1]+1.25)/d.y; dh=(W[:,0]-(xc+d.x*g))*abs(d.y); w=(np.abs(dh)<r)&(g>-s.sc)&(g<s.L*(1-s.k)-s.sc)
+        z=max(r+.0+max(0.,d.z*s.sc),float((W[w,2]+np.sqrt(r*r-dh[w]**2)-d.z*g[w]).max())-.10*max(0.,1-e*9) if w.any() else 0.); k=t-0.705; z+=.09*math.exp(-k*5)*abs(math.sin(k*8.5)) if k>0 else 0.
+        c=V(xc,-1.25,z)-d*s.sc; q=V(0,0,1).rotation_difference(d).to_matrix().to_4x4(); return T_(*c)@q@Matrix.Rotation((2.3-xc)/r,4,'Z')@T_(0,0,-s.k*s.L)
+    def setze(s,t,hub=0.,auf=None,KV=None):
         u,o=s.teile
+        if auf is not None:
+            if t<=0: M=T_(0,0,hub)@s.M1; u.matrix_world=M; o.matrix_world=M; return
+            a=min(1,t/.55); w=a*a; el=math.asin(s.d.z); u.matrix_world=T_(*(s.B+V(0,0,.10*w)))@Matrix.Rotation(el*w*.93,4,s.d.cross(V(0,0,1)).normalized()*-1)@T_(*(-s.B))@s.M1; o.matrix_world=s.rollen(t,auf,KV); return
         if t<=0: M=T_(0,0,hub)@s.M0; u.matrix_world=s.M0; o.matrix_world=s.M0; return
         # unteres Stueck kippt nach vorn um, oberes schwingt am oberen Ende zur Seite und rutscht vom Ruecken
         a=min(1,t/.55); w=a*a; d=(s.A-s.B).normalized(); ax=V(0,0,1).cross(d).normalized(); el=math.asin(d.z); u.matrix_world=T_(*(s.B+V(0,0,.10*w)))@Matrix.Rotation(el*w*.93,4,d.cross(V(0,0,1)).normalized()*-1)@T_(*(-s.B))@s.M0
