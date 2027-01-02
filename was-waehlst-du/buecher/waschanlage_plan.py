@@ -5,6 +5,7 @@ Ohne waschanlage-zeiten.json sind die Satzlängen GESCHÄTZT (14,5 Zeichen je Se
 import json, os, re, sys
 TEMPO, LUFT = 14.5, .25
 DAUER = {}
+MIND = {1:1.86, 8:3.4, 20:3.6}  # so lange braucht das Bild mindestens (Hakenschrift, drei Wischzüge, Blick nach oben), auch wenn der Satz kürzer ist
 ZEITEN = {}  # echte Wortzeiten: waschanlage-zeiten.json, Aufbau wie gondel-zeiten-beispiel.json
 # Einstellung: Vorlauf, Nachlauf, Größe, Zeilen (wer, Text, Regie, Überlappung; negativ = Pause davor), Tafel, Bild, Hände/Körper, Gefühl, Anlage im Bild, Geräusch
 E = [
@@ -32,7 +33,7 @@ E = [
  (.5,.7,'halb',[('du','Dann wisch ich dich eben weg.','trotzig, zittrig',0)],'1',
   'Innen, rosiges Licht durch den Schaum auf allen Scheiben. Oben im Bild erscheinen klein drei leere Felder. **Weg 1:** Sie nimmt das Putztuch (Wasserzeichen) und wischt den Abdruck fort. Drei Züge, das Glas ist sauber.',
   'Tuch flach unter vier Fingern, Daumen am Rand. Der Arm kommt aus der Schulter.','wird mutig','Schaum rutscht außen über jede Scheibe','Tuch quietscht über Glas, Schaum knistert dumpf'),
- (2.0,.4,'nah',[('du','Sie kommt mit meinem Atem!','flüstert, erschrocken',0)],'1 abgehakt',
+ (2.4,.4,'nah',[('du','Sie kommt mit meinem Atem!','flüstert, erschrocken',0)],'1 abgehakt',
   'Sie atmet erleichtert aus. Ihr Atem beschlägt die Scheibe, und **im Beschlag steht die Hand wieder da, genau an derselben Stelle.** Daneben eine zweite. Dann eine dritte, dicht neben ihrem Kopf an der Fahrertür. Feld 1 bekommt ein X.',
   'Sie hält sich die Hand vor den Mund, ohne das Gesicht zu verdecken.','Erleichterung kippt in Angst','Schaum läuft außen ab, dahinter rotes Licht','ihr Atem, dann dreimal leise nasse Haut auf Glas'),
  (4.1,0,'weit',[],'–',
@@ -94,6 +95,10 @@ def woerter(s,a,b):  # Pause nach Satzende .28 s, Rest nach Buchstaben
     for x,y,z in zip(W,g,p): o.append(dict(t=x,a=round(t,3),b=round(t+y*k*q,3))); t+=(y*k+z)*q
     return o
 def zeit(s): s=round(s+1e-6,1); return f"{int(s//60)}:{s%60:04.1f}".replace('.',',')
+def schnitte(SZ,ZL):  # Umschnitte INNERHALB einer Einstellung, immer in der Pause zwischen zwei Sätzen: kein Satz läuft über einen Schnitt. Film und Ton lesen sie aus plan.json
+    A={k:a for k,a,_ in SZ}; w=lambda k,n: next(x['a'] for x in ZL[k]['w'] if nur(x['t'])==n)-.05
+    o={6:[1.75],7:[w('anlage1','eins')-A[7]],11:[ZL['anlage2']['a']-.05-A[11],w('du7','und')-A[11]],12:[max(1.3,w('du8','heizung')-A[12])],14:[.95,ZL['du10']['a']-.08-A[14],w('du10','die')-A[14]],16:[2.3],18:[w('anlage3','danach')-A[18]],20:[max(1.3,ZL['navi0']['b']+.05-A[20]),max(1.3,ZL['navi0']['b']+.05-A[20])+1.25]}
+    return {k:[round(x,3) for x in v] for k,v in o.items()}
 def main():
     g=sys.argv; z=g[g.index('--zeiten')+1] if '--zeiten' in g else os.path.join(os.path.dirname(os.path.abspath(__file__)),'waschanlage-zeiten.json')
     if '--zeiten' in g or os.path.exists(z): offen=lies_zeiten(z); print(f'Echte Wortzeiten: {len(ZEITEN)} Sätze'+(f', noch geschätzt: {", ".join(offen)}' if offen else ', vollständig'),file=sys.stderr)
@@ -104,10 +109,10 @@ def main():
             i=n.get(w,0); n[w]=i+1; voll.setdefault(w,[]).append((s,regie))
             t-=ueb; b=t; t+=laenge(w,i,s); ZL[f'{w}{i}']=dict(wer=w,text=s,sz=k,a=round(b,3),b=round(t,3),w=[dict(t=x,a=round(b+p,3),b=round(b+q,3)) for x,p,q in ZEITEN[f'{w}{i}']['w']] if f'{w}{i}' in ZEITEN else woerter(s,b+.05,t-.12)); sp.append(f"**{NAMEN[w]}** ({regie}): {s}")
             D.append(f"- {zeit(b)} **{NAMEN[w]}** ({regie}): {s}")
-        t+=nach; SZ.append([k,round(a,3),round(t,3)]); gr[g]=gr.get(g,0)+t-a
+        t=max(t+nach,a+MIND.get(k,0)); SZ.append([k,round(a,3),round(t,3)]); gr[g]=gr.get(g,0)+t-a
         for h in re.findall(r'\(H(\d)\)',bild): H.setdefault(int(h),[]).append(f"{zeit(a)} (E{k})")
         T.append(f"| {k} | {zeit(a)}–{zeit(t)} | {tafel} | {g} | {bild} | {hand} | {gef} | {anl} | {ton} | {'<br>'.join(sp) or '–'} |")
-    if '--json' in sys.argv: json.dump(dict(fps=30,dauer=round(t,3),szenen=SZ,zeilen=ZL),open(sys.argv[sys.argv.index('--json')+1],'w')); return
+    if '--json' in sys.argv: json.dump(dict(fps=30,dauer=round(t,3),szenen=SZ,zeilen=ZL,schnitte=schnitte(SZ,ZL)),open(sys.argv[sys.argv.index('--json')+1],'w')); return
     tab=["| Nr. | Zeit | Tafel | Größe | Bild | Hände, Körper | Gefühl | Anlage im Bild | Geräusch | Text |","|---|---|---|---|---|---|---|---|---|---|"]+T
     ges=sum(len(s) for L in voll.values() for s,_ in L)
     z=["| Rolle | Sätze (Einstellungen mit Text) | Zeichen |","|---|---|---|"]+[f"| {NAMEN[w]} | {len(L)} | {sum(len(s) for s,_ in L)} |" for w,L in voll.items()]+[f"| **zusammen** | {sum(map(len,voll.values()))} | **{ges}** |"]
