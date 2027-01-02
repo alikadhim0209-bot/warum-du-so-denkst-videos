@@ -1,0 +1,412 @@
+/// Licht aus im Hallenbad. Vergleichsszene: halb ueber, halb unter Wasser. Der Ring trifft die Gestalt, erst dann kommt sie.
+/// Masse in Metern. Daten vorher mit backen.py erzeugen und als target/hb-daten ablegen.
+namespace bloodshot.hallenbad
+
+priv fn v(x: f32, y: f32, z: f32) -> bloodshot.V3 { bloodshot.v3(x, y, z) }
+priv const BILDER: u64 = 240
+priv const BODEN: f32 = -2.7
+
+// ---------- Lesen ----------
+priv struct Leser { daten: Vec<u8>, pos: u64 }
+priv fn u(mut l: Leser) -> u32 {
+    let p = l.pos
+    l.pos = p + 4
+    l.daten[p].to_u32() | (l.daten[p + 1].to_u32() << 8u32) | (l.daten[p + 2].to_u32() << 16u32) | (l.daten[p + 3].to_u32() << 24u32)
+}
+priv fn f(mut l: Leser) -> f32 { std.f32.from_bits(u(mut l)) }
+priv fn v3_(mut l: Leser) -> bloodshot.V3 {
+    let x = f(mut l)
+    let y = f(mut l)
+    let z = f(mut l)
+    v(x, y, z)
+}
+
+// ---------- Figuren: Gewichte mal Knochen, direkt fuer jede Zeit ----------
+priv struct Haut {
+    punkte: Vec<bloodshot.V3>
+    normalen: Vec<bloodshot.V3>
+    gew: Vec<f32>
+    knochen: Vec<f32>
+    zahl: u64
+}
+priv fn bildnr(t_ns: u64) -> f32 { std.f32.clamp(bloodshot.secs(t_ns) * 30.0, 0.0, 239.0) }
+priv fn kn(h: Haut, a0: u64, a1: u64, q: f32, i: u64) -> f32 { h.knochen[a0 + i] + (h.knochen[a1 + i] - h.knochen[a0 + i]) * q }
+impl bloodshot.PatchSource for Haut {
+    fn sample_vertex(h: Haut, index: u64, t_ns: u64) -> bloodshot.PatchVertex {
+        let b = bildnr(t_ns)
+        let b0 = std.f32.floor(b).to_u64()
+        let b1 = if b0 + 1 < BILDER { b0 + 1 } else { b0 }
+        let q = b - b0.to_f32()
+        let p = h.punkte[index]
+        let n = h.normalen[index]
+        let op = v(0.0, 0.0, 0.0)
+        let on = v(0.0, 0.0, 0.0)
+        for k in 0..4 {
+            let w = h.gew[index * 8 + 4 + k]
+            if w > 0.0005 {
+                let j = h.gew[index * 8 + k].to_u64()
+                let a0 = (b0 * h.zahl + j) * 12
+                let a1 = (b1 * h.zahl + j) * 12
+                op = op.add(v(kn(h, a0, a1, q, 0) * p.x + kn(h, a0, a1, q, 1) * p.y + kn(h, a0, a1, q, 2) * p.z + kn(h, a0, a1, q, 3), kn(h, a0, a1, q, 4) * p.x + kn(h, a0, a1, q, 5) * p.y + kn(h, a0, a1, q, 6) * p.z + kn(h, a0, a1, q, 7), kn(h, a0, a1, q, 8) * p.x + kn(h, a0, a1, q, 9) * p.y + kn(h, a0, a1, q, 10) * p.z + kn(h, a0, a1, q, 11)).mul(w))
+                on = on.add(v(kn(h, a0, a1, q, 0) * n.x + kn(h, a0, a1, q, 1) * n.y + kn(h, a0, a1, q, 2) * n.z, kn(h, a0, a1, q, 4) * n.x + kn(h, a0, a1, q, 5) * n.y + kn(h, a0, a1, q, 6) * n.z, kn(h, a0, a1, q, 8) * n.x + kn(h, a0, a1, q, 9) * n.y + kn(h, a0, a1, q, 10) * n.z).mul(w))
+            }
+        }
+        bloodshot.PatchVertex { point: op, normal: on.unit() }
+    }
+}
+priv struct Teil { haut: Haut, netz: bloodshot.DynamicMesh3D }
+priv fn figur(mut g: bloodshot.Geometry3D, move daten: Vec<u8>) -> Vec<Teil> fails { bloodshot.Error } {
+    let l = Leser { daten: move daten, pos: 0 }
+    let teile = u(mut l).to_u64()
+    let zahl = u(mut l).to_u64()
+    let bilder = u(mut l).to_u64()
+    let aus: Vec<Teil> = []
+    for _ in 0..teile {
+        let nv = u(mut l).to_u64()
+        let ni = u(mut l).to_u64()
+        let netz = bloodshot.Mesh3D {}
+        let haut = Haut { punkte: [], normalen: [], gew: [], knochen: [], zahl }
+        for _ in 0..nv {
+            let p = v3_(mut l)
+            let n = v3_(mut l)
+            let a = f(mut l)
+            let b = f(mut l)
+            netz.positions.push(p)
+            netz.normals.push(n)
+            netz.uvs.push(bloodshot.UV3D { u: a, v: b })
+            haut.punkte.push(p)
+            haut.normalen.push(n)
+        }
+        for _ in 0..ni { netz.indices.push(u(mut l)) }
+        for _ in 0..(nv * 8) { haut.gew.push(f(mut l)) }
+        aus.push(Teil { haut: move haut, netz: g.add_dynamic_mesh(move netz, false)? })
+    }
+    let start = l.pos
+    for i in 0..aus.len() {
+        l.pos = start
+        for _ in 0..(bilder * zahl * 12) { aus[i].haut.knochen.push(f(mut l)) }
+    }
+    aus
+}
+
+// ---------- Wasser: ein geschlossener Koerper, vorn eine senkrechte Scheibe wie am Unterwassergehaeuse ----------
+priv struct Wasser { wellen: Vec<f32>, ring: [f32; 4], x: Vec<f32>, s: Vec<f32>, nx: u64, nz: u64 }
+priv fn vorn(t: f32) -> f32 { auge(t).z + 0.14 }
+priv fn hoehe(w: Wasser, x: f32, z: f32, t: f32) -> bloodshot.V3 {
+    let h = 0.0
+    let hx = 0.0
+    let hz = 0.0
+    for i in 0..(w.wellen.len() / 5) {
+        let a = w.wellen[i * 5]
+        let kx = w.wellen[i * 5 + 1]
+        let kz = w.wellen[i * 5 + 2]
+        let q = kx * x + kz * z - w.wellen[i * 5 + 3] * t + w.wellen[i * 5 + 4]
+        h = h + a * std.f32.sin(q)
+        let c = a * std.f32.cos(q)
+        hx = hx + c * kx
+        hz = hz + c * kz
+    }
+    let s = t - w.ring[2]
+    if s > 0.0 {
+        let dx = x - w.ring[0]
+        let dz = z - w.ring[1]
+        let r = std.f32.sqrt(dx * dx + dz * dz + 0.01)
+        let d = r - w.ring[3] * s
+        let k = 2.0 * std.f32.PI / 0.62
+        let g = 0.032 * std.f32.min(1.0, s / 0.25) / std.f32.sqrt(0.35 + r)
+        let e = std.f32.exp(-(d / 0.36) * (d / 0.36))
+        h = h + g * e * std.f32.cos(k * d)
+        let dr = g * e * (-k * std.f32.sin(k * d) - 2.0 * d / 0.1296 * std.f32.cos(k * d))
+        hx = hx + dr * dx / r
+        hz = hz + dr * dz / r
+    }
+    v(h, hx, hz)
+}
+priv fn rand_(d: f32) -> f32 { 0.0030 * std.f32.exp(-d / 0.0030) }
+impl bloodshot.PatchSource for Wasser {
+    fn sample_vertex(w: Wasser, index: u64, t_ns: u64) -> bloodshot.PatchVertex {
+        let t = bloodshot.secs(t_ns)
+        let za = vorn(t)
+        let oben = w.nx * w.nz
+        if index < oben {
+            let x = w.x[index % w.nx]
+        let z = za + w.s[index / w.nx] * (14.06 - za)
+            let h = hoehe(w, x, z, t)
+            return bloodshot.PatchVertex { point: v(x, h.x + rand_(z - za), z), normal: v(-h.y, 1.0, rand_(z - za) / 0.0030 - h.z).unit() }
+        }
+        let q = index - oben
+        // vier Waende, je oben und unten eine Reihe: vorn, hinten, links, rechts
+        let r = q
+        let i = 0u64
+        let j = 0u64
+        let n = v(0.0, 0.0, -1.0)
+        let unten = false
+        if r < w.nx * 4 {
+            let reihe = r / w.nx
+            i = r % w.nx
+            unten = reihe % 2 == 1
+            if reihe >= 2 { j = w.nz - 1 }
+            if reihe >= 2 { n = v(0.0, 0.0, 1.0) }
+        } else {
+            r = r - w.nx * 4
+            let reihe = r / w.nz
+            j = r % w.nz
+            unten = reihe % 2 == 1
+            if reihe >= 2 { i = w.nx - 1 }
+            n = if reihe >= 2 { v(1.0, 0.0, 0.0) } else { v(-1.0, 0.0, 0.0) }
+        }
+        let x = w.x[i]
+        let z = za + w.s[j] * (14.06 - za)
+        let y = if unten { -2.9 } else { hoehe(w, x, z, t).x + rand_(z - za) }
+        bloodshot.PatchVertex { point: v(x, y, z), normal: n }
+    }
+}
+priv fn ecke(mut m: bloodshot.Mesh3D, a: u64, b: u64, c: u64, d: u64, um: bool) {
+    for k in if um { [a, c, b, a, d, c] } else { [a, b, c, a, c, d] } { m.indices.push(k.to_u32()) }
+}
+priv fn wasser_netz(w: Wasser) -> bloodshot.Mesh3D {
+    let m = bloodshot.Mesh3D {}
+    let (nx, nz) = (w.nx, w.nz)
+    let zahl = nx * nz + nx * 4 + nz * 4
+    for i in 0..zahl {
+        let p = bloodshot.PatchSource.sample_vertex(w, i, 0u64)
+        m.positions.push(p.point)
+        m.normals.push(p.normal)
+        m.uvs.push(bloodshot.UV3D { u: p.point.x, v: p.point.z })
+    }
+    for j in 0..(nz - 1) { for i in 0..(nx - 1) { let a = j * nx + i; ecke(mut m, a, a + 1, a + 1 + nx, a + nx, true) } }
+    let o = nx * nz
+    for i in 0..(nx - 1) {
+        ecke(mut m, o + i, o + i + 1, o + nx + i + 1, o + nx + i, false)
+        ecke(mut m, o + 2 * nx + i, o + 2 * nx + i + 1, o + 3 * nx + i + 1, o + 3 * nx + i, true)
+    }
+    let p = o + 4 * nx
+    for j in 0..(nz - 1) {
+        ecke(mut m, p + j, p + j + 1, p + nz + j + 1, p + nz + j, true)
+        ecke(mut m, p + 2 * nz + j, p + 2 * nz + j + 1, p + 3 * nz + j + 1, p + 3 * nz + j, false)
+    }
+    ecke(mut m, o + nx, o + 2 * nx - 1, o + 4 * nx - 1, o + 3 * nx, false)
+    m
+}
+
+// ---------- Kamera ----------
+priv fn weich(t: f32, a: f32, b: f32) -> f32 {
+    let x = ui.clamp01((t - a) / (b - a))
+    x * x * x * (x * (6.0 * x - 15.0) + 10.0)
+}
+priv fn auge(t: f32) -> bloodshot.V3 {
+    let atem = 0.0016 * std.f32.sin(t * 1.9) + 0.0012 * std.f32.sin(t * 1.13 + 0.7)
+    v(1.22 + 0.006 * std.f32.sin(t * 0.8), 0.118 - 0.112 * weich(t, -0.5, 1.9) + atem, -3.42 + 0.30 * weich(t, 1.0, 8.6))
+}
+priv fn kamera(w: Wasser, t: f32) -> bloodshot.Camera3D {
+    // Kamera schwimmt mit, sonst schlaegt die Wasserlinie wild auf und ab
+    let a = auge(t)
+    let hub = 0.86 * hoehe(w, a.x, a.z + 0.14, t).x
+    let z = weich(t, 4.6, 7.6)
+    bloodshot.Camera3D {
+        eye: v(a.x, a.y + hub, a.z)
+        target: v(0.16 + 0.42 * z, -0.62 - 0.35 * weich(t, 0.0, 2.6) - 0.70 * z, 6.0)
+        fov_y_deg: 55.0 - 9.0 * z
+        focus_distance: 7.0
+        roll_deg: 0.5 * std.f32.sin(t * 0.9)
+    }
+}
+
+// ---------- Film ----------
+@derive(Copy)
+priv struct Kachel { farbe: bloodshot.Map3D, relief: bloodshot.Map3D, rau: bloodshot.Map3D }
+pub struct Bad {
+    priv wesen: Vec<Teil>
+    priv mann: Vec<Teil>
+    priv wasser: Wasser
+    priv wnetz: bloodshot.DynamicMesh3D
+    priv licht: Vec<bloodshot.Map3D>
+    priv becken: bloodshot.MeshId
+    priv streifen: bloodshot.MeshId
+    priv halle: bloodshot.MeshId
+    priv band: bloodshot.MeshId
+    priv loch: bloodshot.MeshId
+    priv tafel: bloodshot.MeshId
+    priv metall: bloodshot.MeshId
+    priv scheibe: bloodshot.MeshId
+    priv perle: bloodshot.MeshId
+    priv kap: bloodshot.MeshId
+    priv korn: bloodshot.MeshId
+    priv hell: Kachel
+    priv dunkel: Kachel
+    priv haut: Kachel
+    priv anzeige: bloodshot.Map3D
+    priv ausgang: bloodshot.Map3D
+}
+priv fn gekachelt(k: Kachel, rau: f32) -> bloodshot.Material3D {
+    bloodshot.Material3D { albedo: v(1.0, 1.0, 1.0), albedo_map: k.farbe, normal_map: k.relief, roughness_map: k.rau, roughness: rau }
+}
+priv fn male(r: Bad, mut s: bloodshot.Scene3D, t_ns: u64) {
+    let t = bloodshot.secs(t_ns)
+    s.begin(kamera(r.wasser, t), bloodshot.Trace3D {
+        spp: 16u32, bounces: 6u32, sample_key: .None, denoise_passes: 2u32, coverage_filter: 0.5
+        environment: v(0.004, 0.006, 0.0065), exposure: 1.0, firefly_limit: 2.5, filter_glossy: 1.5
+    })
+    let hier = bloodshot.Transform3D {}
+    s.instance(r.becken, hier, bloodshot.Material3D { specular_weight: 0.35, albedo: v(0.66, 0.66, 0.66), ..gekachelt(r.hell, 1.0) })
+    s.instance(r.streifen, hier, gekachelt(r.dunkel, 1.0))
+    s.instance(r.halle, hier, bloodshot.Material3D { albedo: v(0.62, 0.50, 0.40), ..gekachelt(r.hell, 1.0) })
+    s.instance(r.band, hier, bloodshot.Material3D { albedo: v(0.20, 0.035, 0.022), roughness: 0.35 })
+    s.instance(r.loch, hier, bloodshot.Material3D { albedo: v(0.002, 0.003, 0.003), roughness: 0.9 })
+    s.instance(r.metall, hier, bloodshot.Material3D { albedo: v(0.5, 0.5, 0.48), metallic: 1.0, roughness: 0.35 })
+    // Tafel und Notausgang leuchten selbst
+    let dreh = bloodshot.Transform3D { x: v(-1.0, 0.0, 0.0), y: v(0.0, 1.0, 0.0), z: v(0.0, 0.0, -1.0), origin: v(1.75, 3.55, 17.9) }
+    s.instance(r.tafel, dreh.scaled(3.0, 1.5, 1.0), bloodshot.Material3D { albedo: v(0.0, 0.0, 0.0), base_ior: 1.0, emissive_map: r.anzeige, emission: v(0.75, 0.75, 0.75) })
+    s.instance(r.tafel, bloodshot.Transform3D { origin: v(-2.55, 3.1, 17.9), ..dreh }.scaled(1.1, 0.42, 1.0), bloodshot.Material3D { albedo: v(0.0, 0.0, 0.0), base_ior: 1.0, emissive_map: r.ausgang, emission: v(0.9, 0.9, 0.9) })
+    // Figuren
+    for i in 0..r.wesen.len() { s.dynamic_instance(r.wesen[i].netz, r.wesen[i].haut, t_ns, hier, bloodshot.Material3D { albedo: v(1.3, 1.24, 1.16), ..gekachelt(r.haut, 1.0) }) }
+    let stoff = [v(0.018, 0.020, 0.024), v(0.16, 0.018, 0.022), v(0.50, 0.30, 0.20), v(0.50, 0.30, 0.20)]
+    for i in 0..r.mann.len() {
+        s.dynamic_instance(r.mann[i].netz, r.mann[i].haut, t_ns, hier, bloodshot.Material3D { albedo: stoff[i], roughness: if i < 2 { 0.48 } else { 0.38 }, fuzz_weight: if i < 2 { 0.10 } else { 0.0 } })
+    }
+    // Badekappe sitzt am Kopfknochen (Knochen 4)
+    let b = bildnr(t_ns).to_u64() * r.mann[0].haut.zahl + 4
+    let m = r.mann[0].haut
+    let c = v(0.0, 1.688, -0.010)
+    let mitte = v(kn(m, b * 12, b * 12, 0.0, 0) * c.x + kn(m, b * 12, b * 12, 0.0, 1) * c.y + kn(m, b * 12, b * 12, 0.0, 2) * c.z + kn(m, b * 12, b * 12, 0.0, 3), kn(m, b * 12, b * 12, 0.0, 4) * c.x + kn(m, b * 12, b * 12, 0.0, 5) * c.y + kn(m, b * 12, b * 12, 0.0, 6) * c.z + kn(m, b * 12, b * 12, 0.0, 7), kn(m, b * 12, b * 12, 0.0, 8) * c.x + kn(m, b * 12, b * 12, 0.0, 9) * c.y + kn(m, b * 12, b * 12, 0.0, 10) * c.z + kn(m, b * 12, b * 12, 0.0, 11))
+    s.instance(r.kap, bloodshot.Transform3D { x: v(kn(m, b * 12, b * 12, 0.0, 0), kn(m, b * 12, b * 12, 0.0, 4), kn(m, b * 12, b * 12, 0.0, 8)), y: v(kn(m, b * 12, b * 12, 0.0, 1), kn(m, b * 12, b * 12, 0.0, 5), kn(m, b * 12, b * 12, 0.0, 9)), z: v(kn(m, b * 12, b * 12, 0.0, 2), kn(m, b * 12, b * 12, 0.0, 6), kn(m, b * 12, b * 12, 0.0, 10)), origin: mitte }.scaled(1.0, 1.0, 1.16), bloodshot.Material3D { albedo: v(0.78, 0.46, 0.03), roughness: 0.28, clearcoat: 0.4 })
+    // Bahnleine: schwimmt auf denselben Wellen
+    for i in 0..130 {
+        let z = -2.6 + i.to_f32() * 0.128
+        let h = hoehe(r.wasser, -0.62, z, t)
+        let y = v(0.0, h.z, 1.0).unit()
+        let x = v(1.0, 0.0, 0.0)
+        s.instance(r.perle, bloodshot.Transform3D { x, y, z: x.cross(y), origin: v(-0.62, h.x + 0.012, z) }, bloodshot.Material3D { albedo: if (i / 4) % 2 == 0 { v(0.55, 0.03, 0.02) } else { v(0.72, 0.70, 0.64) }, roughness: 0.3 })
+    }
+    // Schwebeteilchen, treiben langsam
+    for i in 0..170 {
+        let a = i.to_f32()
+        let z0 = bloodshot.fract01(a * 0.7548777)
+        let tz = -2.4 + 7.0 * z0
+        let x = 0.85 - 0.11 * tz + (bloodshot.fract01(a * 0.5698403) - 0.5) * (1.3 + 0.42 * (tz + 3.0)) + 0.05 * std.f32.sin(t * 0.31 + a)
+        let y = -0.06 - 2.5 * bloodshot.fract01(a * 0.3819660 + 0.006 * t) + 0.02 * std.f32.sin(t * 0.5 + a * 2.1)
+        let d = 0.0011 + 0.0022 * bloodshot.fract01(a * 0.618034)
+        s.instance(r.korn, bloodshot.Transform3D { origin: v(x, y, tz + 0.06 * std.f32.sin(t * 0.23 + a * 1.7)) }.scaled(d, d, d), bloodshot.Material3D { albedo: v(0.75, 0.74, 0.62), roughness: 0.8 })
+    }
+    // Wasser: echte Brechung, Gruen entsteht durch den Weg im Wasser
+    let tief = v(0.27, 0.082, 0.128)
+    s.dynamic_instance(r.wnetz, r.wasser, t_ns, hier, bloodshot.Material3D {
+        albedo: v(1.0, 1.0, 1.0), roughness: 0.02, ior: 1.333, transmission: 1.0, transparent_shadows: true
+        sigma_a: tief, emission: v(0.0003, 0.0016, 0.0013)
+    })
+    // Licht 1: letzte Deckenlampe mit Lichtnetz. Licht 2: Baustrahler hinten am Rand.
+    let bild = bildnr(t_ns).to_u64()
+    s.project(r.scheibe, bloodshot.Spot3D { center: v(0.5, 5.6, 3.3), aim: v(0.5, BODEN, 3.3001), width: 0.1, height: 0.1, inner_deg: 9.0, outer_deg: 42.0, gobo: r.licht[bild] }.irradiance_at_aim(v(40.0, 31.0, 19.0)))
+    s.project(r.scheibe, bloodshot.Spot3D { center: v(0.1, 2.35, 14.5), aim: v(0.5, BODEN, 5.2), width: 0.28, height: 0.2, inner_deg: 22.0, outer_deg: 46.0 }.irradiance_at_aim(v(3.4, 2.7, 1.6)))
+    s.softbox(r.scheibe, v(0.1, 2.35, 14.62), v(-0.34, 0.0, 0.0), v(0.0, 0.24, 0.0), v(9.0, 7.0, 4.0))
+}
+impl bloodshot.Painter for Bad {
+    fn draw(r: Bad, sample: bloodshot.Sample, mut stage: bloodshot.Stage, mut v: ui.View<bloodshot.PreviewMsg>) {
+        v.stack("bad", ui.Box { w: ui.Sizing.Fill, h: ui.Sizing.Fill }) { mut _v =>
+            male(r, mut stage.scene3d, sample.t_ns)
+            stage.set_cinema_grade(bloodshot.gpu.CinemaGrade { star_intensity: 0.0, log_contrast: 1.06, bloom_threshold: 1.2, bloom_intensity: 0.06, bloom_radius_px: 22.0, vignette: 0.24 })
+        }
+    }
+}
+priv fn lade(pfad: str) -> Vec<u8> needs { std.sys.Fs } fails { bloodshot.Error } {
+    try { std.sys.Fs.read(pfad)? } catch { _ => fail bloodshot.err(bloodshot.ErrorKind.Io, "fehlt: ") }
+}
+priv fn bauen() -> bloodshot.Scene<Bad> needs { std.sys.Fs } fails { bloodshot.Error } {
+    let g = bloodshot.Geometry3D {}
+    let lies = "target/hb-daten"
+    let lk = Leser { daten: lade("$lies/kacheln.bin")?, pos: 0 }
+    let zahl = u(mut lk)
+    let karten: Vec<bloodshot.Map3D> = []
+    for _ in 0..zahl {
+        let w = u(mut lk)
+        let h = u(mut lk)
+        let n = w.to_u64() * h.to_u64() * 4
+        karten.push(g.image(w, h, lk.daten[lk.pos..(lk.pos + n)])?)
+        lk.pos = lk.pos + n
+    }
+    let ll = Leser { daten: lade("$lies/licht.bin")?, pos: 0 }
+    let nl = u(mut ll)
+    let gl = u(mut ll)
+    let nw = u(mut ll).to_u64()
+    let wellen: Vec<f32> = []
+    for _ in 0..(nw * 5) { wellen.push(f(mut ll)) }
+    let ring = [f(mut ll), f(mut ll), f(mut ll), f(mut ll)]
+    let licht: Vec<bloodshot.Map3D> = []
+    for _ in 0..nl {
+        let n = gl.to_u64() * gl.to_u64() * 4
+        licht.push(g.image(gl, gl, ll.daten[ll.pos..(ll.pos + n)])?)
+        ll.pos = ll.pos + n
+    }
+    // Wassergitter: fein vor der Kamera, grob hinten
+    let wx: Vec<f32> = []
+    for i in 0..261 {
+        let q = i.to_f32() / 130.0 - 1.0
+        let w = 1.1 + 2.2 * q + 2.85 * q * q * q
+        wx.push(std.f32.clamp(w - 0.9 * q * q, -6.05, 6.05))
+    }
+    wx[0] = -6.05
+    let ws: Vec<f32> = []
+    for j in 0..301 {
+        let q = j.to_f32() / 300.0
+        ws.push(if j < 8 { q * 0.0192 } else { 0.0005 + 0.2195 * q + 0.78 * q * q })
+    }
+    let wasser = Wasser { wellen: move wellen, ring, x: move wx, s: move ws, nx: 261, nz: 301 }
+    // Becken und Halle
+    let becken = bloodshot.Mesh3D {}
+    becken.push_box_world_uv(v(-6.3, -3.0, -8.0), v(6.3, BODEN, 14.3), 0.5)
+    becken.push_box_world_uv(v(-6.5, -3.0, -8.0), v(-6.0, 0.8, 14.3), 0.5)
+    becken.push_box_world_uv(v(6.0, -3.0, -8.0), v(6.5, 0.8, 14.3), 0.5)
+    becken.push_box_world_uv(v(-6.5, -3.0, 14.0), v(6.5, 0.8, 18.4), 0.5)
+    let streifen = bloodshot.Mesh3D {}
+    for x in [-3.2f32, -0.15, 2.9] { streifen.push_box_world_uv(v(x - 0.19, BODEN - 0.01, -8.0), v(x + 0.19, BODEN + 0.002, 13.0), 1.0) }
+    let halle = bloodshot.Mesh3D {}
+    halle.push_box_world_uv(v(-12.0, 0.0, 18.0), v(12.0, 11.0, 18.3), 0.38)
+    let band = bloodshot.Mesh3D {}
+    band.push_box(v(-12.0, 1.55, 17.95), v(12.0, 1.80, 18.05), 1.0)
+    let loch = bloodshot.Mesh3D {}
+    loch.push_box(v(-0.9, -2.35, 13.985), v(2.3, -0.75, 14.05), 1.0)
+    let metall = bloodshot.Mesh3D {}
+    for w in [0.0f32, 2.1, 4.2] { metall.push_strut(v(0.1, 1.9, 14.66), v(0.1 + 0.42 * std.f32.cos(w), 0.8, 14.66 + 0.42 * std.f32.sin(w)), 0.014, 0.014) }
+    metall.push_strut(v(0.1, 1.85, 14.66), v(0.1, 2.25, 14.66), 0.016, 0.016)
+    metall.push_box(v(-0.1, 2.20, 14.65), v(0.3, 2.50, 14.76), 1.0)
+    for i in 0..9 { metall.push_strut(v(1.0 + i.to_f32() * 0.16, 0.85, 14.9), v(1.0 + i.to_f32() * 0.16, 1.62, 15.1), 0.012, 0.012) }
+    metall.push_strut(v(0.95, 1.62, 15.1), v(2.33, 1.62, 15.1), 0.016, 0.016)
+    let scheibe = g.add(bloodshot.Mesh3D.panel())
+    let bad = Bad {
+        becken: g.add(move becken), streifen: g.add(move streifen), halle: g.add(move halle), band: g.add(move band), loch: g.add(move loch)
+        tafel: scheibe, metall: g.add(move metall), scheibe
+        perle: g.add(bloodshot.Mesh3D.cylinder(0.052, 0.118, 20, true))
+        kap: g.add(kappe())
+        korn: g.add(bloodshot.Mesh3D.icosphere(1.0, 1))
+        wesen: figur(mut g, lade("$lies/wesen.bin")?)?
+        mann: figur(mut g, lade("$lies/mann.bin")?)?
+        wnetz: g.add_dynamic_mesh(wasser_netz(wasser), false)?
+        wasser: move wasser
+        licht: move licht
+        hell: Kachel { farbe: karten[0], relief: karten[1], rau: karten[2] }
+        dunkel: Kachel { farbe: karten[3], relief: karten[4], rau: karten[5] }
+        haut: Kachel { farbe: karten[6], relief: karten[7], rau: karten[8] }
+        anzeige: karten[9], ausgang: karten[10]
+    }
+    let seq = bloodshot.Seq.new()
+    let _ = seq.beat("Ring")
+    seq.seek(bloodshot.ms(8000))
+    bloodshot.Scene<Bad> {
+        title: "Hallenbad", duration_ns: bloodshot.ms(8000), rig: move bad, geometry: move g
+        spec: bloodshot.CanvasSpec { width_px: bloodshot.EvenPx(720u32), height_px: bloodshot.EvenPx(1280u32), fps: bloodshot.Fps(30u32), scale: bloodshot.BackingScale.OneX, ..bloodshot.CanvasSpec.hd1080p60() }
+        tl: seq.compile_timeline()?, audio: []
+    }
+}
+priv fn kappe() -> bloodshot.Mesh3D {
+    let p: Vec<bloodshot.Profile3D> = []
+    for i in 0..19 {
+        let w = -0.30 + i.to_f32() / 18.0 * (std.f32.PI * 0.5 + 0.30)
+        p.push(bloodshot.profile3d(0.097 * std.f32.cos(w), 0.113 * std.f32.sin(w)))
+    }
+    bloodshot.Mesh3D.lathe(p, 64)
+}
+pub fn main() -> u8 {
+    provide { bloodshot.FilmHost } {
+        try { bloodshot.run_cli(bauen()?) } catch { e => { std.sys.Stdio.eprintln("Hallenbad: ${e.detail}"); 1u8 } }
+    }
+}
