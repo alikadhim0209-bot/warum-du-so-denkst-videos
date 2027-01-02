@@ -22,11 +22,21 @@ FISC=copy.deepcopy(FALS); FISC.update(nr=903,name='Fisc',haut=('#a9d6dc','#5a86a
 FISC['auge'].update(farbe=('#7a5a00','#ffd21f','#fff6b0'),pupille=.20,hu=.088,iris=(.062,.083)); FISC['braue'].update(farbe='#1a2f66')
 FISC['vorher']=[FI.flaechen([[(.066,.336),(.110,.314),(.170,.314),(.232,.338),(.214,.280),(.160,.262),(.100,.280)]],'#4a3a86',.72,True,None,.008)]+[FI.flaechen([[(.166,.110+.046*k),(.184,.142+.046*k),(.222,.160+.046*k),(.216,.138+.046*k),(.188,.118+.046*k)] for k in range(3)],'#d02a4c',1.,True,None,.0020)]+[FI.flaechen([[(s_*_r.uniform(.05,.25)+a*q_,z+b*q_) for a,b in((0,.010),(.008,.002),(0,-.010),(-.008,.002))] for s_ in(1,-1) for z in np.linspace(.20,.56,13) for q_ in(_r.uniform(.5,1.1),)],'#e8fbff',.45,False,None,.0012)]
 KL_P=dict(aermel=('#fdf6e6','#c0b0bc','#665a78'),weste=('#2f7fd0','#1e3f86','#121c4a'),hose=('#2b4a8e','#1b2856','#0e1430'),stiefel=('#ffcf2e','#c07a20','#5c3018'),binde=('#fdf6e6','#c0b0bc','#665a78'),saum=.62)
+import anime_kopf as _AK; from kopf import augen_platte as _ap_alt
+def _ap_tief(S,q,nx=40,nz=34,tief=.006):
+    """Augapfel-Platte fuer grosse Kinderaugen: reicht weit genug nach unten und oben und liegt dicht hinter der Haut, sonst sieht man unter dem Auge ins Leere"""
+    V=[];F=[]
+    for j in range(nz+1):
+        for i in range(nx+1):
+            x=.030+.232*i/nx; z=.272+.262*j/nz; p=S.vorn(q*x,z); m=S.vorn(q*.145,.400); y=(p.y*.80+m.y*.20) if p else m.y; V.append((q*x,max(y,p.y if p else y)+tief,z))
+    for j in range(nz):
+        for i in range(nx): a=j*(nx+1)+i; f=(a,a+1,a+nx+2,a+nx+1); F.append(f if q>0 else f[::-1])
+    return V,F
 TUCH=('#ffcf2e','#c07a24','#5a2c24')
 def _kind(name,F,kl=KL_P):
     DF.make_body=kindkoerper
-    try: m=_eigen(Mensch(name,F,kl,dict(gender=0.,weight=.47,muscle=.32,height=.6,age=.17,cupsize=.05,firmness=.5),{'hands/*-hand-scale-incr':.0001}))
-    finally: DF.make_body=_mb
+    try: _AK.augen_platte=_ap_tief; m=_eigen(Mensch(name,F,kl,dict(gender=0.,weight=.47,muscle=.32,height=.6,age=.17,cupsize=.05,firmness=.5),{'hands/*-hand-scale-incr':.0001}))
+    finally: DF.make_body=_mb; _AK.augen_platte=_ap_alt
     weg_teile(m,'Binde','Wickel','Ohren'); schal(m,TUCH,1.580,(.100,.098),.026,2,8); rock(m,'Rock',kl['weste'],1.12,.60,.100,9,.09,saumfarbe=('#ffcf2e',.89,.95),dreck='#1e3f86'); LF.halbschuerze(m,('#fffaf0','#bdb0c4','#6a5f84'),56,.84); m.mass=.66; KopfGroesse(m.p,1.42); return m
 def putzerin():
   with Beiseite(): return _kind('Putz',PUTZ)
@@ -40,7 +50,7 @@ def hauer(m):
             for i in range(k): a=2*math.pi*i/k; V_.append(c+Vector((math.cos(a)*q,math.sin(a)*q,0))); W.append(Vector((x*.8,w.y+.055,z-.004*sg)))
         F.extend([(g+j*k+i,g+j*k+(i+1)%k,g+(j+1)*k+(i+1)%k,g+(j+1)*k+i) for j in range(n-1) for i in range(k)])
     for s_ in(1,-1):
-        zahn(s_*.037,.120,.178,.0205,.020,.052)
+        zahn(s_*.052,.116,.140,.0195,.030,.046)
         for x,L in((.011,.030),(.058,.026)): zahn(s_*x,.132,L,.0062,.002,.026)
         for x,L in((.008,.026),(.024,.032),(.046,.030)): zahn(s_*x,.166,L,.0062,.002,.026,False)
     o=mesh_ob(m.name+'_Hauer',KO.welt(np.array([tuple(v) for v in V_])),F); fix_normals(o); o.data.materials.append(toon(m.name+'_HauerM','#fffbe8','#c9b2c4','#705684',rim=.5,spec=.4,brush=.05,line_id=.79)); o.shape_key_add(name='Basis'); store_rest(o); q=o.shape_key_add(name='drin'); w=KO.welt(np.array([tuple(v) for v in W])); [setattr(q.data[i],'co',Vector(w[i])) for i in range(len(V_))]; an_knochen(o,m.rig); outline(o,.0011); m.alles.append(o); m.raus=lambda u: (setattr(q,'value',1-max(0,min(1,u))),setattr(o,'hide_render',u<.02),setattr(o,'hide_viewport',u<.02)); m.raus(0.); return o

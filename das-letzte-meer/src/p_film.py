@@ -3,7 +3,7 @@ import sys,os
 from p_figuren import *; from p_ort import *; import p_ort as PO, gesicht as GZ, narben_an as NA
 from s_figuren import held_arena
 from p_maul import Maul; from p_blase import Blase,Fisch; from l_wesen import Wesen,Z0M; from j_drache import Drache
-from k2_wirkung import Strom,Splitter,staub_stoff; import kampf_lib as KLB; from kampf_lib import ball_stoff,MONDF,SONNEF
+import k2_wirkung as KW; from k2_wirkung import Strom,Splitter,staub_stoff; import kampf_lib as KLB; from kampf_lib import ball_stoff,MONDF,SONNEF
 import kern; from kern import *; from kern import _gr,_trim; from p_tanz import *
 _d=os.path.dirname(os.path.abspath(__file__)); _s=open(_d+'/s_film.py').read(); _a=_s.index('class Kettenteil'); exec(_s[_a:_s.index('class Sand',_a)].replace("'SKette'","'PKette'"))
 _s=open(_d+'/l_film.py').read(); _a=_s.index('class Stern_'); exec(_s[_a:_s.index('class Film',_a)]); _a=_s.index('def schau('); exec(_s[_a:_s.index('def spur_',_a)])
@@ -41,6 +41,10 @@ class Lauf_:
                 q=j/(s.n-1); z=max(.05,z0-L*u*q); a=a0+.05*math.sin(q*5+a0*9); p,tt,nn,up=s.W.punkt(a,z,s.W.k,.005); b=br*(.55+.45*math.sin(q*7+a0*5)**2)*(1+1.1*math.exp(-((1-q)*L*u/.030)**2))*min(1,(1-q)*L*u/.012+.15)*(1-weg_)
                 P+=[p-tt*b,p+nn*b*.75,p+tt*b]
             netz(o,[tuple(p) for p in P]); o.matrix_world=s.W.M
+def _weich_quelle():
+    q=open(_d+'/k2_wirkung.py').read(); a=q.index('def staub_stoff('); q=q[a:q.index('class Strom',a)]; z="n.math('SUBTRACT',a,.5),1.3)"; assert z in q
+    return q.replace('def staub_stoff(','def weich_staub(').replace(z,"n.math('SUBTRACT',a,.5),.50)").replace("f,-.12,-.09,0,1","f,-.30,-.22,0,1").replace("f,.24,.27,0,1","f,.10,.16,0,1")
+exec(_weich_quelle(),vars(KW)); weich_staub=KW.weich_staub      # Staub wie Anime-Wolken: weniger Flecken, sanfter Rand
 class Flecken:
     """Blut, das vom Mund auf den Sand tropft: Spritzer, die beim Auftreffen breiter werden und liegen bleiben (x,y,Groesse,Zeit)"""
     def __init__(s,name,L,mat):
@@ -86,7 +90,7 @@ class Film(Gesten):
     def licht(s):
         O=bpy.data.objects; setup(RES,2,'#7a90b8',.55); s.bg=bpy.context.scene.world.node_tree.nodes['Background']; rig=(s.held.h.rig,s.k.rig,s.f.rig,s.x.rig); fg=[o for o in O if o.type=='MESH' and (o.parent in rig or o.name.startswith(('Putz_','Fals_','Fisc_','Mondklinge','Sonnenklinge','PKette','PBuersteK','PBuersteF')))]; ge=[o for o in fg if o.name in('Kopf','Auge_l','Auge_r') or o.name.endswith(('_Kopf','_Auge_l','_Auge_r','_Hauer'))]; hr=[o for o in fg if any(w in o.name for w in('Haar','Bart'))]; wn=[o for o in O if o.type=='MESH' and o not in fg]
         s.li={}; of=_gr('POhneFig',fg,'EXCLUDE'); L0=sun((60,0,40),2.9,name='PSonneWelt'); L0.light_linking.receiver_collection=of; L1=sun((52,0,36),2.7,name='PFigur'); L1.light_linking.receiver_collection=_gr('PNurFig',[o for o in fg if o not in ge],'INCLUDE'); L1.light_linking.blocker_collection=_gr('POhneWand',wn,'EXCLUDE'); L2=sun((58,0,24),2.5,name='PGesicht'); L2.light_linking.receiver_collection=_gr('PNurGesicht',ge,'INCLUDE'); L2.light_linking.blocker_collection=_gr('POhneHaar',wn+hr,'EXCLUDE'); L3=sun((-62,0,-24),2.2,name='PKante'); L3.data.use_shadow=False
-        L0.data.shadow_maximum_resolution=.005; L1.data.shadow_maximum_resolution=.0016; L2.data.shadow_maximum_resolution=.0012; s.li.update(welt=L0,fig=L1,ges=L2,kante=L3); O['PBoden'].visible_shadow=False
+        L0.data.shadow_maximum_resolution=.005; L1.data.shadow_maximum_resolution=.0016; L2.data.shadow_maximum_resolution=.0012; s.li.update(welt=L0,fig=L1,ges=L2,kante=L3); O['PBoden'].visible_shadow=False; [(setattr(w_.li.data,'use_custom_distance',True),setattr(w_.li.data,'cutoff_distance',d_)) for w_,d_ in((s.L1,.55),(s.L2,.9))]
         for n in('JNadeln',):
             if n in O: O[n].visible_shadow=False
     def licht_setzen(s,t,tf,cam):
@@ -183,12 +187,12 @@ class Film(Gesten):
     def falsch_gesicht(s,t,tf):
         an=an_aus; fis=t>=50.935; of,br=mund('F',tf); o2,b2=mund('D',tf); of,br=(o2,b2) if o2>of else (of,br); wut=an(t,38.5,38.8,40.6,41.2); lue=an(t,8.2,8.8,10.2,10.6)+an(t,27,27.3,31,32); la=an(t,46.7,47.4,48.1,48.5); auf=an(t,48.0,48.75,50.3,50.5); weh=.7*an(t,41.5,42,46.3,46.8); bi=an(t,50.3,50.6,51.15,51.3); ang=an(t,51.3,51.6,57.5,58); r=th(t,48.05,49.15); zu=max(blinzeln(t,47),.18*lue+.30*la+.18*auf); mm=s.x if fis else s.f
         of=max(of,.046*auf,.062*bi,.040*ang); e=.004*lue+.024*la+.020*auf-.007*wut-.006*weh-.010*ang-.004*bi; b0=br*(1+.34*la+.36*auf+.25*bi+.12*ang); mm.raus(1. if fis else r)
-        s._ges(mm.gesicht,'gx' if fis else 'gf',dict(o=round(max(.03,(1-zu)*(.92-.10*wut+.22*auf+.25*ang+.1*bi)),2),runter=round(.25*lue+.75*wut+.55*la+.95*auf*(not fis)+1.0*bi-.3*ang,2),brauehoch=round(.06+.30*weh+.7*ang,2),hoch=round(.9*weh+.9*ang-.2*wut,2),blick=s._blick(s.A,t,43),mundart=dict(P=s._mundform(.95,b0,e,.0016*math.sin(t*23)*ang),offen=round(of,3) if of>.004 else 0,rund=.70,zahn=.55)))
+        s._ges(mm.gesicht,'gx' if fis else 'gf',dict(o=round(max(.03,(1-zu)*(.92-.18*wut-.34*auf+.25*ang-.06*bi)),2),runter=round(.25*lue+1.3*wut+.9*la+2.3*auf*(not fis)+2.2*bi-.3*ang,2),brauehoch=round(.06+.30*weh+.7*ang,2),hoch=round(.9*weh+.9*ang-.2*wut+.22*auf,2),blick=s._blick(s.A,t,43),mundart=dict(P=s._mundform(.95,b0,e,.0016*math.sin(t*23)*ang),offen=round(of,3) if of>.004 else 0,rund=.70,zahn=.55)))
     # ---------------------------------------------------------------- Wirkung
     def wirkung(s):
         s.bl=Lauf_('PBlut','#e01c34','#7a0c26',s.L1,[(a,None,L,b,17.44+d,18.9+d*2,57.9,58.5) for a,L,b,d in((-.10,.25,.0200,.0),(.13,.17,.0160,.20),(-.34,.13,.0130,.40),(.31,.20,.0145,.10))]); s.fl=Flecken('PBlutF',[(.22,-4.40,.050,18.34),(.15,-4.53,.030,18.52),(.29,-4.29,.042,18.76),(.19,-4.40,.085,19.16),(.08,-4.36,.024,19.30),(.34,-4.47,.030,19.58),(.20,-4.41,.105,20.10),(.27,-4.20,.022,20.4),(.04,-4.48,.018,20.8)],toon('PBlutFM','#d0142c','#8a0c26','#5a0820',rim=.0,spec=.0,brush=.02,line_id=.97)); s.tr=Lauf_('PTraene','#dff4ff','#8fc0e4',s.L1,[(a,.49,L,.0085,t0,t0+1.3,w0,w0+.8) for a,L,t0,w0 in((.50,.20,18.2,21.5),(-.52,.24,18.5,22.),(.46,.25,20.4,24.),(-.48,.20,21.0,24.5))])
-        rot=staub_stoff('PBluttM','#e2203a','#8a1230','#4a0a1e',.97,1.5); weiss=staub_stoff('PSchaumB','#ffffff','#c4dcf6','#8aa4d8',.90,1.6); wa=ball_stoff('PTropfB',(('#7ad0f0',1.),('#d8f6ff',1.3),('#ffffff',1.5)),rauch=('#5aa8d0','#3a78a8')); sta=staub_stoff('PStaubM','#f2dcb0','#b8987c','#6a5068',.95,1.7)
-        s.sr=Strom('PBlutS',rot,70,-9.81,4); s.sw=Strom('PSchaumS',weiss,130,-2.2,3); s.st=Strom('PTropf',wa,120,-6.,5); s.sa=Strom('PStaub',sta,130,-.7,1); s.fk=Splitter('PFunk','#fff0a8',[],3,36); [setattr(n_.inputs[1],'default_value',.99) for o_ in s.fk.O for n_ in o_.o.data.materials[0].node_tree.nodes if n_.bl_idname=='ShaderNodeOutputAOV']; s.ri=[KLB.Ring('PRingB','#d8f8ff',1.3),KLB.Ring('PRingF','#ffe6a0',1.4)]; s.s1=Stern_('PStern',(('#ffd25a',1.3),('#fff0b0',1.8),('#ffffff',2.4))); q=random.Random(8)
+        rot=staub_stoff('PBluttM','#e2203a','#8a1230','#4a0a1e',.97,1.5); weiss=staub_stoff('PSchaumB','#ffffff','#c4dcf6','#8aa4d8',.90,1.6); wa=ball_stoff('PTropfB',(('#7ad0f0',1.),('#d8f6ff',1.3),('#ffffff',1.5)),rauch=('#5aa8d0','#3a78a8')); sta=weich_staub('PStaubM','#f6e6c6','#e2c8a2','#c0a092',.98,.55)
+        s.sr=Strom('PBlutS',rot,70,-9.81,4); s.sw=Strom('PSchaumS',weiss,130,-2.2,3); s.st=Strom('PTropf',wa,120,-6.,5); s.sa=Strom('PStaub',sta,130,-.7,1); s.fk=Splitter('PFunk','#fff0a8',[],3,36); [setattr(n_.inputs[1],'default_value',.99) for o_ in s.fk.O for n_ in o_.o.data.materials[0].node_tree.nodes if n_.bl_idname=='ShaderNodeOutputAOV']; s.ri=[KLB.Ring('PRingB','#d8f8ff',1.3),KLB.Ring('PRingF','#ffe6a0',1.4)]; s.s1=Stern_('PStern',(('#ffd25a',1.3),('#fff0b0',1.8),('#ffffff',2.4))); [setattr(n_.inputs[1],'default_value',.99) for o_ in s.s1.O for n_ in o_.data.materials[0].node_tree.nodes if n_.bl_idname=='ShaderNodeOutputAOV']; q=random.Random(8)
         Cz=V(ZAHN.x,ZAHN.y+.01,ZAHN.z)
         for k0 in(0,66):
             for t_ in np.arange(-1.4,2.45,.030):
@@ -221,7 +225,7 @@ class Film(Gesten):
         st1=None
         for z,P,g,d in((8.92,lambda: s.PM.O@V(.66,-2.84,-.14),.34,.60),(9.55,lambda: s.PM.O@V(-.30,-2.96,-.14),.26,.55),(46.0,lambda: s.maul_ort(s.k,s.K)+V(.02,-.03,.01),.16,.45),(50.935,lambda: BISS+V(0,0,.02),.62,.16)):
             tt=tf; u=(tt-z)/d
-            if 0<=u<1: st1=(P(),g*math.sin(math.pi*min(1,u*.85+.15))**.8,tt*40)
+            if 0<=u<1: P_=P(); st1=(P_+(Vector(cam)-P_).normalized()*(.30 if z<20 else .06),g*math.sin(math.pi*min(1,u*.85+.15))**.8,tt*40)
         s.s1.setze(Vector(st1[0]),st1[1],cam,st1[2]) if st1 else s.s1.aus()
         for o,x,y,t0 in s.blach: u=th(t,t0,t0+.5); weg(o,u<.02 or t>58); o.matrix_world=T_(x,y,PO.bodenP(x,y)+.012)@Matrix.Scale(max(.01,u),4)
         u=t-50.935; an_=0<=u<1.15; weg(s.zs,not an_)
