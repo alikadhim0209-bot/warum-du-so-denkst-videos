@@ -189,7 +189,7 @@
 "f": 49.97,
 "art": "Dolly In",
 "m": 0.1,
-"name": "Dolly In",
+"name": "Backward Orbit",
 "fest": true
 },
 {
@@ -223,7 +223,7 @@
 "d": 3.08,
 "art": "Dolly In",
 "m": 0.097,
-"name": "Dolly In",
+"name": "Side Tracking",
 "fest": true
 },
 {
@@ -391,7 +391,7 @@
 "f": 57.98,
 "art": "Dolly In",
 "m": 0.085,
-"name": "Dolly In",
+"name": "FPV",
 "fest": true
 },
 {
@@ -440,7 +440,7 @@
 "f": 49.96,
 "art": "Dolly In",
 "m": 0.114,
-"name": "Dolly In",
+"name": "FPV",
 "fest": true
 },
 {

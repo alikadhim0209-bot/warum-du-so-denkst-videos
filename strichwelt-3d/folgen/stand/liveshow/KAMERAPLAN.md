@@ -24,3 +24,8 @@ Untertitel: eine Höhe (71 %). Stimme: Platzhalter. Nach echter Aufnahme: `pytho
 ## Zusatzgeräusche (Claude-AI, zentrale/sounds, Quelle ElevenLabs; Dateien liegen nicht in diesem Repo)
 mensch-herzschlag_laut, raum-trafo_brummen, effekt-beben, effekt-explosion_riesig, alltag-geschirr_bebt, alltag-gluehbirnen_klirren, alltag-schuh_bremst, alltag-stift_schreibt, alltag-pinsel_tupft_fell, mensch-niesen, mensch-hauch, alltag-klettverschluss, alltag-hebelschalter, effekt-leuchten, alltag-viele_koffer_rollen, mensch-alle_rennen_raus, effekt-tuerkrach, alltag-papier_schwer, mensch-held_atem, raum-menge_murmelt, alltag-amb_flur, alltag-werkzeugkasten, alltag-stoff_jacke_2, alltag-stoff_jacke_3, effekt-klaps_stoff, alltag-funk, mensch-tuscheln, reel-metall_anstieg, reel-bass_einschlag, reel-bumm_witz, reel-klang_anstieg_am
 Vor dem Mischen in einen Ordner laden und `LIVESHOW_SOUNDS=ORDNER` setzen.
+
+## Kamera je Einstellung (Regel 31)
+Die Kamera steht nie still und nutzt nur die 12 Bewegungen. Zeiten mit Platzhalter-Stimme. Quelle: `src/liveshow.kamera12.json`. Wo oben eine andere Bewegung steht, gilt diese Liste.
+
+Der ganze Film ist ein POV: Der Kopf wiegt sich immer weich und lehnt sich vor, wenn das Bild enger wird. Kein Ruckeln bei Stößen.

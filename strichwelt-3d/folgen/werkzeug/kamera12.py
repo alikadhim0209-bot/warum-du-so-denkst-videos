@@ -75,7 +75,7 @@ elif len(sys.argv) < 3:
         T, P, B, C, ff, d = bahn(e, f0); lang = T[-1] - T[0] + D; q = dict(s=s, n=n, a=round(G[nr], 4), b=round(G[nr + 1], 4), d=round(d, 2)); ohne = all(len(z) < 10 or not z[9] for z in e)
         if f0 and not ohne: q['f'] = f0
         lo, mi = tempo(T, P, d); na, st, ro, az, el = name(T, P, B, C, d); rl = tempo(T, P - C, d)[0]; m = round(float(np.clip(.055 * lang, .09, .2)), 3)
-        if (s, n) in alt: h = alt[(s, n)]; q = {**h, 'a': q['a'], 'b': q['b']}; na = h['art'] or h.get('name', na)
+        if (s, n) in alt: h = alt[(s, n)]; q = {**h, 'a': q['a'], 'b': q['b']}; na = h.get('name') or h['art'] or na
         elif ohne: na = 'POV'; q['art'] = ''
         else:
             if lo >= .03 and st >= .08 and not (na == vor and st < .2): # faehrt schon genug

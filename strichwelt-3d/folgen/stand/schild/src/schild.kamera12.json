@@ -8,7 +8,7 @@
 "d": 2.92,
 "art": "Dolly In",
 "m": 0.102,
-"name": "Dolly In",
+"name": "Drone",
 "fest": true
 },
 {
@@ -68,7 +68,7 @@
 "f": 33.99,
 "art": "Dolly In",
 "m": 0.072,
-"name": "Dolly In",
+"name": "Backward Tracking",
 "fest": true
 },
 {
@@ -104,7 +104,7 @@
 "f": 46,
 "art": "Dolly In",
 "m": 0.132,
-"name": "Dolly In",
+"name": "Side Tracking",
 "fest": true
 },
 {
@@ -116,7 +116,7 @@
 "f": 47.0,
 "art": "Dolly In",
 "m": 0.16,
-"name": "Dolly In",
+"name": "Backward Orbit",
 "fest": true
 },
 {
@@ -236,7 +236,7 @@
 "d": 4.95,
 "art": "Dolly In",
 "m": 0.114,
-"name": "Dolly In",
+"name": "FPV",
 "fest": true
 },
 {
@@ -248,7 +248,7 @@
 "f": 40.97,
 "art": "Dolly In",
 "m": 0.1,
-"name": "Dolly In",
+"name": "Backward Tracking",
 "fest": true
 },
 {
@@ -271,7 +271,7 @@
 "f": 48.0,
 "art": "Dolly In",
 "m": 0.088,
-"name": "Dolly In",
+"name": "FPV",
 "fest": true
 },
 {
@@ -390,7 +390,7 @@
 "f": 42.0,
 "art": "Dolly In",
 "m": 0.158,
-"name": "Dolly In",
+"name": "Backward Tracking",
 "fest": true
 },
 {

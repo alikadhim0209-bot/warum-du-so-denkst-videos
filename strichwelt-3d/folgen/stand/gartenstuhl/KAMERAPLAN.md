@@ -39,3 +39,40 @@ Neu am 2.1. eingebaut (nur gemessen, beim fertigen Film einmal anhören): alltag
 
 ## Sobald die echte Stimme da ist
 `neue_folge.sh gartenstuhl enno AUFNAHME.mp3`, dann in `src` `python3 gartenstuhl_untertitel.py`, dann in `ton` `python3 gartenstuhl_ton.py` (statt `neue_folge.sh gartenstuhl ton`, der Ordner `ton/zusatz/` muss gefüllt sein), dann `ablegen`. Titelbild: Szene `gartenstuhl_titel.js`.
+
+## Kamera je Einstellung (Regel 31)
+Die Kamera steht nie still und nutzt nur die 12 Bewegungen. Zeiten mit Platzhalter-Stimme. Quelle: `src/gartenstuhl.kamera12.json`. Wo oben eine andere Bewegung steht, gilt diese Liste.
+
+| Zeit | Einstellung | Bewegung |
+|---|---|---|
+| 0,0–1,9 | haken 1 | Dolly In |
+| 1,9–4,1 | pilot 1 | Side Tracking |
+| 4,1–5,8 | weit 1 | Backward Orbit |
+| 5,8–7,4 | brot 1 | Dolly In |
+| 7,4–9,3 | zaun 1 | Crane Down |
+| 9,3–11,1 | zaun2 1 | Dolly In |
+| 11,1–13,9 | tafel 1 | Backward Orbit |
+| 13,9–14,8 | mehr 1 | Dolly In |
+| 14,8–17,2 | binden 1 | Vertical Arc |
+| 17,2–19,4 | zahlen 1 | Backward Orbit |
+| 19,4–21,3 | inge 1 | Dolly In |
+| 21,3–23,6 | schulter 1 | FPV |
+| 23,6–26,9 | klar 1 | Side Tracking |
+| 26,9–28,8 | kaut 1 | Dolly In |
+| 28,8–36,6 | aufstieg 1 | Vertical Arc |
+| 36,6–38,6 | still 1 | Dolly In |
+| 38,6–42,3 | kauen 1 | Dolly In |
+| 42,3–43,6 | gabel 1 | Crane Down |
+| 43,6–45,2 | peng 1 | Dolly In |
+| 45,2–46,1 | peng 2 | Side Tracking |
+| 46,1–48,3 | abwaerts 1 | Crane Down |
+| 48,3–49,4 | hinterher 1 | Vertical Arc |
+| 49,4–53,1 | usa 1 | Drone |
+| 53,1–56,7 | blatt 1 | Dolly In |
+| 56,7–58,4 | sinkt 1 | Crane Down |
+| 58,4–60,6 | platsch 1 | Dolly In |
+| 60,6–62,8 | pool 1 | FPV |
+| 62,8–65,1 | rennen 1 | Backward Tracking |
+| 65,1–66,6 | warum 1 | Dolly In |
+| 66,6–68,1 | denkt 1 | Crane Down |
+| 68,1–71,4 | schluss 1 | Backward Orbit |

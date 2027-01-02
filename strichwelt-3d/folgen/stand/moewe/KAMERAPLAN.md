@@ -19,3 +19,47 @@ Vorher diese Dateien aus Claude-AI `zentrale/sounds/` nach ton/zusatz/ holen (El
 raum-meer_moewen · alltag-papagei_fluegel · alltag-schirm_umgeklappt · alltag-schuh_metallstufe · alltag-hand_nasses_blech · alltag-schritte_barfuss · alltag-waesche_flattert · alltag-uhr_tickt · effekt-flap · effekt-fallschirm_auf · effekt-metal · effekt-kette · effekt-blech_durchstossen · effekt-eisenriegel_1 · effekt-munch · effekt-plopp · effekt-wind · monster-zaehne_schnappen · mensch-applaus_menge · mensch-jubel_mann · mensch-klasse_erschrickt · mensch-menge_stoehnt · mensch-erschrecken_mann (auch _2, _3) · mensch-mann_mhm · mensch-aufatmen_mann · mensch-mann_lacht_tief · musik-froehlich_ukulele · musik-verspielt_1 · musik-spannung_2 · musik-schleich · musik-trommelwirbel_stopp · reel-bumm_witz · reel-bass_einschlag · reel-falsch
 
 Neu am 2.1. eingebaut (nur gemessen, beim fertigen Film einmal anhören): alltag-moewe_schrei, alltag-moewe_fuesse.
+
+## Kamera je Einstellung (Regel 31)
+Die Kamera steht nie still und nutzt nur die 12 Bewegungen. Zeiten mit Platzhalter-Stimme. Quelle: `src/moewe.kamera12.json`. Wo oben eine andere Bewegung steht, gilt diese Liste.
+
+| Zeit | Einstellung | Bewegung |
+|---|---|---|
+| 0,0–1,2 | dieb 1 | Dolly In |
+| 1,2–3,0 | dieb 2 | Side Tracking |
+| 3,0–4,5 | dieb 3 | Side Tracking |
+| 4,5–6,6 | dieb 4 | Dolly In |
+| 6,6–9,0 | dieb 5 | Dolly In |
+| 9,0–10,2 | nest 1 | Side Tracking |
+| 10,2–13,9 | nest 2 | Backward Orbit |
+| 13,9–14,8 | nest 3 | Crane Down |
+| 14,8–15,9 | versuche 1 | Dolly In |
+| 15,9–19,2 | versuche 2 | Dolly In |
+| 19,2–20,6 | versuche 3 | Dolly In |
+| 20,6–23,1 | versuche 4 | Backward Orbit |
+| 23,1–25,6 | setzt 1 | Dolly In |
+| 25,6–27,9 | setzt 2 | Vertical Arc |
+| 27,9–28,8 | setzt 3 | Dolly In |
+| 28,8–31,0 | setzt 4 | Side Tracking |
+| 31,0–32,0 | western 1 | FPV |
+| 32,0–34,3 | western 2 | Dolly In |
+| 34,3–36,9 | western 3 | Dolly In |
+| 36,9–38,1 | nah 1 | Crane Down |
+| 38,1–41,0 | nah 2 | Dolly In |
+| 41,0–42,4 | nah 3 | Backward Orbit |
+| 42,4–44,0 | nah 4 | Dolly In |
+| 44,0–46,0 | geht 1 | Vertical Arc |
+| 46,0–46,5 | geht 2 | Dolly In |
+| 46,5–49,1 | geht 3 | Dolly In |
+| 49,1–53,1 | geht 4 | Backward Orbit |
+| 53,1–55,9 | england 1 | Crane Down |
+| 55,9–57,6 | england 2 | Dolly In |
+| 57,6–59,6 | england 3 | Dolly In |
+| 59,6–60,2 | starrt 1 | Dolly In |
+| 60,2–61,9 | starrt 2 | Vertical Arc |
+| 61,9–63,3 | starrt 3 | Dolly In |
+| 63,3–64,3 | starrt 4 | FPV |
+| 64,3–65,5 | starrt 5 | Crane Down |
+| 65,5–67,8 | starrt 6 | Crane Down |
+| 67,8–68,8 | starrt 7 | Dolly In |
+| 68,8–70,2 | starrt 8 | Side Tracking |

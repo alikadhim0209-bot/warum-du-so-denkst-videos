@@ -49,3 +49,46 @@ alltag-auto_vorbei, alltag-autohupe_kurz, alltag-autohupe_lang, alltag-fahrradkl
 Hände: `griff()` in `strafzettel_hilfe.js` legt vier Finger hinter das Papier und den Daumen davor (Zettel, Fächer, Schein, Block), `stiftGriff()` hält den Stift.
 
 Neu am 2.1. eingebaut (nur gemessen, beim fertigen Film einmal anhören): alltag-bondrucker_klein, alltag-elch_roehrt, alltag-brille_auf_blech, alltag-schritte_schnee, alltag-traktor.
+
+## Kamera je Einstellung (Regel 31)
+Die Kamera steht nie still und nutzt nur die 12 Bewegungen. Zeiten mit Platzhalter-Stimme. Quelle: `src/strafzettel.kamera12.json`. Wo oben eine andere Bewegung steht, gilt diese Liste.
+
+| Zeit | Einstellung | Bewegung |
+|---|---|---|
+| 0,0–3,0 | haken 1 | Dolly In |
+| 3,0–4,2 | haken 2 | Side Tracking |
+| 4,2–6,1 | haken 3 | Backward Orbit |
+| 6,1–7,8 | reich 1 | Dolly In |
+| 7,8–11,3 | reich 2 | Backward Orbit |
+| 11,3–13,4 | garage 1 | Dolly In |
+| 13,4–15,0 | fahrt 1 | Drone |
+| 15,0–16,8 | fahrt 2 | Side Tracking |
+| 16,8–17,9 | fahrt 3 | Backward Tracking |
+| 17,9–19,7 | fahrt 4 | Backward Tracking |
+| 19,7–21,7 | fahrt 5 | Side Tracking |
+| 21,7–22,8 | fahrt 6 | Dolly In |
+| 22,8–24,8 | halt 1 | Backward Orbit |
+| 24,8–25,9 | halt 2 | Dolly In |
+| 25,9–28,6 | halt 3 | Vertical Arc |
+| 28,6–29,6 | halt 4 | Dolly In |
+| 29,6–31,7 | angeben 1 | Dolly In |
+| 31,7–32,6 | angeben 2 | Side Tracking |
+| 32,6–34,2 | angeben 3 | Dolly In |
+| 34,2–37,3 | angeben 4 | Crane Down |
+| 37,3–39,2 | angeben 5 | Dolly In |
+| 39,2–41,0 | zahl 1 | Backward Orbit |
+| 41,0–42,0 | zahl 2 | Vertical Arc |
+| 42,0–43,0 | zahl 3 | Backward Orbit |
+| 43,0–46,2 | zahl 4 | Dolly In |
+| 46,2–51,4 | zahl 5 | Dolly In |
+| 51,4–53,1 | antwort 1 | Dolly In |
+| 53,1–55,8 | antwort 2 | Dolly In |
+| 55,8–57,6 | antwort 3 | Crane Down |
+| 57,6–59,1 | antwort 4 | Dolly In |
+| 59,1–60,8 | diese 1 | Vertical Arc |
+| 60,8–64,6 | wahrheit 1 | Dolly In |
+| 64,6–67,6 | rahmen 1 | Vertical Arc |
+| 67,6–69,2 | schluss 1 | Backward Tracking |
+| 69,2–70,3 | schluss 2 | Backward Tracking |
+| 70,3–71,7 | schluss 3 | Backward Tracking |
+| 71,7–73,1 | schluss 4 | Backward Tracking |

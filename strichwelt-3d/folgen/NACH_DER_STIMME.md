@@ -1,14 +1,15 @@
 # Nach der echten Stimme: was je Film zu tun ist (Stand 2.1.)
 
-Alle Filme hier sind im Bild fertig und geprüft. Es fehlt nur die echte Stimme (Enno). Nichts mehr am Bild ändern.
+Alle Filme hier sind im Bild fertig und geprüft. Es fehlt nur die echte Stimme (Enno). Nichts mehr am Bild ändern, nur Schritt 5 für die Kamera.
 
 ## Ablauf für jeden Film
 1. `bash werkzeug/neue_folge.sh KURZ` und `bash werkzeug/neue_folge.sh KURZ enno AUFNAHME.mp3` (fehlt whisper: `WOERTER=zeiten.json` davor).
 2. `ton/zusatz/` füllen: Dateinamen stehen im `KAMERAPLAN.md` des Films (nur mischen, nie in dieses Repo legen).
 3. Extra-Schritt aus der Tabelle, dann der Ton des Films (das Skript, nicht `neue_folge.sh KURZ ton`).
 4. Bogen alle 2 s ansehen: Sitzen Haken, Griffe und Schluss noch auf den Wörtern? Lautheit um −14 LUFS, Spitze höchstens −1 dBTP.
-5. `neue_folge.sh KURZ ablegen`, dann `render_folge.sh KURZ fertig de`. Der Ordner `arbeit/KURZ` danach weg.
-6. Fertigen Film und Titelbild nach `fertige-videos/ali-clips` erst, wenn die Videozentrale das Zeichen gibt.
+5. Kamera (Regel 31) auf die echten Zeiten legen: `python3 werkzeug/kamera12.py KURZ`, es darf kein `PRUEFEN` dastehen. Dann `python3 werkzeug/kamera12.py KURZ bogen AUS` und je Einstellung das erste und letzte Bild ansehen. Lange Filme beide Male mit `QUER=1` davor.
+6. `neue_folge.sh KURZ ablegen`, dann `render_folge.sh KURZ fertig de`. Der Ordner `arbeit/KURZ` danach weg.
+7. Fertigen Film und Titelbild nach `fertige-videos/ali-clips` erst, wenn die Videozentrale das Zeichen gibt.
 
 ## Kurze Filme (hoch)
 | KURZ | Extra vor dem Ton (in `src`) | Ton | Darauf achten |

@@ -27,3 +27,8 @@ Die Pausen nach den Fragen stehen als `pause` in `koffer.text.json`. Satz 6 ist 
 ## Zusatzgeräusche (Claude-AI, zentrale/sounds, Quelle ElevenLabs; Dateien liegen nicht in diesem Repo)
 raum-zugfahrt, alltag-waggontuer_schiebt, alltag-klopf_innen, alltag-faust_tuer, alltag-platte_schieben, alltag-schuh_bremst, alltag-papagei_fluegel, mensch-held_atem, alltag-stoff_jacke_2, alltag-stoff_jacke_3, alltag-bus_tuer, alltag-rad_quietscht_1, effekt-haspel_knarrt, effekt-klaps_stoff, mensch-herzschlag_handy, alltag-fahrrad_faehrt, alltag-fahrradklingel, alltag-laub_rascheln, reel-metall_anstieg, reel-bass_einschlag, reel-bumm_witz, reel-klang_anstieg_am
 Vor dem Mischen in einen Ordner laden und `KOFFER_SOUNDS=ORDNER` setzen.
+
+## Kamera je Einstellung (Regel 31)
+Die Kamera steht nie still und nutzt nur die 12 Bewegungen. Zeiten mit Platzhalter-Stimme. Quelle: `src/koffer.kamera12.json`. Wo oben eine andere Bewegung steht, gilt diese Liste.
+
+Der ganze Film ist ein POV: Der Kopf wiegt sich immer weich und lehnt sich vor, wenn das Bild enger wird. Kein Ruckeln bei Stößen.

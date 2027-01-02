@@ -42,3 +42,48 @@ Ein Wald für vier Stimmungen (`suchtrupp_welt.js`), der Lichtkegel kommt aus de
 alltag-hund_schnuppert, alltag-hund_fiept, effekt-bark, alltag-schritt_laub, alltag-schritt_laub_2, alltag-laub_rascheln, alltag-schritte_gras, alltag-klick_trocken, alltag-funk, alltag-uhr_tickt, effekt-kirchenglocke, alltag-telefon_alt, mensch-gaehnen_mann, mensch-gaehnen_mann_2, mensch-schnarchen_zelt, mensch-erschrecken_mann (auch _2, _3), mensch-seufzer_frau, mensch-frau_hm, mensch-mann_mhm, mensch-schluck_tasse, alltag-papier_leicht, alltag-stoff_jacke (auch _2), alltag-stoff_wolle, mensch-held_atem, mensch-atem_geruehrt, mensch-herzschlag_handy, mensch-mann_pfeift_unschuldig, alltag-kraehe, jeder-gehauchter_ruf, reel-metall_anstieg, reel-bass_einschlag, reel-bumm_witz, reel-falsch, reel-aufmerksamkeit_ruf, raum-herbstwald, raum-grillen_nacht, raum-voegel_garten, raum-menge_murmelt, effekt-wind, musik-schleich, musik-verspielt_1, musik-spannung_1, musik-warm_1, musik-froehlich_ukulele
 
 Neu am 2.1. eingebaut (nur gemessen, beim fertigen Film einmal anhören): alltag-suchtrupp_ruft, alltag-grill_brutzelt, alltag-megafon_unverstaendlich.
+
+## Kamera je Einstellung (Regel 31)
+Die Kamera steht nie still und nutzt nur die 12 Bewegungen. Zeiten mit Platzhalter-Stimme. Quelle: `src/suchtrupp.kamera12.json`. Wo oben eine andere Bewegung steht, gilt diese Liste.
+
+| Zeit | Einstellung | Bewegung |
+|---|---|---|
+| 0,0–2,8 | haken 1 | Dolly In |
+| 2,8–4,8 | haken 2 | Crane Down |
+| 4,8–7,9 | fest 1 | Dolly In |
+| 7,9–9,6 | weg 1 | Side Tracking |
+| 9,6–11,1 | sitz 1 | Dolly In |
+| 11,1–13,5 | schlaf 1 | Crane Down |
+| 13,5–15,0 | nacht 1 | Dolly In |
+| 15,0–16,0 | nacht 2 | Backward Orbit |
+| 16,0–16,8 | nacht 3 | Dolly In |
+| 16,8–17,7 | nacht 4 | Vertical Arc |
+| 17,7–19,8 | nacht 5 | Dolly In |
+| 19,8–20,8 | auf 1 | Side Tracking |
+| 20,8–21,7 | auf 2 | Dolly In |
+| 21,7–23,8 | ueberall 1 | Backward Orbit |
+| 23,8–25,6 | los 1 | Crane Down |
+| 25,6–27,6 | los 2 | Crane Down |
+| 27,6–28,8 | arm 1 | Dolly In |
+| 28,8–30,3 | arm 2 | Backward Orbit |
+| 30,3–31,6 | baum 1 | Vertical Arc |
+| 31,6–32,4 | baum 2 | Backward Orbit |
+| 32,4–34,2 | kaffee 1 | Dolly In |
+| 34,2–35,2 | stunden 1 | Side Tracking |
+| 35,2–36,3 | hund 1 | Backward Orbit |
+| 36,3–38,4 | hund 2 | Dolly In |
+| 38,4–40,9 | ruf 1 | Crane Down |
+| 40,9–43,0 | ruf 2 | Side Tracking |
+| 43,0–47,2 | stehen 1 | Backward Orbit |
+| 47,2–49,2 | hier 1 | Dolly In |
+| 49,2–51,6 | psst 1 | Backward Orbit |
+| 51,6–53,2 | psst 2 | Dolly In |
+| 53,2–54,8 | psst 3 | Vertical Arc |
+| 54,8–58,0 | tuerkei 1 | Backward Orbit |
+| 58,0–60,5 | selbst 1 | Vertical Arc |
+| 60,5–62,5 | gerti 1 | Crane Down |
+| 62,5–64,4 | gerti 2 | Backward Orbit |
+| 64,4–66,1 | gerti 3 | Dolly In |
+| 66,1–68,3 | reihe 1 | Side Tracking |
+| 68,3–70,3 | reihe 2 | Dolly In |
+| 70,3–74,2 | ende 1 | Backward Orbit |

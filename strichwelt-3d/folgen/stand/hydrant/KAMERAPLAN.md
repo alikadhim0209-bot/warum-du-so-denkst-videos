@@ -34,3 +34,50 @@ Ton: `ton/hydrant_ton.py`. Geräusche aus Claude-AI `zentrale/sounds` (alle Elev
 alltag-vase_bricht, alltag-gluehbirnen_klirren, alltag-klopf_innen, alltag-fensterkurbel, alltag-klingelton, alltag-sportwagen_kommt, alltag-feuer_glimmt, alltag-schlauchboot_quetscht, alltag-klebeband, alltag-tropfen_blecheimer, alltag-tuer_auf, effekt-feuer_gross, effekt-feuerstoss, eigene-feuersturm, effekt-sirene_kurz, effekt-seil_ziehen, effekt-wasserstrahl, effekt-fluessig_gurgelt, effekt-fluessig_schwappt, effekt-hiss, effekt-luftbremse, mensch-erschrecken_mann, mensch-erschrecken_mann_2, mensch-mann_lacht_tief, mensch-mann_schluchzer, raum-brunnen_plaetschert, musik-spannung_2, musik-froehlich_ukulele, musik-kampf_trommeln, musik-schleich, reel-bass_einschlag, reel-metall_anstieg, reel-bumm_witz, reel-falsch. Die übrigen kommen aus `ton/sounds`.
 
 Neu am 2.1. eingebaut (nur gemessen, beim fertigen Film einmal anhören): alltag-autoscheibe_bricht, alltag-loeschwagen_bremst, alltag-feuerwehrschlauch_prall, alltag-fett_brutzelt.
+
+## Kamera je Einstellung (Regel 31)
+Die Kamera steht nie still und nutzt nur die 12 Bewegungen. Zeiten mit Platzhalter-Stimme. Quelle: `src/hydrant.kamera12.json`. Wo oben eine andere Bewegung steht, gilt diese Liste.
+
+| Zeit | Einstellung | Bewegung |
+|---|---|---|
+| 0,0–1,8 | haken 1 | Backward Orbit |
+| 1,8–3,0 | haken 2 | Dolly In |
+| 3,0–4,3 | haken 3 | Side Tracking |
+| 4,3–5,4 | haken 4 | Dolly In |
+| 5,4–7,0 | tag 1 | Crane Down |
+| 7,0–7,9 | tag 2 | Backward Orbit |
+| 7,9–8,9 | tag 3 | Vertical Arc |
+| 8,9–11,0 | tag 4 | Dolly In |
+| 11,0–13,3 | tag 5 | Dolly In |
+| 13,3–14,9 | tag 6 | Side Tracking |
+| 14,9–16,8 | tag 7 | Dolly In |
+| 16,8–19,8 | tag 8 | Crane Down |
+| 19,8–21,8 | kueche 1 | Dolly In |
+| 21,8–23,1 | kueche 2 | Backward Orbit |
+| 23,1–24,6 | kueche 3 | Dolly In |
+| 24,6–26,9 | kueche 4 | Backward Orbit |
+| 26,9–28,4 | kueche 5 | Vertical Arc |
+| 28,4–30,6 | brand 1 | Dolly In |
+| 30,6–32,7 | brand 2 | Side Tracking |
+| 32,7–33,7 | brand 3 | Backward Tracking |
+| 33,7–35,8 | drei 1 | Dolly In |
+| 35,8–37,1 | drei 2 | Side Tracking |
+| 37,1–38,7 | drei 3 | Crane Down |
+| 38,7–41,0 | drei 4 | Backward Orbit |
+| 41,0–43,0 | drei 5 | Vertical Arc |
+| 43,0–44,6 | drei 6 | Backward Orbit |
+| 44,6–46,8 | drei 7 | Side Tracking |
+| 46,8–48,2 | drei 8 | Vertical Arc |
+| 48,2–49,3 | drei 9 | Backward Orbit |
+| 49,3–50,6 | drei 10 | Dolly In |
+| 50,6–53,0 | drei 11 | Crane Down |
+| 53,0–53,8 | drei 12 | Dolly In |
+| 53,8–55,8 | drei 13 | FPV |
+| 55,8–57,5 | drei 14 | Dolly In |
+| 57,5–58,8 | amerika 1 | Backward Orbit |
+| 58,8–60,5 | amerika 2 | Dolly In |
+| 60,5–63,2 | danke 1 | FPV |
+| 63,2–64,7 | danke 2 | Dolly In |
+| 64,7–67,2 | danke 3 | Side Tracking |
+| 67,2–69,7 | danke 4 | Dolly In |
+| 69,7–71,0 | danke 5 | Side Tracking |

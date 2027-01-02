@@ -52,3 +52,46 @@ Zusätzliche ElevenLabs-Geräusche aus Claude-AI `zentrale/sounds` (nicht im Rep
 ## Dritte Runde
 - Wegtragen: Ede im Profil, Arm ab der Schulter am Pulli, Ellbogen hinten, Hand liegt auf der Pappe, vier Finger um die untere Kante, Pappmann tiefer an der Hüfte, Untertitel unter der Hand.
 - Boston: Dieb ab dem ersten Bild zu sehen, Schnitt noch beim Weggehen.
+
+## Kamera je Einstellung (Regel 31)
+Die Kamera steht nie still und nutzt nur die 12 Bewegungen. Zeiten mit Platzhalter-Stimme. Quelle: `src/pappe.kamera12.json`. Wo oben eine andere Bewegung steht, gilt diese Liste.
+
+| Zeit | Einstellung | Bewegung |
+|---|---|---|
+| 0,0–2,1 | haken 1 | Dolly In |
+| 2,1–3,4 | haken 2 | Dolly In |
+| 3,4–5,9 | haken 3 | Backward Orbit |
+| 5,9–9,3 | klau 1 | Backward Orbit |
+| 9,3–11,0 | klau 2 | Side Tracking |
+| 11,0–13,3 | klau 3 | Side Tracking |
+| 13,3–16,0 | muede 1 | Dolly In |
+| 16,0–17,2 | wache 1 | Side Tracking |
+| 17,2–19,0 | wache 2 | Vertical Arc |
+| 19,0–20,2 | wache 3 | Backward Orbit |
+| 20,2–22,0 | wache 4 | Crane Down |
+| 22,0–23,7 | ecke 1 | Side Tracking |
+| 23,7–24,9 | ecke 2 | Dolly In |
+| 24,9–27,0 | ecke 3 | Backward Orbit |
+| 27,0–27,9 | ecke 4 | Dolly In |
+| 27,9–29,4 | ecke 5 | Vertical Arc |
+| 29,4–31,4 | ecke 6 | FPV |
+| 31,4–33,7 | ecke 7 | Crane Down |
+| 33,7–35,4 | ecke 8 | Side Tracking |
+| 35,4–37,9 | ecke 9 | Dolly In |
+| 37,9–39,5 | ecke 10 | Dolly In |
+| 39,5–40,2 | ecke 11 | Crane Down |
+| 40,2–43,0 | arm 1 | Side Tracking |
+| 43,0–45,9 | heim 1 | Dolly In |
+| 45,9–48,5 | nacht 1 | Backward Orbit |
+| 48,5–50,4 | nacht 2 | Backward Orbit |
+| 50,4–51,7 | nacht 3 | Dolly In |
+| 51,7–53,3 | nacht 4 | Vertical Arc |
+| 53,3–54,6 | boston 1 | Side Tracking |
+| 54,6–56,9 | boston 2 | Dolly In |
+| 56,9–59,4 | zurueck 1 | Dolly In |
+| 59,4–62,4 | fuenf 1 | Side Tracking |
+| 62,4–65,8 | kim 1 | Dolly In |
+| 65,8–67,1 | kim 2 | Crane Down |
+| 67,1–68,9 | kim 3 | Dolly In |
+| 68,9–69,6 | kim 4 | Backward Orbit |
+| 69,6–72,2 | kim 5 | Dolly In |

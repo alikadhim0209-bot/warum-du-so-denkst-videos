@@ -15,3 +15,37 @@ Ton: in arbeit/ziegen/ton `python3 ziegen_ton.py` aufrufen (statt `neue_folge.sh
 ## Beim Mischen mit der echten Stimme (Boss, 1.1.2027)
 - Feuerbett: statt `strom_knistern` die Datei `effekt-feuer_gross.mp3` aus Claude-AI `zentrale/sounds/` nehmen (ElevenLabs, nur mischen, nicht pushen).
 - Ziegen-Meckern: `ziege_meckert.mp3`, kommt von der Zentrale in denselben Ordner.
+
+## Kamera je Einstellung (Regel 31)
+Die Kamera steht nie still und nutzt nur die 12 Bewegungen. Zeiten mit Platzhalter-Stimme. Quelle: `src/ziegen.kamera12.json`. Wo oben eine andere Bewegung steht, gilt diese Liste.
+
+| Zeit | Einstellung | Bewegung |
+|---|---|---|
+| 0,0–2,5 | auftakt 1 | Dolly In |
+| 2,5–4,1 | auftakt 2 | Backward Tracking |
+| 4,1–5,4 | auftakt 3 | Dolly In |
+| 5,4–8,8 | auftakt 4 | Side Tracking |
+| 8,8–11,3 | auftakt 5 | Dolly In |
+| 11,3–14,4 | auftakt 6 | Dolly In |
+| 14,4–16,6 | wochen 1 | Backward Orbit |
+| 16,6–18,2 | wochen 2 | Dolly In |
+| 18,2–19,4 | wochen 3 | Backward Orbit |
+| 19,4–22,5 | wochen 4 | Dolly In |
+| 22,5–24,9 | wochen 5 | Crane Down |
+| 24,9–27,1 | wochen 6 | Backward Orbit |
+| 27,1–29,3 | wochen 7 | Crane Down |
+| 29,3–30,8 | wind 1 | Backward Orbit |
+| 30,8–33,5 | wind 2 | Dolly In |
+| 33,5–36,0 | feuer 1 | Dolly In |
+| 36,0–37,3 | feuer 2 | Backward Tracking |
+| 37,3–38,6 | feuer 3 | Dolly In |
+| 38,6–39,7 | feuer 4 | Dolly In |
+| 39,7–41,7 | feuer 5 | Vertical Arc |
+| 41,7–44,4 | feuer 6 | Dolly In |
+| 44,4–45,3 | feuer 7 | Dolly In |
+| 45,3–50,5 | feuer 8 | Backward Orbit |
+| 50,5–53,6 | feuer 9 | Side Tracking |
+| 53,6–56,4 | museum 1 | Backward Orbit |
+| 56,4–57,5 | museum 2 | Dolly In |
+| 57,5–62,5 | pool 1 | Dolly In |
+| 62,5–66,9 | pool 2 | Dolly In |

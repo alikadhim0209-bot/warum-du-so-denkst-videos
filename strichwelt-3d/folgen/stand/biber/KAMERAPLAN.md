@@ -36,3 +36,47 @@ Ordner nur in Bild 1 (Rücken und Deckel), Blaupause groß bei 11 bis 14 s, gro�
 Ton mischen: in `arbeit/biber/ton` `python3 biber_ton.py` (statt `neue_folge.sh biber ton`). Die Dateien liegen in `ton/zusatz/` und kommen nicht ins Repo. Aus Claude-AI `zentrale/sounds` (Quelle überall ElevenLabs), Namen und Ausschnitte stehen oben in `biber_ton.py`.
 `reel-*`: metall_anstieg, bass_einschlag, bumm_witz, falsch, richtig.
 Neu am 2.1. eingebaut (nur gemessen, beim fertigen Film einmal anhören): alltag-froesche_quaken, alltag-biber_laut, alltag-trompete_bricht_ab.
+
+## Kamera je Einstellung (Regel 31)
+Die Kamera steht nie still und nutzt nur die 12 Bewegungen. Zeiten mit Platzhalter-Stimme. Quelle: `src/biber.kamera12.json`. Wo oben eine andere Bewegung steht, gilt diese Liste.
+
+| Zeit | Einstellung | Bewegung |
+|---|---|---|
+| 0,0–2,8 | wer 1 | Dolly In |
+| 2,8–5,0 | wer 2 | Vertical Arc |
+| 5,0–6,5 | wer 3 | Dolly In |
+| 6,5–9,1 | trocken 1 | Vertical Arc |
+| 9,1–11,3 | trocken 2 | Side Tracking |
+| 11,3–12,8 | trocken 3 | Dolly In |
+| 12,8–14,6 | trocken 4 | Dolly In |
+| 14,6–16,5 | jahre 1 | Dolly In |
+| 16,5–19,4 | jahre 2 | Dolly In |
+| 19,4–21,9 | jahre 3 | Dolly In |
+| 21,9–23,7 | stolz 1 | Dolly In |
+| 23,7–25,5 | stolz 2 | Dolly In |
+| 25,5–27,3 | stolz 3 | Backward Orbit |
+| 27,3–29,9 | stolz 4 | Crane Down |
+| 29,9–33,0 | amt 1 | Dolly In |
+| 33,0–35,1 | amt 2 | Dolly In |
+| 35,1–36,9 | amt 3 | Backward Orbit |
+| 36,9–38,9 | nacht 1 | FPV |
+| 38,9–39,8 | nacht 2 | Dolly In |
+| 39,8–40,5 | nacht 3 | Side Tracking |
+| 40,5–41,4 | nacht 4 | Side Tracking |
+| 41,4–42,2 | nacht 5 | Dolly In |
+| 42,2–42,7 | nacht 6 | Crane Down |
+| 42,7–43,7 | morgen 1 | Dolly In |
+| 43,7–44,4 | morgen 2 | Backward Orbit |
+| 44,4–45,2 | morgen 3 | Dolly In |
+| 45,2–46,1 | morgen 4 | Backward Orbit |
+| 46,1–47,9 | morgen 5 | Dolly In |
+| 47,9–52,6 | morgen 6 | Vertical Arc |
+| 52,6–55,0 | echt 1 | Dolly In |
+| 55,0–57,1 | echt 2 | Dolly In |
+| 57,1–59,4 | echt 3 | FPV |
+| 59,4–61,3 | duell 1 | Dolly In |
+| 61,3–65,0 | duell 2 | Crane Down |
+| 65,0–66,7 | duell 3 | Dolly In |
+| 66,7–68,4 | duell 4 | Backward Orbit |
+| 68,4–70,3 | duell 5 | Dolly In |
+| 70,3–71,8 | duell 6 | Vertical Arc |

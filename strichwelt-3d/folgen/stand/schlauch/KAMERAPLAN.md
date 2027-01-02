@@ -10,3 +10,40 @@ Morgen 24 Straße als See · 25 Toms trockener Rasen, Füße hoch · 26 Kalle pa
 
 ## Änderung (1.1., Text gekürzt)
 Die Einstellungen zu „Wie geht das?“ (Schnitt, Waage, zwei Schläuche) fallen weg. Neu: Kalle schiebt in der Regennacht gegen den Schlauch und rutscht dreimal weg, Tom sitzt obendrauf (4 Einstellungen). Danach Texas (2) und der Morgen wie gehabt. Zeiten gelten nach schlauch.zeit.json.
+
+## Kamera je Einstellung (Regel 31)
+Die Kamera steht nie still und nutzt nur die 12 Bewegungen. Zeiten mit Platzhalter-Stimme. Quelle: `src/schlauch.kamera12.json`. Wo oben eine andere Bewegung steht, gilt diese Liste.
+
+| Zeit | Einstellung | Bewegung |
+|---|---|---|
+| 0,0–3,7 | tag 1 | Dolly In |
+| 3,7–5,9 | tag 2 | Backward Tracking |
+| 5,9–7,7 | tag 3 | Drone |
+| 7,7–9,6 | tag 4 | Side Tracking |
+| 9,6–11,3 | tag 5 | Dolly In |
+| 11,3–13,3 | tag 6 | Crane Down |
+| 13,3–15,0 | tag 7 | Dolly In |
+| 15,0–18,7 | tag 8 | Crane Down |
+| 18,7–20,6 | tag 9 | Dolly In |
+| 20,6–22,4 | flut 1 | Crane Down |
+| 22,4–24,2 | flut 2 | Side Tracking |
+| 24,2–25,3 | flut 3 | Backward Orbit |
+| 25,3–26,5 | flut 4 | Side Tracking |
+| 26,5–28,8 | saecke 1 | Dolly In |
+| 28,8–30,6 | saecke 2 | Vertical Arc |
+| 30,6–31,6 | saecke 3 | Dolly In |
+| 31,6–33,3 | haelt 1 | FPV |
+| 33,3–35,5 | haelt 2 | Dolly In |
+| 35,5–41,1 | haelt 3 | Backward Orbit |
+| 41,1–43,3 | schieben 1 | Dolly In |
+| 43,3–43,9 | schieben 2 | Side Tracking |
+| 43,9–46,6 | schieben 3 | Crane Down |
+| 46,6–47,8 | schieben 4 | Crane Down |
+| 47,8–49,8 | texas 1 | Dolly In |
+| 49,8–51,2 | texas 2 | Dolly In |
+| 51,2–53,6 | morgen 1 | Vertical Arc |
+| 53,6–55,6 | morgen 2 | Dolly In |
+| 55,6–58,6 | morgen 3 | Side Tracking |
+| 58,6–60,8 | morgen 4 | Dolly In |
+| 60,8–63,3 | morgen 5 | Vertical Arc |
+| 63,3–65,3 | morgen 6 | Dolly In |
