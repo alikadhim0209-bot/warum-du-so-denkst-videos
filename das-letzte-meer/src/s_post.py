@@ -14,7 +14,7 @@ def nach(t,m,d): return 0. if t<m else max(0.,1-(t-m)/d)
 #      Zeit, Blitz, Ruck, Dauer
 HITS=[(.045,.24,.0110,.50),(6.86,.0,.0050,.35),(15.44,.0,.0050,.30),(16.64,.22,.0100,.45),(26.42,.0,.0040,.30),(39.02,.0,.0025,.5),(49.45,.0,.0040,.3),(52.62,.20,.0090,.42),(56.55,.30,.0100,.45),(57.38,.25,.0090,.42),(58.25,.40,.0125,.60)]
 def _lut(st_): x=np.linspace(0,1,1024); return np.stack([np.interp(x,[q[0] for q in st_],[hexv(q[1])[c] for q in st_]) for c in range(3)],1).astype(np.float32)
-import k2_himmel; sm=post.sm; _D=[None]; WOLKE=_lut([(0,'#c8745e'),(.3,'#e79a72'),(.55,'#f7c493'),(.8,'#ffe6bd'),(1,'#fffaea')]); LUFT=_lut([(0,'#ffe0a6'),(.10,'#ffd9a0'),(.24,'#f3d5ac'),(.42,'#a9cfd0'),(.68,'#5aa2c6'),(1,'#2f6fa8')])
+import k2_himmel,s_staub; sm=post.sm; _D=[None]; WOLKE=_lut([(0,'#c8745e'),(.3,'#e79a72'),(.55,'#f7c493'),(.8,'#ffe6bd'),(1,'#fffaea')]); LUFT=_lut([(0,'#ffe0a6'),(.10,'#ffd9a0'),(.24,'#f3d5ac'),(.42,'#a9cfd0'),(.68,'#5aa2c6'),(1,'#2f6fa8')])
 _sr,_sz=math.radians(56),math.radians(36); SONNE=np.array((math.sin(_sz)*math.sin(_sr),-math.cos(_sz)*math.sin(_sr),math.cos(_sr)),np.float32)
 def himmel(h,w,cam):
     """Spaeter Nachmittag: oben blau, unten Gold, grosse warme Wolken"""
@@ -44,6 +44,7 @@ def do(i,out,res=(1080,1920),d=EX):
     b=f'{d}/{i:04d}'; J=json.load(open(b+'.json')); P,(zo,dx,dy),S=look(i); w,h=res; P['res']=res; post.sky_plate=lambda *a: None; post.sky_view=lambda _,h_,w_,cam,**k: himmel(h_,w_,cam)
     P['skyp']={}; P['korn1']=1; im=post.finish(b+'.exr',WD,(np.array(J['R']),J['f']),np.array(J['p']),P,S['T']); _,a,z,_,_=post.read_exr(b+'.exr')
     if Z and 0<i<NB-1: im=K.wischen(im,i,z,a)
+    im=s_staub.malen(im,S['t'],z,a,np.array(J['R']),J['f']*h,np.array(J['p']))
     L=strahlen(h,w,(np.array(J['R']),J['f']*h),np.array(J['p']),z,a,S['t'])[...,None]; x=im/255.; c=np.array((.62,.86,1.),np.float32); im=(np.clip(x+(1-x)*L*c,0,1)*255).astype(np.uint8)
     if S['fl']: im=(np.clip(im/255.*(1+S['fl'])+np.array((.14,.20,.24))*S['fl'],0,1)*255).astype(np.uint8)
     M=np.float32([[zo,0,w/2*(1-zo)+dx*w],[0,zo,h/2*(1-zo)+dy*h]]); im=cv2.warpAffine(im,M,(w,h),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)

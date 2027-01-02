@@ -64,11 +64,6 @@ def sim(fuss=None):
             OUT.append(x.astype(np.float32).copy())
         if fuss is None: break
     return np.array(OUT)
-if __name__=='__main__' and sys.argv[1:]==['sim']:
-    import time; t0=time.time(); A=sim(None); i=int(round(ft(25.0)*FPS)); x=A[i]; L_=math.sqrt((1.076+.4675)**2); print('Boden ab Glied',np.where(x[:,2]<.03)[0][:3],[tuple(x[k].round(2)) for k in(30,36,40,44,48,54,60)])
-    # Glied so waehlen, dass die Kette bei Griffhoehe 1.078 gerade straff ist
-    ob=np.array([0,.03,1.078+.4675]); best=min(range(30,70),key=lambda k: abs(np.linalg.norm(x[k]*[1,1,0]+[0,0,.016]-ob)-k*DL*.997)); f=(best,float(x[best,0]),float(x[best,1])); print('FUSS',f,'Laenge',best*DL,'Strecke',np.linalg.norm(x[best]-ob)); B=sim(f); np.savez(KF,x=B,fuss=np.array(f)); print('KETTE',B.shape,time.time()-t0,'s; Sprung Ende/Anfang',np.abs(B[-1]-B[0]).max())
-    d=np.linalg.norm(np.diff(B,axis=1),axis=2); print('Glied min/max',d.min()/DL,d.max()/DL,[(round(st(i/FPS),2),int(d[i].argmax()),round(float(d[i].max()/DL),2)) for i in np.where(d.max(1)>1.12*DL)[0][::4]],'Tempo max m/Bild',np.abs(np.diff(B,axis=0)).max())
 KT=dict(np.load(KF)) if os.path.exists(KF) else None
 FUSS=(float(KT['fuss'][1]),float(KT['fuss'][2])) if KT else (-.72,.36)
 def kette(t):
@@ -111,3 +106,15 @@ class Geher:
         if nae: n_=-30*ez((t-nae[0]+.20)/.20)*min(1,nae[1]/.35)
         return tuple(p)+(0.,n_,0.)
     def wurzel(s,t): return s.k(t)
+# ---------------------------------------------------------------- Wege aller Figuren
+GH=Geher(0,.55,0,.17).zu(4.5,5.5,[(.62,.66)],-22,n=3).zu(8.7,9.7,[(1.06,.86)],-30,n=3).zu(33.9,35.0,[(.74,.56)],-90,n=3).schritt('l',52.2,52.6,(.72,.42,-76)).zu(53.0,53.9,[(.66,.58)],-88,n=2).zu(63.1,64.2,[(-.12,.34)],-90,n=3).schritt('r',66.45,66.8,(-.17,.60,-14),.07).schritt('l',66.85,67.25,(.17,.55,12),.07).fertig()
+GR=Geher(-1.36,1.28,46,.105).zu(8.8,9.5,[(-1.22,1.08)],78,n=2).zu(12.2,13.0,[(-1.24,1.06)],42,n=2).schritt('l',25.55,26.0,(-1.02,.92,66)).schritt('r',25.95,T_AUF,(FUSS[0]-.152*math.sin(rad(28)),FUSS[1]+.152*math.cos(rad(28)),28),.10).schritt('r',48.45,49.0,(-1.20,.86,40),.09).zu(49.05,49.9,[(-1.30,1.16)],44,n=2).zu(54.35,55.35,[(-.74,.84)],8,n=3).fertig()
+GB=Geher(-.25,2.05,0,.16).zu(12.0,13.5,[(-.02,1.2),(0,.66)],0,n=5,hoch=.07).schritt('r',15.50,15.74,(-.24,1.02,-14),.10).schritt('l',15.72,15.94,(.10,1.36,14),.10).schritt('r',15.92,16.14,(-.42,1.74,-16),.10).schritt('l',16.10,16.34,(-.06,1.84,16),.12).fertig()
+GM=Geher(1.66,1.06,-14,.062).zu(20.75,22.9,[(1.16,1.34),(.52,.98),(0.,.44)],0,lang=.30,hoch=.05)
+for q,a,b,z in(('l',26.9,27.15,(.085,.30,16)),('r',27.35,27.6,(-.085,.30,-16)),('l',28.9,29.15,(.07,.43,12)),('r',29.2,29.45,(-.07,.43,-12))): GM.schritt(q,a,b,z,.03)
+GM=GM.zu(51.45,52.3,[(-.40,.60),(-.60,.72)],-4,n=4,hoch=.05).zu(52.95,53.9,[(-.20,.88),(.24,1.02)],-50,n=5,hoch=.05).zu(56.5,57.0,[(.36,1.10)],-52,n=2).zu(60.7,61.3,[(.36,1.06)],22,n=2).zu(63.2,63.9,[(.52,1.16)],-50,n=2).fertig()
+if __name__=='__main__' and sys.argv[1:]==['sim']:
+    import time; t0=time.time(); A=sim(None); i=int(round(ft(25.0)*FPS)); x=A[i]; L_=math.sqrt((1.076+.4675)**2); print('Boden ab Glied',np.where(x[:,2]<.03)[0][:3],[tuple(x[k].round(2)) for k in(30,36,40,44,48,54,60)])
+    # Glied so waehlen, dass die Kette bei Griffhoehe 1.078 gerade straff ist
+    ob=np.array([0,.03,1.078+.4675]); best=min(range(30,70),key=lambda k: abs(np.linalg.norm(x[k]*[1,1,0]+[0,0,.016]-ob)-k*DL*.997)); f=(best,float(x[best,0]),float(x[best,1])); print('FUSS',f,'Laenge',best*DL,'Strecke',np.linalg.norm(x[best]-ob)); B=sim(f); np.savez(KF,x=B,fuss=np.array(f)); print('KETTE',B.shape,time.time()-t0,'s; Sprung Ende/Anfang',np.abs(B[-1]-B[0]).max())
+    d=np.linalg.norm(np.diff(B,axis=1),axis=2); print('Glied min/max',d.min()/DL,d.max()/DL,[(round(st(i/FPS),2),int(d[i].argmax()),round(float(d[i].max()/DL),2)) for i in np.where(d.max(1)>1.12*DL)[0][::4]],'Tempo max m/Bild',np.abs(np.diff(B,axis=0)).max())

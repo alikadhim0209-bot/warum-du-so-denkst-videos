@@ -41,6 +41,12 @@ def f_richter(f):
     for q in(1,-1):
         for az in(80,92,104): f.str(q*az,rand(f,q*az,4) if az<100 else 12,(q*.06,1,-.15),.62,.12,(0,.2,-1.3),auf=.012,ab=.024,seg=17,jit=.01,tip=4,flach=.26)
 FR.STIL.update(lia=f_lia,richter=f_richter,baecker=f_baecker); FR.GLANZ.update(lia=.6,richter=.8)
+def _eigen(m):
+    # haar_mat heisst immer 'Haar' und loescht beim naechsten Kopf den alten Stoff: jede Figur braucht ihren eigenen
+    for o in m.alles:
+        for q in (o.data.materials if o.type=='MESH' else ()):
+            if q and q.name=='Haar': q.name=m.name+'_HaarM'
+    return m
 # ---------------------------------------------------------------- Steckbriefe
 _n=lambda *v: dict(zip((.225,.243,.257,.270,.285,.315,.36,.41,.46,.51,.55),v))
 LIA=dict(nr=501,name='Lia',stil='lia',seed=4,haar=('#5a3a34','#33202c','#170d1a','#b07a58','#d0343c'),kappe='#33202c',haut=('#efc19c','#bb7866','#623447'),
@@ -142,25 +148,27 @@ def riesenkoerper(macro,ziele):
 def lia():
   with Beiseite():
     DF.make_body=kindkoerper
-    try: m=Mensch('Lia',LIA,KL_LIA,dict(gender=0.,weight=.47,muscle=.30,height=.6,age=.17,cupsize=.05,firmness=.5),{'hands/*-hand-scale-incr':.0001})
+    try: m=_eigen(Mensch('Lia',LIA,KL_LIA,dict(gender=0.,weight=.47,muscle=.30,height=.6,age=.17,cupsize=.05,firmness=.5),{'hands/*-hand-scale-incr':.0001}))
     finally: DF.make_body=_mb
     weg_teile(m,'Binde','Wickel','Ohren'); rock(m,'Kleid',KL_LIA['weste'],1.12,.60,.085,8,.085,saumfarbe=('#b8303a',.86,.93),dreck='#8a5a34'); schal(m,('#c23a34','#651f30','#2a0d20'),1.580,(.098,.096),.024,2,8); m.mass=.64; KopfGroesse(m.p,1.34); return m
 def baecker():
   with Beiseite():
     DF.make_body=riesenkoerper
-    try: m=Mensch('Baecker',BAECKER,KL_BAECKER,dict(weight=.95,muscle=.92,height=.66),{'hands/*-hand-scale-incr':.55})
+    try: m=_eigen(Mensch('Baecker',BAECKER,KL_BAECKER,dict(weight=.95,muscle=.92,height=.66),{'hands/*-hand-scale-incr':.55}))
     finally: DF.make_body=_mb
     weg_teile(m,'Binde','Wickel','Weste'); schuerze(m,('#efe6d6','#a99aa4','#5a4c62'))
     b=m.rig.data.bones; L=[]
     for q in 'lr': h=b['hand_'+q].head_local; t=b['middle_01_'+q].head_local; f=b['middle_03_'+q].tail_local; L+=[(*h.lerp(t,.45),.085),(*t.lerp(f,.35),.080),(*t.lerp(f,.85),.060),(*b['thumb_02_'+q].head_local,.055)]
-    mit_blut(m.haut.data.materials[0],L,'#9c0f26'); mit_blut(bpy.data.objects['Baecker_Schuerze'].data.materials[0],[(.10,-.20,1.00,.075),(-.13,-.20,.88,.065),(.02,-.20,.80,.05)],'#a8162c'); m.mass=1.22; muetze(m); return m
+    mit_blut(m.haut.data.materials[0],L,'#9c0f26'); mit_blut(bpy.data.objects['Baecker_Schuerze'].data.materials[0],[(.10,-.20,1.00,.075),(-.13,-.20,.88,.065),(.02,-.20,.80,.05)],'#a8162c'); m.mass=1.22; muetze(m); o=bpy.data.objects['Baecker_Schuerze']; o.shape_key_add(name='Basis'); k=o.shape_key_add(name='Sitz')      # im Sitzen haengt das Tuch zwischen den Beinen durch
+    for v in k.data: x,y,z=v.co; l_=float(sst_(1.01-z,.0,.20)); v.co.y=y+l_*(-.058+.030*max(0.,1-(x/.12)**2))
+    m.sitz=k; return m
 def mantel(m):
     W=KL_RICHTER['weste']; sk=m.sk; D=sk.dom
     we=shell(sk,'Richter_Mantel',lambda i,c: D[i] in RUMPF and 1.04<c.z<1.60 and abs(c.x)<.19 and not(c.y<-.02 and abs(c.x)<.010+.075*sst(c.z,1.28,1.56)),lambda c:.040,7,.006,5.); we.data.materials.append(cloth_mat('Richter_MantelM',*W,sc=.9,rim=.55,lid=.56,amt=.28,dirt=W[1])); thick(we,.010); store_rest(we); outline(we,.0024)
 def richter():
   with Beiseite():
     Mensch.vorher=mantel
-    try: m=Mensch('Richter',RICHTER,KL_RICHTER,dict(weight=.42,muscle=.45))
+    try: m=_eigen(Mensch('Richter',RICHTER,KL_RICHTER,dict(weight=.42,muscle=.45)))
     finally: Mensch.vorher=None
     weg_teile(m,'Binde','Wickel','Weste'); W=KL_RICHTER['weste']; sk=m.sk; we=bpy.data.objects['Richter_Mantel']
     rock(m,'Schoss',W,1.10,.30,.10,7,.055,offen=9,knie=.55,saumfarbe=(GOLD[0],.93,.985))
@@ -194,6 +202,9 @@ WEG_H=('Mantel','Mantelschoesse','Schal','Schalenden','Ankerklinge')
 def held_arena(weg=WEG_H):
     """Held ohne Mantel: Narben, Riemen, Binden und die Waffe bleiben"""
     H=Held(); straehnen(bpy.data.objects['Haare'])
+    for o in bpy.data.objects:
+        for m_ in (o.data.materials if o.type=='MESH' else ()):
+            if m_ and m_.name=='Haar': m_.name='Held_HaarM'
     for n in weg:
         if n in bpy.data.objects: bpy.data.objects.remove(bpy.data.objects[n])
     K=bpy.data.objects['Koerper']; bm=bmesh.new(); bm.from_mesh(K.data); bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.calc_center_median().z<1.015 and abs(f.calc_center_median().x)<.24],context='FACES'); bm.to_mesh(K.data); bm.free(); n=len(K.data.polygons); K.data.polygons.foreach_set('material_index',np.zeros(n,np.int32)); K.data.update(); return H
