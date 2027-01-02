@@ -182,7 +182,7 @@ class Film(Gesten):
     def wirkung_setzen(s,t,tf,cam):
         for sp,q in((s.sm,'r'),(s.ss,'l')): s.spur(sp,q,t) if t<12 or 32<t<33.4 or t>65 else sp.aus()
         for S in(s.gi,s.wa,s.sa,s.gl): S.setze(t,cam)
-        s.fk.E=[(z,klinge(w,z)@V(.1,0,1.15),3.2*g+.5,.5,.075*g+.012) for z,w,g in TREFFER]+[(27.0,V(.14,2.09,.31),.26,.45,.11),(60.1,V(.45,1.55,1.36),.7,.5,.055)]; s.fk.setze(t,cam); s.fs.E=[(33.005,V(-.1,2.5,.1),1.1,.4,.035),(51.42,V(0,-6.3,3.3),4.,.5,.10)]; s.fs.setze(t,cam)
+        s.fk.E=[(z,klinge(w,z)@V(.1,0,1.15),3.2*g+.5,.5,.075*g+.012) for z,w,g in TREFFER]+[(27.0,V(.092,2.172,.337),.26,.45,.11),(60.1,V(.45,1.55,1.36),.7,.5,.055)]; s.fk.setze(t,cam); s.fs.E=[(33.005,V(-.1,2.5,.1),1.1,.4,.035),(51.42,V(0,-6.3,3.3),4.,.5,.10)]; s.fs.setze(t,cam)
         for r in s.ri: r.aus()
         for z,w,g in TREFFER:
             u=(tf-z)/.42
@@ -194,7 +194,7 @@ class Film(Gesten):
         for z,w,g in TREFFER:
             u=(tf-z)/.24
             if 0<=u<1: st1=(klinge(w,z)@V(.1,0,1.15),(1.9*g+.25)*math.sin(math.pi*min(1,u*.85+.15))**.8,t*40)
-        for z,P,g,d in((27.0,V(.14,2.09,.31),.10,.5),(60.1,V(.45,1.55,1.36),.22,.6)):
+        for z,P,g,d in((27.0,V(.092,2.172,.337),.10,.5),(60.1,V(.45,1.55,1.36),.22,.6)):
             u=(tf-z)/d
             if 0<=u<1: st1=(P,g*math.sin(math.pi*u)**.7,t*30)
         s.s1.setze(Vector(st1[0]),st1[1],cam,st1[2]) if st1 else s.s1.aus(); u=(tf-33.0)/.18; s.s2.setze(klinge('l',33.0)@V(0,0,1.45),.5*math.sin(math.pi*min(1,u*.85+.15)),cam,t*40) if 0<=u<1 else s.s2.aus()
