@@ -3,7 +3,7 @@ import sys,os,re,types
 n,ziel,titel=sys.argv[1:4]; WD=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); q=open(f'{WD}/src/{n}.py').read(); a=q.index("# ============================================================ "); b=q.index('# ============================================================ Stimme'); kopf=q[:q.index("if __name__=='__main__':")]
 g={'__file__':f'{WD}/src/{n}.py','__name__':'liste'}; sys.path.insert(0,WD+'/src'); exec(compile(kopf,n,'exec'),g); E=[]
 import numpy as np
-if n=='s_ton': import s_tanz; g.update({k:getattr(s_tanz,k) for k in dir(s_tanz) if k not in g and k[0]!='_'})
+if n in('s_ton','l_ton'): T_=__import__(n[0]+'_tanz'); g.update({k:getattr(T_,k) for k in dir(T_) if k not in g and k[0]!='_'})
 F=lambda t: f'{int(t//60)}:{t%60:04.1f}'.replace('.',',')
 def an(name,t,*r,**k): E.append((t,None,name,'Geräusch'))
 def bis(name,t,d,*r,**k): E.append((t-d,t,name,'Anstieg, endet genau bei '+F(t)))

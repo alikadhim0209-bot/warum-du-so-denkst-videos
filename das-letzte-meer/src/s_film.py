@@ -157,7 +157,7 @@ class Film:
         m.arm('r',t,[(0,arg),(4.6,arg),(5.2,brust),(8.,brust),(8.8,arg),(12.0,arg),(25.0,arg),(25.6,lR),(26.7,arg),(29.05,arg),(29.4,zK),(31.5,zK),(32.3,arg),(47.9,arg),(48.5,un('r')),(50.8,un('r')),(51.8,lR),(53.55,lR),(54.1,brust),(55.1,brust),(55.8,g('r',-.03)),(60.0,g('r',-.03)),(60.55,bo('r')),(DAUER,bo('r'))]); m.fertig()
     def baecker_(s,t): s.B.loese(s._baecker_,t)
     def _baecker_(s,t):
-        m=s.B; si=th(t,16.22,16.72); s.b.sitz.value=si; fall=max(0.,min(1.,(t-16.22)/.47))**2; x,y,_=GB.wurzel(t); hz=m.hz; ho=.90*fall; rut=nach(t,16.70,.35)*.03; vor=18*an_aus(t,13.7,14.3,15.3,15.44)+10*an_aus(t,14.9,15.2,15.36,15.46)-16*an_aus(t,15.42,15.6,16.1,16.5)-14*an_aus(t,16.3,16.6,17.0,17.5)+4*si; fz=None
+        m=s.B; si=th(t,16.22,16.72); s.b.sitz.value=si; s.b.bueck.value=an_aus(t,11.7,12.15,15.5,16.2); fall=max(0.,min(1.,(t-16.22)/.47))**2; x,y,_=GB.wurzel(t); hz=m.hz; ho=.90*fall; rut=nach(t,16.70,.35)*.03; vor=18*an_aus(t,13.7,14.3,15.3,15.44)+10*an_aus(t,14.9,15.2,15.36,15.46)-16*an_aus(t,15.42,15.6,16.1,16.5)-14*an_aus(t,16.3,16.6,17.0,17.5)+4*si; fz=None
         if fall>0: dv=(float(SITZ.x-x)*si,float(SITZ.y-y)*si,0); fz={'l':((.27,-.83,.90+m.az+.04),(.35,-.3,1),-12,16,si),'r':((-.25,-.80,.90+m.az+.04),(-.35,-.3,1),-10,-16,si)}
         else: dv=(0,0,0)
         m.gang(t,hock=ho-.9*rut+.12*an_aus(t,13.8,14.4,15.34,15.44),vor=vor,pel=-10*si,verl=dv,fuss=fz); m.atmen(t,.7,1.1)
@@ -215,6 +215,7 @@ class Film:
     # ---------------------------------------------------------------- alles
     def setze(s,T):
         t=st(T); s.t=t; s.cam=stell_kamera(t); D=s.held.D; M=klinge_M(t); D.teil['r'].matrix_world=M
+        az=an_aus(t,58.95,59.35,63.15,63.85); bpy.data.objects['SonneFig'].rotation_euler=(rad(56),0,rad(36-62*az)); bpy.data.objects['SonneGesicht'].rotation_euler=(rad(62),0,rad(24-50*az))
         for f in(s.H,s.R,s.B,s.M):
             if not hasattr(f,'M'): f.gang(t)
         s.held_(t); s.richter_(t); s.baecker_(t); s.lia_(t); s.held_gesicht(t); s.richter_gesicht(t); s.baecker_gesicht(t); s.lia_gesicht(t); s.kt.setze(kette(t)); s.sand.setze(t); s.gh.setze(t)

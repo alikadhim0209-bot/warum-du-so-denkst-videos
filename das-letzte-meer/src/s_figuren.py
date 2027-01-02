@@ -161,6 +161,9 @@ def baecker():
     for q in 'lr': h=b['hand_'+q].head_local; t=b['middle_01_'+q].head_local; f=b['middle_03_'+q].tail_local; L+=[(*h.lerp(t,.45),.085),(*t.lerp(f,.35),.080),(*t.lerp(f,.85),.060),(*b['thumb_02_'+q].head_local,.055)]
     mit_blut(m.haut.data.materials[0],L,'#9c0f26'); mit_blut(bpy.data.objects['Baecker_Schuerze'].data.materials[0],[(.10,-.20,1.00,.075),(-.13,-.20,.88,.065),(.02,-.20,.80,.05)],'#a8162c'); m.mass=1.22; muetze(m); o=bpy.data.objects['Baecker_Schuerze']; o.shape_key_add(name='Basis'); k=o.shape_key_add(name='Sitz')      # im Sitzen haengt das Tuch zwischen den Beinen durch
     for v in k.data: x,y,z=v.co; l_=float(sst_(1.01-z,.0,.20)); v.co.y=y+l_*(-.058+.030*max(0.,1-(x/.12)**2))
+    k2=o.shape_key_add(name='Bueck')      # beim Gehen und Buecken schieben die Schenkel das Tuch nach vorn
+    for v in k2.data: x,y,z=v.co; v.co.y=y-.094*float(sst_(1.15-z,.0,.14)*(1-.50*sst_(.86-z,0,.22)))
+    m.bueck=k2
     m.sitz=k; return m
 def mantel(m):
     W=KL_RICHTER['weste']; sk=m.sk; D=sk.dom

@@ -91,7 +91,7 @@ FISCHER=dict(nr=602,name='Fischer',stil='fischer',seed=3,haar=('#c9853e','#7c443
  auge=dict(xi=.050,xo=.240,hu=.064,hl=.034,zi=.400,zo=.420,iris=(.040,.049),farbe=('#123460','#4a9ae0','#d6f2ff'),wimper=.0125,ecke=.016,spitzen=0,licht=1.35,iz=.001,pupille=.34),braue=dict(P=((.050,.520),(.108,.536),(.176,.528),(.240,.500)),d=.019,farbe='#8f5232',zacken=2),hoehle=.18,nase=.7,
  mund=dict(P=((-.046,.1470),(-.022,.1500),(0,.1490),(.022,.1500),(.046,.1470)),d=.0052,lippe=.35),
  vorher=[FI.flaechen([[(.140,.340),(.190,.350),(.240,.334),(.240,.300),(.190,.286),(.145,.302)]],'#e4806a',.40,True,None,.009),_pkt([(x*1.1,y,r*1.15) for x,y,r in SOMMER],'#b06a48',.62)],nachher=[])
-KAPITAEN=dict(nr=603,name='Kapitaen',stil='kapitaen',seed=6,haar=('#fbf7f0','#c6c0cc','#7c7590','#ffffff'),kappe='#c6c0cc',haut=('#e9a886','#aa5f58','#582c40'),
+KAPITAEN=dict(nr=603,name='Kapitaen',stil='kapitaen',seed=6,haar=('#fbf7f0','#c6c0cc','#7c7590','#ffffff'),kappe='#c6c0cc',haut=('#eeb997','#b97563','#5f3242'),
  form=dict(w=FI.kin(1.16,1.06),hohl=.004,wange=.020,np=_n(0,.030,.066,.086,.086,.066,.042,.026,.012,.003,0),ns={.225:.066,.255:.068,.275:.060,.30:.044,.36:.030,.44:.026,.55:.032},lip=.012,kinn=.006),
  bart=.66,wange=True,
  auge=dict(xi=.062,xo=.226,hu=.046,hl=.024,zi=.408,zo=.412,iris=(.032,.038),farbe=('#16303e','#5a9ab4','#dcf6ff'),wimper=.0110,ecke=.012,spitzen=0,licht=1.3,iz=0,pupille=.38),braue=dict(P=((.036,.490),(.100,.512),(.180,.512),(.268,.478)),d=.046,farbe='#f4eff0',zacken=6),tief=.55,hoehle=.35,

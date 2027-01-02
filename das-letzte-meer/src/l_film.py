@@ -1,3 +1,5 @@
+from scipy.spatial import cKDTree
+from scipy.ndimage import gaussian_filter1d,minimum_filter1d
 """Film „Bei jeder LUEGE wird es GROESSER. Dann luegt ER“: eine Kamerafahrt in der Schiffskneipe.  Aufrufe siehe kern.start()"""
 import sys,os
 from l_figuren import *; from l_ort import *; import l_ort as LO, s_ort as SO, gesicht as GZ, narben_an as NA
@@ -60,6 +62,18 @@ def wesen_k(t):
     if k['auf']>.5 and t<62: k['zunge']=.5*min(1,(k['auf']-.5)*4)
     return k
 GP=[((-1.42,3.05),22,1.),((1.50,3.0),-24,.97),((-.78,3.62),8,1.),((.92,3.80),-10,.95),((2.35,2.35),-38,1.)]
+class Stern_:
+    """Lichtstern mit vier langen und vier kurzen Strahlen, schaut immer zur Kamera"""
+    def __init__(s,name,farben):
+        s.O=[]
+        for j,(c,st) in enumerate(farben): o=mesh_ob(f'{name}{j}',[(0,0,-90)]*17,[(0,1+i,1+(i+1)%16) for i in range(16)]); o.data.materials.append(leuchtstoff(f'{name}_{j}',c,st)); o.visible_shadow=False; s.O.append(o)
+    def setze(s,P,r,cam,w=0.):
+        n=(Vector(cam)-Vector(P)).normalized(); x=Z.cross(n).normalized(); y=n.cross(x)
+        for j,o in enumerate(s.O):
+            V_=[P+n*(.01+.006*j)]
+            for i in range(16): a=rad(22.5*i+w*.3); q=(1,.16,.42,.16)[i%4]*r*(1.,.80,.52)[j]; V_.append(V_[0]+(x*math.sin(a)+y*math.cos(a))*q)
+            netz(o,[tuple(v) for v in V_])
+    def aus(s): [netz(o,[(0,0,-90)]*17) for o in s.O]
 class Film:
     def __init__(s,welt=True):
         t0=time.time(); H=held_arena(); s.held=H; O=bpy.data.objects; s.H=Fig(H.h.rig,H.p,1.,GH); m=wirtin(); s.w=m; s.W=Fig(m.rig,m.p,m.mass,GW); m=fischer(); s.f=m; s.F=Fig(m.rig,m.p,m.mass,GF); m=kapitaen(); s.k=m; s.K=Fig(m.rig,m.p,m.mass,GK); s.kelle=kelle(); print('FIGUREN',round(time.time()-t0),flush=True)
@@ -95,10 +109,10 @@ class Film:
         C=lambda: s.LW.M@V(0,-.25,.50); H=lambda: s.H.auge() if hasattr(s.H,'M') else V(1.5,-.9,1.7); cam=V(.1,-2.2,1.3); F=lambda: s.F.auge(); K=lambda: s.K.auge()
         z=schau(t,[(-1,C),(.9,F),(1.7,C),(2.9,cam),(3.9,C),(5.1,F),(7.3,C),(8.7,F),(10.9,C),(12.9,K),(15.6,C),(18.3,cam),(19.4,V(-1.5,-2,1.5)),(20.35,H),(25.7,C),(28.0,H),(30.2,H),(35.3,H),(36.2,F),(37.1,cam),(38.5,F),(41.2,C),(42.1,K),(44.05,C),(44.7,cam),(45.6,V(.3,-1.2,.3)),(46.5,C),(47.6,C),(48.35,H),(54.5,C),(56.9,C),(57.5,V(.4,-1.6,1.5)),(59.2,V(1.0,-1.5,1.6)),(60.6,C),(62,C)]); m.kopf(z,an=.78,neig=3*ruhe(t,11)*.6+5*an(t,57.4,57.9,59.,59.4),nick=-4*sch)
         P=s.P_; G=s.gesten(m,t); ha=FAUST; da=(24,30,34); zi=math.sin(t*3.)
-        stopp=P(m,'r',(-.30,-.42,1.50),(-.30,-.40,1),(.25,-1,.10),ha,da); zg=P(m,'r',(-.12,-.52,1.26+.02*math.sin(t*6)),(.45,-.95,-.02),(.80,.25,.15),ha,da,(-.9,.2,-.5)); br=P(m,'r',(-.07,-.27,1.24),(.35,-.15,1),(.80,-.55,.1),ha,da,(-.8,.2,-.8)); hoch=P(m,'r',(-.34,-.12,1.80),(-.10,.45,.90),(-.10,-.50,1),ha,da,(-.9,.1,-.2)); rat=P(m,'r',(-.46,-.32,1.36),(-.35,-.15,1),(-.35,-1,.1),ha,da); hal=P(m,'r',(-.24,-.42,1.20),(-.15,-.35,1),(.35,-1,.05),ha,da); tis=P(m,'r',(-.24,-.40,1.02),(.10,-.30,1),(.45,-1,-.1),ha,da)
+        stopp=P(m,'r',(-.30,-.42,1.50),(-.30,-.40,1),(.25,-1,.10),ha,da); zg=P(m,'r',(-.12,-.52,1.26+.02*math.sin(t*6)),(.45,-.95,-.02),(.80,.25,.15),ha,da,(-.9,.2,-.5)); br=P(m,'r',(-.07,-.27,1.24),(.35,-.15,1),(.80,-.55,.1),ha,da,(-.8,.2,-.8)); hoch=P(m,'r',(-.34,-.12,1.80),(-.10,.45,.90),(-.10,-.50,1),ha,da,(-.9,.1,-.2)); weit_=P(m,'l',(.47,-.30,1.06),(.75,.15,.55),(.55,-.80,.20),OFFEN,(8,10,10),(.7,.5,-.9)); rat=P(m,'r',(-.46,-.32,1.36),(-.35,-.15,1),(-.35,-1,.1),ha,da); hal=P(m,'r',(-.24,-.42,1.20),(-.15,-.35,1),(.35,-1,.05),ha,da); tis=P(m,'r',(-.24,-.40,1.02),(.10,-.30,1),(.45,-1,-.1),ha,da)
         gr=P(m,'l',(.42,-.36,1.02+.66*th(t,3.15,4.15)),(-1,-.1,.0),(.35,-1,.02),OFFEN,(8,10,10)); hand=P(m,'l',(.10,-.25,1.14),(-.2,-.1,1),(-.85,-.45,.1),F4((34,44,26)),(16,18,16)); ruf=P(m,'l',(.115,-.235,1.56),(-.45,-.35,.8),(-.45,-.55,.70),F4((14,20,12)),(8,10,10),(.55,-.15,-1)); leg=lambda: m.punkt('l',(-.27,1.075,TISCH['h']+.022),(-1,0,.05),(.12,-1,-.03),F4((8,10,6)),(6,8,8),(.6,.6,-.3),True)
         A('r',t,[(-1,stopp),(1.9,stopp),(2.5,zg),(4.5,zg),(5.1,br),(7.3,br),(7.45,stopp),(8.0,stopp),(8.5,br),(11.45,br),(11.6,stopp),(12.1,br),(17.6,br),(18.4,rat),(20.2,rat),(20.8,br),(36.0,br),(36.4,hoch),(38.1,hoch),(38.7,br),(44.3,br),(44.8,hal),(46.5,hal),(47.0,br),(57.0,br),(57.5,tis),(60.95,tis),(61.12,stopp),(62,stopp)])
-        A('l',t,[(-1,G['abl']),(1.9,G['abl']),(2.6,hand),(3.0,gr),(4.5,gr),(5.1,hand),(7.33,hand),(7.45,G['abl']),(8.0,G['abl']),(8.5,hand),(11.45,hand),(11.58,G['abl']),(12.1,hand),(17.6,hand),(18.4,G['breitl']),(20.2,G['breitl']),(20.8,hand),(26.0,hand),(26.5,G['schirml']),(27.7,G['schirml']),(28.3,hand),(36.0,hand),(36.4,ruf),(38.1,ruf),(38.7,hand),(44.5,hand),(45.1,G['brustl']),(45.7,G['brustl']),(45.95,G['breitl']),(46.5,G['breitl']),(47.1,hand),(48.2,hand),(48.6,G['bittel']),(50.0,G['bittel']),(50.6,G['brustl']),(54.8,G['brustl']),(55.4,hand),(57.1,hand),(57.6,leg),(60.95,leg),(61.12,G['abl']),(62,G['abl'])]); m.fertig()
+        A('l',t,[(-1,G['abl']),(1.9,G['abl']),(2.6,hand),(3.0,gr),(4.5,gr),(5.1,hand),(7.33,hand),(7.45,G['abl']),(8.0,G['abl']),(8.5,hand),(11.45,hand),(11.58,G['abl']),(12.1,hand),(17.6,hand),(18.4,weit_),(20.2,weit_),(20.8,hand),(26.0,hand),(26.5,G['schirml']),(27.7,G['schirml']),(28.3,hand),(36.0,hand),(36.4,ruf),(38.1,ruf),(38.7,hand),(44.5,hand),(45.1,G['brustl']),(45.7,G['brustl']),(45.95,weit_),(46.5,weit_),(47.1,hand),(48.2,hand),(48.6,G['bittel']),(50.0,G['bittel']),(50.6,G['brustl']),(54.8,G['brustl']),(55.4,hand),(57.1,hand),(57.6,leg),(60.95,leg),(61.12,G['abl']),(62,G['abl'])]); m.fertig()
         o,ac,fi=m.halt['r']; z_=ac.normalized(); y_=(-fi+z_*fi.dot(z_)).normalized(); x_=y_.cross(z_); M=Matrix((x_,y_,z_)).transposed().to_4x4(); M.translation=o; s.kelle.matrix_world=M
     # ---------------------------------------------------------------- Fischer
     def fischer_(s,t): s.F.loese(s._fischer_,t)
@@ -166,7 +180,7 @@ class Film:
             for (x0,y0,x1,y1),u_ in(((.205,.585,.238,.40),L1),((-.195,.60,-.236,.42),max(L2,L3))):
                 if u_>0: x=x0+(x1-x0)*u_; y=y0+(y1-y0)*u_; F.strich(GZ.weich([(x,y+.035),(x,y+.012),(x,y)],12),[.003,.004,.005,.007,.009,.0105,.012,.0125,.012,.010,.007,.004],'#e9f8ff',.95)
         if L1+L2+L3>0: ex=[schweiss]
-        s._ges(s.f.gesicht,'g2',dict(o=round(max(.03,(1-zu)*(.95+.16*min(1,angst)-.12*mut-.08*froh)),2),runter=round(.25*mut,2),brauehoch=round(.10+.6*min(1,angst)+.45*mut+.3*froh,2),hoch=round(.85*min(1,angst)+.85*scham+.2*froh,2),blick=s._blick(s.F,t,41),mundart=dict(P=s._mundform(.92,br*(1+.12*mut),e,zi),offen=round(of,3) if of>.004 else 0,rund=.72,zahn=.5)),ex)
+        s._ges(s.f.gesicht,'g2',dict(o=round(max(.03,(1-zu)*(.97+.24*min(1,angst)-.06*mut-.08*froh)),2),runter=round(.25*mut,2),brauehoch=round(.10+.6*min(1,angst)+.45*mut+.3*froh,2),hoch=round(.85*min(1,angst)+.85*scham+.2*froh,2),blick=s._blick(s.F,t,41),mundart=dict(P=s._mundform(.92,br*(1+.12*mut),e,zi),offen=round(of,3) if of>.004 else 0,rund=.72,zahn=.5)),ex)
     def kapitaen_gesicht(s,t):
         an=an_aus; of,br=mund('K',t); angst=max(nach(t,-.4,1.5),th(t,61.05,61.15))+.5*an(t,1,1.5,6,7)+an(t,7.36,7.45,8.2,8.8)+an(t,11.5,11.6,12.3,12.6)+an(t,16.2,16.35,18.2,19)+an(t,25.8,26.,28,28.4)+.8*an(t,29.8,30.2,35.8,36.5)+an(t,41.75,41.85,42.0,42.2); stolz=an(t,12.6,12.9,15.7,16.1); zweif=an(t,28.,28.3,29.6,30); scham=an(t,42.0,42.3,44.1,44.6); froh=an(t,54.9,55.6,60.6,61.0); zu=max(blinzeln(t,23),.35*stolz,.25*scham); of=max(of,.045*max(0,angst-.55)*2); e=.009*stolz+.008*froh-.006*min(1,angst)-.010*scham
         s._ges(s.k.gesicht,'g3',dict(o=round(max(.03,(1-zu)*(.92+.24*min(1,angst)-.06*zweif)),2),runter=round(.55*zweif-.2*stolz,2),brauehoch=round(.10+.6*min(1,angst)+.55*stolz+.3*froh,2),hoch=round(.9*scham+.35*min(1,angst)+.2*froh,2),blick=s._blick(s.K,t,51),mundart=dict(P=s._mundform(1.12,br*(1+.10*stolz),e),offen=round(of*1.1,3) if of>.004 else 0,rund=.8,zahn=.4)))
@@ -190,7 +204,7 @@ class Film:
         M=T_(*p)@Matrix.Rotation(rad(w),4,'Z')@T_(0,0,.35*g)@Matrix.Rotation(rad(ro),4,'X')@Matrix.Rotation(rad(ki),4,'Y')@T_(0,0,-.35*g); s.LW.setze(k,M,g); s.LW.li.data.energy=min(60,s.LW.li.data.energy)
     # ---------------------------------------------------------------- Rauch, Licht, Staub, Regen
     def wirkung(s):
-        lu=staub_stoff('LLuegeM','#d09aff','#8236d8','#41147c',.955,1.5); s.lu=kern_baelle('LLuege',lu,26,3,.05); s.ls=Schweif('LLuegeS',(('#35106a',1.),('#7c30d4',1.1),('#cf9bff',1.4)),80); s.l2=Schweif('LLuegeT',(('#35106a',1.),('#a25cf0',1.25),('#e2c2ff',1.6)),80); go=leuchtstoff('LGoldM','#ffd25a',2.2); s.go=kern_baelle('LGold',go,14,5,.05); s.gs=Schweif('LGoldS',(('#ff9a2a',1.2),('#ffd25a',1.6),('#fff6cf',2.0)),40); s.fk=Splitter('LFunk','#ffe9a0',[(a,V(0,0,0),.9,.45,.05) for _,_,a,_ in WAHR],2,26); s.fp=Splitter('LPlopp','#e6b0ff',[(a,V(0,0,0),.9,.35,.05) for _,_,_,a in LUEGEN]+[(PL,V(0,0,0),.9,.35,.05)],2,26)
+        lu=staub_stoff('LLuegeM','#d09aff','#8236d8','#41147c',.955,1.5); s.lu=kern_baelle('LLuege',lu,26,3,.05); s.ls=Schweif('LLuegeS',(('#35106a',1.),('#7c30d4',1.1),('#cf9bff',1.4)),80); s.l2=Schweif('LLuegeT',(('#35106a',1.),('#a25cf0',1.25),('#e2c2ff',1.6)),80); s.l3=Schweif('LLuegeU',(('#35106a',1.),('#5f22b4',1.),('#9a50ec',1.2)),80); go=leuchtstoff('LGoldM','#ffd25a',2.2); s.go=kern_baelle('LGold',go,14,5,.05); s.gs=Schweif('LGoldS',(('#ff9a2a',1.2),('#ffd25a',1.6),('#fff6cf',2.0)),60); s.goz=Schweif('LGoldT',(('#ff9a2a',1.2),('#ffd25a',1.6),('#fff6cf',2.0)),60); s.au=Stern_('LAufprall',(('#5a2a8a',1.1),('#cfd6ff',1.6),('#ffffff',2.6))); s.gt=Stern_('LGoldStern',(('#ff9a2a',1.3),('#ffd25a',1.8),('#fffbe6',2.4))); s.fk=Splitter('LFunk','#ffe9a0',[(a,V(0,0,0),.9,.45,.05) for _,_,a,_ in WAHR],2,26); s.fp=Splitter('LPlopp','#e6b0ff',[(a,V(0,0,0),.9,.35,.05) for _,_,_,a in LUEGEN]+[(PL,V(0,0,0),.9,.35,.05)],2,26)
         st=staub_stoff('LStaubM','#d8c0a4','#9a7c78','#5a4560',.95,2.6); lf=staub_stoff('LLuftM','#ffffff','#cfd4f4','#9aa0d4',.95,3.2); s.st=Strom('LStaub',st,70,-.5,1); s.lf=Strom('LLuft',lf,80,.1,2); r=random.Random(4)
         for z,x,y,n,v,g in((11.80,.35,2.25,26,2.2,.17),(16.5,.35,2.8,14,1.6,.16),(31.24,.14,.44,6,.9,.08),(35.72,.84,-1.9,20,1.5,.14),(47.38,.56,-.95,26,2.0,.15),(57.0,0,0,0,0,0)):
             s.st.stoss(z,(x,y,.05 if z!=31.24 else .79),n,v,g,.9,.25,1.,.35)
@@ -203,7 +217,7 @@ class Film:
         for a,n in((16.38,24),(26.2,22),(27.2,24),(41.81,50)):
             for _ in range(n): x=q.uniform(-2.2,2.2); E.append((a+q.uniform(0,.35),x,q.uniform(-.4,4.2),hoehe(x)-.1,q.uniform(-.6,.6),q.uniform(-.8,.3),q.uniform(-.5,.8),q.uniform(.02,.06),q.uniform(.004,.012),q.uniform(0,6),q.uniform(-14,14)))
         s.E=np.array(E); n=520; s.rg=mesh_ob('LRegen',[(0,0,-90)]*(n*4),[(i*4,i*4+1,i*4+2,i*4+3) for i in range(n)]); m=leuchtstoff('LRegenM','#b8c8f0',.9); s.rg.data.materials.append(m); s.rg.visible_shadow=False; s.RG=np.stack([q.uniform(-5.5,5.5,n),q.uniform(-4.,8.5,n),q.uniform(0,7,n),q.uniform(8,11,n),q.uniform(.25,.5,n)],1)
-        s.sp=dict(r=Spur('LSpM',(('#4a5286',1.),('#aab6ea',1.25),('#f6f8ff',1.8)),34,zacken=.04,ende=1.5),l=Spur('LSpS',SONNEF,34)); s.sw=[]
+        s.sp=dict(r=Schweif('LSpM',(('#4a5286',1.),('#aab6ea',1.25),('#f6f8ff',1.8)),70,(1.,.74,.34)),l=Schweif('LSpS',SONNEF,70,(1.,.74,.34))); s.sw=[]
         for i,(fa) in enumerate((('#b9c4ee','#ffffff'),('#ff8a1c','#fff2b0'),('#b9c4ee','#ffffff'),('#ff8a1c','#fff2b0'))):
             O=[]
             for j,c in enumerate(('#1a0826',)+fa): o=mesh_ob(f'LSchnitt{i}{j}',[(0,0,-90)]*64,[(k*2,k*2+1,k*2+3,k*2+2) for k in range(31)]); o.data.materials.append(leuchtstoff(f'LSchnitt{i}{j}M',c,(.9,1.5,2.)[j])); o.visible_shadow=False; O.append(o)
@@ -217,24 +231,27 @@ class Film:
             if a<=t<=b+.05:
                 n=13; A=s.mundort(w,t); C=A.lerp(mo,.5)+V(0,-.12-.05*g,.16+.03*(mo-A).length); rau=True
                 def weg_(u): e=ez(u)**1.1 if u<.5 else 1-(1-ez(u))**1.2; P=A*(1-e)**2+C*2*e*(1-e)+mo*e*e; wi=math.sin(math.pi*u)*(1+.2*g); return P+V(.045*math.sin(u*9-t*6),.03*math.cos(u*8-t*5),.045*math.sin(u*11-t*7+1))*wi
-                kopf=max(0,min(1,(t-a)/((b-a)*.72))); ende=max(0,min(1,(t-a-(b-a)*.40)/((b-a)*.60))); br=(.036+.010*min(g,3.6))
+                kopf=max(0,min(1,(t-a)/((b-a)*.72))); ende=max(0,min(1,(t-a-(b-a)*.40)/((b-a)*.60))); br=(.050+.014*min(g,3.6))
                 if kopf-ende>.02:
                     fo=lambda q: np.clip(q*5,0,1)**.55*np.clip((1-q)*2.2,0,1)**.8
-                    s.ls.setze([weg_(ende+(kopf-ende)*q) for q in np.linspace(1,0,34)],br*1.15,cam,t,.34,.004,(6,9),7.,fo)
-                    def win(u): w_=u*19-t*9; return weg_(u)+V(math.cos(w_),.5*math.sin(w_),.55*math.sin(w_))*br*1.35*min(1,u*6)*min(1,(1-u)*5)
-                    s.l2.setze([win(ende+(kopf-ende)*q) for q in np.linspace(1,0,60)],br*.42,cam,t,.25,.004,(5,8),7.,fo)
-                else: s.ls.aus(); s.l2.aus()
+                    for S_,ph,br_ in((s.ls,0.,1.05),(s.l2,2.1,.72),(s.l3,4.2,.60)):
+                        def win(u,ph=ph): w_=u*13-t*7+ph; return weg_(u)+V(math.cos(w_),.5*math.sin(w_),.55*math.sin(w_))*br*(.95 if ph else .35)*min(1,u*5)*min(1,(1-u)*5)
+                        S_.setze([win(ende+(kopf-ende)*q) for q in np.linspace(1,0,60)],br*br_,cam,t+ph,.10,.004,(4,6),5.,fo)
+                else: [q_.aus() for q_ in(s.ls,s.l2,s.l3)]
                 for i in range(5):      # kleine Fetzen, die sich vom Kopf loesen
                     u=max(ende,kopf-.05-.10*i); a_=i*2.4+t*4; L_.append((weg_(u)+V(math.cos(a_),.3,math.sin(a_))*br*(1.3+.5*i),br*(.34-.045*i)*min(1,(1-u)*6)*min(1,u*7+.1),.25+.12*i))
-        if not rau: s.ls.aus(); s.l2.aus()
+        if not rau: [q_.aus() for q_ in(s.ls,s.l2,s.l3)]
         s.lu.setze(L_[:26])
         # goldenes Licht
         L_=[]; an=False
         for w,a,b,c in WAHR:
             if a<=t<b:
-                an=True; A=s.mundort(w,t)+V(0,-.05,0); Z_=LW.M@V(0,-.33,.40); u=(t-a)/(b-a); f_=lambda u: (A.lerp(Z_,ez(u)**1.6)+V(.16*math.sin(u*5.2)*(1-u),-.22*math.sin(math.pi*u),.30*math.sin(math.pi*u*.9))); P=f_(u); r=.030+.018*math.sin(t*13)+.030*u; L_.append((P,r)); s.gs.setze([f_(max(0,u-.34*q)) for q in np.linspace(0,1,14)],r*.9,cam,t,.12,.01)
-                for i in range(8): h=i*2.4+t*5; L_.append((P+V(math.cos(h),.6*math.sin(h*1.3),math.sin(h))*(.07+.03*math.sin(t*9+i)),.006+.003*math.sin(t*20+i)))
-        if not an: s.gs.aus()
+                an=True; A=s.mundort(w,t)+V(0,-.05,0); Z_=LW.M@V(0,-.33,.40); u=(t-a)/(b-a); f_=lambda u: (A.lerp(Z_,ez(u)**1.6)+V(.16*math.sin(u*5.2)*(1-u),-.22*math.sin(math.pi*u),.30*math.sin(math.pi*u*.9))); P=f_(u); r=.040+.012*math.sin(t*13)+.030*u; fo=lambda q: min(1,q*12+.25)**.6*(1-q)**1.3
+                s.gs.setze([f_(max(0,u-.62*q)) for q in np.linspace(0,1,40)],r*.55,cam,t,.05,.004,(5,8),6.,fo)
+                def win2(u): w_=u*16-t*6; return f_(max(0,u))+V(math.cos(w_),.5*math.sin(w_),math.sin(w_))*r*1.5*min(1,max(0,u)*6)
+                s.goz.setze([win2(u-.55*q) for q in np.linspace(0,1,50)],r*.24,cam,t,.05,.004,(5,8),6.,fo); s.gt.setze(P,r*(3.8+.8*math.sin(t*17))*min(1,.25+u*3),cam,t*25)
+                for i in range(8): h=i*2.4+t*5; L_.append((P+V(math.cos(h),.6*math.sin(h*1.3),math.sin(h))*(.09+.04*math.sin(t*9+i)),.006+.003*math.sin(t*20+i)))
+        if not an: [q_.aus() for q_ in(s.gs,s.goz,s.gt)]
         s.go.setze(L_)
         for S,mi in((s.fk,LW.M@V(0,-.36,.42)),(s.fp,LW.M@V(0,-.1,.45))): S.E=[(e[0],mi if abs(t-e[0])<1 else e[1],.9*max(.45,min(g,3.2)),e[3],.05+.02*min(g,3)) for e in S.E]; S.setze(t if t<61.0 or S is s.fk else t,cam)
         for a in(PL,61.05,7.35,11.52,16.25,25.80):
@@ -263,18 +280,21 @@ class Film:
         for q,E_ in(('r',((31.36,31.64),(33.02,33.52))),('l',((32.05,32.32),(33.02,33.52)))):
             z=next((e for e in E_ if e[0]<=t<e[1]+.16),None)
             if not z: s.sp[q].aus(); continue
-            pk=[]; 
-            for i in range(34): h=max(z[0],min(z[1],t)-.0065*i*1.); K=klinge_M(q,h); pk.append((K@V((.40 if q=='r' else -.40)*-1,0,1.34),K@V((.40 if q=='r' else -.40)*-.45,0,.86)))
-            s.sp[q].setze(pk,cam,min(1,max(0,1-(t-z[1])/.16)),.012,t)
+            T0=min(z[1],t); PK=np.array([tuple(klinge_M(q,max(z[0]-.05,T0-.006*i))@V((.34 if q=='r' else -.34)*-1,0,1.16)) for i in range(36)]); PK=np.stack([np.convolve(np.pad(PK[:,a],4,'edge'),np.ones(9)/9,'valid') for a in range(3)],1)
+            C_=np.array(tuple(cam)); KG=LW.form(LW.k).reshape(-1,3)@np.array(LW.M.to_3x3()).T+np.array(LW.M.translation); ri=lambda Q:np.stack([(Q[:,0]-C_[0])/np.maximum(.1,Q[:,1]-C_[1]),(Q[:,2]-C_[2])/np.maximum(.1,Q[:,1]-C_[1])],1); d_,n_=cKDTree(ri(KG)).query(ri(PK),8); yb=np.where(d_[:,0]<.05,KG[n_,1].min(1)-.16,99.); f_=gaussian_filter1d(minimum_filter1d(np.clip((yb-C_[1])/np.maximum(.2,PK[:,1]-C_[1]),.35,1.),5,mode='nearest'),2.,mode='nearest'); PK=C_+(PK-C_)*f_[:,None]      # die Spur bleibt vor dem Bauch sichtbar
+            s.sp[q].setze(PK,.24*float(f_.mean())*min(1,max(0,1-(t-z[1])/.16)),cam,t,.03,.012,(9,13),20.,lambda u: min(1,u*5)**.8*(1-u)**1.05)
         # Schnitte auf der Haut: klaffen kurz auf, leuchten, schliessen sich
-        for O,(a,d,A,B) in zip(s.sw,((31.45,.17,(-.62,.30),(.50,.46)),(32.14,.17,(.60,.26),(-.50,.44)),(33.10,.20,(-.75,.36),(.70,.38)),(33.24,.20,(.75,.30),(-.70,.32)))):
+        for O,(a,d,A,B) in zip(s.sw,((31.45,.17,(-.58,.17),(.50,.29)),(32.14,.17,(.58,.15),(-.50,.28)),(33.10,.20,(-.66,.16),(.62,.28)),(33.24,.20,(.66,.15),(-.62,.27)))):
             u=t-a
             if not 0<u<1.0: [netz(o,[(0,0,-90)]*64) for o in O]; continue
             zu=min(1,u/d); auf=math.sin(math.pi*min(1,(u/.95)))**.6*(1-th(u,.45,.95)); PN=[LW.punkt(A[0]+(B[0]-A[0])*q,A[1]+(B[1]-A[1])*q+.03*math.sin(q*math.pi),LW.k,.004) for q in np.linspace(0,1,32)]
             for j,o in enumerate(O):
                 V_=[]
-                for i,(p,tt,nn,up) in enumerate(PN): q=i/31; f=max(0,math.sin(math.pi*min(1,q/max(zu,.02))))**.6 if q<zu else 0.; r=(.026,.017,.007)[j]*f*auf*(1+.25*math.sin(i*1.9+j)); c=p+nn*(.003+.004*j); V_+=[tuple(LW.M@(c+up*r)),tuple(LW.M@(c-up*r))]
+                for i,(p,tt,nn,up) in enumerate(PN): q=i/31; f=max(0,math.sin(math.pi*min(1,q/max(zu,.02))))**.6 if q<zu else 0.; r=(.050,.034,.015)[j]*f*auf*(1+.25*math.sin(i*1.9+j)); c=p+nn*(.003+.004*j); V_+=[tuple(LW.M@(c+up*r)),tuple(LW.M@(c-up*r))]
                 netz(o,V_)
+        tr=next(((a,x,y) for a,x,y in((31.47,-.10,.24),(32.16,.10,.22),(33.14,-.05,.23),(33.28,.08,.22)) if 0<=t-a<.13),None)      # Aufprall
+        if tr: a,x,y=tr; u=(t-a)/.13; s.au.setze(LW.M@Vector(LW.punkt(x,y,LW.k,.05)[0])+(cam-LW.M.translation).normalized()*.15,.95*(.55+.45*u)*(1-u**3),cam,a*90)
+        else: s.au.aus()
     def gaeste_(s,t):
         L_=s.O.get('gast') or []; W1=[(.30,4.05),(2.02,4.35),(2.25,5.9)]
         for i,(a,b) in enumerate(L_):
