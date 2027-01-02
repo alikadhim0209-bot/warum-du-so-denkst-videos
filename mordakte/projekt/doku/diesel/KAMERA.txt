@@ -1,0 +1,25 @@
+Zeit, Dauer, Bewegung (Regel 31), Motiv
+   0.0 s   2.9 s  Dolly In          gang steward
+   2.9 s   2.1 s  Side Tracking     gang oeffnen
+   5.0 s   1.8 s  Crane Down        gang bett
+   6.8 s   1.9 s  Dolly In          Foto diesel1
+   8.7 s   1.8 s  Tilt              Foto motor
+  10.5 s   3.2 s  Side Tracking     Foto schiff2
+  13.7 s   1.5 s  Backward Orbit    saal essen
+  15.2 s   2.7 s  Side Tracking     gang abends
+  18.0 s   2.0 s  Crane Down        deck hut
+  20.0 s   1.7 s  Side Tracking     deck hutnah
+  21.7 s   1.2 s  Drone             boot weit
+  22.9 s   1.7 s  Backward Orbit    boot nah
+  24.6 s   1.1 s  Dolly In          tisch sohn
+  25.8 s   1.9 s  Side Tracking     tisch sachen
+  27.7 s   2.5 s  Drone             meer tag
+  30.2 s   3.3 s  Vertical Arc      tisch tasche
+  33.5 s   1.8 s  Dolly In          Foto diesel2
+  35.3 s   1.4 s  Crane Down        tisch geld
+  36.6 s   0.7 s  POV               deck leer
+  37.4 s   0.9 s  Tilt              Foto diesel1913
+  38.2 s   1.1 s  Backward Orbit    schiff fahrt
+  39.4 s   1.4 s  Side Tracking     Foto diesel3
+  40.8 s   1.9 s  Crane Down        deck geht
+  42.7 s   1.5 s  Dolly In          gang steward

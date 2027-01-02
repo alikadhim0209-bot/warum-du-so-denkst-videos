@@ -1,20 +1,21 @@
 # Rudolf Diesel, 29./30. September 1913 · Dossier
 
-**Ehrlich vorweg:** Alle Angaben stehen auf „nur Suchauszug“. Keine Originalseite wurde gelesen, weil die Webseiten in dieser Umgebung gesperrt sind. Zweite Prüfung am 1.1.2027 über die Websuche. Seiten mit ★ nach der Freigabe öffnen.
+**Stand 2.1.2027:** Im Volltext gelesen: Wikipedia englisch „Rudolf Diesel“ (Abschnitt Disappearance and death) und „SS Dresden (1896)“, Wikipedia deutsch „Rudolf Diesel“ (Abschnitt Tod). Die dort genannten Einzelquellen (Times 1913, Pahl, Time, Tagesspiegel) sind hier gesperrt und nicht selbst gelesen.
 
 ## Was der Film sagt
-| Aussage | Quellen | Sicherheit |
+| Aussage | Beleg im Volltext | Sicherheit |
 |---|---|---|
-| Dampfer Dresden, Antwerpen nach Harwich, Abend des 29.9.1913 | Wikipedia (Rudolf Diesel ★, SS Dresden 1896), history.com, Smithsonian | fest |
-| Abendessen an Bord, gegen 22 Uhr in die Kabine, Wecken um 6:15 Uhr bestellt | Wikipedia ★, history.com ★ | fest |
-| Bett unbenutzt, Nachthemd bereitgelegt, Uhr vom Bett aus sichtbar | New York Times 1913 (zitiert bei Smithsonian ★), Historic Mysteries, Wikipedia ★ | fest. Wo die Uhr war, ist uneinheitlich (Haken, Nachttisch, Frisiertisch): nur im Bild, nicht im Text |
-| Hut und gefalteter Mantel an Deck, hinten unter der Reling | Historic Mysteries, automotivehistory.org, Air Cargo Week, Wikipedia ★ | fest |
-| Tage später findet die Besatzung des niederländischen Lotsenboots Coertsen einen Toten | Wikipedia ★, Tagesspiegel ★ | Datum schwankt (9. bis 11. Oktober), darum „Tage später“, im Bild „etwa zehn Tage später“ |
-| Leiche nie untersucht: nur Sachen aus den Taschen geborgen, der Tote blieb im Meer und wurde nie selbst identifiziert | Wikipedia ★, Power & Motoryacht, Historic Mysteries | fest. Ob er kurz an Bord war, ist umstritten und kommt nicht vor |
-| Sachen: Pillendose, Brieftasche, Ausweis, Taschenmesser, Brillenetui | Wikipedia ★ | Listen schwanken leicht |
-| Sohn Eugen erkennt die Sachen | Wikipedia ★, Tagesspiegel ★ | fest |
-| Tasche für seine Frau, erst in der folgenden Woche öffnen, darin Bargeld | Time ★, The Lineup, Historic Mysteries, Wikipedia ★ | **unsicher:** Laut Suchauszug geht alles auf den Autor Greg Pahl zurück, also keine zwei unabhängigen Quellen. Im Film „es heißt“, im Bild „überliefert, nicht sicher belegt“. Summe umstritten (20.000 oder 200.000 Mark), wird nicht genannt |
-| Nichts bewiesen: Unfall, Selbsttötung oder Verbrechen | Smithsonian ★, Time, Wikipedia ★ | offen, so gesagt |
+| Abend des 29.9.1913, Dampfer Dresden ab Antwerpen, nach England | en: „boarded … SS Dresden in Antwerp“ (Ziel London). de: „um nach Harwich überzusetzen“ | fest |
+| Abendessen an Bord, gegen 22 Uhr in die Kabine | en Diesel, en SS Dresden (dort nach The Times, 14.10.1913, S. 8) | fest |
+| Weckzeit 6:15 Uhr bestellt | en Diesel: „leaving word to be called the next morning at 6:15 a.m.“, ebenso SS Dresden nach The Times | fest. **Wer** weckte, steht nirgends. Der Text sagt darum „will er geweckt werden“, der Steward ist nur im Bild |
+| Kabine leer, Bett unberührt | en: „had not been slept in“, Nachthemd bereitgelegt, Uhr vom Bett aus sichtbar. de: „unbenutzt“ | fest |
+| Hut und gefalteter Mantel unter der Reling am Achterdeck | en: „His hat and neatly folded overcoat were discovered beneath the afterdeck railing“ (nach Pahl) | belegt, nur englische Seite. Wer sie fand, steht nicht da |
+| Seeleute finden einen Toten, etwa zehn Tage später | en: „Ten days after he was last seen“, niederländisches Lotsenboot Coertsen. de: 10. Oktober, Regierungslotsenboot | fest |
+| Der Tote kam nie an Land | en: wegen schweren Wetters nicht an Bord behalten, dem Meer zurückgegeben. de: „nicht geborgen“ | fest. Vorher hieß es „nie untersucht“: das steht so auf keiner der Seiten und ist gestrichen |
+| Sohn Eugen erkennt die Sachen | en und de: 13. Oktober (de: in Vlissingen). Pillendose, Börse, Taschenmesser, Brillenetui, Ausweis nur en | fest |
+| Tasche für seine Frau, erst in der folgenden Woche öffnen, darin Geld | en: 20.000 Mark bar (nach Time 2015), leere Konten. de: nicht erwähnt | **unsicher**, darum „es heißt“ und im Bild „überliefert, nicht sicher belegt“, keine Summe |
+| Nichts bewiesen | en: „his disappearance and death remain unsolved“. de: „Die genauen Todesumstände konnten nicht geklärt werden“ | fest |
+| Selbsttötung? Verbrechen? Unfall? | en nennt Selbsttötung und Mord als Theorien, de nur Selbsttötung. Unfall steht auf keiner der beiden Seiten, nur in Suchauszügen (Smithsonian) | nur als offene Fragen gesprochen |
 
 ## Bewusst weggelassen
 Kreuz im Kalender und leere Konten (würden mit der Tasche zusammen zu stark in eine Richtung zeigen), Namen der Mitreisenden (nicht doppelt bestätigt), Verdächtige (Ölkonzern, Kaiser), Theorie vom vorgetäuschten Tod.
