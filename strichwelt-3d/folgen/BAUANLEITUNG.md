@@ -1,6 +1,14 @@
 # Bauanleitung: ein kurzer Stickman-Film (neu) fuer Die Psyche
 Arbeitsordner: /home/user/warum-du-so-denkst-videos/strichwelt-3d/folgen (hier "F"). KURZ = Kuerzel des Films. Der Text steht fest in neue_geschichten/KURZ.text.json und wird nicht geaendert.
 
+## Kamera: nie still, nur 12 Bewegungen (Regel 31, geht vor jede aeltere Kameraregel)
+- Grundlage: zentrale/kamera.md. Kein Wackeln, kein Schuetteln beim Aufprall, kein Reissschwenk, kein Zoom ohne Fahrt, nichts steht.
+- Film normal bauen, dann `python3 werkzeug/kamera31.py KURZ`. Das misst jede Einstellung, waehlt eine der 12 Bewegungen, wechselt ab und schreibt KURZ.kamera.json und KURZ.kameraplan.md. `ablegen` macht es danach von selbst, auch nach dem Einbau der echten Stimme.
+- Pruefen: `python3 werkzeug/kamera31_bogen.py KURZ ORDNER [Nummern]` legt erstes und letztes Bild jeder Einstellung nebeneinander.
+- Von Hand aendern: KURZ.kamplan.json, Beispiel {"7": ["Side Tracking", -0.1], "12": "lassen"}. Ich-Perspektive: {"pov": true}. Ein Knall, der von der Fahrt auf das Gesicht lebt, bekommt "lassen".
+- Blick von oben auf Buch oder Tisch: nie Backward Orbit (Bild dreht sich), lieber kleines Side Tracking. Crane Down nicht, wenn unten ein Schild steht (rutscht unter die Untertitel).
+- Ich-Perspektive: Blickwinkel nicht umrechnen, sonst fallen Schilder und Haende aus dem Bild.
+
 ## Ablauf
 1. `werkzeug/neue_folge.sh KURZ`, dann Zeiten ohne echte Stimme: `cd arbeit/KURZ/ton; python3 stimme_ersatz.py ../src/KURZ.text.json --ziel 65`. Wortzeiten: arbeit/KURZ/src/KURZ.zeit.json.
 2. Vorlage lesen: arbeit/alarm/src/alarm.js, alarm_1.js, alarm_2.js, alarm_3.js, alarm_hilfe.js, alarm_ton.py, arbeit/alarm/KAMERAPLAN.md. Bei Bedarf doc_figur.md, doc_aussen.md, doc_natur.md, doc_auto.md, doc_innen.md, doc_wirk.md (nur Abschnitte suchen, nicht alles lesen).

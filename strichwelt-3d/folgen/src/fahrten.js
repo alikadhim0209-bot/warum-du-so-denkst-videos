@@ -1,12 +1,14 @@
 // Kamerafahrten im Stil des Originals: eine lange, weiche Fahrt statt vieler Schnitte.
 // Unterschied zu cam.stelle: dort haelt die Kamera an JEDEM Schluesselbild an (stop and go). Hier laeuft sie in einem Schwung durch alle Punkte.
 import * as THREE from 'three';
+import { an31 } from './kamera31.js';
 const V = THREE.Vector3;
 
 // Weiche Bahn durch Schluesselwerte K = [[t, [zahlen]], ...] (Hermite, ungleiche Abstaende, kein Ueberschwingen bei gleichen Nachbarwerten)
 export function schwung(K, t, { ruheAn = false, ruheAus = false } = {}) {
   const n = K.length; if (n === 1 || t <= K[0][0]) return n > 1 && !ruheAn ? K[0][1].map((v, k) => v + tang(K, 0, k) * Math.max(-0.5, t - K[0][0])) : [...K[0][1]];
   if (t >= K[n - 1][0]) return ruheAus ? [...K[n - 1][1]] : K[n - 1][1].map((v, k) => v + tang(K, n - 1, k) * Math.min(0.5, t - K[n - 1][0]));
+  if (n === 2 && an31()) { const h = K[1][0] - K[0][0], u = (t - K[0][0]) / h; t = K[0][0] + h * (0.6 * u + 0.4 * u * u * (3 - 2 * u)); } // Regel 31: weich an, weich aus, ohne zu stehen
   let i = 1; while (t >= K[i][0]) i++;
   const a = K[i - 1], b = K[i], h = b[0] - a[0], u = (t - a[0]) / h, u2 = u * u, u3 = u2 * u;
   return a[1].map((v, k) => { const w = b[1][k], m0 = i === 1 && ruheAn ? 0 : tang(K, i - 1, k), m1 = i === n - 1 && ruheAus ? 0 : tang(K, i, k); return (2 * u3 - 3 * u2 + 1) * v + (u3 - 2 * u2 + u) * h * m0 + (-2 * u3 + 3 * u2) * w + (u3 - u2) * h * m1; });

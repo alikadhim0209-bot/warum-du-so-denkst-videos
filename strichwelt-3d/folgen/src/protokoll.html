@@ -5,11 +5,18 @@ import * as THREE from 'three';import {Engine} from './engine.js';import {Zeitpl
 const q=new URLSearchParams(location.search),name=q.get('scene');Figur.bildhoehe=160;
 await document.fonts.load('900 20px "Libre Franklin"');const E=new Engine(90,160);let plan=null;
 try{plan=new Zeitplan(await (await fetch(name+'.zeit.json')).json())}catch(e){}
+try{const r=await fetch(name+'.kamera.json');if(r.ok)globalThis.KAMERA31=await r.json()}catch(e){}
+if(q.get('roh'))globalThis.KAMERA31=[];
 const M=await (await import('./'+name+'.js')).build(E.r,plan,q);window.dur=M.duration;
 // Kamera und Figurengroessen ohne Rendern: [szene, uebergang, pos, blick, fov, [[kopfhoehe, x, y], ...], horizont]
 window.mess=(t)=>{const F=M.frames(t),b=F.reduce((a,c)=>c.alpha*(1-Math.abs(c.dx||0)-Math.abs(c.dy||0))>a.alpha*(1-Math.abs(a.dx||0)-Math.abs(a.dy||0))?c:a),a=M.shot(b.szene,t),c=a.cam;c.updateMatrixWorld();
  const p=c.getWorldPosition(new THREE.Vector3()),d=c.getWorldDirection(new THREE.Vector3()),K=[],m=c.matrixWorld.clone().invert(),f=1/Math.tan(c.fov*Math.PI/360);
  a.scene.traverseVisible(o=>{const g=o.userData.figur;if(!g||!g.kopfpunkt||!g.stand)return;const v=g.kopfpunkt().applyMatrix4(m),z=-v.z;if(z<.3)return;const y=v.y*f/z,x=v.x*f/z/.5625,s=g.g.getWorldScale(new THREE.Vector3()).y;if(Math.abs(x)<1.05&&Math.abs(y)<1.05)K.push([+(g.r*s*f/z).toFixed(3),+x.toFixed(2),+y.toFixed(2)])});
  K.sort((a,b)=>b[0]-a[0]);const n=Math.asin(d.y);return [b.szene.id,F.length>1?1:0,p.toArray(),d.toArray(),c.fov,K.slice(0,4),.5+Math.tan(n)*f/2]};
+// Regel 31: genaue Schnittzeiten und Kamerawege je Einstellung: [[ab, bis, szene, [[t, pos, ziel, fov], ...]], ...]
+const punkt=(t)=>{const b=M.frames(t).reduce((a,c)=>c.alpha*(1-Math.abs(c.dx||0)-Math.abs(c.dy||0))>a.alpha*(1-Math.abs(a.dx||0)-Math.abs(a.dy||0))?c:a),c=M.shot(b.szene,t).cam;c.updateMatrixWorld();const p=c.position.toArray();return{t,id:b.szene.id,p,z:c.ziel?[...c.ziel]:new THREE.Vector3(...p).addScaledVector(c.getWorldDirection(new THREE.Vector3()),3).toArray(),f:c.fov}};
+const ab=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
+const fern=(a,b)=>{const d=ab(b.p,b.z)||1,n=(q)=>{const l=ab(q.p,q.z)||1;return q.z.map((v,i)=>(v-q.p[i])/l)};return ab(a.p,b.p)/d+ab(n(a),n(b))*0.9+Math.abs(a.f-b.f)/25};
+window.wege=(v,b)=>{const E=[];let alt=null,vor=0,P=null;for(let t=v;t<b-1e-6;t+=1/30){const q=punkt(t);if(alt){const s=fern(alt,q);if(q.id!==alt.id&&s>0.02||s>0.12&&s>3.5*vor+0.03){let l=alt,r=q;for(let i=0;i<9;i++){const m=punkt((l.t+r.t)/2);(m.id===r.id&&fern(m,r)<fern(m,l)||fern(m,r)<fern(m,l))?r=m:l=m}if(fern(l,r)>0.4*s||fern(l,r)>0.1){E.push(['S',r.t]);vor=0}else vor=s}else vor=s}E.push(['P',q.t,q.id,q.p,q.z,q.f]);alt=q}return E};
 window.pageReady=1;
 </script>

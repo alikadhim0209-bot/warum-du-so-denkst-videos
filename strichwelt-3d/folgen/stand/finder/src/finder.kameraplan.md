@@ -1,0 +1,14 @@
+# Kamera je Einstellung: finder (Regel 31)
+- 0: ab 0.00 s, 6.9 s, fund: POV
+- 1: ab 6.85 s, 1.0 s, feind: POV
+- 2: ab 7.88 s, 3.3 s, muell: POV
+- 3: ab 11.18 s, 4.9 s, brot: POV
+- 4: ab 16.07 s, 5.6 s, boden: POV
+- 5: ab 21.70 s, 3.6 s, riss: POV
+- 6: ab 25.26 s, 8.7 s, mama: POV
+- 7: ab 33.93 s, 11.7 s, scheibe: POV
+- 8: ab 45.59 s, 2.6 s, freundin: POV
+- 9: ab 48.24 s, 1.2 s, blick: POV
+- 10: ab 49.41 s, 9.7 s, vordir: POV
+- 11: ab 59.14 s, 1.6 s, muellkurz: POV
+- 12: ab 60.76 s, 3.6 s, schluss: POV

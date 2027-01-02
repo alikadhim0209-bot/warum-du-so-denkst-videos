@@ -1,5 +1,6 @@
 // Geruest fuer eine Folge: Szenen an gesprochenen Woertern aufhaengen, Uebergaenge, Kamerafahrten.
 import * as THREE from 'three';
+import { an31, kamera31 } from './kamera31.js';
 export const V3 = THREE.Vector3;
 export const klemm = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const weich = (a, b, t) => { const u = klemm((t - a) / (b - a || 1e-6)); return u * u * (3 - 2 * u); };
@@ -41,6 +42,8 @@ export class Kamera extends THREE.PerspectiveCamera {
   stelle(fahrt, t, { wackeln = this.ruhe, schlag = 0, rollen = 0 } = {}) {
     const p = spur(fahrt.map((k) => [k[0], k[1], k[4]]), t), z = spur(fahrt.map((k) => [k[0], k[2], k[4]]), t);
     this.fov = spur(fahrt.map((k) => [k[0], k[3] ?? 45, k[4]]), t);
+    if (an31()) { wackeln = schlag = rollen = 0; this.fov = kamera31(p, z, this.fov, t); } // Regel 31: nie still, nie wackeln, nur die 12 Bewegungen
+    this.ziel = [...z];
     const a = Math.hypot(p[0] - z[0], p[1] - z[1], p[2] - z[2]);
     this.position.set(p[0] + zitter(t, 1) * wackeln, p[1] + zitter(t, 2) * wackeln + schlag * 0.02 * a, p[2] + zitter(t, 3) * wackeln);
     this.up.set(Math.sin(rollen), Math.cos(rollen), 0);
@@ -75,7 +78,7 @@ export function folge(R, plan, szenen) {
       const s = S[i], n = S[i + 1], bild = (q, o = {}) => ({ szene: q, alpha: 1, dx: 0, dy: 0, zieh: 0, ...o });
       // Uebergang liegt mittig auf der Schnittstelle
       for (const [alt, neu] of [[S[i - 1], s], [s, n]]) {
-        if (!alt || !neu?.rein || neu.rein.art === 'schnitt') continue;
+        if (!alt || !neu?.rein || neu.rein.art === 'schnitt' || (an31() && neu.rein.art.startsWith('reiss'))) continue;
         const d = neu.rein.dauer ?? (neu.rein.art === 'blende' ? 0.35 : 0.3), u = (t - neu.ab) / d + 0.5;
         if (u <= 0 || u >= 1) continue;
         if (neu.rein.art === 'blende') return [bild(alt), bild(neu, { alpha: u * u * (3 - 2 * u) })];

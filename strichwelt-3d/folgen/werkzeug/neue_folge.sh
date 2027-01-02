@@ -40,6 +40,7 @@ figuren) cd $A/src; timeout 170 python3 bild.py . figur_probe 0 ../figuren.jpg -
 bild) [ -e $A/src/$K.zeit.json ] || { echo "zuerst: neue_folge.sh $K stimme"; exit 1; }; cd $A/src; L=$(sprache); timeout 170 python3 bild.py . $K "$3" ../bogen.jpg --w ${4:-360} ${L:+--q lang=$L} </dev/null; echo $A/bogen.jpg ;;
 ton) cd $A/ton; L=$(sprache); python3 mischen.py $K ${L:+--sprache $L} --bild </dev/null ;;
 ablegen)
+  [ -e $A/src/$K.kamera.json ] && python3 $Z/werkzeug/kamera31.py $K # Regel 31: Kamerazeiten passen sich dem (neuen) Sprecher an
   L=$(sprache); KL=$K${L:+.$L}; mkdir -p $Z/stand/$K/src $Z/stand/$K/ton; cp $A/src/$K* $Z/stand/$K/src/
   find $A/ton -maxdepth 1 -name "$K*.py" -exec cp {} $Z/stand/$K/ton/ \;; [ -e $A/KAMERAPLAN.md ] && cp $A/KAMERAPLAN.md $Z/stand/$K/
   for F in $A/ton/$K*.stimme.wav; do [ -e $F ] && python3 -c "import soundfile as s,sys; d,r=s.read(sys.argv[1]); s.write(sys.argv[2],d,r,format='FLAC',subtype='PCM_16')" $F $Z/stand/$K/ton/$(basename $F .wav).flac; done

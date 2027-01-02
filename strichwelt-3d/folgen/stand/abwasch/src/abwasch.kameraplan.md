@@ -1,0 +1,35 @@
+# Kamera je Einstellung: abwasch (Regel 31)
+- 0: ab 0.00 s, 2.5 s, kanne: Dolly In
+- 1: ab 2.46 s, 2.5 s, kanne: Side Tracking
+- 2: ab 4.97 s, 1.1 s, satz: Dolly In
+- 3: ab 6.10 s, 1.6 s, satz: Tilt
+- 4: ab 7.72 s, 2.6 s, satz: Dolly In
+- 5: ab 10.32 s, 0.9 s, mama: Vertical Arc
+- 6: ab 11.25 s, 2.5 s, mama: Dolly In
+- 7: ab 13.72 s, 4.0 s, tag12: Crane Down
+- 8: ab 17.73 s, 2.8 s, tag12: Dolly In
+- 9: ab 20.49 s, 1.6 s, tag3: Crane Down
+- 10: ab 22.13 s, 1.9 s, tag3: Dolly In
+- 11: ab 24.07 s, 1.4 s, tag3: Side Tracking
+- 12: ab 25.52 s, 2.1 s, tag4: Dolly In
+- 13: ab 27.60 s, 1.6 s, tag4: Backward Orbit
+- 14: ab 29.20 s, 4.2 s, tag5: Crane Down
+- 15: ab 33.38 s, 1.4 s, sieben: Dolly In
+- 16: ab 34.78 s, 1.6 s, sieben: Side Tracking
+- 17: ab 36.38 s, 2.5 s, schleicht: Dolly In
+- 18: ab 38.84 s, 0.8 s, garage: Vertical Arc
+- 19: ab 39.68 s, 1.4 s, garage: Dolly In
+- 20: ab 41.03 s, 1.6 s, garage: Side Tracking
+- 21: ab 42.66 s, 1.6 s, garage: Side Tracking
+- 22: ab 44.31 s, 2.0 s, garage: Dolly In
+- 23: ab 46.31 s, 1.4 s, garage: Backward Orbit
+- 24: ab 47.71 s, 2.0 s, garage: Dolly In
+- 25: ab 49.69 s, 1.3 s, garage: Side Tracking
+- 26: ab 50.98 s, 1.7 s, nacht: Dolly In
+- 27: ab 52.72 s, 1.9 s, nacht: Vertical Arc
+- 28: ab 54.61 s, 1.2 s, nacht: Dolly In
+- 29: ab 55.76 s, 1.5 s, waesche: Crane Down
+- 30: ab 57.21 s, 2.0 s, waesche: Dolly In
+- 31: ab 59.19 s, 1.7 s, waesche: Side Tracking
+- 32: ab 60.93 s, 1.6 s, waesche: Dolly In
+- 33: ab 62.52 s, 1.8 s, waesche: Backward Orbit
