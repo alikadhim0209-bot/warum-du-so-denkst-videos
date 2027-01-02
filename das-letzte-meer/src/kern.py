@@ -4,6 +4,7 @@ from scene import render_setup,cam_info,quit_
 WD=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); RES,SMP=(1080,1920),2; FPS=30
 class CFG: name='x'; TEXT=[]; DAUER=60.; NB=1800; st=staticmethod(lambda t:t); MU={}; farben={}; himmel=(.2,.2,.3); ausser=(); fern=(); ohne=()
 def V(*a): return Vector(a)
+T_=lambda x=0,y=0,z=0: Matrix.Translation((x,y,z))
 rad=math.radians
 ez=lambda x:(lambda q:q*q*(3-2*q))(min(1.,max(0.,x)))
 def th(t,a,b): return ez((t-a)/(b-a))
@@ -15,10 +16,13 @@ class Kurve:
     def __call__(s,t): return s.f(min(s.b,max(s.a,t)))
 class Geher:
     """Fuesse: stehen fest, heben ab, setzen auf. Wurzel folgt weich der Mitte der Fuesse"""
-    def __init__(s,x,y,yaw,breite,aus=12.): s.b=breite; s.aus=aus; s.S={q:[] for q in 'lr'}; s.p0={q:s.stand(x,y,yaw,q) for q in 'lr'}; s.p=dict(s.p0); s.W=[(-9.,x,y,yaw)]
+    def __init__(s,x,y,yaw,breite,aus=12.): s.b=breite; s.aus=aus; s.S={q:[] for q in 'lr'}; s.p0={q:s.stand(x,y,yaw,q) for q in 'lr'}; s.p=dict(s.p0); s.W=[(-9.,x,y,yaw)]; s.wb=yaw
     def stand(s,x,y,yaw,q): k=1 if q=='l' else -1; a=rad(yaw); return (x+k*s.b*math.cos(a),y+k*s.b*math.sin(a),yaw+k*s.aus)
+    def dreh(s,w):
+        """kuerzester Weg von der jetzigen Blickrichtung des Koerpers; beide Fuesse drehen so immer in dieselbe Richtung"""
+        s.wb=s.wb+((w-s.wb+180)%360-180); return s.wb
     def schritt(s,q,a,b,ziel,hoch=.055): s.S[q].append((a,b,s.p[q],ziel,hoch)); s.p[q]=ziel; L_,R_=s.p['l'],s.p['r']; s.W.append((b,(L_[0]+R_[0])/2,(L_[1]+R_[1])/2,(L_[2]+R_[2])/2)); return s
-    def zu(s,a,b,P,yaw,n=None,lang=.55,erst=None,hoch=.055):
+    def zu(s,a,b,P,yaw,n=None,lang=.55,erst=None,hoch=.055,geh=None):
         """geht durch die Punkte P und steht am Ende mit Blick yaw"""
         x0,y0,w0=s.W[-1][1:]; Q=[(x0,y0)]+list(P); D=np.r_[0,np.cumsum([math.dist(p,q) for p,q in zip(Q,Q[1:])])]; L=D[-1]; n=n or max(2,int(math.ceil(L/lang))+1); f=lambda u:(float(np.interp(u*L,D,[p[0] for p in Q])),float(np.interp(u*L,D,[p[1] for p in Q])))
         x1,y1=Q[-1]
@@ -26,12 +30,17 @@ class Geher:
         T=(b-a)/n; s.W.append((a,x0,y0,w0)); q=erst
         for i in range(n):
             e=i>=n-2; u=(i+1)/n
-            if e: z=s.stand(x1,y1,yaw,q)
+            if e: z=s.stand(x1,y1,s.dreh(yaw),q)
             else:
-                u=(i+1)/(n-1); p=f(min(1,u)); p2=f(min(1,u+.05)); p1=f(max(0,u-.05)); h=math.degrees(math.atan2(p2[0]-p1[0],-(p2[1]-p1[1]))); w=h if L>.9 else w0+(yaw-w0)*u; w=w0+((w-w0+180)%360-180) if i==0 else w; wz=yaw if u>.75 else w; w=w+((wz-w+180)%360-180)*.5*(u>.75); z=s.stand(p[0],p[1],w,q); z=(z[0]*.75+p[0]*.25,z[1]*.75+p[1]*.25,z[2])
-            v=s.p[q][2]; z=(z[0],z[1],v+((z[2]-v+180)%360-180)); s.S[q].append((a+T*i+.02*T,a+T*(i+1)-.02*T,s.p[q],z,hoch)); s.p[q]=z; l,r=s.p['l'],s.p['r']
+                u=(i+1)/(n-1); p=f(min(1,u)); p2=f(min(1,u+.05)); p1=f(max(0,u-.05)); h=math.degrees(math.atan2(p2[0]-p1[0],-(p2[1]-p1[1]))); w=h if (L>.9 if geh is None else geh) else w0+((yaw-w0+180)%360-180)*u; w=w0+((w-w0+180)%360-180) if i==0 else w; wz=yaw if u>.75 else w; w=w+((wz-w+180)%360-180)*.5*(u>.75); z=s.stand(p[0],p[1],s.dreh(w),q); z=(z[0]*.75+p[0]*.25,z[1]*.75+p[1]*.25,z[2])
+            s.S[q].append((a+T*i+.02*T,a+T*(i+1)-.02*T,s.p[q],z,hoch)); s.p[q]=z; l,r=s.p['l'],s.p['r']
             s.W.append((a+T*(i+1),(l[0]+r[0])/2,(l[1]+r[1])/2,(l[2]+r[2])/2)); q='r' if q=='l' else 'l'
         return s
+    def sprung(s,a,b,x,y,yaw,hoch=.0):
+        x0,y0,w0=s.W[-1][1:]; s.W.append((a,x0,y0,w0))
+        yaw=s.dreh(yaw)
+        for q in 'lr': z=s.stand(x,y,yaw,q); s.S[q].append((a,b,s.p[q],z,hoch)); s.p[q]=z
+        s.W.append((b,x,y,yaw)); return s
     def fertig(s):
         W=[s.W[0]]
         for w in s.W[1:]:
@@ -85,17 +94,19 @@ def rot3(a,b,q):
     if a.dot(b)<-.995: a=(a+Vector((.05,.03,.04))).normalized()
     return a.slerp(b,q)
 class Fig:
-    def __init__(s,rig,p,S,G): s.rig,s.p,s.S,s.G=rig,p,S,G; b=p.b; L=lambda a,c:(b[a]['h']-b[c]['h']).length; s.LB=L('thigh_l','calf_l')+L('calf_l','foot_l'); s.LA=L('upperarm_l','lowerarm_l')+L('lowerarm_l','hand_l'); s.hx,s.hz,s.hy=abs(b['thigh_l']['h'].x),b['thigh_l']['h'].z,b['thigh_l']['h'].y; s.az=b['foot_l']['h'].z; s.ay=b['foot_l']['h'].y; s.ball=b['ball_l']['h']-b['foot_l']['h']; s.kurz={}; s.aug=0.; s.sw=0.; s.zus=np.zeros(5); s.err={}; s.still=False; s.grenz=np.array((.20,.20,30.,28.,.16)); s.heb=[]
+    def __init__(s,rig,p,S,G): s.rig,s.p,s.S,s.G=rig,p,S,G; b=p.b; L=lambda a,c:(b[a]['h']-b[c]['h']).length; s.LB=L('thigh_l','calf_l')+L('calf_l','foot_l'); s.LA=L('upperarm_l','lowerarm_l')+L('lowerarm_l','hand_l'); s.hx,s.hz,s.hy=abs(b['thigh_l']['h'].x),b['thigh_l']['h'].z,b['thigh_l']['h'].y; s.az=b['foot_l']['h'].z; s.ay=b['foot_l']['h'].y; s.ball=b['ball_l']['h']-b['foot_l']['h']; s.kurz={}; s.aug=0.; s.sw=0.; s.zus=np.zeros(5); s.zb=0.; s.spin=0.; s.halt={}; s.err={}; s.still=False; s.grenz=np.array((.20,.20,30.,28.,.16)); s.heb=[]
     def stelle(s,ort,yaw,nick=0.): s.M=T_(*ort)@Matrix.Rotation(rad(yaw),4,'Z')@Matrix.Rotation(rad(nick),4,'X')@Matrix.Scale(s.S,4); s.rig.matrix_world=s.M; s.Mi=s.M.inverted(); s.R=s.M.to_3x3().normalized(); s.Ri=s.R.transposed()
     def w(s,n): return s.M@s.p.P[n]
     def haut(s,n,x): return s.M@(s.p.P[n]+s.p.D[n]@(Vector(x)-s.p.b[n]['h']))
     def auge(s): return s.M@(s.p.P['head']+s.p.D['head']@Vector((0,-.12,.11)))
     def gang(s,t,hock=0.,vor=0.,dreh=0.,seit=0.,sitz=0.,pel=0.,verl=(0,0,0),fuss=None):
         """Koerper auf die Fuesse stellen. hock: tiefer (Koerpermass), vor: Beugung nach vorn (Grad), fuss: eigene Ziele {q:(ort,pol,neig,dreh)} im Koerpermass"""
-        zx,zy,zv,zd,zh=s.zus; vor+=zv; dreh+=zd; hock+=zh; verl=(verl[0]+zx,verl[1]+zy,verl[2]); p=s.p; p.reset(); x,y,yaw=s.G.wurzel(t); Fs={q:s.G.fuss(q,t) for q in 'lr'}; a=rad(yaw); dr=.014; A={}
+        zx,zy,zv,zd,zh=s.zus; vor+=zv; dreh+=zd; hock+=zh; verl=(verl[0]+zx,verl[1]+zy,verl[2]); p=s.p; p.reset(); x,y,yaw=s.G.wurzel(t); Fs={q:s.G.fuss(q,t) for q in 'lr'}
+        if s.spin: c_,s_=math.cos(rad(s.spin)),math.sin(rad(s.spin)); Fs={q:(x+(f[0]-x)*c_-(f[1]-y)*s_,y+(f[0]-x)*s_+(f[1]-y)*c_,f[2]+s.spin)+tuple(f[3:]) for q,f in Fs.items()}; yaw+=s.spin
+        a=rad(yaw); dr=.014; A={}
         for q,k in(('l',1),('r',-1)):
-            fx,fy,fw,hub,ng,fl=Fs[q]; hub+=sum(h_*an_aus(t,a_-.06,a_,b_,b_+.06) for q_,a_,b_,h_ in s.heb if q_==q); b=rad(fw); R=Matrix.Rotation(b,3,'Z'); bz=Vector((fx,fy,0))+R@Vector((0,(s.ay+s.ball.y)*s.S,(s.az+s.ball.z)*s.S+hub)); an=bz-R@(Matrix.Rotation(rad(ng),3,'X')@(s.ball*s.S)); A[q]=(an,ng,fw); hp=Vector((x+k*s.hx*s.S*math.cos(a)-s.hy*s.S*math.sin(a),y+k*s.hx*s.S*math.sin(a)+s.hy*s.S*math.cos(a),0)); d=math.hypot(an.x-hp.x,an.y-hp.y); H=math.sqrt(max(.01,(s.LB*.988)**2-(d/s.S)**2))+an.z/s.S; dr=max(dr,s.hz-H)
-        s.stelle((x+verl[0],y+verl[1],-(dr+hock)*s.S+verl[2]),yaw); s.sw=((Fs['l'][0]-Fs['r'][0])*math.sin(a)-(Fs['l'][1]-Fs['r'][1])*math.cos(a))/(.55*s.S)
+            fx,fy,fw,hub,ng,fl=Fs[q]; hub+=sum(h_*an_aus(t,a_-.06,a_,b_,b_+.06) for q_,a_,b_,h_ in s.heb if q_==q); b=rad(fw); R=Matrix.Rotation(b,3,'Z'); bz=Vector((fx,fy,0))+R@Vector((0,(s.ay+s.ball.y)*s.S,(s.az+s.ball.z)*s.S+hub)); an=bz-R@(Matrix.Rotation(rad(ng),3,'X')@(s.ball*s.S)); A[q]=(an,ng,fw); hp=Vector((x+k*s.hx*s.S*math.cos(a)-s.hy*s.S*math.sin(a),y+k*s.hx*s.S*math.sin(a)+s.hy*s.S*math.cos(a),0)); d=math.hypot(an.x-hp.x,an.y-hp.y); H=math.sqrt(max(.01,(s.LB*.988)**2-(d/s.S)**2))+an.z/s.S; dr=max(dr,s.hz-H); A[q][0].z+=s.zb
+        s.stelle((x+verl[0],y+verl[1],-(dr+hock)*s.S+verl[2]+s.zb),yaw); s.sw=((Fs['l'][0]-Fs['r'][0])*math.sin(a)-(Fs['l'][1]-Fs['r'][1])*math.cos(a))/(.55*s.S)
         p.rot('pelvis',X,pel+vor*.25); p.rot('pelvis',Z,-6*s.sw); p.rot('spine_01',X,vor*.28); p.rot('spine_02',X,vor*.28); p.rot('spine_03',X,vor*.19); p.rot('spine_01',Z,dreh*.3+5*s.sw); p.rot('spine_02',Z,dreh*.4+4*s.sw); p.rot('spine_03',Z,dreh*.3); p.rot('spine_01',Y,seit*.5); p.rot('spine_02',Y,seit*.5)
         for q,k in(('l',1),('r',-1)):
             an,ng,fw=A[q]
@@ -124,7 +135,7 @@ class Fig:
         """K: [(Zeit, Zustandsfunktion)]; weich von einem zum naechsten"""
         i=max([j for j,h in enumerate(K) if h[0]<=t] or [0]); j=min(i+1,len(K)-1); u=th(t,K[i][0],K[j][0]) if j>i else 0.; A=K[i][1]()
         if u>0 and K[j][1] is not K[i][1]: B=K[j][1](); A=(mix3(A[0],B[0],u),rot3(A[1],B[1],u),rot3(A[2],B[2],u),mix3(A[3],B[3],u),A[4]*(1-u)+B[4]*u,tuple(a*(1-u)+b*u for a,b in zip(A[5],B[5])))
-        o,ac,fi,po,an,da=A; p=s.p; a_,c_,f_,l_=s.Mi@o,s.Ri@ac,s.Ri@fi,s.Ri@po; e=dict(zip(('index','middle','ring','pinky'),[tuple(r) for r in an])); n=('upperarm_'+q,'lowerarm_'+q); w=p.wrist_for(q,a_,c_,f_); v=w-p.P[n[0]]; d=v.length; li,mi=s.LA*.982,s.LA*.36; we=lambda x_: .5*(x_+math.sqrt(x_*x_+.0004)); s.err[q]=np.array(v)*((we(d-li)-we(mi-d))/d); p.ik(*n,w,l_); p.hand(q,c_,f_); p.curl(q,(60,75,45),da,each=e); s.kurz[q]=(p.P['hand_'+q]-w).length*s.S
+        o,ac,fi,po,an,da=A; s.halt[q]=(o,ac,fi); p=s.p; a_,c_,f_,l_=s.Mi@o,s.Ri@ac,s.Ri@fi,s.Ri@po; e=dict(zip(('index','middle','ring','pinky'),[tuple(r) for r in an])); n=('upperarm_'+q,'lowerarm_'+q); w=p.wrist_for(q,a_,c_,f_); v=w-p.P[n[0]]; d=v.length; li,mi=s.LA*.982,s.LA*.36; we=lambda x_: .5*(x_+math.sqrt(x_*x_+.0004)); s.err[q]=np.array(v)*((we(d-li)-we(mi-d))/d); p.ik(*n,w,l_); p.hand(q,c_,f_); p.curl(q,(60,75,45),da,each=e); s.kurz[q]=(p.P['hand_'+q]-w).length*s.S
     def fertig(s):
         if not s.still: s.p.apply(); s.rig.matrix_world=s.M
     def loese(s,fn,t,runden=6):

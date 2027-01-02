@@ -3,7 +3,7 @@ from n_zelt import *
 import s_ort as SO, d_raum as DR
 DR.HOLZ.update(rumpf=('#7f5b48','#48314a','#251a38'),spant=('#936848','#543650','#2a1c38'),theke=('#a8703e','#5f3a42','#301d30'),tisch=('#b58250','#6b4448','#352236'),diele=('#77604f','#453748','#261c34'),lwand=('#86664c','#4b374c','#271d36'))
 BW,KIEL,SO_,Y0,Y1=3.55,4.15,.90,-4.4,5.0          # halbe Breite, Kiel, Sockel, vorn, hinten
-TISCH=dict(x=0.,y=.60,B=1.70,T=.85,h=.76); HTISCH=(2.55,-.15,.70); LEUCHTER=V(0.,1.25,2.98); THEKE=(-2.45,.9,4.3,1.02); TUER_X=2.15
+TISCH=dict(x=0.,y=.60,B=1.70,T=.85,h=.76); HTISCH=(2.34,-.15,.70); LEUCHTER=V(0.,1.25,2.98); THEKE=(-2.45,.9,4.3,1.02); TUER_X=2.15
 def bogen(p):
     """p 0..1 von links unten ueber den Kiel nach rechts unten -> x,z"""
     a=math.pi*(1-p); c,s=math.cos(a),math.sin(a); return BW*math.copysign(abs(c)**.90,c),SO_+(KIEL-SO_)*max(s,0)**.82
@@ -130,7 +130,7 @@ def schild(name,M,B,bild='hell',rand=True,mat='balken',dicke=.05,deck=.95,eltern
         m=mat_new('LSchildM'+bild); n=NT(m.node_tree); at=n.add('ShaderNodeAttribute',attribute_name='uv').outputs['Vector']; ti=n.add('ShaderNodeTexImage',image=im,extension='CLIP',interpolation='Cubic'); n.l.new(at,ti.inputs[0]); w=n.add('ShaderNodeTexNoise',i={'Vector':n.add('ShaderNodeTexCoord').outputs['Object'],'Scale':30.,'Detail':3.}).outputs[0]
         dif=n.add('ShaderNodeBsdfDiffuse',i={'Color':(1,1,1,1)}); s2=n.add('ShaderNodeShaderToRGB',i={0:dif.outputs[0]}); bw=n.add('ShaderNodeRGBToBW',i={0:s2.outputs[0]}).outputs[0]; e=n.add('ShaderNodeEmission',i={'Color':ti.outputs[0]}); n.l.new(n.step(bw,.02,.30,.45,1.),e.inputs[1]); tr=n.add('ShaderNodeBsdfTransparent'); mx=n.add('ShaderNodeMixShader',i={0:n.math('MULTIPLY',ti.outputs[1],n.step(w,.28,.34,.45,deck)),1:tr.outputs[0],2:e.outputs[0]}); n.add('ShaderNodeOutputMaterial',i={0:mx.outputs[0]}); m.surface_render_method='DITHERED'; av=n.add('ShaderNodeOutputAOV'); av.aov_name='ID'; av.inputs[1].default_value=.30
     p.data.materials.append(m); at=p.data.attributes.new('uv','FLOAT_VECTOR','POINT'); at.data.foreach_set('vector',np.array([(0,0,0),(1,0,0),(1,1,0),(0,1,0)],np.float32).ravel()); p.parent=eltern; p.visible_shadow=False; return [t,p]
-def faesschen(M,r=.135,L=.30,bild='hell',B=.27):
+def faesschen(M,r=.135,L=.30,bild='hell',B=.195):
     """kleines Bierfass auf einem Bock, liegt quer (Achse x); Zeichen auf dem Bauch nach vorn"""
     n=14; pr=lambda x: r*(1-.16*(2*x/L)**2); O=[]
     for k in range(n):
@@ -209,7 +209,7 @@ def bauen(leute=True):
     DR.fass(-3.0,-1.55,.31,.86); DR.fass(-3.02,-2.35,.31,.86); DR.fass(-.95,4.45,.30,.84); DR.fass(.95,4.55,.29,.80); kiste(-1.72,4.55); k=kiste(0,0,.5,.36,.36); k.matrix_world=T_(-1.70,4.52,.445)@Matrix.Rotation(rad(14),4,'Z')
     # Ecke des Helden: Fass als Tisch, Suppe, Kerze
     hx,hy,hh=HTISCH; f=DR.fass(hx,hy,.33,hh); bb=[dreh('P',[(.001,0),(.40,0),(.41,.012),(.41,.03),(.40,.040),(.001,.040)],hm('tisch'),36)]; o=ob_(bb,'LHeldplatte',.003); o.location=(hx,hy,hh-.005); s['hplatte']=hh+.035; z=s['hplatte']; to=toon('LSchale','#b0603e','#5a2c34','#281524',rim=.7,spec=.2,brush=.12,line_id=.57); S_=ob_([dreh('S',[(.001,0),(.045,0),(.050,.012),(.088,.045),(.098,.072),(.092,.074),(.080,.050),(.001,.042)],to,30),dreh('I',[(.001,.060),(.086,.060)],bpy.data.materials['LSuppe'],28)],'LHeldschale',.0020); S_.location=(hx-.06,hy-.13,z); s['schale']=S_
-    k=kerze(.14,.022,'LHeldkerze'); k.location=(hx+.17,hy+.13,z); LI.dazu((hx+.17,hy+.13,z+.152)); s['hocker']=hocker(hx+.62,hy-.05); k=kerze(.12,.022,'LTischkerze'); k.location=(.58,.86,TISCH['h']); LI.dazu((.58,.86,TISCH['h']+.132))
+    k=kerze(.14,.022,'LHeldkerze'); k.location=(hx+.17,hy+.13,z); LI.dazu((hx+.17,hy+.13,z+.152)); s["hocker"]=hocker(hx+.76,hy-.05); k=kerze(.12,.022,'LTischkerze'); k.location=(.58,.86,TISCH['h']); LI.dazu((.58,.86,TISCH['h']+.132))
     # Unordnung: umgefallene Hocker, Krug mit auslaufendem Bier, Becher
     hocker(-1.15,1.35,.165,(88,0,35)); hocker(1.28,1.55,.168,(-90,0,-60)); hocker(-1.45,-.55,0,(0,0,15)); hocker(1.10,-.95,.165,(90,0,140)); s['krug']=krug(.40,.42,TISCH['h'],1.,name='LKrugKipp',bier=False); s['krug'].matrix_world=T_(.44,.36,TISCH['h']+.060)@Matrix.Rotation(rad(205),4,'Z')@Matrix.Rotation(rad(88),4,'X')@Matrix.Rotation(rad(-100),4,'Z'); krug(-.68,.40,TISCH['h'],1.,dr=150)
     # Netze, Anker, Rettungsringe, Ruder, Bilder
