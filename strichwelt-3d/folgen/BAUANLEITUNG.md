@@ -1,13 +1,16 @@
 # Bauanleitung: ein kurzer Stickman-Film (neu) fuer Die Psyche
 Arbeitsordner: /home/user/warum-du-so-denkst-videos/strichwelt-3d/folgen (hier "F"). KURZ = Kuerzel des Films. Der Text steht fest in neue_geschichten/KURZ.text.json und wird nicht geaendert.
 
+## Zuerst lesen: Alis Regeln (Regel 32, geht vor alles andere hier)
+- Es gelten nur Alis eigene Worte und die Regeln aus seinen Videos: Claude-AI, Zweig claude/bold-cerf-z1u105, zentrale/alis-regeln.md. Vor jedem Drehbuch lesen, vor dem Abgeben noch einmal durchgehen. Helfer und Pruefer bekommen dieselbe Liste.
+- Keine eigenen Regeln dazuschreiben. Zahlen, Grenzen und Tests in dieser Datei, die weder von Ali noch aus seinen Videos kommen, sind keine Regeln mehr, nur noch Technik-Hinweise, damit Bild und Ton keinen Fehler haben.
+
 ## Kamera: nie still, nur 12 Bewegungen (Regel 31, geht vor jede aeltere Kameraregel)
 - Grundlage: zentrale/kamera.md. Kein Wackeln, kein Schuetteln beim Aufprall, kein Reissschwenk, kein Zoom ohne Fahrt, nichts steht.
 - Film normal bauen, dann `python3 werkzeug/kamera31.py KURZ`. Das misst jede Einstellung, waehlt eine der 12 Bewegungen, wechselt ab und schreibt KURZ.kamera.json und KURZ.kameraplan.md. `ablegen` macht es danach von selbst, auch nach dem Einbau der echten Stimme.
 - Pruefen: `python3 werkzeug/kamera31_bogen.py KURZ ORDNER [Nummern]` legt erstes und letztes Bild jeder Einstellung nebeneinander.
 - Von Hand aendern: KURZ.kamplan.json, Beispiel {"7": ["Side Tracking", -0.1], "12": "lassen"}. Ich-Perspektive: {"pov": true}. Ein Knall, der von der Fahrt auf das Gesicht lebt, bekommt "lassen".
-- Blick von oben auf Buch oder Tisch: nie Backward Orbit (Bild dreht sich), lieber kleines Side Tracking. Crane Down nicht, wenn unten ein Schild steht (rutscht unter die Untertitel).
-- Ich-Perspektive: Blickwinkel nicht umrechnen, sonst fallen Schilder und Haende aus dem Bild.
+- Technik-Hinweise, keine Regeln: Beim Blick von oben auf Buch oder Tisch dreht Backward Orbit das Bild. Bei Crane Down kann ein Schild unten unter die Untertitel rutschen. In der Ich-Perspektive den Blickwinkel nicht umrechnen, sonst fallen Schilder und Haende aus dem Bild.
 
 ## Ablauf
 1. `werkzeug/neue_folge.sh KURZ`, dann Zeiten ohne echte Stimme: `cd arbeit/KURZ/ton; python3 stimme_ersatz.py ../src/KURZ.text.json --ziel 65`. Wortzeiten: arbeit/KURZ/src/KURZ.zeit.json.
