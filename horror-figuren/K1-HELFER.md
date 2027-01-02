@@ -1,17 +1,17 @@
 # Leitfaden für einen Film auf Konto 1
 
-Pfade gelten ab dem Ordner `horror-figuren`. Vor dem Drehbuch die fünf Punkte oben in `zentrale/viral.md` prüfen, fehlt einer, das Drehbuch schärfen. In die Fertig-Meldung kommt die Zeile `Vorbild … | Muster … | neu …`.
+Pfade gelten ab dem Ordner `horror-figuren`. **Zuerst `zentrale/alis-regeln.md` lesen (Regel 32, Ali, 2.1.2027):** Für neue Filme und alle ohne Endfassung gelten nur Alis eigene Worte und die Regeln aus seinen Videos. Das geht vor `watchtime.md`, `viral.md`, `handwerk.md` und „Für uns“ in den Vorbildern. Keine eigenen Regeln dazuschreiben. Was unten steht, ist Bedienung, Technik und Bildprüfung; widerspricht etwas der Liste, gilt die Liste.
 
 Ein Helfer, ein Film. Geschichte: `buecher/K1-FILME.md`. Zweig: `claude/k1-horror`, sonst keiner.
 
 ## Vorher lesen, in dieser Reihenfolge
-`REGELN-NATUERLICH.md`, `FILMREGELN.md`, `../was-waehlst-du/REGELN.md`, `../was-waehlst-du/buecher/waschanlage.md` samt `waschanlage_plan.py` und `waschanlage-ton.md`, dann `web/film-waschanlage.js`, `web/ort-waschanlage.js`, `bau/waschanlage.py`. Aus dem privaten Repo Claude-AI (Zweig `claude/bold-cerf-z1u105`, nur lesen) `zentrale/`: `watchtime.md`, `schnitt.md`, `lernen.md`, `figuren.md`, `physik.md`, `pruefer.md`, `vorschaubilder.md`, `was-funktioniert.md` (oben und Horror Stories), `README.md` Regel 17 und das passende `vorbild/`. **Widerspruch: Die neueren Regeln der Zentrale gehen vor.** Lange Filme werden nie geteilt.
+`REGELN-NATUERLICH.md`, `FILMREGELN.md`, `../was-waehlst-du/REGELN.md`, `../was-waehlst-du/buecher/waschanlage.md` samt `waschanlage_plan.py` und `waschanlage-ton.md`, dann `web/film-waschanlage.js`, `web/ort-waschanlage.js`, `bau/waschanlage.py`. Aus dem privaten Repo Claude-AI (Zweig `claude/bold-cerf-z1u105`, nur lesen) `zentrale/`: `alis-regeln.md`, `kamera.md`, `schnitt.md`, `lernen.md`, `figuren.md`, `physik.md`, `pruefer.md`, `vorschaubilder.md`, `was-funktioniert.md` (oben und Horror Stories), `README.md` Regel 17 und das passende `vorbild/`. **Widerspruch: Die neueren Regeln der Zentrale gehen vor.** Lange Filme werden nie geteilt.
 
 ## Neu seit 1.1.2027 (Ali, über die Zentrale)
-- Oben im Drehbuch sechs Zeilen: Thema, Blickwinkel, Ort, Form, Geschichte, Was bleibt (`zentrale/viral.md`, „Plan vor dem Drehbuch“). Mindestens ein Auslöser, der stärkste in der ersten Sekunde.
-- Titel höchstens 55 Zeichen, Wörter für die 4. Klasse. Titelbild: ein Gesicht, ein Ding, höchstens 3 Wörter, 3 Entwürfe klein vergleichen.
+- Oben im Drehbuch sechs Zeilen: Thema, Blickwinkel, Ort, Form, Geschichte, Lehre (Quelle DhhJ018hT6e).
+- Titel höchstens 55 Zeichen, Wörter für die 4. Klasse. Titelbild nach „Vorschaubild“ in der Liste.
 - Große Titel nie in Büro-Schrift (Arial, Helvetica, Times). Nur freie Schrift mit OFL-Lizenz, auf Horror Stories immer **DM Serif Display**. Untertitel bleiben wie bisher.
-- Ton-Liste: 3 bis 5 Klänge aus `zentrale/sounds/reel-….mp3` nach der Tabelle in `viral.md`, kein Witz-Klang.
+- Ton-Liste nach „Geräusche und Musik“ in der Liste, Klänge nur aus der ElevenLabs-Sammlung.
 - Ich-Perspektive nur, wo es in `K1-FILME.md` steht, dann `zentrale/vorbild/ich-perspektive.md` lesen.
 
 ## Einrichten (rund 1 Minute)
@@ -27,7 +27,7 @@ Die MakeHuman-Seite ist gesperrt, darum holt `hol_daten_paket.py` die Daten aus 
 `buecher/k1-<name>.md` Drehbuch · `buecher/k1-<name>-ton.md` Ton-Liste · `buecher/k1-<name>-texte.md` Titel, Beschreibung, Hashtags, erster Kommentar · `buecher/k1_<name>_plan.py` Zeitplan · `bau/k1_<name>.py` Figuren · `web/ort-<name>.js` · `web/film-<name>.js`. Gemeinsame Bausteine (`figur.py`, `bewegung.js` …) nur für echte Fehler ändern, kurz halten, sofort pushen.
 
 ## Ablauf
-1. Drehbuch mit Einstellungstabelle (Zeit, Größe, Bild, Hände, Gefühl, Geräusch, Text), Satz für Satz auf Logik lesen. Schnelltest aus `watchtime.md`, 6 von 6.
+1. Drehbuch mit Einstellungstabelle (Zeit, Größe, Bild, Hände, Gefühl, Geräusch, Text), Satz für Satz auf Logik lesen. Danach noch einmal mit `zentrale/alis-regeln.md` abgleichen.
 2. Figuren bauen, `film/vergleich.py` ansehen. Jede Figur ist neu und steht in keinem anderen Film. `bau/koepfe.py` und die anderen K1-Figuren vergleichen.
 3. Ort bauen, groß ansehen. Testbild je Einstellung: `FILM=<name> node film/szenen-bilder.js <build> <ordner> '[{"n":"1","nr":1,"s":1.0}]'` (`klein: .5` in der plan.json halbiert die Größe).
 4. Bewegung: `FILM=<name> node film/szenen-probe.js <build> <Nr> <von> <bis> aus.mp4`. Jeden Griff in 8 Bildern ansehen.
@@ -45,7 +45,7 @@ Die MakeHuman-Seite ist gesperrt, darum holt `hol_daten_paket.py` die Daten aus 
 - Hier keine Videos und keine Bilder über 300 KB, das Repo ist fast voll.
 - Nach jedem Schritt committen und pushen: `git push origin claude/k1-horror`. Wird er abgelehnt: `git fetch origin claude/k1-horror && git merge --no-edit FETCH_HEAD`, nie mit Gewalt.
 - **Nichts einplanen, nichts veröffentlichen.** Ali nicht anschreiben, Fragen gehen an den Boss.
-- Am Ende eine kurze Nachricht an den Boss (`send_message`, `@parent`): Link, Länge, was nicht geprüft ist, stille Hinweise, `Watchtime: x von 6`, `Gelernt: Fehler -> so von Anfang an` (höchstens 3).
+- Am Ende eine kurze Nachricht an den Boss (`send_message`, `@parent`): Link, Länge, was nicht geprüft ist, stille Hinweise, `Gelernt: Fehler -> so von Anfang an` (höchstens 3).
 
 ## Gelernt aus den ersten Filmen (von Anfang an so)
 - **Kriechende Wesen nie von hinten zwischen die Beine filmen.** Kamera höher und seitlich hinter die Schulter, Kopf und Rücken füllen das Bild. Nichts darf im Schritt hängen oder durch die Hose stechen, erst recht nicht, wenn ein Kind im Bild ist. Diese Stelle bei jeder Figur einmal von hinten ansehen.
@@ -78,7 +78,7 @@ Gilt für waschanlage, hallenbad, keller und ferienwohnung. Fertige Beispiele: a
 Im privaten Repo `Claude-AI` (Zweig `claude/bold-cerf-z1u105`) den Abschnitt „Regen-Straße und Nacht-Kampf“ in `zentrale/welt3d.md` lesen. Für Horror passen: wenig, gezieltes Licht, Rauch, Regenringe, Schatten direkt unter Füßen und Dingen, kurz Tropfen auf der Linse. Nur bei neuen Filmen, fertige bleiben, wie sie sind.
 
 ## Kamera (Regel 31, Ali über die Zentrale, 2.1.2027)
-Die Kamera steht nie, und es gibt nur 12 Bewegungen (`zentrale/kamera.md` im privaten Repo). Für neue Filme gilt zuerst `zentrale/alis-regeln.md` (Regel 32): nur Alis Worte und was aus seinen Videos kommt, keine eigenen Regeln. Die Punkte hier unten sind nur Bedienung und Bildprüfung.
+Die Kamera steht nie, und es gibt nur 12 Bewegungen (`zentrale/kamera.md` im privaten Repo). Für neue Filme gilt zuerst `zentrale/alis-regeln.md` (Regel 32): siehe oben. Die Punkte hier unten sind nur Bedienung und Bildprüfung.
 - **Kameraplan:** je Film eine Zeile in `film/fahrten.py`, dann `python3 film/fahrten.py --buch`. Das schreibt `web/fahrten/<film>.json` und die Namen ins Drehbuch. `web/fahrt.js` legt die Fahrt über die Kamera des Films, `film.html` lädt beides von selbst.
 - Die Filmkamera gibt den Ausschnitt in der Mitte der Einstellung vor. Ein `e` im Plan lässt die Fahrt des Films stehen. Schnitte innerhalb einer Nummer heißen `3b`, `3c`.
 - **Messen:** `FILM=<film> node film/kameramess.js <build>` meldet STEHT, ZOOM und WAND. Meist ist WAND nur eine Hand oder ein Glas im Weg, am Bild nachsehen.
