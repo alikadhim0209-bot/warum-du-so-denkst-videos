@@ -1,0 +1,2 @@
+window.DYN=(a)=>{const g=window.__g??=(()=>{let r=null;return r})();const sc=a.scene;const L=[];sc.traverse(o=>{if(o.userData.figur)L.push(o);if(o.isMesh&&o.geometry?.attributes?.eig)L.push(o)});
+ const fest=window.GGARTEN;L.push(fest.hund.g,fest.fl.T.g,fest.fl.st,fest.seil.g,fest.seil2.g,fest.sp.g,fest.gas,fest.etikett,...fest.extra,...fest.schwimm,fest.wasser.g);const q=[...L];if(!window.GRAS){const c=(h)=>{const k=new THREE.Color(h);return[k.r,k.g,k.b]};const u=window.GRASU;window.GRAS={f0:u.f0.value.toArray(),f1:u.f1.value.toArray(),f2:u.f2.value.toArray()}}return{q}};

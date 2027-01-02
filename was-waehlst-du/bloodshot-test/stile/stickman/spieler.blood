@@ -1,0 +1,113 @@
+/// Spielt fertig ausgelesene Szenen ab (Netze mit Eckfarben, Karten, Kamera je Bild). Daten: target/szene.bin
+namespace bloodshot.spieler
+
+priv fn v(x: f32, y: f32, z: f32) -> bloodshot.V3 { bloodshot.v3(x, y, z) }
+priv struct Leser { daten: Vec<u8>, pos: u64 }
+priv fn u(mut l: Leser) -> u32 {
+    let p = l.pos
+    l.pos = p + 4
+    l.daten[p].to_u32() | (l.daten[p + 1].to_u32() << 8u32) | (l.daten[p + 2].to_u32() << 16u32) | (l.daten[p + 3].to_u32() << 24u32)
+}
+priv fn f(mut l: Leser) -> f32 { std.f32.from_bits(u(mut l)) }
+priv fn v3_(mut l: Leser) -> bloodshot.V3 {
+    let x = f(mut l)
+    let y = f(mut l)
+    let z = f(mut l)
+    v(x, y, z)
+}
+priv struct Stueck { netz: bloodshot.MeshId, stoff: bloodshot.Material3D }
+priv struct Bild { auge: bloodshot.V3, ziel: bloodshot.V3, winkel: f32, teile: Vec<Stueck> }
+pub struct Spieler { priv kennung: bool, priv fest: Vec<Stueck>, priv bilder: Vec<Bild>, priv scheibe: bloodshot.MeshId }
+
+priv fn karte(k: [bloodshot.Map3D], i: u32) -> bloodshot.Map3D { if i == 4294967295u32 { bloodshot.Map3D {} } else { k[i.to_u64()] } }
+priv fn stuecke(mut g: bloodshot.Geometry3D, mut l: Leser, k: [bloodshot.Map3D], kennung: bool) -> Vec<Stueck> fails { bloodshot.Error } {
+    let aus: Vec<Stueck> = []
+    let n = u(mut l)
+    for _ in 0..n {
+        let fl = u(mut l)
+        let b = u(mut l)
+        let a = u(mut l)
+        let rau = f(mut l)
+        let met = f(mut l)
+        let deck = f(mut l)
+        let nv = u(mut l).to_u64()
+        let ni = u(mut l).to_u64()
+        let m = bloodshot.Mesh3D {}
+        let farbe: Vec<bloodshot.Paint3D> = []
+        for _ in 0..nv {
+            let p = v3_(mut l)
+            m.positions.push(p)
+            m.normals.push(v3_(mut l))
+            let uu = f(mut l)
+            let vv = f(mut l)
+            m.uvs.push(bloodshot.UV3D { u: uu, v: vv })
+            farbe.push(bloodshot.Paint3D { tint: v3_(mut l), source: p })
+        }
+        for _ in 0..ni { m.indices.push(u(mut l)) }
+        let eigen = (fl & 1u32) != 0u32 || kennung
+        let hund = (fl & 8u32) != 0u32
+        let figur = (fl & 5u32) == 5u32
+        let bild = if (kennung && !figur) || b == 4294967295u32 { k[0] } else { k[b.to_u64()] }
+        aus.push(Stueck { netz: g.painted_mesh(move m, farbe)?, stoff: bloodshot.Material3D {
+            albedo: v(1.0, 1.0, 1.0), albedo_map: bild, alpha_map: karte(k, a), roughness: std.f32.clamp(rau, 0.05, 1.0), metallic: met
+            print_color: if kennung && figur { v(0.0, 0.0, 0.0) } else { if hund && !kennung { v(0.9, 0.8, 0.7) } else { v(1.0, 1.0, 1.0) } }, camera_visible: kennung || !figur, print_mix: if eigen { 1.0 } else { if hund { 0.14 } else { 0.0 } }, specular_weight: if eigen { 0.0 } else { 0.4 }
+            alpha_cutoff: if a == 4294967295u32 { 0.0 } else { if kennung { 0.5 } else { 0.0 } }
+        } })
+    }
+    aus
+}
+priv fn male(r: Spieler, mut s: bloodshot.Scene3D, t_ns: u64) {
+    let i = std.f32.clamp(bloodshot.secs(t_ns) * 24.0 + 0.5, 0.0, r.bilder.len().to_f32() - 0.5).to_u64()
+    let b = r.bilder[i]
+    s.begin(bloodshot.Camera3D { eye: b.auge, target: b.ziel, fov_y_deg: b.winkel, focus_distance: 3.0 }, bloodshot.Trace3D {
+        spp: 16u32, bounces: if r.kennung { 1u32 } else { 4u32 }, sample_key: .None, denoise_passes: if r.kennung { 0u32 } else { 2u32 }, coverage_filter: if r.kennung { 0.0 } else { 0.5 }
+        environment: v(0.25, 0.32, 0.50), zenith: v(0.12, 0.25, 0.55), dome_power: 1.0, firefly_limit: 4.0, filter_glossy: 1.0
+    })
+    let hier = bloodshot.Transform3D {}
+    for q in r.fest { s.instance(q.netz, hier, q.stoff) }
+    for q in b.teile { s.instance(q.netz, hier, q.stoff) }
+    if !r.kennung { s.directional(r.scheibe, v(0.4252, -0.7067, -0.5670), 0.6, v(3.10, 2.84, 2.34)) }
+}
+impl bloodshot.Painter for Spieler {
+    fn draw(r: Spieler, sample: bloodshot.Sample, mut stage: bloodshot.Stage, mut v: ui.View<bloodshot.PreviewMsg>) {
+        v.stack("film", ui.Box { w: ui.Sizing.Fill, h: ui.Sizing.Fill }) { mut _v => male(r, mut stage.scene3d, sample.t_ns) }
+    }
+}
+priv fn bauen() -> bloodshot.Scene<Spieler> needs { std.sys.Fs } fails { bloodshot.Error } {
+    let g = bloodshot.Geometry3D {}
+    let roh = try { std.sys.Fs.read("target/szene.bin")? } catch { _ => fail bloodshot.err(bloodshot.ErrorKind.Io, "fehlt: szene.bin") }
+    let l = Leser { daten: move roh, pos: 0 }
+    let kennung = u(mut l) == 1u32
+    let nk = u(mut l)
+    let k: Vec<bloodshot.Map3D> = []
+    for _ in 0..nk {
+        let w = u(mut l)
+        let h = u(mut l)
+        let n = w.to_u64() * h.to_u64() * 4
+        k.push(g.image(w, h, l.daten[l.pos..(l.pos + n)])?)
+        l.pos = l.pos + n
+    }
+    let fest = stuecke(mut g, mut l, k, kennung)?
+    let nb = u(mut l)
+    let bilder: Vec<Bild> = []
+    for _ in 0..nb {
+        let auge = v3_(mut l)
+        let ziel = v3_(mut l)
+        let winkel = f(mut l)
+        bilder.push(Bild { auge, ziel, winkel, teile: stuecke(mut g, mut l, k, kennung)? })
+    }
+    let scheibe = g.add(bloodshot.Mesh3D.panel())
+    let seq = bloodshot.Seq.new()
+    let _ = seq.beat("Bild")
+    seq.seek(bloodshot.ms(4000))
+    bloodshot.Scene<Spieler> {
+        title: "Spieler", duration_ns: bloodshot.ms(4000), rig: Spieler { kennung, fest: move fest, bilder: move bilder, scheibe }, geometry: move g
+        spec: bloodshot.CanvasSpec { width_px: bloodshot.EvenPx(720u32), height_px: bloodshot.EvenPx(1280u32), fps: bloodshot.Fps(24u32), scale: bloodshot.BackingScale.OneX, ..bloodshot.CanvasSpec.hd1080p60() }
+        tl: seq.compile_timeline()?, audio: []
+    }
+}
+pub fn main() -> u8 {
+    provide { bloodshot.FilmHost } {
+        try { bloodshot.run_cli(bauen()?) } catch { e => { std.sys.Stdio.eprintln("Spieler: ${e.detail}"); 1u8 } }
+    }
+}
