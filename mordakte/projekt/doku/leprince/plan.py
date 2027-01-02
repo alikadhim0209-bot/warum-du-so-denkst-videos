@@ -2,7 +2,7 @@
 # Liegt kurz/leprince/stimme_worte.json vor ([["Dieser",start,ende],…] in Sekunden, gleiche Woerter), wird alles auf die echte Stimme umgerechnet.
 import json,re,os
 H=os.path.dirname(os.path.abspath(__file__));D=H+'/../kurz/leprince';os.makedirs(D,exist_ok=True)
-T=' '.join(re.sub(r'\[[^\]]*\]','',l).strip() for l in open(H+'/skript.txt').read().split('\n\n',1)[1].split('\n') if l.strip())
+T=' '.join(re.sub(r'\[[^\]]*\]','',l).strip() for l in open(H+'/skript.txt').read().split('\n\n',2)[1].split('\n') if l.strip())
 roh=[];
 for x in T.split():
     if x=='…':roh[-1]+=' …'
@@ -37,6 +37,17 @@ sh[-1]['b']=total
 # Dampf vor der Tür genau auf „JE“, danach Kreis-Schluss mit der echten Aufnahme
 sh[-1]['p']['weg']=round(w[finde('JE')][1]+.35-sh[-1]['a']+sh[-1]['von'],3)
 e=round(w[-1][2]+.10,3);sh[-1]['b']=e;sh.append(dict(SCHLUSS,a=e,b=total))
+# Kamerafahrt (Regel 31): gleichmäßig über die ganze Einstellung, Name je Einstellung auch ans Ende von skript.txt
+Z=[]
+for s in sh:
+    l=round(s['b']-s['a'],3);k=s.pop('kam',None)
+    if s.get('foto'):n=s.pop('kn','Dolly In')
+    elif s['ort']in('film','platz'):s['von']=0;s['dauer']=max(l,.1);n=s.pop('kn','Dolly In')
+    elif s['ort']=='karte':n='Drone'
+    else:
+        n,r,v=k or('Dolly In',1.5,.6);s['dauer']=max(s['dauer'],round(s.get('von',0)+l+.01,3));s['p']=dict(s.get('p',{}),fahrt=dict(n=n,a=s.get('von',0),l=l,r=r,v=v));s.setdefault('z0',1.02);s.setdefault('z1',1.02)
+    Z.append(f"{s['a']:5.1f} s  {n:<17} {'Foto '+s['foto'] if s.get('foto') else s['ort']+' '+s['m']}")
+X=open(H+'/skript.txt').read().rstrip().split('\n\n');open(H+'/skript.txt','w').write('\n\n'.join(X[:2])+'\n\nKAMERA (Regel 31, schreibt plan.py)\n'+'\n'.join(Z)+'\n')
 g=[];c=[]
 an=lambda q:q[0].replace(' …','…')
 for q in w:
