@@ -65,3 +65,11 @@ Die MakeHuman-Seite ist gesperrt, darum holt `hol_daten_paket.py` die Daten aus 
 - (tankstelle) Ein Bildschirm im Bild wird nur neu gemalt, wenn die Einstellung es selbst tut: sonst steht darauf kurz die alte Uhrzeit. In jeder Einstellung mit sichtbarem Bildschirm neu malen, auch beim schnellen Schwenk.
 - (tankstelle) Ein Zettel in der Hand braucht rechts Platz für die Finger: Schrift lieber kleiner und mit breitem Rand, am Ende der Kamerafahrt nachsehen.
 - (tankstelle) Schiebt eine Hand etwas, endet die Bewegung des Dings dort, wo der Arm noch hinreicht, sonst gleitet es allein weiter.
+
+## Vorschau mit Gratis-Stimmen (Auftrag der Zentrale, 2.1.2027)
+Gilt für waschanlage, hallenbad, keller und ferienwohnung. Fertige Beispiele: anruf110 und gondel (`was-waehlst-du/buecher/anruf110-ablauf.md`, `gondel-endfassung.md`, `film/gondel-fertig.sh`, `film/ton-gondel.py`, `film/stimmpruefe.py`, `film/schreckton.py`).
+- Nur die **kleine Vorschau** rechnen (540 × 960, 15 Bilder je Sekunde) mit Stimme, Geräuschen und Schrecken. Kein fertiges Rendern, kein Hochladen, kein Planen. Die Stimmen werden später mit dem bezahlten Konto neu aufgenommen.
+- Keine eigenen ElevenLabs-Aufnahmen, auch keine Geräusche. Nur die vorhandenen Sammlungen nehmen.
+- Ein Befehl wie `gondel-fertig.sh vorschau|ende`, der neue Aufnahmen selbst merkt, die Wortzeiten nachmisst und Mund, Untertitel, Schnitte und Geräusche mitrückt. Dann geht die Endfassung später ohne Handarbeit.
+- Stimmen, Geräusche und jede Fassung mit Ton gehören nie in ein öffentliches Repo. Die Vorschau bleibt im Chat des Helfers.
+- Ins Repo kommen: Programme, Plan, Wortzeiten, Ablauf (`was-waehlst-du/buecher/<name>-ablauf.md`) und ein kleiner Bilderbogen ohne Ton (`was-waehlst-du/testbilder/<name>/vorschau-bogen.jpg`, unter 400 KB).
