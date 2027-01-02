@@ -1,4 +1,5 @@
 // Folge "kampfjet": Leo will einen Kampfjet mit Limo-Punkten bezahlen. Orte: Vorgarten (_1), Wohnzimmer (_2), Schule und Gericht (_3)
+import './kampfjet_kamera.js';
 import { folge } from './folge.js';
 import { zeiten } from './kampfjet_hilfe.js';
 import { gartenBau } from './kampfjet_1.js';

@@ -1,0 +1,21 @@
+// Regel 31: Bewegung je Einstellung (szene/nummer). Erklaerung in fahrten.js, bewege31
+globalThis.KAMERA31 = {
+  'kauf/1': 'seit+',
+  'kauf/4': 'orbit+',
+  'kauf/6': 'seit-',
+  'kauf/8': 'kran',
+  'male/1': 'orbit-',
+  'verdacht/0': 'seit+',
+  'verdacht/2': 'bogen',
+  'viertes/1': 'orbit+',
+  'viertes/3': 'seit-',
+  'akt1/0': 'kran',
+  'akt1/2': 'orbit-',
+  'akt1/4': 'seit+',
+  'akt1/6': 'bogen',
+  'akt2/1': 'orbit+',
+  'akt2/3': 'seit-',
+  'akt2/5': 'kran',
+  'ende/0': 'orbit-',
+  'ende/2': 'seit+',
+};

@@ -1,4 +1,5 @@
 // Folge "klopapier": Heinz zaehlt jedes Blatt (Schrumpfrolle)
+import './klopapier_kamera.js';
 import { folge } from './folge.js';
 import * as H from './klopapier_hilfe.js';
 import { teil1 } from './klopapier_1.js';

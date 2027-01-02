@@ -1,4 +1,5 @@
 // Folge "kuechenbild": 24 Millionen haengen in Omas Kueche
+import './kuechenbild_kamera.js';
 import { folge } from './folge.js';
 import * as H from './kuechenbild_hilfe.js';
 const lade = async (n) => { try { return (await import(`./kuechenbild_${n}.js`))[`teil${n}`]; } catch (e) { console.log('FEHLER in Teil ' + n + ': ' + (e.stack || e.message)); return null; } };

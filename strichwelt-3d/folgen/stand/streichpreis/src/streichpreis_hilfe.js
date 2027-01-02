@@ -22,7 +22,7 @@ export const TV = [0, -0.35], SCH = [1.16, -0.3], VP = [2.1, -0.34], KP = [2.78,
 export const LICHT_T = { ton: '#ffffff', seite: -1, stufe: { sat: 1.14, con: 1.07, lift: [0, 0.004, 0.03] } };
 export const LICHT_N = { ton: '#a9b0ea', seite: -1, rand: '#ffd79a', stufe: { sat: 1.16, con: 1.08, lift: [0, 0.002, 0.045] } };
 export const LICHT_L = { ...LICHT_N, ton: '#fff0cf' }; // im Schein der Taschenlampe
-export const schnitte = (cam, L, t, o = { wackeln: 0.005 }) => { let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; fliege(cam, L[i][1], t, { ...o, ...(L[i][2] || {}) }); return i; };
+export const schnitte = (cam, L, t, o = { wackeln: 0.005 }) => { let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; cam.userData.nr31 = i; fliege(cam, L[i][1], t, { ...o, ...(L[i][2] || {}) }); return i; };
 
 // ---------- Wasserzeichen ----------
 const zeichen = (c, w, h, f, y0 = 0.16, hoch = 0.66) => { c.fillStyle = f; c.textAlign = 'center'; c.textBaseline = 'middle'; let s = 100; c.font = `900 ${s}px ${F9}`; s *= (w * 0.9) / c.measureText('@tradinggoat22').width; c.font = `900 ${s}px ${F9}`; c.fillText('@tradinggoat22', w / 2, h * y0); c.font = `900 ${h * hoch}px ${F9}`; c.fillText('22', w / 2, h * (y0 + 0.14 + hoch / 2)); };

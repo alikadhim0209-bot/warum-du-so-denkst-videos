@@ -1,4 +1,5 @@
 // Folge "pfaendung": Walter soll sein bezahltes Haus verlieren, am Ende pfaendet er die Bank
+import './pfaendung_kamera.js';
 import { folge } from './folge.js';
 import * as H from './pfaendung_hilfe.js';
 const lade = async (n) => { try { return (await import(`./pfaendung_${n}.js`))[`teil${n}`]; } catch (e) { console.log('FEHLER in Teil ' + n + ': ' + (e.stack || e.message)); return null; } };

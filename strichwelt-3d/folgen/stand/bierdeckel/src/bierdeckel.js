@@ -1,4 +1,5 @@
 // Folge "bierdeckel": Abschnitte zusammensetzen
+import './bierdeckel_kamera.js';
 import { folge } from './folge.js';
 const T = { line: 0.66, far: 130, bloom: 0.42, thick: 1.2 };
 export async function build(R, plan) {

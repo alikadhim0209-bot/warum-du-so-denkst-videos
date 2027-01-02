@@ -30,7 +30,7 @@ export const SCHUELER = variante(LOOKS.junge, { farbe: '#e0412f', streifen: '#ff
 export const KINDER = [variante(LOOKS.junge, { farbe: '#f2b51c', streifen: null }), variante(LOOKS.junge, { farbe: '#8a4fc0', streifen: null, haar: 'pferdeschwanz', haarfarbe: '#8a4a22', hut: null, saat: 1.9 }), variante(LOOKS.junge, { farbe: '#2f8fd8', haar: 'lockig', haarfarbe: '#2b2024', hut: null, saat: 2.4 }), variante(P_[6], { farbe: '#3f8fa8' })];
 export const LICHT = { ton: '#ffffff', seite: -1, stufe: { sat: 1.14, con: 1.07, lift: [0, 0.004, 0.03] } };
 export const LICHT_I = { ton: '#fffaf2', seite: -1, stufe: { sat: 1.14, con: 1.07, lift: [0.004, 0.006, 0.02] } };
-export const schnitte = (cam, L, t, o = { wackeln: 0.005 }) => { let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; fliege(cam, L[i][1], t, { ...o, ...(L[i][2] || {}) }); return i; };
+export const schnitte = (cam, L, t, o = { wackeln: 0.005 }) => { let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; cam.userData.nr31 = i; fliege(cam, L[i][1], t, { ...o, ...(L[i][2] || {}) }); return i; };
 
 // ---------- Wasserzeichen ----------
 export const zeichen = (c, w, h, f, y0 = 0.16, hoch = 0.66) => { c.fillStyle = f; c.textAlign = 'center'; c.textBaseline = 'middle'; let s = 100; c.font = `900 ${s}px ${F9}`; s *= (w * 0.9) / c.measureText('@tradinggoat22').width; c.font = `900 ${s}px ${F9}`; c.fillText('@tradinggoat22', w / 2, h * y0); c.font = `900 ${h * hoch}px ${F9}`; c.fillText('22', w / 2, h * (y0 + 0.14 + hoch / 2)); };

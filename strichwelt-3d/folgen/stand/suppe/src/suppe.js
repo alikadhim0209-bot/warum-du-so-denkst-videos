@@ -1,4 +1,5 @@
 // Folge "suppe": Du isst nur Suppe und sollst 50 Euro zahlen (Ich-Perspektive)
+import './suppe_kamera.js';
 import { folge } from './folge.js';
 import { haken } from './suppe_hilfe.js';
 import { teil1 } from './suppe_1.js';

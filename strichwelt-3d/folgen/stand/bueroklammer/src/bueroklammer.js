@@ -1,4 +1,5 @@
 // Folge "bueroklammer": von der Bueroklammer zum Haus in 14 Tauschen
+import './bueroklammer_kamera.js';
 import { folge } from './folge.js';
 import { teil1 } from './bueroklammer_1.js';
 import { zaehler } from './bueroklammer_hilfe.js';

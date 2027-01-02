@@ -39,9 +39,11 @@ export class Zeitplan {
 export class Kamera extends THREE.PerspectiveCamera {
   constructor(fov = 45) { super(fov, globalThis.BILDFORMAT ?? 9 / 16, 0.05, 2000); this.ruhe = 0.012; }
   stelle(fahrt, t, { wackeln = this.ruhe, schlag = 0, rollen = 0 } = {}) {
+    wackeln = 0; schlag = 0; // Regel 31 (zentrale/kamera.md): kein Wackeln, kein Schuetteln beim Aufprall. Wucht kommt aus Figur, Staub, Licht und Ton
     const p = spur(fahrt.map((k) => [k[0], k[1], k[4]]), t), z = spur(fahrt.map((k) => [k[0], k[2], k[4]]), t);
     this.fov = spur(fahrt.map((k) => [k[0], k[3] ?? 45, k[4]]), t);
     const a = Math.hypot(p[0] - z[0], p[1] - z[1], p[2] - z[2]);
+    this.userData.abstand = a;
     this.position.set(p[0] + zitter(t, 1) * wackeln, p[1] + zitter(t, 2) * wackeln + schlag * 0.02 * a, p[2] + zitter(t, 3) * wackeln);
     this.up.set(Math.sin(rollen), Math.cos(rollen), 0);
     this.lookAt(z[0], z[1] + schlag * 0.035 * a, z[2]);
@@ -60,7 +62,7 @@ export function folge(R, plan, szenen) {
   const hole = (s) => {
     if (!fertig.has(s.id)) {
       if (fertig.size > (S.some((q) => q.felder) ? 6 : 2)) { const [k, a] = fertig.entries().next().value; a.scene.traverse((m) => { m.geometry?.dispose?.(); for (const q of [m.material].flat()) if (q) { q.map?.dispose?.(); q.dispose?.(); } }); fertig.delete(k); }
-      fertig.set(s.id, s.bau(R, plan, s));
+      const a = s.bau(R, plan, s); if (a.cam?.userData) a.cam.userData.szene = s.id; fertig.set(s.id, a);
     }
     return fertig.get(s.id);
   };

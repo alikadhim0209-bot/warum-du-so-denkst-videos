@@ -24,7 +24,7 @@ export const QS = [[-2.15, 0.85], [-2.85, 1.15], [-3.5, 1.55], [-4.1, 2.05], [-4
 export const KS = [[2.55, 1.35], [3.2, 2.3], [3.6, 3.4]]; // Kunden, die schon ihren Eimer haben
 export const LICHT = { ton: '#fff3e4', seite: -1, stufe: { sat: 1.14, con: 1.07, lift: [0.012, 0.004, 0.012] } };
 export const LICHT_K = { ton: '#c9c4ee', seite: 1, rand: '#ffe2a8', stufe: { sat: 1.16, con: 1.08, lift: [0, 0.002, 0.04] } };
-export const schnitte = (cam, L, t, o = { wackeln: 0.005 }) => { let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; fliege(cam, L[i][1], t, { ...o, ...(L[i][2] || {}) }); return i; };
+export const schnitte = (cam, L, t, o = { wackeln: 0.005 }) => { let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; cam.userData.nr31 = i; fliege(cam, L[i][1], t, { ...o, ...(L[i][2] || {}) }); return i; };
 export const rechts = (cam) => { cam.updateMatrixWorld(); const r = new V().setFromMatrixColumn(cam.matrixWorld, 0); r.y = 0; return r.normalize(); };
 
 // ---------- Wasserzeichen ----------

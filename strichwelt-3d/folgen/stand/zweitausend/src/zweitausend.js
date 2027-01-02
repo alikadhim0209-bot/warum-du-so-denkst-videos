@@ -1,4 +1,5 @@
 // Folge "zweitausend": Der Automat gibt dir 2.000 Euro. Einer hat's gesehen. (Ich-Perspektive)
+import './zweitausend_kamera.js';
 import { folge } from './folge.js';
 import { haken } from './zweitausend_hilfe.js';
 import { teil1 } from './zweitausend_1.js';

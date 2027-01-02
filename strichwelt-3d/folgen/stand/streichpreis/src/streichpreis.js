@@ -1,4 +1,5 @@
 // Folge "streichpreis": Kalle und der Fernseher, der nie 1.000 Euro gekostet hat
+import './streichpreis_kamera.js';
 import { folge } from './folge.js';
 import { teil1 } from './streichpreis_1.js';
 const lade = async (n) => { try { return await import(`./streichpreis_${n}.js`); } catch (e) { console.log('fehlt noch: Teil ' + n, e.message); return {}; } };

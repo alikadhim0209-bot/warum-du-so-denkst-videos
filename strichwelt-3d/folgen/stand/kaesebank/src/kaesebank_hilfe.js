@@ -28,7 +28,7 @@ export function gino(li) {
 }
 export const aldo = (li) => ueberzug(new Figur({ ...ALDO }, { licht: li }), (c, d) => { for (const s of [-1, 1]) { const P = [[40, -2.1], [36, -1.3], [44, -0.42]].map(([g, y]) => [Math.sin((s * g * Math.PI) / 180 + d) * (y < -1.8 ? 0.62 : 0.84), y]); linie(c, P, 0.17); linie(c, P, 0.115, '#c8322c'); kreis(c, P[2][0], -0.44, 0.06, '#f1c742', 0.06, 0.02); } });
 // harte Schnitte: [[ab, Punkte, Optionen], ...]
-export const schnitte = (cam, L, t, o = { wackeln: 0.006, boden: 0.08 }) => { let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; fliege(cam, L[i][1], t, { ...o, ruheAn: true, ruheAus: true, ...(L[i][2] || {}) }); cam.userData.neu = cam.userData.nr !== i; cam.userData.nr = i; return i; };
+export const schnitte = (cam, L, t, o = { wackeln: 0.006, boden: 0.08 }) => { let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; cam.userData.nr31 = i; fliege(cam, L[i][1], t, { ...o, ruheAn: true, ruheAus: true, ...(L[i][2] || {}) }); cam.userData.neu = cam.userData.nr !== i; cam.userData.nr = i; return i; };
 export const W3 = (o) => o.getWorldPosition(new V());
 // Blickpunkt zwischen Kamera und Ziel: Gesicht bleibt lesbar
 export const blick = (cam, z, k = 0.5) => (z.isVector3 ? z.clone() : new V(...z)).lerp(cam.position, 1 - k);

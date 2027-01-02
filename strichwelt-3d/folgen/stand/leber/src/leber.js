@@ -1,4 +1,5 @@
 // Folge "leber": Gregor wiegt Kalbsleber als Obst
+import './leber_kamera.js';
 import { folge } from './folge.js';
 const lade = async (n) => { try { return await import(`./leber_${n}.js`); } catch (e) { console.log('FEHLER in Teil ' + n + ': ' + (e.stack || e.message)); return {}; } };
 const t1 = await lade(1), t2 = await lade(2), t3 = await lade(3), alle = [t1.teil1, t2.teil2, t3.teil3].filter(Boolean);

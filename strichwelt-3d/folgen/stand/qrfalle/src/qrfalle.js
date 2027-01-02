@@ -1,4 +1,5 @@
 // Folge "qrfalle": ein Aufkleber auf dem Parkautomaten, 1.900 Euro weg, und Oma Hildes Fingernagel
+import './qrfalle_kamera.js';
 import { folge } from './folge.js';
 import { teil1 } from './qrfalle_1.js';
 const lade = async (n) => { try { return await import(`./qrfalle_${n}.js`); } catch (e) { console.log('fehlt noch: Teil ' + n, e.message); return {}; } };

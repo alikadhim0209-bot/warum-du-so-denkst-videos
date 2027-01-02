@@ -23,7 +23,31 @@ const flach = (K, fov0) => K.map(([t, p, z, f = fov0]) => [t, [...p, ...z, f]]);
 const setz = (cam, W, t, o) => cam.stelle([[0, [W[0], Math.max(o.boden ?? 0.28, W[1]), W[2]], [W[3], W[4], W[5]], W[6]]], t, o);
 
 // 1) Freie Fahrt: K = [[t, [x,y,z], [zx,zy,zz], fov], ...]  Weltkoordinaten
-export const fliege = (cam, K, t, o = {}) => setz(cam, schwung(flach(K, o.fov ?? 50), t, o), t, o);
+export const fliege = (cam, K, t, o = {}) => {
+  const q = cam.userData, name = globalThis.KAMERA31?.[`${q.szene}/${q.nr31 ?? 0}`]; q.einst = K[0][0];
+  const F = flach(K, o.fov ?? 50), n = F.length, a = F[0][0], b = F[n - 1][0], h = Math.max(1e-3, b - a), s = Math.max(-0.1, Math.min(1.1, (t - a) / h));
+  // weich an und weich aus, aber nie ganz still: am Rand noch 45 % des mittleren Tempos
+  const u = s < 0 ? s * 0.45 : s > 1 ? 1 + (s - 1) * 0.45 : 0.45 * s + 0.55 * s * s * (3 - 2 * s), O = { ...o, ruheAn: false, ruheAus: false };
+  const tt = t < a || t > b || n === 2 ? a + h * u : t;
+  if (!name) return setz(cam, schwung(F, tt, O), t, o);
+  return setz(cam, bewege31(F, name, u, tt, O), t, o);
+};
+// Regel 31: eine kleine Einstellung bekommt eine andere der 12 Bewegungen. Motiv und Bildgroesse bleiben, nur der Weg der Kamera aendert sich.
+// Plan je Film: KURZ_kamera.js mit globalThis.KAMERA31 = { 'szene/nummer': 'seit+' | 'seit-' | 'bogen' | 'kran' | 'orbit+' | 'orbit-' | 'dreh+' | 'dreh-' | 'tilt' | 'dolly' , ... }, Staerke dahinter: 'seit+ 0.6'
+export function bewege31(F, name, u, tt, O) {
+  const [art, k = 1] = name.split(' '), m = +k, a = F[0][0], b = F[F.length - 1][0], M = schwung(F, a + (b - a) * 0.6, O), W = schwung(F, tt, O), e = u * 2 - 1;
+  const dreh = (w, g, mehr = 1) => { const c = Math.cos(g), s = Math.sin(g), x = (w[0] - w[3]) * mehr, z = (w[2] - w[5]) * mehr; return [w[3] + x * c - z * s, w[4] + (w[1] - w[4]) * mehr, w[5] + x * s + z * c, w[3], w[4], w[5], w[6]]; };
+  const D = Math.hypot(M[0] - M[3], M[1] - M[4], M[2] - M[5]), L = Math.hypot(M[0] - M[3], M[2] - M[5]) || 1, rx = (M[5] - M[2]) / -L, rz = (M[3] - M[0]) / L;
+  const vz = art.endsWith('-') ? -1 : 1, grund = art.replace(/[+-]/, '');
+  if (grund === 'seit') { const q = 0.085 * D * e * m * vz; return [M[0] + rx * q, M[1], M[2] + rz * q, M[3] + rx * q * 0.45, M[4], M[5] + rz * q * 0.45, M[6]]; }
+  if (grund === 'bogen') return [M[0], M[1] + D * m * (-0.03 + 0.17 * u), M[2], M[3], M[4], M[5], M[6]];
+  if (grund === 'kran') return [M[0], M[1] + D * m * (0.15 - 0.17 * u), M[2], M[3], M[4], M[5], M[6]];
+  if (grund === 'orbit') return dreh(M, vz * m * 0.13 * e, 0.95 + 0.09 * u * m);
+  if (grund === 'dreh') return dreh(W, vz * m * 0.2 * (u - 0.35)); // die vorhandene Rueckfahrt behaelt ihren Weg und kreist dazu: Backward Orbit
+  if (grund === 'tilt') return [M[0], M[1], M[2], M[3], M[4] + D * m * (-0.13 + 0.15 * u), M[5], M[6]];
+  if (grund === 'dolly') { const g = 1.09 - 0.14 * u * m; return [M[3] + (M[0] - M[3]) * g, M[4] + (M[1] - M[4]) * g, M[5] + (M[2] - M[5]) * g, M[3], M[4], M[5], M[6]]; }
+  throw new Error('KAMERA31: unbekannte Bewegung ' + name);
+}
 
 // 2) Kamera haengt an einem fahrenden Auto (oder an irgendetwas mit Ort und Richtung): Punkte in Autokoordinaten [vor, hoch, rechts]
 //    traeger: {p:[x,y,z]|Vector3, r: Drehung um y}  – r=0 heisst Fahrt nach +x. Hoehe zaehlt ab Fahrbahn (nick/federn des Autos wackeln die Kamera nicht).

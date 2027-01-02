@@ -22,7 +22,7 @@ const P_ = PASSANTEN;
 export const NACHBARN = [variante(P_[0], { farbe: '#e0632a', streifen: null }), variante(LOOKS.oma, { farbe: '#3f8fa8' }), variante(P_[4], { farbe: '#3f9a58' }), variante(LOOKS.toupetmann, { farbe: '#f2d98a', karo: '#c4553a' }), variante(P_[6], { farbe: '#7a4fc0' })];
 export const LICHT = { ton: '#fffaf2', seite: -1, stufe: { sat: 1.14, con: 1.07, lift: [0.004, 0.006, 0.02] } };
 export const LICHT_K = { ton: '#f6e2c6', seite: 1, rand: '#ffd27a', stufe: { sat: 1.16, con: 1.08, lift: [0.01, 0.004, 0.02] } };
-export const schnitte = (cam, L, t, o = { wackeln: 0.005 }) => { let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; fliege(cam, L[i][1], t, { ...o, ...(L[i][2] || {}) }); return i; };
+export const schnitte = (cam, L, t, o = { wackeln: 0.005 }) => { let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; cam.userData.nr31 = i; fliege(cam, L[i][1], t, { ...o, ...(L[i][2] || {}) }); return i; };
 
 // ---------- Wasserzeichen ----------
 const zeichen = (c, w, h, f, y0 = 0.16, hoch = 0.66) => { c.fillStyle = f; c.textAlign = 'center'; c.textBaseline = 'middle'; let s = 100; c.font = `900 ${s}px ${F9}`; s *= (w * 0.9) / c.measureText('@tradinggoat22').width; c.font = `900 ${s}px ${F9}`; c.fillText('@tradinggoat22', w / 2, h * y0); c.font = `900 ${h * hoch}px ${F9}`; c.fillText('22', w / 2, h * (y0 + 0.14 + hoch / 2)); };

@@ -20,7 +20,7 @@ export const V = THREE.Vector3, PI = Math.PI, F9 = '"Libre Franklin"', TUERK = 0
 export const W3 = (o, p) => (p ? o.localToWorld(new V(...p)) : o.getWorldPosition(new V()));
 // Einstellungen: [[ab, [pos, ziel, fov], [pos, ziel, fov], {schlag}], ...]; jede laeuft bis zur naechsten (die letzte bis 'bis')
 // statt [pos, ziel, fov] geht auch { weg: [[t, pos, ziel, fov], ...] }
-export const schuesse = (cam, L, t, bis) => { let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; const [a, A, B, o] = L[i], e = L[i + 1]?.[0] ?? bis; fliege(cam, A.weg ? A.weg : B ? [[a, ...A], [e, ...B]] : [[a, ...A]], t, { wackeln: 0.005, ...o }); return i; };
+export const schuesse = (cam, L, t, bis) => { let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; cam.userData.nr31 = i; const [a, A, B, o] = L[i], e = L[i + 1]?.[0] ?? bis; fliege(cam, A.weg ? A.weg : B ? [[a, ...A], [e, ...B]] : [[a, ...A]], t, { wackeln: 0.005, ...o }); return i; };
 // Buehne: Kamera und Figuren eines Ortes
 export const buehne = (o, fov = 45) => { const cam = new Kamera(fov), L = o.look ? licht(o) : LICHT; return { cam, L, o, fig(l, ort = [0, 0, 0], q = {}) { const f = new (l === RUDI ? Rudi : Figur)(l, { licht: L, ...q }); f.ort = ort; o.scene.add(f.g); f.p = (t, pose = {}, p = f.ort) => { f.g.position.set(...p); const r = f.zeige(pose, cam, t); if (f.sicht === false) f.g.visible = false; return r; }; return f; }, menge(looks, orte, q = {}) { const m = menge(looks, orte, { licht: L, ...q }); o.scene.add(m.g); return m; }, aus: (zeige, mehr = {}) => ({ scene: o.scene, look: o.look, cam, zeige, ...mehr }) }; };
 

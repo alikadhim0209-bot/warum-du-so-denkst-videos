@@ -10,7 +10,7 @@ import { LOOKS, variante, Figur, IchHaende, redet } from './figur.js';
 import { farbe as FF, TUSCHE, flaeche, kreis, linie } from './figur_mal.js';
 export { THREE, mat, mesh, newId, rng, canvasTex, klemm, weich, stoss, misch, Kamera, tafel, Bau, vielfach, effekt, Figur, IchHaende, redet, LOOKS, variante, FF };
 export const V = THREE.Vector3, PI = Math.PI, F9 = '"Libre Franklin"', TU = '#17131c', GR = '#12835a', GOLD = '#ffc62e';
-export const schnitte = (cam, L, t, o = { wackeln: 0.005 }) => { let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; fliege(cam, L[i][1], t, { ...o, ...(L[i][2] || {}) }); return i; };
+export const schnitte = (cam, L, t, o = { wackeln: 0.005 }) => { let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; cam.userData.nr31 = i; fliege(cam, L[i][1], t, { ...o, ...(L[i][2] || {}) }); return i; };
 const schrift = (c, s, x, y, g, f, max = 0, a = 'center') => { c.textAlign = a; c.textBaseline = 'middle'; c.font = `900 ${g}px ${F9}`; if (max) { const m = c.measureText(s).width; if (m > max) c.font = `900 ${(g * max) / m}px ${F9}`; } c.fillStyle = f; c.fillText(s, x, y); };
 
 // ---------- Besetzung ----------

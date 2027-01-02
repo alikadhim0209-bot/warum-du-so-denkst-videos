@@ -1,4 +1,5 @@
 // Folge "zwoelfdollar": Sami kauft nachts google.com fuer 12 Dollar
+import './zwoelfdollar_kamera.js';
 import { folge } from './folge.js';
 import * as H from './zwoelfdollar_hilfe.js';
 const lade = async (n) => { try { return await import(`./zwoelfdollar_${n}.js`); } catch (e) { console.log('FEHLER in Teil ' + n + ': ' + (e.stack || e.message)); return {}; } };

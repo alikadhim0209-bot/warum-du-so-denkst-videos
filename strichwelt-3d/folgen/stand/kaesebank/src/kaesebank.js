@@ -1,4 +1,5 @@
 // Folge "kaesebank": Gino bringt Kaese als Pfand zur Bank, Aldo lacht, am Ende steht Aldo mit einer Tomate an
+import './kaesebank_kamera.js';
 import { folge } from './folge.js';
 import * as H from './kaesebank_hilfe.js';
 import { teil1 } from './kaesebank_1.js';

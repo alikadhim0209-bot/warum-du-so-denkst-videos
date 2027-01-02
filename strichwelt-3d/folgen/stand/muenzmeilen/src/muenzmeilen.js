@@ -1,4 +1,5 @@
 // Folge "muenzmeilen": Tim kauft Muenzen zum gleichen Preis und gewinnt Flugmeilen
+import './muenzmeilen_kamera.js';
 import { folge } from './folge.js';
 import * as H from './muenzmeilen_hilfe.js';
 import { teil1 } from './muenzmeilen_1.js';

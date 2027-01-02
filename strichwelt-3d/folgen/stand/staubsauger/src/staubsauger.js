@@ -1,4 +1,5 @@
 // "100 Pfund fuer einen STAUBSAUGER" (Trading.Goat, Querformat): Abschnitte staubsauger_1.js bis _6.js
+import './staubsauger_kamera.js';
 import { folge } from './folge.js';
 const T = { line: 0.66, far: 130, bloom: 0.42, thick: 1.2 };
 export async function build(R, plan, q) {

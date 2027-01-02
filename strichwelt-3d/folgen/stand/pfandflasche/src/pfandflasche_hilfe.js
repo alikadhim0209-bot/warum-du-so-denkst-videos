@@ -17,7 +17,7 @@ export const RICHTERIN = LOOKS.richterin;
 export const NACHT = variante(RUDI, { kleidung: 'bademantel', farbe: '#a8434a', innen: '#f7f1e4', hose: '#dfe3f0' });
 export const licht = (o, ton = '#ffffff', mehr = {}) => ({ ton, seite: -1, stufe: { sat: o.look.sat, con: o.look.con, lift: o.look.lift }, ...mehr });
 // harte Schnitte: [[ab, Punkte, Optionen], ...]
-export const schnitte = (cam, L, t, o = { wackeln: 0.006, boden: 0.08 }) => { let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; fliege(cam, L[i][1], t, { ...o, ruheAn: true, ruheAus: true, ...(L[i][2] || {}) }); return i; };
+export const schnitte = (cam, L, t, o = { wackeln: 0.006, boden: 0.08 }) => { let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; cam.userData.nr31 = i; fliege(cam, L[i][1], t, { ...o, ruheAn: true, ruheAus: true, ...(L[i][2] || {}) }); return i; };
 export const W3 = (o) => o.getWorldPosition(new V());
 export const zahl = (n) => String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 export const euro = (n) => { const c = Math.round(Math.floor(n) * 25); return zahl(c / 100) + ',' + String(c % 100).padStart(2, '0') + ' €'; };

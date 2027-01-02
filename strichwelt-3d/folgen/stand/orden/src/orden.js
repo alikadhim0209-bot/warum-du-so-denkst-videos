@@ -1,4 +1,5 @@
 // Folge "orden": Paco bekommt einen Orden, war aber sechs Jahre nicht da. Und sein Chef auch nicht.
+import './orden_kamera.js';
 import { folge } from './folge.js';
 import * as H from './orden_hilfe.js';
 import * as O from './orden_orte.js';

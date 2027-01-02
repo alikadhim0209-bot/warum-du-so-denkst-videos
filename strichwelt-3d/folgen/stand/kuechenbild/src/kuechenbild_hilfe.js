@@ -15,7 +15,7 @@ export { THREE, V, canvasTex, newId, mesh, mat, rng, klemm, weich, stoss, misch,
 const F9 = '"Libre Franklin"', TU = '#17131c', PI = Math.PI, si = Math.sin, co = Math.cos;
 export const GRUEN = '#12835a';
 export const schrift = (c, s, x, y, g, f, o = {}) => { c.save(); c.textAlign = o.a || 'center'; c.textBaseline = 'middle'; let q = g; const fo = (z) => (c.font = `900 ${z}px ${F9}`); fo(q); if (o.max) { const m = c.measureText(s).width; if (m > o.max) { q *= o.max / m; fo(q); } } if (o.rand) { c.lineJoin = 'round'; c.lineWidth = q * (o.dick || 0.16); c.strokeStyle = o.rand; c.strokeText(s, x, y); } c.fillStyle = f; c.fillText(s, x, y); c.restore(); };
-export const schnitte = (cam, L, t, o = { wackeln: 0.004 }) => { let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; fliege(cam, L[i][1], t, { ...o, ...(L[i][2] || {}) }); cam.userData.neu = cam.userData.nr !== i; cam.userData.nr = i; return i; };
+export const schnitte = (cam, L, t, o = { wackeln: 0.004 }) => { let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; cam.userData.nr31 = i; fliege(cam, L[i][1], t, { ...o, ...(L[i][2] || {}) }); cam.userData.neu = cam.userData.nr !== i; cam.userData.nr = i; return i; };
 export const licht = (o, mehr = {}) => ({ ton: '#ffffff', seite: -1, stufe: { sat: o.look.sat, con: o.look.con, lift: o.look.lift }, ...mehr });
 export const griff = (m, P, form = 'faust', vor = true) => ({ ziel: m.updateWorldMatrix(true, true) || m.localToWorld(new V(...P)), form, vor });
 export const gang = (x, g = 1) => Math.abs(x) / (SCHRITT.geht * g);

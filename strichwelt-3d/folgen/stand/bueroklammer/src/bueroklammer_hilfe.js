@@ -29,7 +29,7 @@ export const LI = { tag: 'tag', nachmittag: { ton: '#fff1de', stufe: { sat: 1.18
 export const licht = (o, l = LI.tag) => (typeof l === 'string' ? { ton: '#ffffff', seite: -1, stufe: { sat: o.look.sat, con: o.look.con, lift: o.look.lift } } : { ...l, stufe: { sat: o.look.sat, con: o.look.con, lift: o.look.lift } });
 
 // harte Schnitte: [[ab, Punkte, opt], ...]
-export const schnitte = (cam, L, t, o = { wackeln: 0.006 }) => { let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; fliege(cam, L[i][1], t, { ...o, ...(L[i][2] || {}) }); return i; };
+export const schnitte = (cam, L, t, o = { wackeln: 0.006 }) => { let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; cam.userData.nr31 = i; fliege(cam, L[i][1], t, { ...o, ...(L[i][2] || {}) }); return i; };
 export const plopp = (u) => (u <= 0 ? 0.0001 : u >= 1 ? 1 : 1 - Math.exp(-6 * u) * Math.cos(11 * u) * (1 - u * u * u));
 const vek = (p) => (p.isVector3 ? p : new V(...p));
 

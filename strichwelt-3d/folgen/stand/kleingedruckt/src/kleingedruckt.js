@@ -1,4 +1,5 @@
 // Folge "kleingedruckt": Anton schreibt den Vertrag der Bank um
+import './kleingedruckt_kamera.js';
 import { folge } from './folge.js';
 import { teil1 } from './kleingedruckt_1.js';
 const lade = async (n) => { try { return await import(`./kleingedruckt_${n}.js`); } catch (e) { console.log('FEHLER in Teil ' + n + ': ' + (e.stack || e.message)); return {}; } };

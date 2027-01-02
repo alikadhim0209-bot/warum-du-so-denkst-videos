@@ -22,7 +22,7 @@ function flur(R, plan, S) {
   const o = O.flur(R), a = (q, n) => plan.an(q, n), { cam, F, aus } = buehne(o, { m: H.bgm }), A = S.ab, tS = a('stürmt'), t2 = a('Er klopft', 1) - 0.12, tN = a('Nichts', 2) - 0.05, t3 = a('Er klopft', 2) - 0.1, MX = (O.TX[0] + O.TX[1]) / 2, TZ = O.FZ;
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const u = klemm((t - A) / (t2 - A)), z = misch(0.6, TZ + 1.0, u * (0.75 + 0.25 * u)), kz = z + misch(2.5, 3.1, u), i = t < t2 ? 0 : t < t3 ? 1 : 2;
-    if (i === 0) { cam.stelle([[A, [0.35, 1.25, 0], [0.1, 1.35, -6], 56], [t2, [0.35, 1.25, 0], [0.1, 1.35, -6], 56]], t, { wackeln: 0.02 }); cam.position.z = kz; cam.position.x = misch(0.75, 0.2, u); cam.lookAt(misch(0.1, 0.3, u), 1.4, z - 3); cam.updateMatrixWorld(); cam.userData.neu = cam.userData.nr !== 0; cam.userData.nr = 0; }
+    if (i === 0) { cam.userData.nr31 = 'lauf'; cam.stelle([[A, [0.35, 1.25, 0], [0.1, 1.35, -6], 56], [t2, [0.35, 1.25, 0], [0.1, 1.35, -6], 56]], t, { wackeln: 0.02 }); cam.position.z = kz; cam.position.x = misch(0.75, 0.2, u); cam.lookAt(misch(0.1, 0.3, u), 1.4, z - 3); cam.updateMatrixWorld(); cam.userData.neu = cam.userData.nr !== 0; cam.userData.nr = 0; }
     else { const j = schuesse(cam, [[t2, [[0.7, 1.5, TZ + 3.5], [0.08, 1.38, TZ + 0.3], 48], [[0.36, 1.5, TZ + 2.75], [0.22, 1.36, TZ + 0.3], 48]]], t, S.bis); cam.userData.neu = cam.userData.nr2 !== j + 1; cam.userData.nr2 = j + 1; cam.userData.nr = 9; }
     aus(); let ruck = 0;
     if (i === 0) F.m.p(t, [misch(-0.05, 0.25, u), 0, z], { haltung: 'rennt', hinten: true, laufphase: (0.6 - z) / H.SCHRITT.rennt, neigung: 0.05 * si(t * 9), versatz: [0, 0] });

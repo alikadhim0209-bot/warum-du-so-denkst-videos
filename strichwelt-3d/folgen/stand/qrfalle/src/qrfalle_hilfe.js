@@ -31,7 +31,7 @@ export const HILDE = variante(LOOKS.oma, { farbe: '#8a4fb4', hut: { art: 'stroh'
 export const POLIZIST = variante(LOOKS.polizist, {});
 export const SCHLANGE = [0, 2, 5, 7].map((i) => PASSANTEN[i % PASSANTEN.length]);
 export const TAG = 'tag', ABEND = 'abend', LICHTT = LICHT.tag, FARBE = (f) => FF(f);
-export const schnitte = (cam, L, t, o = { wackeln: 0.005 }) => { let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; fliege(cam, L[i][1], t, { ...o, ...(L[i][2] || {}) }); return i; };
+export const schnitte = (cam, L, t, o = { wackeln: 0.005 }) => { let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; cam.userData.nr31 = i; fliege(cam, L[i][1], t, { ...o, ...(L[i][2] || {}) }); return i; };
 export const zeichen = (c, w, h, f, y0 = 0.16, hoch = 0.66) => { c.fillStyle = f; c.textAlign = 'center'; c.textBaseline = 'middle'; let s = 100; c.font = `900 ${s}px ${F9}`; s *= (w * 0.9) / c.measureText('@tradinggoat22').width; c.font = `900 ${s}px ${F9}`; c.fillText('@tradinggoat22', w / 2, h * y0); c.font = `900 ${h * hoch}px ${F9}`; c.fillText('22', w / 2, h * (y0 + 0.14 + hoch / 2)); };
 export const plakat = (b = 0.9, h = 1.15) => tafel(b, h, (c, w, q) => { c.fillStyle = '#12835a'; c.fillRect(0, 0, w, q); c.strokeStyle = '#f6f1e5'; c.lineWidth = w * 0.02; c.strokeRect(w * 0.035, w * 0.035, w * 0.93, q - w * 0.07); zeichen(c, w, q, '#f6f1e5', 0.2, 0.52); }, { px: 760, leucht: 0.3 });
 export const banner = (b, h) => tafel(b, h, (c, w, q) => { c.fillStyle = '#12835a'; c.fillRect(0, 0, w, q); zeichen(c, w, q, '#f6f1e5', 0.25, 0.48); }, { px: 700, leucht: 0.3 });

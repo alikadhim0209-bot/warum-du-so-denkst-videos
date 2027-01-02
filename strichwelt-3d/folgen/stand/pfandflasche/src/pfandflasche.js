@@ -1,4 +1,5 @@
 // Folge "pfandflasche": Rudi und die eine Flasche
+import './pfandflasche_kamera.js';
 import { folge } from './folge.js';
 import { teil1 } from './pfandflasche_1.js';
 const lade = async (n) => { try { return await import(`./pfandflasche_${n}.js`); } catch (e) { console.log('fehlt noch: Teil ' + n, e.message); return {}; } };

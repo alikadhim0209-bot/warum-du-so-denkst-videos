@@ -35,7 +35,7 @@ const kopfputz = (ohne) => function (c, S) {
 };
 export const figur = (L, li = LICHT, extra) => { const f = new Figur({ ...L }, { licht: li }), z = f.zeige.bind(f); if (extra) f.zeige = (p = {}, cam, t) => z({ gurt: p.hinten ? null : extra, ...p }, cam, t); return f; };
 export const anton = (li) => figur(ANTON, li, hemd), antonG = (li) => figur(ANTON_G, li, jacke), direktor = (li) => { const f = figur(DIREKTOR, li), z = f.zeige.bind(f); f.zeige = (p = {}, cam, t) => z({ vorne: kopfputz(p.ohneBrille), ...p }, cam, t); return f; }, stempler = (li) => figur(STEMPLER, li), richterin = (li) => figur(RICHTERIN, li);
-export const schnitte = (cam, L, t, o = { wackeln: 0.004, boden: 0.08 }) => { let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; fliege(cam, L[i][1], t, { ...o, ...(L[i][2] || {}) }); return i; };
+export const schnitte = (cam, L, t, o = { wackeln: 0.004, boden: 0.08 }) => { let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; cam.userData.nr31 = i; fliege(cam, L[i][1], t, { ...o, ...(L[i][2] || {}) }); return i; };
 export const W3 = (o) => o.getWorldPosition(new V());
 export const punkt = (m, x, y, z = 0.01) => { m.updateWorldMatrix(true, false); return m.localToWorld(new V(x, y, z)); };
 

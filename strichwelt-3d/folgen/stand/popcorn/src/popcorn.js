@@ -1,4 +1,5 @@
 // Folge "popcorn": Ben will klein und zahlt sieben Euro (Koeder-Effekt)
+import './popcorn_kamera.js';
 import { folge } from './folge.js';
 import { teil1 } from './popcorn_1.js';
 import { teil2 } from './popcorn_2.js';
