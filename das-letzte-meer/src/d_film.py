@@ -201,6 +201,7 @@ class Film:
         k=1+.10*math.sin(t*9.7)+.08*math.sin(t*17.3+2)+.05*math.sin(t*29.); s.li['fack'].location=(.35+.12*math.sin(t*1.3),TY-1.9+.05*math.sin(t*9),1.95); s.li['fack'].data.energy=85*k*(.55+.45*th(t,11.5,13.5)); s.li['unten'].location=(.06+.07*math.sin(t*.9),TY-2.6,.42+.01*math.sin(t*7)); s.li['unten'].data.energy=950*k*th(t,28.3,29.6)*(1-th(t,33.0,34.0)); s.li['maske'].location=(-.50+.03*math.sin(t*1.7),TY-.62,1.72); s.li['maske'].data.energy=13*k*th(t,33.3,34.2); s.li['mond'].data.energy=.95; s.li['kante'].data.energy=.55; S_=s.S
         if hasattr(S_,'M'): s.li['gluh'].location=S_.p(0,.16,.36)
         s.li['gluh'].data.energy=(.5*th(t,38,41)+1.4*th(t,44,47.8))*(t<48.05)+5.5*th(t,48.05,48.4)*(1-th(t,49.5,50.6))*(1+.2*math.sin(t*31))
+        if 48.05<=t<48.4: s.li['gluh'].data.energy=max(1.9*(1+.25*th(t,48.05,48.25)),s.li['gluh'].data.energy)      # glueht durch bis zum Auflodern, kein Aussetzer
     def bretter(s,t):
         b=0.
         for a,f in((12.0,.5),(12.45,.5),(12.9,.6),(54.3,1.),(55.3,1.3),(56.35,1.7),(58.2,.5),(60.6,.4),(62.6,.5)):
