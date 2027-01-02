@@ -1,6 +1,6 @@
 # Agatha Christie, 3. bis 14. Dezember 1926 · Dossier
 
-**Stand 2.1.2027:** Im Volltext gelesen: Wikipedia englisch „Disappearance of Agatha Christie“ (13:35 UTC). Alles andere (Smithsonian, National Archives, BBC, Doyle Encyclopedia, Wikipedia-Hauptartikel zu Christie, Wikipedia deutsch) ist **nicht im Volltext geprüft**, nur Suchauszug oder Zusammenfassung. Die im Artikel genannten Bücher (Morgan, Cade, Thompson) sind nicht selbst gelesen.
+**Stand 2.1.2027:** Im Volltext gelesen: Wikipedia englisch „Disappearance of Agatha Christie“ (13:35 UTC) und der Abschnitt zum Verschwinden im Hauptartikel „Agatha Christie“ (14:05 UTC). Alles andere (Smithsonian, National Archives, BBC, Doyle Encyclopedia, Wikipedia deutsch) ist **nicht im Volltext geprüft**, nur Suchauszug oder Zusammenfassung. Die im Artikel genannten Bücher (Morgan, Cade, Thompson) sind nicht selbst gelesen.
 
 ## Was der Film sagt
 | Aussage | Beleg im gelesenen Artikel | Sicherheit |
@@ -10,7 +10,7 @@
 | Mantel im Auto | Pelzmantel, kleiner Koffer mit Kleidung, Führerschein | fest |
 | Tausende suchen | Schätzungen 5.000, 10.000, 15.000 Freiwillige, The Times „nur“ 2.000 | fest als „Tausende“, keine genaue Zahl |
 | In den Hügeln, am Teich | Hügel, Wald und Felder um Newlands Corner, Silent Pool mit Schleppnetzen abgesucht | fest |
-| Sogar aus der Luft | Polizist Kenward kündigte ein Flugzeug an und bestritt es später: „The police have nothing to do with any aeroplane.“ Dass wirklich Flugzeuge suchten, steht im Hauptartikel zu Christie (nur Zusammenfassung) und in Suchauszügen | **schwächster Punkt, nicht im Volltext geprüft.** Der Film nennt keine Polizei. Lässt es sich nicht bestätigen: Satz und Einstellung streichen |
+| Sogar aus der Luft | Hauptartikel „Agatha Christie“ (gelesen 14:05 UTC): „several aeroplanes searched the rural landscape“, nach HistoryExtra (BBC). Der Polizist Kenward bestritt Flugzeuge der Polizei: „The police have nothing to do with any aeroplane.“ | belegt. Der Film sagt nicht, wessen Flugzeuge es waren |
 | Conan Doyle gibt einem Medium ihren Handschuh | „gave one of Christie's gloves to a medium he knew, Horace Leaf“ | fest |
 | Ihr Mann wollte die Scheidung, wegen Nancy Neele | am 3.12. im Streit verlangt, „since he intended to marry Nancy Neele“ | fest |
 | Hotel in Harrogate, elf Tage | Swan Hydropathic Hotel, Ankunft 4.12., gefunden 14.12. | fest |
