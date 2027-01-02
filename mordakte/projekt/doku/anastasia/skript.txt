@@ -56,7 +56,7 @@
 [tense] Ist der Fall damit erledigt? Nein. ^Denn ihre Anhänger halten dagegen: Irene hat ihre Nichte zuletzt 1913 gesehen, neun Jahre vorher, als Kind. [whispers] ^Würdet ihr jemanden nach neun Jahren sicher wiedererkennen?
 ===
 ## fuesse | Die Füße | b
-@3d {"f":"klinik","m":"fuesse","dd":18,"l":"SOMMER 1925","amb":"raum","kk":[{"w":16,"n":0.75}]}
+@3d {"f":"klinik","m":"fuesse","dd":18,"l":"SOMMER 1925","amb":"raum","kk":[{"w":-20,"n":0.85,"h":3}]}
 [curious] Neunzehnhundertfünfundzwanzig ist sie schwer krank, in einer Berliner Klinik. ^An ihr Bett kommen zwei Menschen, die Anastasia fast täglich gesehen haben: ihr früherer Lehrer, und ihre Kinderfrau.
 @foto {"f":"gilliard","c":"Pierre Gilliard, der Lehrer","c2":"beim Unterricht mit Großfürstin Olga","zz":0.1}
 [calm] Der Lehrer heißt Pierre Gilliard. Er hat die Zarenkinder dreizehn Jahre lang unterrichtet.
