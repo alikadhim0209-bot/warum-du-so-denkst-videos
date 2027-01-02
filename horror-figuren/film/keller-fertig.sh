@@ -9,7 +9,7 @@ SU=$(cat $ST/*.mp3 | sha256sum | cut -c1-16)
 if [ "$SU" != "$(cat $BU/keller-zeiten.stand 2>/dev/null)" ]; then python3 film/keller-zeiten.py $ST $BU/keller-zeiten.json | tee $O/stimmen.txt; echo $SU > $BU/keller-zeiten.stand; fi
 python3 $BU/keller_plan.py --json $B/plan.neu
 [ $ART = vorschau ] && python3 -c "import json,sys; p=sys.argv[1]; d=json.load(open(p)); d['klein']=.5; json.dump(d,open(p,'w'))" $B/plan.neu
-mv $B/plan.neu $B/plan.json; D=$B/bilder-$(cat $B/plan.json web/film-keller.js web/ort-keller.js web/modelle/kl-*.glb | md5sum | cut -c1-8)   # anderer Plan, Film oder Figur = anderer Ordner, nie alte Bilder gemischt
+mv $B/plan.neu $B/plan.json; D=$B/bilder-$(cat $B/plan.json web/film-keller.js web/fahrt.js web/fahrten/keller.json web/ort-keller.js web/modelle/kl-*.glb | md5sum | cut -c1-8)   # anderer Plan, Film oder Figur = anderer Ordner, nie alte Bilder gemischt
 node film/keller-schritte.js $B
 python3 film/ton-keller.py $B $ST $PRIV/zentrale/sounds $KL
 node film/keller-film.js $B $D $FPS                                            # macht nach einem Abbruch weiter

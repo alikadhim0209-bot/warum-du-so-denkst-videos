@@ -6,7 +6,7 @@ if [ "$7" = neu ]; then python3 film/anruf110-stimmen.py zeiten "$V"; fi
 python3 film/anruf110-stimmen.py pruefe "$V" > "$B/stimmen.txt"; bash film/anruf110-plan.sh "$V" "$B" "$G"
 FILM=anruf110 node film/laufpruefe.js "$B" | tee "$B/laufpruefe.txt" || true; [ -s "$B/schritte.json" ]   # bekannte Meldungen stehen in anruf110-ablauf.md
 python3 film/ton-anruf110.py "$B" "$SND" "$KL"; python3 film/schreckton.py pruefe "$B/mix.wav" $(cat "$B/schreckzeiten.txt"); python3 film/tonpruefe.py "$B/fx.wav" "$B/ereignisse.json"
-O=$B/bilder-$(cat "$B/plan.json" web/film-anruf110.js web/ort-hausflur.js web/modelle/an-*.glb | md5sum | cut -c1-8)-$F   # anderer Plan = anderer Ordner, nie alte Bilder gemischt
+O=$B/bilder-$(cat "$B/plan.json" web/film-anruf110.js web/fahrt.js web/fahrten/anruf110.json web/ort-hausflur.js web/modelle/an-*.glb | md5sum | cut -c1-8)-$F   # anderer Plan = anderer Ordner, nie alte Bilder gemischt
 node film/anruf110-film.js "$B" "$O" "$F"
 N=$(ls "$O" | wc -l); S=$(python3 -c "import json,sys; print(int(json.load(open(sys.argv[1]))['dauer']*int(sys.argv[2])))" "$B/plan.json" "$F"); [ "$N" = "$S" ] || { echo "Bilder fehlen: $N von $S"; exit 1; }
 OK=; for D in 0 -1 -2 -3; do   # beim Verpacken koennen Spitzen wachsen: dann den ganzen Ton in kleinen Schritten leiser, Bild nur einmal rechnen

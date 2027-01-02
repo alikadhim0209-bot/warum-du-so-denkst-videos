@@ -9,7 +9,8 @@ SU=$(cat $ST/*.mp3 | sha256sum | cut -c1-16)
 if [ "$SU" != "$(cat $BU/gondel-zeiten.stand 2>/dev/null)" ]; then python3 film/stimmpruefe.py $ST $BU/gondel-zeiten.json | tee $O/stimmen.txt; echo $SU > $BU/gondel-zeiten.stand; fi
 python3 $BU/gondel_plan.py --json $B/plan.neu
 [ $ART = vorschau ] && python3 -c "import json,sys; p=sys.argv[1]; d=json.load(open(p)); d['klein']=.5; json.dump(d,open(p,'w'))" $B/plan.neu
-if ! cmp -s $B/plan.neu $B/plan.json; then [ -d $B/bilder ] && mv $B/bilder $B/bilder-alt-$(date +%s); mv $B/plan.neu $B/plan.json; fi   # Zeiten geaendert: alle Bilder neu
+KS=$(cat web/film-gondel.js web/fahrt.js web/fahrten/gondel.json | sha256sum | cut -c1-16)   # Film oder Kamera geaendert: auch neu
+if ! cmp -s $B/plan.neu $B/plan.json || [ "$KS" != "$(cat $B/kamera.stand 2>/dev/null)" ]; then echo $KS > $B/kamera.stand; [ -d $B/bilder ] && mv $B/bilder $B/bilder-alt-$(date +%s); mv $B/plan.neu $B/plan.json; fi   # Zeiten geaendert: alle Bilder neu
 python3 film/ton-gondel.py $B $ST $PRIV/zentrale/sounds $KL
 node film/gondel-film.js $B $B/bilder $FPS                                            # macht nach einem Abbruch weiter
 ffmpeg -v error -y -framerate $FPS -i $B/bilder/%05d.jpg -i $B/mix.wav -c:v libx264 -preset slow -crf $CRF -pix_fmt yuv420p -af volume=-0.8dB -c:a aac -aac_coder fast -b:a 320k -ar 48000 -movflags +faststart $O/gondel-$ART.mp4

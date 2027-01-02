@@ -12,7 +12,7 @@ python3 $BU/waschanlage_plan.py --json $B/plan.json
 python3 film/ton-waschanlage.py $B $ST $PRIV/zentrale/sounds $KL | tee $B/ton.txt; python3 film/schreckton.py pruefe $B/mix.wav $(cat $B/schreck.txt)
 [ "$5" = ton ] && exit 0
 # anderer Plan, Film oder andere Figur = anderer Bilderordner, nie alte und neue Bilder gemischt. Nach einem Abbruch geht es beim naechsten Bild weiter
-BI=$B/bilder-$(cat $B/plan.json web/*waschanlage*.js web/bewegung.js web/mimik.js web/lippen.js web/maschine.js web/modelle/wa-*.glb | sha256sum | cut -c1-10)
+BI=$B/bilder-$(cat $B/plan.json web/*waschanlage*.js web/fahrt.js web/fahrten/waschanlage.json web/bewegung.js web/mimik.js web/lippen.js web/maschine.js web/modelle/wa-*.glb | sha256sum | cut -c1-10)
 node film/waschanlage-film.js $B $BI $FPS
 N=$(ls $BI | wc -l); S=$(python3 -c "import json,sys; print(int(json.load(open(sys.argv[1]))['dauer']*int(sys.argv[2])))" $B/plan.json $FPS); [ "$N" = "$S" ] || { echo "Bilder fehlen: $N von $S"; exit 1; }
 ffmpeg -v error -y -framerate $FPS -i $BI/%05d.jpg -i $B/mix.wav -c:v libx264 -preset slow -crf $CRF -pix_fmt yuv420p -af volume=-0.8dB -c:a aac -aac_coder fast -b:a 320k -ar 48000 -movflags +faststart $O/waschanlage-$ART.mp4

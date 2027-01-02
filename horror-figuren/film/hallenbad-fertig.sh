@@ -14,7 +14,7 @@ NEU="$(cat "$B/plan.neu"; echo $SU)"; if [ "$NEU" != "$(cat "$B/plan.basis" 2>/d
   cp "$B/plan.neu" "$B/plan.json"; python3 film/hallenbad-stimmen.py spuren "$ST" "$B"; python3 film/laute.py "$B"; python3 film/lippenpruefe.py "$B" | tee "$B/lippen.txt" || true; echo "$NEU" > "$B/plan.basis"; fi
 python3 film/ton-hallenbad.py "$B" "$ST" "$PRIV/zentrale/sounds" "$KL" | tee "$B/ton.txt"; python3 film/schreckton.py pruefe "$B/mix.wav" $(cat "$B/schreck.txt")
 [ "$5" = nurton ] && exit 0
-D=$B/bilder-$(cat "$B/plan.json" web/film-hallenbad.js web/ort-hallenbad.js web/wasser.js web/modelle/hb-*.glb | sha256sum | cut -c1-8)   # anderer Plan oder Film = anderer Ordner, nie alte Bilder gemischt
+D=$B/bilder-$(cat "$B/plan.json" web/film-hallenbad.js web/fahrt.js web/fahrten/hallenbad.json web/ort-hallenbad.js web/wasser.js web/modelle/hb-*.glb | sha256sum | cut -c1-8)   # anderer Plan oder Film = anderer Ordner, nie alte Bilder gemischt
 node film/hallenbad-film.js "$B" "$D" $FPS                                             # macht nach einem Abbruch weiter
 N=$(ls "$D" | wc -l); S=$(python3 -c "import json,sys; print(int(json.load(open(sys.argv[1]))['dauer']*int(sys.argv[2])))" "$B/plan.json" $FPS); [ "$N" = "$S" ] || { echo "Bilder fehlen: $N von $S"; exit 1; }
 ffmpeg -v error -y -framerate $FPS -i "$D/%05d.jpg" -i "$B/mix.wav" -c:v libx264 -preset slow -crf $CRF -pix_fmt yuv420p -af volume=-0.8dB -c:a aac -aac_coder fast -b:a 320k -ar 48000 -movflags +faststart "$O/hallenbad-$ART.mp4"
