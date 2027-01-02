@@ -35,7 +35,7 @@ Kanal Horror Stories (8356396). Stand 31.12.2026: **Es gibt noch keinen Ton.** A
 2. `python3 was-waehlst-du/buecher/hallenbad_plan.py` und `… --json <ordner>/plan.json`.
 3. Von der ersten Durchsage bis zum zweiten Gong bleiben es genau 60 Sekunden, E17 gleicht aus. Wird E17 kürzer als 3,5 s, bricht das Programm ab.
 
-**Getestet am 31.12. mit erfundenen Zeiten, ohne Stimme:** 16 Sätze, schneller und gemischt. Alle Wörter liegen genau auf der vorgegebenen Zeit, kein Satz läuft über einen Schnitt, die Uhr läuft echte 60 Sekunden. Eine Datei mit falschem Wort und falscher Zeit wurde abgelehnt. Sprechen alle rund 11 % langsamer, bricht das Programm ab: Zwischen Durchsage und Gong ist nur 2,9 s Luft. Dann kürzer sprechen lassen oder E15 oder E16 kürzen. **Nicht getestet:** echte Aufnahmen und die Bewegungen am Stück.
+**Getestet am 31.12. mit erfundenen Zeiten, ohne Stimme:** 16 Sätze, schneller und gemischt. Alle Wörter liegen genau auf der vorgegebenen Zeit, kein Satz läuft über einen Schnitt, die Uhr läuft echte 60 Sekunden. Eine Datei mit falschem Wort und falscher Zeit wurde abgelehnt. Sprechen alle rund 11 % langsamer, bricht das Programm ab: Zwischen Durchsage und Gong ist nur 2,9 s Luft. **Das lösen wir bei der Aufnahme:** `du4` bis `du12` zügig genug sprechen lassen, zusammen höchstens 2,9 s länger als geplant. **Nicht getestet:** echte Aufnahmen und die Bewegungen am Stück.
 
  Fest ab Beginn der Einstellung laufen: E3 (Ring), E5 (Tropfen), E10 (Zug), E13, E14 (Hand am Brett), E19, E21, E22. Am Wort hängen: E2, E5 (Schluss), E8 bis E12, E14 (Gesicht), E15, E16, E18, E20.
 
@@ -44,7 +44,7 @@ Kanal Horror Stories (8356396). Stand 31.12.2026: **Es gibt noch keinen Ton.** A
 
 | Bild | Zeit | Datei | Woher | Wozu |
 |---|---|---|---|---|
-| E1 | 0:00,0 | `alltag-hebelschalter` | Sammlung | **1. Schreck:** Lichtreihen aus bei 0,28 / 0,80 / 1,35 s. Hall dazu |
+| E1 | 0:00,0 | `alltag-hebelschalter` | Sammlung | **1. Schreck:** Lichtreihen aus bei 0,10 / 0,34 / 0,58 s. Hall dazu |
 | E1 | 0:00,0 | `raum-trafo_brummen` | Sammlung | Baustrahler summt, sehr leise, durch den ganzen Film |
 | E2 | 0:02,7 | `effekt-fluessig_schwappt` | Sammlung | halber Schwimmzug |
 | E3 | 0:05,5 | Glaston (neu) | – | läuft mit dem Ring mit, 0,25 bis 2,4 s, endet genau beim Berühren |
@@ -59,7 +59,7 @@ Kanal Horror Stories (8356396). Stand 31.12.2026: **Es gibt noch keinen Ton.** A
 | E10 | 0:40,6 | `sog_schnitt_1` | Horror | **2. Schreck:** schießt vor |
 | E11 | 0:44,5 | Scheiben klappern (neu) | – | wird schneller, reißt beim Loslassen ab |
 | E13 | 0:52,8 | Fliesen (neu) | – | vier Züge zu 0,85 s, ganz nah, von rechts nach links |
-| E14 | 0:56,6 | Fliesen (neu) | – | **3. Schreck, leise:** Finger am Brett |
+| E14 | 0:56,6 | Fliesen (neu) | – | **3. Schreck, laut** (feste Regel in `FILMREGELN.md`): Finger am Brett |
 | E15 | 1:00,8 | `drone_dunkel` | Horror | tiefer Ton beginnt |
 | E17 | 1:15,1 | `mensch-herzschlag_handy` | Sammlung | erster Schlag 1,0 s nach dem Schnitt, dann alle 0,62 s, genau auf den Ringen. Davor 1 s ganz still. Alles andere weg |
 | E18 | 1:23,7 | Hand auf Wasser (neu) | – | Hand kommt heraus, dann streicht sie ab etwa 5 s |

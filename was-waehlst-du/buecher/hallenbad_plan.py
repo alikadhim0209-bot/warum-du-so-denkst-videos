@@ -6,12 +6,13 @@ Die Anzeige im Bad läuft in echter Zeit: Vom Ende der ersten Durchsage bis zum 
 import json, os, re, sys
 TEMPO, LUFT = 14.5, .25
 UHR, DEHN, GONG, STILL_MIN = 60., 17, 19, 3.5  # Sekunden auf der Anzeige, Ausgleich, Einstellung mit dem zweiten Gong, kürzeste Dauer des Ausgleichs
+MIND = {12:3.5, 14:4.7, 15:5.4, 16:6.3, 18:9.8}  # so lange braucht die Bewegung im Bild. Ist der Satz kürzer, kommt Ruhe dahinter (sonst bräche z. B. das Abtauchen des Bretts mitten drin ab)
 DAUER = {}  # nur Längen, falls es keine Wortzeiten gibt: {('du', 0): 1.42, ...}
 # Echte Wortzeiten: hallenbad-zeiten.json neben dieser Datei (oder --zeiten <datei>), Aufbau wie gondel-zeiten-beispiel.json.
 ZEITEN = {}
 # Einstellung: Vorlauf vor dem 1. Satz, Nachlauf, Größe, Zeilen (wer, Text, Regie, Überlappung), Bild, Hände/Körper, Gefühl, Geräusch
 E = [
- (.35,.1,'halb',[('du','Da unten sitzt jemand.','flüstert, erschrocken',0)],
+ (.72,.1,'halb',[('du','Da unten sitzt jemand.','flüstert, erschrocken',0)],
   '**Bild 1, halb über, halb unter Wasser:** oben sein Gesicht groß und ganz im Bild, gelbe Badekappe, Schwimmbrille auf der Stirn. Hinter ihm geht das Hallenlicht Reihe für Reihe aus. Der Körper steht quer zur Kamera, das Gesicht ist ihr zugewandt. Unter der Wasserlinie, im Lichtkegel eines Baustrahlers, sitzt weit hinten auf den Fliesen eine blasse Gestalt, die Knie angezogen. Rechts treibt das weiße Schwimmbrett, man sieht nur die Kante.',
   'Er tritt Wasser, eine Hand treibt vor ihm. Er sieht nach unten, erst die Augen, dann der Kopf. Die Gestalt sitzt still, beide Hände flach am Boden.','Er begreift es gerade: Brauen hoch, Mund offen','**1. Schreck:** drei schwere Schalter, Schlag auf Schlag, je Lichtreihe einer. Hall'),
  (.2,.25,'halb',[('du','Schwimm ich? Oder bleib ich still?','gehetzt, leise',0)],
@@ -38,7 +39,7 @@ E = [
  (1.8,.15,'halb',[('du','Vier Meter. Drei Züge bis zur Leiter.','rechnet, flüstert',0)],
   'Blick zur Leiter, nah heran: Der linke Holm steht frei, seine Schraube liegt daneben auf den Fliesen, die Leiter hängt nur noch an einer Seite **(H4)**. 1,8 s ruhig. Darüber die Schutzwand, achtzig Zentimeter hoch und glatt. Dann sein Gesicht halb von der Seite, er nickt sich zu.',
   'Er lässt die Leine los, Finger für Finger, und holt für den ersten Zug aus.','reißt sich zusammen','Metall tickt gegen Fliese, Herz schneller'),
- (2.7,.2,'weit',[('du','Ein Zug, und es ist schon halb bei mir!','keucht, flüstert',0)],
+ (3.05,.2,'weit',[('du','Ein Zug, und es ist schon halb bei mir!','keucht, flüstert',0)],
   '**Gleicher Blick wie in E3:** er oben am Rand, unten im Grün die Gestalt. So erkennt man die Regel sofort wieder. **Ein** Zug. Der Ring geht auf. Als er sie erreicht, schießt sie drei Meter vor. Er erstarrt. Der Ring läuft aus, sie sitzt.',
   'Ein ganzer Brustzug, dann Arme ausgebreitet und starr. Er treibt einen halben Meter zurück zur Leine.','Hoffnung, dann Schreck','**2. Schreck:** Zug im Wasser, Glaston reißt hoch, Fliesen rattern, dann sofort still'),
  (1.7,.6,'halb',[('du','Nicht zittern. Bitte nicht zittern!','durch die Zähne',0)],
@@ -99,6 +100,12 @@ def woerter(s,a,b):  # Pause nach Satzende .28 s, Rest nach Buchstaben
     W=s.split(); p=[.28 if x[-1] in '.!?' else .10 if x[-1]==',' else 0 for x in W[:-1]]+[0]; g=[len(x)+1.5 for x in W]; k=max(.4,(b-a-sum(p)))/sum(g); q=(b-a)/(k*sum(g)+sum(p)); o=[]; t=a
     for x,y,z in zip(W,g,p): o.append(dict(t=x,a=round(t,3),b=round(t+y*k*q,3))); t+=(y*k+z)*q
     return o
+def fuelle():  # kurze Aufnahmen: Nachlauf so lang, dass die Bewegung fertig wird
+    n={}
+    for k,(vor,nach,g,Z,*r) in enumerate(E,1):
+        d=vor+nach
+        for w,s,_r,ueb in Z: i=n.get(w,0); n[w]=i+1; d+=laenge(w,i,s)-ueb
+        if k in MIND and d<MIND[k]: E[k-1]=(vor,nach+MIND[k]-d,g,Z,*r)
 def richte():  # macht die Einstellung DEHN so lang, dass die Anzeige in echter Zeit läuft
     n={}; t=0; start=gong=None; F=[]
     for k,(vor,nach,g,Z,*_) in enumerate(E,1):
@@ -117,7 +124,7 @@ def zeit(s): return f"{int(s//60)}:{s%60:04.1f}".replace('.',',')
 def main():
     g=sys.argv; z=g[g.index('--zeiten')+1] if '--zeiten' in g else os.path.join(os.path.dirname(os.path.abspath(__file__)),'hallenbad-zeiten.json')
     if '--zeiten' in g or os.path.exists(z): offen=lies_zeiten(z); print(f'Echte Wortzeiten: {len(ZEITEN)} Sätze'+(f', noch geschätzt: {", ".join(offen)}' if offen else ', vollständig'),file=sys.stderr)
-    richte(); SZ=[]; ZL={}; t=0; n={}; gr={}; voll={}; T=[]; H={}; D=[]; text=[]
+    fuelle(); richte(); SZ=[]; ZL={}; t=0; n={}; gr={}; voll={}; T=[]; H={}; D=[]; text=[]
     for k,(vor,nach,g,Z,bild,hand,gef,ton) in enumerate(E,1):
         a=t; t+=vor; sp=[]
         for w,s,regie,ueb in Z:
