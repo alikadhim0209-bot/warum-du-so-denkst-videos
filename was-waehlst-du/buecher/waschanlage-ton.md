@@ -1,6 +1,6 @@
 # Ton für „Waschanlage: Der Handabdruck geht nicht ab. Er ist innen.“
 
-Kanal Horror Stories (8356396). Stand 31.12.2026: **Es gibt noch keinen Ton.** Aufnehmen erst, wenn der Boss-Chat das Zeichen gibt. Nur ElevenLabs, keine andere Stimme, auch nicht zur Probe.
+Kanal Horror Stories (8356396). Stand 02.01.2027: **Es gibt eine Vorschau mit Gratis-Stimmen** (nicht zum Veröffentlichen), siehe `waschanlage-ablauf.md`. Die geplanten Zeiten und Längen in den Tabellen unten sind von davor; es gelten die gemessenen in `waschanlage-zeiten.json` und `waschanlage.md`. Endgültig aufnehmen erst, wenn der Boss-Chat das Zeichen gibt. Nur ElevenLabs.
 
 ## Stimmen (noch nicht ausgesucht)
 | Rolle | Alter | Klang | Sätze | Zeichen |
@@ -37,14 +37,14 @@ Kanal Horror Stories (8356396). Stand 31.12.2026: **Es gibt noch keinen Ton.** A
 ## So kommen die echten Längen in den Film
 1. Wortzeiten als `waschanlage-zeiten.json` neben das Buch legen (Aufbau wie `gondel-zeiten-beispiel.json`).
 2. `python3 was-waehlst-du/buecher/waschanlage_plan.py` und `… --json <ordner>/plan.json`.
-3. Danach alle Einstellungen neu rechnen.
+3. Danach alle Einstellungen neu rechnen. Alles drei macht `horror-figuren/film/waschanlage-fertig.sh` in einem Zug.
 
 **Getestet am 31.12. mit erfundenen Zeiten, ohne Stimme:** 8 % schneller, 10 % langsamer und gemischt. Alle Wörter liegen genau auf der vorgegebenen Zeit, kein Satz läuft aus seiner Einstellung, keine Lücken. Eine Datei mit falschem Wort und falscher Zeit wurde abgelehnt. **Achtung:** Spricht sie 10 % langsamer, endet „innen“ erst bei 3,4 s statt 3,0 s. Die ersten zwei Sätze müssen zügig sein. **Nicht getestet:** echte Aufnahmen und die Bewegungen mit neuen Längen.
 
-Fest ab Beginn der Einstellung laufen fast alle Bewegungen. Am Wort hängen nur die Untertitel und in E19 die Bilder zu „A“, „B“ und „Schreib“. Werden Sätze in E9, E12, E14 oder E18 deutlich länger, die Bewegung dort nachsehen.
+Fest ab Beginn der Einstellung laufen fast alle Bewegungen. Am Wort hängen die Untertitel, die Umschnitte innerhalb einer Einstellung (`schnitte` im Planprogramm) und in E19 die Bilder zu „A“, „B“ und „Schreib“. Werden Sätze in E9, E12, E14 oder E18 deutlich länger, die Bewegung dort nachsehen.
 
 ## Geräusche
-„Sammlung“ = `zentrale/sounds` im privaten Repo, „Horror“ = `klaenge` dort. Nur nach Namen ausgesucht, **noch nichts angehört**. Klangdateien nie in dieses öffentliche Repo legen. „(neu)“ steht in der Liste der fehlenden Geräusche im Buch.
+„Sammlung“ = `zentrale/sounds` im privaten Repo, „Horror“ = `klaenge` dort. Nur nach Namen ausgesucht, **noch nichts angehört**. Was wirklich im Film liegt, steht in `horror-figuren/film/ton-waschanlage.py`, der Ersatz für alles mit „(neu)“ in `waschanlage-ablauf.md`. Klangdateien nie in dieses öffentliche Repo legen. „(neu)“ steht in der Liste der fehlenden Geräusche im Buch.
 
 | Bild | Zeit | Datei | Woher | Wozu |
 |---|---|---|---|---|
@@ -92,7 +92,7 @@ Fest ab Beginn der Einstellung laufen fast alle Bewegungen. Am Wort hängen nur 
 - Was draußen ist, klingt dumpf. Was drinnen ist, klingt nah.
 - Der Film beginnt mit Ton in Bild 0 und endet mitten im Lärm, ohne Ausblenden.
 
-## Beim großen Rechnen (vom Boss-Chat, 31.12., erst mit den echten Stimmen)
+## Merkliste vom Boss-Chat (31.12.): erledigt am 02.01., steckt im Film
 1. **Blinzeln** (rund 0:22,8 und 1:06): Geschlossene Lider sind nach oben gebogen und wirken wie Lachen. Nach unten gebogen zeichnen, mit Schalter, andere Filme bleiben gleich.
 2. **E9:** Untertitel weg vom Wasserzeichen. **E16 an der Tür:** ihr Gesicht nicht angeschnitten.
 3. **Neue E16 und tropfenfreie Wasserzeichen** in den Film nehmen. Alle Einstellungen neu rechnen, die alte Vorschau nicht weiterverwenden. Die Hand in E16 am Anfang (erste 0,3 s) weich auftauchen lassen.
