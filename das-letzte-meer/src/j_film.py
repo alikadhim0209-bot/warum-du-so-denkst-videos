@@ -45,7 +45,7 @@ class Qualle:
         if not an: return
         u=(t*1.15)%1; p=(math.sin(math.pi*min(1,u/.34)) if u<.34 else 0)*.9+.10*math.sin(t*2); s.e.matrix_world=M
         for o in s.T[:5]: o.matrix_local=Matrix.Diagonal((1-.20*p,1-.20*p,1+.16*p,1))
-        n,k=s.NT,14; a=np.arange(n)*2*np.pi/n; q=np.linspace(0,1,k); L=(1.5+.5*np.sin(np.arange(n)*2.4))[:,None]; w=.26*np.sin(q[None]*5.5-t*5.2+np.sin(np.arange(n)*1.7)[:,None]*1.2)*q[None]; r=.97*(1-.20*p)+(.55*q**.8*(1-.9*p)-.18*q*q)[None]+.35*w; z=-.16-L*q[None]**1.15*(1+.25*p); b=a[:,None]+.22*w; C=np.stack([r*np.cos(b),r*np.sin(b),z+0*b],-1); h=(.016*(1-q)**.5+.004); V_=np.stack([C+np.stack([np.cos(b+x)*h,np.sin(b+x)*h,0*b],-1) for x in(0,2.1,4.2)],2); netz(s.ft,V_.reshape(-1,3))
+        n,k=s.NT,14; a=np.arange(n)*2*np.pi/n; q=np.linspace(0,1,k); L=(1.5+.5*np.sin(np.arange(n)*2.4))[:,None]; w=.26*np.sin(q[None]*5.5-t*5.2+np.sin(np.arange(n)*1.7)[:,None]*1.2)*q[None]; r=.97*(1-.20*p)+(.55*q**.8*(1-.9*p)-.18*q*q)[None]+.35*w; z=-.16-L*q[None]**1.15*(1+.25*p); b=a[:,None]+.22*w; C=np.stack([r*np.cos(b),r*np.sin(b),z+0*b],-1); h=(.017*(1-q)**.5+.008); V_=np.stack([C+np.stack([np.cos(b+x)*h,np.sin(b+x)*h,0*b],-1) for x in(0,2.1,4.2)],2); netz(s.ft,V_.reshape(-1,3))
 def fisch():
     """gebratener Fisch am Stock"""
     hn=toon('JFischM','#d89a54','#8e4a34','#3c1a24',rim=.5,spec=.5,brush=.25,brush_scale=9,line_id=.48,base_fn=lambda n: (lambda x: n.mix(n.step(n.math('SINE',n.math('MULTIPLY',x,120.)),.55,.75,0,.8),hexc('#d89a54'),hexc('#5a2c20')))(n.add('ShaderNodeSeparateXYZ',i={0:n.add('ShaderNodeAttribute',attribute_name='rest').outputs['Vector']}).outputs[0]))
@@ -85,8 +85,11 @@ class Film(Gesten):
     def kopf_mitte(s,t): g=float(GR(t)[0]); return kopf_M(t)@V(0,-.42*g,.10*g)
     def arm_bahn(s):
         """Weg des Kleinen: Boden, linke Hand, Unterarm, Oberarm, Schulter, Nacken, rechte Schulter"""
-        m=s.H; h,e,u=m.w('hand_l'),m.w('lowerarm_l'),m.w('upperarm_l'); M=m.M; n=m.w('neck_01'); R=m.R; auf=lambda a,b,f,k: a.lerp(b,f)+V(0,0,k); f=h+(h-e).normalized()*.10
-        return [f+V(0,0,-.02)+(f-m.w('spine_02')).to_3d().normalized()*.16*1.,f+V(0,0,.035),auf(h,e,.25,.060),auf(h,e,.75,.072),auf(e,u,.35,.082),auf(e,u,.85,.088),u+R@V(-.045,.02,.088),n+R@V(.085,.045,.055),n+R@V(.0,.110,.060),n+R@V(-.095,.050,.055),n+R@V(-.160,-.045,.045),n+R@V(-.150,-.130,.035)]
+        m=s.H; h,e,u=m.w('hand_l'),m.w('lowerarm_l'),m.w('upperarm_l'); n=m.w('neck_01'); R=m.R; f=h+(h-e).normalized()*.10
+        def ab(a,b,q,r,w):                       # aussen auf dem Glied, r = gemessene Dicke samt Schiene + Leib des Kleinen
+            x=(b-a).normalized(); w=R@V(*w); w=(w-x*w.dot(x)).normalized(); return a.lerp(b,q)+w*r
+        v=(.25,-1,.45)
+        return [f+V(0,0,-.02)+(f-m.w('spine_02')).to_3d().normalized()*.16,ab(f,h,.10,.088,v),ab(f,h,.75,.122,v),ab(h,e,.12,.140,v),ab(h,e,.35,.155,v),ab(h,e,.8,.160,v),ab(e,u,.18,.150,v),ab(e,u,.46,.196,v),ab(e,u,.80,.206,(.2,-.9,.6)),ab(e,u,1.02,.195,(.05,-.45,1)),n+R@V(.120,.020,.095),n+R@V(.085,.095,.075),n+R@V(.0,.135,.065),n+R@V(-.100,.065,.085),n+R@V(-.165,-.045,.060),n+R@V(-.155,-.130,.045)]
     def drache_(s,t,tf):
         g,a=GR(t); H=kopf_M(t); P=leib(t,tf); an=an_aus; an_arm=0.
         if 36.2<t<40.1 and hasattr(s.H,'M'):
@@ -99,7 +102,7 @@ class Film(Gesten):
         heb=an(t,31.1,31.4,32.2,32.5); fl=dict(l=(20+wk+95*heb+14*math.sin(t*9)*heb,.2+.6*heb,0),r=(20-wk+20*heb,.2,0)); gl=.66*GLUT(t)**2.1*(.8+.2*math.sin(t*31)) if GLUT(t)>.01 else 0.
         ax,ay=0.,0.
         if 21<t<46 or t>55.5: d=H.inverted()@(s.H.auge() if hasattr(s.H,'M') else V(0,0,1.7)); ax=max(-.8,min(.8,math.atan2(d.x,-d.y)*.9)); ay=max(-.5,min(.5,math.atan2(d.z,math.hypot(d.x,d.y))*.6))
-        s.W.setze(P,H,dict(alter=float(a),gross=float(g),auf=au,zunge=.55*an(t,1.7,2.,2.9,3.4)+.5*an(t,27.45,27.6,27.9,28.0)+.5*an(t,42.4,42.5,42.9,43)+.4*an(t,62.2,62.6,63.8,64.2),lid=min(1,lid_),boese=min(1,boe),auge=(ax,ay),weit=min(1,weit),staun=min(1,st_),traurig=trau,faecher=min(1,fa),flosse=fl,puls=.25+.35*max(0,math.sin(t*2.6))*(1-float(a))+.5*gl,glut=min(1.,gl)),t); s.kH=H
+        s.LEIB=P; s.W.setze(P,H,dict(alter=float(a),gross=float(g),auf=au,zunge=.55*an(t,1.7,2.,2.9,3.4)+.5*an(t,27.45,27.6,27.9,28.0)+.5*an(t,42.4,42.5,42.9,43)+.4*an(t,62.2,62.6,63.8,64.2),lid=min(1,lid_),boese=min(1,boe),auge=(ax,ay),weit=min(1,weit),staun=min(1,st_),traurig=trau,faecher=min(1,fa),flosse=fl,puls=.25+.35*max(0,math.sin(t*2.6))*(1-float(a))+.5*gl,glut=min(1.,gl)),t); s.kH=H
     # ---------------------------------------------------------------- Held
     def spitz(s,m,q,P,d,auf=(0,0,1),finger=None):
         """Zeigefinger beruehrt den Punkt P, kommt aus Richtung -d"""
@@ -179,7 +182,7 @@ class Film(Gesten):
     def wirkung_setzen(s,t,tf,cam):
         for sp,q in((s.sm,'r'),(s.ss,'l')): s.spur(sp,q,t) if t<12 or 32<t<33.4 or t>65 else sp.aus()
         for S in(s.gi,s.wa,s.sa,s.gl): S.setze(t,cam)
-        s.fk.E=[(z,klinge(w,z)@V(.1,0,1.15),3.2*g+.5,.5,.075*g+.012) for z,w,g in TREFFER]+[(27.0,V(.14,2.09,.31),.30,.45,.010),(60.1,V(.45,1.55,1.36),.7,.5,.02)]; s.fk.setze(t,cam); s.fs.E=[(33.005,V(-.1,2.5,.1),1.1,.4,.035),(51.42,V(0,-6.3,3.3),4.,.5,.10)]; s.fs.setze(t,cam)
+        s.fk.E=[(z,klinge(w,z)@V(.1,0,1.15),3.2*g+.5,.5,.075*g+.012) for z,w,g in TREFFER]+[(27.0,V(.14,2.09,.31),.26,.45,.11),(60.1,V(.45,1.55,1.36),.7,.5,.055)]; s.fk.setze(t,cam); s.fs.E=[(33.005,V(-.1,2.5,.1),1.1,.4,.035),(51.42,V(0,-6.3,3.3),4.,.5,.10)]; s.fs.setze(t,cam)
         for r in s.ri: r.aus()
         for z,w,g in TREFFER:
             u=(tf-z)/.42
@@ -205,8 +208,8 @@ class Film(Gesten):
         for o in(s.G.g,s.G.c): weg(o,in_)
         an=40.3<t<43.05; weg(s.fi,not (an and t<42.95)); weg(s.st_,not an)
         if an:
-            o,ac,f=s.H.halt['r']; ac=Vector(ac).normalized(); f=Vector(f); f=(f-ac*f.dot(ac)).normalized(); R=Matrix((f.cross(ac)*-1,f,ac)).transposed().to_4x4(); R=Matrix((ac.cross(f)*-1,f,ac)).transposed().to_4x4(); R.translation=Vector(o)+ac*.19; s.st_.matrix_world=R; F=R@T_(0,0,.030)
-            if t>41.50: N=s.W.M@V(0,-.66,-.03); q=s.kH.to_quaternion().to_matrix().to_4x4(); q.translation=N; F=q@Matrix.Rotation(rad(8*math.sin(t*30)*(t>42.4)),4,'Z')@Matrix.Scale(1-.9*th(t,42.6,42.95),4)
+            o,ac,f=s.H.halt['r']; ac=Vector(ac).normalized(); f=Vector(f); f=(f-ac*f.dot(ac)).normalized(); R=Matrix((f.cross(ac)*-1,f,ac)).transposed().to_4x4(); R=Matrix((ac.cross(f)*-1,f,ac)).transposed().to_4x4(); R.translation=Vector(o)+ac*.19; s.st_.matrix_world=R; F=R@T_(0,0,.030)@Matrix.Scale(1.55,4)
+            if t>41.50: N=s.W.M@V(0,-.70,-.05); q=s.kH.to_quaternion().to_matrix().to_4x4(); q.translation=N; F=q@Matrix.Rotation(rad(8*math.sin(t*30)*(t>42.4)),4,'Z')@Matrix.Scale(1.55-1.4*th(t,42.6,42.95),4)
             s.fi.matrix_world=F
     def wellen(s,t):
         L=[]; w=teich(t); g=float(GR(t)[0])

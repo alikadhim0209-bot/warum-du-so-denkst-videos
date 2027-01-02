@@ -45,11 +45,11 @@ def regen(im,z,a,cam,p,T,t):
     def pr(W): c=(W-p)@R; d=-c[:,2]; k=np.maximum(d,.05); return w/2+f*c[:,0]/k,h/2-f*c[:,1]/k,d
     for P0,L_,B,g in RT:
         W=P0*B; W[:,2]-=9.5*T; cen=p+R@np.array((0,0,-min(B[0]/2-1.,18.)*1.)); cen[2]=max(cen[2],B[2]/2-.5) if B[2]>10 else cen[2]; W=(W-(cen-B/2))%B+(cen-B/2); k=(W[:,2]>.02)&~_trocken(W[:,0],W[:,1],W[:,2],t)&(np.arange(len(W))<len(W)*an)
-        x0,y0,d0=pr(W); x1,y1,d1=pr(W+np.array((.02,.0,1.))*L_[:,None]); k&=(d0>.6)&(d1>.6)&(x0>-60)&(x0<w+60)&(np.minimum(y0,y1)<h+80)&(np.maximum(y0,y1)>-80); i=np.where(k)[0]; i=i[np.argsort(-d0[i])]
+        x0,y0,d0=pr(W); x1,y1,d1=pr(W+np.array((.02,.0,1.))*L_[:,None]); k&=(d0>1.5)&(d1>1.5)&(x0>-60)&(x0<w+60)&(np.minimum(y0,y1)<h+80)&(np.maximum(y0,y1)>-80); i=np.where(k)[0]; i=i[np.argsort(-d0[i])]
         for q in np.array_split(i,9):
             if not len(q): continue
             m=np.zeros((h,w),np.float32); dq=d0[q]
-            for j in q: b=max(1,int(round(f*.0034/d0[j]))); cv2.line(m,(int(x0[j]*F_),int(y0[j]*F_)),(int(x1[j]*F_),int(y1[j]*F_)),float(g*min(1.,.30+1.9/d0[j])),b,cv2.LINE_AA,SB)
+            for j in q: b=max(1,min(max(2,int(w*.0028)),int(round(f*.0034/d0[j])))); cv2.line(m,(int(x0[j]*F_),int(y0[j]*F_)),(int(x1[j]*F_),int(y1[j]*F_)),float(g*min(1.,.30+1.9/d0[j])),b,cv2.LINE_AA,SB)
             o=np.maximum(o,m*(zz>dq.mean()))
     B=np.array((26.,26.)); cen=p+R@np.array((0,0,-9.)); u=(T/.22+SPR[:,2])%1.; n=np.floor(T/.22+SPR[:,2]); xy=(SPR[:,:2]*B+np.stack([n*7.31,n*4.77],1)-(cen[:2]-B/2))%B+(cen[:2]-B/2); W=np.column_stack([xy,np.full(len(xy),.03)]); x,y,d=pr(W); k=(d>.8)&(x>4)&(x<w-4)&(y>4)&(y<h-4)&~_trocken(xy[:,0],xy[:,1],0*x,t)&(np.arange(len(x))<len(x)*an); q=np.where(k)[0]; q=q[np.abs(zz[y[q].astype(int),x[q].astype(int)]-d[q])<.35+.03*d[q]]; neig=float(np.clip(-R[2,2],-1,1)); sq=max(.22,abs(R[2,2])); m=np.zeros((h,w),np.float32)
     for j in q:
@@ -65,6 +65,14 @@ def unterwasser(im,k,T):
     h,w=im.shape[:2]; X,Y=np.meshgrid(np.arange(w,dtype=np.float32),np.arange(h,dtype=np.float32)); u=X/w; v=Y/w; a=.0055*w*k; im=cv2.remap(im,X+a*np.sin(v*13+T*2.1)+a*.5*np.sin(v*29-T*3.),Y+a*.8*np.sin(u*15+T*1.7),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT).astype(np.float32)/255.
     c=np.abs(np.sin(u*17+2.2*np.sin(v*9+T*1.3)+T*.9)+np.sin(v*15+2.0*np.sin(u*11-T*1.1)-T*.7)); c=np.exp(-c*5.)*np.clip(1.15-v*.55,0,1); im=im*(np.array((1.05,1.02,.86))*k+1-k)+k*(c[...,None]*np.array((.30,.28,.18))+np.array((.060,.038,.0)))
     return (np.clip(im,0,1)*255).astype(np.uint8)
+_lines=post.lines; QUALLE=[False]
+def lines(z,n,idc,a,*r,**k):
+    """Faeden der Qualle sind oft duenner als ein Bildpunkt: rund um ihr Leuchten keine schwarzen Striche"""
+    e=_lines(z,n,idc,a,*r,**k)
+    if QUALLE[0]:
+        g=max(1,z.shape[0]//960); m=cv2.morphologyEx((idc>.93).astype(np.uint8),cv2.MORPH_CLOSE,np.ones((5*g,5*g),np.uint8)); r=int(np.interp(m.sum()/g/g,(1500,20000),(67,17)))*g|1; e=e*(1-.96*cv2.GaussianBlur(cv2.dilate(m,cv2.getStructuringElement(2,(r,r))).astype(np.float32),(0,0),1.5))
+    return e
+post.lines=lines
 def look(i):
     T=i/FPS; t=st(T); fl=0; sh=[0,0,0]
     for a,f,z,du in HITS:
@@ -75,6 +83,7 @@ def look(i):
     if fl: P['bloom']+=fl
     return P,(1.02+sh[2],sh[0],sh[1]),dict(T=T,t=t,fl=fl)
 def do(i,out,res=(1080,1920),d=EX):
+    QUALLE[0]=15.8<st(i/FPS)<20.9
     b=f'{d}/{i:04d}'; J=json.load(open(b+'.json')); P,(zo,dx,dy),S=look(i); w,h=res; P['res']=res; post.sky_plate=lambda *a: None; post.sky_view=lambda _,h_,w_,cam,**k: himmel(h_,w_,cam,S['t'])
     P['skyp']={}; P['korn1']=1; im=post.finish(b+'.exr',WD,(np.array(J['R']),J['f']),np.array(J['p']),P,S['T']); _,a,z,_,_=post.read_exr(b+'.exr'); im=regen(im,z,a,(np.array(J['R']),J['f']*h),np.array(J['p']),S['T'],S['t'])
     gl=float(np.linalg.norm(np.array(J['p'])-GLAS)); k=1-sm(np.float32(gl),.076,.10)
