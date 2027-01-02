@@ -20,6 +20,8 @@ bash film/waschanlage-fertig.sh vorschau <arbeitsordner> <klon> <klaenge> ton  #
 ```
 **Neue Aufnahmen:** gleiche Dateinamen, derselbe Befehl. Er merkt an der Prüfsumme (`waschanlage-zeiten.stand`), dass sich etwas geändert hat, und misst die Wortzeiten neu (`waschanlage-zeiten.py`). Zeitplan, Lippen, Untertitel, Umschnitte, Geräusche und Schrecke rücken mit. Liegt ein zweites Messprogramm (MFA) in `/tmp/mfa`, wird es mitbenutzt, sonst zählt nur `stimmpruefe.py`. Nach einem Abbruch denselben Befehl noch einmal: fertige Bilder bleiben.
 
+**Dauer:** Vorschau rund 6 Minuten (1.340 Bilder in 313 s, 4 Kerne).
+
 **Danach immer:** Vorschau in Einzelbildern ansehen, Zeile „Abstand Stimme“ (jeder Satz ab 18) und „bestanden“ lesen.
 
 ## 3. Ersatzklänge (fehlen in der Sammlung)
@@ -41,3 +43,8 @@ bash film/waschanlage-fertig.sh vorschau <arbeitsordner> <klon> <klaenge> ton  #
 - E19 wechselt das Bild **innerhalb** von `du13` („Mach ich A … Oder B … Schreib es“): So steht es im Drehbuch, jede Antwort hat ihr eigenes Bild. Alle anderen Umschnitte liegen in der Pause zwischen zwei Sätzen.
 - E17 ohne Schaumflocken auf der Scheibe: Eine lief über ihren Hals und sah aus wie eine Wunde.
 - Erledigt aus der Merkliste: Blinzeln nach unten, E9-Untertitel neben dem Wasserzeichen, E16 Gesicht ganz im Bild.
+
+## 6. Messwerte der Vorschau vom 02.01.
+Schrecke bei 4,58 / 39,10 / 54,88 / 86,55 s, der letzte ist der stärkste, `schreckton.py` am fertigen Video: bestanden. Leisester Abstand Stimme zu Hintergrund 18 dB (`anlage2`), gemessen in der Mischung vor dem Begrenzer. Gesamt −16,3 LUFS, Spitze −1,4 dB. Bilderbogen: `was-waehlst-du/testbilder/waschanlage/vorschau-bogen.jpg`.
+
+**Noch offen:** Niemand hat die Vorschau angehört. In E9 (33,1 und 33,3 s) blinzelt sie zweimal kurz hintereinander, beim großen Rechnen ein Blinzeln wegnehmen.
