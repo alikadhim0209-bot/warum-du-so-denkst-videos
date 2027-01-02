@@ -36,7 +36,7 @@ Im Hintergrund starten. Nach einem Abbruch denselben Befehl noch einmal, er mach
 
 ## Ersatz, weil nichts Passendes da ist
 **Klänge:** Klick der Taschenlampe (`alltag-taste_klick`) · Scherbe am Seil und Finger auf Putz (`kratzen_1`) · Seil fällt auf Stein (`alltag-ablegen_weich`) · Kanister auf Dielen (`alltag-eimer_abstellen`) · Putz rieselt (`alltag-sand_schieben`) · Auto geht draußen aus (`effekt-motor_aus`, gedämpft).
-**Kleidung:** Zwei Kleiderpakete sind von hier nicht ladbar. `bau/keller.py` baut dann Ersatz: FRAU Blazer, Hose, Bluse und Stiefel, FREMDER Anzug unter dem Mantel, DU Latzhose aus einem Overall. Sind die Originale da, werden sie von selbst genommen. Kleiner Rest: Saum der Anzugjacke beim FREMDEN in E12 leicht zackig.
+**Kleidung:** Das rote Band am Kragen der FRAU (Hinweis H7) liegt bei der Ersatzbluse offen im Ausschnitt, zwei kurze Enden. Zwei Kleiderpakete sind von hier nicht ladbar. `bau/keller.py` baut dann Ersatz: FRAU Blazer, Hose, Bluse und Stiefel, FREMDER Anzug unter dem Mantel, DU Latzhose aus einem Overall. Sind die Originale da, werden sie von selbst genommen. Kleiner Rest: Saum der Anzugjacke beim FREMDEN in E12 leicht zackig.
 
 ## Messwerte der Vorschau vom 02.01.2027
 1:45,8 lang, 540 x 960, 15 Bilder je Sekunde, 27 Sätze. Abstand Stimme zu Hintergrund 19 bis 35 dB (Ziel ab 18). Schrecke bei 39,8 / 75,3 / 100,8 s: 6,8 / 7,1 / 7,8 dB lauter als alles in den 10 s davor, der letzte ist der stärkste, `schreckton.py` „bestanden“. Gesamt -16,5 LUFS, Spitze -2,3 dB. Alle Einstellungen in Einzelbildern angesehen. **Niemand hat den Ton angehört**, die Lippen sind nur grob gemessen (kein Versatz, Übereinstimmung mit der Lautstärke nur 0,31), am Stück hat den Film niemand gesehen.
