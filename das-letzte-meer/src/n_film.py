@@ -43,8 +43,11 @@ def lid(t,zeiten,schnell=.23):
 K0=((-.02,-1.40,1.27),(.015,.10,1.47),27,0.)
 KAM=[(0.,*K0),(1.9,(.0,-1.42,1.27),(.015,.10,1.475),27,-.4),(3.3,(.04,-1.62,1.20),(.22,.5,1.66),26,.3),(5.6,(.10,-1.72,1.16),(.30,.6,1.78),25.5,1.2),(6.5,(.06,-1.55,1.16),(.25,.4,1.55),26,-.4),(7.6,(.12,-1.14,1.17),(.27,.05,1.06),29,0),(9.6,(.16,-1.06,1.13),(.24,.05,1.03),30,.5),(10.6,(-.02,-1.45,1.18),(.26,.4,1.50),26,-.3),(12.9,(.05,-1.68,1.20),(.36,.6,1.72),25,.6),(14.1,(.02,-1.58,1.20),(.20,.4,1.56),26,0),(15.1,(.10,-1.20,1.26),(-.16,.05,1.27),29,-.3),(16.1,(.06,-1.02,1.04),(.28,.05,.92),30,.4),(17.6,(-.02,-1.02,1.02),(.28,.05,.94),30,-.3),(19.2,(.08,-1.28,1.24),(-.02,.1,1.20),27,.2),(21.0,(.02,-1.70,1.16),(.06,.3,1.42),25.5,0),
  (23.6,(-.06,-2.12,1.22),(-.02,.7,1.62),23.5,-.5),(26.6,(-.02,-2.06,1.23),(.05,.7,1.62),24,.4),(28.4,(.08,-1.56,1.26),(-.02,.3,1.48),26.5,0),(30.4,(.14,-1.36,1.28),(-.10,.2,1.44),28,.3),(31.6,(.22,-1.14,1.27),(.30,.1,1.26),32,-.3),(33.6,(.28,-1.10,1.27),(.13,.1,1.27),31,0),(35.2,(.34,-.98,1.28),(.20,.05,1.26),33,.5),(37.3,(.30,-1.00,1.28),(.10,.05,1.26),32,0),(38.9,(.18,-1.02,1.30),(-.22,.1,1.27),32,-.5),(40.6,(.22,-1.10,1.22),(-.28,.6,1.50),28,-1.2),(42.2,(.26,-1.46,.98),(-.36,.9,1.92),25,-2.2),(44.6,(.22,-1.52,.96),(-.36,.9,1.98),25,-1.6),(46.3,(.14,-1.34,1.14),(-.26,.4,1.62),26.5,-.6),(47.7,(.04,-1.40,1.22),(-.02,.2,1.36),27,.9),(49.6,(.04,-1.34,1.25),(-.04,.15,1.34),28,0),
- (51.6,(-.10,-1.22,1.27),(.14,.05,1.27),30,.2),(53.6,(-.04,-1.16,1.28),(.085,.05,1.27),30,-.2),(55.4,(.0,-1.16,1.28),(.02,.1,1.29),30,0),(56.8,(.08,-1.18,1.28),(-.12,.2,1.36),29,.3),(59.2,(.04,-1.24,1.29),(-.04,.2,1.38),28,0),(61.2,(-.08,-1.18,1.29),(.06,.1,1.34),29,0),(DAUER-.25,*K0),(DAUER,*K0)]
-_KK=Kurve(KAM)
+ (51.6,(-.06,-1.32,1.26),(.09,.1,1.345),28,.2),(53.6,(-.02,-1.27,1.27),(.07,.1,1.35),28,-.2),(55.4,(.0,-1.27,1.27),(.04,.1,1.355),28,0),(56.8,(.05,-1.28,1.27),(-.03,.2,1.40),28,.3),(59.2,(.03,-1.30,1.27),(-.01,.2,1.40),27.5,0),(61.2,(-.04,-1.32,1.28),(.05,.1,1.36),27.5,0),(DAUER-.25,*K0),(DAUER,*K0)]
+_KA=Kurve(KAM)
+KAM2=[(28.4,(.08,-1.56,1.26),(-.02,.3,1.48),26.5,0),(30.4,(.06,-1.60,1.25),(.05,.3,1.53),26.5,.3),(32.2,(.10,-1.56,1.25),(.10,.3,1.53),26.5,-.3),(33.8,(.12,-1.50,1.25),(.10,.3,1.53),27,0),(35.2,(.16,-1.38,1.26),(.12,.25,1.49),27.5,.4),(37.4,(.16,-1.34,1.26),(.11,.25,1.48),27.5,0),(38.9,(.14,-1.42,1.24),(.02,.3,1.52),27,-.4),(40.6,(.20,-1.48,1.14),(-.16,.6,1.70),26,-1.2),(42.2,(.26,-1.46,.98),(-.36,.9,1.92),25,-2.2),(44.6,(.22,-1.52,.96),(-.36,.9,1.98),25,-1.6)]
+_KN=Kurve(KAM2)
+def _KK(t): q=an_aus(t,28.3,29.4,41.4,42.3); return _KA(t) if q<=0 else _KA(t)*(1-q)+_KN(t)*q
 def stell_kamera(t):
     k=_KK(t); o=Vector(k[:3])+Vector((.006*ruhe(t,1),.006*ruhe(t,2),.006*ruhe(t*1.,3))); z=Vector(k[3:6])+Vector((.007*ruhe(t,6),0,.007*ruhe(t,8))); r=k[7]+.25*ruhe(t,5)
     for a,f in((5.75,1.),(12.95,1.3),(47.75,.8)):
@@ -73,11 +76,17 @@ def hw(m,q,o,achse,fing,pol,ang=(62,78,48),dau=(24,30,34),each=None):
     m.p.hold(q,m.Mi@Vector(o),m.Ri@Vector(achse),m.Ri@Vector(fing),m.Ri@Vector(pol),ang,dau); m.kurz=getattr(m,'kurz',{}); m.kurz[q]=(m.p.P['hand_'+q]-m.p.wrist_for(q,m.Mi@Vector(o),m.Ri@Vector(achse),m.Ri@Vector(fing))).length
     if each: m.p.curl(q,ang,dau,each=each)
 ZEIGE=dict(index=(4,8,6),middle=(52,68,40),ring=(64,80,46),pinky=(68,84,46))
+def daumen(p,q,d0):
+    """Daumen beim Zeigen an die gekruemmten Finger legen (d0: Daumenwinkel des Griffs, 14 locker .. 52 Zeigehand)"""
+    z=min(1.,max(0.,(d0-16)/32.)); z=z*z*(3-2*z)
+    if z<=0: return
+    g=p.g[q]; D=p.D['hand_'+q]; n=[f'thumb_0{j}_{q}' for j in(1,2,3)]; R0=[(p.tail(k)-p.P[k]).normalized() for k in n]
+    for k,a,v in zip(n,R0,((-7,22,21),(8,30,19),(22,15,9))): p.aim(k,a.slerp((D@(g['a']*v[0]+g['f']*v[1]+g['n']*v[2])).normalized(),z,a))
 def zeig(m,q,ziel,achse,fing,pol,each=ZEIGE,dau=(52,46,38),spitze='index_03_'):
     """Fingerspitze genau auf ziel (Welt)"""
     p=m.p; A,F,P_=m.Ri@Vector(achse),m.Ri@Vector(fing),m.Ri@Vector(pol); z=m.Mi@Vector(ziel); n=('upperarm_'+q,'lowerarm_'+q); p.ik(*n,z,P_)
     for _ in range(2): p.hand(q,A,F); p.curl(q,(60,75,45),dau,each=each); off=p.tail(spitze+q)-p.P['hand_'+q]; p.ik(*n,z-off,P_)
-    p.hand(q,A,F); p.curl(q,(60,75,45),dau,each=each); m.fehl=(p.tail(spitze+q)-z).length
+    p.hand(q,A,F); p.curl(q,(60,75,45),dau,each=each); daumen(p,q,dau[0]); m.fehl=(p.tail(spitze+q)-z).length
 def kopfzu(m,ziel,an=1.,neig=0.,mg=70,mn=40,hals=.35):
     """liefert den Restwinkel, den die Augen uebernehmen"""
     p=m.p; d=m.Mi@Vector(ziel)-(p.P['head']+p.D['head']@Vector((0,-.05,.11))); B=p.D[p.b['neck_01']['par']].transposed()@d; y=max(-mg,min(mg,math.degrees(math.atan2(B.x,-B.y)))); s_y=y; y*=an; n=max(-mn,min(mn,math.degrees(math.atan2(-B.z,math.hypot(B.x,B.y)))))*(.5+.5*an); m.aug=(s_y-y)
@@ -98,11 +107,17 @@ class Film:
         def li(n,art,ort,e,c,weich=.03,schatten=True): l=bpy.data.objects.new(n,bpy.data.lights.new(n,art)); bpy.context.scene.collection.objects.link(l); l.location=ort; l.data.energy=e; l.data.color=hexc(c)[:3]; l.data.use_shadow=schatten; l.data.shadow_maximum_resolution=.002; (setattr(l.data,'shadow_soft_size',weich) if art!='AREA' else setattr(l.data,'size',weich)); s.li[n]=l; return l
         li('lampe','POINT',LAMPE,26,'#ffb468',.02); li('segel','AREA',(0,1.15,2.5),42,'#ff9a50',1.8,False); s.li['segel'].rotation_euler=(rad(-58),0,0); li('mond','AREA',(1.5,-1.2,2.9),9,'#9c8cd8',1.2,False); s.li['mond'].rotation_euler=(rad(-25),rad(38),0)
         s.rol=rolle(0,0,0,(0,0,1)); bm=O['Mara_Haare']; n=len(bm.data.vertices); c=np.empty(n*3,np.float32); bm.data.vertices.foreach_get('co',c); s.hk=c.reshape(-1,3).astype(np.float64); s.ho=bm; s.hw_=np.clip((1.80-s.hk[:,2])/.34,0,1)**1.5; s.dreh_=None
-        s.umr=None
+        s.umr=None; s.zipfel()
+    def zipfel(s):
+        """Hemdsaum unter Maras Guertel ausblendbar"""
+        o=bpy.data.objects['Mara_Aermel']
+        if 'Zipfel' in o.modifiers: return
+        g=o.vertex_groups.new(name='Zipfel'); g.add([v.index for v in o.data.vertices if v.co.z<1.066],1.,'REPLACE'); m=o.modifiers.new('Zipfel','MASK'); m.vertex_group='Zipfel'; m.invert_vertex_group=True; o.modifiers.move(len(o.modifiers)-1,0)
     def punkte_bau(s):
         O=bpy.data.objects; k_,c_=O['Kopf'],O['Koerper']; P=s.P={}
-        for n,o,x,z,b in(('stirn',k_,-.006,1.812,'head'),('stirn2',k_,.030,1.812,'head'),('auge0',k_,.058,1.822,'head'),('auge1',k_,.062,1.765,'head'),('auge2',k_,.060,1.712,'head'),('wange',k_,.064,1.718,'head'),('n0',c_,.125,1.429,'spine_03'),('n1',c_,.03,1.335,'spine_03'),('n2',c_,-.095,1.206,'spine_02'),('k3',c_,.030,1.198,'spine_02'),('k4',c_,-.136,1.276,'spine_02'),('k5',c_,-.130,1.341,'spine_03')): a,nn=strahl(o,x,z); P[n]=(b,a,nn); print('P',n,a,nn,flush=True) if a is None else 0
+        for n,o,x,z,b in(('stirn',k_,-.006,1.812,'head'),('stirn2',k_,.030,1.812,'head'),('auge0',k_,.044,1.801,'head'),('auge1',k_,.010,1.768,'head'),('auge2',k_,.047,1.740,'head'),('wange',k_,.064,1.718,'head'),('n0',c_,.125,1.429,'spine_03'),('n1',c_,.03,1.335,'spine_03'),('n2',c_,-.095,1.206,'spine_02'),('k3',c_,.030,1.198,'spine_02'),('k4',c_,-.136,1.276,'spine_02'),('k5',c_,-.130,1.341,'spine_03')): a,nn=strahl(o,x,z); P[n]=(b,a,nn); print('P',n,a,nn,flush=True) if a is None else 0
         print('PUNKTE',{k:tuple(round(q,3) for q in v[1]) for k,v in P.items() if v[1]},flush=True)
+        from mathutils.bvhtree import BVHTree; me=k_.data; c=np.empty(len(me.vertices)*3,np.float32); (me.attributes['rest'].data.foreach_get('vector',c) if 'rest' in me.attributes else me.vertices.foreach_get('co',c)); b_=BVHTree.FromPolygons([Vector(v) for v in c.reshape(-1,3).tolist()],[q.vertices[:] for q in me.polygons]); h_=b_.ray_cast(Vector((1,-.066,1.694)),Vector((-1,0,0))); P['wangs']=('head',h_[0]+Vector((.040,.050,-.012)),h_[1]); print('WANGS',h_[0],h_[1],flush=True)
     # ---- Umrisse fuer das Schattenspiel
     def netze(s,namen,ziel=2600):
         import schattig; R=[]
@@ -142,17 +157,17 @@ class Film:
         R=m.R; auf=Vector((0,0,1)); zu=(aug-m.w('upperarm_r')).normalized(); pol=Vector((-.35,-.75,-.9)); sch=Vector((-.06,-.34,.93))+Vector((.006*ruhe(t,11),.006*ruhe(t,12),.008*ruhe(t,13))); locker=dict(index=(24,30,18),middle=(32,40,24),ring=(38,46,28),pinky=(42,48,30)); zb=Vector((.80,.30,.10)); G={}
         def gz(ziel,f=(.86,.30,.20),a=(-.30,.62,.66),e=ZEIGE,d=(52,46,38)): return (Vector(ziel),Vector(a),Vector(f),pol,e,d)
         halt=gz(sch,(.62,.42,.66),(-.55,-.35,.70),locker,(14,16,14)); pu=lambda n,ab=.0045: s.pkt(n,ab); ab_=.055
-        tip=pu('stirn',.0040-.002*an_aus(t,.1,.3,.5,.9)); na=lambda u: (pu('n0').lerp(pu('n1'),u*2) if u<.5 else pu('n1').lerp(pu('n2'),u*2-1)); spur=na(th(t,8.0,9.7)*.96); e0,e1,e2=pu('auge0'),pu('auge1',.007),pu('auge2'); v=th(t,35.2,37.3); ag=(e0.lerp(e1,v*2) if v<.5 else e1.lerp(e2,v*2-1))
-        flach=dict(index=(10,12,8),middle=(8,12,8),ring=(10,14,8),pinky=(14,16,10)); K=[(-9,gz(tip)),(2.0,gz(tip)),(2.9,halt),(6.9,halt),(7.7,gz(spur,(.92,.30,-.02))),(9.9,gz(spur,(.92,.30,-.16))),(10.9,halt),(15.0,halt),(15.55,gz(pu('k3'),(.90,.28,-.28))),(15.95,gz(pu('k3'),(.90,.28,-.28))),(16.12,gz((pu('k3',ab_)+pu('k4',ab_))/2,(.90,.28,-.24))),(16.32,gz(pu('k4'),(.92,.28,-.14))),(16.62,gz(pu('k4'),(.92,.28,-.14))),(16.80,gz((pu('k4',ab_)+pu('k5',ab_))/2,(.92,.28,-.08))),(17.02,gz(pu('k5'),(.93,.28,.0))),(18.0,gz(pu('k5'),(.93,.28,.0))),(19.6,gz(pu('k5',.02),(.93,.28,.05))),(20.7,halt),(28.0,halt),(28.9,gz(pu('auge0',.075),(.80,.34,.20))),(30.6,gz(pu('auge0',.085),(.80,.34,.20))),(31.5,halt),(33.3,halt),(34.5,gz(ag,(.90,.34,.14))),(37.5,gz(ag,(.92,.34,.0))),(38.3,gz(pu('auge2',.03),(.90,.34,.06))),(41.4,gz(pu('auge2',.10),(.74,.36,.18))),(43.0,'seh'),(46.6,'seh'),(47.45,'rueck'),(50.9,'rueck'),(52.2,'wange'),(59.9,'wange'),(61.2,gz(pu('stirn',.16),(.70,.36,.50))),(62.9,gz(pu('stirn',.03),(.80,.34,.24))),(DAUER-.05,gz(tip)),(DAUER+9,gz(tip))]
+        tip=pu('stirn',.0040-.002*an_aus(t,.1,.3,.5,.9)); na=lambda u: (pu('n0').lerp(pu('n1'),u*2) if u<.5 else pu('n1').lerp(pu('n2'),u*2-1)); spur=na(th(t,8.0,9.7)*.96); e0,e1,e2=pu('auge0',.003),pu('auge1',.022),pu('auge2',.003); v=.5*th(t,35.55,36.05)+.5*th(t,36.0,36.5); ag=(e0.lerp(e1,v*2) if v<.5 else e1.lerp(e2,v*2-1))
+        flach=dict(index=(10,12,8),middle=(8,12,8),ring=(10,14,8),pinky=(14,16,10)); K=[(-9,gz(tip)),(2.0,gz(tip)),(2.9,halt),(6.9,halt),(7.7,gz(spur,(.92,.30,-.02))),(9.9,gz(spur,(.92,.30,-.16))),(10.9,halt),(15.0,halt),(15.55,gz(pu('k3'),(.90,.28,-.28))),(15.95,gz(pu('k3'),(.90,.28,-.28))),(16.12,gz((pu('k3',ab_)+pu('k4',ab_))/2,(.90,.28,-.24))),(16.32,gz(pu('k4'),(.92,.28,-.14))),(16.62,gz(pu('k4'),(.92,.28,-.14))),(16.80,gz((pu('k4',ab_)+pu('k5',ab_))/2,(.92,.28,-.08))),(17.02,gz(pu('k5'),(.93,.28,.0))),(18.0,gz(pu('k5'),(.93,.28,.0))),(19.6,gz(pu('k5',.02),(.93,.28,.05))),(20.7,halt),(28.0,halt),(28.9,gz(pu('auge0',.075),(.80,.34,.20))),(30.6,gz(pu('auge0',.085),(.80,.34,.20))),(31.5,halt),(33.3,halt),(34.5,gz(ag,(.90,.34,.14))),(35.6,gz(ag,(.90,.34,.10))),(36.5,gz(ag,(.88,.34,.30))),(38.0,gz(ag,(.88,.34,.30))),(38.8,gz(pu('auge2',.022),(.88,.34,.30))),(41.4,gz(pu('auge2',.07),(.80,.36,.34))),(43.0,'seh'),(46.6,'seh'),(47.45,'rueck'),(50.9,'rueck'),(52.2,'wange'),(59.9,'wange'),(61.2,gz(pu('stirn',.16),(.70,.36,.50))),(62.9,gz(pu('stirn',.03),(.80,.34,.24))),(DAUER-.05,gz(tip)),(DAUER+9,gz(tip))]
         seh=(Vector((.05,-.28,1.28))+Vector((.006*math.sin(t*9),0,.006*math.sin(t*8)))*th(t,43,44),Vector((-.62,-.70,.30)),Vector((-.05,-.12,1.)),Vector((-.2,-.5,-1)),dict(index=(16,18,10),middle=(14,18,10),ring=(18,20,12),pinky=(22,22,14)),(6,8,6)); rue=(Vector((-.035,-.33,1.09)),Vector((-.55,-.40,.75)),Vector((.45,.15,.85)),Vector((-.3,-.6,-1)),dict(index=(30,36,20),middle=(34,40,24),ring=(38,44,26),pinky=(40,46,28)),(16,18,14))
-        wn=s.nor('wange'); wan=(s.pkt('wange',-.014),Vector((-.10,.72,.62)),Vector((.42,-.10,.90)),Vector((-.2,-.6,-1)),dict(index=(6,10,8),middle=(8,12,8),ring=(10,14,10),pinky=(12,16,12)),(4,6,6)); W={'seh':seh,'rueck':rue,'wange':wan}
+        hv=lambda *v: s.H.richt('head',v).normalized(); wan=(s.pkt('wangs',0.),hv(.0,-.72,.69),hv(.10,.69,.72),Vector((-.2,-.6,-1)),dict(index=(2,5,4),middle=(3,6,4),ring=(4,7,5),pinky=(5,8,6)),(2,6,5)); W={'seh':seh,'rueck':rue,'wange':wan}
         i=max(j for j,h in enumerate(K) if h[0]<=t); j=min(i+1,len(K)-1); q=th(t,K[i][0],K[j][0]) if j>i else 1.; A,B=K[i][1],K[j][1]; s.griffart=A if isinstance(A,str) else '-'
         def setz(g):
             if isinstance(g,str): o,a,f,po,e,d=W[g]; hw(m,'r',o,a,f,po,(40,50,30),d,each=e)
             else: o,a,f,po,e,d=g; zeig(m,'r',o,a,f,po,e,d)
             return p.P['hand_r'].copy(),a,f,po,e,d
         if isinstance(A,str) or isinstance(B,str):                  # Handgelenk und Richtung zwischen zwei verschiedenen Griffen mischen
-            a,b=setz(A),setz(B); w=a[0].lerp(b[0],q)+m.Ri@Vector((-.03,-.05,.03))*math.sin(math.pi*q)*(A!=B); ax,f_=rot3(a[1],b[1],q),rot3(a[2],b[2],q); po=mix3(a[3],b[3],q); e={k:mix(a[4][k],b[4][k],q) for k in a[4]}; d=mix(a[5],b[5],q); p.ik('upperarm_r','lowerarm_r',w,m.Ri@po); p.hand('r',m.Ri@ax,m.Ri@f_); p.curl('r',(40,50,30),d,each=e)
+            a,b=setz(A),setz(B); w=a[0].lerp(b[0],q)+m.Ri@(Vector((-.035,-.07,-.12)) if B=='wange' else Vector((-.03,-.05,.03)))*math.sin(math.pi*q)*(A!=B); ax,f_=rot3(a[1],b[1],q),rot3(a[2],b[2],q); po=mix3(a[3],b[3],q); e={k:mix(a[4][k],b[4][k],q) for k in a[4]}; d=mix(a[5],b[5],q); p.ik('upperarm_r','lowerarm_r',w,m.Ri@po); p.hand('r',m.Ri@ax,m.Ri@f_); p.curl('r',(40,50,30),d,each=e,spread=6*((A=='wange')*(1-q)+(B=='wange')*q)); daumen(p,'r',d[0])
         else: setz((A[0].lerp(B[0],q),rot3(A[1],B[1],q),rot3(A[2],B[2],q),A[3],{k:mix(A[4][k],B[4][k],q) for k in A[4]},mix(A[5],B[5],q)))
         # linke Hand haelt die Verbandsrolle im Schoss
         lo=m.M@Vector((.10+.01*at*.3,-.255,1.10)); la=m.R@Vector((.15,-.25,.95)); hw(m,'l',lo,la,m.R@Vector((-.75,-.55,.05)),m.R@Vector((.9,.3,-.6)),(50,62,38),(26,30,26)); m.p.apply(); m.rig.matrix_world=m.M; RM=(Vector((0,0,1)).rotation_difference(la)).to_matrix().to_4x4(); RM.translation=lo; s.rol.matrix_world=RM
@@ -163,18 +178,18 @@ class Film:
         offen=((10,14,10),(6,8,8)); ob=lambda k,s_: (k+Vector((0,0,.078+.036))-f*.0,-s_*seit*.75+f*.35*0+Vector((0,0,.0))+f*.25,f*.85+Vector((0,0,-.42))+s_*seit*.10,s_*seit*.9-f*.2+Vector((0,0,-.3)),(26,32,20),(10,12,10))
         r=ob(knie_r,-1); hw(m,'r',*r[:4],tuple(mix(r[4],(66,80,50),faust)),tuple(mix(r[5],(30,34,36),faust)))
         l=ob(knie_l,1); hoch=an_aus(t,20.5,21.7,27.4,28.6); pa=(Vector((.145,-.40,1.02+.012*math.sin(t*1.3))),Vector((.55,-.80,.10)),Vector((-.93,-.28,.20)),Vector((.3,-.6,-1.)),(8+14*th(t,27.,27.6),12+16*th(t,27.,27.6),8),(4,6,4)); pa=(Vector((.155,-.42,1.00+.010*math.sin(t*1.3))),Vector((-.02,-.83,-.56)),Vector((-.985,-.08,.14)),pa[3],pa[4],pa[5])
-        hm_=M.w('hand_r'); el=M.w('lowerarm_r'); ua=(hm_-el).normalized(); gr=an_aus(t,47.35,47.8,59.4,60.1); o=hm_-ua*.040; gf=(o,ua*1.,Vector((.1,.95,.30)),Vector((.4,-.6,-1)),(62,72,42),(34,34,30))
+        hm_=M.w('hand_r'); el=M.w('lowerarm_r'); ua=(hm_-el).normalized(); gr=an_aus(t,47.35,47.8,59.4,60.1); o=hm_-ua*(.040+.030*th(t,51,52.2)); gf=(o,ua*1.,Vector((-.35,-.90,.20)),Vector((.5,.1,-1)),(54,62,36),(30,30,26))
         g=l
         for q,z in((hoch,pa),(gr,gf)):
             if q>0: g=(mix3(g[0],z[0],q)+Vector((0,-.05,.05))*math.sin(math.pi*q),rot3(g[1],z[1],q),rot3(g[2],z[2],q),mix3(g[3],z[3],q),tuple(mix(tuple(g[4]),z[4],q)),tuple(mix(tuple(g[5]),z[5],q)))
         hw(m,'l',*g); p.apply(); m.rig.matrix_world=m.M
     def held_gesicht(s,t):
-        of,br=mund('H',t); sanft=an_aus(t,51.8,52.8,DAUER-1.5,DAUER)+.5*an_aus(t,21,22,27,28.3); weh=an_aus(t,31,32,37.5,38.5); zuck=nach(t,.32,.45)*(t>.30); zu=max(lid(t,(2.7,6.8,10.4,14.2,20.9,25.9,29.8,32.6,33.05,37.9,42.0,46.8,50.6,56.0,58.6)),.55*zuck); streich=an_aus(t,35.5,35.9,37.2,37.7); palme=th(t,51.7,52.2)*(1-th(t,60.,60.6)); schl=an_aus(t,59.7,60.5,62.7,63.3); au_=max(-.030,min(.030,s.H.aug*.00082)); b_=(round(au_+.004*ruhe(t*1.6,21)+.012*weh*(1-th(t,32.8,33.6)),3),round(-.006*weh*(1-th(t,32.8,33.6)),3)); ol=max(.03,min(1-zu,1-streich,1-.97*palme,1-.97*schl)); or_=max(.03,min(1-zu-.15*sanft,1-.97*schl))
+        of,br=mund('H',t); sanft=an_aus(t,51.8,52.8,DAUER-1.5,DAUER)+.5*an_aus(t,21,22,27,28.3); weh=an_aus(t,31,32,37.5,38.5); zuck=nach(t,.32,.45)*(t>.30); zu=max(lid(t,(2.7,6.8,10.4,14.2,20.9,25.9,29.8,32.6,33.05,37.9,42.0,46.8,50.6,56.0,58.6)),.55*zuck); streich=an_aus(t,35.5,35.9,37.2,37.7); palme=th(t,51.7,52.2)*(1-th(t,60.,60.6)); schl=an_aus(t,59.7,60.5,62.7,63.3); au_=max(-.030,min(.030,s.H.aug*.00082)); b_=(round(au_+.004*ruhe(t*1.6,21)+.012*weh*(1-th(t,32.8,33.6)),3),round(-.006*weh*(1-th(t,32.8,33.6)),3)); ol=max(.03,min(1-zu,1-.25*streich,1-.22*palme,1-.97*schl)); or_=max(.03,min(1-zu-.15*sanft,1-.97*schl))
         P=np.array([(-.050,.149),(-.026,.1510),(0,.1498),(.026,.1510),(.050,.149)]); P[:,0]*=br; P[[0,-1],1]+=.005*sanft-.003*weh; bl=max(0.,min(1,(t-47.9)/2.2))
         if bl>0 and t<DAUER-.9:
             a_=1-th(t,61.8,62.6)
             def blut(F):
-                W=GZ.weich([(.176,.384),(.170,.350),(.178,.312),(.174,.286),(.181,.258),(.178,.225)],48); m_=max(4,int(48*bl)); w_=[.0118*(1-.30*i/48)*(1+.18*math.sin(i*.55))+(.0072*math.exp(-((i-m_+5)/3.6)**2)) for i in range(m_)]; F.strich(W[:m_],[q*1.45 for q in w_],'#3a0610',.9*a_); F.strich(W[:m_],w_,'#c9141f',a_); F.strich([(p[0]-.0025,p[1]) for p in W[:m_]],[q*.28 for q in w_],'#ff7a63',.8*a_)
+                W=GZ.weich([(.146,.398),(.132,.360),(.136,.315),(.122,.258),(.120,.225)],48); m_=max(4,int(48*bl)); w_=[.0085*(1-.30*i/48)*(1+.18*math.sin(i*.55))+(.0050*math.exp(-((i-m_+5)/3.6)**2)) for i in range(m_)]; F.strich(W[:m_],[q*1.45 for q in w_],'#3a0610',.9*a_); F.strich(W[:m_],w_,'#c9141f',a_); F.strich([(p[0]-.0025,p[1]) for p in W[:m_]],[q*.28 for q in w_],'#ff7a63',.8*a_)
             NA.EXTRA[:]=[blut]
         else: NA.EXTRA[:]=[]
         k=dict(o=(round(ol,2),round(or_,2)),runter=round(.10+.25*zuck-.45*sanft-.35*weh,2),brauehoch=round(.10+.35*weh+.3*sanft,2),hoch=round(.35*sanft,2),blick=b_,mundart=dict(P=tuple(map(tuple,P.round(4))),offen=round(of*.95,3) if of>.004 else 0,rund=.62,zahn=.35)); q=repr(sorted(k.items()))+f'{round(bl,2)}'
@@ -209,8 +224,11 @@ class Film:
                 N_.append((P_,F_))
             Q_=N_
         M=NS.umriss(Q_,L,RY); J=s.gelenke(); Ls=[]; bl=0; B=None
+        gh=an_aus(t,28.15,28.75,41.25,42.35)
+        if gh>0: Mg=s.greif(s.punkte(s.umr[1]),J,L,t)
         # Ungeheuer
         K=float(s.kurve_m(t)[0]); horn=float(s.kurve_h(t)[0]); mo=mund('M',t)[0]*an_aus(t,42.5,43.3,46,47)/.05; M,au=NS.ungeheuer(M,J,K,horn,t,min(1,mo)+.25*an_aus(t,41.5,42.3,46.,47.5),None,fr_)
+        if gh>0: M=NS.morph(M,Mg,gh); au=None if gh>.4 else au
         k1=an_aus(t,2.75,3.45,6.55,7.15)
         if k1>0: hi,mi,vo,fr,bl=NS.sturm(t-3.0); V_=np.maximum(vo,fr); Ls+=[(hi,(.66,.60,.66),.8*k1),(mi,(.36,.30,.42),k1)]; H=NS.morph(H,V_,k1); B=NS.blitz(NS.leer(),t) if bl>.03 else None
         k2=an_aus(t,10.25,11.0,14.35,15.1)
@@ -227,6 +245,19 @@ class Film:
         if B is not None: bw=min(1.,bl*2.5); T=T*(1-(B/255.*bw)[...,None])+np.float32((6.,15.,24.))*(B/255.*bw)[...,None]
         s.T_=T.astype(np.float32)*(1+.55*bl); s.S.setze(t if t<DAUER-1.2 else t,s.T_,.98*s.fl)
         if t>DAUER-1.2: a=segelform(s.S.U,s.S.V,t); b=segelform(s.S.U,s.S.V,t-DAUER); q=th(t,DAUER-1.2,DAUER); netz(s.S.o,np.stack([a[i]*(1-q)+b[i]*q for i in range(3)],1))
+    def greif(s,Q,J,L,t):
+        """Maras Schatten ohne ihren echten Arm, etwas zurueckgelehnt; dafuer greift eine zu lange Hand nach dem Schattengesicht"""
+        p=s.M_.p; A=[np.array(s.M_.M@v) for v in(p.P['upperarm_r'],p.P['lowerarm_r'],p.P['hand_r'],p.tail('middle_03_r'))]; N_=[]
+        for (P,F),(o,_) in zip(Q,s.umr[1]):
+            if 'Haare' not in o.name:
+                c=P[F].mean(1); w=np.zeros(len(c),bool)
+                for i in range(3): a,d=A[i],A[i+1]-A[i]; u=((c-a)@d)/(d@d); uc=np.clip(u,0,1.25 if i==2 else 1); w|=(np.linalg.norm(c-a-uc[:,None]*d,axis=1)<(.115 if i==0 else .09))&((i>0)|(u>.25))
+                F=F[~w]
+            N_.append((P,F))
+        import cv2; du=-.30*(1-th(t,39.3,41.2)); f=lambda q: np.array((q[0]+du,q[1])); M=NS.umriss(N_,L,RY); M=cv2.warpAffine(M,np.float32([[1,0,du*NS.PX],[0,1,0]]),(NS.BW,NS.BH)); J={k:(v if k in('r','finger_r') else f(v)) for k,v in J.items()}
+        K=float(s.kurve_m(t)[0]); M,_=NS.ungeheuer(M,J,K,0.,t,0.,None,0.,arm=False)
+        ge=NS.wurf(np.array(s.H.haut('head',(0,-.15,1.79))),L,RY); ge[0]=min(ge[0],.44); nah=float(s.kurve_g(t)[0]); return NS.greifhand(M,J['kopf']+np.array((-.10,-.62)),ge,nah,t,J['r'])
+    kurve_g=staticmethod(Kurve([(28,0.),(29,.25),(31,.45),(34,.62),(35.2,.75),(37.5,.95),(39,1.),(41.2,.9),(43,.9)]))
     kurve_m=staticmethod(Kurve([(0,0.),(6.8,.0),(7.8,.06),(15,.08),(17,.10),(27.9,.12),(28.5,.24),(31,.30),(34.5,.42),(37.6,.55),(40.,.80),(42.2,1.),(54.8,1.),(56.6,.72),(58.3,.24),(59.6,.0),(DAUER,.0)]))
     kurve_h=staticmethod(Kurve([(0,.34),(1.55,.34),(1.9,.0),(56,0.),(57.5,.34),(DAUER,.34)]))
     def leute(s,H,M,t,k):
@@ -247,6 +278,7 @@ class Film:
         for k in range(int(DAUER*30)+2): t=min(k/30.,DAUER); s.held_rumpf(t); s.mara_(t); R.append(np.array(s.dh))
         np.save(WD+'/n_haare.npy',np.array(R)); s.DT=np.array(R); return len(R)
     def dinge(s,t):
+        s.zipfel(); m_=bpy.data.objects['Mara_Aermel'].modifiers['Zipfel']; m_.show_render=m_.show_viewport=t>28.2
         for i,e in enumerate(s.R['haeng']): e.rotation_euler=(.05*rund(lambda u: math.sin(u*1.3+i*1.7))(t),.06*rund(lambda u: math.sin(u*1.05+i))(t),0)
         # Haare
         D=s.dh; n=np.array(s.m.rig.data.bones['head'].head_local); 

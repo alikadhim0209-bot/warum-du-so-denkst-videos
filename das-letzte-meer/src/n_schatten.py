@@ -110,7 +110,14 @@ def hoerner(M,k,kopf,r,gr=1.,v=255):
     if k<=.01: return M
     for s in(-1,1): h=r*(.5+2.5*k)*gr; b=np.array((kopf[0]+s*r*.52,kopf[1]+r*.66)); P=[b-(s*.02,.10*r),b+(s*h*.30,h*.24),b+(s*h*.46,h*.62),b+(s*h*.30,h*1.0)]; zug(M,P,[r*(.16+.16*k),r*(.13+.13*k),r*.09*(.6+k*.6),.002],v,30)
     return M
-def ungeheuer(H,J,k,horn,t,maulauf=0.,gross=None,frei=0.):
+def greifhand(M,schulter,ziel,nah,t,r,v=255):
+    """zu lange Hand mit spitzen, gespreizten Fingern, die sich zum Schattengesicht streckt (nah 0..1)"""
+    z=np.asarray(ziel,float); h=z+np.array((-.80+.22*nah,.17+.02*math.sin(t*1.3))); s_=np.asarray(schulter,float); el=(s_+h)/2+np.array((.02,-.10)); zug(M,[s_,el,h],[r*.50,r*.34,r*.17],v)
+    d=z+np.array((0,-.02))-h; d/=np.linalg.norm(d); n=np.array((-d[1],d[0])); pm=h+d*.10; poly(M,glatt([h+n*r*.17,pm+n*.085,h+d*.19+n*.088,h+d*.215,h+d*.19-n*.088,pm-n*.085,h-n*r*.17,h+n*r*.17],40),v)
+    for i,(q,w,L_) in enumerate(((.078,27,.42),(.028,10,.49),(-.026,-7,.47),(-.076,-25,.38))):        # vier Finger, oben beginnend
+        w=math.radians(w+2.5*math.sin(t*1.9+i*1.3)); a=h+d*.17+n*q; kr=math.radians(-20+6*math.sin(t*1.5+i)); u0=dreh(d[None],w)[0]; u1=dreh(d[None],w+kr*.8)[0]; u2=dreh(d[None],w+kr*2.0)[0]; b=a+u0*L_*.42; c=b+u1*L_*.32; e=c+u2*L_*.34; zug(M,[a,b,c,e],[.031,.027,.029,.021,.022,.012,.001],v,46)
+    w=math.radians(-62); a=h+d*.05-n*.055; u0=dreh(d[None],w)[0]; u1=dreh(d[None],w+.75)[0]; zug(M,[a,a+u0*.15,a+u0*.17+u1*.17],[.036,.028,.022,.001],v,30); return M
+def ungeheuer(H,J,k,horn,t,maulauf=0.,gross=None,frei=0.,arm=True):
     """H: Umriss von Mara, J: Gelenke (Schattenebene) kopf,hals,schulter_r,schulter_l,ell_r,hand_r,finger_r[4..5x(grund,spitze)],becken; k 0..1"""
     if k<=.004 and horn<=.01: return H,None
     g=gross if gross is not None else 1+.52*sst(.35,1.,k); ba=np.array(J['becken'])+(0,-.5); f=lambda p: ba+(np.asarray(p,float)-ba)*g
@@ -122,9 +129,9 @@ def ungeheuer(H,J,k,horn,t,maulauf=0.,gross=None,frei=0.):
         mi=(sr+sl)/2; zug(M,[sl+(-.25*s_,.05),mi+(0,.34*s_*at),sr+(.05,.08)],[r*.6*s_+.01,r*1.0*s_+.01,r*.6*s_+.01]); zug(M,[mi+(0,.1),mi+(0,-.7),f(J['becken'])],[r*1.15*s_+.01,r*1.25*s_+.01,r*1.1*s_+.01])
         for i in range(9): a=math.radians(205-i*22+4*math.sin(t*1.3+i)); q=mi+np.array((math.cos(a)*.52,math.sin(a)*.42+.06))*(.6+.5*s_); d=np.array((math.cos(a),math.sin(a)+.35)); zug(M,[q*1.,q+d*.16*s_,q+d*(.34+.08*(i%2))*s_+(0,.05*s_)],[.09*s_+.004,.05*s_+.003,.002],255,14)      # Stacheln
     e,ha=f(J['ell_r']),f(J['hand_r']); h0=ha.copy(); e=e*(1-frei)+(sr+r*np.array((1.60,-.10)))*frei; ha=ha*(1-frei)+(ko+r*np.array((2.85,.42+.06*math.sin(t*1.9))))*frei; vs=ha-h0; ar=(ha-e)/(np.linalg.norm(ha-e)+1e-6)
-    zug(M,[sr,e,ha],[r*(.25+.35*s_),r*(.2+.22*s_),r*(.16+.16*s_)]) if k>.25 else 0
+    zug(M,[sr,e,ha],[r*(.25+.35*s_),r*(.2+.22*s_),r*(.16+.16*s_)]) if k>.25 and arm else 0
     l_=sst(.02,1.,k)
-    for i,(a,b) in enumerate(J['finger_r']):                         # Krallen wachsen aus den Fingerspitzen weiter
+    for i,(a,b) in enumerate(J['finger_r'] if arm else ()):                         # Krallen wachsen aus den Fingerspitzen weiter
         a,b=f(a)+vs,f(b)+vs; d=(b-a); n=np.linalg.norm(d)+1e-6; d/=n
         if frei>0: fa=dreh(ar[None],math.radians((-58,-26,-5,16,36)[i]+5*math.sin(t*1.7+i)))[0]; d=d*(1-frei)+fa*frei; d/=np.linalg.norm(d)+1e-6; a=a*(1-frei)+(ha+fa*.05)*frei; b=b*(1-frei)+(ha+fa*(.17 if i else .12))*frei
         w=np.array((d[1],-d[0]))*(1 if d[0]>0 else -1); L_=(.10+.62*l_)*l_*(1. if i not in(0,4) else .8)*g*(1-.12*frei); zug(M,[a,b,b+d*L_*.5+(0,.02*l_),b+d*L_+w*L_*.16],[.030+.035*s_,.026+.030*s_,.017+.016*l_,.002],255,22)
