@@ -1,4 +1,6 @@
 # Fehlende Fotos für „Anna Anderson“ (wichtigste zuerst)
+
+**Erledigt am 02.01.2027: alle 23 Fotos sind da, nichts mehr nötig.** Die Liste unten bleibt nur als Nachweis der Links und Lizenzen.
 Bitte „Originaldatei“ oder die Größe um 1920 px speichern. Ablage: `bilder/<name>.jpg`.
 
 | Nr. | name | Link | Lizenz (laut Commons) | kommt vor |

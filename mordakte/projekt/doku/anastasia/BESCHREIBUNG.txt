@@ -1,13 +1,26 @@
 TITEL:
 War sie die TOTE Zarentochter? | Der Fall Anna Anderson
 
+(Variante mit Zahl, Fall-Name steht im Bild: 32 Jahre vor Gericht: War sie die TOTE Zarentochter?)
+
 BESCHREIBUNG:
 #AnnaAnderson #Anastasia #TrueCrimeDeutsch #Mordakte #Doku
 
 Berlin, Februar 1920: Ein Polizist rettet eine junge Frau aus dem Landwehrkanal. Sie hat keine Papiere und sagt ihren Namen nicht. Zwei Jahre später sind Menschen überzeugt, dass sie eine Tochter des letzten Zaren ist. Eine, die eigentlich tot sein müsste. Prinzessinnen streiten um sie, Gerichte brauchen 32 Jahre. Wer war sie wirklich?
 
 KAPITEL
-@KAPITEL@
+0:00 Die Frau ohne Namen
+0:43 Fräulein Unbekannt
+1:36 Juli 1918
+2:25 Zu klein
+3:55 Die Füße
+5:25 Der andere Name
+6:43 Die lustigen Tiere
+7:57 Der Schlag auf den Tisch
+8:53 32 Jahre vor Gericht
+10:22 Die alte Frau am Fenster
+11:16 Zwei fehlen
+12:07 Der Name
 
 WICHTIG
 Alle Szenen mit Figuren sind nachgestellt. Gesichter in den 3D-Szenen sind frei erfunden. Die Streifenbilder im Labor sind vereinfachte Schaubilder, keine echten Messwerte. Was nur eine Person erzählt hat oder umstritten ist, wird im Film so benannt.
@@ -20,7 +33,29 @@ QUELLEN
 Wikipedia (de, en) zu Anna Anderson und den beteiligten Personen. Bundesgerichtshof, Urteil vom 17. Februar 1970, III ZR 139/67. Gill u. a., Nature Genetics 9 (1995). Coble u. a., PLOS ONE 4(3), e4838 (2009). R. K. Massie, The Romanovs: The Final Chapter. The Daily Progress und Cvillepedia (Charlottesville). Irish Times. Skeptical Inquirer 2024. Gegenstimme: Peter Kurth.
 
 BILDER
-@BILDER@
+Die Unbekannte: Anstalt Dalldorf 1920, gemeinfrei
+Vergleich Anderson und Anastasia: Vergleich von Pierre Gilliard, gemeinfrei
+Die vier Zarentöchter: Boasson & Eggler 1914, gemeinfrei
+Anstalt Dalldorf: F. Albert Schwartz 1885, gemeinfrei
+Fotos für die Suche: Anstalt Dalldorf 1920, gemeinfrei
+Die Zarenfamilie: Boasson & Eggler 1913, gemeinfrei
+Ipatjew-Haus: Ipatjew-Haus, Urheber unbekannt, gemeinfrei
+Auf der Zarenjacht: Familienalbum Romanow 1912, gemeinfrei
+Die Unbekannte 1922: Urheber unbekannt 1922, gemeinfrei
+Irene von Preußen: Bain News Service, gemeinfrei
+Pierre Gilliard: Familienalbum Romanow, gemeinfrei
+Großfürstin Olga: Bain News Service, gemeinfrei
+Ernst Ludwig von Hessen: Urheber unbekannt 1912, gemeinfrei
+Kloster Seeon: Schmidti, CC BY-SA 3.0
+Ziviljustizgebäude Hamburg: Claus-Joachim Dickow, CC BY-SA 3.0
+Großfürstin Anastasia: Boissonnas & Eggler 1914, gemeinfrei
+Unterstützer in den USA: Rey Berry 1968, gemeinfrei
+Anna Anderson und Jack Manahan: Rey Berry 1969, gemeinfrei
+Anna Anderson in Virginia: Boyce Loving 1968, gemeinfrei
+Porträt vor 1920: Urheber unbekannt 1913, gemeinfrei
+Ganzes Bild vor 1920: Urheber unbekannt, gemeinfrei
+Grab in Seeon: Alantope, CC BY-SA 3.0 de
+Sergei Rachmaninow: Kubey-Rembrandt Studios 1921, gemeinfrei
 Über Wikimedia Commons, teils zugeschnitten
 
 Stimme: KI-Stimme (ElevenLabs). Geräusche und Musik: KI-generiert mit ElevenLabs.

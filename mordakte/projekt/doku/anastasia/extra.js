@@ -18,7 +18,7 @@ export const reg=(S,C)=>{alt(S,C);const pc=S.pc,fo=S.foto;
  const schnitt=(f,q)=>{const k=f+'|'+(q.z||1.3)+(q.x??.5)+(q.y??.2);if(!teil[k]){const im=IMG[f],z=q.z||1.3,w=im.width/z,h=im.height/z,c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,(im.width-w)*(q.x??.5),(im.height-h)*(q.y??.2),w,h,0,0,w,h);c.q=im.q;IMG[k]=c;teil[k]=1}return k};
  // Seitliche Fahrt ueber ein Foto: dx statt Groesser-werden
  const fahrt=(o,K)=>K&&K[0]==='side'&&o.voll?{...o,z:Math.max(o.z||0,1.16),zz:.015,dx:.42*K[1]}:{...o,zz:Math.max(o.zz??.1,.08)};
- S.foto=(g,t,d,p)=>{const K=p.kb||[];const i=welche(t,p);if(i<0){const A=art(p.f);return fo(g,t,d,fahrt({...p,z:undefined,...A,...(p.z>1&&!A.voll?{f:schnitt(p.f,p)}:p.z>1?{z:p.z}:{})},K[0]))}const n=p.kk[i],f=n.f||p.f,A=art(f),q={...p,z:undefined,...n,...A,f};if(f!==p.f&&n.c===undefined)q.c=q.c2=null;if(!A.voll){q.f=schnitt(f,n);q.z=q.x=q.y=undefined}fo(g,t-p.z[i]+(q.c===p.c&&q.c?9:0),Math.max(d-p.z[i],.1),fahrt({...q,zz:n.zz??.1},K[i+1]))};
+ S.foto=(g,t,d,p)=>{const K=p.kb||[];const i=welche(t,p);if(i<0){const A=art(p.f);if(Array.isArray(p.z))p={...p,z:undefined};return fo(g,t,d,fahrt({...p,z:undefined,...A,...(p.z>1&&!A.voll?{f:schnitt(p.f,p)}:p.z>1?{z:p.z}:{})},K[0]))}const n=p.kk[i],f=n.f||p.f,A=art(f),q={...p,z:undefined,...n,...A,f};if(f!==p.f&&n.c===undefined)q.c=q.c2=null;if(!A.voll){q.f=schnitt(f,n);q.z=q.x=q.y=undefined}fo(g,t-p.z[i]+(q.c===p.c&&q.c?9:0),Math.max(d-p.z[i],.1),fahrt({...q,zz:n.zz??.1},K[i+1]))};
  const text=CanvasRenderingContext2D.prototype.fillText;
  S.pc=(g,t,d,p)=>{g.fillText=function(s,...a){return text.call(this,s==='NACHGESTELLTE SZENE'?'REKONSTRUKTION':s,...a)};try{pc(g,t,d,p)}finally{delete g.fillText}};
 };

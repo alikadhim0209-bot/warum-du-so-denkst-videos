@@ -1,3 +1,9 @@
+// FÜNF-PUNKTE-PRÜFUNG (zentrale/viral.md)
+// 1 Beweis: eigenes Mordakte-Muster „16 Minuten, 4 Tote“ (lang, 2.830 Aufrufe): belegte Zahl + Widerspruch. Hier: 32 Jahre vor Gericht, 0 Papiere.
+// 2 Ein Satz: Eine Frau ohne Namen sagt, sie sei die ermordete Zarentochter. Stimmt das?
+// 3 Sekunde 0-3: Polizist fragt nach dem Namen, sie schweigt. Schrift ab Bild 1: SIE SAGT KEINEN NAMEN.
+// 4 Wendung: Die Schwester mit der Faust auf dem Tisch hatte recht, und der Bruder wusste es wohl.
+// 5 Allein stark: ja, braucht keinen Teil davor oder danach.
 // Anna Anderson. Stimme: Vincent Crowe, v3. Zeiten werden geschätzt (plan_bau.py), "ov" = Einblendung über der Szene, a/b in Sekunden ab Szenenbeginn.
 ## kalt | - | c
 @3d {"f":"kanal","m":"frage","dd":9,"l":"BERLIN, FEBRUAR 1920","amb":"regen","ov":[{"typ":"haken","z":["SIE SAGT","KEINEN NAMEN"],"a":0.1,"b":3.9,"y":730,"s":112}]}
@@ -14,8 +20,8 @@
 ## dalldorf | Fräulein Unbekannt | b
 @3d {"f":"klinik","m":"still","ab":2.6,"dd":16,"l":"ANSTALT DALLDORF, BERLIN","amb":"raum"}
 [calm, curious] Die Ärzte bringen sie in die Anstalt Dalldorf, im Norden von Berlin. Auf ihrer Akte steht: Fräulein Unbekannt.
-@foto {"f":"klinikfoto","c":"Die Anstalt Dalldorf","c2":"heute: Karl-Bonhoeffer-Nervenklinik, Berlin","zz":0.1,"kk":[{"z":1.35,"x":0.35}]}
-[calm] Dort bleibt sie etwa zwei Jahre. ^Sie hat Narben. Sie spricht Deutsch, aber mit einem Akzent, den keiner genau einordnen kann.
+@foto {"f":"klinikfoto","c":"Die Anstalt Dalldorf","c2":"1885","zz":0.1,"kk":[{"z":1.35,"x":0.35}]}
+[calm] Dort bleibt sie etwa zwei Jahre. ^Sie hat Narben. Sie spricht Deutsch, aber mit einem Akzent. Das Personal hält ihn für RUSSISCH.
 @foto {"f":"mug1920","c":"Fotos für die Suche","c2":"Anstalt Dalldorf, 1920","zz":0.16,"kk":[{"f":"anna1920","z":1.25}]}
 [tense] Man fotografiert sie, man fragt überall nach. ^Und niemand meldet sich. NIEMAND vermisst diese Frau. So sieht es jedenfalls aus.
 @3d {"f":"klinik","m":"heft","dd":13,"l":"ANFANG 1922","amb":"raum","kk":[{"f": "otma1914", "z": 1.15}, {"w": -16, "n": 0.62}]}
@@ -34,14 +40,14 @@
 ## baronin | Zu klein | b
 @3d {"f":"klinik","m":"baronin","dd":15,"l":"ANSTALT DALLDORF, 1922","amb":"raum","kk":[{"w":14,"n":0.9},{"w":-14,"n":0.7}]}
 [curious] Die Nachricht erreicht russische Flüchtlinge in Berlin. ^Und dann kommt eine Frau, die es wissen muss: Baronin Buxhoeveden. ^Sie war Hofdame der Zarin. Sie hat Tatjana jahrelang gesehen.
-@foto {"f":"standart","c":"Die Baronin mit den Zarentöchtern","c2":"Auf der Zarenjacht, 1912","zz":0.1}
+@foto {"f":"standart","c":"Die Baronin mit den Zarentöchtern","c2":"Auf der Zarenjacht, 1912","zz":0.1,"y":0.1}
 [calm] Hier ist sie auf der Jacht des Zaren, zusammen mit den Mädchen.
 @3d {"f":"klinik","m":"baronin","ab":8,"dd":16,"amb":"raum","ov":[{"typ":"haken","z":["ZU KLEIN"],"a":"ZU","b":12,"y":420,"s":170}],"kk":[{"w":18,"n":0.72}]}
 [tense] Die Unbekannte sagt kein Wort. ^Die Baronin sieht genau hin, und ihr Urteil ist hart: Für Tatjana ist sie viel ZU KLEIN. [flat] Das ist keine Zarentochter.
-@foto {"f":"anna1922","c":"Die Unbekannte","c2":"1922","zz":0.16,"kk":[{"f":"otma1914","z":1.5,"x":0.9,"c":"Die Kleinste: Anastasia","c2":"1914, rechts im Bild"}]}
+@foto {"f":"anna1922","c":"Die Unbekannte","c2":"1922","zz":0.16,"kk":[{"f":"anastasia","c":"Großfürstin Anastasia","c2":"1914"}]}
 [building] Damit wäre die Geschichte eigentlich zu Ende. Aber jetzt passiert etwas Seltsames. [surprised] ^Statt aufzugeben, sagen ihre Unterstützer: Gut, dann ist sie eben eine ANDERE. Die Kleinste der Schwestern. Anastasia.
-@3d {"f":"essen","m":"tafel","dd":14,"l":"BERLIN, 1922","amb":"raum","kk":[{"w": 16, "n": 0.75}, {"f": "irene", "c": "Irene von Preußen", "c2": "Schwester der letzten Zarin"}]}
-[curious] Ein russischer Baron nimmt sie bei sich auf. ^Und zum Abendessen kommt eine Dame, die sich unter falschem Namen vorstellt. ^In Wahrheit ist es Irene von Preußen, die Schwester der Zarin. Anastasias eigene Tante.
+@3d {"f":"essen","m":"tafel","dd":14,"l":"BEI BERLIN, 1922","amb":"raum","kk":[{"w": 16, "n": 0.75}, {"f": "irene", "c": "Irene von Preußen", "c2": "Schwester der letzten Zarin"}]}
+[curious] Ein Berliner Inspektor lädt sie auf sein Landgut ein. ^Beim Essen sitzt ihr eine Dame gegenüber, die sich unter falschem Namen vorstellt. ^In Wahrheit ist es Irene von Preußen, die Schwester der Zarin. Anastasias eigene Tante.
 @foto {"f":"irene","c":"Irene von Preußen","c2":"Schwester der letzten Zarin","zz":0.12}
 [low] Irene sagt später: Ich sah SOFORT, dass sie keine meiner Nichten sein konnte.
 @3d {"f":"essen","m":"tafel","ab":4,"dd":16,"amb":"raum","kk":[{"f": "familie", "c": "Die Zarenfamilie", "c2": "1913"}, {"w": -14, "n": 0.6}]}
@@ -50,7 +56,7 @@
 ## fuesse | Die Füße | b
 @3d {"f":"klinik","m":"fuesse","dd":18,"l":"SOMMER 1925","amb":"raum","kk":[{"w":16,"n":0.75}]}
 [curious] Neunzehnhundertfünfundzwanzig ist sie schwer krank, in einer Berliner Klinik. ^An ihr Bett kommen zwei Menschen, die Anastasia fast täglich gesehen haben: ihr früherer Lehrer, und ihre Kinderfrau.
-@foto {"f":"gilliard","c":"Pierre Gilliard, der Lehrer","c2":"mit den Kindern des Zaren","zz":0.1}
+@foto {"f":"gilliard","c":"Pierre Gilliard, der Lehrer","c2":"beim Unterricht mit Großfürstin Olga","zz":0.1}
 [calm] Der Lehrer heißt Pierre Gilliard. Er hat die Zarenkinder dreizehn Jahre lang unterrichtet.
 @3d {"f":"klinik","m":"fussnah","ab":5,"dd":18,"amb":"raum","ov":[{"typ":"haken","z":["DIE FÜSSE"],"a":"FÜSSE.","b":17,"y":420,"s":160}],"kk":[{"n":1,"w":-11},{"n":0.98,"w":9}]}
 [whispers] Die Kinderfrau schaut nicht auf das Gesicht. Sie bittet, die Füße zu sehen. [shocked] ^Und sie sagt: Die sehen aus wie bei Anastasia. Merkt euch diese FÜSSE. ^Sie sind eines der stärksten Argumente für sie.
@@ -58,14 +64,14 @@
 [warm] Im Herbst kommt noch jemand. Großfürstin Olga, die Schwester des Zaren. Die Lieblingstante. ^Sie bleibt mehrere Tage, und danach schickt sie ihr einen Schal und liebe Briefe.
 @foto {"f":"olga","c":"Großfürstin Olga","c2":"Schwester des letzten Zaren","zz":0.14,"kk":[{"z":1.4,"y":0.2}]}
 [tense] Schreibt man so einer Betrügerin? Doch kurz darauf erklärt Olga öffentlich: keine Ähnlichkeit. ^Die Briefe, sagt sie später, waren Mitleid.
-@foto {"f":"gilliard","c":"Pierre Gilliard","zz":0.14,"z":1.25}
-[calm] Auch der Lehrer entscheidet sich am Ende gegen sie. Er nennt sie eine Betrügerin.
+@foto {"f":"gilliard","c":"Pierre Gilliard","zz":0.14,"kk":[{"f":"anna1922","c":"Die Unbekannte","c2":"Foto von 1922"}]}
+[calm] Auch der Lehrer entscheidet sich am Ende gegen sie. ^Denn bei einem Besuch hält sie die Kinderfrau für jemand ANDEREN: für Olga. Er nennt sie eine Betrügerin.
 @pc {"bg":["klinik","nacht",{}],"pro":["Füße wie bei Anastasia","Briefe der Tante"],"con":["Baronin sagt Nein","Irene sagt Nein","Lehrer und Olga auch"],"z":[1.6,3.4,6.2,7.2,8.4],"amb":"nacht"}
 [serious] Also, Zwischenstand. Für sie sprechen die Füße und die Briefe. Gegen sie sprechen die Hofdame, die Tante, der Lehrer und am Ende auch Olga. [whispers] Und jetzt kommt ein Detektiv.
 ## detektiv | Der andere Name | c
 @3d {"f":"buero","m":"detektiv","dd":14,"l":"BERLIN, 1927","amb":"raum","kk":[{"w":-18,"n":0.72,"r":1.8}]}
 [tense] Neunzehnhundertsiebenundzwanzig. Der Bruder der Zarin, Großherzog Ernst Ludwig von Hessen, bezahlt eine private Untersuchung. ^Der Detektiv heißt Martin Knopf.
-@foto {"f":"ernst","c":"Ernst Ludwig von Hessen","c2":"Bruder der letzten Zarin","zz":0.12,"kk":[{"z":1.35,"y":0.2}]}
+@foto {"f":"ernst","c":"Ernst Ludwig von Hessen","c2":"Bruder der Zarin, mit seiner Familie","zz":0.12,"kk":[{"z":1.5,"x":0.15,"y":0.1}]}
 [mysterious] Warum er das tut? Die Unbekannte behauptet, er sei mitten im Krieg heimlich in Russland gewesen. ^Er bestreitet das. Bewiesen wurde es nie.
 @3d {"f":"buero","m":"detektiv","ab":6,"dd":14,"amb":"raum","snd":[["heart",2,0.2,5]],"kk":[{"f": "anna1922", "c": "Die Unbekannte", "c2": "1922"}, {"w": -16, "n": 0.85, "r": 1.6}]}
 [building] Knopf findet etwas. Kurz nachdem die Unbekannte gerettet wurde, wurde in Berlin eine junge ARBEITERIN als vermisst gemeldet. [urgent whisper] ^Und eine Zeitung druckt jetzt ihren Namen. Diesen Namen verrate ich euch noch nicht. ^Aber merkt ihn euch als Lücke.
@@ -74,11 +80,11 @@
 @3d {"f":"gasthaus","m":"bruder","ab":7,"dd":13,"amb":"gast"}
 [low] Er sieht sie lange an. Er sagt, sie sieht meiner Schwester sehr ähnlich. Man legt ihm ein Blatt hin.
 @3d {"f":"gasthaus","m":"unterschrift","dd":9,"amb":"gast","snd":[["stift",1.5,0.5]]}
-[shocked] Und dann UNTERSCHREIBT er, dass sie es nicht ist.
+[shocked] Und dann unterschreibt er. Aber nur: starke ÄHNLICHKEIT. Nicht: Das ist meine Schwester.
 @3d {"f":"kanal","m":"leer","dd":9,"amb":"regen"}
 [whispers] Was stimmt hier nicht? Hat er eine Fremde gesehen? Oder hat er seiner Schwester gerade ein neues Leben geschenkt?
 ## tiere | Die lustigen Tiere | a
-@foto {"f":"seeon","c":"Kloster Seeon in Bayern","c2":"1927 ein Schloss mit Gästen","zz":0.1,"kk":[{"z":1.35,"x":0.6}]}
+@foto {"f":"seeon","c":"Kloster Seeon in Bayern","c2":"heutige Aufnahme","zz":0.1,"kk":[{"z":1.35,"x":0.6}]}
 [curious] Zur selben Zeit wohnt sie hier, in Seeon. Und da taucht Gleb Botkin auf. ^Sein Vater war der Leibarzt des Zaren und starb mit der Familie.
 @3d {"f":"gasthaus","m":"tiere","dd":14,"l":"SEEON, MAI 1927","amb":"gast","kk":[{"f": "anastasia", "c": "Anastasia Nikolajewna"}, {"w": -10, "n": 0.6}]}
 [warm] Als Junge hat Gleb für Anastasia Tiere gezeichnet, in komischen Kleidern. ^Und so erzählt er es selbst: Sie lässt ihn fragen, ^ob er seine LUSTIGEN TIERE dabei hat.
@@ -90,7 +96,7 @@
 [excited] Die Reporter wollen nur eins wissen: Ist sie es?
 @foto {"f":"rach","c":"Sergei Rachmaninow","c2":"Der Komponist half ihr","zz":0.14,"kk":[{"z":1.4,"y":0.2}]}
 [surprised] Sogar der Komponist Rachmaninow hilft ihr und besorgt ein Hotel. ^Und damit die Presse sie dort nicht findet, trägt sie sich unter einem erfundenen Namen ein. [whispers] Frau ANDERSON.
-@foto {"f":"profil","c":"Anna Anderson","c2":"Vergleichsbild aus den zwanziger Jahren","zz":0.16}
+@foto {"f":"anna1922","c":"Frau Anderson","c2":"Foto von 1922","zz":0.16}
 [low] Der Name, unter dem die Welt sie kennt, ist also nur ein Versteck. Aber ein Versteck für wen?
 ===
 ## schlag | Der Schlag auf den Tisch | c
@@ -100,21 +106,21 @@
 [low] Drei sind vorsichtig. Sie sagen: eher nicht. Aber eine, Gertrude, schaut nicht mehr weg.
 @3d {"f":"amt38","m":"schlag","dd":8,"amb":"raum","snd":[["schlag",3.3,0.8]],"ov":[{"typ":"haken","z":["DU BIST MEINE","SCHWESTER!"],"a":"Du","b":9,"y":730,"s":112}]}
 [urgent whisper] Dann schlägt sie mit der Faust auf den Tisch. [shouts] Du bist meine SCHWESTER!
-@3d {"f":"amt38","m":"allein","dd":12,"amb":"raum"}
-[sad, slower] Doch unterschreiben will am Ende keiner. Auch Gertrude nicht. Und die Frau auf der anderen Seite? Sie sagt nichts dazu.
+@3d {"f":"amt38","m":"allein","dd":12,"amb":"raum","kk":[{"w":12,"n":0.85,"r":1.6}]}
+[sad, slower] Doch unterschreiben will am Ende keiner. Auch Gertrude nicht. ^Denn das Treffen hat das Nazi-Regime angeordnet. Und es heißt: Ist sie die Schwester, droht ihr GEFÄNGNIS.
 @frage {"t":"Wem glaubt ihr?","u":"Den Füßen oder der Faust auf dem Tisch?","fb":"anna1922","z":[1.3,2.6]}
 [curious] Jetzt seid ihr dran. Wem glaubt ihr bis hierhin: der Kinderfrau mit den Füßen, oder der Schwester mit der Faust? Schreibt es jetzt, bevor ihr das Ende kennt.
 ## gericht | 32 Jahre vor Gericht | b
 @3d {"f":"gericht","m":"leer","dd":10,"l":"HAMBURG","amb":"saal","kk":[{"f": "hhgericht", "c": "Das Ziviljustizgebäude in Hamburg", "c2": "heutige Aufnahme"}]}
 [serious] Im selben Jahr beginnt ein Verfahren, das bis neunzehnhundertsiebzig dauert. ^Zweiunddreißig Jahre. Eines der längsten der deutschen Geschichte.
-@3d {"f":"buero","m":"akten","dd":9,"amb":"raum","snd":[["papier",0.5,0.4],["papier",2.2,0.4],["papier",4,0.4]],"kk":[{"f": "profil", "c": "Vergleichsbild", "c2": "aus den zwanziger Jahren"}]}
+@3d {"f":"buero","m":"akten","dd":9,"amb":"raum","snd":[["papier",0.5,0.4],["papier",2.2,0.4],["papier",4,0.4]],"kk":[{"f": "profil", "c": "Anderson und Anastasia", "c2": "Vergleich von Pierre Gilliard"}]}
 [building] Gutachter vergleichen Gesichter, Ohren, Handschriften. ^Die einen sagen: Das ist Anastasia. Die anderen: ganz sicher nicht.
-@foto {"f":"hhgericht","c":"Das Ziviljustizgebäude in Hamburg","c2":"Hier wurde verhandelt","zz":0.1}
+@foto {"f":"hhgericht","c":"Das Ziviljustizgebäude in Hamburg","c2":"heutige Aufnahme","zz":0.1}
 [calm] Verhandelt wird in Hamburg, mit Zeugen aus halb Europa.
 @3d {"f":"gericht","m":"zeuge","dd":14,"amb":"saal","kk":[{"w":14,"n":0.78,"h":2},{"w":-12,"n":0.68,"h":5}]}
-[mysterious] Und einer davon lässt den Saal still werden. Heinrich Kleibenzetl, ein Schneider. ^Er sagt, er war neunzehnhundertachtzehn in Jekaterinburg. ^Und er habe nach der Mordnacht ein verletztes MÄDCHEN gesehen, versteckt bei seiner Vermieterin.
+[mysterious] Und einer davon lässt den Saal still werden. Heinrich Kleibenzetl, ein Schneider. ^Er sagt, er war neunzehnhundertachtzehn in Jekaterinburg. ^Und er habe nach der Mordnacht ein verletztes MÄDCHEN gesehen. Lebendig.
 @foto {"f":"ipatjew","c":"Das Ipatjew-Haus","c2":"Jekaterinburg","zz":0.16}
-[whispers] Ganz in der Nähe dieses Hauses. Es war Anastasia, sagt er. [low] Aber niemand sonst hat das je bestätigt.
+[whispers] Ganz in der Nähe dieses Hauses. Es war Anastasia, sagt er. [low] Aber einen Beweis dafür gibt es bis heute nicht.
 @3d {"f":"gericht","m":"urteil","dd":14,"l":"URTEILE 1961 · 1967 · 1970","amb":"saal","snd":[["hammer",0.6,0.6]],"kk":[{"w":16,"n":0.85,"r":3},{"w":-8,"n":0.72,"r":3,"h":4}]}
 [serious] Neunzehnhunderteinundsechzig verliert sie. Siebenundsechzig verliert sie wieder. ^Und siebzig entscheidet der Bundesgerichtshof. Das Ergebnis, ganz vereinfacht: ^Sie hat es NICHT bewiesen. Aber widerlegt ist es auch nicht.
 @3d {"f":"gericht","m":"saal","ab":5,"dd":13,"amb":"saal"}
@@ -131,7 +137,7 @@
 @foto {"f":"anhaenger","c":"Mit Unterstützern in den USA","c2":"1968","zz":0.1}
 [surprised] Dann, neunzehnhundertachtundsechzig, der nächste Sprung: zurück nach Amerika.
 @foto {"f":"hochzeit","c":"Anna Anderson und Jack Manahan","c2":"Charlottesville, Virginia, 1969","zz":0.12,"y":0.25}
-[warm] Sie heiratet Jack Manahan, einen Historiker. Er glaubt ihr jedes Wort.
+[warm] Sie heiratet Jack Manahan, einen Historiker. Er nennt sich gern: Schwiegersohn des Zaren.
 @3d {"f":"huette","m":"weg","dd":10,"amb":"wald"}
 [sad] Als man sie einmal fragt, wer sie wirklich ist, gibt sie eine Antwort, die ich euch ganz am Schluss sage.
 @foto {"f":"esszimmer","c":"Anna Anderson in Virginia","c2":"1968","zz":0.14,"y":0.3,"kk":[{"z":1.5,"y":0.25}]}
@@ -142,7 +148,7 @@
 [mysterious] Sieben Jahre später, neunzehnhunderteinundneunzig, wird in einem Wald bei Jekaterinburg ein Grab geöffnet. Es ist das Grab der Zarenfamilie.
 @3d {"f":"wald","m":"grube","dd":13,"amb":"wald","ov":[{"typ":"gross","t":"11 ermordet. 9 gefunden.","a":"liegen","b":9,"y":300,"s":110}],"snd":[["riser",3,0.1,3]]}
 [tense, slow] Elf Menschen wurden ermordet. Im Grab liegen neun. [shocked] Zwei FEHLEN. Der Sohn. Und eine der Töchter.
-@foto {"f":"otma1914","c":"Welche Tochter fehlt?","c2":"Maria oder Anastasia: die Forscher sind sich uneinig","zz":0.2,"x":0.7,"kk":[{"z":1.7,"x":0.95}]}
+@foto {"f":"otma1914","c":"Welche Tochter fehlt?","c2":"Maria oder Anastasia: die Forscher sind sich uneinig","zz":0.12,"x":0.5,"kk":[{"f":"anastasia","c":"Großfürstin Anastasia","c2":"1914"}]}
 [urgent whisper] Maria oder Anastasia, darüber streiten sogar die Forscher. ^Für alle, die an Anna Anderson glauben, ist das die größte Hoffnung überhaupt.
 @3d {"f":"wald","m":"leer","dd":9,"l":"SOMMER 2007","amb":"wald","kk":[{"n":0.7,"r":6,"w":14}]}
 [building] Sechzehn Jahre bleibt diese Lücke offen. ^Bis zum Sommer zweitausendsieben. Nur etwa siebzig Meter weiter wird eine zweite Stelle gefunden.
@@ -160,11 +166,13 @@
 @3d {"f":"buero","m":"detektiv","ab":9,"dd":14,"amb":"raum","kk":[{"w":14,"n":0.8,"r":1.6}]}
 [whispers] Zweite Frage. Erinnert ihr euch an den Namen, den der Detektiv gefunden hatte? ^Neunzehnhundertsiebenundzwanzig, siebenundsechzig Jahre vorher?
 @3d {"f":"labor","m":"band","stufe":1,"dd":8,"amb":"labor","ov":[{"typ":"klein","t":"SCHAUBILD, VEREINFACHT","a":0,"b":30}],"snd":[["riser",0.5,0.1,3]]}
-[tense] Ein Großneffe der vermissten Arbeiterin gibt sein Blut. Und diesmal … passt ALLES.
+[tense] Ein Großneffe der vermissten Arbeiterin gibt eine Probe ab. Und diesmal … PASST es.
 @foto {"f":"franziska","c":"Franziska Schanzkowska","c2":"vor 1920","zz":0.18,"snd":[["boom",0.2,0.5]],"kk":[{"z":1.35,"y":0.2}]}
 [awed, slow] Das ist Franziska Schanzkowska. Geboren achtzehnhundertsechsundneunzig, in einem Dorf in der Kaschubei. ^Keine Prinzessin. Eine Arbeiterin.
 @3d {"f":"amt38","m":"schlag","ab":1.6,"dd":8,"amb":"raum"}
 [shocked] Gertrude hatte recht. Sie saß wirklich vor ihrer Schwester.
+@3d {"f":"gasthaus","m":"unterschrift","ab":1,"dd":9,"amb":"gast"}
+[sad, slower] Und Felix? Seine Familie sagt Jahre später: Er hat es gewusst. Er wollte ihr das neue Leben lassen.
 @3d {"f":"fabrik","m":"band","dd":13,"l":"MUNITIONSFABRIK, BERLIN 1916","amb":"fabrik"}
 [sad] Vielleicht erklärt das auch ihr Schweigen. Franziska arbeitete im Krieg in einer Munitionsfabrik.
 @3d {"f":"fabrik","m":"hand","dd":5.2,"amb":"fabrik","snd":[["roll",1.8,0.4]]}

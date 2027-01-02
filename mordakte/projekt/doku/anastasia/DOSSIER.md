@@ -1,7 +1,25 @@
 # DOSSIER: Der Fall Anna Anderson (Kürzel: anastasia)
 
 Stand der Recherche: 01.01.2027. **(S)** = nur Suchauszug gesehen, **(V)** = Seite ganz geöffnet.
-Ehrlich: Wikipedia, PLOS, Nature, lto.de und erenow.org waren in dieser Umgebung gesperrt. **Alle Belege unten sind (S).**
+Stand 02.01.2027: Im Volltext gelesen **(V)**: en.wikipedia Anna Anderson, Irene of Hesse, Gleb Botkin, Alexandra Tegleva, Pierre Gilliard, Olga Alexandrovna; de.wikipedia Franziska Schanzkowsky, Anastasia-Entscheidung; PLOS ONE e4838.
+Nur Suchauszug (S), im Film darum als Behauptung: Ohr mit 17 Punkten (AP 25.02.1977), Schneider Kleibenzetl. Nur Suchauszug bei zwei Stellen: Schlusszitat (Kurth; Interview 1978).
+Nature, lto.de, Zeit, Spiegel: nicht geöffnet.
+
+## Ergebnis der Volltextprüfung (gilt vor allem, was unten noch (S) heißt)
+| Punkt | Ergebnis |
+|---|---|
+| Rund 70 Meter, Sommer 2007, 9 von 11, Streit Maria/Anastasia | (V) PLOS |
+| Irene: falscher Name, Satz, zuletzt 1913 gesehen | (V) en.wiki; Ort war das Gut des Inspektors Grünberg bei Zossen, nicht Berlin: Film geändert |
+| Felix 1927 | (V) en.wiki: unterschrieb nur „starke Ähnlichkeit“; Familie sagte später, er habe es gewusst: Film geändert |
+| Gertrude 1938 | (V) en.wiki: bestand auf Schwester, Treffen vom NS-Regime angesetzt, Haft drohte, keine Unterschrift. Faust und Wortlaut: (S), Massie |
+| Füße | (V) Artikel Gilliard: Ballen wie bei Anastasia |
+| Kinderfrau mit Olga verwechselt | (V) Artikel Gilliard und Tegleva: neu im Film |
+| Olga: Schal, fünf Briefe, „aus Mitleid“ | (V) |
+| Lustige Tiere | (V) Artikel Botkin |
+| 1994 Peter Gill, Vergleich mit Maucher (Großneffe), Gewebe von 1979 | (V) en.wiki, de.wiki |
+| BGH 17.02.1970, III ZR 139/67 | (V) de.wiki Anastasia-Entscheidung |
+| Kleibenzetls Vermieterin | nicht belegt: gestrichen |
+| Akzent | (V) vom Personal „russisch“ genannt: Film geändert |
 Stufen: [SICHER] zwei oder mehr gute Quellen · [UMSTRITTEN] Quellen widersprechen sich · [NUR EINE QUELLE] · [AUSSAGE] nur so behauptet.
 
 ## Kern in drei Sätzen
@@ -31,7 +49,7 @@ Februar 1920 wird in Berlin eine Frau ohne Papiere aus dem Landwehrkanal gerette
 
 ## 4. 1927
 - Private Ermittlung, von Ernst Ludwig bezahlt, Detektiv Martin Knopf; Berliner Nachtausgabe nennt einen anderen Namen: vermisste Arbeiterin. Zeugin Doris Wingender (Tochter der früheren Vermieterin). [SICHER]
-- Bruder Felix trifft sie im Mai 1927 in Wasserburg: starke Ähnlichkeit, unterschreibt aber, sie sei nicht seine Schwester. [SICHER]
+- Bruder Felix trifft sie im Mai 1927 in Wasserburg: starke Ähnlichkeit, unterschreibt nur die Ähnlichkeit, nicht die Schwester. [SICHER]
 - Gleb Botkin, Sohn des Leibarztes der Zarenfamilie, trifft sie im Mai 1927 auf Schloss Seeon; sie fragt nach seinen lustigen Tieren (Zeichnungen aus der Kindheit). Er glaubt ihr sein Leben lang. [SICHER; die Tier-Geschichte stammt von Botkin selbst]
 
 ## 5. USA und zurück
@@ -72,7 +90,7 @@ de.wikipedia „Franziska Schanzkowsky“, „Anastasia-Entscheidung“ · en.wi
 Sprung und Umstände am Kanal · Tatnacht im Detail · Behauptung eines Kindes/Vergewaltigung · Gerücht über Gold in der Bank von England als Tatsache · Genaue Orte mit widersprüchlichen Angaben.
 
 ## Prüftabelle: Satz im Film → Beleg
-Alle Belege (S), siehe oben. „Kap.“ = Abschnitt in diesem Dossier.
+Stand der Belege: Tabelle oben. „Kap.“ = Abschnitt in diesem Dossier.
 | Aussage im Film | Kap. | Stufe | Wie der Film damit umgeht |
 |---|---|---|---|
 | Februar 1920, Polizist rettet Frau aus dem Landwehrkanal | 1 | SICHER, Tag umstritten | nur „im Februar“ |
@@ -86,12 +104,12 @@ Alle Belege (S), siehe oben. „Kap.“ = Abschnitt in diesem Dossier.
 | Olga: Schal, Briefe, dann Nein | 3 | SICHER | beide Seiten |
 | Ernst Ludwig heimlich in Russland | 3 | UMSTRITTEN | „Er bestreitet das. Bewiesen wurde es nie.“ |
 | Detektiv Knopf, vermisste Arbeiterin, Zeitung | 4 | SICHER | Name bis zum Schluss offen |
-| Bruder Felix: ähnlich, unterschreibt Nein | 4 | SICHER | so gesagt |
+| Bruder Felix: unterschreibt nur „starke Ähnlichkeit“ | 4 | SICHER | so gesagt |
 | Gleb Botkin, lustige Tiere | 4 | nur von Botkin selbst | „haben wir allein von ihm“ |
 | New York 1928, Xenia, Rachmaninow, Name Anderson | 5 | SICHER | so gesagt |
 | 1938: „Du bist meine Schwester!“, keine Unterschrift | 5 | SICHER, Ort uneinheitlich | Ort: „Deutschland, 1938“ |
 | Verfahren 1938 bis 1970, Urteile 1961, 1967, 1970 | 6 | SICHER | „ganz vereinfacht“ |
-| Kleibenzetl sah ein verletztes Mädchen | 6 | AUSSAGE | „niemand sonst hat das je bestätigt“ |
+| Kleibenzetl sah ein verletztes Mädchen | 6 | AUSSAGE | „einen Beweis gibt es nicht“ |
 | Ohr, 17 Punkte (1977) | 6 | SICHER als Gutachten | „sagt er“ |
 | Schwarzwald, Heirat mit Jack Manahan, Tod Februar 1984 | 7 | SICHER | so gesagt |
 | 1991 neun Skelette, zwei Kinder fehlen | 8 | SICHER | Maria/Anastasia als Streit benannt |
