@@ -9,7 +9,7 @@ dict(ab='Aber die Kabine',ort='gang',m='oeffnen',von=.1,tempo=1.15,dauer=3,snd=[
 dict(ab='Das Bett',ort='gang',m='bett',von=.3,dauer=3.2,amb='innen',snd=[['uhr',.1,.5]],cam=['Crane Down', 0.3]),
 dict(ab='Der Mann heißt',foto='diesel1',x=[.5],y=[.25,.3],z0=1.0,z1=1.1,cam='Dolly In'),
 dict(ab='Erfinder des',foto='motor',x=[.5],y=[.6,.3],z0=1.1,z1=1.1,cam='Tilt'),
-dict(ab='September neunzehnhundertdreizehn',foto='schiff2',x=[.35,.65],y=[.5],z0=1.1,z1=1.1,t='SEPTEMBER 1913',t2='Antwerpen → England',cam='Side Tracking'),
+dict(ab='September neunzehnhundertdreizehn',foto='schiff2',x=[.35,.65],y=[.5],z0=1.1,z1=1.1,t='SEPTEMBER 1913',t2='von Antwerpen nach England',cam='Side Tracking'),
 dict(ab='isst er zu',ort='saal',m='essen',von=.4,dauer=4,snd=[['geschirr',.3,.4]],amb='saal',cam=['Backward Orbit', 0.45]),
 dict(ab='Gegen zehn geht',ort='gang',m='abends',dreh=[0,.07],von=0,dauer=3.4,snd=[['klinke',.1,.5],['tuerzu',1.9,.5]],amb='innen',cam=['Side Tracking', 0]),
 dict(ab='An Deck liegen',ort='deck',m='hut',von=0,dauer=3.2,t='ACHTERDECK',amb='see',cam=['Crane Down', 0.25]),
