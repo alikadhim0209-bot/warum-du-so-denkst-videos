@@ -1,4 +1,6 @@
 # python3 -I christie/hol_ruhig.py : ein ruhiger Durchgang für christie und diesel. Lizenzdaten von Commons, Bilder höchstens 1920 px breit, 20 s Abstand, beim ersten Fehler ist Schluss. Vorhandenes wird übersprungen.
+# ANGEHALTEN 2.1.2027, 13:11 UTC: thumb.wikimedia.org nicht benutzen, bis Ali entschieden hat.
+import sys;sys.exit('angehalten, wartet auf Alis Entscheidung')
 import json,re,urllib.request,urllib.parse,urllib.error,time,sys,os
 U={'User-Agent':'documentary-image-fetch/1.0'}
 L=[('diesel',v['name'],v['datei']) for v in json.load(open('diesel/fotos_wunsch.json'))['fotos'] if v['name']!='schiff1']
