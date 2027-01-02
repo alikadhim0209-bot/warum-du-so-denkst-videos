@@ -150,6 +150,7 @@ def bauen(leute=True):
             g=q.uniform(.09,.15)
         else: g=q.uniform(.20,.52)*(1.35 if y>10 else 1.)*(.75 if x>2.5 and y<8 else 1)
         L.append((x,y,bodenJ(x,y)+.02,g,q.uniform(.55,1.05)))
+    L=[k for k in L if math.hypot(k[0]+1.25,k[1]-2.85)>.45+k[3]*1.3]          # hier faehrt die Kamera (24 bis 37 s)
     L+=[(-3.3,3.1,.05,.42,.9),(-3.9,2.3,.0,.62,.95),(-4.6,1.1,.0,.50,.7),(-5.2,-.6,.0,.85,.9),(-4.9,4.4,.1,.9,1.25),(-6.4,6.4,.2,1.3,1.5),(-6.9,2.8,.1,1.1,1.1)]
     L+=[(x,y,bodenJ(x,y),g,h) for x,y,g,h in((-4.6,-5.4,.7,.9),(5.2,-5.0,.8,.8),(-6.8,-9.5,1.5,1.4),(7.2,-10.,1.6,1.5),(-9.5,-16,2.4,1.6),(9.8,-17,2.2,1.9),(3.6,-4.,.28,.7),(-3.2,-3.8,.30,.6),(2.9,-6.6,.35,.7),(-2.7,-7.4,.30,.8))]; s['steine']=steine(fe,L)
     ck=[toon(f'JKoralle{i}',*c,rim=.7,brush=.10,brush_scale=8,line_id=.52+.02*i) for i,c in enumerate((('#e8604e','#8c2a48','#3c1030'),('#f0a04a','#a0523c','#48203a'),('#d06aa8','#7a3478','#331548'),('#f2dca8','#a88a86','#54415e')))]; O=[]
@@ -169,7 +170,7 @@ def bauen(leute=True):
     w=ship(True); outline(w,.02); w.location=(-15.5,-31,2.4); w.rotation_euler=[rad(a) for a in(14,-5,62)]; s['wrack']=w; w2=kopie(w); w2.location=(24,38,2.2); w2.rotation_euler=[rad(a) for a in(-12,4,-28)]; s['nadeln']=nadeln(toon('JNadelM','#8d7f92','#544c74','#2b2850',brush=.3,rim=.2,line_id=.10))
     # Fackeln am Gelaender
     O=[]; s['fackeln']=[]
-    for y in(1.05,2.35,4.35,6.05): x=X0+.02; O+=[rohr([(x+.10,y,DK+.62),(x-.02,y,DK+1.12),(x-.08,y,DK+1.42)],[.020,.022,.026],hm('nbalk'),8),dreh('Korb',[(.03,0),(.062,.03),(.070,.10),(.055,.11)],stoff('eisen'),12)]; bewegt(O[-1],T_(x-.08,y,DK+1.38)); s['fackeln'].append((x-.08,y,DK+1.46))
+    for y in(.05,2.50,4.35,6.05): x=X0+.02; O+=[rohr([(x+.10,y,DK+.62),(x-.02,y,DK+1.12),(x-.08,y,DK+1.42)],[.020,.022,.026],hm('nbalk'),8),dreh('Korb',[(.03,0),(.062,.03),(.070,.10),(.055,.11)],stoff('eisen'),12)]; bewegt(O[-1],T_(x-.08,y,DK+1.38)); s['fackeln'].append((x-.08,y,DK+1.46))
     for o in O: ton_(o)
     fertig(O,'JFackeln',.004); s['feuer']=Flammen('JFeuer',4)
     if leute: s['leute']=Leute()
