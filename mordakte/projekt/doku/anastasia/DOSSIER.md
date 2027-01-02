@@ -12,7 +12,7 @@ Nature, lto.de, Zeit, Spiegel: nicht geöffnet.
 | Irene: falscher Name, Satz, zuletzt 1913 gesehen | (V) en.wiki; Ort war das Gut des Inspektors Grünberg bei Zossen, nicht Berlin: Film geändert |
 | Felix 1927 | (V) en.wiki: unterschrieb nur „starke Ähnlichkeit“; Familie sagte später, er habe es gewusst: Film geändert |
 | Gertrude 1938 | (V) en.wiki: bestand auf Schwester, Treffen vom NS-Regime angesetzt, Haft drohte, keine Unterschrift. Faust auf dem Tisch und Wortlaut stehen nur bei Massie: gestrichen, ohne Zitat erzählt |
-| Die Brüder sagten 1938 Nein | (S) ein Auszug (History Is Now), passt zu Massie |
+| Die Brüder sagten 1938 Nein | NICHT im Film: nur ein Auszug (History Is Now), deshalb gestrichen |
 | Füße | (V) Artikel Gilliard: Ballen wie bei Anastasia |
 | Kinderfrau mit Olga verwechselt | (V) Artikel Gilliard und Tegleva: neu im Film |
 | Olga: Schal, fünf Briefe, „aus Mitleid“ | (V) |
