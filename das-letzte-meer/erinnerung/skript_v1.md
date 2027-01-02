@@ -4,7 +4,7 @@
 - **Blickwinkel:** von außen erzählt. Der Held sitzt von Anfang an still auf der Treppe.
 - **Ort:** ein alter Leuchtturm auf dem trockenen Meeresboden, Nacht, Regale voller leuchtender Gläser bis unter die Kuppel.
 - **Form:** 3D-Anime, eine einzige Kamerafahrt, 9:16, 67 Sekunden, Ende geht in den Anfang über.
-- **Geschichte:** Die Tochter kauft seine Erinnerung zurück, mit ihrer eigenen. Jetzt kennt sie ihn nicht mehr. Und das geht schon seit 42 Tagen so.
+- **Geschichte:** Die Tochter kauft seine Erinnerung zurück, mit ihrer eigenen. Jetzt kennt sie ihn nicht mehr. Und das geht schon seit drei Wochen so, jeden Tag.
 - **Was bleibt:** Wer dich lieb hat, findet dich wieder.
 
 Vorbild: „Eltern und Kind“ (stärkstes Muster bei Die Psyche, kein fremder Film) | Muster: ein Elternteil erkennt sein Kind nicht, hoher Preis, Umkehr, das Geschenk ist die Waffe | neu: ein Laden für Erinnerungen in einem Leuchtturm
@@ -21,7 +21,7 @@ Thema (Vergessen), Figuren (Vater, Mila, Glashändler), Ort (Leuchtturm), Wendun
 
 ## Hinweise für genaue Zuschauer
 - Der Held sitzt schon im ersten Bild auf der Treppe.
-- Die Zettel an den Gläsern zählen: 39 Papa, 40 Mila, 41 Papa.
+- Die Zettel an den Gläsern zählen: 39 Mila, 40 Papa, 41 Mila, 42 Papa.
 - In Sekunde 24 bleibt ein kleiner Rest Gold im Glas. Davon lebt der Händler.
 - Das staubige Glas steht von Anfang an ganz allein auf der Theke. Es gehört dem Händler.
 
