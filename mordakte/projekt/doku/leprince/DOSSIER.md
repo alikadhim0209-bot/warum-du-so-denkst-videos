@@ -1,4 +1,4 @@
-# Dossier Louis Le Prince (Stand 1.1.2027)
+# Dossier Louis Le Prince (Stand 2.1.2027)
 Arbeitsweise, ehrlich: Gelesen wurden nur Suchauszüge der genannten Seiten, keine ganze Originalseite. Stand aller Zeilen darum: **nur Suchauszug**. Was nur eine Quelle hat oder umstritten ist, steht nicht als Tatsache im Film.
 
 | Angabe | Quellen | Im Film |
@@ -18,6 +18,17 @@ Arbeitsweise, ehrlich: Gelesen wurden nur Suchauszüge der genannten Seiten, kei
 | Polizeifoto eines Ertrunkenen von 1890 aus dem Pariser Archiv, 2003 (eine Quelle: 2004) gefunden, ähnelt ihm | Wikipedia; History Hit; ACMI | „Er sieht ihm ähnlich. Bestätigt ist nichts.“ Mehrere Quellen: zu klein. In der Beschreibung |
 | 1897 für tot erklärt | Wikipedia; Leeds Museums | Beschreibung |
 | Tod des Sohnes Adolphe 1901, Fire Island, Jagdgewehr. Unfall, Selbsttötung oder Verbrechen: Quellen widersprechen sich | Wikipedia (Louis und Adolphe), ACMI | nicht im Film, Beschreibung nur: Umstände ungeklärt |
+
+## Volltext-Prüfung am 2.1.2027
+Gelesen: englische Wikipedia „Louis Le Prince“, Fassung vom 12.12.2026, Abschnitte „Disappearance“ und „Patents and cameras“. Andere Seiten sind hier noch nicht im Volltext gelesen.
+| Aussage im Film | Steht dort | Urteil |
+|---|---|---|
+| Am 16. September 1890 will er nach Paris | „on 16 September, he took a train to Paris“, aber ein späterer Zug als geplant. Die Freunde stellten fest, dass er nicht an Bord war. Derselbe Artikel nennt auch Mitrys Annahme, er sei in Dijon nie eingestiegen | bleibt als Absicht: „will er“ |
+| Der Letzte, der ihn sah, war sein Bruder | „The last person to see Le Prince at the Dijon station was his brother“ | bleibt |
+| Kein Koffer, keine Spur | Gepäck nie gefunden, auch die Suche von französischer Polizei und Scotland Yard blieb ohne Ergebnis | bleibt |
+| Seine Frau verdächtigt Edison, keine Beweise | Rawlence beschreibt Verdacht der Familie gegen Edison; die Witwe nahm ein Verbrechen an, „no concrete evidence has ever emerged“ | bleibt, im Bild „nur ein Verdacht, nie belegt“ |
+| Polizeifoto eines Ertrunkenen, nicht bestätigt | 2003 im Pariser Polizeiarchiv gefunden, Mann 1890 aus der Seine gezogen, sehr ähnlich; laut anderer Darstellung zu klein | bleibt, „Bestätigt ist nichts“ |
+| Erfindung in New York zeigen | geplante Vorführung in der Morris-Jumel Mansion im September 1890 (New York Times, 16.9.1990) | bleibt, ohne Ort |
 
 ## Bewusst weggelassen
 „Edison-Tagebuch“ vom 20.9.1890 (taucht nur in einem Leserkommentar auf, vermutlich Fälschung), Schulden als Motiv, Theorie gegen den Bruder (Buch von Paul Fischer 2022), geplanter Selbstmord, Tod von Sarah Whitley zehn Tage nach der Aufnahme.
@@ -60,3 +71,16 @@ Reisender (lp1): dunkler Überrock, schwarze Melone, brauner Koffer immer in der
 - Messwerte: 44,9 s, 1080×1920, 30 B/s, −22,7 LUFS ohne Stimme, Spitze −6 dBTP, kein Schwarzbild, kein Standbild ab 0,4 s, keine Stille.
 - Watchtime: 5 von 6. Offen ist „Sekunde 0: Figur in Handlung und Ton“, das löst erst die echte Aufnahme ein.
 - Gelernt: Bei Nahaufnahmen von gehenden Beinen verzieht sich die Schuhspitze der Baukasten-Figuren, Kamera darum über Knöchelhöhe halten. Kofferhöhe in der Hand immer einmal groß ansehen.
+
+## Abgleich mit Alis Regeln (zentrale/alis-regeln.md, 2.1.2027)
+| Regel (Quelle) | Im Film |
+|---|---|
+| Kamera nie still, nur die 12 Bewegungen (Ali, DhU8XBiuAdd) | ja, Name je Einstellung am Ende von `skript.txt` |
+| Serifen-Schrift (DecJtYnuT0u) | ja, Bogen angesehen, keine Umbrüche oder Überlappungen |
+| Haken nicht sofort auflösen, zweiter Haken (DeXnbhxurWk) | ja: „verschwand spurlos“, danach „er NICHT“ und „NICHT BESTÄTIGT“ |
+| Zwei Aha-Momente (Doppel-Aha) | ja: „IST VON 1888“ am Anfang, „JE in diesen Zug gestiegen?“ am Ende |
+| Nach der Auflösung sofort Schluss (DeXnbhxurWk), kein schwarzes Schlussbild (Ali) | offener Fall: Der Film endet mit der Frage, danach 0,7 s echte Aufnahme als Kreis |
+| Hauptmotiv an derselben Stelle (DhdmVhaKala) | teilweise: bei seitlichen und kreisenden Fahrten wandert die Figur etwas |
+| Anschwellender Ton, am Ende ein Schlag (DhRSWvXNdf4) | ja, Anstieg bis „JE“, dort Schlag und Zischen (Schlag am 2.1. ergänzt) |
+| Musik leiser als die Stimme (DhdmVhaKala) | Musik weicht der Stimme in `ton.py`, prüfbar erst mit echter Stimme |
+| Titel höchstens 55 Zeichen (DhoUOpKqo0D) | ja |

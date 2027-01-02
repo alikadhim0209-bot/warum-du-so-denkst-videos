@@ -1,9 +1,9 @@
 AGATHA CHRISTIE · eigenständiger Kurzfilm · Sprechertext für Vincent Crowe (18X2yBovneA0q06wd8E9), ElevenLabs v3
-Zwei Aufnahmen, die lebendigere nehmen. Ziel 42 bis 45 s. Regie in eckigen Klammern wird nicht gesprochen. „Mrs.“ bitte als „Misses“ sprechen lassen.
+Zwei Aufnahmen, die lebendigere nehmen. Ziel 42 bis 45 s. Regie in eckigen Klammern wird nicht gesprochen.
 STUMME FASSUNG NEU RECHNEN, im Ordner mordakte/projekt/doku (Figuren vorher backen: FILM=christie node mensch/backen.mjs ac1,ac2,ac3,ac4,ac5,ac6):
 mkdir -p kurz/christie && python3 christie/platzhalter.py && python3 christie/plan.py && python3 christie/ton.py && P=3 sh kurz_bau.sh christie
 (Ergebnis: kurz/christie/christie.mp4)
-MIT STIMME: Wortzeiten als christie/worte.json ablegen [["Ihr",0.1,0.22],…] (Wortfolge genau wie text_untertitel.txt, ohne „…“, „Misses“ als Wort), Aufnahme als christie/stimme.wav, dann derselbe Befehl.
+MIT STIMME: Wortzeiten als christie/worte.json ablegen [["Ihr",0.1,0.22],…] (Wortfolge genau wie text_untertitel.txt, ohne „…“), Aufnahme als christie/stimme.wav, dann derselbe Befehl.
 
 [urgent whisper] Ihr Auto ist da. Ihr Mantel ist da. [shocked] Nur SIE … ist WEG.
 [serious, storytelling] Verschwunden ist die Krimi-Autorin Agatha Christie.
@@ -14,7 +14,7 @@ MIT STIMME: Wortzeiten als christie/worte.json ablegen [["Ihr",0.1,0.22],…] (W
 [lower, serious] Ihr Mann wollte die Scheidung. Wegen einer Frau namens NEELE. [whispering] Merkt euch den Namen.
 [tense] ELF Tage. [quiet, slower] Keine Spur.
 [surprised] Dabei sitzt sie in einem HOTEL in Harrogate.
-[slow, suspenseful] Im Gästebuch steht … [shocked whisper] Misses NEELE. … [Pause, mindestens 0,5 s]
+[slow, suspenseful] Im Gästebuch steht … [shocked whisper] der Name NEELE. … [Pause, mindestens 0,5 s]
 [calm, doubtful] Gedächtnisverlust, sagt ihr Mann.
 [whispering, curious] Doch was geschah zwischen dem Kuss … und dem leeren AUTO?
 
@@ -36,3 +36,5 @@ Vorbild: D. B. Cooper kurz | Muster: bekannter Mensch verschwindet | neu: Frau a
 
 WATCHTIME (Prüfer 5 von 6, in Sekunde 0 ist der Polizist nur von hinten zu sehen): Handlung ab Bild 1 · Frage bis Sekunde 4 · Schnitt alle 0,8 bis 2,9 s · neuer Reiz alle paar Sekunden (Nachtfahrt, Flugzeug, Medium, Ring) · Antwort erst bei etwa 0:37 · Schluss geht nahtlos in den Anfang über.
 KREIS: Letztes Bild (der Polizist kommt auf den Wagen zu) läuft im ersten Bild weiter. Letztes Wort „AUTO“, erster Satz „Ihr Auto ist da“.
+
+KAMERA (Regel 31): je Einstellung eine der 12 Bewegungen, ohne Zoom und ohne Zittern, Liste mit Zeiten in christie/KAMERA.txt (schreibt plan.py), Baustein fahrt.js.
