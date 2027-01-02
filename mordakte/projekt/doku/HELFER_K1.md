@@ -16,6 +16,7 @@ Ein Helfer baut genau einen Film, dessen Kürzel im Auftrag steht. Ziel: Bild, T
 - Bilder: nur gemeinfrei oder CC von Wikimedia Commons (`hol_wunsch.py`), jedes ansehen, Urheber und Lizenz in `quellen.json` und Beschreibung. Keine KI-Bilder. Echte Gesichter nie nachbauen. Nachgestelltes mit „REKONSTRUKTION“ kennzeichnen.
 - Alte Skizzen gelten: Antwort erst am Ende, keine Werbekarte, kein stehendes Bild, kein stilles Ende. Kurzfilme sind eigene Filme, 35 bis 45 s, hochkant 1080x1920, 30 Bilder/s. Lange Filme nie schneiden, eigenes Vorschaubild (echte Fotos, Alis Stil).
 - Kamera: `zentrale/kamera.md` (Regel 31, ab 2.1.2027) lesen und einhalten: Sie steht nie still, nur die 12 Bewegungen dort. Auch Fotos und Dokumente bewegen sich sehr langsam (Dolly In, Side Tracking oder Tilt).
+- Schrift: Serifen (Regel aus Alis Videos). Source Serif 4 kommt automatisch, sobald das Filmkürzel in `lib.js` in der Liste `SERIF` steht; neue Filme dort eintragen. Das Vorschaubild behält Alis eigenen Stil.
 - Wasserzeichen: `zentrale/wasserzeichen/mordakte-…` auf neutralen eigenen Dingen, nie auf echten Fotos oder Beweisen.
 - Stimme: KEINE erzeugen, auch kein Gratis-Guthaben und keine andere Stimme. Sprechertext mit Regie-Angaben für Vincent Crowe fertig ablegen. Zeiten vorerst schätzen (`plan.py <film> probe`), so dass nach der echten Stimme nur neu gerechnet wird.
 - Geräusche: nur aus `geraeusche/` und `zentrale/sounds/` (alles ElevenLabs). Fehlt etwas, in `TONLISTE.md` notieren, nicht erzeugen.
