@@ -16,7 +16,7 @@ class Strom:
     def stoss(s,t,p,n,tempo,r,d,hoch=.5,flach=1.,streu=0.):
         q=s.rs
         for _ in range(n): a=q.uniform(0,6.283); w=q.uniform(.3,1.); s.dazu(t+q.uniform(0,.06),Vector(p)+Vector((math.cos(a),math.sin(a),0))*streu*q.random(),(math.cos(a)*tempo*w*flach,math.sin(a)*tempo*w*flach,tempo*hoch*q.random()),r*q.uniform(.55,1.15),d*q.uniform(.6,1.2))
-    def setze(s,t):
+    def setze(s,t,cam=None):
         L_=[]
         for j,(a,p,v,r,d) in enumerate(s.E):
             u=(t-a)/d
@@ -26,6 +26,7 @@ class Strom:
         for r,j,p,g,f in L_:
             k=j%s.n
             while slot[k] is not None: k=(k+1)%s.n
+            if cam is not None: g*=min(1,max(0,((p-cam).length-.50)/1.3))      # Wolken direkt vor der Kamera bleiben klein
             slot[k]=(p,g,f)
         s.B.setze([x or (Vector((0,0,-90)),0) for x in slot])
 class Splitter:

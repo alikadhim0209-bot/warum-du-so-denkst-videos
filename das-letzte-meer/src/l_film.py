@@ -229,7 +229,7 @@ class Film:
         L_=[]; rau=False; s.kr.aus(); s.kg.aus(); LW=s.LW; mo=LW.mund_ort(); g=gross(t)
         for w,a,b,c in LUEGEN:
             if a<=t<=b+.05:
-                n=13; A=s.mundort(w,t); C=A.lerp(mo,.5)+V(0,-.12-.05*g,.16+.03*(mo-A).length); rau=True
+                n=13; A=s.mundort(w,t); C=A.lerp(mo,.5)+V(0,-.12-.05*g,.16+.03*(mo-A).length)+(V(.66,-.10,-.16) if a==9.9 else V(0,0,0)); rau=True
                 def weg_(u): e=ez(u)**1.1 if u<.5 else 1-(1-ez(u))**1.2; P=A*(1-e)**2+C*2*e*(1-e)+mo*e*e; wi=math.sin(math.pi*u)*(1+.2*g); return P+V(.045*math.sin(u*9-t*6),.03*math.cos(u*8-t*5),.045*math.sin(u*11-t*7+1))*wi
                 kopf=max(0,min(1,(t-a)/((b-a)*.72))); ende=max(0,min(1,(t-a-(b-a)*.40)/((b-a)*.60))); br=(.050+.014*min(g,3.6))
                 if kopf-ende>.02:
@@ -267,7 +267,7 @@ class Film:
                 p,w,ki,ro=wesen_ort(z); g_=gross(z); R=Matrix.Rotation(rad(w),3,'Z')
                 if z>54: R=R@Matrix.Rotation(rad(ro),3,'X')
                 o=p+V(0,0,.36*g_)+R@V(0,-.38*g_,0); d=R@V(a,-1,b+.05); s.lf.dazu(z,o,d*(2.4+1.1*g_**.5),(.030+.034*g_)*r,.5)
-        s.lf.setze(t); s.st.setze(t)
+        s.lf.setze(t,cam); s.st.setze(t,cam)
         E=s.E; u=t-E[:,0]; m=(u>0)&(u<1.6); V_=np.full((120,4,3),-90.); n=min(120,int(m.sum()))
         if n: e=E[m][:n]; u=u[m][:n]; z=np.maximum(.012,e[:,3]+e[:,6]*u-4.905*u*u); p=np.stack([e[:,1]+e[:,4]*u,e[:,2]+e[:,5]*u,z],1); a=e[:,9]+e[:,10]*np.minimum(u,.9); d=np.stack([np.cos(a),.3*np.sin(a*.7),np.sin(a)*(z>.02)],1)*e[:,7:8]; b=np.stack([-np.sin(a),.4*np.cos(a),np.cos(a)*(z>.02)],1)*e[:,8:9]; V_[:n]=np.stack([p-d-b,p+d-b,p+d+b,p-d+b],1)
         netz(s.tr,V_.reshape(-1,3))

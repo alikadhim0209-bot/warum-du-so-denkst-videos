@@ -46,7 +46,7 @@ Zeiten in Sekunden. Regie auf Englisch in eckigen Klammern, **ein** Schlüsselwo
 Dann reißt er es hoch und schlägt es in den Sand: Sekunde 0.
 
 ## Schrift im Bild
-0.0–2.0: **EINER VON EUCH WAR ES**
+0.0–2.0: **DAS SCHWERT KENNT DEN MÖRDER**
 
 ## Wasserzeichen
 `@Ani.verse_22` und darunter `22`: großes Banner über dem Platz, Mehlsack neben dem Bäcker.
