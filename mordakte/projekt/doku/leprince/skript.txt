@@ -15,3 +15,25 @@ Mit Stimme: vorher kurz/leprince/stimme.wav und stimme_worte.json ablegen, siehe
 [serious] Seine Frau verdächtigt Edison. BEWEISE gibt es keine.
 [mysterious] Ein Polizeifoto aus Paris zeigt einen Ertrunkenen. Er sieht ihm ÄHNLICH. [soft] Bestätigt ist nichts.
 [urgent whisper, then open] Ist Louis Le Prince … JE in diesen Zug GESTIEGEN?
+
+KAMERA (Regel 31, schreibt plan.py)
+  0.0 s  Dolly In          film garten
+  2.2 s  Dolly In          film garten
+  3.8 s  Dolly In          platz 
+  6.7 s  Dolly In          film garten
+  8.1 s  Dolly In          film bruecke
+ 10.8 s  Vertical Arc      bahnsteig gehen
+ 14.6 s  Dolly In          platz 
+ 17.1 s  Side Tracking     bahnsteig seite
+ 20.2 s  Crane Down        bahnsteig abfahrt
+ 21.7 s  Dolly In          bahnsteig ankunft
+ 24.4 s  Backward Orbit    bahnsteig warten
+ 25.4 s  Tilt              abteil netz
+ 26.3 s  Dolly In          abteil blick
+ 28.3 s  Side Tracking     bahnsteig bruder
+ 31.4 s  Dolly In          platz 
+ 34.9 s  FPV               archiv gang
+ 36.2 s  Dolly In          platz 
+ 37.8 s  Crane Down        archiv mappe
+ 40.7 s  Dolly In          bahnsteig frage
+ 44.2 s  Dolly In          film garten

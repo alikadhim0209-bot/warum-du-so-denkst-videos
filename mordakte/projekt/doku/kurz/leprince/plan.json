@@ -16,7 +16,7 @@
    "ort": "film",
    "m": "garten",
    "von": 0,
-   "dauer": 2.4,
+   "dauer": 2.169,
    "o": "PLATZHALTER · echter Film folgt",
    "amb": "projektor",
    "hell": 1.0,
@@ -37,7 +37,7 @@
    "ort": "film",
    "m": "garten",
    "von": 0,
-   "dauer": 1.6,
+   "dauer": 1.585,
    "o": "PLATZHALTER · echter Film folgt",
    "amb": "projektor",
    "hell": 1.0,
@@ -65,7 +65,7 @@
    "ort": "platz",
    "m": "",
    "von": 0,
-   "dauer": 4,
+   "dauer": 2.949,
    "p": {
     "z": [
      "PLATZHALTER: PORTRÄT",
@@ -87,7 +87,7 @@
    "ort": "film",
    "m": "garten",
    "von": 0,
-   "dauer": 2,
+   "dauer": 1.361,
    "o": "PLATZHALTER · echter Film folgt",
    "amb": "projektor",
    "hell": 1.0,
@@ -110,7 +110,7 @@
    "ort": "film",
    "m": "bruecke",
    "von": 0,
-   "dauer": 3.2,
+   "dauer": 2.741,
    "o": "PLATZHALTER · echter Film folgt",
    "amb": "projektor",
    "hell": 1.0,
@@ -143,14 +143,25 @@
     ]
    ],
    "a": 10.805,
-   "b": 14.565
+   "b": 14.565,
+   "p": {
+    "fahrt": {
+     "n": "Vertical Arc",
+     "a": 1.0,
+     "l": 3.76,
+     "r": 3,
+     "v": 0.9
+    }
+   },
+   "z0": 1.02,
+   "z1": 1.02
   },
   {
    "o": "PLATZHALTER · echtes Foto folgt",
    "ort": "platz",
    "m": "",
    "von": 0,
-   "dauer": 4,
+   "dauer": 2.532,
    "p": {
     "z": [
      "PLATZHALTER: FOTO",
@@ -185,7 +196,18 @@
    "t": "16. SEPTEMBER 1890",
    "tz": 88,
    "a": 17.097,
-   "b": 20.25
+   "b": 20.25,
+   "p": {
+    "fahrt": {
+     "n": "Side Tracking",
+     "a": 1,
+     "l": 3.153,
+     "r": 2.3,
+     "v": 0.45
+    }
+   },
+   "z0": 1.02,
+   "z1": 1.02
   },
   {
    "ort": "bahnsteig",
@@ -202,7 +224,18 @@
     ]
    ],
    "a": 20.25,
-   "b": 21.735
+   "b": 21.735,
+   "p": {
+    "fahrt": {
+     "n": "Crane Down",
+     "a": 0.6,
+     "l": 1.485,
+     "r": 5,
+     "v": 0.8
+    }
+   },
+   "z0": 1.02,
+   "z1": 1.02
   },
   {
    "ort": "bahnsteig",
@@ -221,7 +254,18 @@
    "t": "PARIS",
    "tz": 92,
    "a": 21.735,
-   "b": 24.435
+   "b": 24.435,
+   "p": {
+    "fahrt": {
+     "n": "Dolly In",
+     "a": 0.5,
+     "l": 2.7,
+     "r": 3.6,
+     "v": 1
+    }
+   },
+   "z0": 1.02,
+   "z1": 1.02
   },
   {
    "ort": "bahnsteig",
@@ -238,7 +282,18 @@
     ]
    ],
    "a": 24.435,
-   "b": 25.356
+   "b": 25.356,
+   "p": {
+    "fahrt": {
+     "n": "Backward Orbit",
+     "a": 0.5,
+     "l": 0.921,
+     "r": 2.7,
+     "v": 0.45
+    }
+   },
+   "z0": 1.02,
+   "z1": 1.02
   },
   {
    "ort": "abteil",
@@ -249,7 +304,18 @@
    "amb": "zug",
    "a": 25.356,
    "snd": [],
-   "b": 26.306
+   "b": 26.306,
+   "p": {
+    "fahrt": {
+     "n": "Tilt",
+     "a": 0,
+     "l": 0.95,
+     "r": 1.5,
+     "v": 1
+    }
+   },
+   "z0": 1.02,
+   "z1": 1.02
   },
   {
    "ort": "abteil",
@@ -260,7 +326,18 @@
    "amb": "zug",
    "a": 26.306,
    "snd": [],
-   "b": 28.306
+   "b": 28.306,
+   "p": {
+    "fahrt": {
+     "n": "Dolly In",
+     "a": 0.5,
+     "l": 2.0,
+     "r": 2,
+     "v": 1
+    }
+   },
+   "z0": 1.02,
+   "z1": 1.02
   },
   {
    "ort": "bahnsteig",
@@ -281,14 +358,25 @@
    "tz": 84,
    "ty": 330,
    "a": 28.306,
-   "b": 31.379
+   "b": 31.379,
+   "p": {
+    "fahrt": {
+     "n": "Side Tracking",
+     "a": 0.25,
+     "l": 3.073,
+     "r": 2.3,
+     "v": 0.45
+    }
+   },
+   "z0": 1.02,
+   "z1": 1.02
   },
   {
    "o": "PLATZHALTER · echtes Foto folgt",
    "ort": "platz",
    "m": "",
    "von": 0,
-   "dauer": 4,
+   "dauer": 3.472,
    "p": {
     "z": [
      "PLATZHALTER: FOTO",
@@ -322,14 +410,25 @@
     ]
    ],
    "a": 34.851,
-   "b": 36.237
+   "b": 36.237,
+   "p": {
+    "fahrt": {
+     "n": "FPV",
+     "a": 0,
+     "l": 1.386,
+     "r": 2,
+     "v": 0.32
+    }
+   },
+   "z0": 1.02,
+   "z1": 1.02
   },
   {
    "o": "PLATZHALTER · echtes Foto folgt",
    "ort": "platz",
    "m": "",
    "von": 0,
-   "dauer": 4,
+   "dauer": 1.533,
    "p": {
     "z": [
      "PLATZHALTER: FOTO",
@@ -358,7 +457,18 @@
    "tz": 84,
    "a": 37.77,
    "snd": [],
-   "b": 40.745
+   "b": 40.745,
+   "p": {
+    "fahrt": {
+     "n": "Crane Down",
+     "a": 0.3,
+     "l": 2.975,
+     "r": 0.9,
+     "v": 1
+    }
+   },
+   "z0": 1.02,
+   "z1": 1.02
   },
   {
    "ort": "bahnsteig",
@@ -368,7 +478,14 @@
    "o": "REKONSTRUKTION",
    "amb": "bahnhof",
    "p": {
-    "weg": 2.118
+    "weg": 2.118,
+    "fahrt": {
+     "n": "Dolly In",
+     "a": 0.2,
+     "l": 3.467,
+     "r": 3.3,
+     "v": 1
+    }
    },
    "snd": [
     [
@@ -383,13 +500,15 @@
     ]
    ],
    "a": 40.745,
-   "b": 44.212
+   "b": 44.212,
+   "z0": 1.02,
+   "z1": 1.02
   },
   {
    "ort": "film",
    "m": "garten",
    "von": 0,
-   "dauer": 2.4,
+   "dauer": 0.648,
    "o": "PLATZHALTER · echter Film folgt",
    "amb": "projektor",
    "hell": 1.0,

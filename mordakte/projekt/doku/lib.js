@@ -25,3 +25,6 @@ export function man(g,x,y,h,o={}){const ph=(o.ph||0)*6.283,run=o.m==='run',walk=
  const q=arm(ph+3.1416,sh);if(o.bag){g.fillStyle='#1c2631';g.beginPath();g.roundRect(q[0]-u*1.1,q[1],u*2.2,u*1.1,u*.2);g.fill()}
  const hx=sx+Math.sin(lean)*u*.95,hy3=sy-u*.72;g.fillStyle=sk;g.beginPath();g.ellipse(hx,hy3,u*.52,u*.64,lean*.6,0,7);g.fill();g.fillStyle=o.hair||'#a98a55';g.beginPath();g.ellipse(hx-u*.07,hy3-u*.2,u*.56,u*.47,lean*.6-.15,2.9,6.5);g.fill();g.restore();return{x:x+dir*hx,y:y+hy3}}
 export function shade(c,k){if(c[0]!=='#')return c;const n=parseInt(c.slice(1),16);return`rgb(${(n>>16&255)*k|0},${(n>>8&255)*k|0},${(n&255)*k|0})`}
+// Regel aus Alis Videos (DecJtYnuT0u): Serifen-Schrift. Für die Filme in SERIF ersetzt Source Serif 4 (OFL) die Hausschrift unter demselben Namen; neue Filme hier eintragen. Ältere Filme behalten Inter.
+const SERIF=['anastasia','crippen','diesel','leprince','christie'];
+if(typeof location!=='undefined'){const q=new URLSearchParams(location.search);if(SERIF.includes(q.get('s')||q.get('d')))await Promise.all(['Inter Display','Inter'].flatMap(n=>[500,600,700,800,900].map(async w=>document.fonts.add(await new FontFace(n,`url(/schrift/serif-${w}.woff2)`,{weight:''+w}).load()))))}

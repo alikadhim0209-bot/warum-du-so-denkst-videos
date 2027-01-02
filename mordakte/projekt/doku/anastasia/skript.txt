@@ -1,8 +1,10 @@
+// NEU RECHNEN (im Ordner doku): Figuren: node anastasia/backen_anastasia.mjs a1,a2,a3,a4,a5,a6; python3 anastasia/figuren_mim.py; dann
+// python3 anastasia/plan_bau.py probe && python3 anastasia/ton_bau.py && sh lauf.sh anastasia 2 && sh fertig.sh anastasia anastasia/anna-anderson_OHNE-STIMME.mp4 900
 // FÜNF-PUNKTE-PRÜFUNG (zentrale/viral.md)
 // 1 Beweis: eigenes Mordakte-Muster „16 Minuten, 4 Tote“ (lang, 2.830 Aufrufe): belegte Zahl + Widerspruch. Hier: 32 Jahre vor Gericht, 0 Papiere.
 // 2 Ein Satz: Eine Frau ohne Namen sagt, sie sei die ermordete Zarentochter. Stimmt das?
 // 3 Sekunde 0-3: Polizist fragt nach dem Namen, sie schweigt. Schrift ab Bild 1: SIE SAGT KEINEN NAMEN.
-// 4 Wendung: Die Schwester mit der Faust auf dem Tisch hatte recht, und der Bruder wusste es wohl.
+// 4 Wendung: Die Schwester, der 1938 keiner folgte, hatte recht, und der Bruder wusste es wohl.
 // 5 Allein stark: ja, braucht keinen Teil davor oder danach.
 // Anna Anderson. Stimme: Vincent Crowe, v3. Zeiten werden geschätzt (plan_bau.py), "ov" = Einblendung über der Szene, a/b in Sekunden ab Szenenbeginn.
 ## kalt | - | c
@@ -99,17 +101,17 @@
 @foto {"f":"anna1922","c":"Frau Anderson","c2":"Foto von 1922","zz":0.16}
 [low] Der Name, unter dem die Welt sie kennt, ist also nur ein Versteck. Aber ein Versteck für wen?
 ===
-## schlag | Der Schlag auf den Tisch | c
+## schlag | Vier Geschwister | c
 @3d {"f":"amt38","m":"vier","dd":13,"l":"DEUTSCHLAND, 1938","amb":"raum","kk":[{"w":12,"n":0.75}]}
 [tense] Neunzehnhundertachtunddreißig, sie ist zurück in Deutschland. In einem Amtszimmer sitzen vier Geschwister der vermissten Arbeiterin. ^Elf Jahre nach dem ersten Treffen sollen sie noch einmal hinsehen.
 @3d {"f":"amt38","m":"vier","ab":6,"dd":13,"amb":"raum"}
-[low] Drei sind vorsichtig. Sie sagen: eher nicht. Aber eine, Gertrude, schaut nicht mehr weg.
-@3d {"f":"amt38","m":"schlag","dd":8,"amb":"raum","snd":[["schlag",3.3,0.8]],"ov":[{"typ":"haken","z":["DU BIST MEINE","SCHWESTER!"],"a":"Du","b":9,"y":730,"s":112}]}
-[urgent whisper] Dann schlägt sie mit der Faust auf den Tisch. [shouts] Du bist meine SCHWESTER!
+[low] Die Brüder sagen: Nein, das ist sie nicht. Aber eine Schwester, Gertrude, schaut nicht mehr weg.
+@3d {"f":"amt38","m":"steht","dd":8,"amb":"raum","ov":[{"typ":"haken","z":["SIE BLEIBT","DABEI"],"a":"Und","b":9,"y":730,"s":112}]}
+[urgent whisper] Sie ist sich SICHER: Diese Frau ist ihre Schwester. [firm] Und sie bleibt dabei.
 @3d {"f":"amt38","m":"allein","dd":12,"amb":"raum","kk":[{"w":12,"n":0.85,"r":1.6}]}
 [sad, slower] Doch unterschreiben will am Ende keiner. Auch Gertrude nicht. ^Denn das Treffen hat das Nazi-Regime angeordnet. Und es heißt: Ist sie die Schwester, droht ihr GEFÄNGNIS.
-@frage {"t":"Wem glaubt ihr?","u":"Den Füßen oder der Faust auf dem Tisch?","fb":"anna1922","z":[1.3,2.6]}
-[curious] Jetzt seid ihr dran. Wem glaubt ihr bis hierhin: der Kinderfrau mit den Füßen, oder der Schwester mit der Faust? Schreibt es jetzt, bevor ihr das Ende kennt.
+@frage {"t":"Wem glaubt ihr?","u":"Der Kinderfrau oder Gertrude?","fb":"anna1922","z":[1.3,2.6]}
+[curious] Jetzt seid ihr dran. Wem glaubt ihr bis hierhin: der Kinderfrau mit den Füßen, oder Gertrude, die sich so sicher ist? Schreibt es jetzt, bevor ihr das Ende kennt.
 ## gericht | 32 Jahre vor Gericht | b
 @3d {"f":"gericht","m":"leer","dd":10,"l":"HAMBURG","amb":"saal","kk":[{"f": "hhgericht", "c": "Das Ziviljustizgebäude in Hamburg", "c2": "heutige Aufnahme"}]}
 [serious] Im selben Jahr beginnt ein Verfahren, das bis neunzehnhundertsiebzig dauert. ^Zweiunddreißig Jahre. Eines der längsten der deutschen Geschichte.
@@ -171,7 +173,7 @@
 [awed, slow] Das ist Franziska Schanzkowska. Geboren achtzehnhundertsechsundneunzig, in einem Dorf in der Kaschubei. ^Keine Prinzessin. Eine Arbeiterin.
 @3d {"f":"amt38","m":"schlag","ab":1.6,"dd":8,"amb":"raum"}
 [shocked] Gertrude hatte recht. Sie saß wirklich vor ihrer Schwester.
-@3d {"f":"gasthaus","m":"unterschrift","ab":1,"dd":9,"amb":"gast"}
+@3d {"f":"gasthaus","m":"bruder","ab":1,"dd":10,"amb":"gast"}
 [sad, slower] Und Felix? Seine Familie sagt Jahre später: Er hat es gewusst. Er wollte ihr das neue Leben lassen.
 @3d {"f":"fabrik","m":"band","dd":13,"l":"MUNITIONSFABRIK, BERLIN 1916","amb":"fabrik"}
 [sad] Vielleicht erklärt das auch ihr Schweigen. Franziska arbeitete im Krieg in einer Munitionsfabrik.

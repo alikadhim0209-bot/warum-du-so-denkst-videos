@@ -2,7 +2,7 @@
 
 Stand der Recherche: 01.01.2027. **(S)** = nur Suchauszug gesehen, **(V)** = Seite ganz geöffnet.
 Stand 02.01.2027: Im Volltext gelesen **(V)**: en.wikipedia Anna Anderson, Irene of Hesse, Gleb Botkin, Alexandra Tegleva, Pierre Gilliard, Olga Alexandrovna; de.wikipedia Franziska Schanzkowsky, Anastasia-Entscheidung; PLOS ONE e4838.
-Nur Suchauszug (S), im Film darum als Behauptung: Ohr mit 17 Punkten (AP 25.02.1977), Schneider Kleibenzetl. Nur Suchauszug bei zwei Stellen: Schlusszitat (Kurth; Interview 1978).
+Nur Suchauszug (S), im Film darum als Behauptung: Ohr mit 17 Punkten (AP 25.02.1977), Schneider Kleibenzetl. Schlusszitat: gleicher Wortlaut in mehreren Auszügen (Kurth; Refinery29 und Liden & Denz, Interview 1978), behalten.
 Nature, lto.de, Zeit, Spiegel: nicht geöffnet.
 
 ## Ergebnis der Volltextprüfung (gilt vor allem, was unten noch (S) heißt)
@@ -11,7 +11,8 @@ Nature, lto.de, Zeit, Spiegel: nicht geöffnet.
 | Rund 70 Meter, Sommer 2007, 9 von 11, Streit Maria/Anastasia | (V) PLOS |
 | Irene: falscher Name, Satz, zuletzt 1913 gesehen | (V) en.wiki; Ort war das Gut des Inspektors Grünberg bei Zossen, nicht Berlin: Film geändert |
 | Felix 1927 | (V) en.wiki: unterschrieb nur „starke Ähnlichkeit“; Familie sagte später, er habe es gewusst: Film geändert |
-| Gertrude 1938 | (V) en.wiki: bestand auf Schwester, Treffen vom NS-Regime angesetzt, Haft drohte, keine Unterschrift. Faust und Wortlaut: (S), Massie |
+| Gertrude 1938 | (V) en.wiki: bestand auf Schwester, Treffen vom NS-Regime angesetzt, Haft drohte, keine Unterschrift. Faust auf dem Tisch und Wortlaut stehen nur bei Massie: gestrichen, ohne Zitat erzählt |
+| Die Brüder sagten 1938 Nein | (S) ein Auszug (History Is Now), passt zu Massie |
 | Füße | (V) Artikel Gilliard: Ballen wie bei Anastasia |
 | Kinderfrau mit Olga verwechselt | (V) Artikel Gilliard und Tegleva: neu im Film |
 | Olga: Schal, fünf Briefe, „aus Mitleid“ | (V) |
@@ -56,7 +57,7 @@ Februar 1920 wird in Berlin eine Frau ohne Papiere aus dem Landwehrkanal gerette
 - Februar 1928 New York, rund sechs Monate bei Xenia Leeds, einer Nichte zweiten Grades des Zaren, auf Long Island. [SICHER] (genaue Verwandtschaft im Film weglassen: „einer echten Romanow-Prinzessin“)
 - Komponist Rachmaninow hilft mit einem Hotel; dort Anmeldung als „Anderson“ wegen der Presse. [SICHER]
 - 1931 zurück nach Deutschland. [SICHER]
-- 1938: Gegenüberstellung mit vier Geschwistern der vermissten Arbeiterin. Gertrude schlägt auf den Tisch: „Du bist meine Schwester!“ Niemand unterschreibt. Ort uneinheitlich (Hannover/Berlin). [SICHER ohne Ort]
+- 1938: Gegenüberstellung mit vier Geschwistern der vermissten Arbeiterin. Gertrude besteht darauf, dass es ihre Schwester ist (Faust auf dem Tisch nur bei Massie, nicht im Film). Niemand unterschreibt. Ort uneinheitlich (Hannover/Berlin). [SICHER ohne Ort]
 
 ## 6. Die Gerichte
 - Verfahren 1938 bis 1970, eines der längsten deutschen Zivilverfahren. [SICHER]
@@ -107,7 +108,7 @@ Stand der Belege: Tabelle oben. „Kap.“ = Abschnitt in diesem Dossier.
 | Bruder Felix: unterschreibt nur „starke Ähnlichkeit“ | 4 | SICHER | so gesagt |
 | Gleb Botkin, lustige Tiere | 4 | nur von Botkin selbst | „haben wir allein von ihm“ |
 | New York 1928, Xenia, Rachmaninow, Name Anderson | 5 | SICHER | so gesagt |
-| 1938: „Du bist meine Schwester!“, keine Unterschrift | 5 | SICHER, Ort uneinheitlich | Ort: „Deutschland, 1938“ |
+| 1938: Gertrude besteht darauf, keine Unterschrift | 5 | SICHER, Ort uneinheitlich | Ort: „Deutschland, 1938“ |
 | Verfahren 1938 bis 1970, Urteile 1961, 1967, 1970 | 6 | SICHER | „ganz vereinfacht“ |
 | Kleibenzetl sah ein verletztes Mädchen | 6 | AUSSAGE | „einen Beweis gibt es nicht“ |
 | Ohr, 17 Punkte (1977) | 6 | SICHER als Gutachten | „sagt er“ |
