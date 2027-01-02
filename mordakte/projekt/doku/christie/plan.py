@@ -28,7 +28,7 @@ dict(ab='Keine Spur',ort='suche',m='feld',von=0,dauer=2,amb='feld',snd=[['kraehe
 dict(ab='Dabei sitzt',ort='saal',m='zeitung',von=0,dauer=2.2,amb='saal',snd=[['papier',.1,.8]],cam=['Side Tracking', 0.3]),
 dict(ab='HOTEL in',foto='hotel',voll=False,x=[.5],y=[.5],z0=1.02,z1=1.08,cam='Dolly In'),
 dict(ab='Im Gästebuch',ort='buch',m='schreibt',von=0,dauer=2.1,amb='zimmer',snd=[['stift',.1,.9]],cam=['Vertical Arc', 0.25]),
-dict(ab='Misses NEELE',ort='buch',m='name',von=0,dauer=1.5,amb='zimmer',snd=[['stift',0,.8]],cam=['Dolly In', 0.15]),
+dict(ab='der Name NEELE',ort='buch',m='name',von=0,dauer=1.5,amb='zimmer',snd=[['stift',0,.8]],cam=['Dolly In', 0.15]),
 dict(ab='Gedächtnisverlust',spaet=.55,ort='salon',m='mann2',von=0,dauer=2.4,amb='zimmer',cam=['Side Tracking', 0.2]),
 dict(ab='Doch was',ort='zimmer',m='geht',von=0,dauer=2.4,amb='zimmer',snd=[['schritte',0,.5]],cam=['Crane Down', 0.25]),
 dict(ab='und dem leeren',ort='hang',m='fund',bis=2.6,dauer=9,amb='morgen',snd=[['gras',.1,.8],['gras',.7,.8]],cam=['Dolly In', 0.4]),

@@ -23,7 +23,7 @@ Zeit, Dauer, Bewegung (Regel 31), Motiv
   32.5 s   1.6 s  Side Tracking     saal zeitung
   34.1 s   1.7 s  Dolly In          Foto hotel
   35.9 s   1.4 s  Vertical Arc      buch schreibt
-  37.3 s   1.5 s  Dolly In          buch name
-  38.8 s   2.1 s  Side Tracking     salon mann2
-  40.8 s   2.2 s  Crane Down        zimmer geht
-  43.0 s   1.7 s  Dolly In          hang fund
+  37.3 s   1.8 s  Dolly In          buch name
+  39.0 s   2.1 s  Side Tracking     salon mann2
+  41.1 s   2.2 s  Crane Down        zimmer geht
+  43.3 s   1.7 s  Dolly In          hang fund
