@@ -65,3 +65,16 @@ Behoben: Arm am Anfang verrenkt (grob), „LAURENTIC“ angeschnitten. Offen und
 ## Anschluss-Liste
 Mann (cr1): dunkelgrauer Anzug, Melone, kein Bart. „Junge“ (cr2): brauner Anzug, karierte Mütze, kurze Haare. Kapitän (cr3): dunkelblaue Jacke, Kapitänsmütze, Schnurrbart. Funker (cr4): graublaue Uniformjacke, Kopfhörer. Lotse/Dew (cr5): dunkler Überzieher, Lotsenmütze, Schnurrbart. Gesichter frei erfunden.
 Licht: Tag, kühl, leichte Wolken; Funkraum Lampe warm; letzter Tag heller Morgen mit Dunst.
+
+## Abgleich mit Alis Regeln (zentrale/alis-regeln.md, 2.1.2027)
+| Regel (Quelle) | Im Film |
+|---|---|
+| Kamera nie still, nur die 12 Bewegungen (Ali, DhU8XBiuAdd) | ja, Name je Einstellung am Ende von `skript.txt` |
+| Serifen-Schrift (DecJtYnuT0u) | ja, Bogen vom Boss-Chat angesehen |
+| Haken nicht sofort auflösen, zweiter Haken (DeXnbhxurWk) | ja: „ist KEIN Junge“, zweiter Haken „ist KEIN Lotse“ |
+| Zwei Aha-Momente (Doppel-Aha) | ja: der Junge ist Ethel Le Neve, der Lotse ist Inspektor Dew |
+| Nach der Auflösung sofort Schluss (DeXnbhxurWk), kein schwarzes Schlussbild (Ali) | ja, nach „Es ist Inspektor DEW“ nur noch ein kurzer Satz; letztes Bild gleich dem ersten |
+| Hauptmotiv an derselben Stelle (DhdmVhaKala) | teilweise: bei seitlichen und kreisenden Fahrten wandert die Figur etwas |
+| Anschwellender Ton, am Ende ein Schlag (DhRSWvXNdf4) | ja, Anstieg bis „Es ist“, dort Schlag |
+| Musik leiser als die Stimme (DhdmVhaKala) | Musik weicht der Stimme in `ton.py`, prüfbar erst mit echter Stimme |
+| Titel höchstens 55 Zeichen (DhoUOpKqo0D) | ja |

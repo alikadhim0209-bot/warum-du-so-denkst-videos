@@ -20,7 +20,7 @@ SHOTS=[
  D3('Ein Polizeifoto','archiv','gang',0,4,amb='keller',snd=[['papier',.1,.4]],kam=('FPV',2,.32)),
  FO('zeigt einen','seine',ers=PL(['PLATZHALTER: FOTO','Paris, Seine, um 1890 bis 1900'],[3,2],rahmen=1),voll=False,t='DIE SEINE IN PARIS',tz=84),
  D3('Er sieht','archiv','mappe',.3,4,amb='keller',t='NICHT BESTÄTIGT',tz=84,kam=('Crane Down',0.9,1)),
- D3('Ist Louis','bahnsteig','frage',.2,4.6,amb='bahnhof',p=dict(weg=2.55),snd=[['herz',0,.7],['zisch','JE',.8]],kam=('Dolly In',3.3,1)),
+ D3('Ist Louis','bahnsteig','frage',.2,4.6,amb='bahnhof',p=dict(weg=2.55),snd=[['herz',0,.7],['zisch','JE',.8],['schlag','JE',.5]],kam=('Dolly In',3.3,1)),
 ]
 # Kreis: die letzten 0,75 s zeigen wieder die echte Aufnahme, sie gehen in das erste Bild über
 SCHLUSS=dict(ort='film',m='garten',von=0,dauer=2.4,o=ECHT,amb='projektor',hell=1.0,z0=1,z1=1,p=dict(rahmen=1,z0=.97,z1=1.0,br=820,cy=962),snd=[])
