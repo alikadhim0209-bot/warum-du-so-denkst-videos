@@ -1,5 +1,5 @@
 // Folge "liveshow": Besetzung, Licht, Kopfbewegung, Blinzeln, Hakentext, Zeichnungen fuer Kopfhoerer
-import { spur, klemm, weich, zitter, stoss } from './folge.js';
+import { spur, klemm, weich } from './folge.js';
 import { LOOKS, variante } from './figur.js';
 export const stufe = { sat: 1.18, con: 1.07, lift: [0.01, 0.004, 0.026] };
 export const LOOK = { ...stufe, expo: 1, vig: 0.2, bloom: 0.5, ink: 0x120a14 };
@@ -22,10 +22,12 @@ export const hoerer = (f = '#2b2a38', mik = 1) => (c, S) => { c.save(); c.transl
 // Blickrichtung aus Winkeln: 0 = +x, 90 = +z. hoch > 0 schaut nach oben
 export const richtung = (dreh, hoch) => { const a = (dreh * Math.PI) / 180, b = (hoch * Math.PI) / 180; return [Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b)]; };
 export const puls = (t, t0, auf = 0.05, ab = 0.16) => (t < t0 ? 0 : t < t0 + auf ? weich(t0, t0 + auf, t) : Math.exp(-(t - t0 - auf) / ab));
-// Kopfbahn: K [Zeit, [x, Augenhoehe, z], Dreh, Hoch, Weite, Kurve]; gang [[von, bis, Schritte je s, Hub]], stoesse [[Zeit, Staerke]]
-export function kopfbahn(K, { gang = [], stoesse = [], atem = () => 1 } = {}) { K.sort((p, q) => p[0] - q[0]); const S = (i) => K.map((q) => [q[0], q[i], q[5]]), P = S(1), D = S(2), H = S(3), W = S(4);
-  return (t) => { const p = spur(P, t).slice(); let d = spur(D, t), ho = spur(H, t), ro = 0; for (const [x, y, f, hub = 0.02] of gang) { const q = weich(x, x + 0.25, t) * (1 - weich(y - 0.25, y, t)), s = (t - x) * f * Math.PI; p[1] += q * hub * (Math.abs(Math.sin(s)) - 0.6); ro += q * 0.008 * Math.sin(s); ho += q * 0.35 * Math.sin(s * 2); d += q * 0.5 * Math.sin(s); }
-    const a = atem(t); p[1] += 0.005 * a * Math.sin(t * 2.3); ho += 0.25 * a * Math.sin(t * 2.3 + 0.8); d += 0.45 * zitter(t, 2, 0.55); ho += 0.38 * zitter(t, 5, 0.5); ro += 0.005 * zitter(t, 7, 0.6); for (const [q, g] of stoesse) { const s = stoss(t, q, 0.5, 7) * g; ho += s * 1.3; ro += s * 0.012; } return { p, d, ho, ro, w: spur(W, t) }; }; }
+// Kopfbahn: K [Zeit, [x, Augenhoehe, z], Dreh, Hoch, Weite, Kurve]; gang [[von, bis, Schritte je s, Hub]]
+export function kopfbahn(K, { gang = [], atem = () => 1 } = {}) { K.sort((p, q) => p[0] - q[0]); const S = (i) => K.map((q) => [q[0], q[i], q[5]]), P = S(1), D = S(2), H = S(3), W = S(4);
+  return (t) => { const p = spur(P, t).slice(); let d = spur(D, t), ho = spur(H, t), ro = 0; for (const [x, y, f, hub = 0.02] of gang) { const q = weich(x, x + 0.25, t) * (1 - weich(y - 0.25, y, t)), s = (t - x) * f * Math.PI; p[1] += q * hub * 0.5 * (Math.sin(s) ** 2 - 0.6); ro += q * 0.005 * Math.sin(s); }
+    const a = atem(t); p[1] += 0.005 * a * Math.sin(t * 2.3); ho += 0.25 * a * Math.sin(t * 2.3 + 0.8); // Regel 31: kein Wackeln, kein Ruetteln bei Stoessen. Der Koerper wiegt sich immer weich im Kreis (bleibt nie stehen) und lehnt sich vor, wenn das Bild enger wird
+    const w = spur(W, t), rz = (d * Math.PI) / 180, kr = 0.055, vor = 0.0045 * (76 - w) + 0.045 * Math.sin(t * 1.15), sei = kr * Math.cos(t * 1.15); p[0] += -sei * Math.sin(rz) + vor * Math.cos(rz); p[2] += sei * Math.cos(rz) + vor * Math.sin(rz);
+    return { p, d, ho, ro, w }; }; }
 // Lider: dunkle Ober- und Unterlider, zusammen hoechstens 0,15 s
 export const lider = (Z) => (x, t, B, H) => { let u = 0; for (const z of Z) u = Math.max(u, 1 - Math.abs(t - z) / 0.075); if (u <= 0) return; u = Math.min(1, u * 1.5); x.save(); x.fillStyle = '#1a0f16'; const o = H * 0.56 * u, k = H * 0.06; x.beginPath(); x.moveTo(-9, -9); x.lineTo(B + 9, -9); x.lineTo(B + 9, o - k); x.quadraticCurveTo(B / 2, o + k, -9, o - k); x.fill(); const q = H - H * 0.46 * u; x.beginPath(); x.moveTo(-9, H + 9); x.lineTo(B + 9, H + 9); x.lineTo(B + 9, q + k * 0.6); x.quadraticCurveTo(B / 2, q - k * 0.6, -9, q + k * 0.6); x.fill(); x.restore(); };
 export const haken = (Z, von, bis) => (x, t, B, H) => { if (t < von || t > bis) return; const u = klemm((t - von) / 0.16), a = klemm((bis - t) / 0.12), k = B / 1080, s = von < 0.1 ? 1 : 0.7 + 0.3 * u; x.save(); x.globalAlpha = a; x.translate(B / 2, H * 0.1); x.scale(s * k, s * k); x.rotate(-0.02); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; Z.forEach((z, i) => { x.font = `900 ${z[1]}px "Libre Franklin"`; const y = (i - (Z.length - 1) / 2) * 136; x.lineWidth = 30; x.strokeStyle = '#1a0f16'; x.strokeText(z[0], 0, y); x.fillStyle = i ? '#ffd23f' : '#ffffff'; x.fillText(z[0], 0, y); }); x.restore(); };

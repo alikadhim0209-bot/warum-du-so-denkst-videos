@@ -114,6 +114,7 @@ else:
     from PIL import Image, ImageDraw, ImageChops
     L = json.load(open(J))['einst']; nur = sys.argv[4].split(',') if len(sys.argv) > 4 else None; L = [q for q in L if not nur or q['s'] + str(q['n']) in nur]; T = [round(x, 3) for q in L for x in (q['a'] + .08, max(q['a'] + .1, q['b'] - .1))]; w = 320 if QUER else 200; B = {}
     def teil(i):
+        if not T[i::3]: return
         t = tempfile.mkdtemp(); z = T[i::3]; r = subprocess.run(['node', 'render.js', K, t], cwd=S, env={**os.environ, 'TIMES': ','.join(map(str, z)), 'W': str(w * 2), 'Q': ('quer=1&' if QUER else '') + ('' if K in ('x',) else 'lang=de')}, capture_output=True, text=True); F = sorted(glob.glob(t + '/t_*.jpg'))
         if len(F) != len(z): print('Bilder fehlen', len(F), len(z), r.stderr[-300:])
         for a, b in zip(z, F): B[a] = Image.open(b).convert('RGB').resize((w, w * (9 if QUER else 16) // (16 if QUER else 9)), Image.LANCZOS)
