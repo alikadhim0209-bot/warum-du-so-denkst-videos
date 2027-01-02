@@ -1,5 +1,7 @@
 # Regel 6 von Ali: natuerlich, logisch, hochwertig (erweiterte Fassung, 26.12.2026)
 
+> **Gilt seit 2.1.2027 und geht vor allem, was unten steht:** Für die Machart zählen nur die Worte und die Videos des Auftraggebers (Claude-AI, Zweig `claude/bold-cerf-z1u105`, `zentrale/alis-regeln.md`, vor dem Drehbuch und vor dem Abgeben lesen). Keine eigenen Regeln dazuschreiben. Die Kamera steht nie still und nutzt nur die 12 Bewegungen (`zentrale/kamera.md`). Nachmessen mit `werkzeug/kamera12.py`.
+
 WICHTIGE REGEL VON ALI für ALLE Stile und Kanäle (26.12.2026). Gilt für jedes neue Video ab jetzt und geht älteren Anleitungen vor. Bitte in deine eigene Anleitung übernehmen und jedem Unterchat vollständig geben. Diese Fassung ersetzt die kürzere von vorhin.
 
 DAS ZIEL: Alles sieht natürlich und logisch aus, klingt hochwertig, und Ali sieht keine Fehler. Nicht mit mehr Reparaturrunden: Es bleibt bei so vielen wie bisher. Es muss von Anfang an richtig gebaut werden.

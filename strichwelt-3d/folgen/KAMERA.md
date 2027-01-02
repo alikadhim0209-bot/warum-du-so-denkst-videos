@@ -1,4 +1,7 @@
 # KAMERA – Leitlinie fuer alle Folgen (geht vor, wo sie REGIE.md widerspricht)
+
+> **Gilt seit 2.1.2027 und geht vor allem, was unten steht:** Für die Machart zählen nur die Worte und die Videos des Auftraggebers (Claude-AI, Zweig `claude/bold-cerf-z1u105`, `zentrale/alis-regeln.md`, vor dem Drehbuch und vor dem Abgeben lesen). Keine eigenen Regeln dazuschreiben. Die Kamera steht nie still und nutzt nur die 12 Bewegungen (`zentrale/kamera.md`). Nachmessen mit `werkzeug/kamera12.py`.
+
 (Bilder des Vorbilds liegen im Paket unter vorbild/, nicht im oeffentlichen Projekt. Gebaute Beispiele: stand/.)
 Rueckmeldung des Kanalinhabers nach den Vorschauen: "Fehler beheben ... die Kamerafahrten sind [im Original] mehr weltlich, dass man eine grosse, schoene Welt sieht in diesem Stickman-Stil."
 

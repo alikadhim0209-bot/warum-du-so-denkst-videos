@@ -1,5 +1,7 @@
 # Auftrag: ein Stickman-Kurzfilm für Ali.Clips (ab 1.1.2027)
 
+> **Gilt seit 2.1.2027 und geht vor allem, was unten steht:** Für die Machart zählen nur die Worte und die Videos des Auftraggebers (Claude-AI, Zweig `claude/bold-cerf-z1u105`, `zentrale/alis-regeln.md`, vor dem Drehbuch und vor dem Abgeben lesen). Keine eigenen Regeln dazuschreiben. Die Kamera steht nie still und nutzt nur die 12 Bewegungen (`zentrale/kamera.md`). Nachmessen mit `werkzeug/kamera12.py`.
+
 Ein Chat = ein Film. KURZ steht in deinem Auftrag, das Drehbuch in `neue_geschichten/KURZ.text.json` (Text, Sprechfassung „enno“, Bildidee je Satz, geprüfte Fakten). Text nicht ändern; ist etwas falsch, den Boss fragen.
 
 **Immer eine Geschichte, nie ein Erklärfilm** (Ali, 1.1.2027: „Mach lieber nur Geschichten, keine Erklärvideos mehr“): ein Mensch, ein Problem, eine Wendung. Der echte Kern kommt höchstens in ein, zwei Sätzen vor und bleibt Teil der Handlung: kein Lehrbild, keine Tafel, die Figuren sind auch dort im Bild oder einen Schnitt entfernt.
@@ -7,7 +9,7 @@ Ein Chat = ein Film. KURZ steht in deinem Auftrag, das Drehbuch in `neue_geschic
 **Nur auf viral bauen** (Ali, 1.1.2027). Die Fünf-Punkte-Prüfung aus `zentrale/viral.md` steht im Drehbuch unter `pruefung`. Beim Bauen heißt das: Der Widerspruch ist in Bild 1 zu sehen, auch ohne Ton verständlich. Kein ruhiger Aufbau, kein Ort und kein Wetter vorher. Die Wendung bekommt das stärkste Bild. In der Fertig-Meldung eine Zeile `Vorbild: … | Muster: … | neu: …`.
 
 ## Zuerst lesen (nur das)
-`KIT.md`, `REGIE.md`, `KAMERA.md` (Absatz vom 29.12. geht vor), `BEWEGUNG.md`, `PHYSIK.md`, `stand/pudding/KAMERAPLAN.md` und `stand/pudding/src/pudding_2.js` als Muster. Die `doc_*.md` nur nach Stichwort. Im Repo Claude-AI, Branch `claude/bold-cerf-z1u105` (per `gh api`): `zentrale/vorbild/stickman-kino.md`, `zentrale/watchtime.md`, `zentrale/lernen.md`. Ist das nicht erreichbar, weiter mit dem, was hier steht.
+`KIT.md`, `REGIE.md`, `KAMERA.md` (Absatz vom 29.12. geht vor), `BEWEGUNG.md`, `PHYSIK.md`, `stand/pudding/KAMERAPLAN.md` und `stand/pudding/src/pudding_2.js` als Muster. Die `doc_*.md` nur nach Stichwort. Im Repo Claude-AI, Branch `claude/bold-cerf-z1u105` (per `gh api`): `zentrale/vorbild/stickman-kino.md`, `zentrale/lernen.md`. Ist das nicht erreichbar, weiter mit dem, was hier steht.
 
 ## Was entsteht
 1080 x 1920, 30 Bilder je Sekunde, rund 70 bis 75 Sekunden, fertig gebaute Szenen mit Geräuschen und einer **halb so großen Vorschau**. Der fertige große Film wird erst gerechnet, wenn die echte Stimme da ist (die Szenen hängen an den Wörtern und wandern dann mit).
@@ -63,14 +65,14 @@ Etwa alle 3 bis 4 Sekunden ein deutliches Geräusch genau auf dem Bild, schwere 
 2. Bauen in `arbeit/KURZ/src/KURZ_1.js` … Neue Tiere, Schiffe, Wasser, Feuer in `KURZ_hilfe.js`. Vorhandene Baukasten-Dateien nicht ändern.
 3. Je Einstellung Testbogen ansehen (`neue_folge.sh KURZ bild`), höchstens zwei Runden. Handgriffe und der stärkste Moment einmal groß ansehen.
 4. `neue_folge.sh KURZ ton`, `ablegen`, `render_folge.sh KURZ vorschau de`. Läuft im Hintergrund, nach 2 Stunden neu starten, fertige Bilder bleiben.
-5. `standbild_pruefen.sh`, einmal den ganzen Film als Bogen (alle 2 s) ansehen, Schnelltest aus `watchtime.md`. Genau eine Verbesserungsrunde.
+5. `standbild_pruefen.sh`, einmal den ganzen Film als Bogen (alle 2 s) ansehen. Genau eine Verbesserungsrunde.
 6. Dazu: `stand/KURZ/TEXTE.md` mit Titel, Beschreibung (sagt, was erfunden und was echt ist), erstem Kommentar, und ein Titelbild `stand/KURZ/titelbild.jpg` (1080 x 1920, höchstens 4 Wörter, Gesicht groß, zwei klare Farben).
 
 ## Sichern
 Nur eigene Dateien, Branch `claude/hopeful-thompson-dj65m5`, oft und klein: `stand/KURZ/`. Beim Klonen klein bleiben: `git clone --depth 1 --filter=blob:none --sparse --branch claude/hopeful-thompson-dj65m5 …` und `git sparse-checkout set strichwelt-3d` (bei Bedarf einzelne Ordner aus `film3d` dazu). **Keine Bilder, keine Vorschau-Filme ins Repo** (es ist fast voll). Bei Ablehnung holen, zusammenführen, neu pushen, nie erzwingen.
 
 ## Melden
-An den Boss (`send_message`), nie an Ali: fertig oder Frage. Fertig-Meldung höchstens 8 Zeilen: Länge, Prüfwerte, `Watchtime: x von 6`, schwächste Stelle, fehlende Geräusche, `Gelernt: Fehler -> so von Anfang an` (höchstens 3), Commit. Die Vorschau mit SendUserFile im eigenen Chat zeigen.
+An den Boss (`send_message`), nie an Ali: fertig oder Frage. Fertig-Meldung höchstens 8 Zeilen: Länge, Prüfwerte, schwächste Stelle, fehlende Geräusche, `Gelernt: Fehler -> so von Anfang an` (höchstens 3), Commit. Die Vorschau mit SendUserFile im eigenen Chat zeigen.
 
 ## Nur für den langen Film (KURZ = gartenland, marathon)
 - Querformat 1920 x 1080 (`"quer": 1` steht im Drehbuch), rund 4:45 bis 5:15, Platzhalter-Stimme mit `--ziel 290`. `KAMERA.md` gilt ganz: ruhige, lange Fahrten, große Welt, Größe wechselt jedes Mal.

@@ -1,4 +1,7 @@
 # Regieanweisung fuer neue Folgen
+
+> **Gilt seit 2.1.2027 und geht vor allem, was unten steht:** Für die Machart zählen nur die Worte und die Videos des Auftraggebers (Claude-AI, Zweig `claude/bold-cerf-z1u105`, `zentrale/alis-regeln.md`, vor dem Drehbuch und vor dem Abgeben lesen). Keine eigenen Regeln dazuschreiben. Die Kamera steht nie still und nutzt nur die 12 Bewegungen (`zentrale/kamera.md`). Nachmessen mit `werkzeug/kamera12.py`.
+
 Stand: KAMERA.md geht vor. Als Vorbild dienen vorbild/ (nur im Paket) und die fertigen Folgen in stand/.
 Messlatte: Das virale Dashcam-Original (FORMAT.md, Uebersichten vorbild/bogen_1.jpg..bogen_4.jpg). Die Folge soll wirken wie aus derselben Produktion. Der Kanalinhaber hat frueher bemaengelt: "nicht gut genug", "ich will es gleich". Also nicht nur funktionierend, sondern schoen.
 
