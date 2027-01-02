@@ -35,12 +35,34 @@ export class Zeitplan {
   }
 }
 
+// Regel 31 (2.1.2027): Die Kamera steht nie, wackelt nie, zoomt nie. Liegt <folge>.kamera12.json neben dem Film (werkzeug/kamera12.py schreibt sie),
+// bekommt jede Einstellung zusaetzlich zu ihrem Weg eine der 12 erlaubten Bewegungen; Wackeln, Stoesse und Reissschwenks fallen weg. Ohne Datei bleibt alles wie frueher.
+export const K12 = await (async () => { try { const q = new URLSearchParams(location.search); if (q.get('roh') === '1') return { einst: [] }; const r = await fetch(`./${q.get('scene')}.kamera12.json`); return r.ok ? await r.json() : null; } catch (e) { return null; } })();
+const JETZT = { t: 0, id: '' };
+function fahre12(p, z, f) {
+  const L = K12.einst.filter((e) => e.s === JETZT.id); if (!L.length) return [p, z, f];
+  const t = JETZT.t, e = L.find((q) => t >= q.a - 1e-4 && t < q.b - 1e-4) || L.reduce((a, b) => (Math.min(Math.abs(t - b.a), Math.abs(t - b.b)) < Math.min(Math.abs(t - a.a), Math.abs(t - a.b)) ? b : a));
+  const u0 = klemm((t - e.a) / (e.b - e.a), -0.2, 1.2), uk = klemm(u0), u = 0.75 * u0 + 0.25 * uk * uk * (3 - 2 * uk), P = new V3(...p), Z = new V3(...z), n = P.clone().sub(Z), l = n.length(); n.divideScalar(l || 1);
+  const d = Math.min(l, e.d || l), m = e.m || 0, C = P.clone().addScaledVector(n, -d), hoch = new V3(0, 1, 0), re = new V3().crossVectors(hoch, n).normalize();
+  if (e.f) { const q = Math.tan((f * Math.PI) / 360) / Math.tan((e.f * Math.PI) / 360); P.sub(C).multiplyScalar(q).add(C); f = e.f; } // Zoom wird zur Fahrt: das Motiv bleibt gleich gross
+  const D = P.distanceTo(C), sg = e.r || 1;
+  if (e.art === 'Dolly In') P.addScaledVector(n, -m * D * u);
+  else if (e.art === 'Backward Orbit') { P.sub(C).multiplyScalar(1 - m * (1 - u)).applyAxisAngle(hoch, sg * (e.w ?? 0.2) * (u - 0.5)).add(C); Z.sub(C).applyAxisAngle(hoch, sg * (e.w ?? 0.2) * (u - 0.5)).add(C); }
+  else if (e.art === 'Side Tracking') { P.addScaledVector(re, sg * m * D * (u - 0.5)); Z.addScaledVector(re, sg * m * D * (u - 0.5) * (e.mit ?? 0.6)); }
+  else if (e.art === 'Crane Down') { P.y += m * D * (1 - u); Z.sub(C).multiplyScalar(0).add(C); }
+  else if (e.art === 'Vertical Arc') { P.y += m * D * (u - (e.ab ?? 0.35)); Z.copy(C); }
+  else if (e.art === 'Tilt') { const w = sg * m * (1 - u); Z.copy(C); Z.y += w * D; }
+  else if (e.art === 'Drone') { P.addScaledVector(new V3(n.x, 0, n.z).normalize(), -m * D * u); Z.addScaledVector(new V3(n.x, 0, n.z).normalize(), -m * D * u); }
+  return [[P.x, Math.max(Math.min(p[1], 0.1), P.y), P.z], Z.toArray(), f];
+}
+
 // Kamera: fahrt = [[t, [x,y,z], [zx,zy,zz], brennweitenwinkel, kurve?], ...]
 export class Kamera extends THREE.PerspectiveCamera {
   constructor(fov = 45) { super(fov, globalThis.BILDFORMAT ?? 9 / 16, 0.05, 2000); this.ruhe = 0.012; }
   stelle(fahrt, t, { wackeln = this.ruhe, schlag = 0, rollen = 0 } = {}) {
-    const p = spur(fahrt.map((k) => [k[0], k[1], k[4]]), t), z = spur(fahrt.map((k) => [k[0], k[2], k[4]]), t);
+    let p = spur(fahrt.map((k) => [k[0], k[1], k[4]]), t), z = spur(fahrt.map((k) => [k[0], k[2], k[4]]), t);
     this.fov = spur(fahrt.map((k) => [k[0], k[3] ?? 45, k[4]]), t);
+    if (K12) { wackeln = schlag = 0; [p, z, this.fov] = fahre12(p, z, this.fov); this.userData.ziel = z; }
     const a = Math.hypot(p[0] - z[0], p[1] - z[1], p[2] - z[2]);
     this.position.set(p[0] + zitter(t, 1) * wackeln, p[1] + zitter(t, 2) * wackeln + schlag * 0.02 * a, p[2] + zitter(t, 3) * wackeln);
     this.up.set(Math.sin(rollen), Math.cos(rollen), 0);
@@ -75,7 +97,7 @@ export function folge(R, plan, szenen) {
       const s = S[i], n = S[i + 1], bild = (q, o = {}) => ({ szene: q, alpha: 1, dx: 0, dy: 0, zieh: 0, ...o });
       // Uebergang liegt mittig auf der Schnittstelle
       for (const [alt, neu] of [[S[i - 1], s], [s, n]]) {
-        if (!alt || !neu?.rein || neu.rein.art === 'schnitt') continue;
+        if (!alt || !neu?.rein || neu.rein.art === 'schnitt' || (K12 && neu.rein.art.startsWith('reiss'))) continue;
         const d = neu.rein.dauer ?? (neu.rein.art === 'blende' ? 0.35 : 0.3), u = (t - neu.ab) / d + 0.5;
         if (u <= 0 || u >= 1) continue;
         if (neu.rein.art === 'blende') return [bild(alt), bild(neu, { alpha: u * u * (3 - 2 * u) })];
@@ -86,6 +108,6 @@ export function folge(R, plan, szenen) {
       return [bild(s)];
     },
     // engine.look() behaelt Werte, die eine Szene nicht nennt; Linienwerte deshalb immer mitgeben, sonst faerbt die Szene davor ab
-    shot(s, t) { const a = hole(s); a.zeige(t); return Object.create(a, { look: { value: { ...LINIE, ...a.look } } }); },
+    shot(s, t) { const a = hole(s); JETZT.t = t; JETZT.id = s.id; a.zeige(t); return Object.create(a, { look: { value: { ...LINIE, ...a.look } } }); },
   };
 }

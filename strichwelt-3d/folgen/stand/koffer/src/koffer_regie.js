@@ -1,6 +1,6 @@
 // Folge "koffer": die ganze Fahrt als ein Stueck. Kopf (Ort, Dreh- und Hoehenwinkel), Koffer, Haende, Figuren, alles an den gesprochenen Woertern
 import * as THREE from 'three';
-import { Kamera, spur, weich, klemm, misch, zitter, stoss } from './folge.js';
+import { Kamera, spur, weich, klemm, misch, stoss } from './folge.js';
 import { raumlicht, rund } from './innen_teile.js';
 import { Figur, LOOKS, redet, SCHRITT, mische } from './figur.js';
 import { Wagen, sitzx, SITZH, ZW } from './koffer_wagen.js';
@@ -41,8 +41,10 @@ export function film(R, plan) {
   ].sort((p, q) => p[0] - q[0]);
   const S = (i) => K.map((q) => [q[0], q[i], q[5]]), SP = S(1), SD = S(2), SH = S(3), SW = S(4), GEHT = [[Z.loslassen - 0.05, Z.aufm + 0.6, 1.9], [Z.springt - 0.1, Z.springt + 0.5, 1.6], [Z.zieht + 0.3, Z.richt + 0.9, 2.6], [Z.staerker + 0.1, Z.karten, 4.2]], KNOPF = [Z.klopf, Z.klopf + 0.22, Z.klopf + 0.44, Z.innen], SPAET = [[Z.ihrerE + 0.75, 0.018], [Z.nichtsE + 0.8, 0.016], [Z.drinE + 0.85, 0.022]];
   function kopf(t) { const p = spur(SP, t).slice(); let d = spur(SD, t), ho = spur(SH, t), ro = 0; for (const [x, y, f] of GEHT) { const q = weich(x, x + 0.2, t) * (1 - weich(y - 0.2, y, t)), s = (t - x) * f * PI; p[1] += q * 0.022 * (Math.abs(Math.sin(s)) - 0.5); ro += q * 0.014 * Math.sin(s); p[2] += q * 0.012 * Math.sin(s); ho += q * 0.5 * Math.sin(s * 2); }
-    const auf = 1 + 1.3 * weich(Z.ruck, Z.innen, t) * (1 - weich(Z.alle, Z.aha, t)) + 1.1 * weich(Z.zieht, Z.halt, t) * (1 - weich(Z.aufdich, Z.undwas, t)); p[1] += 0.005 * auf * Math.sin(t * (2.1 + 0) + 2.4 * weich(Z.ruck, Z.karten, t) * 3); ho += 0.25 * auf * Math.sin(t * 2.1 + 0.8); d += 0.45 * zitter(t, 2, 0.55); ho += 0.4 * zitter(t, 5, 0.5); ro += 0.005 * zitter(t, 7, 0.6); const vv = klemm(zugf.v(t) / 20); p[1] += 0.0022 * vv * Math.sin(t * 31); ro += 0.004 * vv * Math.sin(t * 2.7);
-    for (const [q, g] of [[Z.zu, 0.5], [Z.faehrt + 0.06, 0.9], [Z.ruck, 1], ...KNOPF.map((q, i) => [q, i === 3 ? 1.1 : 0.5]), [Z.zieht, 1], [Z.fest, 0.8], [Z.karten, 1.3], [Z.gleich + 0.15, 1], [Z.ende - 0.3, 1.4]]) { const s = stoss(t, q, 0.5, 7) * g; ho += s * 1.3; ro += s * 0.012; } d += 2.2 * stoss(t, Z.faehrt + 0.06, 1.2, 1.4); return { p, d, ho, ro, w: spur(SW, t) }; }
+    const auf = 1 + 1.3 * weich(Z.ruck, Z.innen, t) * (1 - weich(Z.alle, Z.aha, t)) + 1.1 * weich(Z.zieht, Z.halt, t) * (1 - weich(Z.aufdich, Z.undwas, t)); p[1] += 0.005 * auf * Math.sin(t * (2.1 + 0) + 2.4 * weich(Z.ruck, Z.karten, t) * 3); ho += 0.25 * auf * Math.sin(t * 2.1 + 0.8); const vv = klemm(zugf.v(t) / 20); ro += 0.004 * vv * Math.sin(t * 2.7);
+    // Regel 31: kein Wackeln, kein Ruetteln bei Stoessen. Der Koerper wiegt sich dafuer immer weich im Kreis (bleibt nie stehen) und lehnt sich vor, wenn das Bild enger wird
+    const we = spur(SW, t), rz = (d * PI) / 180, kr = 0.055, lehn = 0.0045 * (76 - we); p[0] += kr * Math.cos(t * 1.15) * Math.sin(rz) * -1 + (lehn + 0.045 * Math.sin(t * 1.15)) * Math.cos(rz); p[2] += kr * Math.cos(t * 1.15) * Math.cos(rz) + (lehn + 0.045 * Math.sin(t * 1.15)) * Math.sin(rz);
+    return { p, d, ho, ro, w: we }; }
   // ---- Koffer: Griffmitte, Blickwinkel der Vorderseite (um y), Neigung nach vorn (0 haengt, 1 liegt in Zugrichtung)
   const KO = [
     [0, [0.02, 1.03, 0.62], 90, 0], [0.5, [0, 1.0, 0.56], 90, 0], [Z.loslass, [-0.02, 0.97, 0.52], 90, 0], [a('Und schon'), [-0.02, 0.96, 0.5], 90, 0], [a('Und schon') + 0.3, [-0.05, 0.84, 0.46], 90, 0, 'rein'], [a('fremden'), [-0.05, 0.87, 0.46], 90, 0], [Z.mann + 0.3, [-0.1, 0.82, 0.44], 90, 0], [Z.zu, [-0.1, 0.82, 0.78], 90, 0], [Z.seinem, [-0.08, 0.84, 0.62], 90, 0], [Z.seinem + 0.6, [-0.06, 0.88, 0.58], 88, 0], [Z.draussen + 0.4, [-0.42, 0.8, 0.9], 90, 0], [Z.was + 0.2, [-0.42, 0.8, 0.8], 90, 0],
