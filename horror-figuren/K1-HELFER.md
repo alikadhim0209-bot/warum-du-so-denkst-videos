@@ -78,7 +78,7 @@ Gilt für waschanlage, hallenbad, keller und ferienwohnung. Fertige Beispiele: a
 Im privaten Repo `Claude-AI` (Zweig `claude/bold-cerf-z1u105`) den Abschnitt „Regen-Straße und Nacht-Kampf“ in `zentrale/welt3d.md` lesen. Für Horror passen: wenig, gezieltes Licht, Rauch, Regenringe, Schatten direkt unter Füßen und Dingen, kurz Tropfen auf der Linse. Nur bei neuen Filmen, fertige bleiben, wie sie sind.
 
 ## Kamera (Regel 31, Ali über die Zentrale, 2.1.2027)
-Die Kamera steht nie, und es gibt nur 12 Bewegungen (`zentrale/kamera.md` im privaten Repo). Kein Wackeln, kein Schütteln beim Aufprall, kein Zoom ohne Fahrt, nicht zweimal hintereinander dieselbe.
+Die Kamera steht nie, und es gibt nur 12 Bewegungen (`zentrale/kamera.md` im privaten Repo). Für neue Filme gilt zuerst `zentrale/alis-regeln.md` (Regel 32): nur Alis Worte und was aus seinen Videos kommt, keine eigenen Regeln. Die Punkte hier unten sind nur Bedienung und Bildprüfung.
 - **Kameraplan:** je Film eine Zeile in `film/fahrten.py`, dann `python3 film/fahrten.py --buch`. Das schreibt `web/fahrten/<film>.json` und die Namen ins Drehbuch. `web/fahrt.js` legt die Fahrt über die Kamera des Films, `film.html` lädt beides von selbst.
 - Die Filmkamera gibt den Ausschnitt in der Mitte der Einstellung vor. Ein `e` im Plan lässt die Fahrt des Films stehen. Schnitte innerhalb einer Nummer heißen `3b`, `3c`.
 - **Messen:** `FILM=<film> node film/kameramess.js <build>` meldet STEHT, ZOOM und WAND. Meist ist WAND nur eine Hand oder ein Glas im Weg, am Bild nachsehen.
