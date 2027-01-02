@@ -4,7 +4,8 @@ Zusaetzliche ElevenLabs-Geraeusche liegen in zusatz/ (aus Claude-AI zentrale/sou
 import json, os, runpy, subprocess, sys
 H=os.path.dirname(os.path.abspath(__file__)); os.chdir(H); sys.path.insert(0,H); import sammlung as SA
 F=os.path.relpath(H+'/zusatz',SA.O)+'/'
-for n,f,a,b in [('meer','raum-meer_moewen',0,29.5),('moewenruf','raum-meer_moewen',19.45,20.75),('moewenruf2','raum-meer_moewen',21.3,21.95),('fluegel','alltag-papagei_fluegel',.95,3.0),('flap','effekt-flap',.6,1.75),('aufspann','effekt-fallschirm_auf',0,1.2),('umklapp','alltag-schirm_umgeklappt',0,1.0),
+for n,f,a,b in [('schrei','alltag-moewe_schrei',0.19,0.8),('fuss','alltag-moewe_fuesse',1.99,2.22),
+ ('meer','raum-meer_moewen',0,29.5),('moewenruf','raum-meer_moewen',19.45,20.75),('moewenruf2','raum-meer_moewen',21.3,21.95),('fluegel','alltag-papagei_fluegel',.95,3.0),('flap','effekt-flap',.6,1.75),('aufspann','effekt-fallschirm_auf',0,1.2),('umklapp','alltag-schirm_umgeklappt',0,1.0),
  ('scheppern','effekt-metal',.15,.9),('kettenhemd','effekt-kette',.15,1.3),('blech','effekt-blech_durchstossen',0,1.4),('riegel','effekt-eisenriegel_1',.4,1.1),('ruestschritt','alltag-schuh_metallstufe',0,.7),('klonk','alltag-hand_nasses_blech',0,.9),
  ('schnapp','monster-zaehne_schnappen',0,.3),('mampf','effekt-munch',.4,1.6),('plopp2','effekt-plopp',0,.5),('watschel','alltag-schritte_barfuss',.38,.62),('watschel2','alltag-schritte_barfuss',.78,1.02),('brise','effekt-wind',0,19.5),('flattern','alltag-waesche_flattert',0,1.4),('uhr','alltag-uhr_tickt',0,4),
  ('applausm','mensch-applaus_menge',0,3),('jubel','mensch-jubel_mann',0,1.45),('menge_o','mensch-klasse_erschrickt',.4,1.3),('stoehnt','mensch-menge_stoehnt',0,2.4),('mannschrei','mensch-erschrecken_mann',0,.55),('mannschrei2','mensch-erschrecken_mann_2',0,.45),('mannschrei3','mensch-erschrecken_mann_3',0,.4),('mhm','mensch-mann_mhm',0,.65),('uff','mensch-aufatmen_mann',0,.9),('mannlacht','mensch-mann_lacht_tief',.45,1.6),
@@ -31,7 +32,7 @@ b('gemurmel',s2,s3,-27)
 # Musik
 m('m_frech',.45,s2-.05,-20,aus=.25); m('m_spiel',s2,s3-.1,-19,aus=.25); m('m_western',s4,w(6,'und')-.25,-17,ein=.5,aus=.12); m('m_frech',zf-.4,en+.05,-17,aus=.25,seed=1); m('m_spiel',en,zu,-21,aus=.2,seed=1); m('m_frech',kl-.35,w(8,'nur')+.05,-17,aus=.1,seed=2); m('m_schleich',w(8,'nur')+.15,tz-.55,-18,ein=.3,aus=.05)
 # 1 Haken: Zack
-k('wusch',-2,.0); k('schnapp',0,0,vorn=1); k('rascheln',-7,.03,d=.3); k('flap',-2,.32,vorn=1); k('bass',-7,.3); k('mannschrei',-1,.72,vorn=1); k('moewenruf',-4,1.75,vorn=1); k('fluegel',-8,1.3,d=1.6); k('wusch',-6,2.95); k('fluegel',-10,3.3,d=1.1); k('wusch',-5,4.35); k('moewenruf2',-7,5.35); k('boing',-9,w(0,'opa')+.02); k('mhm',-6,w(0,'nichts')+.25)
+k('wusch',-2,.0); k('schnapp',0,0,vorn=1); k('rascheln',-7,.03,d=.3); k('flap',-2,.32,vorn=1); k('bass',-7,.3); k('mannschrei',-1,.72,vorn=1); k('schrei',-3,1.75,vorn=1); k('schrei',-7,2.4,h=1.1); k('fluegel',-8,1.3,d=1.6); k('wusch',-6,2.95); k('fluegel',-10,3.3,d=1.1); k('wusch',-5,4.35); k('moewenruf2',-7,5.35); k('boing',-9,w(0,'opa')+.02); k('mhm',-6,w(0,'nichts')+.25)
 # 2 Nest: drei Broetchen, Eis, Peruecke
 k('wusch',-5,w(1,'gerda')-.08); d=w(1,'drei')+.05
 for i in range(3): q=w(1,('erbeutet','drei','fischbrötchen')[i])+.04; k('plopp2',-3,q,h=1+.12*i); k('abstellen',-12,q+.02,d=.3)
@@ -44,8 +45,8 @@ k('fluegel',-7,w(2,'gerda',2)-.05,d=.9); k('schnapp',-1,w(2,'pommes')-.05,vorn=1
 # 4 Heinz setzt sich
 k('wusch',-6,s3-.05); k('uff',-4,w(3,'heinz')+.05,vorn=1); k('knarzen',-8,w(3,'heinz')+.02,d=.6); k('menge_o',-4,w(3,'bank')+.02,vorn=1); k('abstellen',-3,w(3,'pommes')-.35); k('papier',-8,w(3,'pommes')-.3); k('ding',-10,w(3,'offen')-.05); k('bumm',-8,w(3,'verrückt')+.35)
 # 5 Western
-k('fluegel',-3,s4-.15,d=.9,vorn=1); k('watschel',0,w(4,'landet')+.1,vorn=1)
-for t in (w(4,'schritt'),w(4,'schritt',2)): k('watschel',2,t+.1,vorn=1); k('einschlag',-12,t+.1,art='tief')
+k('fluegel',-3,s4-.15,d=.9,vorn=1); k('fuss',0,w(4,'landet')+.1,vorn=1)
+for t in (w(4,'schritt'),w(4,'schritt',2)): k('fuss',2,t+.1,vorn=1); k('einschlag',-12,t+.1,art='tief')
 k('rad_rollt',-9,w(4,'noch')-.3,d=1.5); k('boing',-13,w(4,'noch')+.1,h=.8); k('bass',-9,w(4,'der')-.03)
 # 6 Blickduell
 k('einschlag',-8,w(5,'gerda')-.05,art='tief'); wisch(-6,w(5,'guckt')-.02); k('rascheln',-5,w(5,'putzt'),d=1.2); k('plopp2',-9,w(5,'federn')+.3,h=1.4); wisch(-5,w(5,'guckt',2)+.12); k('moewenruf2',-10,w(5,'hin')+.1); k('bass',-8,w(5,'er')-.04); k('uhr',-5,s6-.15,d=w(6,'sekunden',2)+.5-s6,vorn=1)
@@ -53,13 +54,13 @@ k('ding',-9,s6); k('ding',-9,w(6,'zwanzig'),h=1.12); k('luftholen',-2,w(6,'ganze
 k('flattern',-9,w(6,'an')+.3); wisch(-7,w(6,'dreht')); 
 for i in range(9):
     t=um+.25+i*.28
-    if t<en-.15: k('watschel' if i%2 else 'watschel2',-2,t,seed=i,vorn=1)
+    if t<en-.15: k('fuss',-2,t,h=1 if i%2 else 1.1,vorn=1)
 k('moewenruf2',-8,um+.15,h=.85); k('applausm',-4,zf-.42,d=en-zf+.5,aus=.25); k('jubel',-3,zf-.3,d=max(.5,en-zf+.3)); k('motor',-26,w(6,'und')-.1,d=en-w(6,'und'),art='alt')
 # 7 England
 k('wusch',-4,en-.05); k('klick',-3,en+.35,vorn=1); k('uhr',-9,en+.5,d=3.2); k('ding',-5,w(7,'einundzwanzig')+.08,vorn=1); k('schnapp',-1,w(7,'länger')-.16,vorn=1); k('fluegel',-4,w(7,'länger')-.05,d=.55); k('wusch',-4,zu-.04); k('mampf',-5,zu+.35)
 # 8 Ralf, Mann
-k('papier',-7,w(8,'ralf')); k('bass',-9,w(8,'er')-.05); k('metall',-15,w(8,'starrt'),d=.3); k('watschel',-2,w(8,'ganz')+.35); k('watschel2',-2,w(8,'fest')+.1); k('jubel',-2,w(8,'und')+.1,vorn=1); k('tada',-11,kl)
-k('wirbel',-17,w(8,'nur')+.7,d=1.5,aus=.1); k('bumm',-4,w(8,'mann')+.1); k('bass',-5,w(8,'der')-.08); k('einschlag',-7,w(8,'der')-.08,art='tief'); k('moewenruf',-9,w(8,'sitzt'),h=.7,d=.9)
+k('papier',-7,w(8,'ralf')); k('bass',-9,w(8,'er')-.05); k('metall',-15,w(8,'starrt'),d=.3); k('fuss',-2,w(8,'ganz')+.35); k('fuss',-2,w(8,'fest')+.1,h=.92); k('jubel',-2,w(8,'und')+.1,vorn=1); k('tada',-11,kl)
+k('wirbel',-17,w(8,'nur')+.7,d=1.5,aus=.1); k('bumm',-4,w(8,'mann')+.1); k('bass',-5,w(8,'der')-.08); k('einschlag',-7,w(8,'der')-.08,art='tief'); k('schrei',-9,w(8,'sitzt'),h=.8)
 k('wirbel',-12,tz-1.3,d=1.15,aus=.02); k('wusch',-2,tz-.15); k('schnapp',0,tz-.02,vorn=1); k('flap',-2,tz+.04,vorn=1); k('bass',-7,tz)
 json.dump(L,open('../src/moewe.ton.json','w'),ensure_ascii=False,indent=0); print(len(L),'Klaenge')
 if '--nur' in sys.argv: sys.exit()

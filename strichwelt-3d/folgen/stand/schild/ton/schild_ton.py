@@ -4,10 +4,11 @@ Zusaetzliche ElevenLabs-Geraeusche liegen in zusatz/ (aus Claude-AI zentrale/sou
 import json, os, runpy, subprocess, sys
 H=os.path.dirname(os.path.abspath(__file__)); os.chdir(H); sys.path.insert(0,H); import sammlung as SA
 F=os.path.relpath(H+'/zusatz',SA.O)+'/'
-for n,f,a,b in [('bass','reel-bass_einschlag',.17,2.2),('anstieg','reel-metall_anstieg',1.0,2.9),('bumm','reel-bumm_witz',0,1.3),('falsch','reel-falsch',0,.56),('richtig','reel-richtig',0,.9),
+for n,f,a,b in [('fenster','alltag-autofenster_elektrisch',0.1,2.35),('ratsche','alltag-ratsche_schraube',0.34,1.06),
+ ('bass','reel-bass_einschlag',.17,2.2),('anstieg','reel-metall_anstieg',1.0,2.9),('bumm','reel-bumm_witz',0,1.3),('falsch','reel-falsch',0,.56),('richtig','reel-richtig',0,.9),
  ('mannschrei2','mensch-erschrecken_mann_2',0,.46),('tuscheln','mensch-tuscheln',1.05,1.85),('mhm','mensch-mann_mhm',0,.45),('hauch','mensch-hauch',0,.6),('pfeift','mensch-pfeifen_melodie',0,3.75),('unschuldig','mensch-mann_pfeift_unschuldig',0,1.2),('herzlaut','mensch-herzschlag_laut',0,11.9),('lachttief','mensch-mann_lacht_tief',.5,2.0),('schluckt','mensch-schlucken',0,.25),('abklopfen','mensch-haende_abklopfen',.78,.9),
  ('seilspannt','alltag-seil_spannt',.28,2.85),('leiter','alltag-leiter_klappert',.25,.52),('werkzeug','alltag-werkzeugkasten',.64,1.2),('massband','alltag-massband',0,.68),('pinsel','alltag-pinsel_tupft_fell',0,1.0),('wischer2','alltag-scheibenwischer',0,4.0),('schaf','alltag-schaf_bloekt',.26,1.0),('scheibe','alltag-waehlscheibe',.24,1.16),('gefieder','alltag-gefieder',0,1.2),('piep','alltag-vogel_piep',0,.36),('hupek','alltag-autohupe_kurz',0,.27),('laub','alltag-laub_rascheln',0,.8),('funk','alltag-funk',0,.95),('stuhll','alltag-stuhl_lehnt',0,.95),
- ('surrt','effekt-haspel_surrt',.38,2.82),('ratsche','effekt-haspel_knarrt',.83,2.68),('fenster','effekt-drehleiter',0,3.1),('wisch','effekt-wisch_schnell',0,.56),('sanft','effekt-whoosh_sanft',.17,1.32),('riegel','effekt-eisenriegel_1',.48,.85),('blubb','effekt-plopp',0,.19),('freizeichen','110-freizeichen',0,2.0),
+ ('surrt','effekt-haspel_surrt',.38,2.82),('wisch','effekt-wisch_schnell',0,.56),('sanft','effekt-whoosh_sanft',.17,1.32),('riegel','effekt-eisenriegel_1',.48,.85),('blubb','effekt-plopp',0,.19),('freizeichen','110-freizeichen',0,2.0),
  ('m_warte','musik-schallplatte_tanzmusik',0,21),('m_schleich','musik-schleich',0,26),('m_haken','musik-verspielt_2',0,29.5),('m_frech','musik-verspielt_1',0,29.5),('m_ukulele','musik-froehlich_ukulele',0,29.5),('m_spannung','musik-spannung_2',0,29.5),('m_energie','musik-spiel_energie',0,29.5),('fanfare','musik-fanfare',0,2.0),('tuba','musik-tuba',0,.9)]:
     SA.T[n]=[(F+f,a,b)]
 SA.BETT.update({'herzlaut','wischer2'})
@@ -35,7 +36,7 @@ m('m_haken',.2,war-.05,-19,aus=.25); m('m_frech',war+.05,nae-.1,-20,aus=.3); m('
 m('m_ukulele',end+.35,pl-.1,-18,ein=.2,aus=.3); m('m_haken',pl,vp-.1,-19,aus=.15,seed=1); m('m_schleich',zt+.5,la-.2,-18,ein=.2,aus=.2,seed=1); m('m_frech',la-.1,w('Das',acht)-.1,-19,aus=.2,seed=1); m('m_ukulele',cb+.3,zack-.12,-18,ein=.3,aus=.05,seed=1)
 # 1 Haken: klettern, Hoehe, schrauben (Metall dreifach)
 k('wusch',-4,.02); k('leiter',-3,.12); k('leiter',-3,.72,seed=1); k('seilspannt',-9,.5,d=.8); k('leiter',-4,1.3); k('metall',-6,1.95); k('sanft',-5,2.25); k('vorbeifahrt',-9,2.5,d=1.4); k('hupek',-13,3.1); k('wisch',-7,3.5)
-k('ratsche',-3,sb,d=.55); k('ratsche',-3,sb+.72,d=.5,h=1.1); k('metall',-5,sb+.1); k('schluckt',-12,sb+.6); k('riegel',-3,w('an',w('falsches'))+.05); k('einschlag',-7,w('an',w('falsches'))+.07,art='tief'); k('metall',-5,w('an',w('falsches'))+.05,h=.8)
+k('ratsche',-3,sb); k('ratsche',-3,sb+.72,h=1.1); k('metall',-5,sb+.1); k('schluckt',-12,sb+.6); k('riegel',-3,w('an',w('falsches'))+.05); k('einschlag',-7,w('an',w('falsches'))+.07,art='tief'); k('metall',-5,w('an',w('falsches'))+.05,h=.8)
 # 2 Jeden Tag falsch
 k('wusch',-6,war+.03); k('bremsen',-9,w('verfährt'),d=.5); k('wischer2',-7,jed,d=.55); k('vorbeifahrt',-9,w('Tag',jed)-.1,d=1.0); k('sanft',-7,w('steht')-.3); k('hupek',-11,w('nämlich')+.35); k('schaf',-1,w('nirgends')+.1); k('ding',-13,ken+.05)
 # 3 Amt

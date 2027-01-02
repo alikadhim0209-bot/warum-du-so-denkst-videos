@@ -35,7 +35,7 @@ Alles nur aus `t` berechnet. Ein Garten und ein Himmel für alle Szenen (`garten
 ## Geräusche
 Nur ElevenLabs-Aufnahmen. Aus `ton/sounds` laut `gartenstuhl_ton.py`. Zusätzlich aus Claude-AI `zentrale/sounds` (Zweig `claude/bold-cerf-z1u105`) nach `ton/zusatz/`, kommt nicht ins Repo:
 alltag-funk, alltag-hund_knabbert, alltag-hund_schnuppert, alltag-hund_fiept, alltag-seil_spannt, alltag-waesche_flattert, alltag-naht_reissen, alltag-handtuch_klatsch, alltag-luftballon_quietscht_1, alltag-luftballon_quietscht_2, effekt-seil_ziehen, effekt-haspel_surrt, effekt-schnur_sirrt, effekt-schnur_reisst_fels, effekt-ueberflug, mensch-mann_mhm, mensch-familie_jubelt, reel-metall_anstieg, reel-bass_einschlag, reel-bumm_witz, reel-falsch, reel-aufmerksamkeit_ruf, raum-flugzeug_kabine, raum-meer_moewen, raum-sturmwind, raum-voegel_garten, musik-schleich, musik-froehlich_ukulele.
-Fehlt: ein echter Ballonknall (Ersatz: Handtuchklatschen mit Plopp und tiefem Einschlag).
+Neu am 2.1. eingebaut (nur gemessen, beim fertigen Film einmal anhören): alltag-ballonknall.
 
 ## Sobald die echte Stimme da ist
 `neue_folge.sh gartenstuhl enno AUFNAHME.mp3`, dann in `src` `python3 gartenstuhl_untertitel.py`, dann in `ton` `python3 gartenstuhl_ton.py` (statt `neue_folge.sh gartenstuhl ton`, der Ordner `ton/zusatz/` muss gefüllt sein), dann `ablegen`. Titelbild: Szene `gartenstuhl_titel.js`.

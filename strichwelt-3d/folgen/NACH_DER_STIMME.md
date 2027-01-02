@@ -1,10 +1,10 @@
-# Nach der echten Stimme: was je Film zu tun ist (Stand 1.1.)
+# Nach der echten Stimme: was je Film zu tun ist (Stand 2.1.)
 
 Alle Filme hier sind im Bild fertig und geprüft. Es fehlt nur die echte Stimme (Enno). Nichts mehr am Bild ändern.
 
 ## Ablauf für jeden Film
 1. `bash werkzeug/neue_folge.sh KURZ` und `bash werkzeug/neue_folge.sh KURZ enno AUFNAHME.mp3` (fehlt whisper: `WOERTER=zeiten.json` davor).
-2. `ton/zusatz/` füllen: Dateinamen stehen im `KAMERAPLAN.md` des Films (nur mischen, nie in dieses Repo legen). Vorher schauen, ob die fehlenden Geräusche inzwischen da sind.
+2. `ton/zusatz/` füllen: Dateinamen stehen im `KAMERAPLAN.md` des Films (nur mischen, nie in dieses Repo legen).
 3. Extra-Schritt aus der Tabelle, dann der Ton des Films (das Skript, nicht `neue_folge.sh KURZ ton`).
 4. Bogen alle 2 s ansehen: Sitzen Haken, Griffe und Schluss noch auf den Wörtern? Lautheit um −14 LUFS, Spitze höchstens −1 dBTP.
 5. `neue_folge.sh KURZ ablegen`, dann `render_folge.sh KURZ fertig de`. Der Ordner `arbeit/KURZ` danach weg.
@@ -40,10 +40,8 @@ Vorschaubilder: Befehle in `stand/KURZ/TEXTE.md` oder `KAMERAPLAN.md`, fertiger 
 ## Titelbilder (hoch)
 Schon fertig als `stand/KURZ/titelbild.jpg`: ziegen, schlauch, koffer, hydrant, pappe, geraeusche. Alle anderen mit einem Befehl: `bash werkzeug/titelbild.sh KURZ ZIEL.jpg` (1080 x 1920, deutsche Schilder, Schrift ist drin). `bild.py` nur zum Ansehen, es schreibt die Sekunde ins Bild.
 
-## Geräusche, für die gerade Ersatz drin ist
-- suchtrupp: Gruppe ruft im Wald, Grill brutzelt, Stimme durchs Megafon
-- marathon: altes Auto im Lauf mit Gummiball-Hupe, Durchbruch im Maisfeld, viele husten, Startpistole
-- biber: Froschquaken, Biberlaut, einzelne Trompete, die abbricht
-- schild: elektrisches Autofenster, echte Ratsche
-- gartenstuhl: echter Ballonknall
-- bushund: Hundekrallen auf hartem Boden, Hund schüttelt sich, leere Papiertüte, Hecheln, Kinderseufzer, Bus senkt sich ab
+## Neue Geräusche vom 2.1.
+Kein Ersatz mehr nötig: Die 30 neuen Aufnahmen und fünf vom 1.1. sind in die Tonskripte von hydrant, pappe, moewe, strafzettel, schlagloch, suchtrupp, biber, schild, gartenstuhl, bushund und marathon eingebaut. Namen stehen je Film im `KAMERAPLAN.md`. Probemischung mit Platzhalter-Stimme: alle um −14 LUFS, Spitze höchstens −1 dBTP.
+- Die Klänge wurden nur gemessen, nicht angehört. Beim ersten fertigen Mix jedes Films gezielt auf die neuen Stellen achten.
+- Nicht benutzt: alltag-hund_schuettelt_sich (im Film bushund schüttelt sich kein Hund).
+- Die alten `stand/KURZ/*.mix.m4a` und `src/KURZ.ton.json` enthalten noch den Ersatz. Tonskript und danach `ablegen` schreiben beides neu.

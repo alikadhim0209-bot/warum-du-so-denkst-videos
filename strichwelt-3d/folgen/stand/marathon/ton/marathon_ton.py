@@ -4,7 +4,8 @@ Zusaetzliche ElevenLabs-Klaenge liegen in zusatz/ (aus Claude-AI zentrale/sounds
 import json, os, re, runpy, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); os.chdir(H); sys.path.insert(0, H); import sammlung as SA
 F = os.path.relpath(H + '/zusatz', SA.O) + '/'
-NEU = '''oldie alltag-oldtimer_start 0 3.6|knurr alltag-bauch_knurren 0 1.3|darm effekt-blubbern_darm 0 3.8|hahn alltag-hahn 0 2.8|huhn alltag-huhn_gackert 0 3|fiept alltag-hund_fiept 0 1.4|schere alltag-schere 0 1.4|laub alltag-laub_rascheln 0 .8
+NEU = '''moep1 alltag-altes_auto_hupe 1.06 1.45|moep2 alltag-altes_auto_hupe 2.6 3.05|durchbruch alltag-maisfeld_durchbruch .76 2.6|alle_husten alltag-viele_husten .05 3.5|startschuss alltag-startpistole 0 1.2
+oldie alltag-oldtimer_start 0 3.6|knurr alltag-bauch_knurren 0 1.3|darm effekt-blubbern_darm 0 3.8|hahn alltag-hahn 0 2.8|huhn alltag-huhn_gackert 0 3|fiept alltag-hund_fiept 0 1.4|schere alltag-schere 0 1.4|laub alltag-laub_rascheln 0 .8
 mais alltag-mais_rascheln 0 2|maisb alltag-mais_brechen 0 3.8|biss alltag-karotte_knackt 0 .7|flasche alltag-flaeschchen 0 .7|einschenk alltag-einschenken 0 2.3|muenzh effekt-muenze_hell 0 .9|rasselm alltag-muenzen_rasseln 0 1.4|wuerfel alltag-wuerfel_rutscht 0 .7
 tauben alltag-tauben_auf 0 1.5|stiefel alltag-stiefel 0 7.8|sprint effekt-sprint_erde 0 4.8|trommel effekt-trommel 0 2.4|radlos alltag-rad_rollt_allein 0 4.5|gitter effekt-gitter 0 1.6|wucht effekt-wucht 0 2.4|anstieg effekt-anstieg 0 4|gaehn mensch-gaehnen_mann 0 2.1
 husten mensch-husten_mann 0 1.1|husten2 mensch-husten_mann_2 0 1.4|hustenk mensch-husten_kurz 0 .4|hicks mensch-hickser 0 .6|kraft mensch-held_kraft 0 1.4|held mensch-held_atem 0 2.9|lachtief mensch-mann_lacht_tief 0 2.8|dorflacht mensch-dorf_lacht 0 2.8|dorfschreck mensch-dorf_erschrickt 0 1.8
@@ -39,7 +40,7 @@ def m(name, von, bis, laut, ein=.5, aus=.9, **o):
 
 def laufen(t, n, laut=-10, d=.33, art=None, **o):
     for i in range(n): k('schritte', laut, t + i * d, art=art, seed=i, **o)
-def hupe(t, laut=-5, **o): k('hupe', laut, t, d=.22, h=1.25, **o); k('hupe', laut, t + .28, d=.32, h=1.25, seed=1, **o)
+def hupe(t, laut=-5, **o): k('moep1', laut, t, **o); k('moep2', laut, t + .36, **o)
 def bell(t, n=2, laut=-5, d=.45, **o):
     for i in range(n): k('hund', laut - i % 2, t + i * d, seed=i, h=.95 if i % 2 else 1.08, **o)
 SA.BETT.update({'stadion', 'meer', 'murmel', 'nacht', 'maschine', 'radlos'})
@@ -78,14 +79,15 @@ k('donner', -11, s6 + .1, d=1.8); k('tropfen', -8, w('du tun') + .2); k('tropfen
 k('reifenquietschen', -11, s7, d=.5); laufen(s7 + .1, 5, -7, .3); k('stoppuhr', -7, w('letzter Minute'), d=.9); k('held', -9, w('letzter Minute') + .5, d=1.2); k('abwind', -9, w('Alle tragen')); k('wusch', -7, w('Felix trägt')); k('rascheln', -7, w('lange Hose')); [k('klopf', -4, w('schwere Schuhe') + .15 + .3 * i, h=.7) for i in range(2)]; [k('klopf', -2, w('Ein Werfer') + .1 + .35 * i, h=.45) for i in range(3)]
 k('schere', -4, w('eine Schere') + .1, d=.6); k('metall', -9, w('eine Schere') + .3, h=1.3); k('schere', 1, w('Ratsch'), d=.45); k('klebeband', -4, w('Ratsch') + .03, d=.4); k('klatsch2', -7, w('Ratsch') + .42) if 'klatsch2' in SA.T else k('plopp', -7, w('Ratsch') + .42); k('schere', 1, w('ratsch kurze'), d=.45, seed=1); k('klebeband', -4, w('ratsch kurze') + .03, d=.4, seed=1); k('tada', -8, w('Kurze Hose') + .1, d=1)
 # 8, 9
-k('einschlag', 0, s8, vorn=1); k('hammer', 1, s8, vorn=1); k('wucht', -4, s8, d=1.4); k('tauben', -7, s8 + .15); k('sprint', -5, s8 + .45, d=3); k('sprint', -8, s8 + .6, d=3, h=.85); k('dampf', -11, w('heiß') - .2, d=1); k('stoehnt', -11, w('Grad heiß'), d=1.4); hupe(w('fahren Autos') + .2, -6); k('wind', -7, w('wirbeln Staub'), d=1.6)
-for i, (n, x, l) in enumerate([('husten', .45, -3), ('husten2', .95, -4), ('hustenk', 1.3, -4), ('husten', -.5, -8)]): k(n, l, w('Man hört') + x, h=1 + .08 * (i - 1))
+k('einschlag', 0, s8, vorn=1); k('startschuss', 2, s8, vorn=1); k('wucht', -4, s8, d=1.4); k('tauben', -7, s8 + .15); k('sprint', -5, s8 + .45, d=3); k('sprint', -8, s8 + .6, d=3, h=.85); k('dampf', -11, w('heiß') - .2, d=1); k('stoehnt', -11, w('Grad heiß'), d=1.4); hupe(w('fahren Autos') + .2, -6); k('wind', -7, w('wirbeln Staub'), d=1.6)
+k('alle_husten', -4, w('Man hört') - .2, d=2.8, aus=.6)
+for i, (n, x, l) in enumerate([('husten', .45, -4)]): k(n, l, w('Man hört') + x, h=1 + .08 * (i - 1))
 k('tropfen', -5, s9 + .55); k('tropfen', -8, s9 + 1.1); k('boing', -11, w('nirgends')); k('mhm', -8, w('Chef vom')); k('malen', -7, w('nämlich testen'), d=1); k('schluck', -5, w('was Durst')) if 'schluck' in SA.T else k('tropfen', -7, w('was Durst')); k('lachtief', -9, w('Kein Witz') - .1, d=1.1)
 # 10, 11
 laufen(s10, 9, -8, .33); k('dorfschreck', -14, w('hat er Krämpfe')); k('knarzen', -5, w('er Krämpfe') + .25, h=1.3); k('boing', -6, w('er Krämpfe') + .4); k('reifenquietschen', -13, w('bleibt stehen'), d=.4); k('klick', -6, w('Fred überlegt') + .3); k('ding', -6, w('überlegt Und') + .35); k('bremsen', -7, w('Und dann steigt')); k('tuer_zu', -3, w('ein Auto Und') + .25, art='auto'); k('bumm', -6, w('ein Auto Und') + .45)
 hupe(s11 + .3, -4); k('lachtief', -10, w('winkt er'), d=1.2); k('wusch', -6, w('den anderen vorbei')); k('wusch', -7, w('vorbei wie'), h=1.1); k('tusch', -6, w('ein König') + .1, d=1.3); laufen(w('Die rennen'), 4, -5, .22); k('stoehnt', -12, w('Die rennen'), d=.9); k('seufzer', -5, w('Er sitzt') + .1)
 # 12
-laufen(s12, 7, -9, .3); k('luftholen', -7, w('zwei Probleme')); k('zaehne', -2, w('Mit Zähnen') + .1) if 'zaehne' in SA.T else k('schnappen', -2, w('Mit Zähnen') + .2); bell(w('Hunde Sie'), 3, 0, .38); k('schreck', -6, w('Hunde Sie') + .2); k('mais', -3, w('durch ein')); k('maisb', -5, w('Maisfeld So'), d=2.6); bell(w('schnell rennt'), 3, -6, .5, fern=.2); k('sprint', -6, w('So schnell'), d=2.2); k('reifenquietschen', -8, w('Nur leider'), d=.5); k('bumm', -3, w('falsche Richtung') + .1); k('knarzen', -8, w('Richtung Und') + .2); bell(w('Richtung Und') + .2, 1, -10, fern=.4)
+laufen(s12, 7, -9, .3); k('luftholen', -7, w('zwei Probleme')); k('zaehne', -2, w('Mit Zähnen') + .1) if 'zaehne' in SA.T else k('schnappen', -2, w('Mit Zähnen') + .2); bell(w('Hunde Sie'), 3, 0, .38); k('schreck', -6, w('Hunde Sie') + .2); k('durchbruch', -2, w('durch ein'), d=1.7); k('maisb', -7, w('Maisfeld So') + .4, d=2.2); bell(w('schnell rennt'), 3, -6, .5, fern=.2); k('sprint', -6, w('So schnell'), d=2.2); k('reifenquietschen', -8, w('Nur leider'), d=.5); k('bumm', -3, w('falsche Richtung') + .1); k('knarzen', -8, w('Richtung Und') + .2); bell(w('Richtung Und') + .2, 1, -10, fern=.4)
 # 13
 k('wusch', -7, s13); k('knurr', -1, w('nichts gegessen') + .2); k('darm', -10, w('zwei Tagen'), d=1.4); k('jubelm', -6, w('beste Laune') + .2); laufen(w('Er bleibt'), 3, -9, .3); k('dorflacht', -7, w('mit den Zuschauern'), d=1.6); k('plopp', -3, w('zwei Pfirsiche') + .05); k('plopp', -4, w('zwei Pfirsiche') + .4, h=1.15); k('dorfschreck', -11, w('Pfirsiche Und'), d=.9); laufen(w('Und rennt weiter'), 4, -6, .24); k('biss', -7, w('weiter Dann') + .1)
 # 14, 15

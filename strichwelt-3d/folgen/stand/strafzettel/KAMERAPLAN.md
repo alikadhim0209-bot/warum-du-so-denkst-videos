@@ -48,4 +48,4 @@ alltag-auto_vorbei, alltag-autohupe_kurz, alltag-autohupe_lang, alltag-fahrradkl
 
 Hände: `griff()` in `strafzettel_hilfe.js` legt vier Finger hinter das Papier und den Daumen davor (Zettel, Fächer, Schein, Block), `stiftGriff()` hält den Stift.
 
-Fehlende Geräusche (Ersatz steht im Mix): Bondrucker (Telegraf), röhrender Elch (Kuhschnauben), Brille fällt auf Blech (Tasse), Schritte und Aufprall im Schnee, Traktor.
+Neu am 2.1. eingebaut (nur gemessen, beim fertigen Film einmal anhören): alltag-bondrucker_klein, alltag-elch_roehrt, alltag-brille_auf_blech, alltag-schritte_schnee, alltag-traktor.

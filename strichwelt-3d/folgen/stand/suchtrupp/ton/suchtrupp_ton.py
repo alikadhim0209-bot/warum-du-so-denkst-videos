@@ -4,14 +4,15 @@ Zusaetzliche ElevenLabs-Geraeusche liegen in zusatz/ (aus Claude-AI zentrale/sou
 import json, os, runpy, subprocess, sys
 H=os.path.dirname(os.path.abspath(__file__)); os.chdir(H); sys.path.insert(0,H); import sammlung as SA
 F=os.path.relpath(H+'/zusatz',SA.O)+'/'
-for n,f,a,b in [('schnuppert','alltag-hund_schnuppert',.15,2.0),('fiept','alltag-hund_fiept',.45,1.15),('bark2','effekt-bark',0,.4),('laub1','alltag-schritt_laub',0,.4),('laub2','alltag-schritt_laub_2',0,.45),('laub','alltag-laub_rascheln',0,.8),('gras','alltag-schritte_gras',1.3,7.3),('klickt','alltag-klick_trocken',0,.3),('funkt','alltag-funk',.5,1.0),('tickt','alltag-uhr_tickt',0,4),('glocke2','effekt-kirchenglocke',0,2.4),('telefon2','alltag-telefon_alt',.3,1.95),
+for n,f,a,b in [('trupp','alltag-suchtrupp_ruft',0.38,3),('grill','alltag-grill_brutzelt',0.15,4.7),('megafon','alltag-megafon_unverstaendlich',0.6,2.75),
+ ('schnuppert','alltag-hund_schnuppert',.15,2.0),('fiept','alltag-hund_fiept',.45,1.15),('bark2','effekt-bark',0,.4),('laub1','alltag-schritt_laub',0,.4),('laub2','alltag-schritt_laub_2',0,.45),('laub','alltag-laub_rascheln',0,.8),('gras','alltag-schritte_gras',1.3,7.3),('klickt','alltag-klick_trocken',0,.3),('funkt','alltag-funk',.5,1.0),('tickt','alltag-uhr_tickt',0,4),('glocke2','effekt-kirchenglocke',0,2.4),('telefon2','alltag-telefon_alt',.3,1.95),
  ('gaehnt1','mensch-gaehnen_mann',.4,1.8),('gaehnt2','mensch-gaehnen_mann_2',.4,1.1),('schnarcht','mensch-schnarchen_zelt',.6,2.3),('schreck1','mensch-erschrecken_mann',0,.5),('schreck2','mensch-erschrecken_mann_2',0,.43),('schreck3','mensch-erschrecken_mann_3',0,.4),('seufzt','mensch-seufzer_frau',.05,.9),('frauhm','mensch-frau_hm',0,.6),('mhm','mensch-mann_mhm',0,.6),('trinkt','mensch-schluck_tasse',.15,.93),
  ('blatt','alltag-papier_leicht',0,.7),('jacke1','alltag-stoff_jacke',.05,1.0),('jacke2','alltag-stoff_jacke_2',.05,1.0),('wolle','alltag-stoff_wolle',.05,1.3),('atem','mensch-held_atem',.05,2.9),('geruehrt','mensch-atem_geruehrt',.05,2.0),('herz','mensch-herzschlag_handy',.15,11.8),('pfeift','mensch-mann_pfeift_unschuldig',.35,1.0),('kraehe','alltag-kraehe',0,1.7),('hauchruf','jeder-gehauchter_ruf',0,.95),
  ('anstieg','reel-metall_anstieg',1.2,2.95),('bass','reel-bass_einschlag',.4,2.4),('bumm','reel-bumm_witz',0,1.4),('falsch','reel-falsch',0,.62),('achtung','reel-aufmerksamkeit_ruf',0,.9),
  ('r_wald','raum-herbstwald',0,20),('r_grillen','raum-grillen_nacht',0,20),('r_voegel','raum-voegel_garten',0,20),('r_menge','raum-menge_murmelt',0,10),('r_wind','effekt-wind',.5,19.5),
  ('m_schleich','musik-schleich',0,28),('m_verspielt','musik-verspielt_1',0,30),('m_spannung','musik-spannung_1',0,30),('m_warm','musik-warm_1',0,30),('m_froh','musik-froehlich_ukulele',0,29.9)]:
     SA.T[n]=[(F+f,a,b)]
-SA.BETT.update({'r_wald','r_grillen','r_voegel','r_menge','r_wind'})
+SA.BETT.update({'grill','r_wald','r_grillen','r_voegel','r_menge','r_wind'})
 Z=json.load(open('../src/suchtrupp.zeit.json')); E=Z['dauer']; r=lambda s:''.join(c for c in s.lower() if c.isalnum()); W=[(r(x['w']),x['t']) for x in Z['woerter']]; L=[]
 def w(s,n=1):
     q=[r(x) for x in s.split()]; return [W[i][1] for i in range(len(W)) if [a for a,_ in W[i:i+len(q)]]==q][n-1]
@@ -35,17 +36,17 @@ m('m_schleich',.35,ge-.1,-18,aus=.1); m('m_warm',ge-.1,fr-.15,-20,ein=.3,aus=.3)
 # 1 Haken
 k('achtung',-7,0,vorn=1); geht(.15,2.6,-9); k('blatt',-7,w('diesen')); k('wusch',-7,w('Und er')-.1); k('klickt',-4,w('Und er')+.12); k('mhm',-3,w('fleißig')-.1,vorn=1); k('falsch',-7,w('mit')+.05)
 # 2 Grillfest, Wald, Schlaf
-k('wusch',-4,ge-.12); k('zischen',-9,ge+.3,d=1.6); k('gaehnt1',-2,w('noch beim')+.15,vorn=1); geht(nk,nk2-.1,-3,.5); k('gaehnt2',-4,nk+.35); k('jacke1',-3,hs-.15); k('laub',-2,hs+.35,vorn=1); k('schnarcht',-3,weg+.35,vorn=1); k('laub1',-3,weg+1.05,h=1.3); geht(ein-.5,ein+.5,-9,.17); k('laub2',-3,ein+.6)
+k('wusch',-4,ge-.12); b('grill',ge-.05,nk2,-13,ein=.1,aus=.2); k('gaehnt1',-2,w('noch beim')+.15,vorn=1); geht(nk,nk2-.1,-3,.5); k('gaehnt2',-4,nk+.35); k('jacke1',-3,hs-.15); k('laub',-2,hs+.35,vorn=1); k('schnarcht',-3,weg+.35,vorn=1); k('laub1',-3,weg+1.05,h=1.3); geht(ein-.5,ein+.5,-9,.17); k('laub2',-3,ein+.6)
 # 3 Die Nacht: drei Schlaege, jeder hoeher
 k('wusch',-5,fr-.12); k('tickt',-4,fr,d=dr-fr,seed=1); k('seufzt',-5,w('wartet')+.25)
 for i,t in enumerate((mi,e1,z2)): k('glocke2',-3+i,t-.05,d=1.3,h=1+.12*i,aus=.3); k('klickt',-5,t-.07)
 k('frauhm',-5,e1+.42); k('telefon2',-9,dr-.05,d=.5); k('klickt',-2,dr+.1,vorn=1); k('funkt',-5,po+.25)
 # 4 Aufwachen, Suchtrupp, Lampe
-k('wusch',-4,um-.1); k('schreck1',-1,wa+.1,vorn=1); k('boing',-10,wa+.12); geht(ue,was,-5,.24); k('wusch',-6,ue-.05); k('klickt',-4,w('Lampen')); k('bark2',-1,hu-.05,vorn=1); k('bark2',-3,hu+.25,h=1.08); k('hauchruf',-4,ru); k('laub',-3,hu+.1); k('blatt',-3,em-.05); k('blatt',-4,w('verschwunden')-.3); k('geruehrt',-6,arm,d=1.1); k('jacke2',-5,arm+.05); k('klickt',1,hi+.02,vorn=1); k('glitzer',-10,hi+.1,d=.7)
+k('wusch',-4,um-.1); k('schreck1',-1,wa+.1,vorn=1); k('boing',-10,wa+.12); geht(ue,was,-5,.24); k('wusch',-6,ue-.05); k('klickt',-4,w('Lampen')); k('bark2',-1,hu-.05,vorn=1); k('bark2',-3,hu+.25,h=1.08); k('trupp',-5,ru-.1,d=1.9,aus=.5); k('laub',-3,hu+.1); k('blatt',-3,em-.05); k('blatt',-4,w('verschwunden')-.3); k('geruehrt',-6,arm,d=1.1); k('jacke2',-5,arm+.05); k('klickt',1,hi+.02,vorn=1); k('glitzer',-10,hi+.1,d=.7)
 # 5 Gags
 geht(sch,vt-.2,-5,.36); k('wusch',-8,w('hinter')-.25); k('wusch',-7,je+.1,h=1.2); k('frauhm',-9,je+.5); k('wasserstrahl',-10,vt,d=.6); k('trinkt',-4,w('Kaffee'),vorn=1); k('wusch',-6,st); k('plopp',-2,st+.14,vorn=1); k('schreck3',-7,st+.3); k('schnuppert',0,nh,d=sa-nh-.1,vorn=1); k('boing',-8,ko-.05,h=.8); k('fiept',-1,ko+.22,vorn=1)
 # 6 Der Ruf und die Stille
-k('funkt',-3,d2+.05); k('hauchruf',-5,w('laut')); k('kraehe',-7,w('Wald',2) if len([1 for a,_ in W if a=='wald'])>1 else w('laut')+.8); geht(b1,ste,-3,.46); k('anstieg',-6,ste-1.55,d=1.6,aus=.04)
+k('funkt',-3,d2+.05); k('megafon',-6,d2+.25,d=2.0,aus=.15); k('kraehe',-7,w('Wald',2) if len([1 for a,_ in W if a=='wald'])>1 else w('laut')+.8); k('trupp',-9,b1,d=1.8,fern=.35,aus=.5,h=.94); geht(b1,ste,-3,.46); k('anstieg',-6,ste-1.55,d=1.6,aus=.04)
 k('einschlag',-4,ste+.1,art='tief',vorn=1); k('bass',-2,ste+.1); k('laub2',1,ste+.08,vorn=1); k('herz',-2,ste+.45,d=ja-ste-.6,aus=.1); k('atem',-6,mo-.3,d=1.5); k('schreck2',0,ja-.12,vorn=1); k('bass',-5,ja-.02,h=1.1); k('glitzer',-9,ja+.15,d=.8); k('laub1',-7,ja+.9)
 # 7 Keiner glaubt ihm
 k('wusch',-5,ih-.1); geht(ih+.1,ps-.2,-4,.3); k('jacke1',-5,ih+.4); k('zischen',-5,ps-.02,d=.5,vorn=1); k('wusch',-8,ws-.08); k('jacke2',-4,ws+.2); k('klickt',-7,ke); k('pfeift',-8,ke+.12); k('jacke1',0,ke+.72,vorn=1,seed=2); k('laub',-2,ke+.95)

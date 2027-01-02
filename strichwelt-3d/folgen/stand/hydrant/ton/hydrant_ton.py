@@ -4,7 +4,8 @@ Zusaetzliche ElevenLabs-Geraeusche liegen in zusatz/ (aus Claude-AI zentrale/sou
 import json, os, runpy, subprocess, sys
 H=os.path.dirname(os.path.abspath(__file__)); os.chdir(H); sys.path.insert(0,H); import sammlung as SA
 F=os.path.relpath(H+'/zusatz',SA.O)+'/'
-for n,f,a,b in [('scherben','alltag-vase_bricht',.2,1.3),('klirren','alltag-gluehbirnen_klirren',.18,.9),('glashell','alltag-tasse_laut',0,.5),('bass','reel-bass_einschlag',.45,2.4),('anstieg','reel-metall_anstieg',1.3,2.62),('bumm','reel-bumm_witz',0,1.4),('falsch','reel-falsch',0,.62),
+for n,f,a,b in [('scheibe','alltag-autoscheibe_bricht',0.14,1.5),('loeschwagen','alltag-loeschwagen_bremst',0,3.9),('prall','alltag-feuerwehrschlauch_prall',0.03,2.2),('fett','alltag-fett_brutzelt',0,3.6),
+ ('scherben','alltag-vase_bricht',.2,1.3),('klirren','alltag-gluehbirnen_klirren',.18,.9),('glashell','alltag-tasse_laut',0,.5),('bass','reel-bass_einschlag',.45,2.4),('anstieg','reel-metall_anstieg',1.3,2.62),('bumm','reel-bumm_witz',0,1.4),('falsch','reel-falsch',0,.62),
  ('mannschrei','mensch-erschrecken_mann',0,.5),('mannschrei2','mensch-erschrecken_mann_2',0,.43),('mannlacht','mensch-mann_lacht_tief',.45,1.4),('schluchzer','mensch-mann_schluchzer',.08,.5),('klopfen','alltag-klopf_innen',.05,.55),('kurbel','alltag-fensterkurbel',.1,1.1),('handy','alltag-klingelton',0,1.05),('sportwagen','alltag-sportwagen_kommt',.5,3.9),
  ('feuer','effekt-feuer_gross',.2,29),('glimmt','alltag-feuer_glimmt',.05,5.5),('stoss','effekt-feuerstoss',.3,1.8),('sturm','eigene-feuersturm',0,2.4),('sirene2','effekt-sirene_kurz',.2,.95),('seil','effekt-seil_ziehen',.25,2.9),('druck','alltag-schlauchboot_quetscht',.9,2.9),('strahl','effekt-wasserstrahl',0,4.2),('gurgel','effekt-fluessig_gurgelt',.3,2.6),('schwapp','effekt-fluessig_schwappt',.65,1.7),('zisch','effekt-hiss',0,2.7),('band','alltag-klebeband',0,.4),('tropf','alltag-tropfen_blecheimer',0,.6),('tuerauf','alltag-tuer_auf',0,1.0),('plaetscher','raum-brunnen_plaetschert',0,8),('luftbremse','effekt-luftbremse',0,1.48),
  ('m_spannung','musik-spannung_2',0,29.5),('m_frech','musik-froehlich_ukulele',0,29.5),('m_trommel','musik-kampf_trommeln',0,29.5),('m_schleich','musik-schleich',0,26)]:
@@ -23,7 +24,7 @@ def b(name,von,bis,laut,art=None,**o):
     if art: e['optionen']={'art':art}
     e.update(o); L.append(e)
 def m(name,von,bis,laut,**o): k(name,laut,von,d=round(bis-von,3),**o)
-def glas(t,laut,seed=0): k('glashell',laut,t,vorn=1); k('scherben',laut-1,t,vorn=1,seed=seed); k('klirren',laut-5,t+.07); k('klirren',laut-10,t+.55,h=1.25)
+def glas(t,laut,seed=0): k('scheibe',laut,t,vorn=1,h=1-.06*seed); k('klirren',laut-9,t+.55,h=1.25)
 tag=w('Das')-.1; ab=w('Abend')-.55; fl=w('Flammen'); k1=w('klirr'); k2=w('klirr',2); wm=w('marsch'); sp=w('spritzt')-.12; ob=w('oben')-.3; aus=[t for t,x in W if x=='aus' and t>ob][0]; am=w('Amerika')-.3; mk=w('Marko',5) if sum(x=='marko' for _,x in W)>=5 else w('Marko',4)
 # Betten je Ort
 b('stadtbett',0,tag,-19); b('feuer',0,tag,-21); b('vogelzwitschern',tag,ab,-20); b('stadtbett',tag,ab,-21,seed=2); b('glimmt',ab,w('Hinter')-.3,-19); b('feuer',w('Hinter')-.3,fl,-14,ein=1.2); b('feuer',fl,w('unten')-.1,-8,seed=2); b('feuer',w('unten')-.1,aus,-16,seed=4); b('stadtbett',w('unten')-.1,am,-21); b('stadtbett',am,mk-.1,-15,seed=3); b('stadtbett',mk-.1,E,-21); b('plaetscher',sp+.3,ob,-12); b('plaetscher',mk-.1,E,-20)
@@ -36,10 +37,10 @@ k('wusch',-4,tag+.1); k('ding',-9,w('Nagelneuer')+.5); k('ding',-10,w('Nagelneue
 # 3 Klopfen
 k('klopfen',-1,w('klopft')-.05,vorn=1); k('mannlacht',-6,w('grinst')+.1); k('kurbel',-4,w('längeren')-.27)
 # 4 Kueche
-k('wusch',-4,ab+.05); k('zisch',-15,w('Pommes')-.3,d=1.6); k('metall',-10,w('Pommes')+.25); k('handy',-3,w('klingelt')-.18,vorn=1); k('klick',-7,w('klingelt')+.9); k('zisch',-13,w('Hinter')+.5,d=1.8)
+k('wusch',-4,ab+.05); k('fett',-11,w('Pommes')-.3,d=1.8,aus=.3); k('metall',-10,w('Pommes')+.25); k('handy',-3,w('klingelt')-.18,vorn=1); k('klick',-7,w('klingelt')+.9); k('fett',-9,w('Hinter')+.4,d=1.9,h=1.05,aus=.3)
 # 5 Feuer
 k('stoss',0,fl-.1,vorn=1); k('sturm',-3,fl-.05); k('bass',-7,fl); k('mannschrei',-2,fl+.72); k('mannschrei2',-4,w('Balkon')-.35)
-k('sirene2',-6,w('unten')+.1,fern=.6); k('sirene2',-5,w('Feuerwehr')+.1,fern=.3); k('motor',-9,w('biegt')-.1 if any(x=='biegt' for _,x in W) else w('Ecke')-1,d=1.9,art='lkw',aus=.3); k('sirene2',-5,w('Ecke')-.3); k('luftbremse',-3,w('Ecke')+.15)
+k('sirene2',-6,w('unten')+.1,fern=.6); k('sirene2',-5,w('Feuerwehr')+.1,fern=.3); k('loeschwagen',-4,w('Ecke')-1.0,d=2.8,aus=.5); k('sirene2',-5,w('Ecke')-.3)
 # 6 Kein Weg
 for i in range(4): k('schritte',-5,w('Jule',2)-.02+i*.24 if w('Jule',2)>30 else 33.8+i*.24,art='stein',seed=i)
 k('metall',-10,w('Hydranten',2)); k('wusch',-4,w('Drüber')); k('glibber',-5,w('knickt'),art='druck',d=.7); k('wusch',-4,w('Drunter')); k('falsch',-5,[t for t,x in W if x=='nicht' and t>w('Passt')][0]+.02)
@@ -47,7 +48,7 @@ k('metall',-10,w('Hydranten',2)); k('wusch',-4,w('Drüber')); k('glibber',-5,w('
 k('anstieg',-6,k1-1.42,aus=.03); k('wusch',-4,k1-.12); glas(k1,4); k('bass',-1,k1,vorn=1); k('glitzer',-9,k1+.25,d=1.0)
 k('wusch',-3,k2-.13); glas(k2,4,1); k('metall',-8,k2+.02); k('bass',-4,k2)
 s1=[t for t,x in W if x=='schlauch' and t>k2][0]-.28
-k('wusch',-2,s1+.05,h=.8); k('seil',-4,s1+.2,d=2.1); k('metall',-5,wm-.72); k('klick',-6,wm-.5); k('druck',-1,wm-.25,d=1.1); k('einschlag',-4,wm+.2,art='tief')
+k('wusch',-2,s1+.05,h=.8); k('seil',-4,s1+.2,d=2.1); k('metall',-5,wm-.72); k('klick',-6,wm-.5); k('prall',-2,wm-.25,d=1.3,aus=.2); k('einschlag',-4,wm+.2,art='tief')
 # 8 Wasser
 k('strahl',-2,sp,d=ob-sp,aus=.25); k('gurgel',-5,sp+.9,d=2); k('platschen',-4,sp+.75); k('schwapp',-3,w('weiße')-.05); k('strahl',0,ob,d=aus-ob+.35,aus=.3,seed=1); k('zisch',-3,ob+.55,d=2.0,aus=.8); k('platschen',-3,ob+.45)
 # 9 Wahrheit, Amerika

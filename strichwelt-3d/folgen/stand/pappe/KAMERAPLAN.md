@@ -47,7 +47,7 @@ Zusätzliche ElevenLabs-Geräusche aus Claude-AI `zentrale/sounds` (nicht im Rep
 - „Zehn Minuten“: Uhrzeiger wirbeln, Sonne dreht weiter (Licht bleibt so bis zum Wegtragen), Taube landet auf der Mütze und fliegt im Wind weg, Edes Arme zittern und sinken etwas.
 - Wegtragen: Pappmann waagerecht an der Hüfte, Edes Arm mit hellem Rand davor, vier Finger unten um die Kante.
 - Boston: heranfahren, bremsen, absteigen, Rad in den Ständer, pfeifend weg.
-- Neue Klänge (Claude-AI, zentrale/sounds): alltag-taube_landet, alltag-tauben_auf, alltag-bienen_summen (Fliege), alltag-schuh_bremst, mensch-mann_schluchzer, effekt-zurueckspulen. Großdrucker: weiter Ersatz.
+- Neue Klänge (Claude-AI, zentrale/sounds): alltag-taube_landet, alltag-tauben_auf, alltag-bienen_summen (Fliege), alltag-schuh_bremst, mensch-mann_schluchzer, effekt-zurueckspulen. Neu am 2.1. eingebaut (nur gemessen, beim fertigen Film einmal anhören): alltag-fliege_einzeln, alltag-drucker_gross.
 
 ## Dritte Runde
 - Wegtragen: Ede im Profil, Arm ab der Schulter am Pulli, Ellbogen hinten, Hand liegt auf der Pappe, vier Finger um die untere Kante, Pappmann tiefer an der Hüfte, Untertitel unter der Hand.

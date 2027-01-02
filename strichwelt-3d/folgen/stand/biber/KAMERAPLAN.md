@@ -35,4 +35,4 @@ Ordner nur in Bild 1 (Rücken und Deckel), Blaupause groß bei 11 bis 14 s, gro�
 ## Geräusche
 Ton mischen: in `arbeit/biber/ton` `python3 biber_ton.py` (statt `neue_folge.sh biber ton`). Die Dateien liegen in `ton/zusatz/` und kommen nicht ins Repo. Aus Claude-AI `zentrale/sounds` (Quelle überall ElevenLabs), Namen und Ausschnitte stehen oben in `biber_ton.py`.
 `reel-*`: metall_anstieg, bass_einschlag, bumm_witz, falsch, richtig.
-Fehlt (Ersatz ist drin): Froschquaken, Biberlaut, einzelne Trompete, die abbricht.
+Neu am 2.1. eingebaut (nur gemessen, beim fertigen Film einmal anhören): alltag-froesche_quaken, alltag-biber_laut, alltag-trompete_bricht_ab.

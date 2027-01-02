@@ -4,10 +4,11 @@ Zusaetzliche ElevenLabs-Geraeusche liegen in zusatz/ (aus Claude-AI zentrale/sou
 import json, os, runpy, subprocess, sys
 H=os.path.dirname(os.path.abspath(__file__)); os.chdir(H); sys.path.insert(0,H); import sammlung as SA
 F=os.path.relpath(H+'/zusatz',SA.O)+'/'
-for n,f,a,b in [('bass','reel-bass_einschlag',.17,2.2),('anstieg','reel-metall_anstieg',1.0,2.9),('bumm','reel-bumm_witz',0,1.3),('falsch','reel-falsch',0,.56),
+for n,f,a,b in [('kurbel','alltag-angelrolle_ratsche',0.7,2.25),('schwer','alltag-schweres_aus_wasser',0,1.5),('schaufel','alltag-asphalt_schaufeln',0.1,0.62),('klopft','alltag-asphalt_schaufeln',1.58,2),
+ ('bass','reel-bass_einschlag',.17,2.2),('anstieg','reel-metall_anstieg',1.0,2.9),('bumm','reel-bumm_witz',0,1.3),('falsch','reel-falsch',0,.56),
  ('gelaechter','mensch-gelaechter',.13,3.55),('dorflacht','mensch-dorf_lacht',0,2.25),('erschrickt','mensch-dorf_erschrickt',.13,1.02),('mannschrei','mensch-erschrecken_mann',0,.55),('mannschrei2','mensch-erschrecken_mann_2',0,.46),('tuscheln','mensch-tuscheln',1.05,1.85),('mhm','mensch-mann_mhm',0,.45),('schnauben','mensch-schnauben_wut',0,.5),('kinderjubel','mensch-kinder_jubeln_los',0,2.6),('abklopfen','mensch-haende_abklopfen',.78,.9),
  ('boot','alltag-schlauchboot_quetscht',.88,2.75),('klingel','alltag-fahrradklingel',0,.62),('stuhlk','alltag-stuhl_knarrt',0,1.1),('stuhll','alltag-stuhl_lehnt',0,.95),('brief','alltag-briefschlitz',.58,1.1),('papiers','alltag-papier_schwer',0,1.4),('papierl','alltag-papier_leicht',0,.9),('tropfeimer','alltag-tropfen_blecheimer',0,.5),('rutenspannt','alltag-seil_spannt',.28,2.85),('kies','alltag-sand_schieben',0,1.85),('knirscht','alltag-stein_knirscht',.45,2.42),('hupek','alltag-autohupe_kurz',0,.27),('wringt','alltag-stoff_auswringen',0,.27),('kamera','alltag-kamera_klick',0,.12),
- ('blubb','effekt-plopp',0,.19),('blubb2','effekt-plopp_2',.19,.29),('surrt','effekt-haspel_surrt',.38,2.82),('kurbel','effekt-haspel_knarrt',.83,2.68),('schnur','effekt-schnur_sirrt',0,5.9),('seil','effekt-seil_ziehen',.4,2.2),('gurgel','effekt-fluessig_gurgelt',.13,1.9),('schwapp','effekt-fluessig_schwappt',.62,1.72),('platsch','effekt-wasser_platsch',.32,1.5),('splash','effekt-splash',.21,1.1),('blubbern','effekt-blubbern_darm',0,3.9),('pfeifen','effekt-sturzpfeifen',0,.82),('sanft','effekt-whoosh_sanft',.17,1.32),('wisch','effekt-wisch_schnell',0,.56),('eisstempel','effekt-stempel',0,.12),
+ ('blubb','effekt-plopp',0,.19),('blubb2','effekt-plopp_2',.19,.29),('surrt','effekt-haspel_surrt',.38,2.82),('schnur','effekt-schnur_sirrt',0,5.9),('seil','effekt-seil_ziehen',.4,2.2),('gurgel','effekt-fluessig_gurgelt',.13,1.9),('schwapp','effekt-fluessig_schwappt',.62,1.72),('platsch','effekt-wasser_platsch',.32,1.5),('splash','effekt-splash',.21,1.1),('blubbern','effekt-blubbern_darm',0,3.9),('pfeifen','effekt-sturzpfeifen',0,.82),('sanft','effekt-whoosh_sanft',.17,1.32),('wisch','effekt-wisch_schnell',0,.56),('eisstempel','effekt-stempel',0,.12),
  ('m_haken','musik-verspielt_2',0,29.5),('m_ukulele','musik-froehlich_ukulele',0,29.5),('m_spannung','musik-spannung_2',0,29.5),('m_schleich','musik-schleich',0,26),('m_frech','musik-verspielt_1',0,29.5),('tuba','musik-tuba',0,.9),('strasse','raum-einkaufsstrasse',0,24.5),('dorfregen','raum-dorfregen',0,14.8)]:
     SA.T[n]=[(F+f,a,b)]
 SA.BETT.update({'strasse','dorfregen','schnur','blubbern'})
@@ -48,16 +49,16 @@ k('stein',-3,vorn-.1,art='bricht'); k('mannschrei',-2,vorn+.02,vorn=1); k('plats
 # 6 Stille: nur Wasser
 k('blubb',0,bl,vorn=1); k('blubbern',-14,bl+.4,d=.7,ein=.1,aus=.2); k('blubb2',-3,bl+1.15,vorn=1); k('tropfeimer',-9,bl+1.5)
 # 7 Biss, Kurbel, Ruck, Flug (Zeit steht), Landung
-k('rutenspannt',-2,ang+.15,d=1.7); k('erschrickt',-5,ang+.6); k('kurbel',0,ku-.25,d=1.0,vorn=1); k('schnur',-9,ku,d=zi-ku+.3,aus=.05); k('anstieg',-6,zi-1.15,d=1.75,aus=.03); k('seil',-3,zi-.05,d=.6)
-k('wusch',-1,her-.3); k('splash',0,her-.05,vorn=1); k('bass',-2,her-.05,vorn=1); k('platsch',-2,her+.05); k('mannschrei2',-2,her+.35); k('sanft',-4,her+1.0); k('glitzer',-7,her+1.1,d=1.2); k('pfeifen',-4,ch-.95); k('boot',0,ch-.1,d=1.3,vorn=1); k('einschlag',-2,ch-.1,art='tief'); k('boing',-5,ch+.12); k('splash',-3,ch+.05); k('gelaechter',-6,ch+.6,d=2.6)
+k('rutenspannt',-2,ang+.15,d=1.7); k('erschrickt',-5,ang+.6); k('kurbel',0,ku-.25,d=1.3,vorn=1); k('schnur',-9,ku,d=zi-ku+.3,aus=.05); k('anstieg',-6,zi-1.15,d=1.75,aus=.03); k('seil',-3,zi-.05,d=.6)
+k('wusch',-1,her-.3); k('schwer',1,her-.05,vorn=1); k('bass',-4,her-.05,vorn=1); k('mannschrei2',-2,her+.35); k('sanft',-4,her+1.0); k('glitzer',-7,her+1.1,d=1.2); k('pfeifen',-4,ch-.95); k('boot',0,ch-.1,d=1.3,vorn=1); k('einschlag',-2,ch-.1,art='tief'); k('boing',-5,ch+.12); k('splash',-3,ch+.05); k('gelaechter',-6,ch+.6,d=2.6)
 # 8 Frage, zaehlen
 k('tropfeimer',-3,tr); k('tropfen',-4,tr+.4); k('schnauben',-3,tr+.75); k('schwapp',-7,wie+.6); k('schwapp',-8,wie+1.5,seed=1); k('wusch',-7,pi-.05); k('ding',-8,rg); k('tropfen',-1,rg+.08); k('ding',-8,fr,h=1.12); k('stein',-1,fr+.05,art='bricht'); k('ding',-8,ac,h=1.25); k('papiers',-2,ac+.05,d=.85); k('eisstempel',-1,w('Briefe',ac)+.2)
 # 9 England
 k('wusch',-5,eng+.05); k('donner',-13,eng+.1); k('hupek',-13,eng+1.2); k('motor',-8,ti-.35,d=1.0,art='pkw',ein=.15,aus=.4); k('splash',-1,ti+.02,vorn=1); k('platsch',-4,ti+.2); k('tropfen',-6,ti+.95); k('surrt',-6,da-.75,d=.6); k('splash',-5,da-.35)
 # 10 Schaufeln, Morgen, Schluss
 k('wusch',-5,da+.35); k('zischen',-14,da+.5,d=1.9,aus=.5)
-for i in range(3): k('kies',-3,da+.5+i*.55,d=.55,seed=i)
-k('schnauben',-6,re); k('stein',-6,tag+.3,art='hart'); k('stein',-6,tag+.6,art='hart',seed=1)
+for i in range(3): k('schaufel',-2,da+.5+i*.55,h=1-.05*i)
+k('schnauben',-6,re); k('klopft',-4,tag+.3); k('klopft',-4,tag+.65,h=1.08)
 for i in range(2): k('boing',-9,hue+i*.54,h=1+.12*i,seed=i); k('einschlag',-8,hue+(i+1)*.54,art='tief',seed=i)
 k('wisch',-6,gl-.05); k('ding',-9,gl+.5); k('mhm',-4,nk); k('schritte',-5,kp+.1,art='stein'); k('schritte',-5,kp+.45,art='stein',seed=1); k('stuhlk',-3,auf-.25,d=.5); k('einschlag',-8,auf+.1,art='tief'); k('surrt',-6,zw+.45,d=.7); k('blubb2',-4,zw+1.1); k('sanft',-2,w('Da',zw)+.1); k('bumm',-3,ei+.3,vorn=1); k('mannschrei2',-5,ei+.5)
 json.dump(L,open('../src/schlagloch.ton.json','w'),ensure_ascii=False,indent=0); print(len(L),'Klaenge')

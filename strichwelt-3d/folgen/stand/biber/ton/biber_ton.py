@@ -4,7 +4,8 @@ Zusaetzliche ElevenLabs-Geraeusche liegen in zusatz/ (aus Claude-AI zentrale/sou
 import json, os, runpy, subprocess, sys
 H=os.path.dirname(os.path.abspath(__file__)); os.chdir(H); sys.path.insert(0,H); import sammlung as SA
 F=os.path.relpath(H+'/zusatz',SA.O)+'/'
-for n,f,a,b in [('blaettert','alltag-buchseite',1.0,1.75),('blatt','alltag-papier_leicht',0,.8),('papierschwer','alltag-papier_schwer',0,1.4),('reisst','alltag-papier_zerreissen',.29,1.45),('leiter','alltag-leiter_klappert',.26,.8),('stuhlk','alltag-stuhl_knarrt',0,1.1),('klopf','alltag-holz_klopf',0,.3),('nagt','alltag-hund_knabbert',.55,3.0),('tickt','alltag-uhr_tickt',0,4),
+for n,f,a,b in [('quak','alltag-froesche_quaken',0,2.95),('quakkurz','alltag-froesche_quaken',1.05,1.8),('biberlaut','alltag-biber_laut',0.3,0.52),('biberlaut2','alltag-biber_laut',0.98,1.38),('trompete','alltag-trompete_bricht_ab',0.5,1.65),
+ ('blaettert','alltag-buchseite',1.0,1.75),('blatt','alltag-papier_leicht',0,.8),('papierschwer','alltag-papier_schwer',0,1.4),('reisst','alltag-papier_zerreissen',.29,1.45),('leiter','alltag-leiter_klappert',.26,.8),('stuhlk','alltag-stuhl_knarrt',0,1.1),('klopf','alltag-holz_klopf',0,.3),('nagt','alltag-hund_knabbert',.55,3.0),('tickt','alltag-uhr_tickt',0,4),
  ('knack','effekt-crack',.6,1.1),('knarz','effekt-creak',.42,.95),('holzhit','effekt-holz_treffer',0,.6),('krach','effekt-kiefer_krachen',0,1.3),('axt','effekt-axt_schlag_baum',0,.6),('mampf','effekt-munch',.48,2.3),('plopp1','effekt-plopp',0,.35),('plopp2','effekt-plopp_2',.19,.45),('splash','effekt-splash',.2,1.6),('platsch2','effekt-wasser_platsch',.31,2.3),('stempel2','effekt-stempel',0,.45),('trommel2','effekt-trommel',0,1.4),('schlamm','effekt-schlamm_loest',0,.95),
  ('schnarcht','mensch-schnarchen_zelt',.74,2.4),('stoehnt','mensch-menge_stoehnt',.3,2.0),('erschrickt','mensch-dorf_erschrickt',.12,1.1),('schreck1','mensch-erschrecken_mann',0,.5),('schreck2','mensch-erschrecken_mann_2',0,.43),('mhm','mensch-mann_mhm',0,.5),('seufzt','mensch-seufzer_frau',.05,.9),('frauhm','mensch-frau_hm',0,.6),
  ('kapelle','musik-kapelle',0,15),('tuba','musik-tuba',0,.95),('fanfare','musik-fanfare',0,2.0),('tusch','musik-blaskapelle_tusch',0,1.8),('wirbel','musik-trommelwirbel_stopp',0,2.6),
@@ -39,7 +40,7 @@ k('schreck1',-2,.06,vorn=1); k('papierschwer',-5,.38); k('holzhit',-5,.63,h=.8);
 # 2 Trockener Bach, Froesche, Plan, Preis
 k('blubb',-6,dbach,d=1.5,aus=.3); k('schlamm',-4,w('Sumpf')-.1); k('knack',-3,tro,vorn=1,h=1.2); k('schreck2',-7,tro+.25,h=1.5)
 for i in range(4): k('plopp2',-4+i%2,fr+.2+i*.5,h=.85+.1*(i%3))
-k('klopf',-3,kof,vorn=1); k('wusch',-6,al-.12); k('papierschwer',-1,da,vorn=1); k('klopf',-4,da+.3); k('wusch',-6,fu-.1); k('tuba',-5,fu+.2,d=.6); k('stempel2',1,mil,vorn=1); k('einschlag',-9,mil,art='tief'); k('kasse',-7,mil+.25)
+k('quak',-5,fr-.05,d=1.9,aus=.3); k('klopf',-3,kof,vorn=1); k('wusch',-6,al-.12); k('papierschwer',-1,da,vorn=1); k('klopf',-4,da+.3); k('wusch',-6,fu-.1); k('tuba',-5,fu+.2,d=.6); k('stempel2',1,mil,vorn=1); k('einschlag',-9,mil,art='tief'); k('kasse',-7,mil+.25)
 # 3 Jahre
 for i,t in enumerate((j1,j2,j3)): k('wusch',-6,t-.1,h=1+.08*i); k('tickt',-7,t,d=1.5,seed=i)
 k('klopf',-1,j1+.33,vorn=1); k('papierschwer',-7,j1+.3); k('stuhlk',-5,w('Sitzung')); k('plopp1',-3,j2+.05,vorn=1); k('mhm',-5,j2+1.3); k('seufzt',-5,j2+2.2); k('klopf',-4,j3+.15); k('papierschwer',-7,fo-.2); k('klopf',-2,fo+.3); k('klopf',-3,fo+.5,h=1.2); k('falsch',-7,w('ist alle')+.25,vorn=1)
@@ -53,13 +54,13 @@ for i in range(9): k('blaettert',-3+i%2,se+.1+i*.15,h=1+.07*(i%4),d=.45)
 # 6 Nacht: Knacken, Baum, Platsch (dreischichtig), Schwanz
 k('schnarcht',-4,na+.5,vorn=1); k('blubb',-10,na+1.2,d=1.0); k('knack',1,kn,vorn=1); k('stuhlk',-8,kn+.15); k('knack',2,ne,vorn=1,h=.85); k('nagt',-5,ne-.35,d=.9); k('biegt',-1,ud-.4,d=pl-ud+.35,vorn=1,aus=.06); k('krach',-2,ud-.3); k('wusch',-2,pl-.35,h=.7); k('einschlag',-1,pl,art='tief',vorn=1); k('splash',1,pl-.02,vorn=1); k('platsch2',-1,pl); k('bass',-4,pl); k('blubb',-8,pl+.12,d=.35); k('wusch',-7,pl+.46); k('holzhit',-3,pl+.62,vorn=1,h=.8); k('splash',1,pl+.62,vorn=1,h=1.25); k('platsch2',-3,pl+.63); k('glitzer',-7,pl+1.0,d=.4,vorn=1)
 # 7 Kapelle: spielt, verstummt Instrument fuer Instrument
-k('wusch',-5,mo+.58); k('kapelle',-10,mo+.72,d=ka-mo-.67,ein=.1,aus=.06); geht(mo+.78,he-.1,-7,.42); k('klopf',0,he+.16,vorn=1); k('metall',-7,sp+.15); k('kapelle',-6,ka-.02,d=dd+.29-ka,aus=.08,vorn=1,seed=1); k('tuba',-5,dd+.3,d=.45,aus=.1,h=.9); k('trommel2',-7,dd+.3,d=.82,aus=.06); k('fanfare',-9,dd+.1,d=.3,aus=.08); k('klopf',-5,dd+1.28); k('schreck1',-4,ss+.05,vorn=1)
+k('wusch',-5,mo+.58); k('kapelle',-10,mo+.72,d=ka-mo-.67,ein=.1,aus=.06); geht(mo+.78,he-.1,-7,.42); k('klopf',0,he+.16,vorn=1); k('metall',-7,sp+.15); k('kapelle',-6,ka-.02,d=dd+.29-ka,aus=.08,vorn=1,seed=1); k('tuba',-5,dd+.3,d=.45,aus=.1,h=.9); k('trommel2',-7,dd+.3,d=.82,aus=.06); k('trompete',-6,dd-.95,vorn=1); k('klopf',-5,dd+1.28); k('schreck1',-4,ss+.05,vorn=1)
 k('wusch',-7,gd-.1); k('papierschwer',-2,gd,vorn=1); k('richtig',-7,gd+.45); k('anstieg',-12,ab-1.6,d=1.6,aus=.04); k('glitzer',-9,ab-.05,d=.6); k('papierschwer',-7,ab); k('erschrickt',-5,ab+.2,vorn=1); k('schlamm',-5,ob-.2); k('plopp1',-1,ob,vorn=1); k('bumm',-7,ob+.1)
 k('nagt',-1,ob+.35,d=kaut-ob-.3); k('mampf',0,kaut-.02,d=ts-kaut-.15,vorn=1,aus=.1)
 # 8 Tschechien
-k('wusch',-5,ts-.12); k('klopf',-3,ts+.1); k('blubb',-6,ts+.3,d=2.0); k('wusch',-7,gs-.1); k('plopp1',-3,gs+.12); k('klopf',-4,gs+.2); k('kasse',-6,mi,vorn=1); k('wusch',-7,bw-.1); k('gras',-8,bw,d=.8); k('mampf',0,dk-.5,d=1.1,vorn=1,h=1.15); k('frauhm',-5,dk+.3)
+k('wusch',-5,ts-.12); k('klopf',-3,ts+.1); k('blubb',-6,ts+.3,d=2.0); k('wusch',-7,gs-.1); k('plopp1',-3,gs+.12); k('klopf',-4,gs+.2); k('quakkurz',-5,gs+.55); k('kasse',-6,mi,vorn=1); k('wusch',-7,bw-.1); k('gras',-8,bw,d=.8); k('mampf',0,dk-.5,d=1.1,vorn=1,h=1.15); k('biberlaut2',-3,dk+.3)
 # 9 Duell: rot, blass, hoch, Stille, Biss
-k('wusch',-7,kr-.1); k('zischen',-8,rot-.2,d=.7); k('falsch',-9,bl,h=.8); k('papierschwer',-3,dh+.05,vorn=1); k('stuhlk',-5,dh+.5,h=.8); k('leiter',-8,og,d=.5); k('anstieg',-9,bs-1.6,d=1.6,aus=.03); k('papierschwer',-5,bs-.28); k('mampf',-2,bs+.05,d=.65,aus=.05); k('tickt',-5,bs+.8,d=ta-bs-1.0,seed=2,vorn=1); k('plopp2',-7,er+.55); k('mhm',-7,er+1.15,h=1.5)
+k('wusch',-7,kr-.1); k('zischen',-8,rot-.2,d=.7); k('falsch',-9,bl,h=.8); k('papierschwer',-3,dh+.05,vorn=1); k('stuhlk',-5,dh+.5,h=.8); k('leiter',-8,og,d=.5); k('anstieg',-9,bs-1.6,d=1.6,aus=.03); k('papierschwer',-5,bs-.28); k('mampf',-2,bs+.05,d=.65,aus=.05); k('tickt',-5,bs+.8,d=ta-bs-1.0,seed=2,vorn=1); k('plopp2',-7,er+.55); k('biberlaut',-5,er+1.15)
 for i,t in enumerate((ta+.06,sei+.02,be+.02,ho+.05)): k('krach',-3+i*.7,t,vorn=1,h=1.2-.07*i,d=.45); k('reisst',-4,t+.05,d=.5); k('nagt',-5,t+.12,d=.4,seed=i)
 k('holzhit',-2,ho+.5,h=.8); k('einschlag',-7,ho+.5,art='tief'); k('bumm',-4,ma,vorn=1); k('mampf',-3,ma+.35,d=.9); k('plopp1',-4,ma+.75); k('plopp2',-4,ma+1.05)
 json.dump(L,open('../src/biber.ton.json','w'),ensure_ascii=False,indent=0); print(len(L),'Klaenge')

@@ -4,7 +4,8 @@ Zusaetzliche ElevenLabs-Geraeusche liegen in zusatz/ (aus Claude-AI zentrale/sou
 import json, os, runpy, subprocess, sys
 H=os.path.dirname(os.path.abspath(__file__)); os.chdir(H); sys.path.insert(0,H); import sammlung as SA
 F=os.path.relpath(H+'/zusatz',SA.O)+'/'
-for n,f,a,b in [('funk2','alltag-funk',0,1.0),('knabbert','alltag-hund_knabbert',.1,2.9),('schnuppert','alltag-hund_schnuppert',.15,1.6),('fiept','alltag-hund_fiept',.45,1.15),('seil','alltag-seil_spannt',.1,2.9),('seil2','effekt-seil_ziehen',.1,2.6),('flattert','alltag-waesche_flattert',0,1.3),('surrt','effekt-haspel_surrt',0,2.8),('sirrt','effekt-schnur_sirrt',0,5.8),('flug','effekt-ueberflug',0,3.3),
+for n,f,a,b in [('knall','alltag-ballonknall',0,0.5),
+ ('funk2','alltag-funk',0,1.0),('knabbert','alltag-hund_knabbert',.1,2.9),('schnuppert','alltag-hund_schnuppert',.15,1.6),('fiept','alltag-hund_fiept',.45,1.15),('seil','alltag-seil_spannt',.1,2.9),('seil2','effekt-seil_ziehen',.1,2.6),('flattert','alltag-waesche_flattert',0,1.3),('surrt','effekt-haspel_surrt',0,2.8),('sirrt','effekt-schnur_sirrt',0,5.8),('flug','effekt-ueberflug',0,3.3),
  ('riss','effekt-schnur_reisst_fels',.7,2.2),('faser','alltag-naht_reissen',0,.5),('klatsch','alltag-handtuch_klatsch',.085,.46),('gummi1','alltag-luftballon_quietscht_1',0,.9),('gummi2','alltag-luftballon_quietscht_2',0,.9),('mhm','mensch-mann_mhm',0,.6),('jubelt','mensch-familie_jubelt',0,3.2),
  ('anstieg','reel-metall_anstieg',1.2,2.95),('bass','reel-bass_einschlag',.4,2.4),('bumm','reel-bumm_witz',0,1.4),('falsch','reel-falsch',0,.62),('achtung','reel-aufmerksamkeit_ruf',0,.9),
  ('r_kabine','raum-flugzeug_kabine',0,9.8),('r_moewen','raum-meer_moewen',0,29),('r_sturm','raum-sturmwind',0,11.8),('r_wind','effekt-wind',.5,19.5),('r_voegel','raum-voegel_garten',0,20),('r_menge','raum-menge_murmelt',0,10),
@@ -57,8 +58,8 @@ k('wusch',-5,dach-.1); k('kirchenglocke',-4,tu-.05,d=1.6,aus=.4); k('wusch',-6,t
 k('sirrt',-13,ob+.3,d=ho-ob,aus=.8); k('stuhl',-11,wa+.5,d=.6); k('knirschen',1,ho+.43,d=.4,vorn=1); k('knirschen',-3,ho+.55,d=.3,h=1.3,seed=1,vorn=1); k('kauen',0,ho+.78,d=.9,vorn=1)
 # 6 Gabel, Peng, Peng
 k('ding',-9,gr,h=1.3,d=.6)
-for i,t in enumerate((p1,p2)): k('klatsch',3,t,h=1.5,vorn=1); k('plopp',0,t,h=1.5-.1*i,vorn=1); k('einschlag',-9,t,art='tief'); k('stuhl',-3,t+.12,d=.5,vorn=1); k('gummi2',-7,t+.2,h=1.2)
-k('mhm',-4,p1+.55); k('wusch',-2,ab-.05,d=1.0); k('sturzpfeifen',-11,ab+.1,d=1.0); k('abstellen',-3,ru+.15); k('schreck',0,ru+.8,vorn=1); [k('plopp',-2-i*.4,ab+.18+i*.1,h=1.2+.05*(i%5),seed=i%2) for i in range(0,17,2)]; [k('klatsch',-5,ab+.18+i*.34,h=1.6) for i in range(5)]; k('wusch',-4,ga); k('sturzpfeifen',-5,ga+.15,d=.8)
+for i,t in enumerate((p1,p2)): k('knall',3,t,h=1-.07*i,vorn=1); k('einschlag',-9,t,art='tief'); k('stuhl',-3,t+.12,d=.5,vorn=1); k('gummi2',-7,t+.2,h=1.2)
+k('mhm',-4,p1+.55); k('wusch',-2,ab-.05,d=1.0); k('sturzpfeifen',-11,ab+.1,d=1.0); k('abstellen',-3,ru+.15); k('schreck',0,ru+.8,vorn=1); [k('plopp',-2-i*.4,ab+.18+i*.1,h=1.2+.05*(i%5),seed=i%2) for i in range(0,17,2)]; [k('knall',-5-i%2,ab+.18+i*.34,h=1.08+.05*i) for i in range(5)]; k('wusch',-4,ga); k('sturzpfeifen',-5,ga+.15,d=.8)
 # 7 Amerika, Ausschnitt
 k('wusch',-6,am-.1); k('jubelt',-7,am+.3,d=2.4,aus=.5); k('flattert',-3,ja-.1,d=.65,vorn=1); k('papier',0,ja+.5,vorn=1); k('mhm',-7,ja+1.3); k('stuhl',-7,uh-1.0)
 # 8 sinkt, sinkt, platsch

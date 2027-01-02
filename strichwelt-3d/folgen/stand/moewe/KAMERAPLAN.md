@@ -17,4 +17,5 @@ Titelbild mit Schrift „KLAUT ALLES!“: `bash werkzeug/titelbild.sh moewe ZIEL
 In arbeit/moewe/ton `python3 moewe_ton.py` aufrufen (statt `neue_folge.sh moewe ton`), danach ablegen. Auch nach `neue_folge.sh moewe enno ...`.
 Vorher diese Dateien aus Claude-AI `zentrale/sounds/` nach ton/zusatz/ holen (ElevenLabs, nur mischen, nicht pushen):
 raum-meer_moewen · alltag-papagei_fluegel · alltag-schirm_umgeklappt · alltag-schuh_metallstufe · alltag-hand_nasses_blech · alltag-schritte_barfuss · alltag-waesche_flattert · alltag-uhr_tickt · effekt-flap · effekt-fallschirm_auf · effekt-metal · effekt-kette · effekt-blech_durchstossen · effekt-eisenriegel_1 · effekt-munch · effekt-plopp · effekt-wind · monster-zaehne_schnappen · mensch-applaus_menge · mensch-jubel_mann · mensch-klasse_erschrickt · mensch-menge_stoehnt · mensch-erschrecken_mann (auch _2, _3) · mensch-mann_mhm · mensch-aufatmen_mann · mensch-mann_lacht_tief · musik-froehlich_ukulele · musik-verspielt_1 · musik-spannung_2 · musik-schleich · musik-trommelwirbel_stopp · reel-bumm_witz · reel-bass_einschlag · reel-falsch
-Fehlt: ein einzelner frecher Möwenschrei und Möwen-Watscheln auf Stein (bisher Ausschnitte aus raum-meer_moewen und alltag-schritte_barfuss).
+
+Neu am 2.1. eingebaut (nur gemessen, beim fertigen Film einmal anhören): alltag-moewe_schrei, alltag-moewe_fuesse.
